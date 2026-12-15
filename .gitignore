@@ -1,0 +1,22 @@
+# Lake dependencies, build products and local configuration
+/.lake/
+
+# Lean artifacts written outside Lake
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.trace
+
+# Local editor and operating system files
+/.vscode/
+/.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Local logs and Python bytecode
+*.log
+__pycache__/
+*.pyc

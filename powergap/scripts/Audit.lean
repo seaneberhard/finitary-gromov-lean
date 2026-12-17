@@ -177,6 +177,11 @@ import all PowerGap.ProductBasis
 import all PowerGap.ProductAction
 import all PowerGap.SliceAction
 import all PowerGap.FlatHarmonic
+import all PowerGap.Energy
+import all PowerGap.Rayleigh
+import all PowerGap.Exceptional
+import all PowerGap.CaptureCost
+import all PowerGap.ProjectionCapture
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -543,6 +548,26 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.slice_displacement
 #check BGT.Gap.Power.Rotations.Sketch.no_flat
 #print axioms BGT.Gap.Power.Rotations.Sketch.no_flat
+#check BGT.Gap.Power.Rotations.Sketch.energy_gain
+#print axioms BGT.Gap.Power.Rotations.Sketch.energy_gain
+#check BGT.Gap.Power.Rotations.Sketch.Below.compress
+#print axioms BGT.Gap.Power.Rotations.Sketch.Below.compress
+#check BGT.Gap.Power.Rotations.Sketch.Charge.increase
+#print axioms BGT.Gap.Power.Rotations.Sketch.Charge.increase
+#check BGT.Gap.Power.Rotations.Sketch.CaptureBudget.common
+#print axioms BGT.Gap.Power.Rotations.Sketch.CaptureBudget.common
+#check BGT.Gap.Power.Rotations.Sketch.capture_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.capture_cost
+#check BGT.Gap.Power.Rotations.Sketch.capture_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.capture_small
+#check BGT.Gap.Power.Rotations.Sketch.capture_large
+#print axioms BGT.Gap.Power.Rotations.Sketch.capture_large
+#check BGT.Gap.Power.Rotations.Sketch.Captures.dual
+#print axioms BGT.Gap.Power.Rotations.Sketch.Captures.dual
+#check BGT.Gap.Power.Rotations.Sketch.rigid_rel
+#print axioms BGT.Gap.Power.Rotations.Sketch.rigid_rel
+#check BGT.Gap.Power.Rotations.Sketch.common
+#print axioms BGT.Gap.Power.Rotations.Sketch.common
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -567,5 +592,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 182 then throwError "Only {checked} theorems were audited"
+  if checked < 192 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

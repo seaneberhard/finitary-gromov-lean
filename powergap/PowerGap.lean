@@ -175,3 +175,8 @@ public import PowerGap.ProductBasis
 public import PowerGap.ProductAction
 public import PowerGap.SliceAction
 public import PowerGap.FlatHarmonic
+public import PowerGap.Energy
+public import PowerGap.Rayleigh
+public import PowerGap.Exceptional
+public import PowerGap.CaptureCost
+public import PowerGap.ProjectionCapture

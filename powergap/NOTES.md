@@ -417,6 +417,39 @@ to the lower bound for the price.
 This excludes one type of tensor inside an adjusted block. Further
 arguments are required to exclude the block itself.
 
+### One exceptional subspace
+
+[ProjectionCapture](PowerGap/ProjectionCapture.lean) proves `Sketch.common` for the same
+adjusted block. There is **one** subspace $Q$ of dimension at most
+$t^{150000}$ such that the following holds for every orthogonal
+projection $P$ of rank at most $t^{150000}$. Suppose
+
+$$
+\|PV-VP\|\le a\,2^{t^{54900}}
+$$
+
+for all relative letters $V$. Then every unit vector $x$ orthogonal
+to $Q$ satisfies $\|Px\|\le2^{-t^{27000}}$. The dual estimate
+bounds the distance to $Q$ of every unit vector in the range of $P$.
+There is no bound on the number of projections tested.
+
+The proof adds a violating projection to a running sum $S$ and
+uses [Rayleigh](PowerGap/Rayleigh.lean) to cut the spectrum at
+increasing thresholds. The new upper space has dimension at most
+the sum of the two previous ranks. Rigidity brings it back down
+to the original bound. [Energy](PowerGap/Energy.lean) controls the
+number of steps. If a projection detects a missed unit vector at
+level $\delta$, each addition raises a lower bound for
+
+$$
+\|I-A\|_{\mathrm{HS}}^2+\mathrm{tr}(A^*SA)
+$$
+
+by $\delta^2/4$, uniformly in $A$. Taking $A=0$ bounds the number
+of additions by $4d/\delta^2$. [Exceptional](PowerGap/Exceptional.lean)
+gives the general statement with all the required inequalities, and
+[CaptureCost](PowerGap/CaptureCost.lean) verifies them for the block.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

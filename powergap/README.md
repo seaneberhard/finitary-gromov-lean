@@ -48,6 +48,8 @@ gives a more focused target for a strict gain. The checked implication
 [`RotationSaving`](PowerGap/Saving.lean). A further
 [reduction to a single parameter](NOTES.md#a-one-parameter-obstruction)
 identifies a family of finite-dimensional obstructions to this approach.
+The [spectral cut and finite averaging lemmas](NOTES.md#spectral-cuts-and-averaging)
+apply to these blocks. The unconditional range is unchanged.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

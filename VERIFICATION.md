@@ -52,13 +52,19 @@ ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-
 
 [Earlier verification records](https://github.com/seaneberhard/finitary-gromov-lean/blob/9efb66ee9027e123c69f470043ba593b64b7a45e/VERIFICATION.md) are archived in the Git history.
 
+## Further checks at the same exponent
+
+[34eeb3b](https://github.com/seaneberhard/finitary-gromov-lean/commit/34eeb3b9bbd2a5b90ad398980f70dd21cb983ea2) passed the PowerGap build, the audit of 1,120 theorems in 96 modules
+and the fresh kernel replay. [326528d](https://github.com/seaneberhard/finitary-gromov-lean/commit/326528d6161b0aadb363aa0c18d246b5aa280ae2) changes only Markdown and passed both projects' combined regular
+checks. Both revisions prove the same unconditional growth range.
+
 ## Verify later revisions
 
 For revisions containing the [combined script](scripts/check-release.sh),
 run `bash scripts/check-release.sh` in the repository root. Append
 `--fresh` to replay PowerGap and its imports as well. A successful
 regular check for a later revision does not transfer a fresh replay
-from an earlier one. Each commit message records its own tests.
+from an earlier one. For exact test coverage, use the records above.
 
 With separate manual toolchain installations, set `VTLEAN_BIN` and
 `POWERGAP_BIN` to the respective absolute `bin` directories before

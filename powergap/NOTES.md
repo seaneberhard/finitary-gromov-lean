@@ -179,6 +179,70 @@ $q\,2^{-t^{2850}}$. This leaves another $t^{594000}$ bits of
 restriction before a splitting can occur with both dimensions at
 least $t^{297450}$.
 
+## Spectral cuts and averaging
+
+Two estimates used in studying these blocks have unconditional Lean
+proofs. Both address intermediate steps. The exclusion of the blocks
+themselves remains open here.
+
+[LocalCut](PowerGap/LocalCut.lean) applies to an adjusted family in
+dimension $d$ that tracks a retained family with error $\delta$.
+Rebase both families at the same label. Assume the original family
+forbids a splitting to tolerance $\tau$ with both ranks at least $r$,
+where $1\le r\le d$. Suppose a real symmetric $D$ commutes with
+each adjusted relative letter to operator error $e$. For any $g>0$
+such that
+
+$$
+d^2 e/g+4\delta\le\tau,
+$$
+
+there is an eigenvalue $c$ of $D$ and a spectral projection $P$ of
+rank less than $2r$ with
+
+$$
+\|(I-P)(D-cI)\|\le dg.
+$$
+
+The construction in [Threshold](PowerGap/Threshold.lean) uses the
+eigenvalue of index $r$ in increasing order, counting from one.
+Among the $d+1$ adjacent intervals of length $g$ for the absolute
+deviations, one has empty interior. The lower tail contains fewer
+than $r$ indices by choice of the centre. The upper tail omits at
+least $r$ indices, so its rank is also less than $r$ by the
+no-splitting condition. [Spectrum](PowerGap/Spectrum.lean) bounds
+the commutator of $P$ by $d^2 e/g$ using individual matrix entries.
+
+[LawCost](PowerGap/LawCost.lean) proves a finite averaging estimate
+for **any** finite alphabet of real rotations. Let $\rho,\epsilon>0$
+and choose nonnegative integers $j,l,a,q$ with
+
+$$
+2+\rho\le 2^l\rho,\qquad j\epsilon\ge1,\qquad q\ge j(ld^2+a+1).
+$$
+
+One probability law on words $X$ of length at most $q$ works for
+every letter $U$ and all nonnegative tests $F,G$ with $F\le B$ and
+$F(V)\le G(W)$ whenever $\|V-W\|\le\rho$. It satisfies
+
+$$
+\mathbb E F(UX)\le (1+\epsilon)\mathbb E G(X)+\epsilon 2^{-a}B.
+$$
+
+[WeightedNet](PowerGap/WeightedNet.lean) and
+[WeightedWords](PowerGap/WeightedWords.lean) maximize a weighted
+packing with weight $(1+\epsilon)^{q-i}-1$ at length $i$. For every
+positive test level, retain points below that level for $G$ and
+adjoin translates of points reaching the level for $F$.
+The resulting set is still separated. Maximality and summation
+over test levels give the estimate.
+
+[Means](PowerGap/Means.lean) handles averages in a Hilbert space.
+[Reweighted](PowerGap/Reweighted.lean) also controls the change
+of a normalized weighted mean under translation by a letter whose
+inverse is available. In particular the length allowance is linear
+in $j$ for fixed precision and dimension.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

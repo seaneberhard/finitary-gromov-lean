@@ -97,6 +97,23 @@ import all PowerGap.Budgets
 import all PowerGap.Strong
 import all PowerGap.Labels
 import all PowerGap.Fix
+import all PowerGap.Axis
+import all PowerGap.Spectrum
+import all PowerGap.Rigid
+import all PowerGap.Threshold
+import all PowerGap.Median
+import all PowerGap.Embedding
+import all PowerGap.LiftRigid
+import all PowerGap.LocalCut
+import all PowerGap.Weighted
+import all PowerGap.WeightedNet
+import all PowerGap.WeightedWords
+import all PowerGap.Averaging
+import all PowerGap.ShortLaw
+import all PowerGap.LawCost
+import all PowerGap.Means
+import all PowerGap.Tilt
+import all PowerGap.Reweighted
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -325,6 +342,34 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.select_data
 #check BGT.Gap.Power.Rotations.Weak.fix
 #print axioms BGT.Gap.Power.Rotations.Weak.fix
+#check BGT.Gap.Power.Rotations.Diagonal.functional
+#print axioms BGT.Gap.Power.Rotations.Diagonal.functional
+#check BGT.Gap.Power.Rotations.Rigid.cut
+#print axioms BGT.Gap.Power.Rotations.Rigid.cut
+#check BGT.Gap.Power.Rotations.window
+#print axioms BGT.Gap.Power.Rotations.window
+#check BGT.Gap.Power.Rotations.Rigid.median
+#print axioms BGT.Gap.Power.Rotations.Rigid.median
+#check BGT.Gap.Power.Rotations.Rigid.transfer
+#print axioms BGT.Gap.Power.Rotations.Rigid.transfer
+#check BGT.Gap.Power.Rotations.NoSplitAfter.median
+#print axioms BGT.Gap.Power.Rotations.NoSplitAfter.median
+#check BGT.Gap.Power.Rotations.Strong.stable
+#print axioms BGT.Gap.Power.Rotations.Strong.stable
+#check BGT.Gap.Power.Rotations.weighted_layers
+#print axioms BGT.Gap.Power.Rotations.weighted_layers
+#check BGT.Gap.Power.Rotations.Optimal.test
+#print axioms BGT.Gap.Power.Rotations.Optimal.test
+#check BGT.Gap.Power.Rotations.weighted_comparison
+#print axioms BGT.Gap.Power.Rotations.weighted_comparison
+#check BGT.Gap.Power.Rotations.short_law
+#print axioms BGT.Gap.Power.Rotations.short_law
+#check BGT.Gap.Power.Rotations.Law.Compares.fixed
+#print axioms BGT.Gap.Power.Rotations.Law.Compares.fixed
+#check BGT.Gap.Power.Rotations.TiltBound.mean_shift
+#print axioms BGT.Gap.Power.Rotations.TiltBound.mean_shift
+#check BGT.Gap.Power.Rotations.TiltBound.tilt_shift
+#print axioms BGT.Gap.Power.Rotations.TiltBound.tilt_shift
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -349,5 +394,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 113 then throwError "Only {checked} theorems were audited"
+  if checked < 127 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

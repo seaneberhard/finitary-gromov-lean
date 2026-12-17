@@ -686,6 +686,46 @@ at most $8t^{585000}$ on whose orthogonal complement $B$ has operator
 norm at most $1/2$. The same word has normalized real trace at least
 $t^{-150}$ and length at most $t^{20001}(q+1)$.
 
+### Comparing a biased family with one final net
+
+[AlmostFixedCount](PowerGap/AlmostFixedCount.lean) projects onto
+the subspace from the previous step. For conjugators separated by
+$r$, the projected differences retain at least $r/4$ if their
+conjugates lie within $\delta$ of a common conjugate and
+$8L\delta\le r$. Thus
+[CommutantCount](PowerGap/CommutantCount.lean) bounds the number
+per cell by $2^{8\ell t^{585000}}$ when
+$1+r/8\le 2^\ell r/8$.
+
+[NetPlateau](PowerGap/NetPlateau.lean) takes $t^{7200}$ steps with
+
+$$
+N_j=2^{5j+t^{6000}}(q+1),\qquad
+r_j=2^{-(2j+1)t^4},\qquad
+s_j=2^{-(2j+2)t^4}.
+$$
+
+The logarithms of cardinalities use base two. At some step the
+net size from length $N_j$ at resolution $r_j$ to length $32N_j$
+at resolution $r_{j+1}$ grows by a factor at most $2^{t^{592800}}$.
+Conjugating the biased word and taking an $s_j$-net costs at most
+that much again, by the cell estimate.
+
+[PlaneAverage](PowerGap/PlaneAverage.lean) transfers the trace
+to a weak input space of dimension at least $t^{299984}$.
+[PartOrbit](PowerGap/PartOrbit.lean) gives a family of words
+of length at most $8N_j$, separated by $s_j$, whose normalized
+compression traces are at least $t^{-150}/2$. A **single** finer
+net at length $32N_j$ has at most $2^{3t^{592800}}$ times as
+many elements as this family.
+
+[CountingBlock](PowerGap/CountingBlock.lean) packages the remaining
+problem. It retains the weak block, the lifts of its relative words
+and the comparison with the final net. Excluding these configurations
+for all sufficiently large $t$ suffices for the conditional growth
+exponent. The weak sphere estimate and the final count remain open
+in the formalization.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

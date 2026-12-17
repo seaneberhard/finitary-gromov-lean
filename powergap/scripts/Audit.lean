@@ -264,6 +264,21 @@ import all PowerGap.AdTrace
 import all PowerGap.AdMoment
 import all PowerGap.AdAverage
 import all PowerGap.SparseAd
+import all PowerGap.AverageMotion
+import all PowerGap.AlmostFixedCount
+import all PowerGap.RotationDistance
+import all PowerGap.RotationNets
+import all PowerGap.CommutantCount
+import all PowerGap.LengthScales
+import all PowerGap.NetScales
+import all PowerGap.CoverMargin
+import all PowerGap.NetPlateau
+import all PowerGap.LargeOrbit
+import all PowerGap.RestrictedTrace
+import all PowerGap.PlaneAverage
+import all PowerGap.MeanSelection
+import all PowerGap.PartOrbit
+import all PowerGap.CountingBlock
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -890,6 +905,50 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.BiasedWord.cut
 #check BGT.Gap.Power.Rotations.Sketch.Design.sparse
 #print axioms BGT.Gap.Power.Rotations.Sketch.Design.sparse
+#check BGT.Gap.Power.Rotations.Sketch.ad_motion
+#print axioms BGT.Gap.Power.Rotations.Sketch.ad_motion
+#check BGT.Gap.Power.Rotations.Sketch.project_separate
+#print axioms BGT.Gap.Power.Rotations.Sketch.project_separate
+#check BGT.Gap.Power.Rotations.Sketch.almost_fixed_count
+#print axioms BGT.Gap.Power.Rotations.Sketch.almost_fixed_count
+#check BGT.Gap.Power.Rotations.Sketch.turn_relative
+#print axioms BGT.Gap.Power.Rotations.Sketch.turn_relative
+#check BGT.Gap.Power.Rotations.Sketch.SparseAd.cell
+#print axioms BGT.Gap.Power.Rotations.Sketch.SparseAd.cell
+#check BGT.Gap.Power.Rotations.Sketch.SparseAd.orbit
+#print axioms BGT.Gap.Power.Rotations.Sketch.SparseAd.orbit
+#check BGT.Gap.Power.Rotations.Sketch.orbit_limit
+#print axioms BGT.Gap.Power.Rotations.Sketch.orbit_limit
+#check BGT.Gap.Power.Rotations.Sketch.resolution_floor
+#print axioms BGT.Gap.Power.Rotations.Sketch.resolution_floor
+#check BGT.Gap.Power.Rotations.Sketch.orbit_fit
+#print axioms BGT.Gap.Power.Rotations.Sketch.orbit_fit
+#check BGT.Gap.Power.Rotations.Sketch.width_margin
+#print axioms BGT.Gap.Power.Rotations.Sketch.width_margin
+#check BGT.Gap.Power.Rotations.Sketch.telescope_card
+#print axioms BGT.Gap.Power.Rotations.Sketch.telescope_card
+#check BGT.Gap.Power.Rotations.Sketch.Design.net_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.net_bound
+#check BGT.Gap.Power.Rotations.Sketch.Design.plateau
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.plateau
+#check BGT.Gap.Power.Rotations.Sketch.Design.large_orbit
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.large_orbit
+#check BGT.Gap.Power.Rotations.Sketch.scaled_part
+#print axioms BGT.Gap.Power.Rotations.Sketch.scaled_part
+#check BGT.Gap.Power.Rotations.Sketch.Design.part
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.part
+#check BGT.Gap.Power.Rotations.Sketch.many_means
+#print axioms BGT.Gap.Power.Rotations.Sketch.many_means
+#check BGT.Gap.Power.Rotations.Sketch.Design.many_parts
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.many_parts
+#check BGT.Gap.Power.Rotations.Sketch.Design.part_orbit
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.part_orbit
+#check BGT.Gap.Power.Rotations.Sketch.counting_block
+#print axioms BGT.Gap.Power.Rotations.Sketch.counting_block
+#check BGT.Gap.Power.Rotations.Sketch.from_counting
+#print axioms BGT.Gap.Power.Rotations.Sketch.from_counting
+#check BGT.Gap.Power.Rotations.Sketch.counting_obstruction
+#print axioms BGT.Gap.Power.Rotations.Sketch.counting_obstruction
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -914,5 +973,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 312 then throwError "Only {checked} theorems were audited"
+  if checked < 334 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

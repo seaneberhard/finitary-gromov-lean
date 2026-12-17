@@ -1,0 +1,77 @@
+/- Lean proofs for the group growth gap, 17 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.SampleCover
+
+/-! A large adjusted family cannot have a flat unit tensor with the stated tests and pairwise slices. The case of no remaining slots is included. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open TensorProduct Submodule
+
+set_option exponentiation.threshold 1200000
+
+variable {t i h d k : ℕ} {big : 600001 ≤ t} {L E : Type} [Finite L]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {r s : Finset L} {U : L → Rot E} {J K : E →L[ℝ] E}
+  {Y : E ⊗[ℝ] E}
+
+theorem recording_room (big : 600001 ≤ t) (dim : d ≤ t^300000) (rk : k ≤ t^296000) :
+    t^598000 + (18+3)*(k*d) < t^599985 := by
+  have p : 1 < t := by omega
+  have b : (18+3)*(k*d) ≤ t^597000 := by
+    refine (Nat.mul_le_mul (show 18+3 ≤ t by omega) (Nat.mul_le_mul rk dim)).trans ?_
+    rw [← pow_add,← pow_succ']
+    exact Nat.pow_le_pow_right (by omega) (by decide)
+  exact ((Nat.add_le_add_left b _).trans
+    (power_add (k := 599000) p (by decide) (by decide))).trans_lt
+      (Nat.pow_lt_pow_right p (by decide))
+
+theorem sample_cover (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
+    (cut : (defect Y).toLinearMap.IsSymmetric)
+    (small : ‖vec (defect Y)‖^2 ≤ power t 295000)
+    (near : ∀ x ∈ r, ∀ y ∈ r,
+      ‖(op (U x) - op (U y))*mat Y‖ ≤ (tower t 4)⁻¹) :
+    2^(t^598000) * price r U ((weak big).ρ 0) < 2^(t^599985) := by
+  obtain ⟨P,size,e⟩ := discarded big cut small
+  have p : price r U ((weak big).ρ 0) ≤ 2^((18+3)*(finrank ℝ P*finrank ℝ E)) := by
+    obtain ⟨f,b,c⟩ := realization r (fun x => columns P (U x)) ((2:ℝ)^18)⁻¹
+    refine cells.bound ⟨f,b.trans (columns_cost P r U 18),fun x hx y hy ne same => ?_⟩
+    exact recovered big dim e (c _ hx _ hy ne same) (near _ hx _ hy)
+  refine (Nat.mul_le_mul_left _ p).trans_lt ?_
+  rw [← pow_add]
+  exact Nat.pow_lt_pow_right (by decide) (recording_room big dim size)
+
+variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
+  [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
+
+theorem no_sample (a : Ready big i h s U J K)
+    (ord : Fintype.card I ≤ t^18000) (norm : ∑ x, ‖v x‖^2 = 1)
+    (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
+    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 54900))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 54900))
+    (pairs : ∀ j : I,
+      moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
+        (scalarTrack t i h*tower t 54900))
+    (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
+    False := by
+  have tp : 0 < t := by omega
+  have : Nonempty D := Fintype.card_pos_iff.mp
+    (((by positivity : 0 < t^299991).trans_le a.rank).trans_eq
+      (Module.finrank_eq_card_basis b.toBasis))
+  obtain ⟨u,near⟩ := sample_from_pairs a b ord norm.le flat pairs harm
+  obtain ⟨r,_,_,keep,m⟩ := probe_cell a b ord norm.le test u
+  have small := sampled_fit a norm flat fixed near
+  exact (a.size.trans keep).not_gt
+    (sample_cover big a.dim (defect_symm _ _) small m)
+
+end Sketch
+end BGT.Gap.Power.Rotations

@@ -53,6 +53,8 @@ apply to these blocks. The [scalar selection theorem](NOTES.md#scalar-blocks)
 controls almost commuting matrices after at most two restrictions.
 The [adjusted obstruction](NOTES.md#the-adjusted-obstruction) retains both
 packing bounds and gives a [two-slot covariance estimate](PowerGap/FlatPair.lean).
+[Sign sampling](NOTES.md#sampling-a-tensor-with-signs) now gives a
+[displacement estimate for flat harmonic tensors](PowerGap/FlatHarmonic.lean).
 The unconditional range is unchanged.
 
 [Source credits and additional results](NOTES.md) include a separate

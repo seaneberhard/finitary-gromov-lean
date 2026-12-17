@@ -379,8 +379,43 @@ for $k=1$. The other terms need only the total mass bound.
 from the preceding tensor estimate, for every choice of the second
 slot. The coefficient space for the remaining slots may depend on that
 choice. Taking $j\le t^{18000}$ and $m=t^{258000}$ gives squared error
-at most $t^{-305999}$. This step controls the sampling error. To rule
-out the adjusted obstruction one still needs further growth estimates.
+at most $t^{-305999}$. The proof below uses this error after scaling the sample by $d$.
+
+### Excluding a flat harmonic tensor
+
+[FlatHarmonic](PowerGap/FlatHarmonic.lean) proves `Sketch.no_flat`.
+Take a family satisfying the adjusted obstruction in dimension $d$.
+Let $T$ be a unit real tensor with a distinguished slot and
+$j\le t^{18000}$ other slots. Suppose its row covariance $R$ in the
+distinguished slot satisfies $d\|R\|\le10$. Suppose also that
+contracting that slot and any one other slot against any member of
+the scalar list gives zero. Then there is a relative letter $U$ with
+
+$$
+2\|T-U^{\otimes(j+1)}T\|>a\,2^{t^{54900}}.
+$$
+
+Here $a$ is the tracking error as above. The harmonicity assumption
+uses only pairs involving the distinguished slot.
+[SliceAction](PowerGap/SliceAction.lean) checks that all the regroupings
+used to test pairs give the same displacement norm. The statement
+also handles $j=0$.
+
+The proof uses the sample $Y$ above. [ProbeCell](PowerGap/ProbeCell.lean)
+records the images of the signed rows divided by $d$ to diameter
+$2^{-t^{21000}}$. This costs at most $t^{598000}$ bits. On a retained
+cell any two letters $V,W$ satisfy $\|(V-W)Y\|\le 2^{-t^4}$ if the
+displacement test fails for every relative letter.
+[TraceCost](PowerGap/TraceCost.lean) uses the median cut and trace
+normalization to show $\|I-dY\|_{\mathrm{HS}}^2\le t^{295000}$.
+[SampleDrop](PowerGap/SampleDrop.lean) cuts this error at $1/100000$,
+leaving at most $t^{296000}$ exceptional columns. Recording just these
+columns at diameter $2^{-18}$ also fits inside the initial budget.
+[NoSample](PowerGap/NoSample.lean) gives the resulting contradiction
+to the lower bound for the price.
+
+This excludes one type of tensor inside an adjusted block. Further
+arguments are required to exclude the block itself.
 
 ## Relative growth and the cost of ascent
 

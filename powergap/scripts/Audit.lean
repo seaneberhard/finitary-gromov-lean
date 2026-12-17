@@ -279,6 +279,20 @@ import all PowerGap.PlaneAverage
 import all PowerGap.MeanSelection
 import all PowerGap.PartOrbit
 import all PowerGap.CountingBlock
+import all PowerGap.TestMargins
+import all PowerGap.ResidualTest
+import all PowerGap.SuccessiveTests
+import all PowerGap.AdaptiveCount
+import all PowerGap.BasisAverage
+import all PowerGap.DirectionalTest
+import all PowerGap.LiftTest
+import all PowerGap.WeakObstruction
+import all PowerGap.WeakScale
+import all PowerGap.WeakLength
+import all PowerGap.WeakLaw
+import all PowerGap.GaussianPeak
+import all PowerGap.PeakCount
+import all PowerGap.GaussianReach
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -949,6 +963,56 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.from_counting
 #check BGT.Gap.Power.Rotations.Sketch.counting_obstruction
 #print axioms BGT.Gap.Power.Rotations.Sketch.counting_obstruction
+#check BGT.Gap.Power.Rotations.Sketch.tests_gain
+#print axioms BGT.Gap.Power.Rotations.Sketch.tests_gain
+#check BGT.Gap.Power.Rotations.Sketch.tests_length
+#print axioms BGT.Gap.Power.Rotations.Sketch.tests_length
+#check BGT.Gap.Power.Rotations.Sketch.survives
+#print axioms BGT.Gap.Power.Rotations.Sketch.survives
+#check BGT.Gap.Power.Rotations.Sketch.Surviving.advance
+#print axioms BGT.Gap.Power.Rotations.Sketch.Surviving.advance
+#check BGT.Gap.Power.Rotations.Sketch.PartOrbit.run
+#print axioms BGT.Gap.Power.Rotations.Sketch.PartOrbit.run
+#check BGT.Gap.Power.Rotations.Sketch.PartOrbit.no_tests
+#print axioms BGT.Gap.Power.Rotations.Sketch.PartOrbit.no_tests
+#check BGT.Gap.Power.Rotations.Sketch.basis_success
+#print axioms BGT.Gap.Power.Rotations.Sketch.basis_success
+#check BGT.Gap.Power.Rotations.Sketch.pass_axis
+#print axioms BGT.Gap.Power.Rotations.Sketch.pass_axis
+#check BGT.Gap.Power.Rotations.Sketch.Counting.one_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.Counting.one_test
+#check BGT.Gap.Power.Rotations.Sketch.Counting.tests
+#print axioms BGT.Gap.Power.Rotations.Sketch.Counting.tests
+#check BGT.Gap.Power.Rotations.Sketch.weak_obstruction
+#print axioms BGT.Gap.Power.Rotations.Sketch.weak_obstruction
+#check BGT.Gap.Power.Rotations.Sketch.from_weak
+#print axioms BGT.Gap.Power.Rotations.Sketch.from_weak
+#check BGT.Gap.Power.Rotations.Sketch.weak_necessary
+#print axioms BGT.Gap.Power.Rotations.Sketch.weak_necessary
+#check BGT.Gap.Power.Rotations.Sketch.slack_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.slack_bound
+#check BGT.Gap.Power.Rotations.Sketch.weak_box
+#print axioms BGT.Gap.Power.Rotations.Sketch.weak_box
+#check BGT.Gap.Power.Rotations.Sketch.weak_fee
+#print axioms BGT.Gap.Power.Rotations.Sketch.weak_fee
+#check BGT.Gap.Power.Rotations.Sketch.weak_allowed
+#print axioms BGT.Gap.Power.Rotations.Sketch.weak_allowed
+#check BGT.Gap.Power.Rotations.Sketch.WeakFamily.make_law
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakFamily.make_law
+#check BGT.Gap.Power.Rotations.Sketch.WeakLaw.words
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.words
+#check BGT.Gap.Power.Rotations.Sketch.gauss_exp
+#print axioms BGT.Gap.Power.Rotations.Sketch.gauss_exp
+#check BGT.Gap.Power.Rotations.Sketch.height_grows
+#print axioms BGT.Gap.Power.Rotations.Sketch.height_grows
+#check BGT.Gap.Power.Rotations.Sketch.peakList_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.peakList_mean
+#check BGT.Gap.Power.Rotations.Sketch.peakList_count
+#print axioms BGT.Gap.Power.Rotations.Sketch.peakList_count
+#check BGT.Gap.Power.Rotations.Sketch.choose_cheap
+#print axioms BGT.Gap.Power.Rotations.Sketch.choose_cheap
+#check BGT.Gap.Power.Rotations.Sketch.GaussianReach.disperses
+#print axioms BGT.Gap.Power.Rotations.Sketch.GaussianReach.disperses
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -973,5 +1037,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 334 then throwError "Only {checked} theorems were audited"
+  if checked < 359 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

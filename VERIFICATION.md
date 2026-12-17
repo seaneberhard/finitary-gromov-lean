@@ -2,27 +2,27 @@
 
 ## Release candidate for 0 < α ≤ 2
 
-[Commit 574f728a98528b2d7f6a61d8f17e0aef43e006e2](https://github.com/seaneberhard/finitary-gromov-lean/commit/574f728a98528b2d7f6a61d8f17e0aef43e006e2)
+[Commit bbad0e2db37477318468c2abc2f36f2d26261259](https://github.com/seaneberhard/finitary-gromov-lean/commit/bbad0e2db37477318468c2abc2f36f2d26261259)
 passed both projects' regular checks on 17 December 2026. A fresh kernel
 replay of PowerGap including its imports also passed. This is a tested
 source revision. A release tag and an archival DOI are separate steps.
 
-[The range certificate](https://github.com/seaneberhard/finitary-gromov-lean/blob/574f728a98528b2d7f6a61d8f17e0aef43e006e2/powergap/PowerGap/Main.lean) proves, with the same coefficient for every real $0<\alpha\le2$,
-the [three statements](https://github.com/seaneberhard/finitary-gromov-lean/blob/574f728a98528b2d7f6a61d8f17e0aef43e006e2/powergap/PowerGap/Certificate.lean) about a common short series, arbitrary groups outside
+[The range certificate](https://github.com/seaneberhard/finitary-gromov-lean/blob/bbad0e2db37477318468c2abc2f36f2d26261259/powergap/PowerGap/Main.lean) proves, with the same coefficient for every real $0<\alpha\le2$,
+the [three statements](https://github.com/seaneberhard/finitary-gromov-lean/blob/bbad0e2db37477318468c2abc2f36f2d26261259/powergap/PowerGap/Certificate.lean) about a common short series, arbitrary groups outside
 virtual nilpotence, and nonabelian finite simple groups through their
 diameter. The series has witnesses at $R^{1/10}$ under the hypothesis
 $\log |B_A(R)|\le10^{-34}(\log R)^\alpha$. The diameter inequality at
 the endpoint is $\log\mathrm{diam}(G,A)\le 10^{17}\sqrt{\log|G|}$.
 
-The [transfer theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/574f728a98528b2d7f6a61d8f17e0aef43e006e2/powergap/PowerGap/Upgrade.lean) uses an explicit
-[matrix packing premise](https://github.com/seaneberhard/finitary-gromov-lean/blob/574f728a98528b2d7f6a61d8f17e0aef43e006e2/powergap/PowerGap/Matrices.lean).
+The [transfer theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/bbad0e2db37477318468c2abc2f36f2d26261259/powergap/PowerGap/Upgrade.lean) uses an explicit
+[matrix packing premise](https://github.com/seaneberhard/finitary-gromov-lean/blob/bbad0e2db37477318468c2abc2f36f2d26261259/powergap/PowerGap/Matrices.lean).
 The cubic and quartic implications still require this premise.
 The unconditional proof uses elementary packing at the quadratic endpoint.
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 2,884 theorems across 263 modules, fresh kernel replay |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 3,040 theorems across 278 modules, fresh kernel replay |
 
 The Vtlean build includes existing deprecation and linter warnings.
 PowerGap's audit checks all theorem declarations in the local proof
@@ -37,12 +37,12 @@ The first run needs the pinned dependencies and sufficient space for
 both toolchains and both Mathlib builds.
 
 ```sh
-git switch --detach 574f728a98528b2d7f6a61d8f17e0aef43e006e2
+git switch --detach bbad0e2db37477318468c2abc2f36f2d26261259
 git rev-parse 'HEAD^{tree}'
 bash scripts/check-release.sh --fresh
 ```
 
-The expected Git tree is `8dd6ad161c30e8fabe532e80952f250d1548f51f`.
+The expected Git tree is `7871737b9be5537ee2c0ddbb96e9beda3518a387`.
 The SHA-256 digests of the two lock files are
 
 ```text

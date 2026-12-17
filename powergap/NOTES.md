@@ -723,8 +723,59 @@ many elements as this family.
 problem. It retains the weak block, the lifts of its relative words
 and the comparison with the final net. Excluding these configurations
 for all sufficiently large $t$ suffices for the conditional growth
-exponent. The weak sphere estimate and the final count remain open
-in the formalization.
+exponent.
+
+### Testing one input at a time
+
+[WeakObstruction](PowerGap/WeakObstruction.lean) reduces the remaining
+task to a cap estimate on a single weak space. Write $b=t^{-150}$,
+$T=t^{294000}$ and $G=2^{t^{299000}}$. After fixing at most $T$
+previous inputs, the current weak family still has covering number
+at least $2^{t^{599968}}$. Its no-splitting condition allows a further
+restriction costing at most $t^{594000}$ bits.
+
+The open estimate is
+[BasisDisperses](PowerGap/DirectionalTest.lean). For some orthonormal
+basis and all but a $b/16$ fraction of its vectors $x$, any finite
+list of vectors $z_i$ of norm at most one admits a word $U$ of
+allowed length such that
+
+$$
+\langle Ux,z_i\rangle\ge b/8
+$$
+
+holds for at most a $G^{-2}$ fraction of the list. The word may
+depend on both the input and the list.
+
+[BasisAverage](PowerGap/BasisAverage.lean) uses only first moments
+to choose a good input retaining at least $1/G$ of the currently
+surviving family. [LiftTest](PowerGap/LiftTest.lean) converts the
+cap estimate into a test on the original space. The centers that
+pass lose a factor of at least $G^2$. The tests can depend on all
+previous choices. [AdaptiveCount](PowerGap/AdaptiveCount.lean)
+keeps every center that could cover a surviving product after
+any future correction within the remaining motion budget. When
+there are no corrections left, separation forces an injection
+into the surviving centers, contradicting
+
+$$
+G^T=2^{t^{593000}}>2^{3t^{592800}}.
+$$
+
+[WeakLaw](PowerGap/WeakLaw.lean) constructs a finite distribution
+supported on words of allowed length. Its near-invariance estimate
+has an explicit additive error small enough for exponential
+reweighting.
+
+[GaussianReach](PowerGap/GaussianReach.lean) proves a sufficient
+condition for the cap estimate. For a standard real Gaussian $g$,
+it suffices to reach within $b/16$ of some multiple $a g$ with
+$|a|\, t^{149600}<b/16$ outside an exceptional set controlled
+by a nonnegative function of mean at most $1/4$. Both signs are
+allowed. [GaussianPeak](PowerGap/GaussianPeak.lean) and
+[PeakCount](PowerGap/PeakCount.lean) give the exact Gaussian
+calculation and the finite list count. Proving that such words
+exist is still necessary for this route to the conditional exponent.
 
 ## Relative growth and the cost of ascent
 

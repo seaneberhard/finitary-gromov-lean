@@ -277,3 +277,17 @@ public import PowerGap.PlaneAverage
 public import PowerGap.MeanSelection
 public import PowerGap.PartOrbit
 public import PowerGap.CountingBlock
+public import PowerGap.TestMargins
+public import PowerGap.ResidualTest
+public import PowerGap.SuccessiveTests
+public import PowerGap.AdaptiveCount
+public import PowerGap.BasisAverage
+public import PowerGap.DirectionalTest
+public import PowerGap.LiftTest
+public import PowerGap.WeakObstruction
+public import PowerGap.WeakScale
+public import PowerGap.WeakLength
+public import PowerGap.WeakLaw
+public import PowerGap.GaussianPeak
+public import PowerGap.PeakCount
+public import PowerGap.GaussianReach

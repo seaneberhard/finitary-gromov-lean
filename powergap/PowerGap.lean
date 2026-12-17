@@ -193,3 +193,14 @@ public import PowerGap.SlotTest
 public import PowerGap.PairAssembly
 public import PowerGap.PairSpace
 public import PowerGap.PairResolution
+public import PowerGap.RegroupSlot
+public import PowerGap.SlotProjection
+public import PowerGap.PairMove
+public import PowerGap.MomentBudget
+public import PowerGap.PartialMotion
+public import PowerGap.ProductMean
+public import PowerGap.DesignCost
+public import PowerGap.MomentLaw
+public import PowerGap.SymLaw
+public import PowerGap.Design
+public import PowerGap.DesignBlock

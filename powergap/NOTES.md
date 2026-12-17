@@ -494,6 +494,38 @@ harmonic obstruction to bound the residual norm by $2/3$.
 $2t^{27000}$ times, with a separate bound for the accumulated
 displacement. It uses the same $Q$ throughout.
 
+### Simultaneous moment comparison
+
+[Design](PowerGap/Design.lean) constructs a probability law $\nu$
+on words in the relative letters of the adjusted block. Its inverse
+has the same distribution. There is a single exceptional subspace $Q$
+of dimension at most $t^{150000}$. Let $V$ be any rotation commuting
+with the scalar list and fixing $Q$ pointwise. For every product
+$f$ of at most $t^{18000}$ real matrix coefficients between vectors
+in the unit ball, the same law satisfies
+
+$$
+\left|\mathbb E_{X\sim\nu} f(X)-\mathbb E_{X\sim\nu} f(VX)\right|
+ \le 2^{-t^{26000}}.
+$$
+
+The words have length at most $2q$, where $q\le 2^{t^{212000}}$
+and $qa\le 2^{-t^{52000}}$. The control of the product $qa$
+matters when comparing the adjusted words with the original ones.
+
+[SlotProjection](PowerGap/SlotProjection.lean) telescopes the
+projections in different slots. [PartialMotion](PowerGap/PartialMotion.lean)
+uses this and the reduction by two slots in an induction on tensor order.
+The input displacement allowance is $a\,2^{t^{54000}}$.
+[MomentLaw](PowerGap/MomentLaw.lean) applies the result to the finite
+average from [LawCost](PowerGap/LawCost.lean).
+[SymLaw](PowerGap/SymLaw.lean) makes it reversible by taking the
+product of a sample and the inverse of an independent sample.
+
+[DesignBlock](PowerGap/DesignBlock.lean) proves that failure of the
+proposed gain forces blocks with these estimates for arbitrarily
+large $t$. Ruling them out remains open in the certificate.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

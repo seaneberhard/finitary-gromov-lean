@@ -26,9 +26,9 @@ structure Compression (S : Finset G) (L k : ℕ) where
   ne : S.Nonempty
   W : Window (Law.uniform S ne) ↥(S^(16*L^5020)) (L^5020)
   F : Wave.Source W L (((L:ℝ)^5000)⁻¹)
-  Z : Slice (F.orbit W.pos le_rfl) (2*k+4) (((L:ℝ)^200)⁻¹)
+  Z : Slice (F.orbit W.pos le_rfl) (2*k+4) (((L:ℝ)^1600)⁻¹)
   rank : Z.Q.rank ≤ 2*k+4
-  keep : ∀ s ∈ S, len ((1-Z.Q) *ᵥ W.jump F.v s) ≤ ((L:ℝ)^3)⁻¹
+  keep : ∀ s ∈ S, len ((1-Z.Q) *ᵥ W.jump F.v s) ≤ ((L:ℝ)^24)⁻¹
 
 /-- A one-ball criterion for a low-rank approximation retaining the
 displacement of every generator. No finiteness assumption on the group. -/
@@ -61,7 +61,7 @@ theorem jump_word {n : ℕ} (hn : n ≤ 4*L^5020) {x : G} (hx : x ∈ S^n) :
 theorem leak_word {n : ℕ} (hn : n ≤ L^5020) {x : G} (hx : x ∈ S^n)
     {v : ↥(S^(16*L^5020)) → ℝ} (fix : M.Z.Fixed v) :
     len (M.O.U x *ᵥ v - M.Z.Q *ᵥ M.O.U x *ᵥ v) ≤
-      n * ((L:ℝ)^200)⁻¹ * len v := M.Z.leak hn hx fix
+      n * ((L:ℝ)^1600)⁻¹ * len v := M.Z.leak hn hx fix
 
 end Compression
 

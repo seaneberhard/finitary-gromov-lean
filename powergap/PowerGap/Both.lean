@@ -84,20 +84,4 @@ theorem simple_square [IsSimpleGroup G] (A : Finset G)
     exact log_pos ((by norm_num : (1:ℝ) < 2).trans_le (ball_two top le_rfl))
   exact (common_square big).through_diameter A top na lt endpt
 
-theorem simple_diameter [Finite G] [IsSimpleGroup G] (A : Finset G)
-    (top : Subgroup.closure (A:Set G) = ⊤) (na : ¬ IsMulCommutative G) :
-    log ((SimpleGraph.mulCayley (A:Set G)).diam:ℝ) ≤
-      10^112 * √(log (Nat.card G:ℝ)) := by
-  let D := (SimpleGraph.mulCayley (A:Set G)).diam
-  have m := log_natCast_nonneg (Nat.card G)
-  by_cases z : D = 0
-  · change log (D:ℝ) ≤ _
-    rw [z,Nat.cast_zero,log_zero]
-    positivity
-  have pos : 1 ≤ (D:ℝ) := Nat.one_le_cast.mpr (Nat.pos_of_ne_zero z)
-  have e := (simple_square A top na pos le_rfl).le.trans (ball_le_order A D)
-  apply le_of_sq_le_sq _ (by positivity)
-  rw [mul_pow,Real.sq_sqrt m]
-  linarith only [e,m]
-
 end BGT.Gap.Power

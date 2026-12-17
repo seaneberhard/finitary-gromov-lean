@@ -2,27 +2,48 @@
 
 [Main.lean](PowerGap/Main.lean) proves `certified_two` and
 `certified_range`. The largest certified logarithmic exponent is
-$\alpha=2$. For each $0<\alpha\le2$ the theorem supplies the same
-$10^{-223}$ coefficient for the short series and both growth estimates.
-All declarations here are in `BGT.Gap.Power`.
+$\alpha=2$. For each $0<\alpha\le2$ the coefficient $10^{-34}$
+works for the common short series and both growth conclusions.
+The namespace is `BGT.Gap.Power`.
 
-## Proof map
+## Reading the proof
 
-| File | Main declarations | Purpose |
+| Part | Files | Main result |
 | --- | --- | --- |
-| [Main](PowerGap/Main.lean) | `Certificate`, `certified_range`, `Certificate.diameter` | Uniform statements and the diameter implication for any certified exponent |
-| [Witness](PowerGap/Witness.lean) | `SeriesAt`, `StepAt`, `SeriesAt.simple` | A series from the trivial subgroup and its collapse in a simple group |
-| [Common](PowerGap/Common.lean) | `Common.series`, `Common.virtual` | Transport to any universe and the general ascent |
-| [LogSquare](PowerGap/LogSquare.lean) | `common_square`, `short_series_squared` | Apply the discrete chain theorem at the shorter radius |
-| [Ascent](PowerGap/Ascent.lean) | `ascent_binary` | Ascend a short series using the radius budget for cyclic extensions |
-| [Metric](PowerGap/Metric.lean) | `walk_of_ball`, `diam_of_cover` | Relate the symmetrized word balls to the undirected Cayley graph |
-| [Both](PowerGap/Both.lean) | `group_square`, `simple_square`, `simple_diameter` | The two growth conclusions at the endpoint and the explicit diameter bound |
+| Formulation | [Certificate](PowerGap/Certificate.lean), [Witness](PowerGap/Witness.lean) | The certificate includes both groups of examples and a short series in any group. |
+| Analysis on one ball | [Model](PowerGap/Model.lean), [details](NOTES.md#low-rank-approximation-from-a-single-ball) | A projection of rank at most $2k+4$ retains all generator displacements. |
+| Restart | [Lost](PowerGap/Lost.lean), [Reentry](PowerGap/Reentry.lean), [LayersCost](PowerGap/LayersCost.lean), [Angles](PowerGap/Angles.lean) | A generating set obtained by taking commutators admits a full ball in the old short ball. |
+| Least counterexample | [Trial](PowerGap/Trial.lean), [TwoSides](PowerGap/TwoSides.lean), [Discrete](PowerGap/Discrete.lean), [Obstruction](PowerGap/Obstruction.lean) | Short words near the identity in the compressed action would permit descent on both the kernel and the quotient. |
+| Operators | [Local](PowerGap/Local.lean), [Matrices](PowerGap/Matrices.lean) | The compressed words give separated contractions. The operator norm covering estimate costs at most $16(2k+4)^2$ bits. |
+| Induction | [StepSize](PowerGap/StepSize.lean), [Iteration](PowerGap/Iteration.lean) | The one-scale bound gives a complete proof for $K=10000$. |
+| Real radii | [Slots](PowerGap/Slots.lean), [Exchange](PowerGap/Exchange.lean), [Upgrade](PowerGap/Upgrade.lean) | The discrete conclusions imply a certificate for every eligible real exponent. |
+| Deductions | [Common](PowerGap/Common.lean), [Ascent](PowerGap/Ascent.lean), [Metric](PowerGap/Metric.lean), [Both](PowerGap/Both.lean) | Ascent gives virtual nilpotence. Collapse of the series in a simple group gives growth through the diameter. |
 
-The short-series step uses `Squared.Small.series` from
-[Gupta's SquareRun.lean](https://github.com/agupta/math/blob/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean/GrowthGap/SquareRun.lean).
-For work on the exponent, [Model](PowerGap/Model.lean) proves a
-[low-rank approximation from one ball](NOTES.md#low-rank-approximation-from-a-single-ball).
-[Notes and source credits](NOTES.md) give details and related results.
+## Where the exponent enters
+
+In [Iteration](PowerGap/Iteration.lean) put $q=10000$, $m_i=M q^i$,
+$L_i=2^{m_i}$ and $k_i=K^i$. At each level the hypothesis
+$|S^{2L_i^{5021}}|< L_i^{k_i}$ gives a short chain with witnesses
+in $S^{2L_i^{5020}}$, provided the matrix estimate holds at the
+preceding levels. See [the exact matrix statement](NOTES.md#matrix-packing-and-the-inductive-step).
+
+[Upgrade](PowerGap/Upgrade.lean) gives the exponent and coefficient
+for $1\le\alpha\le4$, $q^\alpha\le qK$, $1\le K\le q^3$, $M\ge100$.
+The coefficient is
+
+$$
+c=\frac{M}{100(10^{10}M)^\alpha}.
+$$
+
+The unconditional choice $K=q$, $M=10^{12}$ yields $\alpha=2$ and
+$c=10^{-34}$. Downward closure also handles $0<\alpha<1$.
+For higher exponents `cubic_of_packing` and `quartic_of_packing`
+are **conditional implications**. They require `MatrixBound` with
+$K=q^2$ and $K=q^3$ respectively. The corresponding matrix bounds
+remain open in this development.
+
+[Source credits and additional results](NOTES.md) include a separate
+proof using the growth theorem in Gupta's library.
 
 ## Reproduction
 

@@ -1,40 +1,39 @@
 # Additional results and source credits
 
 The main logarithmic growth theorems and the checked exponent range
-are in [Main.lean](PowerGap/Main.lean). The results below record related
-estimates with their own hypotheses. They are checked by the same audit.
+are in [Main.lean](PowerGap/Main.lean). The proofs below are covered by the same audit. The matrix question
+is stated with the full set of hypotheses needed for the conditional reductions.
 
 ## Low-rank approximation from a single ball
 
-[Model.lean](PowerGap/Model.lean) proves `compression` as a separate
-step in studying larger exponents. The certified range in
-[Main.lean](PowerGap/Main.lean) is unchanged.
+[Model.lean](PowerGap/Model.lean) proves `compression` for the proof in
+[Main.lean](PowerGap/Main.lean).
 
 Let $S$ be finite, symmetric, contain $1$, and satisfy $|S|\le L$. Write
 $L=2^m\ge64$ and $T=L^{5020}$. For an integer $k\ge1$ suppose that
 
-$
+$$
 8(k+1)m\le L,\qquad 2k+4\le L,\qquad |S^{16T}|<L^k,
 \qquad S^{2T+1}\ne S^{2T}.
-$
+$$
 
 There is a finite permutation window on $S^{16T}$ and a vector $v$
 supported in $S^T$. Write $U_g$ for the translation in this window
 and $b(g)=U_gv-v$. For uniform $s\in S$,
 
-$
+$$
 \mathbb E_s\|b(s)\|^2=1,\qquad
 \|\mathbb E_s b(s)\|\le L^{-5000},\qquad
 \max_{s\in S}\|b(s)\|\le L.
-$
+$$
 
 There is an orthogonal projection $Q$ of rank at most $2k+4$ with
 the following bounds for every $s\in S$.
 
-$
-\|U_sQ-QU_s\|_{\rm op}\le L^{-200},\qquad
-\|(I-Q)b(s)\|\le L^{-3}.
-$
+$$
+\|U_sQ-QU_s\|_{\rm op}\le L^{-1600},\qquad
+\|(I-Q)b(s)\|\le L^{-24}.
+$$
 
 The permutations implement actual left multiplication where the
 window definition requires it. They can be arbitrary on the rest
@@ -56,6 +55,54 @@ The support and normalization arguments adapt the finite-window
 calculations in `GrowthGap.WalkEscape` and `GrowthGap.WalkHarmonic`.
 The new trace estimate also controls the omitted energy. This is
 important when restarting the argument on another generating set.
+
+## Matrix packing and the inductive step
+
+Write $J=L_i$, $L=L_{i+1}=J^{10000}$ and $k=k_{i+1}$ as in the
+[proof guide](README.md#where-the-exponent-enters).
+The proposition `MatrixBound M K` requires the following inequality for
+every $i\ge0$. Take a real Hilbert space of dimension at most $2k+4$ and
+finite sets $I\in A\subseteq B$ of endomorphisms, where $I$ denotes the
+identity. Assume that
+
+- $|B|<L^k$,
+- every $b\in B$ satisfies $(1-L^{-1599})\|v\|\le\|bv\|\le\|v\|$
+  for every vector $v$,
+- distinct elements of $B$ have operator distance greater than $1/1000$,
+- each product of $J$ elements of $A$ is within operator distance
+  $L^{-1599}$ of some element of $B$.
+
+The required conclusion is $|A|<J^{k_i}$.
+[ProductCover and OperatorPacking](PowerGap/Matrices.lean) give the
+complete definitions. The one-scale bound follows from the dimension
+of the endomorphism space and the disjoint-ball lemma
+`BGT.Walks.norm_packing` in Gupta’s `GrowthGap.RotationPacking`.
+It proves the matrix claim for $K=10000$ and $M\ge10^{12}$.
+A larger exponent requires an improvement in how the long products
+are counted.
+
+### Accounting for the radius
+
+The counterexample argument minimizes the cardinality of
+$S^{D(w)}$ under the constraint $|S^{D(w)}|<2^w$ with
+$D(w)=L^{5021}+wL$ and $w\le k\log_2 L$. At each step the target
+witness radius is $2L^{5020}$. If a nonidentity element of length
+at most $L$ is killed in a quotient, the quotient ball of radius
+$D(w-1)$ has at most half the volume. On the kernel side, after the
+conjugate and commutator steps, the new alphabet $Y$ satisfies
+
+$$
+Y^{2L^{5021}}\subseteq S^{2L^{5020}}.
+$$
+
+The latter ball is strictly smaller in a counterexample. The two
+inductions use these separate strict decreases. They do not multiply
+volumes of overlapping layers. [TwoSides](PowerGap/TwoSides.lean)
+and [Discrete](PowerGap/Discrete.lean) implement the argument.
+The construction uses Gupta’s `GrowthGap.ShortTower` and
+`GrowthGap.ShortNormal`. The angular estimates adapt
+`GrowthGap.SquareKernel`. The passage to operators uses
+`GrowthGap.RotationPower`.
 
 ## Relative growth and the cost of ascent
 

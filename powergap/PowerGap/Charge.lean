@@ -64,15 +64,15 @@ theorem charge_exp {L : ℕ} (e : L = 2^m) (cost : 8*(k+1)*m ≤ L)
   exact_mod_cast cost
 
 theorem charge_low (big : 64 ≤ x) :
-    x^(8*(k+1)) < ((2*(x^4000)⁻¹)^(k+1))⁻¹ := by
+    x^(8*(k+1)) < ((2*(x^500)⁻¹)^(k+1))⁻¹ := by
   have p : 0 < x := by linarith
   have o : 1 ≤ x := by linarith
   rw [pow_mul,← inv_pow]
   apply pow_lt_pow_left₀ _ (by positivity) (Nat.succ_ne_zero _)
   field_simp
-  exact (by linarith : 2 < x).trans_le (le_self_pow₀ o (by decide : 3992 ≠ 0))
+  exact (by linarith : 2 < x).trans_le (le_self_pow₀ o (by decide : 492 ≠ 0))
 
-theorem size_fit (big : 64 ≤ x) : 2 + (3*x)^2 ≤ x^4 ∧ x^4*(x^4000)⁻¹ ≤ 1 := by
+theorem size_fit (big : 64 ≤ x) : 2 + (3*x)^2 ≤ x^4 ∧ x^4*(x^500)⁻¹ ≤ 1 := by
   have p : 0 < x := by linarith
   have o : 1 ≤ x := by linarith
   constructor
@@ -82,11 +82,11 @@ theorem size_fit (big : 64 ≤ x) : 2 + (3*x)^2 ≤ x^4 ∧ x^4*(x^4000)⁻¹ �
   exact pow_le_pow_right₀ o (by decide)
 
 theorem signal_cost (big : 64 ≤ x) :
-    2*(4*x*x)*(2*x^512)*(4*x*(x^5000)⁻¹) ≤ (x^18)⁻¹ * (x^4000)⁻¹ := by
+    2*(4*x*x)*(2*(x^8)^512)*(4*x*(x^5000)⁻¹) ≤ ((x^8)^18)⁻¹ * (x^500)⁻¹ := by
   have p : 0 < x := by linarith
   have o : 1 ≤ x := by linarith
   field_simp
   norm_num
-  exact big.trans (le_self_pow₀ o (by decide : 467 ≠ 0))
+  exact big.trans (le_self_pow₀ o (by decide : 257 ≠ 0))
 
 end BGT.Gap.Power.Test

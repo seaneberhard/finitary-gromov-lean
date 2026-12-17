@@ -2,7 +2,7 @@
 
 **The strongest common exponent certified here is $\alpha=2$.**
 The [Lean certificate](powergap/PowerGap/Main.lean) covers the full range
-$0<\alpha\le2$ with the same absolute constant $c=10^{-223}$.
+$0<\alpha\le2$ with the same absolute constant $c=10^{-34}$.
 
 Let $A$ be any finite generating set of $G$. Let $B_A(R)$ be the set of elements
 represented by words of length at most $\lfloor R\rfloor$ in $A\cup A^{-1}$. All
@@ -21,7 +21,7 @@ The finite simple group result includes the diameter itself. At
 $\alpha=2$ it yields
 
 $$
-\log\operatorname{diam}(G,A)\le 10^{112}\sqrt{\log |G|}.
+\log\operatorname{diam}(G,A)\le 10^{17}\sqrt{\log |G|}.
 $$
 
 The diameter is that of the undirected Cayley graph in Mathlib.
@@ -36,12 +36,19 @@ least one of the following conditions.
 - $K/H$ is finite and every coset meets $B_A(R^{1/10})$.
 - $K/H$ is cyclic and some generator has a lift in $K\cap B_A(R^{1/10})$.
 
-The [proof of the series criterion](powergap/PowerGap/LogSquare.lean)
-uses [Anish Gupta’s growth-gap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).
-The [two deductions](powergap/PowerGap/Both.lean) follow the short-series
-method of Sean Eberhard and Freddie Manners. The general argument
-ascends through the series. In a nonabelian simple group the last strict
-step forces the short ball to cover the group.
+The [proof](powergap/PowerGap/Upgrade.lean) uses a low-rank approximation
+of translations on one ball. A least counterexample would yield a large
+family of separated operators with a small cover of its long products.
+The [one-scale packing estimate](powergap/PowerGap/Matrices.lean) suffices
+for the exponent $\alpha=2$. The [induction](powergap/PowerGap/Iteration.lean)
+shows how a stronger packing estimate would improve the exponent.
+
+In the general case the proof ascends through the short series. In the
+simple case its last strict step forces the short ball to cover the group.
+
+The proof builds on Sean Eberhard and Freddie Manners’ short-series
+method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).
+[Proof guide](powergap/README.md) · [Source credits](powergap/NOTES.md)
 
 ## Check the result
 
@@ -53,8 +60,8 @@ bash scripts/check.sh
 ```
 
 Add `--fresh` for a full kernel replay including dependencies.
-[Verification](VERIFICATION.md) identifies tested revisions. See the
-[Lean proof guide](powergap/README.md) for the pinned toolchain and sources.
+[Verification](VERIFICATION.md) identifies tested revisions. The
+[Lean proof guide](powergap/README.md) gives the pinned toolchain and sources.
 
 ```lean
 import PowerGap.Main

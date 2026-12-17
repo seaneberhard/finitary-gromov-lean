@@ -38,7 +38,6 @@ import all PowerGap.Common
 import all PowerGap.LogSquare
 import all PowerGap.Metric
 import all PowerGap.Both
-import all PowerGap.Main
 import all PowerGap.Minimum
 import all PowerGap.Test
 import all PowerGap.Point
@@ -61,6 +60,23 @@ import all PowerGap.Probe
 import all PowerGap.Charge
 import all PowerGap.Retained
 import all PowerGap.Model
+import all PowerGap.Lost
+import all PowerGap.Reentry
+import all PowerGap.LayersCost
+import all PowerGap.Angles
+import all PowerGap.Trial
+import all PowerGap.TwoSides
+import all PowerGap.Discrete
+import all PowerGap.Obstruction
+import all PowerGap.Local
+import all PowerGap.Matrices
+import all PowerGap.StepSize
+import all PowerGap.Iteration
+import all PowerGap.Certificate
+import all PowerGap.Slots
+import all PowerGap.Exchange
+import all PowerGap.Upgrade
+import all PowerGap.Main
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -179,12 +195,6 @@ import Lean
 #print axioms BGT.Gap.Power.group_square
 #check BGT.Gap.Power.simple_square
 #print axioms BGT.Gap.Power.simple_square
-#check BGT.Gap.Power.simple_diameter
-#print axioms BGT.Gap.Power.simple_diameter
-#check BGT.Gap.Power.certified_two
-#print axioms BGT.Gap.Power.certified_two
-#check BGT.Gap.Power.certified_range
-#print axioms BGT.Gap.Power.certified_range
 #check BGT.Gap.Power.Certificate.lower
 #print axioms BGT.Gap.Power.Certificate.lower
 #check BGT.Gap.Power.Certificate.diameter
@@ -217,6 +227,42 @@ import Lean
 #print axioms BGT.Gap.Power.compression
 #check BGT.Gap.Power.Compression.leak_word
 #print axioms BGT.Gap.Power.Compression.leak_word
+#check BGT.Gap.Power.Displacement.loss_word
+#print axioms BGT.Gap.Power.Displacement.loss_word
+#check BGT.Gap.Power.Displacement.bracket_small
+#print axioms BGT.Gap.Power.Displacement.bracket_small
+#check BGT.Gap.Power.Compression.restart
+#print axioms BGT.Gap.Power.Compression.restart
+#check BGT.Gap.Power.TowerRoom.reentry
+#print axioms BGT.Gap.Power.TowerRoom.reentry
+#check BGT.Gap.Power.Least.detects
+#print axioms BGT.Gap.Power.Least.detects
+#check BGT.Gap.Power.Scale.witness
+#print axioms BGT.Gap.Power.Scale.witness
+#check BGT.Gap.Power.Separated.family
+#print axioms BGT.Gap.Power.Separated.family
+#check BGT.Gap.Power.ProductCover.quadratic
+#print axioms BGT.Gap.Power.ProductCover.quadratic
+#check BGT.Gap.Power.quadratic_packing
+#print axioms BGT.Gap.Power.quadratic_packing
+#check BGT.Gap.Power.Scale.operator_step
+#print axioms BGT.Gap.Power.Scale.operator_step
+#check BGT.Gap.Power.MatrixBound.iterate
+#print axioms BGT.Gap.Power.MatrixBound.iterate
+#check BGT.Gap.Power.quadratic_matrix_bound
+#print axioms BGT.Gap.Power.quadratic_matrix_bound
+#check BGT.Gap.Power.MatrixBound.certificate
+#print axioms BGT.Gap.Power.MatrixBound.certificate
+#check BGT.Gap.Power.certified_two
+#print axioms BGT.Gap.Power.certified_two
+#check BGT.Gap.Power.certified_range
+#print axioms BGT.Gap.Power.certified_range
+#check BGT.Gap.Power.simple_diameter
+#print axioms BGT.Gap.Power.simple_diameter
+#check BGT.Gap.Power.cubic_of_packing
+#print axioms BGT.Gap.Power.cubic_of_packing
+#check BGT.Gap.Power.quartic_of_packing
+#print axioms BGT.Gap.Power.quartic_of_packing
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -241,5 +287,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 77 then throwError "Only {checked} theorems were audited"
+  if checked < 92 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

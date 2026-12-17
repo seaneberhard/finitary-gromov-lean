@@ -8,6 +8,10 @@ import all PowerGap.Ascent
 import all PowerGap.Baseline
 import all PowerGap.Transfer
 import all PowerGap.Grid
+import all PowerGap.Splice
+import all PowerGap.Escape
+import all PowerGap.Sections
+import all PowerGap.Subquotient
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -34,6 +38,18 @@ import Lean
 #print axioms BGT.Gap.Power.grid_growth
 #check BGT.Gap.Power.growth_short_series
 #print axioms BGT.Gap.Power.growth_short_series
+#check BGT.Gap.Power.splice
+#print axioms BGT.Gap.Power.splice
+#check BGT.Gap.Power.rebase
+#print axioms BGT.Gap.Power.rebase
+#check BGT.Gap.Power.escape_power
+#print axioms BGT.Gap.Power.escape_power
+#check BGT.Gap.Power.section_powers
+#print axioms BGT.Gap.Power.section_powers
+#check BGT.Gap.Power.restart_section
+#print axioms BGT.Gap.Power.restart_section
+#check BGT.Gap.Power.growth_subquotient
+#print axioms BGT.Gap.Power.growth_subquotient
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -58,5 +74,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 12 then throwError "Only {checked} theorems were audited"
+  if checked < 18 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

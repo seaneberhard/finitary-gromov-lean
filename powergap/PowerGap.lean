@@ -6,3 +6,7 @@ public import PowerGap.Ascent
 public import PowerGap.Baseline
 public import PowerGap.Transfer
 public import PowerGap.Grid
+public import PowerGap.Splice
+public import PowerGap.Escape
+public import PowerGap.Sections
+public import PowerGap.Subquotient

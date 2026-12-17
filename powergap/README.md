@@ -60,6 +60,41 @@ set of the preceding subgroup in $S^L$.
   is reduced by $w$. The theorem includes the size condition on the
   image marking needed to pay for repeated radius losses.
 
+## Passing through subgroups and quotients
+
+[Sections.lean](PowerGap/Sections.lean) proves `section_powers`.
+Let $H\le G$, let $q:H\to F$ be a homomorphism, and let $A\subset F$ be
+finite with
+
+$
+q(H\cap S^2)\subseteq A\subseteq q(H\cap S^w).
+$
+
+For $wr+1\le D$ one then has $|A^r||S|\le |S^D||A|$. The extra
+letter pays for overlaps among the translates of $S$ by the chosen
+lifts. The theorem applies even when $H$ has infinite index.
+
+[Subquotient.lean](PowerGap/Subquotient.lean) combines this with the
+optimized growth bound. Suppose $w,L\ge2$, $C\subseteq q(H\cap S^w)$,
+and a series short with respect to $C^L$ ends at a subgroup $K\le F$
+that is not virtually nilpotent. Neither generation nor symmetry is
+required of the finite set $C$. For $400\le X\le r/L$ and $wr+1\le D$,
+`growth_subquotient` gives
+
+$
+X(\log X)^2\le 1{,}254{,}400\left(\log\frac{|S^D|}{|S|}\right)^3 .
+$
+
+The proof uses $A=q(H\cap S^w)$ so the full denominator is available.
+For the descent, `restart_section` keeps a set of small displacements
+even when it extends outside the subgroup of interest.
+
+[Splice.lean](PowerGap/Splice.lean) pulls a short series back through
+a homomorphism whose kernel has both a short series and short generators.
+The resulting radius is the maximum of the costs for the kernel and
+the image. [Escape.lean](PowerGap/Escape.lean) proves the initial
+spacing estimate up to any proper ball, including in finite groups.
+
 ## Conditional implication
 
 [Transfer.lean](PowerGap/Transfer.lean) proves `growth_from_series`
@@ -98,7 +133,9 @@ at commit `2e68fdef246ac4b50fc6c8b9e72a158409d532f5`.
 The proof of `Code.step` adapts the padded digit argument in
 `GrowthGap.WideDigits`. The proof of `ascent` uses the induction in
 `GrowthGap.ShortChain` with the cyclic extension theorem in
-`GrowthGap.PolynomialLift`. The audit adapts `GrowthGap.Checks`.
+`GrowthGap.PolynomialLift`. The spacing and section arguments build on
+`GrowthGap.GrowthBalls` and `GrowthGap.RelativeVolume`. The series
+construction uses `GrowthGap.RelativePullback`. The audit adapts `GrowthGap.Checks`.
 The short-series approach is also central to the work of Sean Eberhard
 and Freddie Manners formalized in [Vtlean](../README.md).
 The files in this subproject use the [Apache 2.0 license](LICENSE).

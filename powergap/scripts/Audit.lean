@@ -77,6 +77,12 @@ import all PowerGap.Slots
 import all PowerGap.Exchange
 import all PowerGap.Upgrade
 import all PowerGap.Main
+import all PowerGap.Polar
+import all PowerGap.TraceProducts
+import all PowerGap.Rotations
+import all PowerGap.Horizon
+import all PowerGap.Saving
+import all PowerGap.Gain
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -263,6 +269,24 @@ import Lean
 #print axioms BGT.Gap.Power.cubic_of_packing
 #check BGT.Gap.Power.quartic_of_packing
 #print axioms BGT.Gap.Power.quartic_of_packing
+#check BGT.Gap.Power.Rotations.polar
+#print axioms BGT.Gap.Power.Rotations.polar
+#check BGT.Gap.Power.Rotations.trace_word
+#print axioms BGT.Gap.Power.Rotations.trace_word
+#check BGT.Gap.Power.ProductCover.from_rotations
+#print axioms BGT.Gap.Power.ProductCover.from_rotations
+#check BGT.Gap.Power.Compression.reciprocal
+#print axioms BGT.Gap.Power.Compression.reciprocal
+#check BGT.Gap.Power.Scale.from_rotations
+#print axioms BGT.Gap.Power.Scale.from_rotations
+#check BGT.Gap.Power.Sequence.certificate
+#print axioms BGT.Gap.Power.Sequence.certificate
+#check BGT.Gap.Power.RotationSaving.levels
+#print axioms BGT.Gap.Power.RotationSaving.levels
+#check BGT.Gap.Power.gain_gt
+#print axioms BGT.Gap.Power.gain_gt
+#check BGT.Gap.Power.gain_of_rotations
+#print axioms BGT.Gap.Power.gain_of_rotations
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -287,5 +311,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 92 then throwError "Only {checked} theorems were audited"
+  if checked < 101 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

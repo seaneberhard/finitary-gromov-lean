@@ -42,6 +42,11 @@ are **conditional implications**. They require `MatrixBound` with
 $K=q^2$ and $K=q^3$ respectively. The corresponding matrix bounds
 remain open in this development.
 
+The [symmetric rotation problem](NOTES.md#a-sufficient-estimate-for-a-strict-gain)
+gives a more focused target for a strict gain. The checked implication
+[`gain_of_rotations`](PowerGap/Gain.lean) requires the unproved hypothesis
+[`RotationSaving`](PowerGap/Saving.lean).
+
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.
 

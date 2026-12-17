@@ -75,3 +75,9 @@ public import PowerGap.Slots
 public import PowerGap.Exchange
 public import PowerGap.Upgrade
 public import PowerGap.Main
+public import PowerGap.Polar
+public import PowerGap.TraceProducts
+public import PowerGap.Rotations
+public import PowerGap.Horizon
+public import PowerGap.Saving
+public import PowerGap.Gain

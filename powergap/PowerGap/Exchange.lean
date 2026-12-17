@@ -47,8 +47,11 @@ theorem power_exchange (high : 100 ≤ M) (ha : 1 ≤ α)
       unfold baseAt
       simp only [Nat.cast_pow,Nat.cast_ofNat,log_pow]
 
-theorem MatrixBound.common (h : MatrixBound M K) (high : 100 ≤ M)
-    (kp : 0 < K) (cap : K ≤ 10000^3) (ha : 1 ≤ α)
+/-- The induction data needed for the passage to real radii. -/
+def Sequence (M K : ℕ) : Prop := ∀ i : ℕ, Criterion (baseAt M i) (K^i)
+
+theorem Sequence.common (h : Sequence M K) (high : 100 ≤ M)
+    (ha : 1 ≤ α)
     (ratio : (10000:ℝ)^α ≤ 10000*K) (big : 1 ≤ R) :
     Common ⌊R⌋₊ ⌊tenth R⌋₊ (coefficient M α * (log R)^α) := by
   intro G _ _ S s top size
@@ -64,9 +67,15 @@ theorem MatrixBound.common (h : MatrixBound M K) (high : 100 ≤ M)
   have lt := power_exchange high ha ratio (log_nonneg big) hi
   have pos : 0 < (((baseAt M i)^(K^i):ℕ):ℝ) := by unfold baseAt; positivity
   have ball := Nat.cast_lt.mp (bound.trans_lt ((lt_log_iff_exp_lt pos).mp lt))
-  have chain := h.iterate high kp cap i S s ((card_at s fit).trans_lt ball)
+  have chain := h i S s ((card_at s fit).trans_lt ball)
   have p : 0 < baseAt M i := by unfold baseAt; positivity
   exact chain.mono (pow_subset_pow_right s.unit
     ((Nat.mul_le_mul_left 2 (Nat.pow_le_pow_right p (by decide : 5020 ≤ 5021))).trans fit))
+
+theorem MatrixBound.common (h : MatrixBound M K) (high : 100 ≤ M)
+    (kp : 0 < K) (cap : K ≤ 10000^3) (ha : 1 ≤ α)
+    (ratio : (10000:ℝ)^α ≤ 10000*K) (big : 1 ≤ R) :
+    Common ⌊R⌋₊ ⌊tenth R⌋₊ (coefficient M α * (log R)^α) :=
+  Sequence.common (fun i => h.iterate high kp cap i) high ha ratio big
 
 end BGT.Gap.Power

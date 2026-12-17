@@ -104,6 +104,41 @@ The construction uses Gupta’s `GrowthGap.ShortTower` and
 `GrowthGap.SquareKernel`. The passage to operators uses
 `GrowthGap.RotationPower`.
 
+## A sufficient estimate for a strict gain
+
+[RotationSaving](PowerGap/Saving.lean) is an **open hypothesis**.
+[Gain](PowerGap/Gain.lean) checks that it implies a common coefficient
+for every positive exponent up to $1+\log(10001)/\log(10000)>2$.
+The unconditional range in [Main](PowerGap/Main.lean) is unchanged.
+
+Here is the full estimate one would need. For all sufficiently large
+integers $n$ and all integers $m,h\ge0$ satisfying $n^{24}\le m^{25}$
+and $n^{119999}\le h^{60000}$, put $p=2^m$.
+Let $W$ be a finite subset of the orthogonal group of a real Hilbert
+space of dimension at most $n$. Distinct elements have operator
+distance greater than $1/2000$. Assume that all words of length at
+most $p$ in $W\cup W^{-1}$ lie in the union of at most $2^{n^2}$
+closed operator balls of radius $p^{-100}$. The centers can be arbitrary
+endomorphisms at pairwise distances greater than $1/1000$. The desired
+conclusion is $|W|<2^h$. See [RotationPacking](PowerGap/Rotations.lean).
+
+The inverse condition is supplied by the original action. In the
+notation of the matrix question, write $\epsilon=L^{-1599}$.
+Each $X\in A$ has some $Y\in A$ with $\|XY-I\|\le\epsilon$.
+[Polar](PowerGap/Polar.lean) gives an orthogonal $U$ within $\epsilon$
+of $X$. Then $\|U^{-1}-Y\|\le 2\epsilon$.
+[TraceProducts](PowerGap/TraceProducts.lean) proves the accumulated
+error for symmetric words, giving a cover by $B$ at
+$(2p+1)\epsilon$ for $p=J$. The old one-scale estimate gives
+$|B|\le 2^{16(2k+4)^2}$.
+
+For $K=10001$, choose an integer $N$ above the threshold and at least
+$100000$, and take $M=N^2$. At step $i$ put $n=NK^i$, $m=M q^i$,
+$h=m K^i$. Then $n\ge4(2K^{i+1}+4)$. The two numerical hypotheses
+follow from $K^{24}\le q^{25}$ and $K^{59999}\le q^{60000}$.
+[Horizon](PowerGap/Horizon.lean) proves the latter by twelve blocks
+of length $5000$ using $(q+1)^{5000}\le2q^{5000}$.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

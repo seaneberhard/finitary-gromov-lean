@@ -57,14 +57,14 @@ theorem power_room_real (high : 100 ≤ M) (ha : 1 ≤ α) (le : α ≤ 4)
 
 universe u
 
-theorem MatrixBound.certificate (h : MatrixBound M K) (high : 100 ≤ M)
-    (kp : 0 < K) (cap : K ≤ 10000^3) (ha : 1 ≤ α) (le : α ≤ 4)
+theorem Sequence.certificate (h : Sequence M K) (high : 100 ≤ M)
+    (ha : 1 ≤ α) (le : α ≤ 4)
     (ratio : (10000:ℝ)^α ≤ 10000*K) :
     Certificate.{u} α (coefficient M α) where
   positive := coefficient_pos high α
   series := by
     intro G _ A top R big sz
-    have a := (h.common high kp cap ha ratio big).series A top
+    have a := (h.common high ha ratio big).series A top
       ((log_le_iff_le_exp (ball_pos A R)).mp sz)
     simpa only [ball,tenth,Nat.floor_natCast] using a
   growth := by
@@ -74,13 +74,19 @@ theorem MatrixBound.certificate (h : MatrixBound M K) (high : 100 ≤ M)
     · exact ((low_volume high ha big lo).trans (tenth_le big)).trans_lt (ball_linear A top nv)
     obtain ⟨low,room⟩ := power_room_real high ha le big hi
     exact lt_of_not_ge (fun c => nv
-      ((h.common high kp cap ha ratio big).virtual A top c low room))
+      ((h.common high ha ratio big).virtual A top c low room))
   simple := by
     intro G _ _ _ A top na R big endpt
     rcases eq_or_lt_of_le big with eq|lt
     · subst R
       rw [log_one,zero_rpow (by linarith : α ≠ 0),mul_zero]
       exact log_pos ((by norm_num : (1:ℝ) < 2).trans_le (ball_two top le_rfl))
-    exact (h.common high kp cap ha ratio big).through_diameter A top na lt endpt
+    exact (h.common high ha ratio big).through_diameter A top na lt endpt
+
+theorem MatrixBound.certificate (h : MatrixBound M K) (high : 100 ≤ M)
+    (kp : 0 < K) (cap : K ≤ 10000^3) (ha : 1 ≤ α) (le : α ≤ 4)
+    (ratio : (10000:ℝ)^α ≤ 10000*K) :
+    Certificate.{u} α (coefficient M α) :=
+  Sequence.certificate (fun i => h.iterate high kp cap i) high ha le ratio
 
 end BGT.Gap.Power

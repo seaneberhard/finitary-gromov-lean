@@ -114,6 +114,23 @@ import all PowerGap.LawCost
 import all PowerGap.Means
 import all PowerGap.Tilt
 import all PowerGap.Reweighted
+import all PowerGap.DiagonalOps
+import all PowerGap.InvRoot
+import all PowerGap.HighCut
+import all PowerGap.Commutators
+import all PowerGap.ComplexOn
+import all PowerGap.RankError
+import all PowerGap.SkewCut
+import all PowerGap.Imaginary
+import all PowerGap.Signs
+import all PowerGap.ScalarFit
+import all PowerGap.Alternatives
+import all PowerGap.CentralPolar
+import all PowerGap.CorrectUnit
+import all PowerGap.Compress
+import all PowerGap.Adjust
+import all PowerGap.Stages
+import all PowerGap.ScalarBlock
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -370,6 +387,28 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.TiltBound.mean_shift
 #check BGT.Gap.Power.Rotations.TiltBound.tilt_shift
 #print axioms BGT.Gap.Power.Rotations.TiltBound.tilt_shift
+#check BGT.Gap.Power.Rotations.gram_cut
+#print axioms BGT.Gap.Power.Rotations.gram_cut
+#check BGT.Gap.Power.Rotations.Rigid.skew
+#print axioms BGT.Gap.Power.Rotations.Rigid.skew
+#check BGT.Gap.Power.Rotations.ScalarTest.real_case
+#print axioms BGT.Gap.Power.Rotations.ScalarTest.real_case
+#check BGT.Gap.Power.Rotations.ScalarTest.complex_case
+#print axioms BGT.Gap.Power.Rotations.ScalarTest.complex_case
+#check BGT.Gap.Power.Rotations.ScalarTest.quaternionic_case
+#print axioms BGT.Gap.Power.Rotations.ScalarTest.quaternionic_case
+#check BGT.Gap.Power.Rotations.central_polar
+#print axioms BGT.Gap.Power.Rotations.central_polar
+#check BGT.Gap.Power.Rotations.correct_unit
+#print axioms BGT.Gap.Power.Rotations.correct_unit
+#check BGT.Gap.Power.Rotations.Extension.adjust
+#print axioms BGT.Gap.Power.Rotations.Extension.adjust
+#check BGT.Gap.Power.Rotations.Retained.test
+#print axioms BGT.Gap.Power.Rotations.Retained.test
+#check BGT.Gap.Power.Rotations.Retained.extend
+#print axioms BGT.Gap.Power.Rotations.Retained.extend
+#check BGT.Gap.Power.Rotations.scalar_block
+#print axioms BGT.Gap.Power.Rotations.scalar_block
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -394,5 +433,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 127 then throwError "Only {checked} theorems were audited"
+  if checked < 138 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

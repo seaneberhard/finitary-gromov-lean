@@ -243,6 +243,56 @@ of a normalized weighted mean under translation by a letter whose
 inverse is available. In particular the length allowance is linear
 in $j$ for fixed precision and dimension.
 
+## Scalar blocks
+
+[ScalarBlock](PowerGap/ScalarBlock.lean) proves a finite-dimensional
+selection theorem with explicit error budgets in [Stages](PowerGap/Stages.lean).
+Start with a family of rotations in dimension $n\ge 3r$.
+Measure the size of any subfamily by its covering number at a fixed
+diameter $\rho$. Assume that after a loss of at most $3w$ bits in this
+size and rebasing at any retained letter, no subspace of dimension
+and codimension at least $r$ is preserved along with its orthogonal
+complement to tolerance $\tau$.
+
+The conclusion allows up to two restrictions, each costing at most
+$w$ bits and at most $r$ dimensions. The adjusted rotations commute
+exactly with the members of one of the lists
+
+$$
+(I),\qquad (I,J),\qquad (I,J,K,JK).
+$$
+
+Here $J,K$ are orthogonal skew matrices with $KJ=-JK$ when both occur.
+After any further restriction costing at most $w$ bits, rebase the
+adjusted family at any retained letter. The theorem applies to every
+contraction $Y$ commuting with these relative letters up to the current
+test error $e$. With $g,\delta$ the spectral gap and error budgets in
+the statement, the conclusion is
+
+$$
+Y=Y_0+Y_1+Y_2,\qquad
+Y_0\in\mathrm{span}_{\mathbb R}(\text{list}),\qquad
+\mathrm{rank}(Y_1)\le8r,\qquad \|Y_2\|\le4\delta .
+$$
+
+All matrix errors are in operator norm. All losses of covering number
+are measured on the original labels, before any corrections. The
+hypotheses on the budgets include $d^2(2e/g)+4a\le\tau$,
+$dg\le\delta$ and $\sqrt{dg}\le\delta$ in current dimension $d$
+with tracking error $a$.
+
+[Alternatives](PowerGap/Alternatives.lean) first handles the symmetric
+part by the median cut. A skew part commuting with a list unit becomes
+symmetric on multiplication by that unit. A skew part anticommuting
+with both $J,K$ commutes with $JK$. For a remaining skew component,
+[SkewCut](PowerGap/SkewCut.lean) either gives a low-rank approximation
+or produces a new imaginary unit on a large subspace.
+[Adjust](PowerGap/Adjust.lean) compresses the letters to that subspace,
+averages with conjugation by the new unit, and takes a polar factor.
+This preserves the old unit, if present. The two embeddings in the
+tracking estimate let us repeat the test using the original splitting
+hypothesis.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

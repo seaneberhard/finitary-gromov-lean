@@ -49,7 +49,9 @@ gives a more focused target for a strict gain. The checked implication
 [reduction to a single parameter](NOTES.md#a-one-parameter-obstruction)
 identifies a family of finite-dimensional obstructions to this approach.
 The [spectral cut and finite averaging lemmas](NOTES.md#spectral-cuts-and-averaging)
-apply to these blocks. The unconditional range is unchanged.
+apply to these blocks. The [scalar selection theorem](NOTES.md#scalar-blocks)
+controls almost commuting matrices after at most two restrictions.
+The unconditional range is unchanged.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

@@ -248,6 +248,22 @@ import all PowerGap.BiasLoss
 import all PowerGap.BiasBudget
 import all PowerGap.BiasIteration
 import all PowerGap.BiasedWord
+import all PowerGap.TraceCap
+import all PowerGap.CapOverlap
+import all PowerGap.SphericalCode
+import all PowerGap.CodePrice
+import all PowerGap.AngleCluster
+import all PowerGap.NormalizedFrame
+import all PowerGap.SingularCut
+import all PowerGap.RectangularFactors
+import all PowerGap.FactorPrice
+import all PowerGap.NearScalar
+import all PowerGap.ScalarCluster
+import all PowerGap.StartingLetter
+import all PowerGap.AdTrace
+import all PowerGap.AdMoment
+import all PowerGap.AdAverage
+import all PowerGap.SparseAd
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -834,6 +850,46 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CanSquare.stop
 #check BGT.Gap.Power.Rotations.Sketch.Design.word
 #print axioms BGT.Gap.Power.Rotations.Sketch.Design.word
+#check BGT.Gap.Power.Rotations.Sketch.unit_cap
+#print axioms BGT.Gap.Power.Rotations.Sketch.unit_cap
+#check BGT.Gap.Power.Rotations.Sketch.cap_lower
+#print axioms BGT.Gap.Power.Rotations.Sketch.cap_lower
+#check BGT.Gap.Power.Rotations.Sketch.SmallAngles.overlap
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmallAngles.overlap
+#check BGT.Gap.Power.Rotations.Sketch.SmallAngles.card
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmallAngles.card
+#check BGT.Gap.Power.Rotations.Sketch.SmallAngles.price
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmallAngles.price
+#check BGT.Gap.Power.Rotations.Sketch.angle_cluster
+#print axioms BGT.Gap.Power.Rotations.Sketch.angle_cluster
+#check BGT.Gap.Power.Rotations.Sketch.frame_inner
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_inner
+#check BGT.Gap.Power.Rotations.Sketch.singular_cut
+#print axioms BGT.Gap.Power.Rotations.Sketch.singular_cut
+#check BGT.Gap.Power.Rotations.Sketch.singular_factors
+#print axioms BGT.Gap.Power.Rotations.Sketch.singular_factors
+#check BGT.Gap.Power.Rotations.Sketch.factor_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.factor_cost
+#check BGT.Gap.Power.Rotations.Sketch.deviation_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.deviation_square
+#check BGT.Gap.Power.Rotations.Sketch.near_scalar_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.near_scalar_price
+#check BGT.Gap.Power.Rotations.Sketch.starting_letter
+#print axioms BGT.Gap.Power.Rotations.Sketch.starting_letter
+#check BGT.Gap.Power.Rotations.Sketch.Design.biased
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.biased
+#check BGT.Gap.Power.Rotations.Sketch.ad_trace
+#print axioms BGT.Gap.Power.Rotations.Sketch.ad_trace
+#check BGT.Gap.Power.Rotations.Sketch.ShortTail.pairs
+#print axioms BGT.Gap.Power.Rotations.Sketch.ShortTail.pairs
+#check BGT.Gap.Power.Rotations.Sketch.ShortTail.trace_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.ShortTail.trace_bound
+#check BGT.Gap.Power.Rotations.Sketch.adAverage_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.adAverage_bound
+#check BGT.Gap.Power.Rotations.Sketch.BiasedWord.cut
+#print axioms BGT.Gap.Power.Rotations.Sketch.BiasedWord.cut
+#check BGT.Gap.Power.Rotations.Sketch.Design.sparse
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.sparse
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -858,5 +914,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 292 then throwError "Only {checked} theorems were audited"
+  if checked < 312 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

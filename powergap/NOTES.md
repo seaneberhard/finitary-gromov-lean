@@ -650,8 +650,41 @@ $$
 \sum_{k=1}^{t^{15000}}|\sigma(W^k)|\le 1/100 .
 $$
 
-The starting letter and the count of approximate commutants
-require further arguments.
+### Finding the starting letter and cutting the average
+
+[SphericalCode](PowerGap/SphericalCode.lean) bounds the size of a
+family of unit vectors in real dimension $N$ with all distinct
+inner products at most $\theta$, for $0<\theta\le 1/100$, by
+
+$$
+3\theta^{-1}(1+64\theta)^N .
+$$
+
+Take $\theta=t^{-33}$ and normalize matrices in the Hilbert–Schmidt
+norm. One can partition into at most $2^{t^{599970}}$ clusters
+whose members have inner product at least $\theta$ with the center.
+Subtract the scalar projection from a relative matrix $X$ based at
+the center. The squared normalized norm that remains is
+$1-|\sigma(X)|^2$. If every $|\sigma(X)|$ exceeds $1-t^{-50}$,
+[ScalarCluster](PowerGap/ScalarCluster.lean) covers that cluster
+at the original operator diameter with at most
+$2^{32+40t^{299955}d}$ cells, where $d$ is the dimension.
+Together these costs are too small for the adjusted family.
+
+[StartingLetter](PowerGap/StartingLetter.lean) therefore removes
+the extra hypothesis in the word construction. For its output
+$W$ let $L=t^{15000}$ and let $B$ average conjugation by
+$W^j$ for $0\le j<L$. On the real tensor square,
+[AdAverage](PowerGap/AdAverage.lean) gives
+
+$$
+\mathrm{tr}(B^*B)\le 2d^2/L .
+$$
+
+[SparseAd](PowerGap/SparseAd.lean) obtains a subspace of dimension
+at most $8t^{585000}$ on whose orthogonal complement $B$ has operator
+norm at most $1/2$. The same word has normalized real trace at least
+$t^{-150}$ and length at most $t^{20001}(q+1)$.
 
 ## Relative growth and the cost of ascent
 

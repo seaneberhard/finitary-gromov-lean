@@ -233,6 +233,21 @@ import all PowerGap.FirstMoment
 import all PowerGap.TraceSample
 import all PowerGap.MomentSizes
 import all PowerGap.JointSample
+import all PowerGap.ComplexTrace
+import all PowerGap.TraceDisk
+import all PowerGap.TraceExpand
+import all PowerGap.LoopEquation
+import all PowerGap.ConjugateMoments
+import all PowerGap.MomentSeries
+import all PowerGap.MomentInduction
+import all PowerGap.FirstPowers
+import all PowerGap.CommutatorGrid
+import all PowerGap.CommutatorStep
+import all PowerGap.DesignSteps
+import all PowerGap.BiasLoss
+import all PowerGap.BiasBudget
+import all PowerGap.BiasIteration
+import all PowerGap.BiasedWord
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -775,6 +790,50 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Design.good_sample
 #check BGT.Gap.Power.Rotations.Sketch.Design.linear
 #print axioms BGT.Gap.Power.Rotations.Sketch.Design.linear
+#check BGT.Gap.Power.Rotations.Sketch.ctau_adj
+#print axioms BGT.Gap.Power.Rotations.Sketch.ctau_adj
+#check BGT.Gap.Power.Rotations.Sketch.ctau_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.ctau_bound
+#check BGT.Gap.Power.Rotations.Sketch.missing_terms
+#print axioms BGT.Gap.Power.Rotations.Sketch.missing_terms
+#check BGT.Gap.Power.Rotations.Sketch.pair_expand
+#print axioms BGT.Gap.Power.Rotations.Sketch.pair_expand
+#check BGT.Gap.Power.Rotations.Sketch.loop_equation
+#print axioms BGT.Gap.Power.Rotations.Sketch.loop_equation
+#check BGT.Gap.Power.Rotations.Sketch.GoodTrace.meets
+#print axioms BGT.Gap.Power.Rotations.Sketch.GoodTrace.meets
+#check BGT.Gap.Power.Rotations.Sketch.reversed_equations
+#print axioms BGT.Gap.Power.Rotations.Sketch.reversed_equations
+#check BGT.Gap.Power.Rotations.Sketch.Meets.triangular
+#print axioms BGT.Gap.Power.Rotations.Sketch.Meets.triangular
+#check BGT.Gap.Power.Rotations.Sketch.simultaneous_recursion
+#print axioms BGT.Gap.Power.Rotations.Sketch.simultaneous_recursion
+#check BGT.Gap.Power.Rotations.Sketch.moments_summable
+#print axioms BGT.Gap.Power.Rotations.Sketch.moments_summable
+#check BGT.Gap.Power.Rotations.Sketch.Meets.first
+#print axioms BGT.Gap.Power.Rotations.Sketch.Meets.first
+#check BGT.Gap.Power.Rotations.Sketch.Meets.second
+#print axioms BGT.Gap.Power.Rotations.Sketch.Meets.second
+#check BGT.Gap.Power.Rotations.Sketch.start_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.start_row
+#check BGT.Gap.Power.Rotations.Sketch.end_col
+#print axioms BGT.Gap.Power.Rotations.Sketch.end_col
+#check BGT.Gap.Power.Rotations.Sketch.commutator_step
+#print axioms BGT.Gap.Power.Rotations.Sketch.commutator_step
+#check BGT.Gap.Power.Rotations.Sketch.Design.commutator
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.commutator
+#check BGT.Gap.Power.Rotations.Sketch.Design.can_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.can_square
+#check BGT.Gap.Power.Rotations.Sketch.deficit_grows
+#print axioms BGT.Gap.Power.Rotations.Sketch.deficit_grows
+#check BGT.Gap.Power.Rotations.Sketch.enough_steps
+#print axioms BGT.Gap.Power.Rotations.Sketch.enough_steps
+#check BGT.Gap.Power.Rotations.Sketch.finish_length
+#print axioms BGT.Gap.Power.Rotations.Sketch.finish_length
+#check BGT.Gap.Power.Rotations.Sketch.CanSquare.stop
+#print axioms BGT.Gap.Power.Rotations.Sketch.CanSquare.stop
+#check BGT.Gap.Power.Rotations.Sketch.Design.word
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.word
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -799,5 +858,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 270 then throwError "Only {checked} theorems were audited"
+  if checked < 292 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

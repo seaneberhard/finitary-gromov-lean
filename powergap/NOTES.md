@@ -605,9 +605,53 @@ $$
 $U$ of length at most $2q$ for each given pair $X,Z$ of contractions.
 With $L=t^{15000}$, each of the four coordinates and each $m\le L$
 has a sum of absolute errors over $0\le k<L$ at most $t^{-35000}$.
-The same holds for $Z,X$ and $U^{-1}$. The remaining work includes
-interpreting the errors as scalar moment recurrences and bounding
-the size of the approximate centralizer.
+The same holds for $Z,X$ and $U^{-1}$. The next step interprets
+these errors as scalar moment recurrences.
+
+### Producing a word with controlled power traces
+
+[ComplexTrace](PowerGap/ComplexTrace.lean) writes
+$\sigma(X)=\tau(X)+i\tau(J^*X)$ for the two trace coordinates.
+The other two coordinates vanish on matrices commuting with the
+scalar list. For contractions commuting with the scalar list,
+put $Y=UZU^{-1}$ for the simultaneous sample. This gives convolution
+equations for
+
+$$
+A_{m,k}=\sigma(X^m(XY)^k),\qquad B_{m,k}=\sigma(Y^m(YX)^k).
+$$
+
+For example [LoopEquation](PowerGap/LoopEquation.lean) controls
+the sum of absolute errors over $k<L$ in
+
+$$
+\sum_{i+j=k}\big(A_{0,i} A_{m,j+1}-B_{1,i} A_{m+1,j}\big)\simeq 0 .
+$$
+
+[MomentInduction](PowerGap/MomentInduction.lean) proves
+$\sum_{k=1}^L |A_{0,k}|\le 1/100$ when the first and second traces
+of both inputs have magnitude at most $2/100$ and $6/100$ respectively,
+and the two error budgets are at most $1/1000$ for every $m\le L$.
+
+Take $Y=UX^{-1}U^{-1}$. The new word $XY$ has trace within
+$2t^{-35000}$ of $|\sigma(X)|^2$ by
+[CommutatorStep](PowerGap/CommutatorStep.lean).
+While $|\sigma(X)|>1/100$, the deficit from one grows by a factor
+of at least $201/200$ if it starts at least $t^{-50}$. Each step
+changes word length $n$ to at most $2n+4q$.
+
+[BiasedWord](PowerGap/BiasedWord.lean) combines these estimates.
+Given the design and **one relative letter** with
+$t^{-33}\le|\sigma(X)|\le 1-t^{-50}$, there is a relative word
+$W$ of length at most $t^{20001}(q+1)$ with
+
+$$
+\tau(W)\ge t^{-150},\qquad
+\sum_{k=1}^{t^{15000}}|\sigma(W^k)|\le 1/100 .
+$$
+
+The starting letter and the count of approximate commutants
+require further arguments.
 
 ## Relative growth and the cost of ascent
 

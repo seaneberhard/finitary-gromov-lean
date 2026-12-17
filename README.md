@@ -5,16 +5,35 @@ and Freddie Manners. They give a uniform lower bound on the growth of groups
 that are not virtually nilpotent and a bound on the diameter of every Cayley
 graph of a finite nonabelian simple group.
 
-See the [verified release candidate and reproduction steps](VERIFICATION.md).
+See the [verified revisions and reproduction steps](VERIFICATION.md).
 Run `bash scripts/check-release.sh` to check both projects.
 
-## Later estimates
+## The log-squared result for both classes
 
-The [PowerGap project](powergap/) proves a log-squared lower bound using
-[Anish Gupta’s growth-gap theorem](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap).
-It includes an estimate relative to the initial symmetric marking, a
-quantitative theorem for short subnormal series, and separate statements
-of the remaining hypotheses for stronger growth estimates.
+The [PowerGap project](powergap/) proves the two growth statements
+at logarithmic exponent $\alpha=2$ with a common constant. If $G$ is
+not virtually nilpotent, then for every real $R\ge1$,
+
+$$
+\log |B_S(R)|>10^{-223}(\log R)^2.
+$$
+
+For a nonabelian finite simple group the same estimate holds throughout
+$1\le R\le\operatorname{diam}(G,S)$, including the endpoint. It gives
+
+$$
+\log\operatorname{diam}(G,S)\le 10^{112}\sqrt{\log |G|}.
+$$
+
+Both [proofs](powergap/PowerGap/Both.lean) use one
+[short-series criterion](powergap/PowerGap/LogSquare.lean) at witness
+length $R^{1/10}$, derived from
+[Anish Gupta’s growth-gap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).
+The project also contains a relative estimate for arbitrary groups outside
+virtual nilpotence. Logarithmic powers above two for both classes remain
+outside the certificate.
+
+## A separate bound with an extra hypothesis
 
 The [one-ball alternative](powergap/PowerGap/Alternative.lean) isolates
 an infinite finitely generated perfect derived subgroup with virtually

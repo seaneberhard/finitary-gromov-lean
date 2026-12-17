@@ -1,28 +1,62 @@
-# A relative growth gap and short subnormal series
+# Log-squared growth and short subnormal series
 
 This is a separate Lean project in the same repository as Vtlean.
-Its statements use natural logarithms. All theorems below are in
-`BGT.Gap.Power`.
+Theorems below are in `BGT.Gap.Power`. All logarithms are natural.
 
-## Checked bounds
+## One structural result at $\alpha=2$
 
-For a finite generating set $A$, put $S=\{1\}\cup A\cup A^{-1}$
-and $B_A(R)=S^{\lfloor R\rfloor}$. The group can live in any universe.
+Let $A$ be a finite generating set, $S=\{1\}\cup A\cup A^{-1}$ and
+$B_A(R)=S^{\lfloor R\rfloor}$. The group can live in any universe.
+
+[LogSquare.lean](PowerGap/LogSquare.lean) proves `short_series_squared`.
+For every real $R\ge1$ the absolute cap
+
+$$
+\log |B_A(R)|\le 10^{-223}(\log R)^2
+$$
+
+gives a finite subnormal series from the trivial subgroup to the
+whole group. For each successive pair $H\triangleleft K$, the image
+of $K\cap B_A(R^{1/10})$ in $K/H$ covers the quotient or contains a
+cyclic generator. The covering option implies finiteness. In the cyclic
+option both finite and infinite cyclic groups are allowed.
+[Witness.lean](PowerGap/Witness.lean) gives this definition as
+`SeriesAt` and proves equivalence with Gupta's short chain on a ball.
+
+The proof applies `Squared.Small.series` in
+[Gupta’s library](https://github.com/agupta/math/blob/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean/GrowthGap/SquareRun.lean)
+at a smaller input radius and pays for rounding. [Common.lean](PowerGap/Common.lean)
+transfers the structure to any universe. [Both.lean](PowerGap/Both.lean)
+deduces the following results from the same `common_square` criterion.
+
+| Theorem | Assumptions | Conclusion |
+| --- | --- | --- |
+| `group_square` | $G$ is not virtually nilpotent, $R\ge1$ | $\log \lvert B_A(R)\rvert>10^{-223}(\log R)^2$ |
+| `simple_square` | $G$ is nonabelian simple, $1\le R\le\operatorname{diam}(G,A)$ | $\log \lvert B_A(R)\rvert>10^{-223}(\log R)^2$ |
+| `simple_diameter` | $G$ is nonabelian finite simple | $\log\operatorname{diam}(G,A)\le10^{112}\sqrt{\log \lvert G\rvert}$ |
+
+For the first conclusion we ascend the series. For the second,
+the last strict step must cover the group, so the diameter would
+be at most $R^{1/10}$ if the cap held. The proof handles $R=1$
+directly. [Metric.lean](PowerGap/Metric.lean) relates the word ball
+to Mathlib's undirected Cayley graph for the given $A$. The diameter
+endpoint is included. The last conclusion follows at that endpoint.
+The certificate does not establish a common logarithmic exponent above two.
+
+## Relative growth and the cost of ascent
+
 For a group that is not virtually nilpotent, [Baseline.lean](PowerGap/Baseline.lean)
-proves
+also gives `growth_squared_log_ratio`,
 
 $$
-\begin{aligned}
-\log |B_A(R)| &>10^{-223}(\log R)^2 && (R\ge 1),\\
-\log (|B_A(R)|/|S|) &>10^{-223}(\log R)^2 && (R\ge 16).
-\end{aligned}
+\log (|B_A(R)|/|S|)>10^{-223}(\log R)^2 \qquad(R\ge16).
 $$
 
-These are `growth_squared` and `growth_squared_log_ratio`. They follow
-from Anish Gupta’s [relative log-squared criterion](https://github.com/agupta/math/blob/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean/GrowthGap/LogSquaredRelative.lean)
-at integer radii. The smaller coefficient pays for rounding.
-[Universe.lean](PowerGap/Universe.lean) constructs a countable model and
-transfers the criterion back to the original group.
+This version comes from Anish Gupta’s
+[relative log-squared criterion](https://github.com/agupta/math/blob/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean/GrowthGap/LogSquaredRelative.lean)
+at integer radii. [Universe.lean](PowerGap/Universe.lean) constructs a
+countable model and transfers the criterion back to the original group.
+The hypothesis of the short-series theorem above concerns absolute volume.
 
 For the following results $S$ is any finite symmetric set containing 1
 in an ambient group. A short series at $L$ means `ShortChain (S^L) H`.
@@ -272,7 +306,12 @@ time and disk space. The root-level `lake build` checks Vtlean separately.
 
 ## Verification history
 
-* [c932beb](../VERIFICATION.md) is a verified release candidate. Both
+* [86a0818](../VERIFICATION.md) is the verified release candidate for
+  exponent $1/12$. Both projects passed their builds and audits. PowerGap
+  passed all 370 theorem checks in 32 modules and a fresh kernel replay
+  including imports.
+* [c932beb](https://github.com/seaneberhard/finitary-gromov-lean/commit/c932beb593c40d10cd1241ab4a6dc7ab0a1b74ec)
+  is a verified release candidate for exponent $1/22$. Both
   projects passed their builds and audits. PowerGap passed all 278 theorem
   checks in 29 modules and a fresh kernel replay including imports.
 * [2ab33e3](https://github.com/seaneberhard/finitary-gromov-lean/commit/2ab33e30ab55df1386bb1ad024f735e8fe44a382)

@@ -31,3 +31,8 @@ public import PowerGap.Quotient
 public import PowerGap.Radii
 public import PowerGap.Alternative
 public import PowerGap.Outside
+public import PowerGap.Witness
+public import PowerGap.Common
+public import PowerGap.LogSquare
+public import PowerGap.Metric
+public import PowerGap.Both

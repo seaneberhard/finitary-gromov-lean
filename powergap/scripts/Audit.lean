@@ -33,6 +33,11 @@ import all PowerGap.Quotient
 import all PowerGap.Radii
 import all PowerGap.Alternative
 import all PowerGap.Outside
+import all PowerGap.Witness
+import all PowerGap.Common
+import all PowerGap.LogSquare
+import all PowerGap.Metric
+import all PowerGap.Both
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -135,6 +140,24 @@ import Lean
 #print axioms BGT.Gap.Power.growth_outside
 #check BGT.Gap.Power.growth_residually_soluble
 #print axioms BGT.Gap.Power.growth_residually_soluble
+#check BGT.Gap.Power.SeriesAt.simple
+#print axioms BGT.Gap.Power.SeriesAt.simple
+#check BGT.Gap.Power.Common.series
+#print axioms BGT.Gap.Power.Common.series
+#check BGT.Gap.Power.Common.virtual
+#print axioms BGT.Gap.Power.Common.virtual
+#check BGT.Gap.Power.Common.through_diameter
+#print axioms BGT.Gap.Power.Common.through_diameter
+#check BGT.Gap.Power.common_square
+#print axioms BGT.Gap.Power.common_square
+#check BGT.Gap.Power.short_series_squared
+#print axioms BGT.Gap.Power.short_series_squared
+#check BGT.Gap.Power.group_square
+#print axioms BGT.Gap.Power.group_square
+#check BGT.Gap.Power.simple_square
+#print axioms BGT.Gap.Power.simple_square
+#check BGT.Gap.Power.simple_diameter
+#print axioms BGT.Gap.Power.simple_diameter
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -159,5 +182,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 50 then throwError "Only {checked} theorems were audited"
+  if checked < 59 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

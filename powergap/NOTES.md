@@ -777,6 +777,44 @@ allowed. [GaussianPeak](PowerGap/GaussianPeak.lean) and
 calculation and the finite list count. Proving that such words
 exist is still necessary for this route to the conditional exponent.
 
+### A clipped Gaussian direction
+
+[LossTarget](PowerGap/LossTarget.lean) reduces the cap condition
+to a continuous choice of orbit means $f(g)$ supported on the
+finite word law. For $d$ the weak dimension set
+
+$$
+z=\frac{g}{\max(\sqrt d,\lVert g\rVert)},\qquad
+u=f(g)-\langle f(g),z\rangle z.
+$$
+
+It suffices for all but a $b/16$ fraction of a basis to admit
+such a choice with
+
+$$
+\mathbb E_g\left(1-\lVert f(g)\rVert^2+\lVert u\rVert^2\right)
+ \le t^{-310}.
+$$
+
+[TruncatedAxis](PowerGap/TruncatedAxis.lean) makes $z$ globally
+Lipschitz, including at zero. [Transverse](PowerGap/Transverse.lean)
+bounds the radial component of $u$ by
+$\left|\lVert g\rVert^2-d\right|/\sqrt d$.
+[MeanHit](PowerGap/MeanHit.lean) and
+[AverageLoss](PowerGap/AverageLoss.lean) extract a supporting
+atom from the loss estimate.
+
+The proposed choice uses the finite exponential tilt from
+[ExponentialLaw](PowerGap/ExponentialLaw.lean). The log potential
+has a supporting plane at every input. The first and second
+moments of the tilted law change by at most four times the
+maximum change in log weights. The second moment has a nonpositive
+monotonicity pairing with the quadratic penalty, as proved in
+[UtilityOrder](PowerGap/UtilityOrder.lean).
+[Cooling](PowerGap/Cooling.lean) gives the fixed point argument
+for Lipschitz maps with this property. The mean-loss bound
+itself remains open.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

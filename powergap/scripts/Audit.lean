@@ -293,6 +293,21 @@ import all PowerGap.WeakLaw
 import all PowerGap.GaussianPeak
 import all PowerGap.PeakCount
 import all PowerGap.GaussianReach
+import all PowerGap.TruncatedAxis
+import all PowerGap.Transverse
+import all PowerGap.RadialMargin
+import all PowerGap.MeanHit
+import all PowerGap.AverageLoss
+import all PowerGap.LossTarget
+import all PowerGap.ExponentialLaw
+import all PowerGap.LogPotential
+import all PowerGap.TiltMotion
+import all PowerGap.Dyad
+import all PowerGap.Utility
+import all PowerGap.UtilityOrder
+import all PowerGap.ClippedReward
+import all PowerGap.Cooling
+import all PowerGap.RandomPotential
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1013,6 +1028,52 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.choose_cheap
 #check BGT.Gap.Power.Rotations.Sketch.GaussianReach.disperses
 #print axioms BGT.Gap.Power.Rotations.Sketch.GaussianReach.disperses
+#check BGT.Gap.Power.Rotations.Sketch.radial_move
+#print axioms BGT.Gap.Power.Rotations.Sketch.radial_move
+#check BGT.Gap.Power.Rotations.Sketch.away_inner
+#print axioms BGT.Gap.Power.Rotations.Sketch.away_inner
+#check BGT.Gap.Power.Rotations.Sketch.height_margin
+#print axioms BGT.Gap.Power.Rotations.Sketch.height_margin
+#check BGT.Gap.Power.Rotations.Sketch.bary_hit
+#print axioms BGT.Gap.Power.Rotations.Sketch.bary_hit
+#check BGT.Gap.Power.Rotations.Sketch.loss_reach
+#print axioms BGT.Gap.Power.Rotations.Sketch.loss_reach
+#check BGT.Gap.Power.Rotations.Sketch.FitsBasis.disperses
+#print axioms BGT.Gap.Power.Rotations.Sketch.FitsBasis.disperses
+#check BGT.Gap.Power.Rotations.Sketch.mean_obstruction
+#print axioms BGT.Gap.Power.Rotations.Sketch.mean_obstruction
+#check BGT.Gap.Power.Rotations.Sketch.from_means
+#print axioms BGT.Gap.Power.Rotations.Sketch.from_means
+#check BGT.Gap.Power.Rotations.Sketch.mean_necessary
+#print axioms BGT.Gap.Power.Rotations.Sketch.mean_necessary
+#check BGT.Gap.Power.Rotations.Sketch.gibbs_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.gibbs_mean
+#check BGT.Gap.Power.Rotations.Sketch.logSum_tangent
+#print axioms BGT.Gap.Power.Rotations.Sketch.logSum_tangent
+#check BGT.Gap.Power.Rotations.Sketch.tilt_mono
+#print axioms BGT.Gap.Power.Rotations.Sketch.tilt_mono
+#check BGT.Gap.Power.Rotations.Sketch.gibbs_lipschitz
+#print axioms BGT.Gap.Power.Rotations.Sketch.gibbs_lipschitz
+#check BGT.Gap.Power.Rotations.Sketch.dyad_rot
+#print axioms BGT.Gap.Power.Rotations.Sketch.dyad_rot
+#check BGT.Gap.Power.Rotations.Sketch.output_mono
+#print axioms BGT.Gap.Power.Rotations.Sketch.output_mono
+#check BGT.Gap.Power.Rotations.Sketch.utility_advantage
+#print axioms BGT.Gap.Power.Rotations.Sketch.utility_advantage
+#check BGT.Gap.Power.Rotations.Sketch.response_change_penalty
+#print axioms BGT.Gap.Power.Rotations.Sketch.response_change_penalty
+#check BGT.Gap.Power.Rotations.Sketch.field_fit
+#print axioms BGT.Gap.Power.Rotations.Sketch.field_fit
+#check BGT.Gap.Power.Rotations.Sketch.field_move
+#print axioms BGT.Gap.Power.Rotations.Sketch.field_move
+#check BGT.Gap.Power.Rotations.Sketch.damped
+#print axioms BGT.Gap.Power.Rotations.Sketch.damped
+#check BGT.Gap.Power.Rotations.Sketch.damped_residual
+#print axioms BGT.Gap.Power.Rotations.Sketch.damped_residual
+#check BGT.Gap.Power.Rotations.Sketch.potential_plane
+#print axioms BGT.Gap.Power.Rotations.Sketch.potential_plane
+#check BGT.Gap.Power.Rotations.Sketch.potential_integrable
+#print axioms BGT.Gap.Power.Rotations.Sketch.potential_integrable
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1037,5 +1098,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 359 then throwError "Only {checked} theorems were audited"
+  if checked < 382 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

@@ -83,6 +83,20 @@ import all PowerGap.Rotations
 import all PowerGap.Horizon
 import all PowerGap.Saving
 import all PowerGap.Gain
+import all PowerGap.Diameter
+import all PowerGap.VolumeCost
+import all PowerGap.Budget
+import all PowerGap.SplitMetric
+import all PowerGap.Parts
+import all PowerGap.Selection
+import all PowerGap.Spacing
+import all PowerGap.TraceBlock
+import all PowerGap.BlockTarget
+import all PowerGap.Round
+import all PowerGap.Budgets
+import all PowerGap.Strong
+import all PowerGap.Labels
+import all PowerGap.Fix
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -287,6 +301,30 @@ import Lean
 #print axioms BGT.Gap.Power.gain_gt
 #check BGT.Gap.Power.gain_of_rotations
 #print axioms BGT.Gap.Power.gain_of_rotations
+#check BGT.Gap.Power.Rotations.joint_cost
+#print axioms BGT.Gap.Power.Rotations.joint_cost
+#check BGT.Gap.Power.Rotations.volume_cost
+#print axioms BGT.Gap.Power.Rotations.volume_cost
+#check BGT.Gap.Power.Rotations.Dense.descend
+#print axioms BGT.Gap.Power.Rotations.Dense.descend
+#check BGT.Gap.Power.Rotations.Preserves.letters
+#print axioms BGT.Gap.Power.Rotations.Preserves.letters
+#check BGT.Gap.Power.Rotations.selection
+#print axioms BGT.Gap.Power.Rotations.selection
+#check BGT.Gap.Power.Rotations.packing_lift
+#print axioms BGT.Gap.Power.Rotations.packing_lift
+#check BGT.Gap.Power.Rotations.packing_of_expansion
+#print axioms BGT.Gap.Power.Rotations.packing_of_expansion
+#check BGT.Gap.Power.Rotations.OneParameter.saving
+#print axioms BGT.Gap.Power.Rotations.OneParameter.saving
+#check BGT.Gap.Power.Rotations.Strong.weak_block
+#print axioms BGT.Gap.Power.Rotations.Strong.weak_block
+#check BGT.Gap.Power.Rotations.obstruction
+#print axioms BGT.Gap.Power.Rotations.obstruction
+#check BGT.Gap.Power.Rotations.select_data
+#print axioms BGT.Gap.Power.Rotations.select_data
+#check BGT.Gap.Power.Rotations.Weak.fix
+#print axioms BGT.Gap.Power.Rotations.Weak.fix
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -311,5 +349,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 101 then throwError "Only {checked} theorems were audited"
+  if checked < 113 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

@@ -139,6 +139,46 @@ follow from $K^{24}\le q^{25}$ and $K^{59999}\le q^{60000}$.
 [Horizon](PowerGap/Horizon.lean) proves the latter by twelve blocks
 of length $5000$ using $(q+1)^{5000}\le2q^{5000}$.
 
+## A one-parameter obstruction
+
+[Strong](PowerGap/Strong.lean) proves `Rotations.obstruction`.
+If the common conclusion up to $1+\log(10001)/\log(10000)$ fails,
+then there are arbitrarily large integers $t$ with `LargeBlock t`.
+The existence of such blocks has yet to be ruled out.
+
+[Round](PowerGap/Round.lean) replaces $n,m,h$ by a single scale
+$N=t^{300000}$, a word horizon $2^{t^{285000}}$, and a lower bound
+$t^{599993}$ on the number of bits in the alphabet.
+For a labelled family of rotations define its price at width $\rho$
+to be the least number of classes of operator diameter at most $\rho$
+needed to cover the labels. [Budget](PowerGap/Budget.lean) keeps a
+block of dimension $d$ and price $s$ under the condition
+
+$$
+s^{2N^2}\ \ge\ 2^{(Nd+d^2)h}.
+$$
+
+A split $d=a+b$ frees $2abh$ in the exponent. This pays for a
+restriction to a subfamily and leaves at least one of the two
+components above its required price. [Selection](PowerGap/Selection.lean)
+performs this operation with orthogonal approximants to the two
+compressions, keeping input and output embeddings separately.
+[TraceBlock](PowerGap/TraceBlock.lean) transfers the upper bound on
+separated families of relative words to the selected block.
+
+The resulting block has dimension at least $t^{299992}$ and price
+at least $2^{t^{599985}}$. Even after losing $t^{444000}$ bits,
+the relative rotations based at a retained label cannot preserve
+both sides of an orthogonal splitting to the scheduled tolerance
+if both dimensions are at least $t^{150000}$. The second selection
+in `Strong.weak_block` uses a higher rank threshold and allows
+a larger loss. [Fix](PowerGap/Fix.lean) proves that in this second
+block one can prescribe up to $t^{294000}$ unit vectors and ensure
+every relative word of length $q$ moves each vector by at most
+$q\,2^{-t^{2850}}$. This leaves another $t^{594000}$ bits of
+restriction before a splitting can occur with both dimensions at
+least $t^{297450}$.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.
@@ -388,6 +428,8 @@ This project uses Lean 4.36.0 and Mathlib
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The [Lake configuration](lakefile.toml)
 imports [Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean)
 at commit `2e68fdef246ac4b50fc6c8b9e72a158409d532f5`.
+The disjoint ball calculation in `VolumeCost` adapts
+`BGT.Walks.norm_packing` from `GrowthGap.RotationPacking`.
 The proof of `Code.step` adapts the padded digit argument in
 `GrowthGap.WideDigits`. The proof of `ascent` uses the induction in
 `GrowthGap.ShortChain` with the cyclic extension theorem in

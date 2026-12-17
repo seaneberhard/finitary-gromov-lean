@@ -1,0 +1,94 @@
+/- Lean proofs for the group growth gap, 17 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.Round
+public import PowerGap.Budgets
+
+/-! A one-parameter obstruction to a higher absolute exponent. One strong block also contains a weak block with a larger allowance for restricting labels. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+set_option exponentiation.threshold 1200000
+
+variable {t i : ℕ} {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {s : Finset I} {U : I → (E ≃ₗᵢ[ℝ] E)}
+
+structure Strong (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
+    (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
+  rank : t^299992 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^150000 ≤ t^300000
+  size : 2^(t^599985) ≤ price s U ((strong big).ρ i)
+  stop : ¬ Splits (strong big) i s U
+
+structure Weak (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
+    (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
+  rank : t^299984 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^297450 ≤ t^300000
+  size : 2^(t^599969) ≤ price s U ((weak big).ρ i)
+  stop : ¬ Splits (weak big) i s U
+
+theorem select_weak (big : 600001 ≤ t)
+    (dim : finrank ℝ E ≤ t^300000) (many : 2^(t^599985) ≤ price s U ((weak big).ρ 0)) :
+    ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
+      (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
+      (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
+  obtain ⟨j,F,f₁,f₂,f₃,u,V,L,R,sub,_,room,tracks,_,rank,mass,stop⟩ :=
+    selection (weak big) dim many
+  exact ⟨j,F,f₁,f₂,f₃,u,V,L,R,sub,tracks,large_space big rank (by decide),
+    room,massive big mass (by decide),stop⟩
+
+theorem Strong.weak_block {big : 600001 ≤ t} (a : Strong big i s U) :
+    ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
+      (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
+      (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
+  have tp : 0 < t := by omega
+  have p := (by positivity : 0 < t^299992).trans_le a.rank
+  have room := a.room
+  exact select_weak big (by omega) (a.size.trans (finer s U (between_width big (by omega))))
+
+def Bounded [DecidableEq (E ≃ₗᵢ[ℝ] E)] (big : 600001 ≤ t)
+    (i : ℕ) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop :=
+  ∀ q : ℕ, 2*q ≤ 2^(t^285000) → ∀ u ⊆ (relatives s U)^q,
+    (∀ X ∈ u, ∀ Y ∈ u, X ≠ Y →
+      2*(2*(q:ℝ)*(strong big).δ i + (((2^(t^285000):ℕ):ℝ)^100)⁻¹) < ‖op X-op Y‖) →
+    u.card ≤ 2^((t^300000)^2)
+
+/-- All quantifiers are finite-dimensional. This is the remaining
+obstruction in the symmetric packing problem. -/
+def LargeBlock (t : ℕ) : Prop :=
+  ∃ (big : 600001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)
+    (_ : InnerProductSpace ℝ E) (_ : FiniteDimensional ℝ E)
+    (_ : DecidableEq (E ≃ₗᵢ[ℝ] E)) (i : ℕ) (s : Finset I)
+    (U : I → (E ≃ₗᵢ[ℝ] E)), Strong big i s U ∧ Bounded big i s U
+
+theorem no_large_block (big : 600001 ≤ t) (h : ¬ LargeBlock t) :
+    Expansion (strong big) (2^(t^285000)) := by
+  intro I E f e₁ e₂ e₃ d i s U _ space rank _ mass stop
+  have a : Strong big i s U :=
+    ⟨large_space big rank (by decide),space,massive big mass (by decide),stop⟩
+  by_contra! no
+  refine h ⟨big,I,E,f,e₁,e₂,e₃,d,i,s,U,a,?_⟩
+  intro q len u sub sep
+  exact le_of_not_gt fun large => by
+    obtain ⟨X,hx,Y,hy,ne,small⟩ := no q len u sub large
+    exact (sep X hx Y hy ne).not_ge small
+
+theorem from_blocks (h : ∀ᶠ t : ℕ in atTop, ¬ LargeBlock t) : RotationSaving := by
+  apply OneParameter.saving
+  obtain ⟨T,H⟩ := eventually_atTop.1 h
+  refine ⟨max T 600001,fun t hi => ?_⟩
+  obtain ⟨ht,big⟩ := max_le_iff.mp hi
+  exact packing_of_expansion (strong big) (strong_fine big) (no_large_block big (H t ht))
+
+universe u
+
+theorem obstruction (bad : ¬∃ c : ℝ, ∀ α : ℝ, 0 < α → α ≤ gain → Certificate.{u} α c) :
+    ∃ᶠ t : ℕ in atTop, LargeBlock t :=
+  fun h => bad (gain_of_rotations (from_blocks h))
+
+end BGT.Gap.Power.Rotations

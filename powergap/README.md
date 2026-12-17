@@ -45,7 +45,9 @@ remain open in this development.
 The [symmetric rotation problem](NOTES.md#a-sufficient-estimate-for-a-strict-gain)
 gives a more focused target for a strict gain. The checked implication
 [`gain_of_rotations`](PowerGap/Gain.lean) requires the unproved hypothesis
-[`RotationSaving`](PowerGap/Saving.lean).
+[`RotationSaving`](PowerGap/Saving.lean). A further
+[reduction to a single parameter](NOTES.md#a-one-parameter-obstruction)
+identifies a family of finite-dimensional obstructions to this approach.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

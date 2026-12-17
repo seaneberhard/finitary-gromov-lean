@@ -10,3 +10,6 @@ public import PowerGap.Splice
 public import PowerGap.Escape
 public import PowerGap.Sections
 public import PowerGap.Subquotient
+public import PowerGap.Normal
+public import PowerGap.Derived
+public import PowerGap.Quartic

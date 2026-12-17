@@ -148,3 +148,15 @@ public import PowerGap.PairBudget
 public import PowerGap.PairPeak
 public import PowerGap.Marginal
 public import PowerGap.FlatPair
+public import PowerGap.SignAverage
+public import PowerGap.GramMean
+public import PowerGap.QuadMean
+public import PowerGap.Contract
+public import PowerGap.MultiGram
+public import PowerGap.MultiCut
+public import PowerGap.SampleMean
+public import PowerGap.Raw
+public import PowerGap.Purity
+public import PowerGap.FlatSlice
+public import PowerGap.SampleCost
+public import PowerGap.PairSample

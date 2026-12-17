@@ -150,6 +150,18 @@ import all PowerGap.PairBudget
 import all PowerGap.PairPeak
 import all PowerGap.Marginal
 import all PowerGap.FlatPair
+import all PowerGap.SignAverage
+import all PowerGap.GramMean
+import all PowerGap.QuadMean
+import all PowerGap.Contract
+import all PowerGap.MultiGram
+import all PowerGap.MultiCut
+import all PowerGap.SampleMean
+import all PowerGap.Raw
+import all PowerGap.Purity
+import all PowerGap.FlatSlice
+import all PowerGap.SampleCost
+import all PowerGap.PairSample
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -460,6 +472,30 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.marginal_cov
 #check BGT.Gap.Power.Rotations.Ready.flat_pair
 #print axioms BGT.Gap.Power.Rotations.Ready.flat_pair
+#check BGT.Gap.Power.Rotations.Sketch.fourth
+#print axioms BGT.Gap.Power.Rotations.Sketch.fourth
+#check BGT.Gap.Power.Rotations.Sketch.cov_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.cov_row
+#check BGT.Gap.Power.Rotations.Sketch.mix_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.mix_variance
+#check BGT.Gap.Power.Rotations.Sketch.contract_quad
+#print axioms BGT.Gap.Power.Rotations.Sketch.contract_quad
+#check BGT.Gap.Power.Rotations.Sketch.weight_cov
+#print axioms BGT.Gap.Power.Rotations.Sketch.weight_cov
+#check BGT.Gap.Power.Rotations.Sketch.piece_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.piece_bound
+#check BGT.Gap.Power.Rotations.Sketch.sampled_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.sampled_mean
+#check BGT.Gap.Power.Rotations.Sketch.pack_cov
+#print axioms BGT.Gap.Power.Rotations.Sketch.pack_cov
+#check BGT.Gap.Power.Rotations.Sketch.purity_eq
+#print axioms BGT.Gap.Power.Rotations.Sketch.purity_eq
+#check BGT.Gap.Power.Rotations.Sketch.slice_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.slice_bound
+#check BGT.Gap.Power.Rotations.Sketch.choose_lists
+#print axioms BGT.Gap.Power.Rotations.Sketch.choose_lists
+#check BGT.Gap.Power.Rotations.Sketch.sample_from_pairs
+#print axioms BGT.Gap.Power.Rotations.Sketch.sample_from_pairs
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -484,5 +520,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 154 then throwError "Only {checked} theorems were audited"
+  if checked < 166 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

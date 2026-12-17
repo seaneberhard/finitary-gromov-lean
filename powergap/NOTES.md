@@ -346,6 +346,42 @@ bound the low-rank contribution by $4\sqrt{80t^{150000}/d}$ and the
 tail by $4\sqrt d\,2^{-t^4}$. Their sum is at most $t^{-66000}$.
 Thus no deletion of exceptional directions is needed for this estimate.
 
+### Sampling a tensor with signs
+
+[SampleMean](PowerGap/SampleMean.lean) proves a variance estimate for
+any finite array of vectors $v_x$ with $\sum_x\|v_x\|^2\le1$.
+Here $x$ ranges over $j$ coordinates in a finite alphabet.
+Write $R=\sum_x v_x\otimes v_x$. In each slot take an independent
+table of $m$ rows of independent uniform signs. Let $G_i$ be its
+Gram matrix divided by $m$. Put
+
+$$
+Y=\sum_{x,y}\left(\prod_i G_i(x_i,y_i)\right) v_x\otimes v_y.
+$$
+
+Keep slot $i$ as part of the output, grouping its entries with the
+vectors $v_x$, and form the corresponding row covariance.
+Assume each such covariance has squared Hilbert–Schmidt norm at most
+$\theta$. When $2j/m\le1/2$ there are sign tables satisfying
+
+$$
+\|Y-R\|_{\mathrm{HS}}^2\le (2j/m)\theta+2(2j/m)^2.
+$$
+
+The [fourth moment](PowerGap/GramMean.lean) is a finite average. The
+[variance expansion](PowerGap/MultiGram.lean) groups terms by their
+nonempty set of centered slots. On $k$ such slots the covariance
+kernel has nonnegative entries and row sums at most $(2/m)^k$.
+[MultiCut](PowerGap/MultiCut.lean) uses the hypothesis on $\theta$
+for $k=1$. The other terms need only the total mass bound.
+
+[PairSample](PowerGap/PairSample.lean) supplies $\theta=2t^{-66000}$
+from the preceding tensor estimate, for every choice of the second
+slot. The coefficient space for the remaining slots may depend on that
+choice. Taking $j\le t^{18000}$ and $m=t^{258000}$ gives squared error
+at most $t^{-305999}$. This step controls the sampling error. To rule
+out the adjusted obstruction one still needs further growth estimates.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

@@ -38,6 +38,7 @@ import all PowerGap.Common
 import all PowerGap.LogSquare
 import all PowerGap.Metric
 import all PowerGap.Both
+import all PowerGap.Main
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -158,6 +159,14 @@ import Lean
 #print axioms BGT.Gap.Power.simple_square
 #check BGT.Gap.Power.simple_diameter
 #print axioms BGT.Gap.Power.simple_diameter
+#check BGT.Gap.Power.certified_two
+#print axioms BGT.Gap.Power.certified_two
+#check BGT.Gap.Power.certified_range
+#print axioms BGT.Gap.Power.certified_range
+#check BGT.Gap.Power.Certificate.lower
+#print axioms BGT.Gap.Power.Certificate.lower
+#check BGT.Gap.Power.Certificate.diameter
+#print axioms BGT.Gap.Power.Certificate.diameter
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -182,5 +191,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 59 then throwError "Only {checked} theorems were audited"
+  if checked < 63 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

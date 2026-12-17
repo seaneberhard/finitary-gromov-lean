@@ -1,23 +1,25 @@
 # Verified proof snapshots
 
-## Release candidate for the one-ball result
+## Release candidate for the common exponent $\alpha=2$
 
-[Commit 86a08180b233b35f96811f5fdfac775c871bbca9](https://github.com/seaneberhard/finitary-gromov-lean/commit/86a08180b233b35f96811f5fdfac775c871bbca9)
+[Commit 67f504d80451b8b5c27bac68c388cec33680159f](https://github.com/seaneberhard/finitary-gromov-lean/commit/67f504d80451b8b5c27bac68c388cec33680159f)
 passed both projects' regular checks on 17 December 2026. A fresh kernel
 replay of PowerGap including its imports also passed. This is a tested
 source revision. A release tag and an archival DOI are separate steps.
 
-The theorem [growth_outside](https://github.com/seaneberhard/finitary-gromov-lean/blob/86a08180b233b35f96811f5fdfac775c871bbca9/powergap/PowerGap/Outside.lean)
-gives the uniform bound $|B_A(R)|>\exp(R^{1/12}/4)$ at all real $R\ge1$
-when the group is not virtually nilpotent and every finitely generated
-perfect normal subgroup is finite. The same file covers residually soluble
-groups. The [general alternative](https://github.com/seaneberhard/finitary-gromov-lean/blob/86a08180b233b35f96811f5fdfac775c871bbca9/powergap/PowerGap/Alternative.lean)
-specifies what the proof gives in the remaining case.
+[The common short series](https://github.com/seaneberhard/finitary-gromov-lean/blob/67f504d80451b8b5c27bac68c388cec33680159f/powergap/PowerGap/LogSquare.lean) has witnesses at
+$R^{1/10}$ under the hypothesis
+$\log |B_A(R)|\le10^{-223}(\log R)^2$.
+[The growth theorems](https://github.com/seaneberhard/finitary-gromov-lean/blob/67f504d80451b8b5c27bac68c388cec33680159f/powergap/PowerGap/Both.lean) apply to arbitrary finitely
+generated groups outside virtual nilpotence and to nonabelian finite
+simple groups through the Cayley diameter. This revision proves the
+endpoint directly. The next revision packages the results in a single
+certificate and deduces the full range $0<\alpha\le2$.
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 370 theorems across 32 modules, fresh kernel replay |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 404 theorems across 37 modules, fresh kernel replay |
 
 The Vtlean build includes existing deprecation and linter warnings.
 PowerGap's audit checks all theorem declarations in the local proof
@@ -32,12 +34,12 @@ The first run needs the pinned dependencies and sufficient space for
 both toolchains and both Mathlib builds.
 
 ```sh
-git switch --detach 86a08180b233b35f96811f5fdfac775c871bbca9
+git switch --detach 67f504d80451b8b5c27bac68c388cec33680159f
 git rev-parse 'HEAD^{tree}'
 bash scripts/check-release.sh --fresh
 ```
 
-The expected Git tree is `bc739259977b9cf926e3d1832a605655bbdd139d`.
+The expected Git tree is `c32f7f082d1eb09da27a012e59daabe5a5b77ee0`.
 The SHA-256 digests of the two lock files are
 
 ```text
@@ -45,13 +47,7 @@ The SHA-256 digests of the two lock files are
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
 
-## Earlier snapshots
-
-[Commit c932beb](https://github.com/seaneberhard/finitary-gromov-lean/commit/c932beb593c40d10cd1241ab4a6dc7ab0a1b74ec)
-is the earlier release candidate with exponent $1/22$. It passed both
-regular checks and a fresh PowerGap replay for 278 theorems in 29 modules.
-The [original verification guide](https://github.com/seaneberhard/finitary-gromov-lean/blob/1c98d786d327cbba23ad225fd0483e479a406812/VERIFICATION.md)
-lists its exact build commands.
+[Earlier verification records](https://github.com/seaneberhard/finitary-gromov-lean/blob/67f504d80451b8b5c27bac68c388cec33680159f/VERIFICATION.md) are archived in the Git history.
 
 ## Verify later revisions
 

@@ -36,3 +36,4 @@ public import PowerGap.Common
 public import PowerGap.LogSquare
 public import PowerGap.Metric
 public import PowerGap.Both
+public import PowerGap.Main

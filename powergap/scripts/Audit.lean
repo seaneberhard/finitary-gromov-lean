@@ -308,6 +308,20 @@ import all PowerGap.UtilityOrder
 import all PowerGap.ClippedReward
 import all PowerGap.Cooling
 import all PowerGap.RandomPotential
+import all PowerGap.BasisMeans
+import all PowerGap.OutputIntegral
+import all PowerGap.MeanPenalty
+import all PowerGap.GaussianScale
+import all PowerGap.OrthoIsotropy
+import all PowerGap.PenaltyShape
+import all PowerGap.ResidualMoment
+import all PowerGap.Covariance
+import all PowerGap.CovarianceBound
+import all PowerGap.Temperature
+import all PowerGap.UtilityWeight
+import all PowerGap.TiltRotation
+import all PowerGap.RotatedMean
+import all PowerGap.PenaltyRotation
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1074,6 +1088,48 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.potential_plane
 #check BGT.Gap.Power.Rotations.Sketch.potential_integrable
 #print axioms BGT.Gap.Power.Rotations.Sketch.potential_integrable
+#check BGT.Gap.Power.Rotations.Sketch.interim_mono
+#print axioms BGT.Gap.Power.Rotations.Sketch.interim_mono
+#check BGT.Gap.Power.Rotations.Sketch.mixture_mono
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixture_mono
+#check BGT.Gap.Power.Rotations.Sketch.penalty_exists
+#print axioms BGT.Gap.Power.Rotations.Sketch.penalty_exists
+#check BGT.Gap.Power.Rotations.Sketch.penalty_move
+#print axioms BGT.Gap.Power.Rotations.Sketch.penalty_move
+#check BGT.Gap.Power.Rotations.Sketch.gauss_pair
+#print axioms BGT.Gap.Power.Rotations.Sketch.gauss_pair
+#check BGT.Gap.Power.Rotations.Sketch.gaussNormSq
+#print axioms BGT.Gap.Power.Rotations.Sketch.gaussNormSq
+#check BGT.Gap.Power.Rotations.Sketch.basis_prior
+#print axioms BGT.Gap.Power.Rotations.Sketch.basis_prior
+#check BGT.Gap.Power.Rotations.Sketch.mixture_upper
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixture_upper
+#check BGT.Gap.Power.Rotations.Sketch.mixture_shape
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixture_shape
+#check BGT.Gap.Power.Rotations.Sketch.mixture_axis
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixture_axis
+#check BGT.Gap.Power.Rotations.Sketch.moment_symmetric
+#print axioms BGT.Gap.Power.Rotations.Sketch.moment_symmetric
+#check BGT.Gap.Power.Rotations.Sketch.residual_global
+#print axioms BGT.Gap.Power.Rotations.Sketch.residual_global
+#check BGT.Gap.Power.Rotations.Sketch.residual_subspace
+#print axioms BGT.Gap.Power.Rotations.Sketch.residual_subspace
+#check BGT.Gap.Power.Rotations.Sketch.temp_dust
+#print axioms BGT.Gap.Power.Rotations.Sketch.temp_dust
+#check BGT.Gap.Power.Rotations.Sketch.WeakLaw.weight
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.weight
+#check BGT.Gap.Power.Rotations.Sketch.WeakLaw.transfer
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.transfer
+#check BGT.Gap.Power.Rotations.Sketch.WeakLaw.matrix_shift
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.matrix_shift
+#check BGT.Gap.Power.Rotations.Sketch.WeakLaw.penalty_shift
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.penalty_shift
+#check BGT.Gap.Power.Rotations.Sketch.WeakLaw.field_rot
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.field_rot
+#check BGT.Gap.Power.Rotations.Sketch.WeakLaw.transverse_rot
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.transverse_rot
+#check BGT.Gap.Power.Rotations.Sketch.WeakLaw.fixed_residual
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.fixed_residual
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1098,5 +1154,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 382 then throwError "Only {checked} theorems were audited"
+  if checked < 403 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

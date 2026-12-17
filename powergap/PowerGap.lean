@@ -306,3 +306,17 @@ public import PowerGap.UtilityOrder
 public import PowerGap.ClippedReward
 public import PowerGap.Cooling
 public import PowerGap.RandomPotential
+public import PowerGap.BasisMeans
+public import PowerGap.OutputIntegral
+public import PowerGap.MeanPenalty
+public import PowerGap.GaussianScale
+public import PowerGap.OrthoIsotropy
+public import PowerGap.PenaltyShape
+public import PowerGap.ResidualMoment
+public import PowerGap.Covariance
+public import PowerGap.CovarianceBound
+public import PowerGap.Temperature
+public import PowerGap.UtilityWeight
+public import PowerGap.TiltRotation
+public import PowerGap.RotatedMean
+public import PowerGap.PenaltyRotation

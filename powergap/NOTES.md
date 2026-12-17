@@ -815,6 +815,46 @@ monotonicity pairing with the quadratic penalty, as proved in
 for Lipschitz maps with this property. The mean-loss bound
 itself remains open.
 
+### The common penalty
+
+Let $L=t^{900000}$ and let $h$ be the closest point to $g$ in
+the ball of radius $L$. For input $x$ from the chosen basis the
+log weight on a rotation $V$ is
+
+$$
+L\left(\langle Vx,h\rangle-\langle M,(Vx)(Vx)^*\rangle\right).
+$$
+
+Write $C(M)$ for the second moment of $Vx$ under the tilted law,
+averaged over $x$ and $g$.
+[MeanPenalty](PowerGap/MeanPenalty.lean) constructs $M=L C(M)$
+using the contraction from the preceding step.
+[PenaltyShape](PowerGap/PenaltyShape.lean) gives
+
+$$
+\lVert C(M)-I/d\rVert_{\mathrm{HS}}\le 2/d .
+$$
+
+This works for one common penalty. The output for any particular
+basis vector may have a different covariance. For the transverse
+residual $u$ of the conditional mean,
+[CovarianceBound](PowerGap/CovarianceBound.lean) proves that every
+fixed subspace $Q$ satisfies
+
+$$
+\mathbb E_{x,g}\lVert P_Q u\rVert^2\le 8\dim(Q)/d.
+$$
+
+[RotatedMean](PowerGap/RotatedMean.lean) bounds the change in the
+penalty under a rotation letter.
+[PenaltyRotation](PowerGap/PenaltyRotation.lean) shows that the
+conditional mean and its transverse residual are approximately
+equivariant at every Gaussian input. At each basis vector the
+residual covariance commutes with the letters to within
+$\delta_k 2^{t^{102}}$, where $\delta_k$ is the weak error scale.
+This permits a spectral cut. Turning that cut into the required
+mean-loss bound needs further arguments.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

@@ -22,15 +22,15 @@ variable {G : Type u} [Group G] {R : ℝ}
 exclude perfect terms of the derived series itself. -/
 theorem growth_without_term (A : Finset G) (top : Subgroup.closure (A : Set G) = ⊤)
     (nv : ¬Group.IsVirtuallyNilpotent G) (no : ∀ i, ¬PerfectTerm G i) (big : 1 ≤ R) :
-    exp (R^(1/22:ℝ) / 6) < ((ball A R).card:ℝ) := by
+    exp (R^(1/12:ℝ) / 4) < ((ball A R).card:ℝ) := by
   have pos : (1:ℝ) ≤ (ball A R).card := by
     exact_mod_cast (show 1 ≤ (ball A R).card from (by decide : (1:ℕ) ≤ 2).trans
       (size_at_least_two A top nv big))
   have b := (growth_or_perfect A top nv big).resolve_right (no _)
   apply (lt_log_iff_exp_lt (zero_lt_one.trans_le pos)).mp
-  rw [div_lt_iff₀ (by norm_num : (0:ℝ) < 6),mul_comm]
-  apply lt_of_pow_lt_pow_left₀ 22 (mul_nonneg (by norm_num) (log_nonneg pos))
-  have eq := rpow_inv_natCast_pow (zero_le_one.trans big) (show (22:ℕ) ≠ 0 by decide)
+  rw [div_lt_iff₀ (by norm_num : (0:ℝ) < 4),mul_comm]
+  apply lt_of_pow_lt_pow_left₀ 12 (mul_nonneg (by norm_num) (log_nonneg pos))
+  have eq := rpow_inv_natCast_pow (zero_le_one.trans big) (show (12:ℕ) ≠ 0 by decide)
   norm_num at eq
   rw [eq,mul_pow]
   exact b
@@ -41,7 +41,7 @@ theorem growth_outside (A : Finset G)
     (top : Subgroup.closure (A : Set G) = ⊤) (nv : ¬Group.IsVirtuallyNilpotent G)
     (no : ∀ P : Subgroup G, P.Normal → Group.FG P → Group.IsPerfect P → Finite P)
     (big : 1 ≤ R) :
-    exp (R^(1/22:ℝ) / 6) < ((ball A R).card:ℝ) := by
+    exp (R^(1/12:ℝ) / 4) < ((ball A R).card:ℝ) := by
   refine growth_without_term A top nv ?_ big
   intro i h
   exact (not_finite_iff_infinite.mpr h.infinite)
@@ -76,7 +76,7 @@ theorem ResiduallySoluble.perfect (rs : ResiduallySoluble G)
 theorem growth_residually_soluble (A : Finset G)
     (top : Subgroup.closure (A : Set G) = ⊤) (nv : ¬Group.IsVirtuallyNilpotent G)
     (rs : ResiduallySoluble G) (big : 1 ≤ R) :
-    exp (R^(1/22:ℝ) / 6) < ((ball A R).card:ℝ) := by
+    exp (R^(1/12:ℝ) / 4) < ((ball A R).card:ℝ) := by
   refine growth_outside A top nv ?_ big
   intro P _ _ perfect
   rw [rs.perfect perfect]

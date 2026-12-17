@@ -15,6 +15,8 @@ import all PowerGap.Subquotient
 import all PowerGap.Normal
 import all PowerGap.Derived
 import all PowerGap.Quartic
+import all PowerGap.Factors
+import all PowerGap.MatrixOrder
 import all PowerGap.Fee
 import all PowerGap.Perm
 import all PowerGap.Linear
@@ -28,6 +30,7 @@ import all PowerGap.PathCount
 import all PowerGap.Stop
 import all PowerGap.Perfect
 import all PowerGap.Quotient
+import all PowerGap.Radii
 import all PowerGap.Alternative
 import all PowerGap.Outside
 import Lean
@@ -80,8 +83,18 @@ import Lean
 #print axioms BGT.Gap.Power.growth_derived
 #check BGT.Gap.Power.soluble_growth
 #print axioms BGT.Gap.Power.soluble_growth
-#check BGT.Gap.Power.Length.projective_fee
-#print axioms BGT.Gap.Power.Length.projective_fee
+#check BGT.Gap.Power.Length.pair_not_prime
+#print axioms BGT.Gap.Power.Length.pair_not_prime
+#check BGT.Gap.Power.Length.weight_lower
+#print axioms BGT.Gap.Power.Length.weight_lower
+#check BGT.Gap.Power.Length.image_weight
+#print axioms BGT.Gap.Power.Length.image_weight
+#check BGT.Gap.Power.Length.auto_dvd
+#print axioms BGT.Gap.Power.Length.auto_dvd
+#check BGT.Gap.Power.Length.projective_degree
+#print axioms BGT.Gap.Power.Length.projective_degree
+#check BGT.Gap.Power.Length.Earlier.stabilizer
+#print axioms BGT.Gap.Power.Length.Earlier.stabilizer
 #check BGT.Gap.Power.Length.action_fee
 #print axioms BGT.Gap.Power.Length.action_fee
 #check BGT.Gap.Power.Length.reduce_prime
@@ -100,6 +113,8 @@ import Lean
 #print axioms BGT.Gap.Power.Path.count
 #check BGT.Gap.Power.Thin.stabilize
 #print axioms BGT.Gap.Power.Thin.stabilize
+#check BGT.Gap.Power.action_budget
+#print axioms BGT.Gap.Power.action_budget
 #check BGT.Gap.Power.perfect_reduction
 #print axioms BGT.Gap.Power.perfect_reduction
 #check BGT.Gap.Power.reach_bracket
@@ -110,6 +125,10 @@ import Lean
 #print axioms BGT.Gap.Power.Thin.image_vn
 #check BGT.Gap.Power.perfect_quotient
 #print axioms BGT.Gap.Power.perfect_quotient
+#check BGT.Gap.Power.ball_linear
+#print axioms BGT.Gap.Power.ball_linear
+#check BGT.Gap.Power.log_budget
+#print axioms BGT.Gap.Power.log_budget
 #check BGT.Gap.Power.growth_or_perfect
 #print axioms BGT.Gap.Power.growth_or_perfect
 #check BGT.Gap.Power.growth_outside
@@ -140,5 +159,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 42 then throwError "Only {checked} theorems were audited"
+  if checked < 50 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

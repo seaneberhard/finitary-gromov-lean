@@ -23,7 +23,7 @@ generated perfect normal subgroup is finite, the
 [growth theorem](powergap/PowerGap/Outside.lean) gives
 
 $$
-|B_S(R)|>\exp(R^{1/22}/6)\qquad(R\ge1).
+|B_S(R)|>\exp(R^{1/12}/4)\qquad(R\ge1).
 $$
 
 This includes residually soluble groups. The general stretched-exponential

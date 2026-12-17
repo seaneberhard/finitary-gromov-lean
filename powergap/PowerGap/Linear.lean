@@ -18,18 +18,27 @@ section Weight
 variable {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
   {ρ : Representation K G V} {W : Submodule K V} {n i : ℕ}
 
-theorem kill_weight [Finite G] [Group.IsSolvable G] [FiniteDimensional K V]
+theorem kill_weight [IsAlgClosed K] [Finite G] [Group.IsSolvable G] [FiniteDimensional K V]
     (u : SimpleSpace ρ) (sm : Earlier (finrank K V))
     {H : Subgroup G} (t : Stable (ρ.comp H.subtype) W)
     (ne : W ≠ ⊥) (lt : finrank K W < finrank K V)
-    (le : Subgroup.derivedSeries G i ≤ H) (bd : i+fee (finrank K W)+2 ≤ fee (finrank K V)) :
+    (le : Subgroup.derivedSeries G i ≤ H) (bd : i+deg (finrank K W) ≤ deg (finrank K V)) :
     Subgroup.derivedSeries G (fee (finrank K V)-2) ≤ ρ.ker := by
+  have pos := Nat.pos_of_ne_zero (Submodule.finrank_eq_zero.not.mpr ne)
+  obtain ⟨Y,s,nz,simple⟩ := simple_subspace t.onSpace pos
+  let U := Y.map W.subtype
+  have une : U ≠ ⊥ := by
+    have eq := (Submodule.equivMapOfInjective W.subtype W.injective_subtype Y).finrank_eq
+    rwa [Ne,← Submodule.finrank_eq_zero,← eq,Submodule.finrank_eq_zero]
+  have earlier := sm.simple s.onSpace (Y.finrank_le.trans_lt lt) simple
+  have b := deg_mono Y.finrank_le
   apply (Subgroup.derivedSeries_antitone G
-    (by omega : i+fee (finrank K W) ≤ fee (finrank K V)-2)).trans
-  apply u.normal_fix _ ne
+    (by unfold fee; omega : i+(fee (finrank K Y)-2) ≤ fee (finrank K V)-2)).trans
+  apply u.normal_fix _ une
   intro g hg x hx
   obtain ⟨y,hy,rfl⟩ := restrict_derived le _ hg
-  exact t.fix (sm t.onSpace lt hy) hx
+  obtain ⟨v,hv,rfl⟩ := hx
+  exact congrArg Subtype.val (s.fix (earlier hy) hv)
 
 end Weight
 
@@ -47,7 +56,8 @@ theorem nonscalar [Finite G] [Group.IsSolvable G] [FiniteDimensional K V]
   have proper := u.proper faith out ne
   have pos := Nat.pos_of_ne_zero (Submodule.finrank_eq_zero.not.mpr ne)
   have lt := (lt_mul_of_one_lt_left pos (one_lt_index_of_ne_top proper)).trans_le size
-  obtain ⟨i,le,bd⟩ := sm.stabilizer proper pos size
+  have le := sm.stabilizer (inertia E χ) ((Nat.le_mul_of_pos_right _ pos).trans size)
+  have bd := deg_pair (Nat.pos_of_ne_zero (inertia E χ).index_ne_zero_of_finite) pos size
   exact kill_weight u sm (inertia_stable ρ χ) ne lt le bd
 
 end Abelian
@@ -71,7 +81,7 @@ theorem projective [Nontrivial V] [Group F] [Finite F]
   have inc : center N ≤ A := (center_le_centralizer _).trans max
   let : A.Normal := two.normal inc
   obtain ⟨χ,ne⟩ := weight_exists (τ.comp A.subtype)
-  let W := weight (τ.comp A.subtype) χ
+  let W := BGT.LinearLength.weight (τ.comp A.subtype) χ
   have pos : 0 < finrank K W := Nat.pos_of_ne_zero (Submodule.finrank_eq_zero.not.mpr ne)
   have size : A.index * finrank K W ≤ finrank K V := by
     have le := z.inertia_le two max ne
@@ -89,22 +99,19 @@ theorem projective [Nontrivial V] [Group F] [Finite F]
   have lt := (lt_mul_of_one_lt_left pos h).trans_le size
   obtain ⟨r,rp,sz,auto,act⟩ := elementary_step hp ex big
   let f := (conjugation E).comp q
-  have step : ∃ i, Subgroup.derivedSeries G i ≤ f.ker ∧ i+1+fee (finrank K W)+2 ≤ fee (finrank K V) := by
-
+  have step : ∃ i, Subgroup.derivedSeries G i ≤ f.ker ∧
+      i+1+deg (finrank K W) ≤ deg (finrank K V) := by
     have dvd : A.index ∣ Nat.card E := by
       rw [← projective_center c eq sur]
       exact index_dvd_of_le inc
-    rcases projective_fee hp rp h sz sq dvd with wide|small
+    rw [sz] at sq dvd
+    have sum := deg_pair (show 0 < A.index by omega) pos size
+    rcases projective_degree hp rp h sq dvd with ⟨lt',charge⟩|small
     · have a := (Nat.le_mul_of_pos_right A.index pos).trans size
-      have lt' : r < A.index := lt_of_not_ge fun bad => wide.not_ge (Nat.log_mono_right bad)
-      exact ⟨fee r,act sm (lt'.trans_le a) f,room_action pos h size (by unfold fee; omega)⟩
-    have b : Nat.card f.range ≤ Nat.card (MulAut E) :=
-      Nat.card_le_card_of_injective f.range.subtype f.range.subtype_injective
-    have u := Nat.log_mono_right (b := 2) h
-    rw [show Nat.log 2 2 = 1 by decide] at u
-    have eq : 9*Nat.log 2 A.index-2 = 9*Nat.log 2 A.index-3+1 := by omega
-    rw [eq] at small
-    exact ⟨_,image_lt f ((b.trans_lt auto).trans_le small),room_action pos h size (by omega)⟩
+      exact ⟨fee r,act sm (lt'.trans_le a) f,by omega⟩
+    have lower : 3 ≤ deg A.index := (show 3 ≤ deg 2 by decide).trans (deg_mono h)
+    have div := f.range.card_subgroup_dvd_card.trans auto
+    exact ⟨deg A.index - 1, image_weight f ((weight_mono div small.1.ne').trans small.2),by omega⟩
   obtain ⟨i,le,bd⟩ := step
   have next : Subgroup.derivedSeries G (i+1) ≤ centralizer (N : Set G) :=
     (commutator_mono le le).trans (projective_comm eq E)
@@ -166,10 +173,13 @@ theorem step_dimension [Finite G] (ρ : Representation K G V)
 
 theorem earlier (n : ℕ) : Earlier n := by
   induction n with
-  | zero => exact fun _ h => (Nat.not_lt_zero _ h).elim
+  | zero => exact ⟨fun _ h => (Nat.not_lt_zero _ h).elim,fun _ h => (Nat.not_lt_zero _ h).elim⟩
   | succ n ih =>
-    intro K G V _ _ _ _ _ _ _ ρ lt
-    exact step_dimension ρ (ih.mono (Nat.le_of_lt_succ lt))
+    constructor
+    · intro K G V _ _ _ _ _ _ _ ρ lt
+      exact step_dimension ρ (ih.mono (Nat.le_of_lt_succ lt))
+    intro K G V _ _ _ _ _ _ _ _ ρ lt s
+    exact core_bound ih ρ (Nat.le_of_lt_succ lt) s
 
 theorem action_fee {ρ : Representation K G V} [Finite ρ.asGroupHom.range] :
     Subgroup.derivedSeries G (fee (finrank K V)) ≤ ρ.ker := by

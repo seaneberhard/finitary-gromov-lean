@@ -13,6 +13,8 @@ public import PowerGap.Subquotient
 public import PowerGap.Normal
 public import PowerGap.Derived
 public import PowerGap.Quartic
+public import PowerGap.Factors
+public import PowerGap.MatrixOrder
 public import PowerGap.Fee
 public import PowerGap.Perm
 public import PowerGap.Linear
@@ -26,5 +28,6 @@ public import PowerGap.PathCount
 public import PowerGap.Stop
 public import PowerGap.Perfect
 public import PowerGap.Quotient
+public import PowerGap.Radii
 public import PowerGap.Alternative
 public import PowerGap.Outside

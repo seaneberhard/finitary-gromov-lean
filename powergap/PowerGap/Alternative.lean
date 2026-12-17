@@ -2,7 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.Quotient
-public import PowerGap.Baseline
+public import PowerGap.Radii
 public import Mathlib.GroupTheory.IsPerfect
 
 /-! The growth alternative at real radii, in any universe. The exceptional
@@ -46,29 +46,9 @@ theorem PerfectTerm.transfer (e : F ≃* G) (h : PerfectTerm F d) : PerfectTerm 
     exact Infinite.of_injective a a.injective
   exact transfer_vn (QuotientGroup.congr _ _ e eq) h.quotient
 
-theorem log_budget (two : 2 ≤ n) :
-    2 ≤ Nat.log 2 n + 1 ∧
-      6400 * ((Nat.log 2 n:ℝ)+1)^22 ≤ 6^22*(log n)^22 := by
-  have low := Nat.log_mono_right (b := 2) two
-  rw [show Nat.log 2 2 = 1 by decide] at low
-  refine ⟨by omega,?_⟩
-  have pos : 0 < n := by omega
-  have b : (2:ℝ)^(Nat.log 2 n) ≤ n := by exact_mod_cast Nat.pow_log_le_self 2 pos.ne'
-  have logs := log_le_log (by positivity) b
-  rw [log_pow] at logs
-  have one : (1:ℝ) ≤ Nat.log 2 n := by exact_mod_cast low
-  have half : (1:ℝ)/2 ≤ log 2 := by
-    linarith [one_sub_inv_le_log_of_pos (by norm_num : (0:ℝ) < 2)]
-  have bound : (Nat.log 2 n:ℝ) + 1 ≤ 4*log n := by
-    linarith [mul_le_mul_of_nonneg_left half (Nat.cast_nonneg (Nat.log 2 n))]
-  calc
-    _ ≤ 6400*(4*log n)^22 := by gcongr
-    _ = (6400*4^22)*(log n)^22 := by ring
-    _ ≤ _ := mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
-
 theorem term_from_ball (A : Finset G)
     (top : Subgroup.closure (A : Set G) = ⊤) (nv : ¬Group.IsVirtuallyNilpotent G)
-    (two : 2 ≤ m) (room : 6400*m^22 ≤ ⌊R⌋₊) (cap : (ball A R).card < 2^m) :
+    (two : 2 ≤ m) (room : 6400*m^12 ≤ ⌊R⌋₊) (cap : (ball A R).card < 2^m) :
     PerfectTerm G (terminalDepth m) := by
   classical
   let S := marking A
@@ -103,11 +83,11 @@ actual ball size. It does not assert the first alternative in all groups. -/
 theorem growth_or_perfect (A : Finset G)
     (top : Subgroup.closure (A : Set G) = ⊤) (nv : ¬Group.IsVirtuallyNilpotent G)
     (big : 1 ≤ R) :
-    R < 6^22*(log ((ball A R).card:ℝ))^22 ∨
+    R < 4^12*(log ((ball A R).card:ℝ))^12 ∨
       PerfectTerm G (terminalDepth (Nat.log 2 (ball A R).card + 1)) := by
-  by_cases small : R < 6^22*(log ((ball A R).card:ℝ))^22
+  by_cases small : R < 4^12*(log ((ball A R).card:ℝ))^12
   · exact .inl small
-  obtain ⟨two,le⟩ := log_budget (size_at_least_two A top nv big)
+  obtain ⟨two,le⟩ := log_budget (radius_test A top nv big (le_of_not_gt small))
   apply Or.inr
   refine term_from_ball A top nv two ?_ (Nat.lt_pow_succ_log_self (by decide : 1 < 2) _)
   apply Nat.le_floor

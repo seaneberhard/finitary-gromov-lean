@@ -6,32 +6,35 @@ The dimensional induction and its numerical budgets have been modified. -/
 module
 public import PowerGap.Fee
 
-/-! The dimension induction for finite soluble linear groups. The count of
-automorphisms is strict since the zero map is not an automorphism. -/
+/-! The dimension induction for finite soluble linear groups. The two
+induction hypotheses separate arbitrary and irreducible actions. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Length
 open BGT.LinearLength Subgroup Module Classical
 
-/-- The induction hypothesis covers arbitrary fields. -/
-def Earlier (n : ℕ) : Prop :=
-  ∀ {K G V : Type} [Field K] [Group G] [Finite G] [Group.IsSolvable G]
+structure Earlier (n : ℕ) : Prop where
+  all : ∀ {K G V : Type} [Field K] [Group G] [Finite G] [Group.IsSolvable G]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V] (ρ : Representation K G V),
     finrank K V < n → Subgroup.derivedSeries G (fee (finrank K V)) ≤ ρ.ker
+  simple : ∀ {K G V : Type} [Field K] [IsAlgClosed K] [Group G] [Finite G]
+    [Group.IsSolvable G] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    (ρ : Representation K G V), finrank K V < n → SimpleSpace ρ →
+    Subgroup.derivedSeries G (fee (finrank K V) - 2) ≤ ρ.ker
 
 section Flag
 variable {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] {ρ : Representation K G V} {n : ℕ}
 
 theorem Earlier.mono (h : Earlier n) {k : ℕ} (le : k ≤ n) : Earlier k :=
-  fun τ lt => h τ (lt.trans_le le)
+  ⟨fun τ lt => h.all τ (lt.trans_le le),fun τ lt => h.simple τ (lt.trans_le le)⟩
 
 theorem Earlier.half (h : Earlier n) (two : 2 ≤ n) [Finite G] [Group.IsSolvable G]
     (τ : Representation K G V) (size : 2*finrank K V ≤ n) :
     Subgroup.derivedSeries G (fee n - 2) ≤ τ.ker := by
   have b := fee_double two size
   exact (Subgroup.derivedSeries_antitone G (by omega : fee (finrank K V) ≤ fee n - 2)).trans
-    (h τ (by omega))
+    (h.all τ (by omega))
 
 def CoreBound (G K : Type) [Group G] [Field K] (n : ℕ) : Prop :=
   ∀ {U : Type} [AddCommGroup U] [Module K U] [FiniteDimensional K U]
@@ -69,41 +72,9 @@ section Actions
 open scoped IsMulCommutative
 variable {p : ℕ}
 
-theorem strict_auto {E : Type} [CommGroup E] [Finite E] [Fact p.Prime]
-    [Module (ZMod p) (Additive E)] (big : 1 < Nat.card E) :
-    Nat.card (MulAut E) < Nat.card E ^ finrank (ZMod p) (Additive E) := by
-  let : Module.Finite (ZMod p) (Additive E) := Module.Finite.of_finite
-  let b := Module.finBasis (ZMod p) (Additive E)
-  let F := fun a : MulAut E => fun i => (autoLinear p a (b i)).toMul
-  have inj : Function.Injective F := by
-    intro x y eq
-    apply auto_injective (p := p)
-    apply b.ext
-    intro i
-    exact congrArg Additive.ofMul (congrFun eq i)
-  have miss : ¬Function.Surjective F := by
-    intro sur
-    obtain ⟨a,ha⟩ := sur (fun _ => (1:E))
-    have zero : autoLinear p a = 0 := by
-      apply b.ext
-      intro i
-      exact congrArg Additive.ofMul (congrFun ha i)
-    have : Nontrivial E := Finite.one_lt_card_iff_nontrivial.mp big
-    obtain ⟨x,hx⟩ := exists_ne (1:E)
-    apply hx
-    apply a.injective
-    rw [map_one]
-    exact congrArg (fun f : End (ZMod p) (Additive E) => (f (Additive.ofMul x)).toMul) zero
-  let := Fintype.ofFinite (MulAut E)
-  let := Fintype.ofFinite E
-  have lt : Nat.card (MulAut E) < Nat.card (Fin (finrank (ZMod p) (Additive E)) → E) := by
-    rw [Nat.card_eq_fintype_card,Nat.card_eq_fintype_card]
-    exact Fintype.card_lt_of_injective_not_surjective F inj miss
-  simpa only [Nat.card_fun,Nat.card_fin] using lt
-
 private theorem elementary_step_mod {E : Type} [CommGroup E] [Finite E]
     [Fact p.Prime] [Module (ZMod p) (Additive E)] (big : 1 < Nat.card E) :
-    ∃ r : ℕ, 0 < r ∧ Nat.card E = p^r ∧ Nat.card (MulAut E) < Nat.card E ^ r ∧
+    ∃ r : ℕ, 0 < r ∧ Nat.card E = p^r ∧ Nat.card (MulAut E) ∣ matrixOrder p r ∧
       ∀ {H : Type} [Group H] [Finite H] [Group.IsSolvable H] {n : ℕ},
         Earlier n → r < n → ∀ f : H →* MulAut E, Subgroup.derivedSeries H (fee r) ≤ f.ker := by
   have : Module.Finite (ZMod p) (Additive E) := Module.Finite.of_finite
@@ -112,16 +83,16 @@ private theorem elementary_step_mod {E : Type} [CommGroup E] [Finite E]
     have e := Module.natCard_eq_pow_finrank (K := ZMod p) (V := Additive E)
     rw [Nat.card_congr (Additive.ofMul : E ≃ Additive E),e,Nat.card_eq_fintype_card,ZMod.card]
   have pos : 0 < r := Nat.pos_of_ne_zero (fun e => by rw [size,e,pow_zero] at big; omega)
-  refine ⟨r,pos,size,strict_auto (p := p) big,?_⟩
+  refine ⟨r,pos,size,auto_dvd (p := p),?_⟩
   intro H _ _ _ n h lt f g hg
   have b : Subgroup.derivedSeries H (fee r) ≤ (autoRep p f).ker :=
-    h (autoRep p f) lt
+    h.all (autoRep p f) lt
   have t := b hg
   exact auto_injective (p := p) (show autoLinear p (f g) = autoLinear p (1 : MulAut E) from t)
 
 theorem elementary_step {E : Type} [Group E] [Finite E] [IsMulCommutative E]
     (hp : p.Prime) (exp : ∀ x : E, x^p = 1) (big : 1 < Nat.card E) :
-    ∃ r : ℕ, 0 < r ∧ Nat.card E = p^r ∧ Nat.card (MulAut E) < Nat.card E ^ r ∧
+    ∃ r : ℕ, 0 < r ∧ Nat.card E = p^r ∧ Nat.card (MulAut E) ∣ matrixOrder p r ∧
       ∀ {H : Type} [Group H] [Finite H] [Group.IsSolvable H] {n : ℕ},
         Earlier n → r < n → ∀ f : H →* MulAut E, Subgroup.derivedSeries H (fee r) ≤ f.ker := by
   have : Fact p.Prime := ⟨hp⟩
@@ -132,39 +103,10 @@ theorem elementary_step {E : Type} [Group E] [Finite E] [IsMulCommutative E]
 
 end Actions
 
-section Permutations
-variable {G F : Type} [Group G] [Group F] {H J : Subgroup G} {n : ℕ}
-
-theorem Earlier.index (s : Earlier n) [Finite G] [Group.IsSolvable G]
-    (H : Subgroup G) (lt : H.index < n) :
-    Subgroup.derivedSeries G (fee H.index) ≤ H := by
-  let := Fintype.ofFinite (G ⧸ H)
-  let ρ := Representation.ofMulAction ℚ G (G ⧸ H)
-  have e : finrank ℚ (MonoidAlgebra ℚ (G ⧸ H)) = H.index := by
-    rw [(MonoidAlgebra.coeffLinearEquiv ℚ : MonoidAlgebra ℚ (G ⧸ H) ≃ₗ[ℚ] ((G ⧸ H) →₀ ℚ)).finrank_eq,
-      finrank_finsupp,finrank_self,mul_one,index_eq_card,Nat.card_eq_fintype_card]
-  have b := s ρ (e.trans_lt lt)
-  rw [e] at b
-  intro x hx
-  let o := QuotientGroup.mk (s := H) 1
-  have eq := ker_iff.mp (b hx) (MonoidAlgebra.single o 1)
-  rw [show ρ = Representation.ofMulAction ℚ G (G ⧸ H) from rfl,
-    Representation.ofMulAction_single] at eq
-  have t : x • o = o := by
-    by_contra ne
-    have h := congrArg (fun f => MonoidAlgebra.coeff f o) eq
-    simp [MonoidAlgebra.coeff_single, ne] at h
-  have u := QuotientGroup.eq.mp (show QuotientGroup.mk (s := H) 1 =
-    QuotientGroup.mk (s := H) (x*1) from t.symm)
-  simpa using u
-
-end Permutations
-
 variable {G : Type} [Group G] [Finite G] [Group.IsSolvable G] {H : Subgroup G} {n d : ℕ}
 
 theorem primitive_case (max : IsCoatom H) (core : H.normalCore = ⊥) :
-    ∃ r : ℕ, 0 < r ∧ 2^r ≤ H.index ∧ ∀ {n}, Earlier n → r < n →
-      Subgroup.derivedSeries G (fee r + 1) ≤ H := by
+    ∀ {n}, Earlier n → H.index ≤ n → Subgroup.derivedSeries G (deg H.index) ≤ H := by
   have : Nontrivial G := by
     by_contra! h
     exact max.1 (Subsingleton.elim _ _)
@@ -175,47 +117,61 @@ theorem primitive_case (max : IsCoatom H) (core : H.normalCore = ⊥) :
     exact le_sup_right.lt_of_not_ge (fun le => ne (le_bot_iff.mp
       ((normal_le_normalCore.mpr (le_sup_left.trans le)).trans core.le)))
   have big := (one_lt_card_iff_ne_bot E).mpr ne
-  obtain ⟨r,hr,sz,_,act⟩ := elementary_step hp ex big
-  refine ⟨r,hr,(Nat.pow_le_pow_left hp.two_le r).trans
-    (sz.ge.trans (regular_size all core)),?_⟩
+  obtain ⟨r,hr,sz,aut,act⟩ := elementary_step hp ex big
+  have bound := regular_size all core
+  have small := (Nat.pow_le_pow_left hp.two_le r).trans (sz.ge.trans bound)
   intro m sm lt
-  have l := act sm lt (conjugation E)
-  exact (commutator_mono l l).trans (regular_comm all)
+  by_cases four : 4 ≤ H.index
+  · have u := orbit_degree four hr small
+    have lr := (Nat.le_log_of_pow_le (by decide : 1 < 2) small).trans_lt
+      (Nat.log_lt_self 2 (show H.index ≠ 0 by omega))
+    have l := act sm (lr.trans_le lt) (conjugation E)
+    exact (Subgroup.derivedSeries_antitone G u).trans
+      ((commutator_mono l l).trans (regular_comm all))
+  have one : r = 1 := by
+    by_contra bad
+    exact four ((Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 2 ≤ r)).trans small)
+  rw [one,pow_one] at sz
+  rw [one,show matrixOrder p 1 = p-1 by simp [matrixOrder]] at aut
+  have two := hp.two_le
+  have c : Nat.card (conjugation E).range ≤ Nat.card (MulAut E) :=
+    Nat.card_le_card_of_injective _ (conjugation E).range.subtype_injective
+  have u := c.trans (Nat.le_of_dvd (by omega : 0 < p-1) aut)
+  have l := finite_image (conjugation E) (by omega : Nat.card (conjugation E).range ≤ 2^2)
+  have t : 3 ≤ deg H.index := (show 3 ≤ deg 2 by decide).trans (deg_mono (by omega))
+  exact (Subgroup.derivedSeries_antitone G t).trans
+    ((commutator_mono l l).trans (regular_comm all))
 
 theorem maximal_case (max : IsCoatom H) :
-    ∃ r : ℕ, 0 < r ∧ 2^r ≤ H.index ∧ ∀ {n}, Earlier n → r < n →
-      Subgroup.derivedSeries G (fee r + 1) ≤ H := by
+    ∀ {n}, Earlier n → H.index ≤ n → Subgroup.derivedSeries G (deg H.index) ≤ H := by
   obtain ⟨F,group,q,K,sur,e,size,co,core⟩ := primitive_quotient max
   let : Finite F := Finite.of_surjective q sur
   let : Group.IsSolvable F := Group.isSolvable_of_surjective sur
-  obtain ⟨r,hr,sz,h⟩ := primitive_case co core
-  refine ⟨r,hr,sz.trans_eq size.symm,?_⟩
-  intro n sm lt x hx
-  rw [e]
-  exact h sm lt (Subgroup.map_derivedSeries_le_derivedSeries q _ (mem_map_of_mem q hx))
+  intro n sm le
+  rw [size,e]
+  intro x hx
+  exact primitive_case co core sm (size.ge.trans le)
+    (Subgroup.map_derivedSeries_le_derivedSeries q _ (mem_map_of_mem q hx))
 
-theorem Earlier.stabilizer (sm : Earlier n) (ne : H ≠ ⊤)
-    (pos : 0 < d) (size : H.index*d ≤ n) :
-    ∃ i, Subgroup.derivedSeries G i ≤ H ∧ i + fee d + 2 ≤ fee n := by
-  obtain ⟨J,sub,max⟩ := next_overgroup ne
-  obtain ⟨r,hr,sz,h⟩ := maximal_case max
+/-- Cost the whole permutation action by summing the charges of
+its primitive sections. An intermediate index is strictly smaller. -/
+theorem Earlier.stabilizer (sm : Earlier n) (H : Subgroup G) (size : H.index ≤ n) :
+    Subgroup.derivedSeries G (deg H.index) ≤ H := by
+  by_cases top : H = ⊤
+  · rw [top]; exact le_top
+  obtain ⟨J,sub,max⟩ := next_overgroup top
   let b := J.index
   let t := (H.subgroupOf J).index
   have bp : 0 < b := Nat.pos_of_ne_zero J.index_ne_zero_of_finite
   have eq : b*t = H.index := (mul_comm _ _).trans (relIndex_mul_index sub.le)
-  have bd : b*t*d ≤ n := by rw [eq]; exact size
-  have big := (Nat.le_mul_of_pos_right (b*t) pos).trans bd
   have tp : 1 < t := one_lt_index_of_ne_top max.1
-  have lb : b < n :=
-    (lt_mul_of_one_lt_right bp tp).trans_le big
-  have lr : r < n := by
-    have e := (Nat.le_log_of_pow_le (by decide : 1 < 2) sz).trans_lt
-      (Nat.log_lt_self 2 (show t ≠ 0 by omega))
-    exact e.trans_le ((Nat.le_mul_of_pos_left _ bp).trans big)
-  refine ⟨fee b + (fee r + 1),?_,?_⟩
-  · have m := restrict_derived (sm.index J lb) (fee r+1)
-    exact m.trans ((map_mono (h sm lr)).trans (map_subgroupOf_eq_of_le sub.le).le)
-  rw [← Nat.add_assoc]
-  exact orbit_fee bp hr pos sz bd
+  have lb : J.index < H.index := (lt_mul_of_one_lt_right bp tp).trans_eq eq
+  have lt : t ≤ n := ((Nat.le_mul_of_pos_left _ bp).trans_eq eq).trans size
+  have h := maximal_case max sm lt
+  have guard := sm.stabilizer J (lb.le.trans size)
+  have a := restrict_derived guard (deg t)
+  exact (Subgroup.derivedSeries_antitone G (deg_pair bp (by omega : 0 < t) eq.le)).trans
+    (a.trans ((map_mono h).trans (map_subgroupOf_eq_of_le sub.le).le))
+termination_by H.index
 
 end BGT.Gap.Power.Length

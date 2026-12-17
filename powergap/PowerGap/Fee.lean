@@ -1,149 +1,213 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
-/- Adapted from Anish Gupta’s GrowthGap.SolvableCost and GrowthGap.SolvableLayers
-(revision 2e68fdef246ac4b50fc6c8b9e72a158409d532f5, Apache-2.0).
-The dimensional induction and its numerical budgets have been modified. -/
+/- The product and width estimates continue the dimension-cost method
+in Anish Gupta's GrowthGap.SolvableCost (Apache-2.0). -/
 module
-public import GrowthGap.SolvableLinear
+public import PowerGap.MatrixOrder
 
-/-! A dimension budget for finite soluble linear actions. At a projective
-step the index h divides the size of the elementary abelian group.
-This eliminates the borderline cases at ranks three and five. -/
+/-! A superadditive budget under multiplication of degrees.
+The small values pay for the exact projective exceptions.
+Above seven the budget is the integer part of four times
+the base-two logarithm. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Length
 open BGT.LinearLength Subgroup Module Classical
+open scoped commutatorElement
 
-def fee (n : ℕ) := 9 * Nat.log 2 n + 3
+def deg (n : ℕ) :=
+  if n < 2 then 0 else if n = 2 then 3 else if n = 3 then 5 else
+  if n < 8 then 8 else Nat.log 2 (n^4)
+
+def fee (n : ℕ) := deg n + 3
 
 variable {a b d n t h k r p : ℕ}
 
-theorem fee_mono (ab : a ≤ b) : fee a ≤ fee b :=
-  Nat.add_le_add_right (Nat.mul_le_mul_left _ (Nat.log_mono_right ab)) _
+theorem large_deg (eight : 8 ≤ n) : deg n = Nat.log 2 (n^4) := by
+  unfold deg
+  split_ifs <;> omega
 
-theorem fee_double (two : 2 ≤ n) (le : 2*k ≤ n) : fee k + 9 ≤ fee n := by
+theorem small_deg (seven : n < 8) :
+    deg n = if n < 2 then 0 else if n = 2 then 3 else if n = 3 then 5 else 8 := by
+  simp only [deg,seven,↓reduceIte]
+
+theorem deg_bound (n : ℕ) : deg n ≤ Nat.log 2 (n^4) := by
+  rcases lt_or_ge n 8 with small|large
+  · interval_cases n <;> decide
+  exact (large_deg large).le
+
+theorem deg_mono (le : a ≤ b) : deg a ≤ deg b := by
+  rcases lt_or_ge b 8 with small|large
+  · rw [small_deg (le.trans_lt small),small_deg small]
+    split_ifs <;> omega
+  rw [large_deg large]
+  exact (deg_bound a).trans (Nat.log_mono_right (Nat.pow_le_pow_left le 4))
+
+theorem fee_mono (le : a ≤ b) : fee a ≤ fee b :=
+  Nat.add_le_add_right (deg_mono le) _
+
+theorem deg_pair (ap : 0 < a) (bp : 0 < b) (le : a*b ≤ n) :
+    deg a + deg b ≤ deg n := by
+  by_cases one : a = 1
+  · subst a
+    rw [one_mul] at le
+    rw [show deg 1 = 0 by decide,zero_add]
+    exact deg_mono le
+  by_cases unit : b = 1
+  · subst b
+    rw [mul_one] at le
+    rw [show deg 1 = 0 by decide,add_zero]
+    exact deg_mono le
+  rcases lt_or_ge n 8 with small|large
+  · have ta : 2 ≤ a := by omega
+    have tb : 2 ≤ b := by omega
+    have sa : a ≤ 3 := by nlinarith
+    have sb : b ≤ 3 := by nlinarith
+    have lo : 4 ≤ n := by nlinarith
+    rw [small_deg (by omega : a < 8),small_deg (by omega : b < 8),small_deg small]
+    have ne : a ≠ 3 ∨ b ≠ 3 := by
+      by_contra! e
+      rw [e.1,e.2] at le
+      omega
+    split_ifs <;> omega
+  rw [large_deg large]
+  refine (Nat.add_le_add (deg_bound a) (deg_bound b)).trans (log_pair (by positivity)
+    (by positivity) ?_)
+  rw [← mul_pow]
+  exact Nat.pow_le_pow_left le _
+
+theorem fee_double (two : 2 ≤ n) (le : 2*k ≤ n) : fee k + 2 ≤ fee n := by
+  have lo : 3 ≤ deg n := (show 3 ≤ deg 2 by decide).trans (deg_mono two)
+  unfold fee
   cases k.eq_zero_or_pos with
   | inl z =>
-    subst k
-    exact (by decide : fee 0 + 9 ≤ fee 2).trans (fee_mono two)
+    rw [z,show deg 0 = 0 by decide]
+    omega
   | inr pos =>
-    have t := log_pair (by decide : 0 < 2) pos le
-    rw [show Nat.log 2 2 = 1 by decide] at t
-    unfold fee
+    have a := deg_pair (by decide : 0 < 2) pos le
+    rw [show deg 2 = 3 by decide] at a
     omega
 
-theorem orbit_fee (bpos : 0 < b) (rpos : 0 < r) (dpos : 0 < d)
-    (rt : 2^r ≤ t) (size : b*t*d ≤ n) :
-    fee b + fee r + 1 + fee d + 2 ≤ fee n := by
-  have tpos : 0 < t := (by positivity : 0 < 2^r).trans_le rt
-  have x := log_pair bpos tpos le_rfl
-  have y := log_pair (Nat.mul_pos bpos tpos) dpos size
-  have u := Nat.le_log_of_pow_le (by decide : 1 < 2) rt
-  have v := Nat.log_lt_self 2 rpos.ne'
+theorem wide_fee (eight : 8 ≤ h) (rp : 0 < r) (le : 2*r ≤ h) :
+    fee r + 1 ≤ deg h := by
+  rw [large_deg eight]
+  have t := log_pair (by decide : 0 < 2^4) (show 0 < r^4 by positivity)
+    (show 2^4*r^4 ≤ h^4 from (mul_pow 2 r 4).ge.trans (Nat.pow_le_pow_left le 4))
+  rw [show Nat.log 2 (2^4) = 4 by decide] at t
+  have b := deg_bound r
   unfold fee
   omega
 
-theorem projective_fee {p r t h : ℕ} (hp : p.Prime) (rp : 0 < r) (two : 2 ≤ h)
-    (power : t = p^r) (sq : t ≤ h^2) (dvd : h ∣ t) :
-    Nat.log 2 r < Nat.log 2 h ∨ t^r ≤ 2^(9*Nat.log 2 h-2) := by
-  have low : 2^r ≤ t := (Nat.pow_le_pow_left hp.two_le _).trans_eq power.symm
-  by_cases far : 2*r ≤ h
-  · left
-    have a := log_pair (by decide : 0 < 2) rp far
-    rw [show Nat.log 2 2 = 1 by decide] at a
+theorem orbit_degree (four : 4 ≤ t) (pos : 0 < r) (sz : 2^r ≤ t) : fee r + 1 ≤ deg t := by
+  by_cases small : r ≤ 2
+  · have l := fee_mono small
+    have b := deg_mono four
+    rw [show fee 2 = 6 by decide] at l
+    rw [show deg 4 = 8 by decide] at b
     omega
+  have large : 8 ≤ t := (Nat.pow_le_pow_right (by decide : 0 < 2)
+    (by omega : 3 ≤ r)).trans sz
+  apply wide_fee large pos
+  have x : 2*r ≤ 2^r := by
+    have a := Nat.lt_two_pow_self (n := r-1)
+    have b : r ≤ 2^(r-1) := by omega
+    rw [show 2^r = 2 * 2^(r-1) by conv_lhs => rw [show r = r-1+1 by omega,pow_succ']]
+    exact Nat.mul_le_mul_left _ b
+  exact x.trans sz
+
+theorem projective_large (hp : p.Prime) (rp : 0 < r) (eight : 8 ≤ h)
+    (sq : p^r ≤ h^2) : r < h ∧ fee r + 1 ≤ deg h := by
+  have low := (Nat.pow_le_pow_left hp.two_le r).trans sq
+  by_cases far : 2*r ≤ h
+  · exact ⟨by omega,wide_fee eight rp far⟩
   have few : r < 8 := by
     by_contra! bad
-    have z := (quadratic_vs_power bad).trans (low.trans sq)
+    have z := (quadratic_vs_power bad).trans low
     push Not at far
     nlinarith
-  by_cases small : r ≤ 2
-  · by_cases wide : 4 ≤ h
-    · omega
-    right
-    have b := Nat.log_mono_right (b := 2) two
-    rw [show Nat.log 2 2 = 1 by decide] at b
-    have nine := sq.trans ((Nat.pow_le_pow_left (by omega : h ≤ 3) 2).trans (by decide : 3^2 ≤ 9))
-    exact (Nat.pow_le_pow_left nine r).trans ((Nat.pow_le_pow_right (by decide : 0 < 9) small).trans
-      ((by decide : 9^2 ≤ 2^7).trans (Nat.pow_le_pow_right (by decide) (by omega))))
-  by_cases wide : 8 ≤ h
-  · left
-    have a := Nat.log_mono_right (b := 2) wide
-    rw [show Nat.log 2 8 = 3 by decide] at a
-    exact lt_of_lt_of_le (Nat.log_lt_of_lt_pow rp.ne' few) a
-  by_cases tiny : r = 3
-  · subst r
-    by_cases large : 4 ≤ h
-    · left
-      exact lt_of_lt_of_le (by decide : Nat.log 2 3 < Nat.log 2 4) (Nat.log_mono_right large)
-    have three : h = 3 := by
-      have z := low.trans sq
-      nlinarith
-    subst h
-    rcases eq_or_lt_of_le hp.two_le with e|e
-    · rw [power,← e] at dvd
-      exact (by decide : ¬ (3:ℕ) ∣ 2^3) dvd |>.elim
-    have z := (Nat.pow_le_pow_left e 3).trans (power.ge.trans sq)
-    exact ((by decide : ¬(3:ℕ)^3 ≤ 3^2) z).elim
-  have bound : t ≤ 49 := sq.trans (Nat.pow_le_pow_left (by omega : h ≤ 7) 2)
-  have four : 4 ≤ r := by omega
-  have eq : p = 2 := by
-    by_contra n
-    have high := (Nat.pow_le_pow_left (show 3 ≤ p by have := hp.two_le; omega) 4).trans
-      ((Nat.pow_le_pow_right hp.pos four).trans (power.ge.trans bound))
+  exact ⟨by omega,(Nat.add_le_add_right (fee_mono (by omega : r ≤ 7)) 1).trans
+    ((show fee 7+1 ≤ deg 8 by decide).trans (deg_mono eight))⟩
+
+theorem matrixWeight23 : weight (matrixOrder 2 3) = 5 := by
+  rw [show matrixOrder 2 3 = 2*(2*(7*6)) by decide,
+    weight_mul (by decide) (by decide),weight_mul (by decide) (by decide),
+    weight_mul (by decide) (by decide),weight_of_prime (by decide : Nat.Prime 2),
+    weight_of_prime (by decide : Nat.Prime 7),← matrixOrder22,matrixWeight22]
+
+def pays (p r h : ℕ) :=
+  0 < matrixOrder p r ∧ weight (matrixOrder p r) ≤ deg h - 1 + (deg h - 1)/2
+
+theorem pays_mono (le : a ≤ b) (t : pays p r a) : pays p r b := by
+  have := deg_mono le
+  exact ⟨t.1,t.2.trans (by omega)⟩
+
+theorem pays21 : pays 2 1 2 := by
+  unfold pays
+  rw [show matrixOrder 2 1 = 1 by decide,weight,Nat.primeFactorsList_one]
+  decide
+
+theorem pays22 : pays 2 2 2 := by
+  unfold pays
+  rw [matrixWeight22,matrixOrder22]
+  decide
+
+theorem pays23 : pays 2 3 4 := by
+  unfold pays
+  rw [matrixWeight23,show matrixOrder 2 3 = 168 by decide]
+  decide
+
+theorem pays24 : pays 2 4 4 := by
+  unfold pays
+  rw [matrixWeight24,matrixOrder24]
+  decide
+
+theorem pays32 : pays 3 2 3 := by
+  unfold pays
+  rw [matrixWeight32,matrixOrder32]
+  decide
+
+/-- Either the smaller linear representation fits the induction
+budget, or its order alone gives the desired bound. -/
+theorem projective_degree (hp : p.Prime) (rp : 0 < r) (two : 2 ≤ h)
+    (sq : p^r ≤ h^2) (dvd : h ∣ p^r) :
+    r < h ∧ fee r + 1 ≤ deg h ∨ pays p r h := by
+  by_cases big : 8 ≤ h
+  · exact .inl (projective_large hp rp big sq)
+  obtain ⟨j,le,hj⟩ := (Nat.dvd_prime_pow hp).mp dvd
+  subst h
+  have sj : j < 3 := by
+    by_contra! bad
+    exact big ((Nat.pow_le_pow_left hp.two_le 3).trans (Nat.pow_le_pow_right hp.pos bad))
+  have gj : j ≠ 0 := by
+    intro e
+    rw [e,pow_zero] at two
     omega
-  subst p
-  rw [power] at dvd
-  obtain ⟨j,_,hj⟩ := (Nat.dvd_prime_pow hp).mp dvd
-  have js : j < 3 := by
-    by_contra! e
-    have z := (Nat.pow_le_pow_right (by decide : 0 < 2) e).trans_eq hj.symm
-    omega
-  have hh : h ≤ 4 := hj.le.trans (Nat.pow_le_pow_right (by decide) (by omega : j ≤ 2))
-  have z := low.trans (sq.trans (Nat.pow_le_pow_left hh 2))
-  have rf : r = 4 := by
+  have rj : r ≤ j*2 := by
+    rw [← pow_mul] at sq
+    exact (Nat.pow_le_pow_iff_right hp.one_lt).mp sq
+  rcases (show j = 1 ∨ j = 2 by omega) with e|e
+  · subst j
+    rw [pow_one] at two ⊢
+    rcases (show r = 1 ∨ r = 2 by omega) with t|t
+    · subst r
+      rcases eq_or_lt_of_le two with x|x
+      · rw [← x]; exact .inr pays21
+      exact .inl ⟨by omega,(show fee 1 + 1 ≤ deg 3 by decide).trans (deg_mono x)⟩
+    subst r
+    by_cases wide : 4 ≤ p
+    · exact .inl ⟨by omega,(show fee 2 + 1 ≤ deg 4 by decide).trans (deg_mono wide)⟩
+    rcases (show p = 2 ∨ p = 3 by omega) with u|u
+    · rw [u]; exact .inr pays22
+    rw [u]; exact .inr pays32
+  subst j
+  have e : p = 2 := by
     by_contra bad
-    have z' := (Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 5 ≤ r)).trans z
-    omega
-  subst r
-  have hf : h = 4 := by have w := low.trans sq; nlinarith
-  rw [hf,power]
-  exact .inr (by decide)
-
-theorem room_action {i : ℕ} (pos : 0 < d) (two : 2 ≤ h) (le : h*d ≤ n)
-    (small : i + 3 ≤ 9*Nat.log 2 h) : i+1+fee d+2 ≤ fee n := by
-  have t := log_pair (by omega : 0 < h) pos le
-  unfold fee
-  omega
-
-variable {G F : Type} [Group G] [Group F] {i : ℕ}
-
-theorem length_lt (G : Type) [Group G] [Finite G] [Group.IsSolvable G]
-    (sz : Nat.card G < 2^(i+1)) : Subgroup.derivedSeries G i ≤ ⊥ := by
-  by_contra bad
-  have low (j : ℕ) (ne : Subgroup.derivedSeries G j ≠ ⊥) :
-      2^j * Nat.card (Subgroup.derivedSeries G j) ≤ Nat.card G := by
-    induction j with
-    | zero => simp
-    | succ j ih =>
-      have t : Subgroup.derivedSeries G j ≠ ⊥ := fun e => ne (le_bot_iff.mp
-        ((Subgroup.derivedSeries_antitone G (Nat.le_succ j)).trans e.le))
-      have lt := Group.IsSolvable.commutator_lt_of_ne_bot t
-      rw [pow_succ,mul_assoc]
-      exact (Nat.mul_le_mul_left _ (double_of_lt lt)).trans (ih t)
-  have ne : Subgroup.derivedSeries G i ≠ ⊥ := fun e => bad e.le
-  have h := (one_lt_card_iff_ne_bot _).mpr ne
-  have enough : 2^(i+1) ≤ Nat.card G := by
-    rw [pow_succ]
-    exact (Nat.mul_le_mul_left _ h).trans (low i ne)
-  exact (not_lt_of_ge enough) sz
-
-theorem image_lt [Finite G] [Group.IsSolvable G] (f : G →* F) (sz : Nat.card f.range < 2^(i+1)) :
-    Subgroup.derivedSeries G i ≤ f.ker := by
-  let : Finite f.range := Finite.of_surjective _ f.rangeRestrict_surjective
-  let : Group.IsSolvable f.range := Group.isSolvable_of_surjective f.rangeRestrict_surjective
-  have h := image_bound f.rangeRestrict (length_lt _ sz)
-  intro x hx
-  exact congrArg Subtype.val (show f.rangeRestrict x = 1 from h hx)
+    exact big ((by decide : 8 ≤ 3^2).trans
+      (Nat.pow_le_pow_left (by have := hp.two_le; omega : 3 ≤ p) 2))
+  rw [e,show (2:ℕ)^2 = 4 by decide]
+  rcases (show r = 2 ∨ r = 3 ∨ r = 4 by omega) with u|u|u
+  · rw [u]; exact .inr (pays_mono (by decide) pays22)
+  · rw [u]; exact .inr pays23
+  rw [u]; exact .inr pays24
 
 end BGT.Gap.Power.Length

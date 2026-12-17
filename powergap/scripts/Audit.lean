@@ -206,6 +206,18 @@ import all PowerGap.MomentLaw
 import all PowerGap.SymLaw
 import all PowerGap.Design
 import all PowerGap.DesignBlock
+import all PowerGap.CayleyStep
+import all PowerGap.PolyTest
+import all PowerGap.FirstOrder
+import all PowerGap.PolyMean
+import all PowerGap.RealTrace
+import all PowerGap.MatrixTest
+import all PowerGap.WordTest
+import all PowerGap.OrbitTest
+import all PowerGap.AlternatingWord
+import all PowerGap.WeightedDerivative
+import all PowerGap.TraceWeight
+import all PowerGap.LoopTest
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -670,6 +682,46 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.from_design
 #check BGT.Gap.Power.Rotations.Sketch.design_obstruction
 #print axioms BGT.Gap.Power.Rotations.Sketch.design_obstruction
+#check BGT.Gap.Power.Rotations.Sketch.Tangent.admissible
+#print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.admissible
+#check BGT.Gap.Power.Rotations.Sketch.Tangent.remainder
+#print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.remainder
+#check BGT.Gap.Power.Rotations.Sketch.PolyTest.mul
+#print axioms BGT.Gap.Power.Rotations.Sketch.PolyTest.mul
+#check BGT.Gap.Power.Rotations.Sketch.Jet.mul
+#print axioms BGT.Gap.Power.Rotations.Sketch.Jet.mul
+#check BGT.Gap.Power.Rotations.Sketch.MomentLaw.poly
+#print axioms BGT.Gap.Power.Rotations.Sketch.MomentLaw.poly
+#check BGT.Gap.Power.Rotations.Sketch.integral_derivative
+#print axioms BGT.Gap.Power.Rotations.Sketch.integral_derivative
+#check BGT.Gap.Power.Rotations.Sketch.realTr_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.realTr_bound
+#check BGT.Gap.Power.Rotations.Sketch.realTr_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.realTr_rank
+#check BGT.Gap.Power.Rotations.Sketch.tau_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.tau_bound
+#check BGT.Gap.Power.Rotations.Sketch.MatrixTest.mul
+#print axioms BGT.Gap.Power.Rotations.Sketch.MatrixTest.mul
+#check BGT.Gap.Power.Rotations.Sketch.RealWord.mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.RealWord.mean
+#check BGT.Gap.Power.Rotations.Sketch.Tangent.spun
+#print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.spun
+#check BGT.Gap.Power.Rotations.Sketch.insert_succ
+#print axioms BGT.Gap.Power.Rotations.Sketch.insert_succ
+#check BGT.Gap.Power.Rotations.Sketch.Thin.insert
+#print axioms BGT.Gap.Power.Rotations.Sketch.Thin.insert
+#check BGT.Gap.Power.Rotations.Sketch.Tangent.alt
+#print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.alt
+#check BGT.Gap.Power.Rotations.Sketch.Tangent.weighted
+#print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.weighted
+#check BGT.Gap.Power.Rotations.Sketch.Tangent.power_right
+#print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.power_right
+#check BGT.Gap.Power.Rotations.Sketch.loopSum_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.loopSum_bound
+#check BGT.Gap.Power.Rotations.Sketch.Tangent.loop_weight
+#print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.loop_weight
+#check BGT.Gap.Power.Rotations.Sketch.Tangent.loop_average
+#print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.loop_average
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -694,5 +746,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 231 then throwError "Only {checked} theorems were audited"
+  if checked < 251 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

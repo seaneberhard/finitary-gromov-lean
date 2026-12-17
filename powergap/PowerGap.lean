@@ -204,3 +204,15 @@ public import PowerGap.MomentLaw
 public import PowerGap.SymLaw
 public import PowerGap.Design
 public import PowerGap.DesignBlock
+public import PowerGap.CayleyStep
+public import PowerGap.PolyTest
+public import PowerGap.FirstOrder
+public import PowerGap.PolyMean
+public import PowerGap.RealTrace
+public import PowerGap.MatrixTest
+public import PowerGap.WordTest
+public import PowerGap.OrbitTest
+public import PowerGap.AlternatingWord
+public import PowerGap.WeightedDerivative
+public import PowerGap.TraceWeight
+public import PowerGap.LoopTest

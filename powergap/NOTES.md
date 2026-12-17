@@ -526,6 +526,42 @@ product of a sample and the inverse of an independent sample.
 proposed gain forces blocks with these estimates for arbitrarily
 large $t$. Ruling them out remains open in the certificate.
 
+### Differentiation of the moment comparison
+
+[CayleyStep](PowerGap/CayleyStep.lean) takes a skew contraction $H$
+which kills the exceptional space and commutes with the scalar list.
+At step $s$ its Cayley rotation has operator distance at most $s^2$
+from $I+sH$. [PolyTest](PowerGap/PolyTest.lean) controls matrix
+coefficient products by duality. [FirstOrder](PowerGap/FirstOrder.lean)
+tracks the first-order error. With $s=2^{-t^{24000}}$,
+[PolyMean](PowerGap/PolyMean.lean) bounds the mean derivative in
+absolute value by $2^{-t^{23000}}$ under the stated degree and cost
+bounds.
+
+Let $X,Z$ be contractions, put $Y=UZU^*$ and write $A_k=Y(XY)^k$.
+[AlternatingWord](PowerGap/AlternatingWord.lean) and
+[WeightedDerivative](PowerGap/WeightedDerivative.lean) give explicit
+bounds for the derivative of $A_k$ under this rotation of $U$.
+For $\tau$ the normalized real trace, an insertion $H$ is called
+thin at cost $\epsilon$ if $|\tau(DH)|\le\epsilon$ for every
+contraction $D$.
+
+[LoopTest](PowerGap/LoopTest.lean) allows a residual $f$ built
+from sums of products of two traces to act as the weight.
+For contractions $B,S$, with $H$ thin at cost $\epsilon$ and
+$BS$ thin at cost $\eta$, the bound in `Tangent.loop_average`
+for $10k+17\le t^{18000}$ is
+
+$$
+\left|\mathbb E_U f(U)\tau(BS\,\partial_H A_k)\right|
+\le 2^{-t^{23000}}+16(k+1)(k+2)\epsilon\eta .
+$$
+
+The two small factors come from distinct insertions in the
+product rule. To bound the mean square of the residual one
+still has to sum over appropriate skew generators and account
+for the exceptional space.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

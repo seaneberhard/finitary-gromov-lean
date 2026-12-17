@@ -125,6 +125,39 @@ assumes $S$ generates the group and the $k$th derived subgroup is finite.
 The bound depends on the depth $k$. It does not require a diameter
 or cardinality bound on the finite subgroup.
 
+## Finite soluble actions
+
+[Linear.lean](PowerGap/Linear.lean) proves `Length.action_fee`.
+A linear representation of a soluble group over any field with
+finite image and finite dimension $n$ kills the derived subgroup at
+depth
+
+$$
+9\lfloor\log_2 n\rfloor+3.
+$$
+
+For dimension zero Lean takes the logarithm to be zero.
+The argument tightens the induction in Gupta's Lean library, which
+uses $64\lfloor\log_2 n\rfloor+4$. This is a comparison of the two
+formal proofs. Sharper estimates exist in the literature.
+
+[Fee.lean](PowerGap/Fee.lean) keeps the divisibility $h\mid p^r$
+in the projective case, where $h$ is the index of the maximal abelian
+subgroup in the preimage of the elementary abelian group of order
+$p^r$. The other key constraint is $p^r\le h^2$. If the binary
+logarithms of $r$ and $h$ have the same integer part, a direct
+count works. [Perm.lean](PowerGap/Perm.lean) uses a strict inequality
+because the zero map is missing from the automorphisms. This matters
+at $h=r=4$.
+
+[PrimeActions.lean](PowerGap/PrimeActions.lean) applies the estimate to
+actions on finitely generated abelian groups modulo any prime.
+[TwoLayers.lean](PowerGap/TwoLayers.lean) proves a separate
+stabilization test. Write $D_i$ for the derived series. If
+$[D_c,D_{c+j}]\le D_{c+j+1}$ for $j=1,2$, then $D_{c+2}$ is perfect.
+The three subgroups lemma gives
+$D_{c+2}\le [D_c,[D_c,D_{c+1}]]\le D_{c+3}$.
+
 ## Conditional implication
 
 [Transfer.lean](PowerGap/Transfer.lean) proves `growth_from_series`
@@ -180,6 +213,10 @@ construction uses `GrowthGap.RelativePullback`. The normal-generation proof buil
 `GrowthGap.RelativeNormal` and `GrowthGap.ShortNormal`. The derived-series
 argument uses `GrowthGap.PolynomialSeries`. The audit adapts
 `GrowthGap.Checks`.
+The files on finite soluble actions adapt Gupta's dimension induction
+in `GrowthGap.SolvableCost`, `SolvableLayers`, `SolvableFlag`,
+`SolvableElementary`, `SolvableIndex`, `SolvablePerm`, `SolvableWeight`,
+`SolvableAbelian`, `SolvableIrred`, `SolvableLinear` and `LayerLinear`.
 The short-series approach is also central to the work of Sean Eberhard
 and Freddie Manners formalized in [Vtlean](../README.md).
 The files in this subproject use the [Apache 2.0 license](LICENSE).

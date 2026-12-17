@@ -13,3 +13,8 @@ public import PowerGap.Subquotient
 public import PowerGap.Normal
 public import PowerGap.Derived
 public import PowerGap.Quartic
+public import PowerGap.Fee
+public import PowerGap.Perm
+public import PowerGap.Linear
+public import PowerGap.PrimeActions
+public import PowerGap.TwoLayers

@@ -450,6 +450,50 @@ of additions by $4d/\delta^2$. [Exceptional](PowerGap/Exceptional.lean)
 gives the general statement with all the required inequalities, and
 [CaptureCost](PowerGap/CaptureCost.lean) verifies them for the block.
 
+### Reducing the tensor order
+
+[PairResolution](PowerGap/PairResolution.lean) proves
+`Sketch.pair_resolution`. Work with the adjusted block and the
+single space $Q$ from the preceding argument. A real tensor $T$ of
+norm at most one has a distinguished slot and $j\le t^{18000}$
+other slots. Assume all relative letters move $T$ by at most
+$\epsilon$, where
+
+$$
+2^{t^{27006}}\epsilon \le a\,2^{t^{54900}}.
+$$
+
+Then there is a sum $H$ of at most $4j$ pair insertions such that
+
+$$
+\|(I-P_Q)_1(T-H)\|\le 4\cdot 2^{-t^{27000}}.
+$$
+
+Here $P_Q$ projects onto $Q$ and the subscript indicates the
+distinguished slot. Each summand pairs that slot with one other slot
+using a unit tensor in the scalar space. The remaining tensor has two
+fewer slots, norm at most six, and displacement under each relative
+letter at most $2\cdot 2^{t^{27006}}\epsilon$. When $j=0$, the sum is empty.
+
+[SlotTest](PowerGap/SlotTest.lean) bounds overlap for different pairs
+by $1/\sqrt d$ times the product of the input norms.
+[PairAssembly](PowerGap/PairAssembly.lean) uses this to bound every
+input norm by twice the norm of the sum. For any tensor $W$ in this
+space of sums, it also proves
+
+$$
+\sqrt d\,\|\mathrm{mat}(W)\|\le t^{19000}\|W\|.
+$$
+
+[Peel](PowerGap/Peel.lean) cuts off the concentrated part of the
+first covariance. [Spread](PowerGap/Spread.lean) controls the
+component introduced in the insertion space by that cut.
+[ReturnSmall](PowerGap/ReturnSmall.lean) then applies the flat
+harmonic obstruction to bound the residual norm by $2/3$.
+[ManyRemovals](PowerGap/ManyRemovals.lean) iterates the argument
+$2t^{27000}$ times, with a separate bound for the accumulated
+displacement. It uses the same $Q$ throughout.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

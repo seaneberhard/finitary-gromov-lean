@@ -180,3 +180,16 @@ public import PowerGap.Rayleigh
 public import PowerGap.Exceptional
 public import PowerGap.CaptureCost
 public import PowerGap.ProjectionCapture
+public import PowerGap.FirstMap
+public import PowerGap.Peel
+public import PowerGap.Spread
+public import PowerGap.ReturnSmall
+public import PowerGap.OneRemoval
+public import PowerGap.ManyRemovals
+public import PowerGap.ScalarBasis
+public import PowerGap.SlotInsert
+public import PowerGap.SlotAction
+public import PowerGap.SlotTest
+public import PowerGap.PairAssembly
+public import PowerGap.PairSpace
+public import PowerGap.PairResolution

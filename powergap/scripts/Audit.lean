@@ -182,6 +182,19 @@ import all PowerGap.Rayleigh
 import all PowerGap.Exceptional
 import all PowerGap.CaptureCost
 import all PowerGap.ProjectionCapture
+import all PowerGap.FirstMap
+import all PowerGap.Peel
+import all PowerGap.Spread
+import all PowerGap.ReturnSmall
+import all PowerGap.OneRemoval
+import all PowerGap.ManyRemovals
+import all PowerGap.ScalarBasis
+import all PowerGap.SlotInsert
+import all PowerGap.SlotAction
+import all PowerGap.SlotTest
+import all PowerGap.PairAssembly
+import all PowerGap.PairSpace
+import all PowerGap.PairResolution
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -568,6 +581,44 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.rigid_rel
 #check BGT.Gap.Power.Rotations.Sketch.common
 #print axioms BGT.Gap.Power.Rotations.Sketch.common
+#check BGT.Gap.Power.Rotations.Sketch.first_flat
+#print axioms BGT.Gap.Power.Rotations.Sketch.first_flat
+#check BGT.Gap.Power.Rotations.Sketch.first_capture
+#print axioms BGT.Gap.Power.Rotations.Sketch.first_capture
+#check BGT.Gap.Power.Rotations.Sketch.small_output
+#print axioms BGT.Gap.Power.Rotations.Sketch.small_output
+#check BGT.Gap.Power.Rotations.Sketch.peel_move
+#print axioms BGT.Gap.Power.Rotations.Sketch.peel_move
+#check BGT.Gap.Power.Rotations.Sketch.Spread.return_flat
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spread.return_flat
+#check BGT.Gap.Power.Rotations.Sketch.return_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.return_small
+#check BGT.Gap.Power.Rotations.Sketch.one_removal
+#print axioms BGT.Gap.Power.Rotations.Sketch.one_removal
+#check BGT.Gap.Power.Rotations.Sketch.repeat_removal
+#print axioms BGT.Gap.Power.Rotations.Sketch.repeat_removal
+#check BGT.Gap.Power.Rotations.Sketch.approximation
+#print axioms BGT.Gap.Power.Rotations.Sketch.approximation
+#check BGT.Gap.Power.Rotations.Sketch.unit_flat
+#print axioms BGT.Gap.Power.Rotations.Sketch.unit_flat
+#check BGT.Gap.Power.Rotations.Sketch.unit_fixed
+#print axioms BGT.Gap.Power.Rotations.Sketch.unit_fixed
+#check BGT.Gap.Power.Rotations.Sketch.insert_inner
+#print axioms BGT.Gap.Power.Rotations.Sketch.insert_inner
+#check BGT.Gap.Power.Rotations.Sketch.insert_rotate
+#print axioms BGT.Gap.Power.Rotations.Sketch.insert_rotate
+#check BGT.Gap.Power.Rotations.Sketch.unit_cross
+#print axioms BGT.Gap.Power.Rotations.Sketch.unit_cross
+#check BGT.Gap.Power.Rotations.Sketch.part_norm
+#print axioms BGT.Gap.Power.Rotations.Sketch.part_norm
+#check BGT.Gap.Power.Rotations.Sketch.assembly_spread
+#print axioms BGT.Gap.Power.Rotations.Sketch.assembly_spread
+#check BGT.Gap.Power.Rotations.Sketch.inserts_orth
+#print axioms BGT.Gap.Power.Rotations.Sketch.inserts_orth
+#check BGT.Gap.Power.Rotations.Sketch.inserts_project
+#print axioms BGT.Gap.Power.Rotations.Sketch.inserts_project
+#check BGT.Gap.Power.Rotations.Sketch.pair_resolution
+#print axioms BGT.Gap.Power.Rotations.Sketch.pair_resolution
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -592,5 +643,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 192 then throwError "Only {checked} theorems were audited"
+  if checked < 211 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

@@ -322,6 +322,16 @@ import all PowerGap.UtilityWeight
 import all PowerGap.TiltRotation
 import all PowerGap.RotatedMean
 import all PowerGap.PenaltyRotation
+import all PowerGap.WeakCaptureCost
+import all PowerGap.WeakCapture
+import all PowerGap.WeakMedian
+import all PowerGap.FewLarge
+import all PowerGap.ResidualCut
+import all PowerGap.ProjectedField
+import all PowerGap.OneInput
+import all PowerGap.ScalarMoment
+import all PowerGap.ScalarBounds
+import all PowerGap.SelectedMoment
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1130,6 +1140,50 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.transverse_rot
 #check BGT.Gap.Power.Rotations.Sketch.WeakLaw.fixed_residual
 #print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.fixed_residual
+#check BGT.Gap.Power.Rotations.Sketch.WeakFamily.rotation_rigid
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakFamily.rotation_rigid
+#check BGT.Gap.Power.Rotations.Sketch.WeakFamily.common
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakFamily.common
+#check BGT.Gap.Power.Rotations.Sketch.WeakFamily.cut
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakFamily.cut
+#check BGT.Gap.Power.Rotations.Sketch.capture_sq
+#print axioms BGT.Gap.Power.Rotations.Sketch.capture_sq
+#check BGT.Gap.Power.Rotations.Sketch.few_budget
+#print axioms BGT.Gap.Power.Rotations.Sketch.few_budget
+#check BGT.Gap.Power.Rotations.Sketch.few_removed
+#print axioms BGT.Gap.Power.Rotations.Sketch.few_removed
+#check BGT.Gap.Power.Rotations.Sketch.MedianCut.removed
+#print axioms BGT.Gap.Power.Rotations.Sketch.MedianCut.removed
+#check BGT.Gap.Power.Rotations.Sketch.WeakFamily.good_inputs
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakFamily.good_inputs
+#check BGT.Gap.Power.Rotations.Sketch.transverse_move
+#print axioms BGT.Gap.Power.Rotations.Sketch.transverse_move
+#check BGT.Gap.Power.Rotations.Sketch.MedianCut.smooth
+#print axioms BGT.Gap.Power.Rotations.Sketch.MedianCut.smooth
+#check BGT.Gap.Power.Rotations.Sketch.WeakFamily.select
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakFamily.select
+#check BGT.Gap.Power.Rotations.Sketch.from_single
+#print axioms BGT.Gap.Power.Rotations.Sketch.from_single
+#check BGT.Gap.Power.Rotations.Sketch.single_necessary
+#print axioms BGT.Gap.Power.Rotations.Sketch.single_necessary
+#check BGT.Gap.Power.Rotations.Sketch.MedianCut.is_scalar
+#print axioms BGT.Gap.Power.Rotations.Sketch.MedianCut.is_scalar
+#check BGT.Gap.Power.Rotations.Sketch.ScalarOn.trace
+#print axioms BGT.Gap.Power.Rotations.Sketch.ScalarOn.trace
+#check BGT.Gap.Power.Rotations.Sketch.ScalarOn.bounds
+#print axioms BGT.Gap.Power.Rotations.Sketch.ScalarOn.bounds
+#check BGT.Gap.Power.Rotations.Sketch.moment_hs
+#print axioms BGT.Gap.Power.Rotations.Sketch.moment_hs
+#check BGT.Gap.Power.Rotations.Sketch.Selected.axis
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.axis
+#check BGT.Gap.Power.Rotations.Sketch.Selected.hs
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.hs
+#check BGT.Gap.Power.Rotations.Sketch.meanSq_split
+#print axioms BGT.Gap.Power.Rotations.Sketch.meanSq_split
+#check BGT.Gap.Power.Rotations.Sketch.loss_total
+#print axioms BGT.Gap.Power.Rotations.Sketch.loss_total
+#check BGT.Gap.Power.Rotations.Sketch.Selected.large
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.large
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1154,5 +1208,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 403 then throwError "Only {checked} theorems were audited"
+  if checked < 425 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

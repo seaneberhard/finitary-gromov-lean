@@ -855,6 +855,40 @@ $\delta_k 2^{t^{102}}$, where $\delta_k$ is the weak error scale.
 This permits a spectral cut. Turning that cut into the required
 mean-loss bound needs further arguments.
 
+### A single input
+
+[WeakMedian](PowerGap/WeakMedian.lean) cuts the covariance of
+the transverse residual at each basis input separately. Each
+cut produces an exceptional subspace $T$ of dimension at most
+$2t^{297450}$. [WeakCapture](PowerGap/WeakCapture.lean) gives
+one subspace $Q$ of at most the same dimension with
+$\lVert P_T P_{Q^\perp}\rVert\le 2^{-t^{10}}$ for every cut.
+This permits the average bound on $Q$ to control the exceptions
+even though they vary with the input.
+
+[ResidualCut](PowerGap/ResidualCut.lean) discards at most a
+$b/16$ fraction of the input basis. For every other input,
+$\mathbb E\lVert P_T u\rVert^2\le t^{-2340}$.
+Write $f=P_{T^\perp}u$, $C=\mathbb E ff^*$ and
+$a=\mathbb E\lVert f\rVert^2$. Then
+[ProjectedField](PowerGap/ProjectedField.lean) controls the
+equivariance of $f$ globally. [ScalarBounds](PowerGap/ScalarBounds.lean)
+and [SelectedMoment](PowerGap/SelectedMoment.lean) give
+
+$$
+\left(\frac{a}{d}-2\cdot 2^{-t^4}\right)P_{T^\perp}
+ \le C\le \frac4d I,\qquad
+ \lVert C\rVert_{\mathrm{HS}}^2\le\frac4d .
+$$
+
+[OneInput](PowerGap/OneInput.lean) reduces a possible failure
+of the conditional exponent to a single unit input with these
+properties and mean loss greater than $t^{-310}$. To exclude
+it, we still need control of the length deficit of the tilted
+mean and of the residual energy $a$. If the average deficit
+of squared length is at most $t^{-316}$, then this input
+must have $a>t^{-315}$.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

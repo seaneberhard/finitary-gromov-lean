@@ -320,3 +320,13 @@ public import PowerGap.UtilityWeight
 public import PowerGap.TiltRotation
 public import PowerGap.RotatedMean
 public import PowerGap.PenaltyRotation
+public import PowerGap.WeakCaptureCost
+public import PowerGap.WeakCapture
+public import PowerGap.WeakMedian
+public import PowerGap.FewLarge
+public import PowerGap.ResidualCut
+public import PowerGap.ProjectedField
+public import PowerGap.OneInput
+public import PowerGap.ScalarMoment
+public import PowerGap.ScalarBounds
+public import PowerGap.SelectedMoment

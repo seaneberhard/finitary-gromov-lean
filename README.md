@@ -1,9 +1,25 @@
 # Group growth and Cayley diameter in Lean 4
 
-This repository formalizes two results from the 9 December draft by Sean Eberhard
+The original `Vtlean` project formalizes two results from the 9 December draft by Sean Eberhard
 and Freddie Manners. They give a uniform lower bound on the growth of groups
 that are not virtually nilpotent and a bound on the diameter of every Cayley
 graph of a finite nonabelian simple group.
+
+## Later estimates
+
+The [PowerGap project](powergap/) proves a log-squared lower bound using
+[Anish Gupta’s growth-gap theorem](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap).
+It includes an estimate relative to the initial symmetric marking, a
+quantitative theorem for short subnormal series, and separate statements
+of the remaining hypotheses for stronger growth estimates.
+Its Lean version differs from the root project's version. Run
+
+```sh
+(cd powergap && bash scripts/check.sh)
+```
+
+See the [proof status and build instructions](powergap/README.md).
+The statements and build commands below refer to the original development.
 
 ## Main results
 

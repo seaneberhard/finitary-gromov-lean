@@ -293,6 +293,59 @@ This preserves the old unit, if present. The two embeddings in the
 tracking estimate let us repeat the test using the original splitting
 hypothesis.
 
+## The adjusted obstruction
+
+[ObtainReady](PowerGap/ObtainReady.lean) proves `ready_obstruction`.
+Failure of the common conclusion up to $1+\log(10001)/\log(10000)$
+would give arbitrarily large $t$ with an adjusted family
+[`ReadyBlock t`](PowerGap/Ready.lean). It is enough to rule out
+these families. This remains open.
+
+Write $d$ for the new dimension. Then $t^{299991}\le d\le t^{300000}$.
+The adjusted letters have price at least $2^{t^{599985}}$ at
+diameter $3/10000$, even after the corrections and loss of columns.
+They commute exactly with the scalar list. Every partition of their
+labels into at most $2^{t^{390000}}$ classes has a nonempty cell
+on which the scalar tests above work after rebasing.
+[Cap](PowerGap/Cap.lean) also carries the upper packing bound for
+relative words through the adjustments. Both restrictions on the
+same family matter.
+
+### Covariance on a pair of slots
+
+Write $a$ for the tracking error of this block.
+[FlatPair](PowerGap/FlatPair.lean) proves the following estimate.
+Let $T\in(E\otimes E)\otimes F$ have norm at most one, where $E$
+is the adjusted real Hilbert space and $F$ is any finite-dimensional
+real Hilbert space. Write $R_1,R_{12}$ for the two row covariances,
+obtained by flattening into the first slot or the first two slots
+and multiplying by the transpose. Suppose that
+
+- $d\|R_1\|\le10$,
+- every contraction against a vector in $F$ is orthogonal to the
+  scalar list in Hilbert–Schmidt inner product, and
+- for each relative letter $U$ there is an orthogonal $W$ on $F$
+  with $2\|T-(U\otimes U\otimes W)T\|\le a\,2^{t^{54900}}$.
+
+Then $\|R_{12}\|\le2t^{-66000}$. In particular the estimate is
+independent of the number of slots grouped into $F$.
+
+Here is why the rank error is affordable.
+[SpectralPeak](PowerGap/SpectralPeak.lean) isolates a nearly invariant
+space of dimension at most $t^{66000}$ containing a unit vector $Y$
+with large quadratic form if the bound fails.
+[RecordBounds](PowerGap/RecordBounds.lean) records the induced action
+on this space. On a common cell the scalar test then applies to $Y$.
+Its low-rank part has Hilbert–Schmidt norm at most four, since a
+scalar matrix and a matrix of rank at most $8t^{150000}$ make an angle
+close to a right angle. Pair $Y$ with $R_{12}Y$. The scalar vanishes
+by the second assumption. The first gives an operator norm bound
+$\sqrt{10/d}$ for $R_{12}Y$ viewed as a matrix.
+[FlatTest](PowerGap/FlatTest.lean) and [PairBudget](PowerGap/PairBudget.lean)
+bound the low-rank contribution by $4\sqrt{80t^{150000}/d}$ and the
+tail by $4\sqrt d\,2^{-t^4}$. Their sum is at most $t^{-66000}$.
+Thus no deletion of exceptional directions is needed for this estimate.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

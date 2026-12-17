@@ -1,0 +1,53 @@
+/- Lean proofs for the group growth gap, 17 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.PairBudget
+
+/-! The pair covariance of a flat harmonic tensor is small. This argument tests one eigenvector directly and does not delete any exceptional directions. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+set_option exponentiation.threshold 1200000
+open TensorProduct Submodule
+open scoped RealInnerProductSpace
+
+variable {t i h : ℕ} {big : 600001 ≤ t}
+  {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [DecidableEq (Rot E)] {s : Finset I} {B : I → Rot E}
+  {J K : E →L[ℝ] E} {D : E ⊗[ℝ] E →L[ℝ] E ⊗[ℝ] E}
+
+theorem Ready.pair_bound (a : Ready big i h s B J K) (c : Covariance D)
+    (fixed : Fixed (relatives s B) (fun U => congrIsometry U U)
+      D (scalarTrack t i h*tower t 54900))
+    (flat : ∀ y, ‖y‖ = 1 → ‖D y‖ ≤ 1 ∧ PairHarmonic J K (D y) ∧
+      (finrank ℝ E:ℝ)*‖mat (D y)‖^2 ≤ 10) :
+    ‖D‖ ≤ 2*threshold t := by
+  have m : finrank ℝ (E ⊗[ℝ] E) = finrank ℝ E * finrank ℝ E := finrank_tensorProduct
+  have e := pair_margin big a.dim
+  rw [← m] at e
+  have tp : 1 ≤ t := by omega
+  by_contra! high
+  have k : 1 ≤ (↑(t^66000:ℕ):ℝ)*threshold t :=
+    (mul_inv_cancel₀ (by positivity : (↑(t^66000:ℕ):ℝ) ≠ 0)).ge
+  obtain ⟨P,dim,f,y,hy,n,large⟩ := c.peak (threshold_pos big) (inv_pos.mpr (tower_pos t 3))
+    k fixed (by linarith only [e,high])
+  have pr := pair_stability big a.dim i h
+  rw [← m] at pr
+  have v := a.pair_space (P := P) (fun U hu => (f _ hu).trans pr) dim y hy n.le
+  obtain ⟨b,kill,loss⟩ := flat y n
+  have tail := pair_tail big a.dim
+  have z := v.pair a.units n.le b kill (pair_rank big a.rank)
+    (tail.trans (by linarith only [threshold_small big]))
+  rw [real_inner_comm] at large
+  have u := (le_abs_self _).trans z
+  have small := pair_loss big a.rank loss
+  have pos : 0 ≤ (finrank ℝ (E ⊗[ℝ] E):ℝ)*(tower t 3)⁻¹ :=
+    mul_nonneg (by positivity) (inv_nonneg.mpr (tower_pos _ _).le)
+  linarith only [large,u,small,tail,pos]
+
+end BGT.Gap.Power.Rotations

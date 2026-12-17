@@ -5,6 +5,9 @@ and Freddie Manners. They give a uniform lower bound on the growth of groups
 that are not virtually nilpotent and a bound on the diameter of every Cayley
 graph of a finite nonabelian simple group.
 
+See the [verified release candidate and reproduction steps](VERIFICATION.md).
+Run `bash scripts/check-release.sh` to check both projects.
+
 ## Later estimates
 
 The [PowerGap project](powergap/) proves a log-squared lower bound using

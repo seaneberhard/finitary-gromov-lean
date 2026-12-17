@@ -257,6 +257,9 @@ time and disk space. The root-level `lake build` checks Vtlean separately.
 
 ## Verification history
 
+* [c932beb](../VERIFICATION.md) is a verified release candidate. Both
+  projects passed their builds and audits. PowerGap passed all 278 theorem
+  checks in 29 modules and a fresh kernel replay including imports.
 * [2ab33e3](https://github.com/seaneberhard/finitary-gromov-lean/commit/2ab33e30ab55df1386bb1ad024f735e8fe44a382)
   is a verified release candidate. The build, audit of 86 theorems in
   11 modules and fresh kernel replay including imports all passed.

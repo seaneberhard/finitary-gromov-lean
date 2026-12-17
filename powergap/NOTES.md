@@ -562,6 +562,53 @@ product rule. To bound the mean square of the residual one
 still has to sum over appropriate skew generators and account
 for the exceptional space.
 
+### A simultaneous sample for the trace recurrence
+
+[SkewSum](PowerGap/SkewSum.lean) uses ordered pairs of coordinates and
+$C_{ij}=(E_{ij}-E_{ji})/2$. Their sum satisfies
+
+$$
+\sum_{i,j} C_{ij} M C_{ij}
+=\tfrac12\big(M^*-\mathrm{tr}(M)I\big).
+$$
+
+Take the four matrices $I,J,K,JK$, with zero entries allowed in this
+list. Let $P$ project off the span of their images of the exceptional
+space. [ProjectedSkew](PowerGap/ProjectedSkew.lean) uses the direction
+
+$$
+H_{ij}=\tfrac14\sum_S(PS)^*C_{ij}(PS).
+$$
+
+Only this direction needs to respect the partial rotation symmetry.
+The other insertion in the test can stay equal to $C_{ij}$.
+[Casimir](PowerGap/Casimir.lean) and
+[TraceResidual](PowerGap/TraceResidual.lean) identify the resulting
+sum with a residual up to controlled trace errors.
+
+For $d$ the dimension and $r$ the exceptional dimension,
+[MeanSquare](PowerGap/MeanSquare.lean) proves
+
+$$
+\mathbb E f^2\le 1024(k+1)^2(r+1)/d
+$$
+
+for the residual defined in [LoopTest](PowerGap/LoopTest.lean).
+[FirstMoment](PowerGap/FirstMoment.lean) also shows that for a
+symmetric contraction $Z$ and any contraction $B$,
+
+$$
+\left|\mathbb E\tau(BUZU^*)-\tau(B)\tau(Z)\right|\le 64(r+1)/d .
+$$
+
+[JointSample](PowerGap/JointSample.lean) selects one relative word
+$U$ of length at most $2q$ for each given pair $X,Z$ of contractions.
+With $L=t^{15000}$, each of the four coordinates and each $m\le L$
+has a sum of absolute errors over $0\le k<L$ at most $t^{-35000}$.
+The same holds for $Z,X$ and $U^{-1}$. The remaining work includes
+interpreting the errors as scalar moment recurrences and bounding
+the size of the approximate centralizer.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

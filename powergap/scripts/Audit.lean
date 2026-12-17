@@ -218,6 +218,21 @@ import all PowerGap.AlternatingWord
 import all PowerGap.WeightedDerivative
 import all PowerGap.TraceWeight
 import all PowerGap.LoopTest
+import all PowerGap.RankSkew
+import all PowerGap.SkewSum
+import all PowerGap.SmallProjection
+import all PowerGap.ScalarAverage
+import all PowerGap.ProjectedSkew
+import all PowerGap.TracePair
+import all PowerGap.Casimir
+import all PowerGap.TraceResidual
+import all PowerGap.SkewExpect
+import all PowerGap.MeanSquare
+import all PowerGap.LoopFirst
+import all PowerGap.FirstMoment
+import all PowerGap.TraceSample
+import all PowerGap.MomentSizes
+import all PowerGap.JointSample
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -722,6 +737,44 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.loop_weight
 #check BGT.Gap.Power.Rotations.Sketch.Tangent.loop_average
 #print axioms BGT.Gap.Power.Rotations.Sketch.Tangent.loop_average
+#check BGT.Gap.Power.Rotations.Sketch.cross_thin
+#print axioms BGT.Gap.Power.Rotations.Sketch.cross_thin
+#check BGT.Gap.Power.Rotations.Sketch.cross_product_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.cross_product_sum
+#check BGT.Gap.Power.Rotations.Sketch.hull_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.hull_rank
+#check BGT.Gap.Power.Rotations.Sketch.shield
+#print axioms BGT.Gap.Power.Rotations.Sketch.shield
+#check BGT.Gap.Power.Rotations.Sketch.units4_comm
+#print axioms BGT.Gap.Power.Rotations.Sketch.units4_comm
+#check BGT.Gap.Power.Rotations.Sketch.Shield.tangent
+#print axioms BGT.Gap.Power.Rotations.Sketch.Shield.tangent
+#check BGT.Gap.Power.Rotations.Sketch.adjustedPair_change
+#print axioms BGT.Gap.Power.Rotations.Sketch.adjustedPair_change
+#check BGT.Gap.Power.Rotations.Sketch.skewSumTest_exact
+#print axioms BGT.Gap.Power.Rotations.Sketch.skewSumTest_exact
+#check BGT.Gap.Power.Rotations.Sketch.skewSumTest_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.skewSumTest_bound
+#check BGT.Gap.Power.Rotations.Sketch.fullDiff_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.fullDiff_bound
+#check BGT.Gap.Power.Rotations.Sketch.loop_weak
+#print axioms BGT.Gap.Power.Rotations.Sketch.loop_weak
+#check BGT.Gap.Power.Rotations.Sketch.trace_residual_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.trace_residual_square
+#check BGT.Gap.Power.Rotations.Sketch.trace_residual_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.trace_residual_mean
+#check BGT.Gap.Power.Rotations.Sketch.symmetric_average
+#print axioms BGT.Gap.Power.Rotations.Sketch.symmetric_average
+#check BGT.Gap.Power.Rotations.Sketch.sample_errors
+#print axioms BGT.Gap.Power.Rotations.Sketch.sample_errors
+#check BGT.Gap.Power.Rotations.Sketch.moment_sample_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.moment_sample_cost
+#check BGT.Gap.Power.Rotations.Sketch.joint_sample
+#print axioms BGT.Gap.Power.Rotations.Sketch.joint_sample
+#check BGT.Gap.Power.Rotations.Sketch.Design.good_sample
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.good_sample
+#check BGT.Gap.Power.Rotations.Sketch.Design.linear
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.linear
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -746,5 +799,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 251 then throwError "Only {checked} theorems were audited"
+  if checked < 270 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

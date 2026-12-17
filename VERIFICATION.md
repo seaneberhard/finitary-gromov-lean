@@ -1,6 +1,6 @@
 # Verified proof snapshots
 
-## Release candidate for the common range $0<\alpha\le2$
+## Release candidate for 0 < α ≤ 2
 
 [Commit 9efb66ee9027e123c69f470043ba593b64b7a45e](https://github.com/seaneberhard/finitary-gromov-lean/commit/9efb66ee9027e123c69f470043ba593b64b7a45e)
 passed both projects' regular checks on 17 December 2026. A fresh kernel
@@ -12,7 +12,7 @@ the [three statements](https://github.com/seaneberhard/finitary-gromov-lean/blob
 virtual nilpotence, and nonabelian finite simple groups through their
 diameter. The series has witnesses at $R^{1/10}$ under the hypothesis
 $\log |B_A(R)|\le10^{-34}(\log R)^\alpha$. The diameter inequality at
-the endpoint is $\log\operatorname{diam}(G,A)\le 10^{17}\sqrt{\log|G|}$.
+the endpoint is $\log\mathrm{diam}(G,A)\le 10^{17}\sqrt{\log|G|}$.
 
 The [transfer theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/9efb66ee9027e123c69f470043ba593b64b7a45e/powergap/PowerGap/Upgrade.lean) uses an explicit
 [matrix packing premise](https://github.com/seaneberhard/finitary-gromov-lean/blob/9efb66ee9027e123c69f470043ba593b64b7a45e/powergap/PowerGap/Matrices.lean).

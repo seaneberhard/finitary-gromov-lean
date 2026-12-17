@@ -15,13 +15,13 @@ $$
 | Groups | Real radii |
 | --- | --- |
 | Finitely generated groups that are not virtually nilpotent | $R\ge1$ |
-| Nonabelian finite simple groups | $1\le R\le\operatorname{diam}(G,A)$ |
+| Nonabelian finite simple groups | $1\le R\le\mathrm{diam}(G,A)$ |
 
 The finite simple group result includes the diameter itself. At
 $\alpha=2$ it yields
 
 $$
-\log\operatorname{diam}(G,A)\le 10^{17}\sqrt{\log |G|}.
+\log\mathrm{diam}(G,A)\le 10^{17}\sqrt{\log |G|}.
 $$
 
 The diameter is that of the undirected Cayley graph in Mathlib.

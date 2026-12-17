@@ -20,6 +20,16 @@ import all PowerGap.Perm
 import all PowerGap.Linear
 import all PowerGap.PrimeActions
 import all PowerGap.TwoLayers
+import all PowerGap.Commute
+import all PowerGap.Separation
+import all PowerGap.Layers
+import all PowerGap.Binary
+import all PowerGap.PathCount
+import all PowerGap.Stop
+import all PowerGap.Perfect
+import all PowerGap.Quotient
+import all PowerGap.Alternative
+import all PowerGap.Outside
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -78,6 +88,34 @@ import Lean
 #print axioms BGT.Gap.Power.Length.reduce_prime
 #check BGT.Gap.Power.two_layers_at
 #print axioms BGT.Gap.Power.two_layers_at
+#check BGT.Gap.Power.commute_step
+#print axioms BGT.Gap.Power.commute_step
+#check BGT.Gap.Power.uniform_separation
+#print axioms BGT.Gap.Power.uniform_separation
+#check BGT.Gap.Power.stationary_layer
+#print axioms BGT.Gap.Power.stationary_layer
+#check BGT.Gap.Power.Path.double
+#print axioms BGT.Gap.Power.Path.double
+#check BGT.Gap.Power.Path.count
+#print axioms BGT.Gap.Power.Path.count
+#check BGT.Gap.Power.Thin.stabilize
+#print axioms BGT.Gap.Power.Thin.stabilize
+#check BGT.Gap.Power.perfect_reduction
+#print axioms BGT.Gap.Power.perfect_reduction
+#check BGT.Gap.Power.reach_bracket
+#print axioms BGT.Gap.Power.reach_bracket
+#check BGT.Gap.Power.Thin.finite_end
+#print axioms BGT.Gap.Power.Thin.finite_end
+#check BGT.Gap.Power.Thin.image_vn
+#print axioms BGT.Gap.Power.Thin.image_vn
+#check BGT.Gap.Power.perfect_quotient
+#print axioms BGT.Gap.Power.perfect_quotient
+#check BGT.Gap.Power.growth_or_perfect
+#print axioms BGT.Gap.Power.growth_or_perfect
+#check BGT.Gap.Power.growth_outside
+#print axioms BGT.Gap.Power.growth_outside
+#check BGT.Gap.Power.growth_residually_soluble
+#print axioms BGT.Gap.Power.growth_residually_soluble
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -102,5 +140,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 28 then throwError "Only {checked} theorems were audited"
+  if checked < 42 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

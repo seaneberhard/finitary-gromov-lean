@@ -18,3 +18,13 @@ public import PowerGap.Perm
 public import PowerGap.Linear
 public import PowerGap.PrimeActions
 public import PowerGap.TwoLayers
+public import PowerGap.Commute
+public import PowerGap.Separation
+public import PowerGap.Layers
+public import PowerGap.Binary
+public import PowerGap.PathCount
+public import PowerGap.Stop
+public import PowerGap.Perfect
+public import PowerGap.Quotient
+public import PowerGap.Alternative
+public import PowerGap.Outside

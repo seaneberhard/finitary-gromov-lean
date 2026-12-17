@@ -12,7 +12,21 @@ The [PowerGap project](powergap/) proves a log-squared lower bound using
 It includes an estimate relative to the initial symmetric marking, a
 quantitative theorem for short subnormal series, and separate statements
 of the remaining hypotheses for stronger growth estimates.
-Its Lean version differs from the root project's version. Run
+
+The [one-ball alternative](powergap/PowerGap/Alternative.lean) isolates
+an infinite finitely generated perfect derived subgroup with virtually
+nilpotent quotient. If $G$ is not virtually nilpotent and every finitely
+generated perfect normal subgroup is finite, the
+[growth theorem](powergap/PowerGap/Outside.lean) gives
+
+$$
+|B_S(R)|>\exp(R^{1/22}/6)\qquad(R\ge1).
+$$
+
+This includes residually soluble groups. The general stretched-exponential
+growth gap is still open.
+
+The PowerGap Lean version differs from the root project's version. Run
 
 ```sh
 (cd powergap && bash scripts/check.sh)

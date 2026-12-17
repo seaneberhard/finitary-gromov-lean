@@ -20,8 +20,9 @@ All declarations here are in `BGT.Gap.Power`.
 
 The short-series step uses `Squared.Small.series` from
 [Gupta's SquareRun.lean](https://github.com/agupta/math/blob/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean/GrowthGap/SquareRun.lean).
-See [additional results and source credits](NOTES.md) for related
-estimates with other hypotheses.
+For work on the exponent, [Model](PowerGap/Model.lean) proves a
+[low-rank approximation from one ball](NOTES.md#low-rank-approximation-from-a-single-ball).
+[Notes and source credits](NOTES.md) give details and related results.
 
 ## Reproduction
 

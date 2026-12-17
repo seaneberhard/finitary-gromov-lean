@@ -39,6 +39,28 @@ import all PowerGap.LogSquare
 import all PowerGap.Metric
 import all PowerGap.Both
 import all PowerGap.Main
+import all PowerGap.Minimum
+import all PowerGap.Test
+import all PowerGap.Point
+import all PowerGap.Form
+import all PowerGap.Select
+import all PowerGap.Clip
+import all PowerGap.Tail
+import all PowerGap.Retain
+import all PowerGap.ScaleCut
+import all PowerGap.Wave
+import all PowerGap.Smooth
+import all PowerGap.Ramp
+import all PowerGap.Block
+import all PowerGap.Source
+import all PowerGap.Reach
+import all PowerGap.Score
+import all PowerGap.Peak
+import all PowerGap.AtPeak
+import all PowerGap.Probe
+import all PowerGap.Charge
+import all PowerGap.Retained
+import all PowerGap.Model
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -167,6 +189,34 @@ import Lean
 #print axioms BGT.Gap.Power.Certificate.lower
 #check BGT.Gap.Power.Certificate.diameter
 #print axioms BGT.Gap.Power.Certificate.diameter
+#check BGT.Gap.Power.Test.test_point
+#print axioms BGT.Gap.Power.Test.test_point
+#check BGT.Gap.Power.Test.select
+#print axioms BGT.Gap.Power.Test.select
+#check BGT.Gap.Power.Test.clipped_residual
+#print axioms BGT.Gap.Power.Test.clipped_residual
+#check BGT.Gap.Power.Test.letter_tail
+#print axioms BGT.Gap.Power.Test.letter_tail
+#check BGT.Gap.Power.Test.scale_cut
+#print axioms BGT.Gap.Power.Test.scale_cut
+#check BGT.Gap.Power.Wave.smooth
+#print axioms BGT.Gap.Power.Wave.smooth
+#check BGT.Gap.Power.Wave.smoothing
+#print axioms BGT.Gap.Power.Wave.smoothing
+#check BGT.Gap.Power.Wave.reach
+#print axioms BGT.Gap.Power.Wave.reach
+#check BGT.Gap.Power.Test.score_bound
+#print axioms BGT.Gap.Power.Test.score_bound
+#check BGT.Gap.Power.Test.trace_test
+#print axioms BGT.Gap.Power.Test.trace_test
+#check BGT.Gap.Power.Test.trace_rank
+#print axioms BGT.Gap.Power.Test.trace_rank
+#check BGT.Gap.Power.Test.letter_window
+#print axioms BGT.Gap.Power.Test.letter_window
+#check BGT.Gap.Power.compression
+#print axioms BGT.Gap.Power.compression
+#check BGT.Gap.Power.Compression.leak_word
+#print axioms BGT.Gap.Power.Compression.leak_word
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -191,5 +241,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 63 then throwError "Only {checked} theorems were audited"
+  if checked < 77 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

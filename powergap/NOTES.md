@@ -4,6 +4,59 @@ The main logarithmic growth theorems and the checked exponent range
 are in [Main.lean](PowerGap/Main.lean). The results below record related
 estimates with their own hypotheses. They are checked by the same audit.
 
+## Low-rank approximation from a single ball
+
+[Model.lean](PowerGap/Model.lean) proves `compression` as a separate
+step in studying larger exponents. The certified range in
+[Main.lean](PowerGap/Main.lean) is unchanged.
+
+Let $S$ be finite, symmetric, contain $1$, and satisfy $|S|\le L$. Write
+$L=2^m\ge64$ and $T=L^{5020}$. For an integer $k\ge1$ suppose that
+
+$
+8(k+1)m\le L,\qquad 2k+4\le L,\qquad |S^{16T}|<L^k,
+\qquad S^{2T+1}\ne S^{2T}.
+$
+
+There is a finite permutation window on $S^{16T}$ and a vector $v$
+supported in $S^T$. Write $U_g$ for the translation in this window
+and $b(g)=U_gv-v$. For uniform $s\in S$,
+
+$
+\mathbb E_s\|b(s)\|^2=1,\qquad
+\|\mathbb E_s b(s)\|\le L^{-5000},\qquad
+\max_{s\in S}\|b(s)\|\le L.
+$
+
+There is an orthogonal projection $Q$ of rank at most $2k+4$ with
+the following bounds for every $s\in S$.
+
+$
+\|U_sQ-QU_s\|_{\rm op}\le L^{-200},\qquad
+\|(I-Q)b(s)\|\le L^{-3}.
+$
+
+The permutations implement actual left multiplication where the
+window definition requires it. They can be arbitrary on the rest
+of the finite set. Composition holds on the range of $Q$ for pairs of
+words of length at most $T$. The proof uses the finite window, orbit,
+marked walk, and spectral lemmas in Anish Gupta’s GrowthGap library.
+
+| Stage | Lean files |
+| --- | --- |
+| Simultaneous linear and quadratic tests by minimizing a potential | [Minimum](PowerGap/Minimum.lean), [Test](PowerGap/Test.lean), [Point](PowerGap/Point.lean), [Form](PowerGap/Form.lean), [Select](PowerGap/Select.lean) |
+| Finite wave propagation and normalization | [Wave](PowerGap/Wave.lean), [Smooth](PowerGap/Smooth.lean), [Ramp](PowerGap/Ramp.lean), [Block](PowerGap/Block.lean), [Source](PowerGap/Source.lean), [Reach](PowerGap/Reach.lean) |
+| A scalar score at its maximum and the clipped trace estimate | [Score](PowerGap/Score.lean), [Peak](PowerGap/Peak.lean), [AtPeak](PowerGap/AtPeak.lean), [Probe](PowerGap/Probe.lean), [Charge](PowerGap/Charge.lean) |
+| Rank and the original generator error from a triangular walk | [Clip](PowerGap/Clip.lean), [Tail](PowerGap/Tail.lean), [Retain](PowerGap/Retain.lean), [ScaleCut](PowerGap/ScaleCut.lean) |
+| Combining the inequalities | [Retained](PowerGap/Retained.lean), [Model](PowerGap/Model.lean) |
+
+The construction of the spectral cut adapts the calculations of
+`GrowthGap.WalkTrace`, `GrowthGap.TriangleCut` and `GrowthGap.SquareUniform`.
+The support and normalization arguments adapt the finite-window
+calculations in `GrowthGap.WalkEscape` and `GrowthGap.WalkHarmonic`.
+The new trace estimate also controls the omitted energy. This is
+important when restarting the argument on another generating set.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

@@ -25,8 +25,8 @@ theorem power_add (tp : 2 ≤ t) (ha : a < k) (hb : b < k) :
       (Nat.pow_le_pow_right p (by omega))
     _ ≤ t^(j+1) := by rw [← two_mul,pow_succ']; exact Nat.mul_le_mul_right _ tp
 
-theorem fixed_cost (big : 600001 ≤ t) (len : m ≤ t^265890) (rank : t^296248 ≤ k) :
-    (t^15265+3)*(m*k)+t^577417 ≤ k*t^281170 :=
+theorem fixed_cost (big : 600001 ≤ t) (len : m ≤ t^257500) (rank : t^293998 ≤ k) :
+    (t^18325+3)*(m*k)+t^569857 ≤ k*t^275860 :=
   linear_cost big len rank
 
 variable {I E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -74,21 +74,21 @@ theorem no_split_after {n h r w l j : ℕ} {plan : Schedule n h r w}
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) room)
 
 theorem Weak.fix (h : Weak big i s U) [DecidableEq (E ≃ₗᵢ[ℝ] E)]
-    (len : m ≤ t^265890) (v : Fin m → E) (small : ∀ j, ‖v j‖ ≤ 1) :
-    ∃ u ⊆ s, u.Nonempty ∧ 2^(finrank ℝ E*t^296248) ≤ price u U ((weak big).ρ i) ∧
-      NoSplitAfter u U (t^284928) (t^577417) ((weak big).ρ i) ((weak big).τ i) ∧
+    (len : m ≤ t^257500) (v : Fin m → E) (small : ∀ j, ‖v j‖ ≤ 1) :
+    ∃ u ⊆ s, u.Nonempty ∧ 2^(finrank ℝ E*t^293998) ≤ price u U ((weak big).ρ i) ∧
+      NoSplitAfter u U (t^281868) (t^569857) ((weak big).ρ i) ((weak big).τ i) ∧
       ∀ q : ℕ, ∀ X ∈ (relatives u U)^q, ∀ j,
-        ‖X (v j)-v j‖ ≤ q*((2:ℝ)^(t^15265))⁻¹ := by
+        ‖X (v j)-v j‖ ≤ q*((2:ℝ)^(t^18325))⁻¹ := by
   have tp : 0 < t := by omega
-  have ne : s.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^592497)).trans_le
+  have ne : s.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^587997)).trans_le
     (h.size.trans (cost_le_card _ _ _)))
-  obtain ⟨u,sub,ok,keep,dist⟩ := fix_tuple ne U v small (t^15265) ((weak big).ρ i)
+  obtain ⟨u,sub,ok,keep,dist⟩ := fix_tuple ne U v small (t^18325) ((weak big).ρ i)
   have room := fixed_cost big len h.rank
   refine ⟨u,sub,ok,?_,no_split_after h.stop sub keep (room.trans (linear_fit big _ _)),
     fun _ _ mem j => word_moves (v j) (fun _ hx _ hy => dist _ hx _ hy j) mem⟩
   have bound := h.bits.trans keep
   apply Nat.le_of_mul_le_mul_left _ (by positivity :
-    0 < (2:ℕ)^((t^15265+3)*(m*finrank ℝ E)))
+    0 < (2:ℕ)^((t^18325+3)*(m*finrank ℝ E)))
   rw [← pow_add]
   refine le_trans (Nat.pow_le_pow_right (by decide) ?_) bound
   rw [two_mul]

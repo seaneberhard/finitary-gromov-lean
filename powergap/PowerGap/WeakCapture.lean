@@ -46,16 +46,16 @@ theorem WeakFamily.dim (a : WeakFamily big k u B) : finrank ℝ F ≤ t^300000 :
 
 omit [MeasurableSpace F] [BorelSpace F] in
 theorem WeakFamily.rotation_rigid (a : WeakFamily big k u B) :
-    Rigid (relatives u B) (fun V => op V) (t^284928) ((weak big).τ k) := by
+    Rigid (relatives u B) (fun V => op V) (t^281868) ((weak big).τ k) := by
   obtain ⟨b,h⟩ := a.ne
-  have rig : Rigid u (fun i => op ((B b)⁻¹*B i)) (t^284928) ((weak big).τ k) :=
+  have rig : Rigid u (fun i => op ((B b)⁻¹*B i)) (t^281868) ((weak big).τ k) :=
     a.rigid.rigid (Subset.rfl) (Nat.le_mul_of_pos_left _ (by positivity)) h
   intro Q p
   exact rig Q (fun i hi => p _ (mem_image.mpr ⟨(b,i),mem_product.mpr ⟨h,hi⟩,rfl⟩))
 
 omit [MeasurableSpace F] [BorelSpace F] in
 theorem WeakFamily.large_rigid (a : WeakFamily big k u B) :
-    Rigid (relatives u B) (fun V => op V) (2*t^284928) ((weak big).τ k) := by
+    Rigid (relatives u B) (fun V => op V) (2*t^281868) ((weak big).τ k) := by
   intro Q p
   rcases a.rotation_rigid Q p with e|e
   · exact .inl (e.trans_le (Nat.le_mul_of_pos_left _ (by decide)))
@@ -63,8 +63,8 @@ theorem WeakFamily.large_rigid (a : WeakFamily big k u B) :
 
 omit [MeasurableSpace F] [BorelSpace F] in
 theorem WeakFamily.common (a : WeakFamily big k u B) :
-    ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ 2*t^284928 ∧
-      Captures (relatives u B) id (2*t^284928) (slack big k 110) (tower t 10)⁻¹ Q := by
+    ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ 2*t^281868 ∧
+      Captures (relatives u B) id (2*t^281868) (slack big k 110) (tower t 10)⁻¹ Q := by
   apply CaptureBudget.common (m := 2^(t^30)) (g := (tower t 40)⁻¹)
     (τ := (weak big).τ k)
   refine ⟨a.large_rigid,weak_space big a.rank,(slack_pos _ _ _).le,

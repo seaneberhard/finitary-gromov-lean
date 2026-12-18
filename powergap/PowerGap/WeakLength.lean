@@ -18,13 +18,13 @@ namespace Sketch
 set_option exponentiation.threshold 2800000
 variable {t k m j q : ℕ} {big : 600001 ≤ t}
 
-def weakFee (t m : ℕ) := t^15255*m^2+t^2400000+1
+def weakFee (t m : ℕ) := t^18315*m^2+t^2400000+1
 
 theorem weak_fee (big : 600001 ≤ t) (dim : m ≤ t^300000) :
     2*(weakFee t m:ℝ)*tower t 90 ≤ tower t 100 := by
   have tp : 1 ≤ t := by omega
   have one : 1 ≤ t^2400000 := one_le_pow₀ tp
-  have e : t^15255*m^2 ≤ t^2400000 := by
+  have e : t^18315*m^2 ≤ t^2400000 := by
     refine (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left dim 2)).trans ?_
     rw [← pow_mul,← pow_add]
     exact Nat.pow_le_pow_right tp (by decide)
@@ -62,7 +62,7 @@ theorem weak_error (big : 600001 ≤ t) (k : ℕ) (dim : m ≤ t^300000)
 theorem weak_allowed (big : 600001 ≤ t) (k : ℕ)
     (e : (q:ℝ)*(weak big).δ k ≤ (tower t 90)⁻¹) : Allowed big k q := by
   have p := weak_delta big k
-  have bound : (q:ℝ) ≤ tower t 15255 := by
+  have bound : (q:ℝ) ≤ tower t 18315 := by
     apply le_of_mul_le_mul_right _ p
     exact e.trans ((inv_le_one_of_one_le₀ (tower_one _ _)).trans
       ((by linarith : 1 ≤ 2+(weak big).δ k).trans (weak_box big k)))
@@ -70,7 +70,7 @@ theorem weak_allowed (big : 600001 ≤ t) (k : ℕ)
     (power_gain big (by decide : 300000 < 300001) (by norm_num)).trans
       (polynomial_le_tower big (by decide) _ (by decide))
   refine ⟨?_,?_,?_⟩
-  · have w := bound.trans (tower_mono big (by decide : 15255 ≤ 15500))
+  · have w := bound.trans (tower_mono big (by decide : 18315 ≤ 18500))
     unfold tower at w
     unfold testLength
     exact_mod_cast w
@@ -81,7 +81,7 @@ theorem weak_allowed (big : 600001 ≤ t) (k : ℕ)
     linarith only [v]
   · rw [testError,invPower,← div_eq_mul_inv,← one_div,le_div_iff₀ (by norm_num : (0:ℝ) < 2),
       div_mul_eq_mul_div,div_le_div_iff₀ (tower_pos _ _) (power_pos big _),one_mul,mul_assoc]
-    have u : 2*power t 300000 ≤ tower t 15255 :=
+    have u : 2*power t 300000 ≤ tower t 18315 :=
       (power_gain big (by decide : 300000 < 300001) (by norm_num)).trans
         (polynomial_le_tower big (by decide) _ (by decide))
     exact (mul_le_mul bound u (mul_nonneg (by norm_num) (power_pos big _).le)

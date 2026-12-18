@@ -482,6 +482,26 @@ import all PowerGap.SplitPrice
 import all PowerGap.BlockScale
 import all PowerGap.ResidualSquare
 import all PowerGap.EnergySpread
+import all PowerGap.RowContraction
+import all PowerGap.PaddedEnergy
+import all PowerGap.JointEnergy
+import all PowerGap.RowLifting
+import all PowerGap.RowSchur
+import all PowerGap.PaddedMotion
+import all PowerGap.RowMotion
+import all PowerGap.PaddedBudget
+import all PowerGap.RestrictedField
+import all PowerGap.RestrictedDegree
+import all PowerGap.RestrictedVariance
+import all PowerGap.ResidualRank
+import all PowerGap.RestrictedLower
+import all PowerGap.ResidualGeometry
+import all PowerGap.CapturedNorm
+import all PowerGap.TrialTest
+import all PowerGap.ResidualMotion
+import all PowerGap.Recovery
+import all PowerGap.RecoveryStep
+import all PowerGap.FourSamples
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -2098,6 +2118,130 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.incoherent_energy
 #check BGT.Gap.Power.Rotations.Sketch.assembly_energy_spread
 #print axioms BGT.Gap.Power.Rotations.Sketch.assembly_energy_spread
+#check BGT.Gap.Power.Rotations.Sketch.rowGram_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.rowGram_sum
+#check BGT.Gap.Power.Rotations.Sketch.row_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.row_energy
+#check BGT.Gap.Power.Rotations.Sketch.row_covariance
+#print axioms BGT.Gap.Power.Rotations.Sketch.row_covariance
+#check BGT.Gap.Power.Rotations.Sketch.basicRow_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.basicRow_test
+#check BGT.Gap.Power.Rotations.Sketch.basic_covariance
+#print axioms BGT.Gap.Power.Rotations.Sketch.basic_covariance
+#check BGT.Gap.Power.Rotations.Sketch.padEnergy_nonneg
+#print axioms BGT.Gap.Power.Rotations.Sketch.padEnergy_nonneg
+#check BGT.Gap.Power.Rotations.Sketch.padded_inner
+#print axioms BGT.Gap.Power.Rotations.Sketch.padded_inner
+#check BGT.Gap.Power.Rotations.Sketch.padded_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.padded_mean
+#check BGT.Gap.Power.Rotations.Sketch.padded_total
+#print axioms BGT.Gap.Power.Rotations.Sketch.padded_total
+#check BGT.Gap.Power.Rotations.Sketch.short_power
+#print axioms BGT.Gap.Power.Rotations.Sketch.short_power
+#check BGT.Gap.Power.Rotations.Sketch.pad_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.pad_bound
+#check BGT.Gap.Power.Rotations.Sketch.sample_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.sample_variance
+#check BGT.Gap.Power.Rotations.Sketch.joint_budget
+#print axioms BGT.Gap.Power.Rotations.Sketch.joint_budget
+#check BGT.Gap.Power.Rotations.Sketch.joint_lists
+#print axioms BGT.Gap.Power.Rotations.Sketch.joint_lists
+#check BGT.Gap.Power.Rotations.Sketch.rowLift_eval
+#print axioms BGT.Gap.Power.Rotations.Sketch.rowLift_eval
+#check BGT.Gap.Power.Rotations.Sketch.lifted_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.lifted_test
+#check BGT.Gap.Power.Rotations.Sketch.basic_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.basic_energy
+#check BGT.Gap.Power.Rotations.Sketch.rowCoeff_sub
+#print axioms BGT.Gap.Power.Rotations.Sketch.rowCoeff_sub
+#check BGT.Gap.Power.Rotations.Sketch.kernel_product
+#print axioms BGT.Gap.Power.Rotations.Sketch.kernel_product
+#check BGT.Gap.Power.Rotations.Sketch.kernel_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.kernel_row
+#check BGT.Gap.Power.Rotations.Sketch.kernel_column
+#print axioms BGT.Gap.Power.Rotations.Sketch.kernel_column
+#check BGT.Gap.Power.Rotations.Sketch.weighted_action
+#print axioms BGT.Gap.Power.Rotations.Sketch.weighted_action
+#check BGT.Gap.Power.Rotations.Sketch.padded_change
+#print axioms BGT.Gap.Power.Rotations.Sketch.padded_change
+#check BGT.Gap.Power.Rotations.Sketch.signed_shift
+#print axioms BGT.Gap.Power.Rotations.Sketch.signed_shift
+#check BGT.Gap.Power.Rotations.Sketch.signed_change
+#print axioms BGT.Gap.Power.Rotations.Sketch.signed_change
+#check BGT.Gap.Power.Rotations.Sketch.raw_action
+#print axioms BGT.Gap.Power.Rotations.Sketch.raw_action
+#check BGT.Gap.Power.Rotations.Sketch.sampled_action
+#print axioms BGT.Gap.Power.Rotations.Sketch.sampled_action
+#check BGT.Gap.Power.Rotations.Sketch.weighted_change
+#print axioms BGT.Gap.Power.Rotations.Sketch.weighted_change
+#check BGT.Gap.Power.Rotations.Sketch.padded_motion
+#print axioms BGT.Gap.Power.Rotations.Sketch.padded_motion
+#check BGT.Gap.Power.Rotations.Sketch.pad_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.pad_cost
+#check BGT.Gap.Power.Rotations.Sketch.pad_fit
+#print axioms BGT.Gap.Power.Rotations.Sketch.pad_fit
+#check BGT.Gap.Power.Rotations.Sketch.pad_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.pad_test
+#check BGT.Gap.Power.Rotations.Sketch.pad_total
+#print axioms BGT.Gap.Power.Rotations.Sketch.pad_total
+#check BGT.Gap.Power.Rotations.Sketch.mixed_projection
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixed_projection
+#check BGT.Gap.Power.Rotations.Sketch.Selected.projected_axis
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.projected_axis
+#check BGT.Gap.Power.Rotations.Sketch.Selected.projected_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.projected_energy
+#check BGT.Gap.Power.Rotations.Sketch.Selected.restricted_degree
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.restricted_degree
+#check BGT.Gap.Power.Rotations.Sketch.residual_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.residual_variance
+#check BGT.Gap.Power.Rotations.Sketch.energy_by_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.energy_by_rank
+#check BGT.Gap.Power.Rotations.Sketch.Selected.residual_sample
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.residual_sample
+#check BGT.Gap.Power.Rotations.Sketch.subspace_margin
+#print axioms BGT.Gap.Power.Rotations.Sketch.subspace_margin
+#check BGT.Gap.Power.Rotations.Sketch.subspace_floor
+#print axioms BGT.Gap.Power.Rotations.Sketch.subspace_floor
+#check BGT.Gap.Power.Rotations.Sketch.subspace_eigen
+#print axioms BGT.Gap.Power.Rotations.Sketch.subspace_eigen
+#check BGT.Gap.Power.Rotations.Sketch.Selected.residual_lower
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.residual_lower
+#check BGT.Gap.Power.Rotations.Sketch.captured_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.captured_le
+#check BGT.Gap.Power.Rotations.Sketch.remaining_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.remaining_rank
+#check BGT.Gap.Power.Rotations.Sketch.remaining_norm
+#print axioms BGT.Gap.Power.Rotations.Sketch.remaining_norm
+#check BGT.Gap.Power.Rotations.Sketch.trial_eval
+#print axioms BGT.Gap.Power.Rotations.Sketch.trial_eval
+#check BGT.Gap.Power.Rotations.Sketch.trial_inner
+#print axioms BGT.Gap.Power.Rotations.Sketch.trial_inner
+#check BGT.Gap.Power.Rotations.Sketch.trial_dyad
+#print axioms BGT.Gap.Power.Rotations.Sketch.trial_dyad
+#check BGT.Gap.Power.Rotations.Sketch.captured_quadratic
+#print axioms BGT.Gap.Power.Rotations.Sketch.captured_quadratic
+#check BGT.Gap.Power.Rotations.Sketch.captured_norm
+#print axioms BGT.Gap.Power.Rotations.Sketch.captured_norm
+#check BGT.Gap.Power.Rotations.Sketch.projected_pairing
+#print axioms BGT.Gap.Power.Rotations.Sketch.projected_pairing
+#check BGT.Gap.Power.Rotations.Sketch.SmoothField.trial_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmoothField.trial_test
+#check BGT.Gap.Power.Rotations.Sketch.residual_precision
+#print axioms BGT.Gap.Power.Rotations.Sketch.residual_precision
+#check BGT.Gap.Power.Rotations.Sketch.SmoothField.residual_motion
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmoothField.residual_motion
+#check BGT.Gap.Power.Rotations.Sketch.recover_zero
+#print axioms BGT.Gap.Power.Rotations.Sketch.recover_zero
+#check BGT.Gap.Power.Rotations.Sketch.Recovers.final
+#print axioms BGT.Gap.Power.Rotations.Sketch.Recovers.final
+#check BGT.Gap.Power.Rotations.Sketch.Selected.recovery_step
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.recovery_step
+#check BGT.Gap.Power.Rotations.Sketch.recovery_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.recovery_rank
+#check BGT.Gap.Power.Rotations.Sketch.Selected.adaptive_record
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.adaptive_record
+#check BGT.Gap.Power.Rotations.Sketch.Selected.adaptive_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.adaptive_price
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -2122,5 +2266,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 807 then throwError "Only {checked} theorems were audited"
+  if checked < 869 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

@@ -84,15 +84,15 @@ theorem many_means {D : Type} {s : Finset D} {f : D → Rot E → ℝ}
 variable [DecidableEq (Rot E)]
 
 theorem Design.many_parts (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (dim : t^296248 ≤ finrank ℝ F) (v : ∀ V ∈ a, invPower t 3775 ≤ tau (op V)) :
-    ∃ U ∈ (relatives s₀ R)^(2*q), ∃ b ⊆ a, (a.card:ℝ)*(invPower t 3775/4) ≤ b.card ∧
-      ∀ V ∈ b, invPower t 3775/2 ≤ partTrace L (turn V U⁻¹) := by
-  have n := invPower_pos big 3775
+    (dim : t^293998 ≤ finrank ℝ F) (v : ∀ V ∈ a, invPower t 6025 ≤ tau (op V)) :
+    ∃ U ∈ (relatives s₀ R)^(2*q), ∃ b ⊆ a, (a.card:ℝ)*(invPower t 6025/4) ≤ b.card ∧
+      ∀ V ∈ b, invPower t 6025/2 ≤ partTrace L (turn V U⁻¹) := by
+  have n := invPower_pos big 6025
   obtain ⟨x,u,b,sub,c,e⟩ := many_means (s := a) (f := fun V U => partTrace L (turn V U⁻¹))
-    (law := law) (show 0 ≤ invPower t 3775/2 by positivity)
+    (law := law) (show 0 ≤ invPower t 6025/2 by positivity)
     (fun _ _ _ => (le_abs_self _).trans (partTrace_bound _ _))
     (fun V hv => d.part L p dim (v V hv))
-  rw [show 3*invPower t 3775/4-invPower t 3775/2 = invPower t 3775/4 by ring] at c
+  rw [show 3*invPower t 6025/4-invPower t 6025/2 = invPower t 6025/4 by ring] at c
   exact ⟨x.2,atom_word p d u,b,sub,c,e⟩
 
 end Sketch

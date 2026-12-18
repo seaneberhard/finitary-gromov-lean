@@ -3,13 +3,13 @@
 **Largest exponent certified in this revision**
 
 $$
-\alpha_{\ast}=2+\frac{1}{79}=2.012658227848\ldots
+\alpha_{\ast}=2+\frac{1}{49}=2.020408163265\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 One explicit absolute constant $c>0$ works for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/296250>2.0125$ in
+Lean proves $\alpha_{\ast}=1+300000/294000>2+1/50$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -52,11 +52,12 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-This revision saves a square root when [summing pair insertions](powergap/PowerGap/EnergySpread.lean)
-and [completes a square](powergap/PowerGap/ResidualSquare.lean) in the
-trace recurrence. It also uses the [dimension of the selected block](powergap/PowerGap/BlockScale.lean)
-to match the precision of the short words to the number of directions
-needed to record approximate centralizers.
+The gain in this revision comes from [four Gaussian samples](powergap/PowerGap/FourSamples.lean).
+Each round concentrates on the directions missed by earlier samples.
+The [dimension estimate](powergap/PowerGap/ResidualGeometry.lean)
+controls how many directions remain, and the
+[error estimate](powergap/PowerGap/ResidualMotion.lean) keeps the four
+rounds accurate enough to recover a rotation.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).

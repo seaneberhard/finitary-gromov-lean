@@ -41,9 +41,9 @@ variable {Q T : Submodule ℝ F}
 
 theorem boost_probe (big : 600001 ≤ t) (c : Continuous f) (w : ∀ g, ‖f g‖ ≤ 1)
     (X : F →L[ℝ] F) :
-    probeSq (boosted t f) X ≤ power t 11284 * probeSq f X := by
+    probeSq (boosted t f) X ≤ power t 12080 * probeSq f X := by
   refine (integral_mono_of_nonneg (.of_forall fun _ => sq_nonneg _)
-    ((probe_int c w X).const_mul (power t 11284))
+    ((probe_int c w X).const_mul (power t 12080))
     (.of_forall fun g => boost_axis big f g (X g))).trans_eq (integral_const_mul _ _)
 
 theorem probe_vec (w : ∀ g, ‖f g‖ ≤ 1) (X : F →L[ℝ] F) :

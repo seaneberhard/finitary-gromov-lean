@@ -60,11 +60,11 @@ variable {J : Type} {v : Finset J} {A₀ : J → Rot F}
 
 omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] [Nontrivial F] in
 theorem WeakFamily.probe_cut (a : WeakFamily big k u B)
-    (rig : Rigid v (fun i => op (A₀ i)) (t^284928) ((weak big).τ k))
+    (rig : Rigid v (fun i => op (A₀ i)) (t^281868) ((weak big).τ k))
     (symm : X.toLinearMap.IsSymmetric) (fix : Fixed v A₀ X (slack big k 150)) :
-    ∃ s : ℝ, RankError (X-s • 1) (2*t^284928) (invPower t 300000) := by
+    ∃ s : ℝ, RankError (X-s • 1) (2*t^281868) (invPower t 300000) := by
   have d := probe_room big a.rank
-  have p : 0 < t^284928 := pow_pos (by omega) _
+  have p : 0 < t^281868 := pow_pos (by omega) _
   obtain ⟨s,P,_,b,_,e⟩ := rig.median p (by omega) symm fix
     (inv_pos.mpr (tower_pos _ _)) (late_gap big k a.dim)
   refine ⟨s,rankError_proj b.le (e.trans ((median_width big a.dim).trans ?_))⟩
@@ -72,21 +72,21 @@ theorem WeakFamily.probe_cut (a : WeakFamily big k u B)
     (polynomial_le_tower big (by decide) _ (by decide))
 
 theorem Selected.probe_fixed (h : Selected big k u B ν x M T)
-    (rig : Rigid v (fun i => op (A₀ i)) (t^284928) ((weak big).τ k))
+    (rig : Rigid v (fun i => op (A₀ i)) (t^281868) ((weak big).τ k))
     (fix : Fixed v A₀ D (slack big k 150)) (b : ‖vec D‖ ≤ 1) :
-    probeSq (kept ν t x M T) D ≤ invPower t 11310 := by
+    probeSq (kept ν t x M T) D ≤ invPower t 12120 := by
   obtain ⟨X,Y,rfl,s,f,m,a,n⟩ := probe_parts fix b
   obtain ⟨_,e⟩ := h.family.probe_cut rig s f
   refine (probe_add h.smooth.cont h.smooth.bound X Y).trans ?_
-  linarith only [h.symm m e,h.skew n a,invPower_gain big (by decide : 11310 < 11311)
+  linarith only [h.symm m e,h.skew n a,invPower_gain big (by decide : 12120 < 12121)
     (by norm_num : (4:ℝ) ≤ 600001)]
 
 theorem Selected.probe_cell (h : Selected big k u B ν x M T)
     (sub : s₀ ⊆ u)
-    (keep : price u B ((weak big).ρ k) ≤ 2^(t^577417) * price s₀ B ((weak big).ρ k))
+    (keep : price u B ((weak big).ρ k) ≤ 2^(t^569857) * price s₀ B ((weak big).ρ k))
     {j : A} (base : j ∈ s₀)
     (fix : Fixed s₀ (fun i => (B j)⁻¹*B i) D (slack big k 150)) (b : ‖vec D‖ ≤ 1) :
-    probeSq (kept ν t x M T) D ≤ invPower t 11310 :=
+    probeSq (kept ν t x M T) D ≤ invPower t 12120 :=
 by
   refine h.probe_fixed (A₀ := fun i => (B j)⁻¹*B i) ?_ fix b
   simp only [map_mul]

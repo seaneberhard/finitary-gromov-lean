@@ -4,7 +4,7 @@ module
 public import PowerGap.SkewEstimate
 public import PowerGap.RadiusVariation
 
-/-! Room in the skew-probe estimates. The auxiliary scaling tests a skew matrix with operator norm at most t to the power minus 140000. -/
+/-! Room in the skew-probe estimates. The auxiliary scaling tests a skew matrix with operator norm at most t to the power minus 137000. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -40,21 +40,21 @@ theorem power_inv_gain (big : 600001 ≤ t) (le : i+k < j) (b : c ≤ 600001) :
 theorem invPower_one (big : 600001 ≤ t) (i : ℕ) : invPower t i ≤ 1 :=
   (inv_le_one₀ (power_pos big i)).mpr (power_one big _)
 
-theorem skew_scale (big : 600001 ≤ t) (p : 0 ≤ x) (u : x ≤ invPower t 140000) :
-    (power t 60000*x)^2 ≤ invPower t 160000 := by
+theorem skew_scale (big : 600001 ≤ t) (p : 0 ≤ x) (u : x ≤ invPower t 137000) :
+    (power t 60000*x)^2 ≤ invPower t 154000 := by
   have n := power_pos big 60000
   refine (pow_le_pow_left₀ (mul_nonneg n.le p)
     ((mul_le_mul_of_nonneg_left u n.le).trans
-      (power_inv_bound big (by decide : 60000+80000 ≤ 140000))) 2).trans ?_
+      (power_inv_bound big (by decide : 60000+77000 ≤ 137000))) 2).trans ?_
   rw [invPower_pow]
 
 theorem skew_room (big : 600001 ≤ t) (dim : d ≤ power t 300000)
-    (test : (power t 60000)^2*x ≤ 1280+18*(invPower t 160000)^2*d) :
+    (test : (power t 60000)^2*x ≤ 1280+18*(invPower t 154000)^2*d) :
     x ≤ invPower t 119999 := by
-  have m : (invPower t 160000)^2*d ≤ 1 := by
+  have m : (invPower t 154000)^2*d ≤ 1 := by
     rw [mul_comm,invPower_pow]
-    have u := mul_le_mul_of_nonneg_right dim (invPower_pos big (160000*2)).le
-    exact u.trans ((power_inv_bound big (by decide : 300000+0 ≤ 160000*2)).trans
+    have u := mul_le_mul_of_nonneg_right dim (invPower_pos big (154000*2)).le
+    exact u.trans ((power_inv_bound big (by decide : 300000+0 ≤ 154000*2)).trans
       (invPower_one big _))
   rw [power_pow,mul_comm (power _ _)] at test
   have a : x*power t (60000*2) ≤ 1298 := by linarith only [m,test]

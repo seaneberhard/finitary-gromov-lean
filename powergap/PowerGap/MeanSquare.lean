@@ -55,7 +55,7 @@ theorem trace_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (hδ : δ ≤ d�
 variable [Nontrivial E]
 
 theorem stride_dimension (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000) :
-    (tower t 45560)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
+    (tower t 61060)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
   rw [← sq,inv_pow]
   apply inv_anti₀ (pow_pos dR_pos _)
   exact (pow_le_pow_left₀ (dR_nonneg E) (strong_dim big dim 4 (by decide)) 2).trans
@@ -63,7 +63,7 @@ theorem stride_dimension (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
 
 theorem trace_residual_square (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^45520) :
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^61020) :
     law.mean (fun U => (loopSum (units4 J K) B X (spun Z U) k)^2) ≤
       1024*(k+1:ℝ)^2*(squareRank (dR Q) (dR E)+1)*(dR E)⁻¹ := by
   obtain ⟨P,h⟩ := shield Q (units4 J K)

@@ -38,7 +38,7 @@ variable {D X Y : F →L[ℝ] F} {f₁ f₂ : F → F}
 
 theorem transverse_skew_small [Nontrivial F] (big : 600001 ≤ t)
     (dim : finrank ℝ F ≤ t^300000) (ν : Law F) (p : ‖x‖ ≤ 1) (M : F ⊗[ℝ] F)
-    (sk : adjoint X = -X) (b : ‖X‖ ≤ invPower t 140000) :
+    (sk : adjoint X = -X) (b : ‖X‖ ≤ invPower t 137000) :
     probeSq (transverse ν (temp t) x M) X ≤ invPower t 119998 := by
   have d : dR F ≤ power t 300000 := Nat.cast_le.mpr dim
   have j := response_skew ν (temp_pos big) p M sk (skew_scale big (norm_nonneg _) b)
@@ -49,7 +49,7 @@ theorem transverse_skew_small [Nontrivial F] (big : 600001 ≤ t)
     ((two_mul _).symm.le.trans (invPower_gain big (by decide) (by norm_num)))
 
 theorem transverse_scalar_small [Nontrivial F] (big : 600001 ≤ t)
-    (ν : Law F) (p : ‖x‖ ≤ 1) (M : F ⊗[ℝ] F) (b : |s| ≤ invPower t 140000) :
+    (ν : Law F) (p : ‖x‖ ≤ 1) (M : F ⊗[ℝ] F) (b : |s| ≤ invPower t 137000) :
     probeSq (transverse ν (temp t) x M) (s • 1) ≤ invPower t 119998 := by
   rw [probe_smul,mul_comm,← sq_abs]
   refine (mul_le_mul (transverse_probe_id ν _ p M)
@@ -59,7 +59,7 @@ theorem transverse_scalar_small [Nontrivial F] (big : 600001 ≤ t)
 
 theorem transverse_sum_small [Nontrivial F] (big : 600001 ≤ t)
     (dim : finrank ℝ F ≤ t^300000) (ν : Law F) (p : ‖x‖ ≤ 1) (M : F ⊗[ℝ] F)
-    (sk : adjoint X = -X) (b : ‖X‖ ≤ invPower t 140000) (a : |s| ≤ invPower t 140000) :
+    (sk : adjoint X = -X) (b : ‖X‖ ≤ invPower t 137000) (a : |s| ≤ invPower t 137000) :
     probeSq (transverse ν (temp t) x M) (s • 1 + X) ≤ invPower t 119997 := by
   refine (probe_add (transverse_cont ν (temp_pos big) p M)
     (transverse_le ν _ p M) _ _).trans ?_

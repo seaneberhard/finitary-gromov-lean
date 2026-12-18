@@ -22,7 +22,7 @@ variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   {ε : ℝ} {f : F → F} {V U : Rot F} {x y z g : F}
 
 theorem sample_rank_budget (big : 600001 ≤ t) :
-    invPower t 303775 ≤ power t 296238*(invPower t 300005)^2 := by
+    invPower t 306025 ≤ power t 293988*(invPower t 300005)^2 := by
   rw [invPower_pow,invPower,invPower,← one_div,← div_eq_mul_inv,
     div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul,power_mul]
   exact power_mono big (by decide)
@@ -40,11 +40,11 @@ theorem small_perturbation (b : ‖mat (N-M)*Qᗮ.starProjection‖ ≤ ε) (v :
   linarith only [(abs_le.mp a).1]
 
 theorem sample_lower (big : 600001 ≤ t) {y : ℝ} (hy : 1 ≤ y)
-    (h : ‖N-M‖^2 ≤ y^2*invPower t 303775)
+    (h : ‖N-M‖^2 ≤ y^2*invPower t 306025)
     (l : ∀ z ∈ Tᗮ, y*invPower t 300004*‖z‖^2 ≤ ⟪M,dyad z⟫) :
-    ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ t^296238 ∧
+    ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ t^293988 ∧
       ∀ z ∈ Tᗮ, z ∈ Qᗮ → invPower t 300005*‖z‖^2 ≤ ⟪N,dyad z⟫ := by
-  obtain ⟨Q,d,b⟩ := small_singular (X := mat (N-M)) (k := t^296238)
+  obtain ⟨Q,d,b⟩ := small_singular (X := mat (N-M)) (k := t^293988)
     (mul_pos (zero_lt_one.trans_le hy) (invPower_pos big 300005))
     (by rw [← vec_square,vec_mat]; exact h.trans (ratio_rank big y))
   exact ⟨Q,d,fun z v w => ratio_perturbation big hy (sq_nonneg _)

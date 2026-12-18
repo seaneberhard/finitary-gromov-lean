@@ -40,7 +40,7 @@ structure Surviving (t j : ℕ) (D : Finset (Rot E)) (L : F →ₗᵢ[ℝ] E)
   unit : ∀ i, ‖v i‖ = 1
   words : b ⊆ a
   ne : b.Nonempty
-  cost : testFactor t^m*d.card ≤ 2^(3*t^554560)*b.card
+  cost : testFactor t^m*d.card ≤ 2^(3*t^539060)*b.card
   length : H ∈ D^(m*testLength t)
   holds : ∀ V ∈ b, ∀ Z ∈ c, ∀ Y : Rot E, Respects t L v Y →
     separation (V*Y*H⁻¹) Z ≤ resolution t (j+1) → Z ∈ d

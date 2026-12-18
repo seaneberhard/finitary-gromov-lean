@@ -61,20 +61,20 @@ theorem GoodTrace.partial (v : GoodTrace L ε R X Z U) (n : m ≤ L) (i : Fin 4)
 variable [Nontrivial E]
 
 theorem joint_sample (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^296248 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^128000)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^293998 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^144000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ u ∈ law.atoms,
-      GoodTrace (t^45500) (power t 4950)⁻¹ (units4 J K) X Z u.2 ∧
-      GoodTrace (t^45500) (power t 4950)⁻¹ (units4 J K) Z X u.2⁻¹ := by
+      GoodTrace (t^61000) (power t 7850)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace (t^61000) (power t 7850)⁻¹ (units4 J K) Z X u.2⁻¹ := by
   obtain ⟨u,hu,w⟩ := sample_errors big dim a rev s x z (test_orders big)
-  have b : power t 296248 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 128000 := by unfold power dR; exact_mod_cast q
-  have v := (mul_le_mul_of_nonneg_right w (power_pos big 45500).le).trans
+  have b : power t 293998 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 144000 := by unfold power dR; exact_mod_cast q
+  have v := (mul_le_mul_of_nonneg_right w (power_pos big 61000).le).trans
     (moment_sample_cost big b (squareRank_nonneg (dR_nonneg E))
       (square_rank_fit big b c (dR_nonneg Q) (by decide)))
-  have e := inv_nonneg.mpr (power_pos big 4950).le
+  have e := inv_nonneg.mpr (power_pos big 7850).le
   refine ⟨u,hu,good_of_square e (le_trans ?_ v),good_of_square e (le_trans ?_ v)⟩
   · exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (sumErrors_nonneg _ _ _ _ _))
       (power_pos big _).le
@@ -87,8 +87,8 @@ variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001
 theorem Design.good_sample (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ U ∈ (relatives s T)^(2*q), (J*op U = op U*J ∧ K*op U = op U*K) ∧
-      GoodTrace (t^45500) (power t 4950)⁻¹ (units4 J K) X Z U ∧
-      GoodTrace (t^45500) (power t 4950)⁻¹ (units4 J K) Z X U⁻¹ := by
+      GoodTrace (t^61000) (power t 7850)⁻¹ (units4 J K) X Z U ∧
+      GoodTrace (t^61000) (power t 7850)⁻¹ (units4 J K) Z X U⁻¹ := by
   obtain ⟨u,hu,p⟩ := joint_sample big a.dim a.rank d.rank d.moments d.sym a.units x z
   exact ⟨u.2,atom_word a d hu,atom_central a d hu,p⟩
 

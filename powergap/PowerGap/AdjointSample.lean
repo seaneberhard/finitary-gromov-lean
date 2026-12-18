@@ -47,7 +47,7 @@ theorem residual_pairing (big : 600001 ≤ t) (a : ‖z‖ = 1)
   linarith only [e.trans m,h,invPower_mono big (by decide : 789998 ≤ 2000000),
     invPower_gain big (by decide : 789997 < 789998) (by norm_num : (2:ℝ) ≤ 600001)]
 
-theorem SmoothField.record_test (h : SmoothField big k Y f) (v : k*t^284928 < t^300000)
+theorem SmoothField.record_test (h : SmoothField big k Y f) (v : k*t^281868 < t^300000)
     (p : ‖P‖ ≤ power t 300000) (q : LinearMap.range (mat P).toLinearMap ≤ W)
     (u : V ∈ Y) (r : ‖(op V-1)*W.starProjection‖ ≤ invPower t 2000000)
     (a : ‖z‖ = 1) :

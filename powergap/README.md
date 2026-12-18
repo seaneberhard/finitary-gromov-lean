@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{296250}=2+\frac{1}{79}.
+\alpha_{\ast}=1+\frac{300000}{294000}=2+\frac{1}{49}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -29,7 +29,7 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=296250$, and $H=285000$.
+Put $q=10000$, $D=300000$, $E=294000$, and $H=285000$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 Set
@@ -71,17 +71,20 @@ The proof has four main steps.
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-1879}$. Its cost is
-   at most $d t^{296246}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-3004}$. Its cost is
+   at most $d t^{293996}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{296249}$ bits after adjustment. A second code tests the
+   at least $d t^{293999}$ bits after adjustment. A second code tests the
    [exterior product of a graph](PowerGap/GraphVolume.lean). Together
    with the [phase comparison](PowerGap/PhaseCluster.lean), this gives
    [two possible starting words](PowerGap/StartingLetter.lean).
    [Recording a single vector](PowerGap/SingleRecord.lean) saves
    a factor in the cost of controlling a pair of tensor slots.
    [PeakVector](PowerGap/PeakVector.lean) squares the saving in the pair estimate.
+   [Adding the coordinate basis](PowerGap/PaddedEnergy.lean) lets us
+   [record the probes](PowerGap/ProbeCell.lean) to diameter $2^{-t^9}$
+   throughout the full range of tensor orders.
    [Tensor sampling](PowerGap/FlatHarmonic.lean) and
    [moment comparison](PowerGap/DesignBlock.lean) use a
    [joint norm bound](PowerGap/EnergySpread.lean) on pair insertions.
@@ -105,10 +108,13 @@ The proof has four main steps.
    small transverse displacements before the spectral cut.
    The [skew test](PowerGap/ProjectedProbe.lean) compresses a
    skew map on both sides so it ignores the discarded component.
-   [SamplePrice](PowerGap/SamplePrice.lean) then bounds the cost of
-   recording enough columns to reconstruct each rotation to fixed
-   accuracy. This costs at most $d t^{296245}$ bits. Selection requires
-   at least $d t^{296248}$ bits for the same covering number.
+   [Restricting the field](PowerGap/RestrictedField.lean) allows
+   [four sampling rounds](PowerGap/FourSamples.lean). Each round
+   reduces the remaining rank by a factor of at least $t^{1600}$
+   relative to the previous rank bound. The record contains the four
+   input spaces and only the last remainder in addition to the original
+   exceptional space. This costs at most $d t^{293995}$ bits. Selection requires
+   at least $d t^{293998}$ bits for the same covering number.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

@@ -86,7 +86,7 @@ theorem loss_total (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) :
   rfl
 
 theorem Selected.large (s : Selected big k u B ν x M T)
-    (length : 1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 11292) :
+    (length : 1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 12088) :
     invPower t 3 < meanSq (kept ν t x M T) := by
   have l := s.loss
   rw [capped_total big (field_fit ν (temp_pos big) s.unit.le M).1
@@ -95,10 +95,10 @@ theorem Selected.large (s : Selected big k u B ν x M T)
   have c : Continuous v := transverse_cont ν (temp_pos big) s.unit.le M
   have b : ∀ g, ‖v g‖ ≤ 1 := transverse_le ν (temp t) s.unit.le M
   have a := meanSq_split T (boost_cont big c) (boost_le big v)
-  change invPower t 2 < power t 11284*(1-meanSq _) + meanSq (boosted t v) at l
+  change invPower t 2 < power t 12080*(1-meanSq _) + meanSq (boosted t v) at l
   have q := (boost_projected big c b T).trans
     ((mul_le_mul_of_nonneg_left s.removed (power_pos big _).le).trans (capped_negligible big (by decide)))
-  have p := (mul_le_mul_of_nonneg_left length (power_pos big 11284).le).trans
+  have p := (mul_le_mul_of_nonneg_left length (power_pos big 12080).le).trans
     (capped_negligible big (by decide))
   change invPower t 3 < meanSq (projected Tᗮ (boosted t v))
   linarith only [a,l,q,p,invPower_gain big (by decide : 2 < 3) (by norm_num : (3:ℝ) ≤ 600001)]

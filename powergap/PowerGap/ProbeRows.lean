@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.PairSample
+public import PowerGap.FlatSlice
 
 /-! A list of signed probes controls the motion of every column of its Gram matrix. The loss is linear in the input dimension. -/
 

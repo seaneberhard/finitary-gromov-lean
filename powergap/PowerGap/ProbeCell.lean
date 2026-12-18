@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.TestCost
+public import PowerGap.PaddedBudget
 
 /-! Retain a large cell of the adjusted rotations on which the chosen sampled covariance is nearly fixed on the left. -/
 
@@ -43,31 +43,39 @@ theorem freeze [Nonempty D] (ne : s.Nonempty) (U : L → Rot E)
 
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
-theorem probe_cell [Nonempty D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^45520)
-    {v : (I → D) → E} (norm : ∑ x, ‖v x‖^2 ≤ 1)
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 91240))
-    (u : I → Table (Fin (t^201000)) D) :
+theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^61020)
+    {v : (I → D) → E}
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 122240))
+    (u : I → Table (Fin (t^225000)) D)
+    (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^225000))) :
     ∃ r ⊆ s, r.Nonempty ∧
-      price s U ((weak big).ρ 0) ≤ 2^(t^592400)*price r U ((weak big).ρ 0) ∧
+      price s U ((weak big).ρ 0) ≤ 2^(t^587900)*price r U ((weak big).ρ 0) ∧
       ∀ x ∈ r, ∀ y ∈ r,
         ‖(op (U x) - op (U y))*mat (sampled u v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
-  have : NeZero (t^201000) := ⟨by positivity⟩
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^592499)).trans_le
+  have : NeZero (t^225000) := ⟨by positivity⟩
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^587999)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
-  obtain ⟨r,sub,n,keep,fix⟩ := freeze ne U b u (t^45540) ((weak big).ρ 0)
+  obtain ⟨r,sub,n,keep,fix⟩ := freeze ne U b u (t^9) ((weak big).ρ 0)
   refine ⟨r,sub,n,keep.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)),
     fun x hx y hy => ?_⟩
   · rw [Fintype.card_prod,Fintype.card_fin]
     exact probe_cost big a.dim ord
   have m : (U y)⁻¹*U x ∈ relatives s U :=
     mem_image.mpr ⟨(y,x),mem_product.mpr ⟨sub hy,sub hx⟩,rfl⟩
-  have p := sample_move norm (inv_nonneg.mpr (tower_pos t 45540).le) (test _ m) (fix y hy x hx)
   have d : Fintype.card D ≤ t^300000 := (Module.finrank_eq_card_basis b.toBasis).ge.trans a.dim
   rw [← op_left (U y)⁻¹,← mul_assoc,mul_sub,← map_mul,← map_mul,inv_mul_cancel,map_one,sub_mul,
     one_mul]
-  exact p.trans (sample_change_cost big d ord (test_small big a.index a.stage))
+  have jo : Fintype.card I ≤ t^300000 := ord.trans (Nat.pow_le_pow_right tp (by decide))
+  have sz : Fintype.card (Fin (t^225000)) ≤ t^300000 := by
+    rw [Fintype.card_fin]
+    exact Nat.pow_le_pow_right tp (by decide)
+  have p := padded_motion b (mul_nonneg ((stage_δ big i).le.trans (track_base big i h))
+    (tower_pos _ _).le) (test _ m) (fix y hy x hx) (pad_cost big d d) (pad_cost big sz d)
+    (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 61030) (by decide)
+    (test_small big a.index a.stage) (by positivity) (array_size big d ord)))
 
 end Sketch
 end BGT.Gap.Power.Rotations

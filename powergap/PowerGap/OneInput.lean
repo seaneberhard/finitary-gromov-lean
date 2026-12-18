@@ -49,7 +49,7 @@ structure Selected (big : 600001 ≤ t) (k : ℕ) (u : Finset A) (B : A → Rot 
   law : WeakLaw big k (relatives u B) ν
   unit : ‖x‖ = 1
   cut : MedianCut big k (relatives u B) (boosted t (transverse ν (temp t) x M)) T
-  removed : meanSq (projected T (transverse ν (temp t) x M)) ≤ invPower t 11310
+  removed : meanSq (projected T (transverse ν (temp t) x M)) ≤ invPower t 12120
   smooth : SmoothField big k (relatives u B) (kept ν t x M T)
   loss : invPower t 2 < ∫ g, cappedLoss t g (fieldAt ν (temp t) x M g) ∂stdGaussian F
 

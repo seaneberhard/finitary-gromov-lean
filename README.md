@@ -1,133 +1,23 @@
 # Growth of finitely generated groups
 
-**Largest certified exponent for absolute and relative growth**
+**Current Lean-certified exponent**
 
 $$
-\alpha_{\ast}=2+\frac{7}{68}=2.102941176470\ldots
+\alpha=2+\frac{7}{68}\approx 2.102941
 $$
 
-[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
+[Lean certificate](powergap/PowerGap/Main.lean) · [Proof (PDF)](paper/growth-gap.pdf) · [TeX](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
-The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves the exact value $1+300000/272000$ in
-[ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The decimal is for orientation.
-The [proof guide](powergap/README.md#where-the-exponent-enters) gives
-the explicit absolute coefficient $c$ and explains the exponent.
-
-## Absolute growth
-
-Let $A$ be any finite generating set of $G$. Write $B_A(R)$ for the set of
-elements represented by words of length at most $\lfloor R\rfloor$ in
-$A\cup A^{-1}$. All logarithms are natural. For the groups and real radii
-below, the certificate gives
+Let $B_A(r)$ be the ball of radius $r$ for a finite generating set $A$ of $G$, using words in $A\cup A^{-1}$.
+For an absolute constant $c>0$ and real radii $r\ge 1$ we have
 
 $$
-\log |B_A(R)|>c(\log R)^\alpha .
+\log\frac{|B_A(R)|}{|B_A(r)|}>c\left(\log\frac{R}{r}\right)^\alpha
 $$
 
-| Groups | Real radii |
-| --- | --- |
-| Finitely generated groups that are not virtually nilpotent | $R\ge1$ |
-| Nonabelian finite simple groups | $1\le R\le\mathrm{diam}(G,A)$ |
+- if $G$ is not virtually nilpotent and $2r\le R$, or
+- if $G$ is a nonabelian finite simple group and $2r<R\le\mathrm{diam}(G,A)$.
 
-The finite simple group result includes the undirected Cayley diameter.
-Evaluating the bound there gives
+Taking $r=1$ also gives the usual lower bound for $\log |B_A(R)|$.
 
-$$
-\log\mathrm{diam}(G,A)\le \left(\frac{\log |G|}{c}\right)^{1/\alpha_{\ast}}.
-$$
-
-## Relative growth at the same exponent
-
-For every real $r\ge1$, a second absolute constant $c_{\rm rel}>0$ gives
-
-$$
-\log\frac{|B_A(R)|}{|B_A(r)|}>c_{\rm rel}(\log(R/r))^\alpha .
-$$
-
-| Groups | Real radii |
-| --- | --- |
-| Finitely generated groups that are not virtually nilpotent | $R\ge2r$ |
-| Nonabelian finite simple groups | $2r<R\le\mathrm{diam}(G,A)$ |
-
-In particular the denominator at $r=1$ is the size of the
-symmetrized generating set with the identity included. Both bounds
-are uniform in that size. See the [relative certificate](powergap/PowerGap/RatioCertified.lean)
-and the [two-radius theorems](powergap/PowerGap/RatioBetween.lean).
-
-## The common short series
-
-In **any** finitely generated group, a single radius $R\ge1$ satisfying
-$\log |B_A(R)|\le c(\log R)^\alpha$ gives a finite subnormal series
-from $1$ to $G$. Each successive pair $H\triangleleft K$ satisfies at
-least one of the following conditions.
-
-- $K/H$ is finite and every coset meets $B_A(R^{1/10})$.
-- $K/H$ is cyclic and some generator has a lift in $K\cap B_A(R^{1/10})$.
-
-The [relative criterion](powergap/PowerGap/RatioComplete.lean) uses
-
-$$
-M_R=\log\frac{|B_A(R)|}{|B_A(1)|}\le c_{\rm rel}(\log R)^\alpha ,\qquad R\ge2 .
-$$
-
-It gives the same series with witness radius $\max(2,R^{1/10})$
-and proves virtual nilpotence. A single set of at most $2M_R/\log R$
-elements generates a finite-index subgroup after raising its elements
-to any fixed positive integer power. For $R\ge1024$, if all elements of
-$B_A(R^{1/10})$ have order at most $R^{1/16}$, that ball covers the group.
-
-## Proof method
-
-The [proof](paper/growth-gap.pdf) compresses translations on one ball.
-A least counterexample would yield many separated rotations whose
-long products admit a small cover. The
-[rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The gain in this revision comes from [summing the trace errors across matrix entries](powergap/PowerGap/SkewMass.lean).
-Cauchy–Schwarz gives a smaller total than using the largest possible
-entry in every position. This lets the proof control more powers of a
-single word, reducing the number of directions that nearly commute with it.
-
-The proof builds on Sean Eberhard and Freddie Manners’ short-series
-method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).
-[Proof guide](powergap/README.md) · [Source credits](powergap/NOTES.md#provenance)
-
-## Check this milestone
-
-With Git and elan installed, run the following from the repository root.
-
-```sh
-cd powergap
-bash scripts/check.sh
-```
-
-Add `--fresh` for a full kernel replay including dependencies.
-The [formal statement](powergap/PowerGap/Certificate.lean) and the
-[proof of the endpoint](powergap/PowerGap/Main.lean) can be inspected with
-
-```lean
-import PowerGap.Main
-
-open BGT.Gap.Power
-
-#print Certificate
-#print endpoint
-#print commonCoefficient
-#check endpoint_eq
-#check endpoint_improves
-#check certified_upto
-#check certified_endpoint
-#check endpoint_diameter
-#check certified_relative_upto
-#check certified_relative_endpoint
-#check Ratio.RelativeCertificate.growth_between
-#check Ratio.RelativeCertificate.simple_between
-#print axioms certified_relative_upto
-#print axioms certified_upto
-#print axioms endpoint_diameter
-```
-
-The [separate Vtlean development](RESEARCH.md) uses its own toolchain.
-Run `bash scripts/check-release.sh --fresh` at the root to check both
-projects and replay PowerGap. The [verification record](VERIFICATION.md)
-explains how to identify and reproduce this milestone.
+[Proof guide and further results](powergap/README.md) · [Credits](powergap/NOTES.md#provenance)

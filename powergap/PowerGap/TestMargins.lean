@@ -23,30 +23,30 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {q t j m k n : ℕ} {big : 600001 ≤ t} {L : F →ₗᵢ[ℝ] E}
   {D a b c d e : Finset (Rot E)} {U V W H Y Z : Rot E} {x y : F} {r η ε : ℝ}
 
-def testCount (t : ℕ) := t^289840
-def testLength (t : ℕ) := 2^(t^4950)
-def testFactor (t : ℕ) := 2^(t^296950)
+def testCount (t : ℕ) := t^287580
+def testLength (t : ℕ) := 2^(t^5700)
+def testFactor (t : ℕ) := 2^(t^296190)
 def testError (t : ℕ) := invPower t 300000
-def testBias (t : ℕ) := invPower t 1219
+def testBias (t : ℕ) := invPower t 1519
 
 theorem testFactor_pos (t : ℕ) : 0 < testFactor t := by unfold testFactor; positivity
 
 theorem tests_gain (big : 600001 ≤ t) :
-    2^(3*t^586750) < testFactor t ^ testCount t := by
+    2^(3*t^583600) < testFactor t ^ testCount t := by
   rw [testCount,testFactor,← pow_mul,← pow_add]
   apply Nat.pow_lt_pow_right (by decide)
-  have h : 3*t^586750 < t^(586750+1) := by
-    rw [pow_succ' t 586750]
-    exact Nat.mul_lt_mul_of_pos_right (by omega : 3 < t) (pow_pos (by omega : 0 < t) 586750)
+  have h : 3*t^583600 < t^(583600+1) := by
+    rw [pow_succ' t 583600]
+    exact Nat.mul_lt_mul_of_pos_right (by omega : 3 < t) (pow_pos (by omega : 0 < t) 583600)
   exact h.trans_le (Nat.pow_le_pow_right (by omega) (by decide))
 
 theorem tests_length (big : 600001 ≤ t) (q j : ℕ) :
     testCount t * testLength t ≤ orbitLength t q j := by
   refine le_trans ?_ (orbit_floor t q j)
   refine le_trans ?_ (Nat.le_mul_of_pos_right _ (Nat.succ_pos q))
-  have e := polynomial_le_tower big (by decide : 289840 ≤ 1000000) 4950 (by decide)
+  have e := polynomial_le_tower big (by decide : 287580 ≤ 1000000) 5700 (by decide)
   unfold tower at e
-  have w : testCount t ≤ 2^(t^4950) := by unfold testCount; exact_mod_cast e
+  have w : testCount t ≤ 2^(t^5700) := by unfold testCount; exact_mod_cast e
   refine (Nat.mul_le_mul_right _ w).trans ?_
   rw [testLength,← pow_add]
   exact Nat.pow_le_pow_right (by decide) (power_add (by omega) (by decide) (by decide))
@@ -58,8 +58,8 @@ theorem test_bias_pos (big : 600001 ≤ t) : 0 < testBias t := invPower_pos big 
 theorem tests_move (big : 600001 ≤ t) (small : m ≤ testCount t) :
     m*testError t ≤ testBias t / 24 := by
   refine (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr small) (test_error_pos big).le).trans ?_
-  change power t 289840 * invPower t 300000 ≤ invPower t 1219 / 24
-  have e : power t 289840 * invPower t 300000 = invPower t 10160 := by
+  change power t 287580 * invPower t 300000 ≤ invPower t 1519 / 24
+  have e : power t 287580 * invPower t 300000 = invPower t 12420 := by
     rw [invPower,invPower,← div_eq_mul_inv,← one_div,
       div_eq_div_iff (power_pos big _).ne' (power_pos big _).ne',power_mul,one_mul]
   rw [e,le_div_iff₀ (by norm_num : (0:ℝ) < 24),mul_comm]
@@ -71,9 +71,9 @@ theorem tests_net (big : 600001 ≤ t) {d : ℝ} (p : 0 ≤ d) (le : d ≤ power
     apply le_of_sq_le_sq _ (power_pos big _).le
     rw [Real.sq_sqrt p]
     exact le.trans (le_self_pow₀ (power_one big _) (by decide))
-  have y : 24*power t 300000*power t 1219 ≤ tower t 4 := by
+  have y : 24*power t 300000*power t 1519 ≤ tower t 4 := by
     rw [mul_assoc,power_mul]
-    simpa only [Nat.cast_ofNat] using dyadic_fits big (300000+1219) 24 (by decide) (by decide)
+    simpa only [Nat.cast_ofNat] using dyadic_fits big (300000+1519) 24 (by decide) (by decide)
   have v := (mul_le_mul_of_nonneg_right y (show 0 ≤ resolution t (j+1) from
     (dyadic_pos _ _).le)).trans_eq (resolution_step t j)
   have z : intermediate t j ≤ 1 := dyadic_small _ _

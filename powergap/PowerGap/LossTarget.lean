@@ -36,7 +36,7 @@ def FitsBasis (t : ℕ) (ν : Law F) : Prop :=
     (M.card:ℝ) ≤ dR F*(testBias t/16) ∧ ∀ i ∉ M, ∃ f : F → F,
       FitsOrbit ν (b i) f ∧ (∫ g, cappedLoss t g (f g) ∂stdGaussian F) ≤ invPower t 2
 
-theorem FitsBasis.disperses (r : t^299398 ≤ finrank ℝ F) (h : WeakLaw big k P ν)
+theorem FitsBasis.disperses (r : t^299248 ≤ finrank ℝ F) (h : WeakLaw big k P ν)
     (a : FitsBasis t ν) : BasisDisperses big k P := by
   obtain ⟨b,M,z,d⟩ := a
   refine ⟨b,M,z,fun i hi => ?_⟩

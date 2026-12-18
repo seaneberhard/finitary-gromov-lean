@@ -25,10 +25,10 @@ theorem power_add (tp : 2 ≤ t) (ha : a < k) (hb : b < k) :
       (Nat.pow_le_pow_right p (by omega))
     _ ≤ t^(j+1) := by rw [← two_mul,pow_succ']; exact Nat.mul_le_mul_right _ tp
 
-theorem fixed_cost (big : 600001 ≤ t) (len : m ≤ t^289840) (dim : k ≤ t^300000) :
-    (t^4570+3)*(m*k)+t^594000 ≤ t^594420 := by
+theorem fixed_cost (big : 600001 ≤ t) (len : m ≤ t^287580) (dim : k ≤ t^300000) :
+    (t^5550+3)*(m*k)+t^593000 ≤ t^593140 := by
   have tp : 0 < t := by omega
-  have u : t^4570+3 ≤ t^4571 :=
+  have u : t^5550+3 ≤ t^5551 :=
     (Nat.add_le_add_left (by simpa using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans
       (power_add (by omega) (by decide) (by decide))
   have e := Nat.mul_le_mul u (Nat.mul_le_mul len dim)
@@ -80,21 +80,21 @@ theorem no_split_after {n h r w l j : ℕ} {plan : Schedule n h r w}
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) room)
 
 theorem Weak.fix (h : Weak big i s U) [DecidableEq (E ≃ₗᵢ[ℝ] E)]
-    (len : m ≤ t^289840) (v : Fin m → E) (small : ∀ j, ‖v j‖ ≤ 1) :
-    ∃ u ⊆ s, u.Nonempty ∧ 2^(t^598796) ≤ price u U ((weak big).ρ i) ∧
-      NoSplitAfter u U (t^295630) (t^594000) ((weak big).ρ i) ((weak big).τ i) ∧
+    (len : m ≤ t^287580) (v : Fin m → E) (small : ∀ j, ‖v j‖ ≤ 1) :
+    ∃ u ⊆ s, u.Nonempty ∧ 2^(t^598496) ≤ price u U ((weak big).ρ i) ∧
+      NoSplitAfter u U (t^294650) (t^593000) ((weak big).ρ i) ((weak big).τ i) ∧
       ∀ q : ℕ, ∀ X ∈ (relatives u U)^q, ∀ j,
-        ‖X (v j)-v j‖ ≤ q*((2:ℝ)^(t^4570))⁻¹ := by
+        ‖X (v j)-v j‖ ≤ q*((2:ℝ)^(t^5550))⁻¹ := by
   have tp : 2 ≤ t := by omega
-  have ne : s.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^598797)).trans_le
+  have ne : s.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^598497)).trans_le
     (h.size.trans (cost_le_card _ _ _)))
-  obtain ⟨u,sub,ok,keep,dist⟩ := fix_tuple ne U v small (t^4570) ((weak big).ρ i)
+  obtain ⟨u,sub,ok,keep,dist⟩ := fix_tuple ne U v small (t^5550) ((weak big).ρ i)
   have room := fixed_cost big len ((Nat.le_add_right _ _).trans h.room)
   refine ⟨u,sub,ok,?_,no_split_after h.stop sub keep room,
     fun _ _ mem j => word_moves (v j) (fun _ hx _ hy => dist _ hx _ hy j) mem⟩
   have bound := h.size.trans keep
   apply Nat.le_of_mul_le_mul_left _ (by positivity :
-    0 < (2:ℕ)^((t^4570+3)*(m*finrank ℝ E)))
+    0 < (2:ℕ)^((t^5550+3)*(m*finrank ℝ E)))
   rw [← pow_add]
   refine le_trans (Nat.pow_le_pow_right (by decide) ?_) bound
   exact (Nat.add_le_add_right ((Nat.le_add_right _ _).trans room) _).trans

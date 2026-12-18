@@ -48,7 +48,7 @@ open ContinuousLinearMap
 variable {D X Y : F →L[ℝ] F}
 
 theorem Selected.mixed_op (h : Selected big k u B ν x M T) :
-    ‖mat (mixed (kept ν t x M T))‖ ≤ invPower t 3730 := by
+    ‖mat (mixed (kept ν t x M T))‖ ≤ invPower t 4570 := by
   let f := kept ν t x M T
   have c : Continuous f := h.smooth.cont
   have b : ∀ g, ‖f g‖ ≤ 1 := h.smooth.bound
@@ -60,13 +60,13 @@ theorem Selected.mixed_op (h : Selected big k u B ν x M T) :
   by_contra! bad
   have l := lt_of_le_of_lt (mixed_threshold big dim) bad
   obtain ⟨Q,z,n,d,m,p,r⟩ := upper_witness (mixed_symmetric c b) (mixed_pos c b) fixed
-    (inv_pos.mpr (tower_pos t 5)) (invPower_pos big 3731).le l
+    (inv_pos.mpr (tower_pos t 5)) (invPower_pos big 4571).le l
   rw [vec_mat] at n
   have a := mixed_rank big (n.trans h.mixed_size)
   have w : Fixed (relatives u B) (fun V => adRot V) Q.starProjection (slack big k 106) :=
     fun V hv => (d V hv).trans (mixed_cut_error big k dim)
   exact r.not_ge ((h.mixed_cell a w m p).trans (by
-    linarith only [invPower_gain big (by decide : 3731 < 3732)
+    linarith only [invPower_gain big (by decide : 4571 < 4572)
       (by norm_num : (1:ℝ) ≤ 600001)]))
 
 end Sketch

@@ -30,7 +30,7 @@ theorem fine_mesh (big : 600001 ≤ t) : (tower t 4)⁻¹ ≤ invPower t 2000000
     (polynomial_le_tower big (by decide) 3 (by decide)) _).trans (tower_raise big (by decide)
       (by omega))
 
-theorem motion_slack (big : 600001 ≤ t) (v : k*t^295630 < t^300000) :
+theorem motion_slack (big : 600001 ≤ t) (v : k*t^294650 < t^300000) :
     slack big k 104 ≤ invPower t 789999 := by
   rw [invPower,← one_div,le_div_iff₀ (power_pos big _),mul_comm]
   exact (slack_grows big k (by decide : 104 < 105)
@@ -47,7 +47,7 @@ theorem recorded_motion (big : 600001 ≤ t)
   rw [mul_comm]
   exact power_inv_bound big (by decide)
 
-theorem SmoothField.on_record (h : SmoothField big k Y f) (v : k*t^295630 < t^300000)
+theorem SmoothField.on_record (h : SmoothField big k Y f) (v : k*t^294650 < t^300000)
     (a : V ∈ Y) (r : ‖(op V-1)*W.starProjection‖ ≤ invPower t 2000000)
     (m : g ∈ W) (b : ‖g‖ ≤ power t 300000) :
     ‖(op V-1) (f g)‖ ≤ invPower t 789998 := by

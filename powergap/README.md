@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{299400}=2+\frac{1}{499}.
+\alpha_{\ast}=1+\frac{300000}{299250}=2+\frac{1}{399}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -29,7 +29,7 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=299400$, and $H=285000$.
+Put $q=10000$, $D=300000$, $E=299250$, and $H=285000$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 Set
@@ -71,11 +71,13 @@ The proof has four main steps.
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-304}$. Its cost is
-   at most $d t^{299396}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-379}$. Its cost is
+   at most $d t^{299246}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{299399}$ bits after adjustment.
+   at least $d t^{299249}$ bits after adjustment.
+   [Recording a single vector](PowerGap/SingleRecord.lean) saves
+   a factor in the cost of controlling a pair of tensor slots.
    [Tensor sampling](PowerGap/FlatHarmonic.lean) and
    [moment comparison](PowerGap/DesignBlock.lean) yield a word with
    positive trace and [few approximate commutants](PowerGap/CountingBlock.lean).
@@ -91,8 +93,8 @@ The proof has four main steps.
    skew map on both sides so it ignores the discarded component.
    [SamplePrice](PowerGap/SamplePrice.lean) then bounds the cost of
    recording enough columns to reconstruct each rotation to fixed
-   accuracy. This costs at most $t^{598795}$ bits. Selection requires
-   at least $t^{598796}$ bits for the same covering number.
+   accuracy. This costs at most $t^{598495}$ bits. Selection requires
+   at least $t^{598496}$ bits for the same covering number.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

@@ -3,13 +3,13 @@
 **Largest exponent certified in this revision**
 
 $$
-\alpha_{\ast}=2+\frac{1}{499}=2.002004008016\ldots
+\alpha_{\ast}=2+\frac{1}{399}=2.002506265664\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 One explicit absolute constant $c>0$ works for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/299400>2.002$ in
+Lean proves $\alpha_{\ast}=1+300000/299250>2.0025$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -52,10 +52,10 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-In this revision a [radial truncation](powergap/PowerGap/RadialField.lean)
-makes small transverse displacements easier to detect.
-The [projected tests](powergap/PowerGap/ProjectedProbe.lean) keep
-the error small enough to recover the rotations from fewer samples.
+This revision [records the image of one test vector](powergap/PowerGap/SingleRecord.lean)
+at a time. This makes the logarithmic cost linear in the dimension
+of the space containing the vector and lets the proof use more
+trace moments.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).

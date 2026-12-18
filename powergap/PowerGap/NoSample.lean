@@ -25,7 +25,7 @@ variable {t i h d k : ℕ} {big : 600001 ≤ t} {L E : Type} [Finite L]
   {Y : E ⊗[ℝ] E}
 
 theorem recording_room (big : 600001 ≤ t) (dim : d ≤ t^300000) (rk : k ≤ t^298100) :
-    t^598000 + (18+3)*(k*d) < t^598799 := by
+    t^598000 + (18+3)*(k*d) < t^598499 := by
   have p : 1 < t := by omega
   have b : (18+3)*(k*d) ≤ t^598110 := by
     refine (Nat.mul_le_mul (show 18+3 ≤ t by omega) (Nat.mul_le_mul rk dim)).trans ?_
@@ -40,7 +40,7 @@ theorem sample_cover (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (small : ‖vec (defect Y)‖^2 ≤ power t 298000)
     (near : ∀ x ∈ r, ∀ y ∈ r,
       ‖(op (U x) - op (U y))*mat Y‖ ≤ (tower t 4)⁻¹) :
-    2^(t^598000) * price r U ((weak big).ρ 0) < 2^(t^598799) := by
+    2^(t^598000) * price r U ((weak big).ρ 0) < 2^(t^598499) := by
   obtain ⟨P,size,e⟩ := discarded big cut small
   have p : price r U ((weak big).ρ 0) ≤ 2^((18+3)*(finrank ℝ P*finrank ℝ E)) := by
     obtain ⟨f,b,c⟩ := realization r (fun x => columns P (U x)) ((2:ℝ)^18)⁻¹
@@ -54,18 +54,18 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
 
 theorem no_sample (a : Ready big i h s U J K)
-    (ord : Fintype.card I ≤ t^26620) (norm : ∑ x, ‖v x‖^2 = 1)
+    (ord : Fintype.card I ≤ t^33020) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 55600))
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 55600))
+    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 67000))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 67000))
     (pairs : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (scalarTrack t i h*tower t 55600))
+        (scalarTrack t i h*tower t 67000))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
     False := by
   have tp : 0 < t := by omega
   have : Nonempty D := Fintype.card_pos_iff.mp
-    (((by positivity : 0 < t^299398).trans_le a.rank).trans_eq
+    (((by positivity : 0 < t^299248).trans_le a.rank).trans_eq
       (Module.finrank_eq_card_basis b.toBasis))
   obtain ⟨u,near⟩ := sample_from_pairs a b ord norm.le flat pairs harm
   obtain ⟨r,_,_,keep,m⟩ := probe_cell a b ord norm.le test u

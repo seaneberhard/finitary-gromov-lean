@@ -79,15 +79,15 @@ theorem Spread.return_flat (a : Spread L l) (rank : finrank ℝ P ≤ r)
 
 set_option exponentiation.threshold 1200000
 
-theorem spread_fit {t n : ℕ} (big : 600001 ≤ t) (dim : t^299398 ≤ n) :
-    20*(power t 26630)^2*√(↑(t^130000:ℕ):ℝ) ≤ √(n:ℝ) := by
+theorem spread_fit {t n : ℕ} (big : 600001 ≤ t) (dim : t^299248 ≤ n) :
+    20*(power t 33030)^2*√(↑(t^89000:ℕ):ℝ) ≤ √(n:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [mul_pow,Real.sq_sqrt (by positivity),mul_pow,← pow_mul]
-  have eq : (power t 26630)^4 = power t 106520 := by simp only [power,← Nat.cast_pow,← pow_mul]
+  have eq : (power t 33030)^4 = power t 132120 := by simp only [power,← Nat.cast_pow,← pow_mul]
   rw [eq,mul_assoc]
-  change 20^2*(power t 106520 * power t 130000) ≤ _
+  change 20^2*(power t 132120 * power t 89000) ≤ _
   rw [power_mul]
-  exact (power_gain big (by decide : 106520+130000 < 299398) (by norm_num)).trans
+  exact (power_gain big (by decide : 132120+89000 < 299248) (by norm_num)).trans
     (Nat.cast_le.mpr dim)
 
 end Sketch

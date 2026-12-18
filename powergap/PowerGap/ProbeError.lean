@@ -63,8 +63,8 @@ theorem probe_switch (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
     exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (map_four X) (inv_pos.mpr p).le)
 
 theorem probe_error (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
-    (e : meanSq f ≤ invPower t 3750) (m : ‖vec X‖ ≤ 8) :
-    probeSq f X ≤ invPower t 3735 := by
+    (e : meanSq f ≤ invPower t 4590) (m : ‖vec X‖ ≤ 8) :
+    probeSq f X ≤ invPower t 4575 := by
   exact probe_tight big (by decide) (by decide) c b e m
 
 theorem probe_complement (Q : Submodule ℝ F) (c : Continuous f)

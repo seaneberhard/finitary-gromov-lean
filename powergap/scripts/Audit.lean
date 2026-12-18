@@ -436,6 +436,7 @@ import all PowerGap.CappedLoss
 import all PowerGap.RadialField
 import all PowerGap.CappedCut
 import all PowerGap.ProjectedProbe
+import all PowerGap.SingleRecord
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1660,6 +1661,10 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.projected_skew_bound
 #check BGT.Gap.Power.Rotations.Sketch.compress_skew_op
 #print axioms BGT.Gap.Power.Rotations.Sketch.compress_skew_op
+#check BGT.Gap.Power.Rotations.record_one
+#print axioms BGT.Gap.Power.Rotations.record_one
+#check BGT.Gap.Power.Rotations.ScalarCells.fixed_vector
+#print axioms BGT.Gap.Power.Rotations.ScalarCells.fixed_vector
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1684,5 +1689,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 611 then throwError "Only {checked} theorems were audited"
+  if checked < 613 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

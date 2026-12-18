@@ -36,29 +36,29 @@ theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 1000000
   exact (Nat.mul_le_mul_right _ (by exact_mod_cast a : t^k ≤ (2:ℕ)^(t^6000))).trans
     (orbit_floor t q j)
 
-theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^13250) :
-    orbitLength t q j ≤ 2^(t^13500)*(q+1) := by
+theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^16400) :
+    orbitLength t q j ≤ 2^(t^16800)*(q+1) := by
   have p : 0 < t := by omega
-  have u : 5*j ≤ t^13251 := by
-    rw [pow_succ' t 13250]
+  have u : 5*j ≤ t^16401 := by
+    rw [pow_succ' t 16400]
     exact Nat.mul_le_mul (by omega) step
   refine Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)
   exact (Nat.add_le_add_right u _).trans (power_add (by omega) (by decide) (by decide))
 
-theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^232000)) (step : j ≤ t^13250) :
+theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^281000)) (step : j ≤ t^16400) :
     2*orbitLength t q j ≤ 2^(t^285000) := by
-  have p : 1 ≤ (2:ℕ)^(t^232000) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^232000) := by omega
+  have p : 1 ≤ (2:ℕ)^(t^281000) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^281000) := by omega
   refine (Nat.mul_le_mul_left 2 (orbit_upper big q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 13500 < 232001)
-    (by decide : 232000 < 232001)
-  have f : t^232001 + 2 ≤ t^285000 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 16800 < 281001)
+    (by decide : 281000 < 281001)
+  have f : t^281001 + 2 ≤ t^285000 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 232001 < 285000) (by decide : 1 < 285000)
+      (by decide : 281001 < 285000) (by decide : 1 < 285000)
   omega
 
 end Sketch

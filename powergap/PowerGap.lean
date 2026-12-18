@@ -434,3 +434,4 @@ public import PowerGap.CappedLoss
 public import PowerGap.RadialField
 public import PowerGap.CappedCut
 public import PowerGap.ProjectedProbe
+public import PowerGap.SingleRecord

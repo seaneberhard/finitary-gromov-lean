@@ -48,9 +48,9 @@ open ContinuousLinearMap
 variable {D X Y : F →L[ℝ] F}
 
 theorem Selected.approx (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1)
-    (z : ‖vec X‖ ≤ 6) (m : probeSq (kept ν t x M T) X ≤ invPower t 3734)
-    (e : RankError (D-X) (2*t^295630) (invPower t 300000)) :
-    probeSq (kept ν t x M T) D ≤ invPower t 3733 := by
+    (z : ‖vec X‖ ≤ 6) (m : probeSq (kept ν t x M T) X ≤ invPower t 4574)
+    (e : RankError (D-X) (2*t^294650) (invPower t 300000)) :
+    probeSq (kept ν t x M T) D ≤ invPower t 4573 := by
   obtain ⟨P,Y,d,r,c⟩ := e
   let H := D-X-Y
   have a := probe_vec_cut big h.family.dim w c
@@ -60,16 +60,16 @@ theorem Selected.approx (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1
     rw [add_sub_cancel_right] at l
     linarith only [a,z,l]
   have low := h.probe_low (Q := P) (by omega) r y
-  have tiny : probeSq (kept ν t x M T) H ≤ invPower t 3735 := h.probe_tiny c
+  have tiny : probeSq (kept ν t x M T) H ≤ invPower t 4575 := h.probe_tiny c
   have p := probe_add h.smooth.cont h.smooth.bound X (Y+H)
   have q := probe_add h.smooth.cont h.smooth.bound Y H
   rw [show X+(Y+H) = D by unfold H; abel] at p
-  linarith only [m,low,tiny,p,q,invPower_mono big (by decide : 3734 ≤ 3735),
-    invPower_gain big (by decide : 3733 < 3734) (by norm_num : (10:ℝ) ≤ 600001)]
+  linarith only [m,low,tiny,p,q,invPower_mono big (by decide : 4574 ≤ 4575),
+    invPower_gain big (by decide : 4573 < 4574) (by norm_num : (10:ℝ) ≤ 600001)]
 
 theorem Selected.symm (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1)
-    (e : RankError (D-s • 1) (2*t^295630) (invPower t 300000)) :
-    probeSq (kept ν t x M T) D ≤ invPower t 3733 := by
+    (e : RankError (D-s • 1) (2*t^294650) (invPower t 300000)) :
+    probeSq (kept ν t x M T) D ≤ invPower t 4573 := by
   obtain ⟨a,b⟩ := probe_scalar_hs big h.family.rank h.family.dim w e
   refine h.approx w a ?_ e
   simpa only [add_zero] using h.probe_fitted
@@ -79,14 +79,14 @@ theorem Selected.symm (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1)
 
 theorem Selected.skew (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1)
     (sk : adjoint D = -D) :
-    probeSq (kept ν t x M T) D ≤ invPower t 3733 := by
-  have room : 1 ≤ power t 295630*(invPower t 140000)^2 := by
+    probeSq (kept ν t x M T) D ≤ invPower t 4573 := by
+  have room : 1 ≤ power t 294650*(invPower t 140000)^2 := by
     rw [invPower_pow,invPower,← div_eq_mul_inv,one_le_div (power_pos big _)]
     exact power_mono big (by decide)
-  obtain ⟨X,p,b,m,e⟩ := compress_skew (r := t^295630) sk w (invPower_pos big 140000) room
+  obtain ⟨X,p,b,m,e⟩ := compress_skew (r := t^294650) sk w (invPower_pos big 140000) room
   refine h.approx w (m.trans (by norm_num)) ?_ (e.relax le_rfl (invPower_pos big _).le)
   simpa only [zero_smul,zero_add] using h.probe_fitted p b
-    (show |(0:ℝ)| ≤ invPower t 149697 by rw [abs_zero]; exact (invPower_pos big _).le)
+    (show |(0:ℝ)| ≤ invPower t 149622 by rw [abs_zero]; exact (invPower_pos big _).le)
     (m.trans (by norm_num))
 
 end Sketch

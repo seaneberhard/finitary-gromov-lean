@@ -27,7 +27,7 @@ variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 variable [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
 def cappedLoss (t : ℕ) (g y : F) :=
-  power t 2442 * (1-‖y‖^2) + ‖radial (invPower t 1221) (offAxis g y)‖^2
+  power t 3042 * (1-‖y‖^2) + ‖radial (invPower t 1521) (offAxis g y)‖^2
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
 theorem capped_pos (big : 600001 ≤ t) (g : F) (w : ‖y‖ ≤ 1) :
@@ -36,10 +36,10 @@ theorem capped_pos (big : 600001 ≤ t) (g : F) (w : ‖y‖ ≤ 1) :
     (sub_nonneg.mpr (pow_le_one₀ (norm_nonneg _) w))) (sq_nonneg _)
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-theorem radial_recover (big : 600001 ≤ t) (g : F) (h : ‖radial (invPower t 1221) g‖^2 < 1) :
-    ‖g‖^2 ≤ invPower t 2442 := by
-  have p := invPower_pos big 1221
-  have a : ‖g‖ ≤ invPower t 1221 := by
+theorem radial_recover (big : 600001 ≤ t) (g : F) (h : ‖radial (invPower t 1521) g‖^2 < 1) :
+    ‖g‖^2 ≤ invPower t 3042 := by
+  have p := invPower_pos big 1521
+  have a : ‖g‖ ≤ invPower t 1521 := by
     by_contra! e
     rw [radial_norm p,max_eq_right e.le,div_self (p.trans e).ne',one_pow] at h
     exact lt_irrefl _ h
@@ -47,7 +47,7 @@ theorem radial_recover (big : 600001 ≤ t) (g : F) (h : ‖radial (invPower t 1
   rw [sq,invPower_mul]
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-theorem capped_hit (big : 600001 ≤ t) (dim : t^299398 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
+theorem capped_hit (big : 600001 ≤ t) (dim : t^299248 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
     (eq : y = bary ν x) (low : cappedLoss t g y ≤ invPower t 1) :
     ∃ i ∈ ν.atoms, ∃ a : ℝ, ‖i.2 x-a • g‖ ≤ testBias t/16 ∧
       |a| * capHeight t < testBias t/16 := by
@@ -55,9 +55,9 @@ theorem capped_hit (big : 600001 ≤ t) (dim : t^299398 ≤ finrank ℝ F) (hx :
   rw [← eq] at e
   have w : ‖y‖ ≤ 1 := eq ▸ bary_le _ hx.le
   have u := low.trans_lt ((invPower_tiny big (by decide : 1 ≤ 1)).trans_lt (by norm_num : (1:ℝ)/600001 < 1))
-  have p := power_pos big 2442
+  have p := power_pos big 3042
   have q := mul_nonneg p.le (sub_nonneg.mpr (pow_le_one₀ (norm_nonneg _) w (n := 2)))
-  have z := invPower_mono big (by decide : 2442 ≤ 2442)
+  have z := invPower_mono big (by decide : 3042 ≤ 3042)
   unfold cappedLoss at u
   refine ⟨i,h,offAxis_hit big dim (e.trans (le_trans ?_ z))
     ((radial_recover big _ ?_).trans z) w⟩
@@ -70,16 +70,16 @@ variable [Nontrivial F]
 theorem capped_integrable (big : 600001 ≤ t) (hf : Continuous f) (w : ∀ g, ‖f g‖ ≤ 1) :
     Integrable (fun g => cappedLoss t g (f g)) (stdGaussian F) := by
   have a : Continuous (fun g => cappedLoss t g (f g)) := by
-    have e := (radial_cont (invPower_pos big 1221)).comp (offAxis_cont hf)
+    have e := (radial_cont (invPower_pos big 1521)).comp (offAxis_cont hf)
     exact (continuous_const.mul (continuous_const.sub (hf.norm.pow 2))).add (e.norm.pow 2)
-  refine (integrable_const (power t 2442+1)).mono' a.aestronglyMeasurable (.of_forall fun g => ?_)
+  refine (integrable_const (power t 3042+1)).mono' a.aestronglyMeasurable (.of_forall fun g => ?_)
   rw [Real.norm_of_nonneg (capped_pos big g (w g))]
   exact add_le_add (mul_le_of_le_one_right (power_pos big _).le (sub_le_self _ (sq_nonneg _)))
     (pow_le_one₀ (norm_nonneg _) (radial_small (invPower_pos big _) _))
 
 variable [DecidableEq (Rot F)]
 
-theorem capped_reach (dim : t^299398 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
+theorem capped_reach (dim : t^299248 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
     (h : WeakLaw big k P ν) (f : F → F) (hf : Continuous f)
     (atoms : ∀ g, ∃ μ : Law F, μ.atoms ⊆ ν.atoms ∧ f g = bary μ x)
     (mean : (∫ g, cappedLoss t g (f g) ∂stdGaussian F) ≤ invPower t 2) :

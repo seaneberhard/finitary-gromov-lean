@@ -18,58 +18,58 @@ namespace Sketch
 set_option exponentiation.threshold 1200000
 variable {t i h d : ℕ}
 
-theorem capture_dim (big : 600001 ≤ t) (large : t^299398 ≤ d) :
-    3*t^130000 ≤ d := by
+theorem capture_dim (big : 600001 ≤ t) (large : t^299248 ≤ d) :
+    3*t^89000 ≤ d := by
   have p : 0 < t := by omega
   exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans
-    ((pow_succ' t 130000).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans large))
+    ((pow_succ' t 89000).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans large))
 
 theorem capture_cost (big : 600001 ≤ t) (dim : d ≤ t^300000) (st : h ≤ 2) :
-    (d:ℝ)^2 * (((tower t 28600)⁻¹)⁻¹*(tower t 28300*(scalarTrack t i h*tower t 55600))) ≤
+    (d:ℝ)^2 * (((tower t 33700)⁻¹)⁻¹*(tower t 33600*(scalarTrack t i h*tower t 67000))) ≤
       (strong big).τ i-4*scalarTrack t i h := by
-  let B := tower t 57000
+  let B := tower t 68000
   let a := scalarTrack t i h
   have bp : 1 ≤ B := tower_one _ _
   have b : 0 < B := tower_pos _ _
   have p : 0 ≤ a := (stage_δ big i).le.trans (track_base big i h)
   have c : 20*B^6*a ≤ (strong big).τ i :=
-    (stepError_hold (le_trans (by norm_num) (tower_big big 57000 (by decide)))
+    (stepError_hold (le_trans (by norm_num) (tower_big big 68000 (by decide)))
       (stage_δ big i).le (stage_limit big i) st).2
   rw [inv_inv,le_sub_iff_add_le]
   calc
     _ ≤ B^2 * (B*(B*(a*B))) + 4*a := by
-      have p₁ := tower_pos t 28300
-      have p₂ := tower_pos t 55600
-      have p₃ := tower_pos t 28600
+      have p₁ := tower_pos t 33600
+      have p₂ := tower_pos t 67000
+      have p₃ := tower_pos t 33700
       change _ + 4*a ≤ _
       gcongr
-      · exact strong_dim big dim 57000 (by decide)
+      · exact strong_dim big dim 68000 (by decide)
       all_goals exact tower_mono big (by decide)
     _ = (B^5 + 4)*a := by ring
     _ ≤ _ := le_trans (mul_le_mul_of_nonneg_right (by
       linarith only [one_le_pow₀ bp (n := 5),pow_le_pow_right₀ bp (by decide : 5 ≤ 6)]) p) c
 
 theorem capture_small (big : 600001 ≤ t) (dim : d ≤ t^300000) :
-    tower t 28300*((d:ℝ)*(tower t 28600)⁻¹) ≤ ((tower t 28000)⁻¹)^2/4 := by
-  let B := tower t 28300
+    tower t 33600*((d:ℝ)*(tower t 33700)⁻¹) ≤ ((tower t 33500)⁻¹)^2/4 := by
+  let B := tower t 33600
   have bp : 0 < B := tower_pos _ _
-  have c : 4 ≤ B := le_trans (by norm_num) (tower_big big 28300 (by decide))
-  have d' : (d:ℝ) ≤ B := strong_dim big dim 28300 (by decide)
-  have a : tower t 28000 ≤ B := tower_mono big (by decide)
+  have c : 4 ≤ B := le_trans (by norm_num) (tower_big big 33600 (by decide))
+  have d' : (d:ℝ) ≤ B := strong_dim big dim 33600 (by decide)
+  have a : tower t 33500 ≤ B := tower_mono big (by decide)
   rw [inv_pow,← mul_assoc,← div_eq_mul_inv,← one_div,div_div,
     div_le_div_iff₀ (tower_pos _ _) (mul_pos (pow_pos (tower_pos _ _) _) (by norm_num)),one_mul]
-  have p := tower_pos t 28000
+  have p := tower_pos t 33500
   calc
     _ ≤ B*B*(B^2*B) := by gcongr
     _ = B^5 := by ring
     _ ≤ _ := tower_raise big (by decide) (by omega)
 
 theorem capture_large (big : 600001 ≤ t) (dim : d ≤ t^300000) :
-    (d:ℝ) < tower t 28300*(((tower t 28000)⁻¹)^2/4) := by
-  let B := tower t 28000
+    (d:ℝ) < tower t 33600*(((tower t 33500)⁻¹)^2/4) := by
+  let B := tower t 33500
   have bp : 0 < B := tower_pos _ _
-  have c : 4 < B := lt_of_lt_of_le (by norm_num) (tower_big big 28000 (by decide))
-  have d' : (d:ℝ) ≤ B := strong_dim big dim 28000 (by decide)
+  have c : 4 < B := lt_of_lt_of_le (by norm_num) (tower_big big 33500 (by decide))
+  have d' : (d:ℝ) ≤ B := strong_dim big dim 33500 (by decide)
   rw [inv_pow,← one_div,div_div,← mul_div_assoc,mul_one,
     lt_div_iff₀ (mul_pos (pow_pos bp _) (by norm_num))]
   calc

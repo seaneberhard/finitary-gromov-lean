@@ -45,7 +45,7 @@ theorem WeakFamily.boost_cut [Nontrivial F] (a : WeakFamily big k u B)
     (fix : correction e ν (temp t) M = M) :
     ∃ T, MedianCut big k (relatives u B) (boosted t (transverse ν (temp t) x M)) T := by
   have space := weak_space big a.rank
-  have rp : 0 < t^295630 := pow_pos (by omega) _
+  have rp : 0 < t^294650 := pow_pos (by omega) _
   have symm := moment_symmetric (boost_cont big (transverse_cont ν (temp_pos big) p M))
     (boost_le big _)
   have near := median_gap big k a.dim
@@ -56,9 +56,9 @@ theorem WeakFamily.boost_cut [Nontrivial F] (a : WeakFamily big k u B)
 
 omit [DecidableEq (Rot F)] in
 theorem MedianCut.removed_other {v : F → F} (a : MedianCut big k P v T)
-    (h : Captures P id (2*t^295630) (slack big k 110) (tower t 10)⁻¹ Q)
-    (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (ok : meanSq (projected Q f) ≤ invPower t 2502) :
-    meanSq (projected T f) ≤ invPower t 2500 := by
+    (h : Captures P id (2*t^294650) (slack big k 110) (tower t 10)⁻¹ Q)
+    (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (ok : meanSq (projected Q f) ≤ invPower t 3072) :
+    meanSq (projected T f) ≤ invPower t 3070 := by
   have v := (meanSq_int (projected_cont Q c) (projected_le Q b)).const_mul 2
   have z := integrable_const (μ := stdGaussian F) (2*((tower t 10)⁻¹)^2)
   have stable : Fixed P id T.starProjection (slack big k 110) :=
@@ -74,7 +74,7 @@ theorem WeakFamily.boost_inputs [Nontrivial F] (a : WeakFamily big k u B)
     (law : WeakLaw big k (relatives u B) ν) (fix : correction e ν (temp t) M = M) :
     ∃ s : Finset I, (s.card:ℝ) ≤ (Fintype.card I:ℝ)*(testBias t/16) ∧
       ∀ i ∉ s, ∃ T, MedianCut big k (relatives u B) (boosted t (transverse ν (temp t) (e i) M)) T ∧
-        meanSq (projected T (transverse ν (temp t) (e i) M)) ≤ invPower t 2500 := by
+        meanSq (projected T (transverse ν (temp t) (e i) M)) ≤ invPower t 3070 := by
   obtain ⟨Q,r,h⟩ := a.common
   let m (i : I) := meanSq (projected Q (transverse ν (temp t) (e i) M))
   have p (i : I) : 0 ≤ m i := integral_nonneg (fun _ => sq_nonneg _)
@@ -90,8 +90,8 @@ theorem WeakFamily.boost_inputs [Nontrivial F] (a : WeakFamily big k u B)
 omit [DecidableEq (Rot F)] in
 theorem boost_projected (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
     (T : Submodule ℝ F) :
-    meanSq (projected T (boosted t f)) ≤ power t 2442*meanSq (projected T f) := by
-  have d := (meanSq_int (projected_cont T c) (projected_le T b)).const_mul (power t 2442)
+    meanSq (projected T (boosted t f)) ≤ power t 3042*meanSq (projected T f) := by
+  have d := (meanSq_int (projected_cont T c) (projected_le T b)).const_mul (power t 3042)
   refine (integral_mono_of_nonneg (.of_forall fun _ => sq_nonneg _) d
     (.of_forall fun g => ?_)).trans_eq (integral_const_mul _ _)
   rw [projected,boosted,radial,map_smul,norm_smul,Real.norm_eq_abs,
@@ -103,12 +103,12 @@ theorem boost_projected (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f
 omit [DecidableEq (Rot F)] in
 theorem capped_total [Nontrivial F] (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) :
     (∫ g, cappedLoss t g (f g) ∂stdGaussian F) =
-      power t 2442*(1-meanSq f)+meanSq (boosted t (fun g => offAxis g (f g))) := by
+      power t 3042*(1-meanSq f)+meanSq (boosted t (fun g => offAxis g (f g))) := by
   have m := meanSq_int c b
   have n := meanSq_int (boost_cont big (offAxis_cont c)) (boost_le big _)
   have j : Integrable (fun g => 1-‖f g‖^2) (stdGaussian F) := (integrable_const (1:ℝ)).sub m
   unfold cappedLoss
-  change (∫ g, power t 2442*(1-‖f g‖^2)+‖boosted t (fun g => offAxis g (f g)) g‖^2 ∂stdGaussian F) = _
+  change (∫ g, power t 3042*(1-‖f g‖^2)+‖boosted t (fun g => offAxis g (f g)) g‖^2 ∂stdGaussian F) = _
   rw [integral_add (j.const_mul _) n,integral_const_mul,
     integral_sub (integrable_const (1:ℝ)) m,integral_const,probReal_univ,one_smul]
   rfl
@@ -127,8 +127,8 @@ theorem MedianCut.smooth_boost [Nontrivial F] (law : WeakLaw big k P ν)
     linarith only [slack_grows big k (by decide : 103 < 104) l,
       slack_mono big k (by decide : 102 ≤ 103),slack_pos big k 102]
 
-theorem capped_negligible (big : 600001 ≤ t) {j : ℕ} (u : 2442+3 ≤ j) :
-    power t 2442*invPower t j ≤ invPower t 3 := by
+theorem capped_negligible (big : 600001 ≤ t) {j : ℕ} (u : 3042+3 ≤ j) :
+    power t 3042*invPower t j ≤ invPower t 3 := by
   rw [invPower,invPower,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul,power_mul]
   exact power_mono big u

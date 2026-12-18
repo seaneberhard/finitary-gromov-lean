@@ -65,23 +65,33 @@ def CountingBlock (t : ℕ) : Prop :=
     (_ : DecidableEq (Rot F)) (L : F →ₗᵢ[ℝ] E) (D : Finset (Rot E)) (u : Finset I)
     (B : I → Rot F) (k q j : ℕ) (a c : Finset (Rot E)), Counting big L D u B k q j a c
 
-theorem counting_block (p : DesignBlock t) : CountingBlock t := by
+/-- Additional entropy and orbit hypotheses for the separate proof
+using Gaussian tests. The growth theorem uses neither. -/
+def RichDesignBlock (t : ℕ) : Prop :=
+  ∃ (big : 600001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)
+    (_ : InnerProductSpace ℝ E) (_ : FiniteDimensional ℝ E)
+    (_ : DecidableEq (Rot E)) (i h : ℕ) (s : Finset I)
+    (B : I → Rot E) (J K : E →L[ℝ] E), Ready big i h s B J K ∧
+      2^(finrank ℝ E*t^293599) ≤ price s B ((weak big).ρ 0) ∧
+      ∃ Q ν q, Design ν Q q t i h s B J K ∧
+        ∃ j b c, RichOrbit (relatives s B) t q j b c
+
+theorem counting_block (p : RichDesignBlock t) : CountingBlock t := by
   classical
-  obtain ⟨big,I,E,f,e₁,e₂,e₃,d,i,h,s,R,J,K,r,Q,ν,q,m⟩ := p
-  obtain ⟨k,F,f₁,f₂,f₃,u,B,L,T,sub,g,w⟩ := r.weak_block
-  obtain ⟨j,a,c,v⟩ := m.part_orbit L r w.rank
+  obtain ⟨big,I,E,f,e₁,e₂,e₃,d,i,h,s,R,J,K,r,l,Q,ν,q,m,e⟩ := p
+  obtain ⟨k,F,f₁,f₂,f₃,u,B,L,T,sub,g,w⟩ := r.weak_block l
+  obtain ⟨j,a,c,v⟩ := m.part_orbit L r e w.rank
   exact ⟨big,I,E,F,f,e₁,e₂,e₃,d,f₁,f₂,f₃,inferInstance,L,relatives s R,u,B,k,q,j,a,c,
     r.dim,Ready.has_one r,relatives_inv _ _,v,w,fun _ _ z => g.lift_relative sub z⟩
 
-theorem from_counting (h : ∀ᶠ t : ℕ in atTop, ¬ CountingBlock t) : RotationSaving :=
-  from_design (h.mono fun _ v r => v (counting_block r))
-
-universe u
+theorem from_counting (h : ∀ᶠ t : ℕ in atTop, ¬ CountingBlock t) :
+    ∀ᶠ t : ℕ in atTop, ¬ RichDesignBlock t :=
+  h.mono fun _ v r => v (counting_block r)
 
 theorem counting_obstruction
-    (bad : ¬∃ c : ℝ, ∀ α : ℝ, 0 < α → α ≤ gain → Certificate.{u} α c) :
+    (bad : ∃ᶠ t : ℕ in atTop, RichDesignBlock t) :
     ∃ᶠ t : ℕ in atTop, CountingBlock t :=
-  fun h => bad (gain_of_rotations (from_counting h))
+  fun h => bad (from_counting h)
 
 end Sketch
 end BGT.Gap.Power.Rotations

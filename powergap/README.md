@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{293600}=2+\frac{8}{367}.
+\alpha_{\ast}=1+\frac{300000}{289000}=2+\frac{11}{289}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -22,14 +22,14 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 | Restart | [Lost](PowerGap/Lost.lean), [Reentry](PowerGap/Reentry.lean), [LayersCost](PowerGap/LayersCost.lean), [Angles](PowerGap/Angles.lean) | A generating set obtained by taking commutators admits a full ball in the old short ball. |
 | Least counterexample | [Trial](PowerGap/Trial.lean), [TwoSides](PowerGap/TwoSides.lean), [Discrete](PowerGap/Discrete.lean), [Obstruction](PowerGap/Obstruction.lean) | Short words near the identity in the compressed action would permit descent on both the kernel and the quotient. |
 | Operators | [Local](PowerGap/Local.lean), [Matrices](PowerGap/Matrices.lean) | The compressed words give separated contractions. The operator norm covering estimate costs at most $16(2k+4)^2$ bits. |
-| Rotations | [RotationTheorem](PowerGap/RotationTheorem.lean), [ExactPacking](PowerGap/ExactPacking.lean) | A cover of long products saves a fixed power of the dimension in the logarithm of the packing number. |
+| Rotations | [OrbitExclusion](PowerGap/OrbitExclusion.lean), [ExactPacking](PowerGap/ExactPacking.lean) | A cover of long products saves a fixed power of the dimension in the logarithm of the packing number. |
 | Induction | [StepSize](PowerGap/StepSize.lean), [Fractional](PowerGap/Fractional.lean), [TightRound](PowerGap/TightRound.lean) | Round each dimension separately to retain the full power saving. |
 | Real radii | [Slots](PowerGap/Slots.lean), [FractionalExchange](PowerGap/FractionalExchange.lean), [DimensionTransfer](PowerGap/DimensionTransfer.lean) | The discrete conclusions imply a certificate for every eligible real exponent. |
 | Deductions | [Common](PowerGap/Common.lean), [Ascent](PowerGap/Ascent.lean), [Metric](PowerGap/Metric.lean), [Both](PowerGap/Both.lean) | Ascent gives virtual nilpotence. Collapse of the series in a simple group gives growth through the diameter. |
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=293600$, and $H=285000$.
+Put $q=10000$, $D=300000$, $E=289000$, and $H=285000$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 Set
@@ -61,7 +61,7 @@ remain conditional on stronger matrix estimates.
 ## The rotation bound
 
 [ExactPacking](PowerGap/ExactPacking.lean) proves `packing_exact` using
-the contradiction in [RotationTheorem](PowerGap/RotationTheorem.lean).
+the contradiction in [OrbitExclusion](PowerGap/OrbitExclusion.lean).
 See [the precise hypotheses](NOTES.md#a-sufficient-estimate-for-a-strict-gain)
 for the separation, word horizon and covering assumptions.
 The proof has four main steps.
@@ -71,11 +71,11 @@ The proof has four main steps.
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-3204}$. Its cost is
-   at most $d t^{293596}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-5504}$. Its cost is
+   at most $d t^{288996}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{293599}$ bits after adjustment. A second code tests the
+   at least $d t^{288999}$ bits after adjustment. A second code tests the
    [exterior product of a graph](PowerGap/GraphVolume.lean). Together
    with the [phase comparison](PowerGap/PhaseCluster.lean), this gives
    [two possible starting words](PowerGap/StartingLetter.lean).
@@ -96,30 +96,26 @@ The proof has four main steps.
    [Completing the square](PowerGap/ResidualSquare.lean), followed by a
    [weighted choice of sample](PowerGap/WeightedRows.lean) and an
    [asymmetric moment recursion](PowerGap/AsymmetricMoment.lean), yields a word with
-   positive trace and [few approximate commutants](PowerGap/CountingBlock.lean).
+   positive trace and [few approximate commutants](PowerGap/SparseAd.lean).
    The [small-ball argument](NOTES.md#counting-in-a-small-ball) separates the
    cost of the coarse centralizer net from the price of its refinement.
    [BlockScale](PowerGap/BlockScale.lean) uses the same dimension for
    the two counts.
-3. [Testing one input at a time](NOTES.md#testing-one-input-at-a-time)
-   reduces the count to a statement on the sphere.
-   [BalancedBasis](PowerGap/BalancedBasis.lean) chooses a basis
-   with a lower bound on the average trace test at every vector.
-   [OneInput](PowerGap/OneInput.lean) extracts a single transverse
-   Gaussian field if this statement fails.
-4. [SignedVariance](PowerGap/SignedVariance.lean) permits sampling the
-   field on a low-dimensional subspace. The
-   [radial truncation](PowerGap/RadialField.lean) increases
-   small transverse displacements before the spectral cut.
-   The [skew test](PowerGap/ProjectedProbe.lean) compresses a
-   skew map on both sides so it ignores the discarded component.
-   [Restricting the field](PowerGap/RestrictedField.lean) allows
-   [four sampling rounds](PowerGap/FourSamples.lean). Each round
-   reduces the remaining rank by a factor of at least $t^{1650}$
-   relative to the previous rank bound. The record contains the four
-   input spaces and only the last remainder in addition to the original
-   exceptional space. This costs at most $d t^{293595}$ bits. Selection requires
-   at least $d t^{293598}$ bits for the same covering number.
+3. [LargeOrbit](PowerGap/LargeOrbit.lean) supplies many separated
+   conjugates with a common positive trace. For two independent uniform
+   conjugates $X,Y$, [MiddleLetter](PowerGap/MiddleLetter.lean) chooses
+   a short $U$ and [PairMatching](PowerGap/PairMatching.lean) groups
+   pairs by rounding $XUY^{-1}$ to a fixed net. The first coordinate
+   determines the second in each group.
+4. The [conditional mean estimate](PowerGap/MeanAscent.lean) increases
+   the squared norm $a$ of the mean. The ratio $a/(1-a)$ grows by a
+   factor of at least $1.99$ per step. [ScoreIteration](PowerGap/ScoreIteration.lean)
+   applies this to subsets of the same family with the same covering set.
+   The [variance lower bound](PowerGap/ScoreCeiling.lean) forces a
+   contradiction before the family can become too small.
+
+[Details of the final count](NOTES.md#conditional-means) include the
+exact number of steps, the error terms and the cardinality calculation.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

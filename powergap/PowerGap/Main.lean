@@ -15,7 +15,7 @@ universe u
 
 /-- The common short series and both growth bounds at the rational endpoint. -/
 theorem certified_endpoint :
-    Certificate.{u} (1 + (300000:ℝ)/293600) commonCoefficient :=
+    Certificate.{u} (1 + (300000:ℝ)/289000) commonCoefficient :=
   endpoint_certificate
 
 /-- The full range, with a single explicit coefficient independent of α. -/
@@ -36,7 +36,7 @@ theorem endpoint_diameter {G : Type u} [Group G] [Finite G] [IsSimpleGroup G]
 exponent up to and including 1 + log 10001 / log 10000. -/
 theorem certified_gain_range :
     ∃ c : ℝ, 0 < c ∧ ∀ α : ℝ, 0 < α → α ≤ gain → Certificate.{u} α c := by
-  obtain ⟨c,h⟩ := gain_of_rotations.{u} Rotations.Sketch.rotation_saving
+  obtain ⟨c,h⟩ := gain_of_rotations.{u} Rotations.Sketch.rotation_from_orbits
   exact ⟨c,(h gain (by linarith only [gain_gt]) le_rfl).positive,h⟩
 
 /-- The endpoint short series and both growth inequalities, with no

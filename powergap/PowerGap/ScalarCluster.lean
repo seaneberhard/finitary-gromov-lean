@@ -55,11 +55,11 @@ theorem coordinate_price (a : Finset I) (R : I → Rot E) (s : ScalarList J K) :
   exact m
 
 theorem near_scalar_price [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^300000)
-    (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t 6410) :
-    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^293595*finrank ℝ E)) := by
+    (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t 11010) :
+    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^288995*finrank ℝ E)) := by
   let V := fun x => U⁻¹*R x
   have h := coordinate_price a V s
-  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^293595)
+  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^288995)
     (fun x _ => deviation_norm s (V x)) (fun x hx => deviation_trace big d s (e x hx))
   rw [pow_add]
   refine (joint_cost a (fun x => op (R x)) (fun x => ctau J (op (V x)))
@@ -73,16 +73,16 @@ theorem near_scalar_price [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E
   norm_num [widthAt]
 
 theorem scalar_price_loss (big : 600001 ≤ t) {d : ℕ} (dp : 0 < d) :
-    d*t^293596+(32+40*(t^293595*d)) < d*t^293599 := by
+    d*t^288996+(32+40*(t^288995*d)) < d*t^288999 := by
   have tp : 0 < t := by omega
-  have one : 1 ≤ d*t^293596 := Nat.mul_pos dp (pow_pos tp _)
-  have small : t^293595*d ≤ d*t^293596 := by
+  have one : 1 ≤ d*t^288996 := Nat.mul_pos dp (pow_pos tp _)
+  have small : t^288995*d ≤ d*t^288996 := by
     rw [mul_comm]
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide))
-  have a : 74*(d*t^293596) ≤ d*t^293597 := by
-    rw [mul_left_comm,pow_succ' t 293596]
+  have a : 74*(d*t^288996) ≤ d*t^288997 := by
+    rw [mul_left_comm,pow_succ' t 288996]
     exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
-  exact lt_of_lt_of_le (by omega : d*t^293596+(32+40*(t^293595*d)) < d*t^293597)
+  exact lt_of_lt_of_le (by omega : d*t^288996+(32+40*(t^288995*d)) < d*t^288997)
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide)))
 
 end Sketch

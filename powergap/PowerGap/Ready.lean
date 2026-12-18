@@ -56,17 +56,17 @@ def scalarWidth (t i h q : ℕ) : ℝ :=
 
 structure Ready [DecidableEq (Rot E)] (big : 600001 ≤ t) (i h : ℕ) (s : Finset I)
     (B : I → Rot E) (J K : E →L[ℝ] E) : Prop where
-  index : i*t^134000 < t^300000
+  index : i*t^126000 < t^300000
   stage : h ≤ 2
   dim : finrank ℝ E ≤ t^300000
-  rank : t^293598 ≤ finrank ℝ E
-  size : 2^(t^587199) ≤ price s B ((weak big).ρ 0)
-  bits : 2^(finrank ℝ E*t^293599) ≤ price s B ((weak big).ρ 0)
+  rank : t^288998 ≤ finrank ℝ E
+  size : 2^(t^577999) ≤ price s B ((weak big).ρ 0)
+  bits : 2^(finrank ℝ E*t^288999) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K
-  cells : ScalarCells s B J K (t^134000) (t^415000)
-    ((strong big).τ i-4*scalarTrack t i h) (scalarTrack t i h*tower t 76300) (tower t 4)⁻¹
+  cells : ScalarCells s B J K (t^126000) (t^403000)
+    ((strong big).τ i-4*scalarTrack t i h) (scalarTrack t i h*tower t 62100) (tower t 4)⁻¹
   cap : ∀ q : ℕ, 2*q ≤ 2^(t^285000) →
     Cap s B q (2^((t^300000)^2)) (scalarWidth t i h q)
 
@@ -77,10 +77,11 @@ def ReadyBlock (t : ℕ) : Prop :=
     (B : I → Rot E) (J K : E →L[ℝ] E), Ready big i h s B J K
 
 theorem Ready.weak_block [DecidableEq (Rot E)] {big : 600001 ≤ t}
-    (a : Ready big i h s B J K) :
+    (a : Ready big i h s B J K)
+    (extra : 2^(finrank ℝ E*t^293599) ≤ price s B ((weak big).ρ 0)) :
     ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → Rot F)
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u B V L R ((weak big).δ j) ∧ Weak big j u V :=
-  select_weak big a.dim ((pow_pos (by omega : 0 < t) _).trans_le a.rank) a.bits
+  select_weak big a.dim ((pow_pos (by omega : 0 < t) _).trans_le a.rank) extra
 
 end BGT.Gap.Power.Rotations

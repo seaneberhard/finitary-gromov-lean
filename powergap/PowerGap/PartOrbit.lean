@@ -60,6 +60,16 @@ theorem retain_loss (big : 600001 ≤ t) {m n : ℕ}
   unfold tower at b
   exact_mod_cast b
 
+/-- A stronger bias and a smaller covering loss for the supplementary
+Gaussian argument. These are separate hypotheses. -/
+structure RichOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
+  step : j < t^64940
+  words : b ⊆ D^(3*orbitLength t q j)
+  apart : Apart b (intermediate t j)
+  trace : ∀ V ∈ b, invPower t 6425 ≤ tau (op V)
+  net : Net (D^(32*orbitLength t q j)) (resolution t (j+1)) c
+  cost : c.card ≤ 2^(2*t^535060)*b.card
+
 structure PartOrbit (L : F →ₗᵢ[ℝ] E) (D : Finset (Rot E)) (t q j : ℕ)
     (a c : Finset (Rot E)) : Prop where
   step : j < t^64940
@@ -70,8 +80,9 @@ structure PartOrbit (L : F →ₗᵢ[ℝ] E) (D : Finset (Rot E)) (t q j : ℕ)
   cost : c.card ≤ 2^(3*t^535060)*a.card
 
 theorem Design.part_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
+    (extra : ∃ j b c, RichOrbit (relatives s₀ R) t q j b c)
     (dim : t^293598 ≤ finrank ℝ F) : ∃ j a c, PartOrbit L (relatives s₀ R) t q j a c := by
-  obtain ⟨j,b,c,e⟩ := d.large_orbit p
+  obtain ⟨j,b,c,e⟩ := extra
   obtain ⟨U,u,a,sub,y,v⟩ := d.many_parts L p dim e.trace
   let f := fun V => turn V U⁻¹
   have h₀ : ∀ V ∈ a, ∀ W ∈ a, V ≠ W → intermediate t j < separation (f V) (f W) := by

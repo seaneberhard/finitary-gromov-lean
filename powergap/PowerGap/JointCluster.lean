@@ -20,7 +20,7 @@ variable {I E F α β : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {a θ : ℝ} {s : Finset I} {f : I → E} {g : I → F} {k m : ℕ}
 open scoped Classical
 
-set_option exponentiation.threshold 3280000
+set_option exponentiation.threshold 5680000
 variable {t d n r i j z : ℕ}
 
 theorem score_net (s : Finset I) (H : I → I → ℝ) (c : ℝ) (sym : ∀ i j, H i j = H j i)

@@ -42,16 +42,16 @@ theorem moves.comm {Y : Type} {u : Finset Y} {A : Y → Rot E} {v : X → E} {ε
   rwa [pack_norm,one_pow]
 
 theorem sample_from_pairs (a : Ready big i h s U J K) (b : OrthonormalBasis D ℝ E)
-    (ord : Fintype.card I ≤ t^65020)
+    (ord : Fintype.card I ≤ t^56620)
     {v : (I → D) → E} (norm : ∑ x, ‖v x‖^2 ≤ 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
     (fixed : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (scalarTrack t i h*tower t 76240))
+        (scalarTrack t i h*tower t 62040))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
-    ∃ u : I → Table (Fin (t^222000)) D,
-      ‖sampled u v - raw v‖^2 ≤ (power t 313779)⁻¹ ∧
-      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^222000)) := by
+    ∃ u : I → Table (Fin (t^219000)) D,
+      ‖sampled u v - raw v‖^2 ≤ (power t 323879)⁻¹ ∧
+      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^219000)) := by
   apply choose_lists big ord norm
   intro j
   obtain ⟨F,_,_,_,c,k⟩ := fixed j

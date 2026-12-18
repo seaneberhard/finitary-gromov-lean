@@ -46,7 +46,7 @@ set_option exponentiation.threshold 1200000
 variable {t i : ℕ} {big : 600001 ≤ t}
 
 theorem Strong.stable (h : Strong big i s A) :
-    NoSplitAfter s A (t^134000) (t^416000) ((strong big).ρ i) ((strong big).τ i) :=
+    NoSplitAfter s A (t^126000) (t^403500) ((strong big).ρ i) ((strong big).τ i) :=
   fun u sub keep b base P l k a c => h.stop ⟨u,sub,
     keep.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) split_base)),b,base,P,l,k,a,c⟩
 

@@ -81,15 +81,14 @@ theorem single_obstruction (p : MeanObstruction t) : SingleObstruction t := by
   obtain ⟨x,M,T,m⟩ := family.select law bad
   exact ⟨big,A,F,a,b,c,d,e,f,g,h,k,u,B,ν,x,M,T,m⟩
 
-theorem from_single (h : ∀ᶠ t : ℕ in atTop, ¬ SingleObstruction t) : RotationSaving :=
+theorem from_single (h : ∀ᶠ t : ℕ in atTop, ¬ SingleObstruction t) :
+    ∀ᶠ t : ℕ in atTop, ¬ RichDesignBlock t :=
   from_means (h.mono fun _ v r => v (single_obstruction r))
 
-universe u
-
 theorem single_necessary
-    (bad : ¬∃ c : ℝ, ∀ α : ℝ, 0 < α → α ≤ gain → Certificate.{u} α c) :
+    (bad : ∃ᶠ t : ℕ in atTop, RichDesignBlock t) :
     ∃ᶠ t : ℕ in atTop, SingleObstruction t :=
-  fun h => bad (gain_of_rotations (from_single h))
+  fun h => bad (from_single h)
 
 end Sketch
 end BGT.Gap.Power.Rotations

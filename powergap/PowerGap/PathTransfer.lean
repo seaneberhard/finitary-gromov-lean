@@ -26,26 +26,26 @@ variable {A D E : Type} [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem path_ready (big : 600001 ≤ t) {ε : ℝ}
-    (p : 0 ≤ ε) (use : ε ≤ scalarTrack t i h*tower t 76200) :
-    (tower t 5)^(4*t^65130)*ε ≤ scalarTrack t i h*tower t 76240 := by
-  have d : 4*t^65130 ≤ t^65131 := by
-    rw [pow_succ' t 65130]
+    (p : 0 ≤ ε) (use : ε ≤ scalarTrack t i h*tower t 62000) :
+    (tower t 5)^(4*t^56730)*ε ≤ scalarTrack t i h*tower t 62040 := by
+  have d : 4*t^56730 ≤ t^56731 := by
+    rw [pow_succ' t 56730]
     exact Nat.mul_le_mul_right _ (by omega)
-  have k := tensor_power (a := 5) (c := 76200) big d (by decide)
+  have k := tensor_power (a := 5) (c := 62000) big d (by decide)
   have l := (stage_δ big i).le.trans (track_base big i h)
   refine (mul_le_mul k use p (tower_pos _ _).le).trans ?_
   rw [mul_left_comm,← sq]
   exact mul_le_mul_of_nonneg_left (tower_raise big (by decide) (by omega)) l
 
-theorem path_exact (big : 600001 ≤ t) (dim : q ≤ t^65020) :
-    pathLoss t q (4*t^65130) ≤ (tower t 65100)⁻¹ := by
-  have a : (5/6:ℝ)^(4*t^65130) ≤ (tower t 65130)⁻¹ := by
+theorem path_exact (big : 600001 ≤ t) (dim : q ≤ t^56620) :
+    pathLoss t q (4*t^56730) ≤ (tower t 56700)⁻¹ := by
+  have a : (5/6:ℝ)^(4*t^56730) ≤ (tower t 56730)⁻¹ := by
     rw [tower,pow_mul,← inv_pow]
     exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
-  have f := tensor_power (a := 5) (c := 65100) big dim (by decide)
-  have w : 2 ≤ tower t 65100 := le_trans (by norm_num) (tower_big big _ (by decide))
+  have f := tensor_power (a := 5) (c := 56700) big dim (by decide)
+  have w : 2 ≤ tower t 56700 := le_trans (by norm_num) (tower_big big _ (by decide))
   rw [pathLoss]
-  refine (mul_le_mul f (add_le_add le_rfl a) (by have := tower_pos t 65130; positivity)
+  refine (mul_le_mul f (add_le_add le_rfl a) (by have := tower_pos t 56730; positivity)
     (tower_pos _ _).le).trans ?_
   rw [← two_mul,← mul_assoc,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
@@ -53,16 +53,16 @@ theorem path_exact (big : 600001 ≤ t) (dim : q ≤ t^65020) :
     (tower_pos _ _).le).trans (by rw [← sq,← pow_succ]; exact tower_raise big (by decide) (by omega))
 
 theorem path_invariance [Finite A] (a : Ready big i h s U J K)
-    (captures : Captures (relatives s U) id (t^134000)
-      (scalarTrack t i h*tower t 76240) (tower t 65130)⁻¹ Q)
+    (captures : Captures (relatives s U) id (t^126000)
+      (scalarTrack t i h*tower t 62040) (tower t 56730)⁻¹ Q)
     {I F : Type} [Fintype I] [DecidableEq I]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ t^65020)
+    (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ t^56620)
     (X : F) (n : ‖X‖ ≤ 1)
-    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ scalarTrack t i h*tower t 76200)
+    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ scalarTrack t i h*tower t 62000)
     (v : Admissible Q J K V) :
-    ‖X - liftRot b c V X‖ ≤ (tower t 65100)⁻¹ := by
-  have ep := mul_nonneg ((stage_δ big i).le.trans (track_base big i h)) (tower_pos t 76200).le
+    ‖X - liftRot b c V X‖ ≤ (tower t 56700)⁻¹ := by
+  have ep := mul_nonneg ((stage_δ big i).le.trans (track_base big i h)) (tower_pos t 62000).le
   exact (path_move b a captures v ord c le_rfl _ X n _ ep
     (path_ready big ep le_rfl) fix).trans (path_exact big ord)
 

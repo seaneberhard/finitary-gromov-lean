@@ -5,7 +5,7 @@ public import PowerGap.Round
 public import PowerGap.Budgets
 public import PowerGap.DensityBudget
 
-/-! A one-parameter obstruction to a higher absolute exponent. One strong block also contains a weak block with a larger allowance for restricting labels. -/
+/-! A one-parameter obstruction to a higher absolute exponent. A higher initial entropy also permits a second selection, used only in the supplementary Gaussian argument. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -21,10 +21,10 @@ variable {t i : ℕ} {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProduc
 
 structure Strong (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^293599 ≤ finrank ℝ E
-  room : finrank ℝ E + i*t^134000 ≤ t^300000
-  size : 2^(t^587199) ≤ price s U ((strong big).ρ i)
-  bits : 2^(2*(finrank ℝ E*t^293599)) ≤ price s U ((strong big).ρ i)
+  rank : t^288999 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^126000 ≤ t^300000
+  size : 2^(t^577999) ≤ price s U ((strong big).ρ i)
+  bits : 2^(2*(finrank ℝ E*t^288999)) ≤ price s U ((strong big).ρ i)
   stop : ¬ Splits (strong big) i s U
 
 structure Weak (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
@@ -46,16 +46,15 @@ theorem select_weak (big : 600001 ≤ t)
   exact ⟨j,F,f₁,f₂,f₃,u,V,L,R,sub,tracks,large_space big rank (by decide),
     room,massive big mass (by decide),dens.linear_bits big (by decide),stop⟩
 
-theorem Strong.weak_block {big : 600001 ≤ t} (a : Strong big i s U) :
+theorem Strong.weak_block {big : 600001 ≤ t} (a : Strong big i s U)
+    (extra : 2^(finrank ℝ E*t^293599) ≤ price s U ((weak big).ρ 0)) :
     ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   have tp : 0 < t := by omega
-  have p := (by positivity : 0 < t^293599).trans_le a.rank
+  have p := (by positivity : 0 < t^288999).trans_le a.rank
   have room := a.room
-  exact select_weak big (by omega) p ((Nat.pow_le_pow_right (by decide : 0 < 2)
-    (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))).trans
-      (a.bits.trans (finer s U (between_width big (by omega)))))
+  exact select_weak big (by omega) p extra
 
 def Bounded [DecidableEq (E ≃ₗᵢ[ℝ] E)] (big : 600001 ≤ t)
     (i : ℕ) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop :=

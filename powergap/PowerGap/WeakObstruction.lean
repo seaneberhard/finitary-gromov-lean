@@ -69,15 +69,14 @@ theorem weak_obstruction (p : CountingBlock t) : WeakObstruction t := by
   by_contra no
   exact h.orbit.no_tests big h.dim h.one h.sym (h.tests no)
 
-theorem from_weak (h : ∀ᶠ t : ℕ in atTop, ¬ WeakObstruction t) : RotationSaving :=
+theorem from_weak (h : ∀ᶠ t : ℕ in atTop, ¬ WeakObstruction t) :
+    ∀ᶠ t : ℕ in atTop, ¬ RichDesignBlock t :=
   from_counting (h.mono fun _ v r => v (weak_obstruction r))
 
-universe u
-
 theorem weak_necessary
-    (bad : ¬∃ c : ℝ, ∀ α : ℝ, 0 < α → α ≤ gain → Certificate.{u} α c) :
+    (bad : ∃ᶠ t : ℕ in atTop, RichDesignBlock t) :
     ∃ᶠ t : ℕ in atTop, WeakObstruction t :=
-  fun h => bad (gain_of_rotations (from_weak h))
+  fun h => bad (from_weak h)
 
 end Sketch
 end BGT.Gap.Power.Rotations

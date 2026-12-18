@@ -2,8 +2,9 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.FourSamples
+public import PowerGap.OrbitExclusion
 
-/-! A selected input would give contradictory lower and upper bounds for the same covering number. This excludes the final obstruction and proves the rotation estimate. -/
+/-! A selected input would give contradictory lower and upper bounds for the same covering number. This is the separate Gaussian argument. The unconditional rotation estimate follows from the orbit argument. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -62,8 +63,10 @@ theorem no_single (t : ℕ) : ¬ SingleObstruction t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,s⟩
   exact s.impossible
 
-theorem rotation_saving : RotationSaving :=
+theorem gaussian_exclusion : ∀ᶠ t : ℕ in atTop, ¬ RichDesignBlock t :=
   from_single (Eventually.of_forall no_single)
+
+theorem rotation_saving : RotationSaving := rotation_from_orbits
 
 end Sketch
 end BGT.Gap.Power.Rotations

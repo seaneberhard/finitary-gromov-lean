@@ -60,15 +60,14 @@ theorem mean_obstruction (p : WeakObstruction t) : MeanObstruction t := by
   exact ⟨big,I,F,a,b,c,d,inferInstance,inferInstance,inferInstance,e,k,u,B,ν,h,w,
     fun fit => z (fit.disperses h.rank w)⟩
 
-theorem from_means (h : ∀ᶠ t : ℕ in atTop, ¬ MeanObstruction t) : RotationSaving :=
+theorem from_means (h : ∀ᶠ t : ℕ in atTop, ¬ MeanObstruction t) :
+    ∀ᶠ t : ℕ in atTop, ¬ RichDesignBlock t :=
   from_weak (h.mono fun _ v r => v (mean_obstruction r))
 
-universe u
-
 theorem mean_necessary
-    (bad : ¬∃ c : ℝ, ∀ α : ℝ, 0 < α → α ≤ gain → Certificate.{u} α c) :
+    (bad : ∃ᶠ t : ℕ in atTop, RichDesignBlock t) :
     ∃ᶠ t : ℕ in atTop, MeanObstruction t :=
-  fun h => bad (gain_of_rotations (from_means h))
+  fun h => bad (from_means h)
 
 end Sketch
 end BGT.Gap.Power.Rotations

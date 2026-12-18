@@ -33,7 +33,7 @@ theorem split_saving (np : 0 < n) (dim : h ≤ 32*n*(a+b))
       (Nat.mul_le_mul_right _ wide)
   exact (Nat.div_mul_le_self _ _).trans (Nat.mul_le_mul_right _ p)
 
-set_option exponentiation.threshold 3300000
+set_option exponentiation.threshold 6000000
 
 variable {t m k : ℕ}
 

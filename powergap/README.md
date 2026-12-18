@@ -4,13 +4,13 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{\log 10001}{\log 10000}>2.
+\alpha_{\ast}=1+\frac{300000}{299993}>2.
 $$
 
-`certified_gain_range` proves the three conclusions of
+`certified_upto` proves the three conclusions of
 [Certificate](PowerGap/Certificate.lean) with a single absolute
-$c>0$ for all $0<\alpha\le\alpha_{\ast}$. `certified_gain`
-specializes to the endpoint and `gain_diameter` bounds the
+$c>0$ for all $0<\alpha\le\alpha_{\ast}$. `certified_endpoint`
+specializes to the endpoint and `endpoint_diameter` bounds the
 Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Reading the proof
@@ -22,40 +22,48 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 | Restart | [Lost](PowerGap/Lost.lean), [Reentry](PowerGap/Reentry.lean), [LayersCost](PowerGap/LayersCost.lean), [Angles](PowerGap/Angles.lean) | A generating set obtained by taking commutators admits a full ball in the old short ball. |
 | Least counterexample | [Trial](PowerGap/Trial.lean), [TwoSides](PowerGap/TwoSides.lean), [Discrete](PowerGap/Discrete.lean), [Obstruction](PowerGap/Obstruction.lean) | Short words near the identity in the compressed action would permit descent on both the kernel and the quotient. |
 | Operators | [Local](PowerGap/Local.lean), [Matrices](PowerGap/Matrices.lean) | The compressed words give separated contractions. The operator norm covering estimate costs at most $16(2k+4)^2$ bits. |
-| Rotations | [Saving](PowerGap/Saving.lean), [RotationTheorem](PowerGap/RotationTheorem.lean) | A cover of long products saves a fixed power of the dimension in the logarithm of the packing number. |
-| Induction | [StepSize](PowerGap/StepSize.lean), [Iteration](PowerGap/Iteration.lean), [Gain](PowerGap/Gain.lean) | The rotation bound allows $K=10001$ when $q=10000$. |
-| Real radii | [Slots](PowerGap/Slots.lean), [Exchange](PowerGap/Exchange.lean), [Upgrade](PowerGap/Upgrade.lean) | The discrete conclusions imply a certificate for every eligible real exponent. |
+| Rotations | [RotationTheorem](PowerGap/RotationTheorem.lean), [ExactPacking](PowerGap/ExactPacking.lean) | A cover of long products saves a fixed power of the dimension in the logarithm of the packing number. |
+| Induction | [StepSize](PowerGap/StepSize.lean), [Fractional](PowerGap/Fractional.lean), [TightRound](PowerGap/TightRound.lean) | Round each dimension separately to retain the full power saving. |
+| Real radii | [Slots](PowerGap/Slots.lean), [FractionalExchange](PowerGap/FractionalExchange.lean), [DimensionTransfer](PowerGap/DimensionTransfer.lean) | The discrete conclusions imply a certificate for every eligible real exponent. |
 | Deductions | [Common](PowerGap/Common.lean), [Ascent](PowerGap/Ascent.lean), [Metric](PowerGap/Metric.lean), [Both](PowerGap/Both.lean) | Ascent gives virtual nilpotence. Collapse of the series in a simple group gives growth through the diameter. |
 
 ## Where the exponent enters
 
-In [Iteration](PowerGap/Iteration.lean) put $q=10000$, $m_i=M q^i$,
-$L_i=2^{m_i}$ and $k_i=K^i$. At each level the hypothesis
-$|S^{2L_i^{5021}}|< L_i^{k_i}$ gives a short chain with witnesses
-in $S^{2L_i^{5020}}$, provided the matrix estimate holds at the
-preceding levels. See [the exact matrix statement](NOTES.md#matrix-packing-and-the-inductive-step).
-
-[Upgrade](PowerGap/Upgrade.lean) gives the exponent and coefficient
-for $1\le\alpha\le4$, $q^\alpha\le qK$, $1\le K\le q^3$, $M\ge100$.
-The coefficient is
+Put $q=10000$, $D=300000$, $E=299993$, and $H=285000$.
+At each integer $t\ge600001$, the rotation theorem has dimension
+bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
+Set
 
 $$
-c=\frac{M}{100(10^{10}M)^\alpha}.
+K=q^{D/E},\quad m_i=M q^i,\quad L_i=2^{m_i},\quad k_i=\lfloor K^i\rfloor.
 $$
 
-For the current certificate $K=10001$, so
-$q^{\alpha_{\ast}}=qK$. The proof supplies an existential choice of
-$M$, hence of $c$. Downward closure also handles $0<\alpha<1$.
+The hypothesis $|S^{2L_i^{5021}}|< L_i^{k_i}$ gives a short chain with
+witnesses in $S^{2L_i^{5020}}$. The starting parameters and coefficient
+are explicit in [ExactPacking](PowerGap/ExactPacking.lean).
+
+$$
+N=2\cdot10^9+600001^D,\quad M=4N^2,\quad
+c=\frac{M}{100(10^{10} M)^{\alpha_{\ast}}}.
+$$
+
+At the step from $i$ to $i+1$ choose the least $t$ with $Nk_i\le t^D$.
+Then $t^D\le 2Nk_i$. From $k_i^E\le q^{iD}$ we get
+$t^H\le t^E\le 2Nq^i\le m_i$ and $t^{D+E}\le m_i k_i$.
+Thus the same $t$ meets the requirements on the word horizon
+and packing number. [DimensionTransfer](PowerGap/DimensionTransfer.lean)
+gives the exact exponent $1+D/E$. The argument works whenever
+$1\le H\le E\le D\le 2E$ and the corresponding rotation estimate holds
+for all integers $t\ge T$, taking $T\ge 2D+1$ and $N=2\cdot10^9+T^D$.
 The implications `cubic_of_packing` and `quartic_of_packing`
 remain conditional on stronger matrix estimates.
 
 ## The rotation bound
 
-[RotationTheorem](PowerGap/RotationTheorem.lean) proves
-[RotationSaving](PowerGap/Saving.lean) and [Gain](PowerGap/Gain.lean)
-converts it into the stated growth range. For the precise separation,
-horizon, radii and cardinality assumptions see the
-[statement in the notes](NOTES.md#a-sufficient-estimate-for-a-strict-gain).
+[ExactPacking](PowerGap/ExactPacking.lean) proves `packing_exact` using
+the contradiction in [RotationTheorem](PowerGap/RotationTheorem.lean).
+See [the precise hypotheses](NOTES.md#a-sufficient-estimate-for-a-strict-gain)
+for the separation, word horizon and covering assumptions.
 The proof has four main steps.
 
 1. [Selection](PowerGap/Selection.lean) passes to blocks with no

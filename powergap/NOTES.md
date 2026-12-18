@@ -59,7 +59,8 @@ important when restarting the argument on another generating set.
 ## Matrix packing and the inductive step
 
 Write $J=L_i$, $L=L_{i+1}=J^{10000}$ and $k=k_{i+1}$ as in the
-[proof guide](README.md#where-the-exponent-enters).
+[proof guide](README.md#where-the-exponent-enters). For the auxiliary
+matrix statement take $K$ integral, so $k_i=K^i$.
 The proposition `MatrixBound M K` requires the following inequality for
 every $i\ge0$. Take a real Hilbert space of dimension at most $2k+4$ and
 finite sets $I\in A\subseteq B$ of endomorphisms, where $I$ denotes the
@@ -106,22 +107,25 @@ The construction uses Gupta’s `GrowthGap.ShortTower` and
 
 ## A sufficient estimate for a strict gain
 
-[RotationTheorem](PowerGap/RotationTheorem.lean) proves
-[RotationSaving](PowerGap/Saving.lean). [Gain](PowerGap/Gain.lean) uses
-this estimate to give a common coefficient for every positive exponent
-up to $1+\log(10001)/\log(10000)>2$. The resulting theorem in
-[Main](PowerGap/Main.lean) has no packing hypothesis.
+The proof uses the integer parameter in
+[ExactPacking](PowerGap/ExactPacking.lean) directly. At each $t\ge600001$ put
 
-Here is the precise estimate. For all sufficiently large
-integers $n$ and all integers $m,h\ge0$ satisfying $n^{24}\le m^{25}$
-and $n^{119999}\le h^{60000}$, put $p=2^m$.
-Let $W$ be a finite subset of the orthogonal group of a real Hilbert
-space of dimension at most $n$. Distinct elements have operator
-distance greater than $1/2000$. Assume that all words of length at
-most $p$ in $W\cup W^{-1}$ lie in the union of at most $2^{n^2}$
-closed operator balls of radius $p^{-100}$. The centers can be arbitrary
-endomorphisms at pairwise distances greater than $1/1000$. The desired
-conclusion is $|W|<2^h$. See [RotationPacking](PowerGap/Rotations.lean).
+$$
+n=t^{300000},\qquad m=t^{285000},\qquad h=t^{599993}.
+$$
+
+Let $W$ be a finite set of orthogonal matrices in dimension at most $n$,
+separated by more than $1/2000$ in operator norm. Suppose all words of
+length at most $2^m$ in $W\cup W^{-1}$ are covered by at most
+$2^{n^2}$ closed operator balls of radius $2^{-100m}$. The centers
+can be arbitrary endomorphisms at pairwise distances greater than
+$1/1000$. The conclusion of `packing_exact` is $|W|<2^h$.
+See [RotationPacking](PowerGap/Rotations.lean).
+
+[DimensionTransfer](PowerGap/DimensionTransfer.lean) converts this to the
+common exponent $1+300000/299993$. The
+[proof guide](README.md#where-the-exponent-enters) gives the rounding
+inequalities and the explicit coefficient.
 
 The inverse condition is supplied by the original action. It is an
 extra property of the compressed letters beyond the hypotheses of
@@ -135,24 +139,22 @@ error for symmetric words, giving a cover by $B$ at
 $(2p+1)\epsilon$ for $p=J$. The old one-scale estimate gives
 $|B|\le 2^{16(2k+4)^2}$.
 
-For $K=10001$, choose an integer $N$ above the threshold and at least
-$100000$, and take $M=N^2$. At step $i$ put $n=NK^i$, $m=M q^i$,
-$h=m K^i$. Then $n\ge4(2K^{i+1}+4)$. The two numerical hypotheses
-follow from $K^{24}\le q^{25}$ and $K^{59999}\le q^{60000}$.
-[Horizon](PowerGap/Horizon.lean) proves the latter by twelve blocks
-of length $5000$ using $(q+1)^{5000}\le2q^{5000}$.
+At step $i$ take $t$ least with $Nk_i\le t^{300000}$ using the
+dimension multiplier $N$ in the proof guide. The bound
+$4(2k+4)\le Nk_i$ ensures enough room for this cover.
+Also $2^m\le J$, so the error is at most $2^{-100m}$. Finally,
+$2^h\le J^{k_i}$. The estimate therefore excludes failure of the
+inductive step for the compressed letters that arise from the
+group action.
 
 ## A one-parameter obstruction
 
-[Strong](PowerGap/Strong.lean) proves `Rotations.obstruction`.
-If the common conclusion up to $1+\log(10001)/\log(10000)$ fails,
-then there are arbitrarily large integers $t$ with `LargeBlock t`.
-The proof uses additional information about the covering number
-from the selection step to obtain the adjusted obstruction below.
-
-[Round](PowerGap/Round.lean) replaces $n,m,h$ by a single scale
-$N=t^{300000}$, a word horizon $2^{t^{285000}}$, and a lower bound
-$t^{599993}$ on the number of bits in the alphabet.
+[Strong](PowerGap/Strong.lean) defines `LargeBlock t`.
+The proof retains extra information from the selection step
+to obtain the adjusted obstruction below. In this part write
+$N=t^{300000}$ for the dimension bound, with word horizon
+$2^{t^{285000}}$ and lower bound $t^{599993}$ on the number
+of bits in the alphabet.
 For a labelled family of rotations define its price at width $\rho$
 to be the least number of classes of operator diameter at most $\rho$
 needed to cover the labels. [Budget](PowerGap/Budget.lean) keeps a
@@ -299,8 +301,8 @@ hypothesis.
 ## The adjusted obstruction
 
 [ObtainReady](PowerGap/ObtainReady.lean) proves `ready_obstruction`.
-Failure of the common conclusion up to $1+\log(10001)/\log(10000)$
-would give arbitrarily large $t$ with an adjusted family
+The stronger form used here is `no_ready`. At each $t\ge600001$,
+failure of the expansion property would produce an adjusted family
 [`ReadyBlock t`](PowerGap/Ready.lean). The proof continues on this block.
 
 Write $d$ for the new dimension. Then $t^{299991}\le d\le t^{300000}$.
@@ -524,9 +526,8 @@ average from [LawCost](PowerGap/LawCost.lean).
 [SymLaw](PowerGap/SymLaw.lean) makes it reversible by taking the
 product of a sample and the inverse of an independent sample.
 
-[DesignBlock](PowerGap/DesignBlock.lean) proves that failure of the
-growth conclusion forces blocks with these estimates for arbitrarily
-large $t$.
+[DesignBlock](PowerGap/DesignBlock.lean) constructs the required
+design on the adjusted block at the same integer $t$.
 
 ### Differentiation of the moment comparison
 
@@ -880,7 +881,7 @@ $$
 $$
 
 [OneInput](PowerGap/OneInput.lean) reduces a possible failure
-of the growth conclusion to a single unit input with these
+of the rotation estimate to a single unit input with these
 properties and mean loss greater than $t^{-310}$. The next two
 steps control the length deficit of the tilted mean and the
 residual energy $a$. If the average deficit
@@ -1033,7 +1034,7 @@ Here are the main steps.
 * For a rectangular matrix series $A(g)=\sum_i g_i A_i$,
   [GramSeries](PowerGap/GramSeries.lean) bounds the expected fourth
   trace by the sum of the squared Hilbert–Schmidt norm of
-  $\sum_i A_i^*A_i$ and twice that of $\sum_i A_i A_i^*$.
+  $\sum_i A_i^{\ast}A_i$ and twice that of $\sum_i A_i A_i^{\ast}$.
   [DoubleSeries](PowerGap/DoubleSeries.lean) uses this twice, first
   on $Z$ with $y$ fixed, then on the rectangular map with blocks
   $\sum_j y_j T_{ij}$ stacked vertically.

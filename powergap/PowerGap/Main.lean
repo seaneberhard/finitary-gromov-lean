@@ -1,10 +1,10 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.RotationTheorem
+public import PowerGap.ExactPacking
 
-/-! An unconditional exponent above two. The series and both growth
-bounds hold with the same absolute coefficient throughout the stated range. -/
+/-! The common rational endpoint and all positive exponents below it.
+The series and both growth bounds hold with the same explicit coefficient. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power
@@ -12,6 +12,25 @@ open Finset Filter Real
 open scoped Pointwise
 
 universe u
+
+/-- The common short series and both growth bounds at the rational endpoint. -/
+theorem certified_endpoint :
+    Certificate.{u} (1 + (300000:ℝ)/299993) commonCoefficient :=
+  endpoint_certificate
+
+/-- The full range, with a single explicit coefficient independent of α. -/
+theorem certified_upto {α : ℝ} (ha : 0 < α) (le : α ≤ endpoint) :
+    Certificate.{u} α commonCoefficient :=
+  endpoint_certificate.lower commonCoefficient_small ha le
+
+/-- Diameter for the undirected Cayley graph at the endpoint. -/
+theorem endpoint_diameter {G : Type u} [Group G] [Finite G] [IsSimpleGroup G]
+    (A : Finset G) (top : Subgroup.closure (A:Set G) = ⊤) (na : ¬IsMulCommutative G) :
+    log ((SimpleGraph.mulCayley (A:Set G)).diam:ℝ) ≤
+      (log (Nat.card G:ℝ) / commonCoefficient)^(1/endpoint) :=
+  endpoint_certificate.diameter (by linarith only [endpoint_gt]) A top na
+
+/-! ## Other transfer results -/
 
 /-- A single absolute coefficient works simultaneously for every positive
 exponent up to and including 1 + log 10001 / log 10000. -/

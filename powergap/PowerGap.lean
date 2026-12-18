@@ -415,3 +415,8 @@ public import PowerGap.RecordedControl
 public import PowerGap.ControlPrice
 public import PowerGap.SamplePrice
 public import PowerGap.RotationTheorem
+public import PowerGap.Fractional
+public import PowerGap.TightRound
+public import PowerGap.FractionalExchange
+public import PowerGap.DimensionTransfer
+public import PowerGap.ExactPacking

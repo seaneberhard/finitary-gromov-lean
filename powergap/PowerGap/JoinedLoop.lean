@@ -46,7 +46,7 @@ theorem joined_loop_term (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ 
 
 theorem joined_loop_weight (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
-    (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (small : k+1 ≤ t^98820) :
+    (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (small : k+1 ≤ t^86310) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+12) ((k+1:ℝ)*(k+2)*16*ε)
       (fun U => loopSum R B X (Sketch.spun Z U) k) := by
   have d : (↑(range (k+1)).card:ℝ) ≤ tower t 4 := by

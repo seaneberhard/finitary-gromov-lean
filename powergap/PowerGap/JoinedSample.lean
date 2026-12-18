@@ -38,7 +38,7 @@ variable [Nontrivial E] {c : ℝ}
 
 theorem joined_loop_square (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^98820)
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^86310)
     (cp : 1 ≤ c) (fit : c ≤ dR E) :
     law.mean (fun U => (loopSum (screen P (units4 J K)) B X (spun Z U) k)^2) ≤
       1024*(k+1:ℝ)^2*(squareRank 0 (dR E)+c⁻¹)*(dR E)⁻¹ := by
@@ -51,7 +51,7 @@ theorem joined_loop_square (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^30000
 
 theorem joined_expectation {c : ℝ} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^98820)
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^86310)
     (cp : 1 ≤ c) (fit : c ≤ dR E) :
     law.mean (sumErrors L (screen P (units4 J K)) X Z) ≤
       2*(4*(L*(1024*(L:ℝ)^2*(squareRank 0 (dR E)+c⁻¹)*(dR E)⁻¹))) := by
@@ -79,7 +79,7 @@ theorem joined_expectation {c : ℝ} (big : 600001 ≤ t) (dim : finrank ℝ E �
 
 theorem joined_scaled {i h l u : ℕ} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ t^98820)
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ t^86310)
     (hi : power t i ≤ dR E) (fit : power t u ≤ dR E)
     (lo : squareRank 0 (dR E) ≤ (power t u)⁻¹)
     (room : h*4+l*2 < i+u) :

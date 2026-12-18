@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.ShellCost
+public import PowerGap.TwoStage
 public import PowerGap.AlphabetSpread
 public import PowerGap.AscentPrecision
 
@@ -30,38 +30,36 @@ set_option exponentiation.threshold 1200000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (low : invPower t 20000 ≤ ρ) (high : ρ < invPower t 100) (j : ℕ) :
-    Feasible law q (orbitLength t q j) ρ (invPower t 100) := by
-  have dim : power t 254000 ≤ dR E := by
-    refine (power_mono big (by decide : 254000 ≤ 260598)).trans ?_
+theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K) :
+    Mixes law (invPower t 42900) := by
+  have dim : power t 236000 ≤ dR E := by
+    refine (power_mono big (by decide : 236000 ≤ 236998)).trans ?_
     unfold power dR; exact_mod_cast p.rank
-  have rank : dR Q ≤ power t 170000 := by
-    refine le_trans ?_ (power_mono big (by decide : 146500 ≤ 170000))
+  have rank : dR Q ≤ power t 150000 := by
+    refine le_trans ?_ (power_mono big (by decide : 149955 ≤ 150000))
     unfold power dR; exact_mod_cast d.rank
-  have prec := score_precision big dim rank
-  have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
-  have b := pow_le_pow_left₀ (sq_nonneg _) a 2
-  rw [sq (invPower _ _),invPower_mul,sq (invPower _ _),invPower_mul] at b
-  obtain ⟨n,h,y,z⟩ := choose_steps ((invPower_pos big _).trans_le low)
-    (invPower_pos big 100) (scale_small big) high
-  exact ⟨mixes_of_design p d (prec.trans b),n,h,y,z,steps_fit big low y q j⟩
+  apply mixes_of_design p d
+  rw [sq,invPower_mul,invPower,← div_eq_mul_inv,← one_div,
+    div_le_div_iff₀ ((power_pos big _).trans_le dim) (power_pos big _),one_mul]
+  have a : 64*(dR Q+1) ≤ 128*power t 150000 := by linarith only [rank,power_one big 150000]
+  refine (mul_le_mul_of_nonneg_right a (power_pos big _).le).trans ?_
+  rw [mul_assoc,power_mul]
+  exact (power_gain big (by decide : 150000+85800 < 236000) (by norm_num)).trans dim
 
 theorem coarse_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^260588) < f.card := by
+      2^(finrank ℝ E*t^236960) < f.card := by
   let := Ready.nontrivial p
-  have u : 2*(invPower t 20000)^2 ≤ invPower t 39410 := by
+  have u : 2*(invPower t 31600)^2 ≤ invPower t 63010 := by
     rw [sq,invPower_mul]
     exact invPower_gain big (by decide) (by norm_num)
   obtain ⟨s,ss,large,far⟩ := Ready.letter_packing p (invPower_pos big _) u
-  have l : 1 ≤ orbitLength t q j :=
-    (show 1 ≤ q+1 by omega).trans (by simpa using orbit_poly big q j 0 (by decide))
-  exact amplify (invPower_pos big _) (invPower_pos big _) (scale_span big)
-    (Ready.has_one p) (relatives_inv _ _) l Subset.rfl (fun _ => atom_word p d)
-    (fun _ a b => all_scales p d a b j) ss far
-    ((pack_cost big finrank_pos (by decide : 260588+5 ≤ 260596)).trans_lt large)
+  exact block_amplify big finrank_pos (Ready.has_one p) (relatives_inv _ _) Subset.rfl
+    (fun _ => atom_word p d) (all_scales p d) ss far
+    (((Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.mul_le_mul_left (finrank ℝ E)
+      (Nat.pow_le_pow_right (by omega : 0 < t)
+        (by decide : 236960+10 ≤ 236996)))).trans_lt large)) j
 
 end Sampling
 

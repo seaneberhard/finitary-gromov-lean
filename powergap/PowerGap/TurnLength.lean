@@ -22,37 +22,37 @@ theorem turn_positive (big : 600001 ≤ t) (i h : ℕ) : 0 < scalarTrack t i h :
   (stage_δ big i).trans_le (track_base big i h)
 
 theorem turn_box (big : 600001 ≤ t) (i h : ℕ) :
-    2+scalarTrack t i h ≤ tower t 253300*scalarTrack t i h := by
+    2+scalarTrack t i h ≤ tower t 236790*scalarTrack t i h := by
   have p := turn_positive big i h
-  have v : t^153500+2 ≤ t^153501 := by
-    have w : 1 ≤ t^153500 := one_le_pow₀ (by omega)
+  have v : t^150045+2 ≤ t^150046 := by
+    have w : 1 ≤ t^150045 := one_le_pow₀ (by omega)
     rw [pow_succ']
     nlinarith
-  have e : (tower t 99575)^(t^153500+2) ≤ tower t 253300 := by
+  have e : (tower t 86630)^(t^150045+2) ≤ tower t 236790 := by
     rw [tower,tower,← pow_mul]
     exact pow_le_pow_right₀ (by norm_num) ((Nat.mul_le_mul_left _ v).trans
       ((pow_add _ _ _).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
-  have k : 3 ≤ tower t 253300*scalarTrack t i h := by
+  have k : 3 ≤ tower t 236790*scalarTrack t i h := by
     refine le_trans ?_ (mul_le_mul e (track_base big i h) (stage_δ big i).le (tower_pos _ _).le)
-    change 3 ≤ (tower t 99575)^(t^153500+2) * gap _ (tower t 99575) i
+    change 3 ≤ (tower t 86630)^(t^150045+2) * gap _ (tower t 86630) i
     unfold gap
     rw [mul_div_cancel₀ _ (pow_ne_zero _ (tower_pos _ _).ne')]
     exact le_mul_of_one_le_right (by norm_num) (one_le_pow₀ (tower_one _ _))
-  have w := mul_le_mul_of_nonneg_right (tower_big big 253300 (by decide)) p.le
+  have w := mul_le_mul_of_nonneg_right (tower_big big 236790 (by decide)) p.le
   linarith only [k,w]
 
 theorem turn_fee (big : 600001 ≤ t) (dim : n ≤ t^300000) :
-    2*(↑(t^253300*n^2+0+1:ℕ):ℝ) * tower t 99380 ≤ tower t 99425 := by
-  let B := tower t 99380
+    2*(↑(t^236790*n^2+0+1:ℕ):ℝ) * tower t 86570 ≤ tower t 86590 := by
+  let B := tower t 86570
   have p : 1 ≤ B := tower_one _ _
   have g : 4 ≤ B := le_trans (by norm_num) (tower_big big _ (by decide))
-  have l : (↑(t^253300:ℕ):ℝ) ≤ B :=
-    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 253300 ≤ 300000)) _ (by decide)
+  have l : (↑(t^236790:ℕ):ℝ) ≤ B :=
+    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 236790 ≤ 300000)) _ (by decide)
   have n' : (n:ℝ) ≤ B := strong_dim big dim _ (by decide)
   rw [add_zero,Nat.cast_add,Nat.cast_one,Nat.cast_mul,Nat.cast_pow n]
   have k := (mul_le_mul l (pow_le_pow_left₀ (by positivity) n' 2)
     (by positivity) (zero_le_one.trans p)).trans_eq (pow_succ' _ 2).symm
-  change (↑(t^253300:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
+  change (↑(t^236790:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
   calc
     _ ≤ B^4*B := by
       apply mul_le_mul_of_nonneg_right _ (tower_pos _ _).le
@@ -72,21 +72,21 @@ theorem turn_integer (p : 0 < ε) (sm : ε ≤ 1) :
   exact ⟨k,by linarith⟩
 
 theorem turn_length (big : 600001 ≤ t) (dim : n ≤ t^300000) (i h : ℕ)
-    (step : (q:ℝ)*(scalarTrack t i h*tower t 99425) ≤ 2) :
-    let L := t^253300*n^2+0+1
-    (↑(q*L:ℕ):ℝ)*scalarTrack t i h ≤ (tower t 99380)⁻¹ ∧ q*L ≤ 2^(t^253300) := by
+    (step : (q:ℝ)*(scalarTrack t i h*tower t 86590) ≤ 2) :
+    let L := t^236790*n^2+0+1
+    (↑(q*L:ℕ):ℝ)*scalarTrack t i h ≤ (tower t 86570)⁻¹ ∧ q*L ≤ 2^(t^236790) := by
   intro L
   have p := turn_positive big i h
-  have width : (↑(q*L:ℕ):ℝ)*scalarTrack t i h ≤ (tower t 99380)⁻¹ := by
+  have width : (↑(q*L:ℕ):ℝ)*scalarTrack t i h ≤ (tower t 86570)⁻¹ := by
     rw [← one_div,le_div_iff₀ (tower_pos _ _)]
-    apply le_of_mul_le_mul_right _ (tower_pos t 99425)
+    apply le_of_mul_le_mul_right _ (tower_pos t 86590)
     calc
-      _ = (q*(scalarTrack t i h*tower t 99425))*(L*tower t 99380) := by rw [Nat.cast_mul]; ring
-      _ ≤ 2*(L*tower t 99380) :=
+      _ = (q*(scalarTrack t i h*tower t 86590))*(L*tower t 86570) := by rw [Nat.cast_mul]; ring
+      _ ≤ 2*(L*tower t 86570) :=
         mul_le_mul_of_nonneg_right step (mul_nonneg (by positivity) (tower_pos _ _).le)
       _ ≤ _ := by rw [← mul_assoc,one_mul]; exact turn_fee big dim
   refine ⟨width,?_⟩
-  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 253300 := by
+  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 236790 := by
     apply le_of_mul_le_mul_right _ p
     exact width.trans ((inv_le_one_of_one_le₀ (tower_one _ _)).trans
       ((by linarith : 1 ≤ 2+scalarTrack t i h).trans (turn_box big i h)))

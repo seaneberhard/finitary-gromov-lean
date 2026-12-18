@@ -27,26 +27,26 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 1200000
 
 theorem edge_size (big : 600001 ≤ t) (Q : Submodule ℝ E) (J K : E →L[ℝ] E)
-    (rk : finrank ℝ Q ≤ t^146500) :
-    4*dR (forbidden J K Q)*dR E/power t 98800 ≤
-      (↑(finrank ℝ E * t^47701:ℕ):ℝ)*(1/2)^2 := by
-  have r : dR (forbidden J K Q) ≤ 4*power t 146500 := by
+    (rk : finrank ℝ Q ≤ t^149955) :
+    4*dR (forbidden J K Q)*dR E/power t 86290 ≤
+      (↑(finrank ℝ E * t^63666:ℕ):ℝ)*(1/2)^2 := by
+  have r : dR (forbidden J K Q) ≤ 4*power t 149955 := by
     have a := (forbidden_rank J K Q).trans (Nat.mul_le_mul_left 4 rk)
     unfold dR power
     exact_mod_cast a
-  have w : 64*power t 146500 ≤ power t 47701*power t 98800 := by
+  have w : 64*power t 149955 ≤ power t 63666*power t 86290 := by
     rw [power_mul]
     exact power_gain big (by decide) (by norm_num)
   rw [div_le_iff₀ (power_pos big _),Nat.cast_mul]
-  change _ ≤ (dR E*power t 47701)*(1/2)^2*power t 98800
+  change _ ≤ (dR E*power t 63666)*(1/2)^2*power t 86290
   refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left r
     (by norm_num : (0:ℝ) ≤ 4)) (dR_nonneg E)).trans ?_
   linarith only [mul_le_mul_of_nonneg_right w (dR_nonneg E)]
 
 theorem ShortTail.joint_cut [Nontrivial E] (big : 600001 ≤ t)
-    (h : ShortTail (t^98800) J W) (K : E →L[ℝ] E) (rk : finrank ℝ Q ≤ t^146500) :
-    ∃ H : Submodule ℝ (E ⊗[ℝ] E), finrank ℝ H ≤ finrank ℝ E * t^47701 ∧
-      ‖edges (forbidden J K Q) * adAverage W (t^98800) * Hᗮ.starProjection‖ ≤ 1/2 :=
+    (h : ShortTail (t^86290) J W) (K : E →L[ℝ] E) (rk : finrank ℝ Q ≤ t^149955) :
+    ∃ H : Submodule ℝ (E ⊗[ℝ] E), finrank ℝ H ≤ finrank ℝ E * t^63666 ∧
+      ‖edges (forbidden J K Q) * adAverage W (t^86290) * Hᗮ.starProjection‖ ≤ 1/2 :=
   small_singular (by norm_num : (0:ℝ) < 1/2)
     ((h.edge_bound (pow_pos (by omega : 0 < t) _) _).trans (edge_size big Q J K rk))
 

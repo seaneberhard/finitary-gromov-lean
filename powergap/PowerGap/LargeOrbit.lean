@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.JointOrbit
 
-/-! A large family of positively biased words, compared to one net at a longer word length and finer resolution. -/
+/-! A separated family of words and a net at a longer word length and finer resolution. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -51,12 +51,11 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^98740
+  step : j < t^86230
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b (intermediate t j)
-  trace : ∀ V ∈ b, invPower t 39450 ≤ tau (op V)
   net : Net (D^(32*orbitLength t q j)) (resolution t (j+1)) c
-  cost : c.card ≤ 2^(2*(finrank ℝ E*t^201267))*b.card
+  nonempty : 1 ∈ D → b.Nonempty
 
 theorem length_mono (t q : ℕ) {z j : ℕ} (le : z ≤ j) :
     orbitLength t q z ≤ orbitLength t q j := by
@@ -64,10 +63,11 @@ theorem length_mono (t q : ℕ) {z j : ℕ} (le : z ≤ j) :
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
 theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 560604 ≤ 260598+201267+r)
-    (room : z+t^r ≤ t^98740) {W : Rot E}
-    (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^98800) J W) :
+    {r z : ℕ} (fee : 537004 ≤ 236998+213777+r)
+    (room : z+t^r ≤ t^86230) {W : Rot E}
+    (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^86290) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
+      c.card ≤ 2^(2*(finrank ℝ E*t^213777))*b.card ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
   obtain ⟨e,scale⟩ := locate_block big
@@ -82,7 +82,8 @@ theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i 
   have trace (V : Rot E) (hv : V ∈ b) : tau (op W) ≤ tau (op V) := by
     obtain ⟨U,_,rfl⟩ := mem_image.mp (n.subset hv)
     rw [trace_turn]
-  refine ⟨j,zj,jw,b,c,⟨l,?_,n.apart,fun _ v => u.1.trans (trace _ v),f,?_⟩,trace⟩
+  have ne := n.nonempty ((g.nonempty ⟨1,one_mem_pow (Ready.has_one p)⟩).image _)
+  refine ⟨j,zj,jw,b,c,⟨l,?_,n.apart,f,fun _ => ne⟩,?_,trace⟩
   · intro V hv
     obtain ⟨U,hU,rfl⟩ := mem_image.mp (n.subset hv)
     exact pow_subset_pow_right (Ready.has_one p) (by omega)
@@ -95,16 +96,9 @@ theorem Design.large_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t 
   obtain ⟨W,w,m⟩ := d.biased p
   have h : W ∈ (relatives s₀ R)^orbitLength t q 0 :=
     pow_subset_pow_right (Ready.has_one p) (orbit_poly big q 0 _ (by decide)) w
-  obtain ⟨j,_,_,b,c,o,_⟩ := d.in_window p (r := 98740) (z := 0)
+  obtain ⟨j,_,_,b,c,o,_⟩ := d.in_window p (r := 86230) (z := 0)
     (by decide) (by omega) h m
   exact ⟨j,b,c,o⟩
-
-theorem LargeOrbit.nonempty (h : LargeOrbit D t q j b c) (one : 1 ∈ D) : b.Nonempty := by
-  have d := card_pos.mpr (h.net.nonempty ⟨1,one_mem_pow one⟩)
-  by_contra z
-  have e := h.cost
-  rw [not_nonempty_iff_eq_empty.mp z,card_empty,mul_zero] at e
-  exact d.not_ge e
 
 end Sketch
 end BGT.Gap.Power.Rotations

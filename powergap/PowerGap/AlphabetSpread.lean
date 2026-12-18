@@ -36,11 +36,11 @@ theorem close_bias [Nontrivial E] (J : E →L[ℝ] E) (X Y : Rot E)
   linarith only [y,real_le_bias J (X⁻¹*Y)]
 
 theorem Ready.letter_packing [DecidableEq (Rot E)] (p : Ready big i h S R J K) (l : 0 < ε)
-    (v : 2*ε^2 ≤ invPower t 39410) :
-    ∃ s ⊆ S, 2^(finrank ℝ E*t^260596) < s.card ∧
+    (v : 2*ε^2 ≤ invPower t 63010) :
+    ∃ s ⊆ S, 2^(finrank ℝ E*t^236996) < s.card ∧
       ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε < separation (R x) (R y) := by
   let := Ready.nontrivial p
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^521199)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^473999)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   obtain ⟨s,sub,ap,net⟩ := net_exists S (fun x => point (R x)) l.le
   refine ⟨s,sub,?_,ap⟩

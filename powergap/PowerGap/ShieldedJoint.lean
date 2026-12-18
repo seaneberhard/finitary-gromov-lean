@@ -36,25 +36,25 @@ variable {U : Rot E} {m L : ℕ}
 variable [Nontrivial E]
 
 theorem shielded_joint (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^260598 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^146500)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^236998 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^149955)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     {P : E →L[ℝ] E} (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ u ∈ law.atoms,
-      GoodTrace 1 (power t 40810)⁻¹ (units4 J K) X Z u.2 ∧
-      GoodTrace (t^98800) (power t 2)⁻¹ (screen P (units4 J K)) X Z u.2 ∧
-      GoodTrace (t^98800) (power t 2)⁻¹ (screen P (units4 J K)) Z X u.2⁻¹ := by
-  have b : power t 260598 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 146500 := by unfold power dR; exact_mod_cast q
+      GoodTrace 1 (power t 65230)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace (t^86290) (power t 2)⁻¹ (screen P (units4 J K)) X Z u.2 ∧
+      GoodTrace (t^86290) (power t 2)⁻¹ (screen P (units4 J K)) Z X u.2⁻¹ := by
+  have b : power t 236998 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 149955 := by unfold power dR; exact_mod_cast q
   have fit : power t 220000 ≤ dR E := by
     exact (power_mono big (by decide)).trans b
-  have f := rank_allowance (s := 40000) big b c (dR_nonneg Q) (by decide)
+  have f := rank_allowance (s := 63000) big b c (dR_nonneg Q) (by decide)
   have low := rank_discount (s := 220000) (j := 0) (r := 0) big b (power_pos big _).le le_rfl (by decide)
-  have l : 10*t^0+17 ≤ t^98820 := by
+  have l : 10*t^0+17 ≤ t^86310 := by
     rw [pow_zero]
     exact le_trans (by omega : 10*1+17 ≤ t) (Nat.le_self_pow (by decide) _)
-  have first := relaxed_errors (l := 40810) big dim a rev s x z l b f (by decide)
+  have first := relaxed_errors (l := 65230) big dim a rev s x z l b f (by decide)
   have all := joined_scaled (l := 2) big dim a rev s p x z (test_orders big) b fit low (by decide)
   obtain ⟨u,hu,k,m⟩ := one_atom_pair (fun _ => scaledErrors_nonneg big _ _)
     (fun _ => scaledErrors_nonneg big _ _) first all

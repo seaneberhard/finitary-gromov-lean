@@ -25,8 +25,8 @@ variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
 
 structure Feasible (law : Law E) (q m : ℕ) (ρ ε : ℝ) : Prop where
-  mix : Mixes law (ρ^2)
-  length : ∃ n : ℕ, 0 < n ∧ 1000000*(n:ℝ)*ρ^2 ≤ 1 ∧ 1000000*ε^2 ≤ n*ρ^2 ∧ n*(4*q+1) ≤ m
+  length : ∃ (r : ℝ) (n : ℕ), Mixes law r ∧ ρ^2 ≤ r ∧ 0 < n ∧
+    1000000*(n:ℝ)*r ≤ 1 ∧ 1000000*(n:ℝ)*r^2 ≤ ρ^2 ∧ 1000000*ε^2 ≤ n*ρ^2 ∧ n*(4*q+1) ≤ m
 
 theorem multiplicity_mono {b : ℕ} (h : b ≤ N) : multiplicity b ≤ multiplicity N := by
   unfold multiplicity
@@ -39,11 +39,11 @@ theorem shell_count (hr : 0 < ρ) (one : 1 ∈ D) (sym : D⁻¹ = D)
     (sub : s ⊆ S) {x : I} (hx : x ∈ S) (sep : Separated R s ρ)
     (close : ∀ i ∈ s, separation (R i) (R x) ≤ 2*ρ) :
     s.card ≤ multiplicity c.card := by
-  obtain ⟨n,h,a,b,l⟩ := ready.length
+  obtain ⟨r,n,mix,fine,h,a,slack,b,l⟩ := ready.length
   let f := fun i => (R x)⁻¹ * R i
   have u : ∀ i ∈ s, f i ∈ D := fun i hi =>
     diff (mem_image.mpr ⟨(x,i),mem_product.mpr ⟨hx,sub hi⟩,rfl⟩)
-  refine (inside_shell hr one sym short ready.mix h a b l net u ?_ ?_).le
+  refine (inside_shell hr one sym short mix fine h a slack b l net u ?_ ?_).le
   · intro i hi
     have e := separation_left (R x)⁻¹ (R i) (R x)
     rw [inv_mul_cancel] at e

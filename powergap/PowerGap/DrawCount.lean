@@ -46,33 +46,29 @@ theorem scale_small (big : 600001 ≤ t) : 2000000*invPower t 100 ≤ 1 := by
   have a := invPower_gain big (by decide : 1 < 100) (by norm_num : (4:ℝ) ≤ 600001)
   linarith only [a,invPower_tiny big (by decide : 1 ≤ 1)]
 
-theorem steps_fit (big : 600001 ≤ t) (low : invPower t 20000 ≤ ρ)
-    (small : 1000000*(n:ℝ)*ρ^2 ≤ 1) (q j : ℕ) :
-    n*(4*q+1) ≤ orbitLength t q j := by
+theorem steps_fit (big : 600001 ≤ t) (low : invPower t 21450 ≤ ρ)
+    (small : 1000000*(n:ℝ)*ρ^2 ≤ 1) :
+    n*(4*1+1) ≤ t^42901 := by
   have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
-  rw [sq,invPower_mul,show 20000+20000 = 40000 by decide] at a
-  have b : (n:ℝ)*invPower t 40000 ≤ 1 := by
+  rw [sq,invPower_mul,show 21450+21450 = 42900 by decide] at a
+  have b : (n:ℝ)*invPower t 42900 ≤ 1 := by
     linarith only [mul_le_mul_of_nonneg_left a (Nat.cast_nonneg (α := ℝ) n),
       small,mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (sq_nonneg ρ)]
   rw [invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),one_mul] at b
-  have d : n ≤ t^40000 := by unfold power at b; exact_mod_cast b
-  refine le_trans ?_ (orbit_poly big q j 40001 (by decide))
-  rw [pow_succ,mul_assoc]
-  refine Nat.mul_le_mul d ?_
-  rw [mul_add,mul_one]
-  have := Nat.mul_le_mul_right q (by omega : 4 ≤ t)
-  omega
+  have d : n ≤ t^42900 := by unfold power at b; exact_mod_cast b
+  rw [show 42901 = 42900+1 by decide,pow_succ]
+  exact Nat.mul_le_mul d (by omega)
 
-theorem scale_span (big : 600001 ≤ t) :
-    invPower t 100 ≤ 2^(t^2)*invPower t 20000 := by
-  have b : t^20000 ≤ (2:ℕ)^(t^2) := by
-    refine (Nat.pow_le_pow_left (Nat.lt_two_pow_self (n := t)).le 20000).trans ?_
+theorem scale_span {a b : ℕ} (big : 600001 ≤ t) (ha : 1 ≤ a) (hb : b ≤ t) :
+    invPower t a ≤ 2^(t^2)*invPower t b := by
+  have b' : t^b ≤ (2:ℕ)^(t^2) := by
+    refine (Nat.pow_le_pow_left (Nat.lt_two_pow_self (n := t)).le b).trans ?_
     rw [← pow_mul,sq]
-    exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
-  refine (invPower_tiny big (by decide : 1 ≤ 100)).trans ((by norm_num : (1:ℝ)/600001 ≤ 1).trans ?_)
+    exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ hb)
+  refine (invPower_tiny big ha).trans ((by norm_num : (1:ℝ)/600001 ≤ 1).trans ?_)
   rw [invPower,← div_eq_mul_inv,one_le_div (power_pos big _)]
   unfold power
-  exact_mod_cast b
+  exact_mod_cast b'
 
 end Sampling
 

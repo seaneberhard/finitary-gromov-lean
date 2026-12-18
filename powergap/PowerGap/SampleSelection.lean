@@ -33,7 +33,7 @@ structure Records (p : Pool A) (T : A → V →L[ℝ] V) (x : B → V)
   small : 2048*r ≤ 1
   steps : 0 < n
   size : ∀ i ∈ s, ‖x i‖^2 ≤ 4*r
-  drift : ∀ i ∈ s, ‖(p.avg T) (x i)‖^2 ≤ 16*r^2
+  drift : ∀ i ∈ s, ‖(p.avg T) (x i)‖^2 ≤ r/128
   sep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → r < ‖x i-x j‖^2
   fit : ∀ i ∈ s, (p.batch n).avg
     (fun b => ‖acc (subtractMean p T) n b (x i)-z (g b i)‖^2) ≤ n*r/32
@@ -72,7 +72,7 @@ theorem Records.step (h : Records p T x g z r c s) (hs : s.Nonempty) (many : 3 �
       have b : q.avg (fun j => (p.avg T) (x j)) = (p.avg T) (q.avg x) :=
         q.lin (p.avg T).toLinearMap x
       rw [b] at a
-      linarith only [a,mul_le_mul_of_nonneg_right h.small h.pos.le]
+      linarith only [a]
   have total := (floor_total q x h.pos hn (Pool.spread hs many h.pos h.sep)).trans_le (q.mono bound)
   rw [← (p.batch n).swap q F] at total
   obtain ⟨b,hb,good⟩ := (p.batch n).witness total

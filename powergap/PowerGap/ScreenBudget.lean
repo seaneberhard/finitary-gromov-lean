@@ -34,17 +34,17 @@ set_option exponentiation.threshold 1200000
 variable {U : Rot E} {m L : ℕ}
 
 omit [FiniteDimensional ℝ E] in
-theorem screen_budget (big : 600001 ≤ t) (rk : t^260598 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^146500) :
+theorem screen_budget (big : 600001 ≤ t) (rk : t^236998 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^149955) :
     let f := 4*dR Q*(dR E)⁻¹
-    0 ≤ f ∧ (↑(t^98800:ℕ):ℝ)*f ≤ 1 ∧
-      (power t 2)⁻¹ + 96*((↑(t^98800:ℕ):ℝ)*f) ≤ (power t 1)⁻¹ := by
+    0 ≤ f ∧ (↑(t^86290:ℕ):ℝ)*f ≤ 1 ∧
+      (power t 2)⁻¹ + 96*((↑(t^86290:ℕ):ℝ)*f) ≤ (power t 1)⁻¹ := by
   intro f
-  have b : power t 260598 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 146500 := by unfold power dR; exact_mod_cast q
+  have b : power t 236998 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 149955 := by unfold power dR; exact_mod_cast q
   have dp := (power_pos big _).trans_le b
   have rp := dR_nonneg Q
-  have u : power t 98800*f ≤ (power t 2)⁻¹ := by
+  have u : power t 86290*f ≤ (power t 2)⁻¹ := by
     unfold f
     rw [← mul_assoc,← div_eq_mul_inv,← one_div,
       div_le_div_iff₀ dp (power_pos big _),one_mul,mul_left_comm _ (4:ℝ),mul_assoc]
@@ -58,7 +58,7 @@ theorem screen_budget (big : 600001 ≤ t) (rk : t^260598 ≤ finrank ℝ E)
   have z : 97*(power t 2)⁻¹ ≤ (power t 1)⁻¹ := by
     rw [← div_eq_mul_inv,← one_div,div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul]
     exact power_gain big (by decide) (by norm_num)
-  change _ + 96*(power t 98800*f) ≤ _
+  change _ + 96*(power t 86290*f) ≤ _
   linarith only [u,z]
 
 end Sketch

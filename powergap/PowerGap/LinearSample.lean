@@ -70,10 +70,10 @@ theorem Preserves.linear (h : Preserves p T) (y : V) (n : ℕ) :
 
 omit [FiniteDimensional ℝ V] in
 theorem LocalError.fit (h : LocalError p D x f u r) (m : Centered p D) (hr : 0 ≤ r)
-    {n : ℕ} (small : 1000000*(n:ℝ)*r ≤ 1) {z : Batch A n → V} {ε : ℝ}
-    (coarse : 1000000*ε^2 ≤ n*r)
+    {n : ℕ} {s : ℝ} (small : 1000000*(n:ℝ)*r ≤ 1) (accurate : 1000000*(n:ℝ)*r^2 ≤ s) {z : Batch A n → V} {ε : ℝ}
+    (coarse : 1000000*ε^2 ≤ n*s)
     (close : ∀ b ∈ (p.batch n).supp, ‖f (product u n b)-z b‖^2 ≤ ε^2) :
-    (p.batch n).avg (fun b => ‖acc D n b x-z b‖^2) ≤ n*r/32 := by
+    (p.batch n).avg (fun b => ‖acc D n b x-z b‖^2) ≤ n*s/32 := by
   have a := h.total m hr n (by linarith only [small])
   have b := (p.batch n).mono (f := fun b => ‖acc D n b x-z b‖^2)
     (g := fun b => 2*‖discrepancy f u D x n b‖^2 + 2*ε^2) (by
@@ -89,7 +89,7 @@ theorem LocalError.fit (h : LocalError p D x f u r) (m : Centered p D) (hr : 0 �
       unfold w
       linarith only [ht])
   rw [Pool.add,Pool.mul,Pool.const] at b
-  have d := mul_le_mul_of_nonneg_right small (show 0 ≤ (n:ℝ)*r by positivity)
+  have d := mul_le_mul_of_nonneg_right accurate (Nat.cast_nonneg n)
   linarith only [a,b,d,coarse,sq_nonneg ε]
 
 end Sampling

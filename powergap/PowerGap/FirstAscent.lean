@@ -44,9 +44,10 @@ theorem odds_threshold (big : 600001 ≤ t) {x : ℝ} {w ℓ s : ℕ}
   linarith only [a,b,z,invPower_gain big (by omega : ℓ+2 < ℓ+3) (by norm_num : (2:ℝ) ≤ 600001)]
 
 theorem first_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (o : LargeOrbit (relatives S R) t q j b c) {e ℓ : ℕ} (top : e ≤ 39450)
+    (o : LargeOrbit (relatives S R) t q j b c)
+    (price : c.card ≤ 2^(2*(finrank ℝ E*t^213777))*b.card) {e ℓ : ℕ} (top : e ≤ 37332)
     (hi : ∀ V ∈ b, invPower t e ≤ tau (op V))
-    (fit : ℓ+8 < 20380) (gain : e+e ≤ 59186+(ℓ+2)) :
+    (fit : ℓ+8 < 32600) (gain : e+e ≤ 21000+(ℓ+2)) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p
   have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le hi
@@ -59,12 +60,12 @@ theorem first_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S R J
       ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
       (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
 
-  have a : 40000*invPower t 80000 ≤ invPower t (e+e)*invPower t 201 := by
+  have a : 40000*invPower t 84000 ≤ invPower t (e+e)*invPower t 201 := by
     rw [invPower_mul]
     exact invPower_gain big (by omega) (by norm_num)
-  have fee : (59186+42)*800 ≤ 59310*799 := by decide
-  obtain ⟨f,r,n,cost,_,z⟩ := score_path (n := rounds t 59186) p d o y
-    (invPower_gain big (by omega) (by norm_num)) (invPower_pos big 100) le_rfl g o.cost
+  have fee : (21000+42)*800 ≤ 21100*799 := by decide
+  obtain ⟨f,r,n,cost,_,z⟩ := score_path (n := rounds t 21000) p d o y
+    (invPower_gain big (by omega) (by norm_num)) (invPower_pos big 100) le_rfl g price
     (fun _ x => restart_cost big p.rank x fee) (invPower_pos big _).le l a
   exact new_start fit p d o r n cost (orbit_budget big p.rank le_rfl fee)
     (odds_threshold big gain z)

@@ -26,8 +26,9 @@ variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
 def multiplicity (b : ℕ) := 3*(100000000*b)^16000001
 
 theorem inside_shell (hr : 0 < ρ) (one : 1 ∈ D) (sym : D⁻¹ = D)
-    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (ρ^2))
-    (n₀ : 0 < n) (small : 1000000*(n:ℝ)*ρ^2 ≤ 1) (room : 1000000*ε^2 ≤ n*ρ^2)
+    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law r) (fine : ρ^2 ≤ r)
+    (n₀ : 0 < n) (small : 1000000*(n:ℝ)*r ≤ 1)
+    (slack : 1000000*(n:ℝ)*r^2 ≤ ρ^2) (room : 1000000*ε^2 ≤ n*ρ^2)
     (space : n*(4*q+1) ≤ m) (net : Net (D^m) ε c)
     (letters : ∀ i ∈ s, R i ∈ D) (ball : ∀ i ∈ s, separation (R i) 1 ≤ 2*ρ)
     (sep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ρ < separation (R i) (R j)) :
@@ -36,20 +37,25 @@ theorem inside_shell (hr : 0 < ρ) (one : 1 ∈ D) (sym : D⁻¹ = D)
     intro i hi
     refine (pow_le_pow_left₀ (norm_nonneg _) (ball _ hi) 2).trans ?_
     exact le_of_eq (by ring)
+  have u : 1 ≤ (n:ℝ) := by exact_mod_cast n₀
+  have nr : 0 ≤ r := (sq_nonneg ρ).trans fine
+  have a' (i : I) (hi : i ∈ s) : ‖vector (R i)‖^2 ≤ 4*r :=
+    (a i hi).trans (mul_le_mul_of_nonneg_left fine (by norm_num))
   have e : 2048*ρ^2 ≤ 1 := by
-    have u : 1 ≤ (n:ℝ) := by exact_mod_cast n₀
-    linarith only [small,mul_le_mul_of_nonneg_right u (sq_nonneg ρ),sq_nonneg ρ]
+    linarith only [small,mul_le_mul_of_nonneg_right u nr,fine,nr]
+  have v : 16*r^2 ≤ ρ^2/128 := by
+    linarith only [slack,mul_le_mul_of_nonneg_right u (sq_nonneg r),sq_nonneg r]
   obtain ⟨f,hf⟩ := record_net one sym short letters space net
   have w : Records (sample law) action (fun i => vector (R i)) (readout f R n)
       vector (ρ^2) c s := by
-    refine ⟨action_iso law,by positivity,e,n₀,a,fun i hi => mix.drift (a _ hi),?_,?_,
+    refine ⟨action_iso law,by positivity,e,n₀,a,fun i hi => (mix.drift (a' _ hi)).trans v,?_,?_,
       fun b hb i hi => (hf b hb i hi).1⟩
     · intro i hi j hj ne
       rw [vector_sub]
       exact pow_lt_pow_left₀ (sep _ hi _ hj ne) hr.le (by decide)
     intro i hi
-    exact (mix.localError (a i hi)).fit (action_iso law).center (sq_nonneg ρ)
-      small room (fun b hb => (hf b hb i hi).2)
+    exact (mix.localError (a' i hi)).fit (action_iso law).center nr
+      small slack room (fun b hb => (hf b hb i hi).2)
   exact w.count (net.nonempty ⟨1,one_mem_pow one⟩)
 
 end Sampling

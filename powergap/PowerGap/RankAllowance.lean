@@ -68,7 +68,7 @@ variable [Nontrivial E]
 
 theorem relaxed_errors {i h l u : ℕ} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ t^98820)
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ t^86310)
     (hi : power t i ≤ dR E)
     (lo : squareRank (dR Q) (dR E) ≤ power t u)
     (room : h*4+l*2+u < i) :

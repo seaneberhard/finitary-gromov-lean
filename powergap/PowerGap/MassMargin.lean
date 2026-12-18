@@ -17,8 +17,8 @@ set_option exponentiation.threshold 1200000
 variable {t i d h s : ℕ} {big : 600001 ≤ t}
 
 theorem surplus (big : 600001 ≤ t)
-    (h : 2^((t^560600)^2) ≤ s^(64*(t^300000)^2)) :
-    2^(2*t^521199) ≤ s := by
+    (h : 2^((t^537000)^2) ≤ s^(64*(t^300000)^2)) :
+    2^(2*t^473999) ≤ s := by
   have tp : 0 < t := by omega
   by_contra! fail
   have x := Nat.pow_lt_pow_left fail (by positivity : 64*(t^300000)^2 ≠ 0)
@@ -27,23 +27,23 @@ theorem surplus (big : 600001 ≤ t)
   apply le_trans _ h
   apply Nat.pow_le_pow_right (by decide)
   calc
-    _ = 128*t^521199*(t^300000)^2 := by
+    _ = 128*t^473999*(t^300000)^2 := by
       rw [← mul_assoc,mul_right_comm 2,show 2*64 = 128 by decide]
-    _ ≤ t*t^521199*(t^300000)^2 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
+    _ ≤ t*t^473999*(t^300000)^2 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
     _ = _ := by rw [← pow_mul,← pow_mul,← pow_succ',← pow_add]
 
 theorem scalar_expense (big : 600001 ≤ t) (low : h ≤ 2) (dim : d ≤ t^300000) :
-    h*t^406000 + (18+3)*(h*t^146500*d) ≤ t^521197 := by
+    h*t^386790 + (18+3)*(h*t^149955*d) ≤ t^473997 := by
   have tp : 2 ≤ t := by omega
-  have first : h*t^406000 ≤ t^406001 :=
+  have first : h*t^386790 ≤ t^386791 :=
     (Nat.mul_le_mul_right _ (by omega : h ≤ t)).trans_eq (pow_succ' _ _).symm
-  have last : (18+3)*(h*t^146500*d) ≤ t^446502 := by
+  have last : (18+3)*(h*t^149955*d) ≤ t^449957 := by
     have k := Nat.mul_le_mul (by omega : 18+3 ≤ t) (Nat.mul_le_mul
-      (Nat.mul_le_mul_right (t^146500) (show h ≤ t by omega)) dim)
+      (Nat.mul_le_mul_right (t^149955) (show h ≤ t by omega)) dim)
     rwa [← pow_succ',← pow_add,← pow_succ'] at k
   exact (Nat.add_le_add first last).trans (power_add tp (by decide) (by decide))
 
-theorem spare_width (big : 600001 ≤ t) (hi : i*t^146500 < t^300000) :
+theorem spare_width (big : 600001 ≤ t) (hi : i*t^149955 < t^300000) :
     7/20000 ≤ (strong big).ρ i ∧ (strong big).τ i ≤ 1/80000 := by
   have tp : 1 ≤ t := by omega
   have np : 1 ≤ t^300000 := one_le_pow₀ tp
@@ -59,23 +59,23 @@ theorem spare_width (big : 600001 ≤ t) (hi : i*t^146500 < t^300000) :
     change 7/20000 ≤ widthAt (t^300000) 4 i
     unfold widthAt
     linarith only [f]
-  have a := cut_small np (huge_ratio big 99575 (by decide))
-    (index_bound (j := t^153500) (by rw [← pow_add]) hi)
+  have a := cut_small np (huge_ratio big 86630 (by decide))
+    (index_bound (j := t^150045) (by rw [← pow_add]) hi)
   refine a.trans ?_
   rw [← one_div]
   exact one_div_le_one_div_of_le (by norm_num)
     (le_mul_of_one_le_right (by norm_num) np')
 
-theorem scalar_width (big : 600001 ≤ t) (hi : i*t^146500 < t^300000)
+theorem scalar_width (big : 600001 ≤ t) (hi : i*t^149955 < t^300000)
     (low : h ≤ 2) : (weak big).ρ 0 + 2*scalarTrack t i h + ((2:ℝ)^18)⁻¹ ≤ (strong big).ρ i := by
-  have b := tower_big big 99500 (by decide)
+  have b := tower_big big 86615 (by decide)
   have a := stepError_hold (le_trans (by norm_num) b) (stage_δ big i).le (stage_limit big i) low
   obtain ⟨x,y⟩ := spare_width big hi
   have w : (weak big).ρ 0 = 3/10000 := by
     change widthAt (t^300000) 3 0 = _
     norm_num [widthAt]
   have e : scalarTrack t i h ≤ 1/80000 := by
-    change stepError ((strong big).δ i) (tower t 99500) h ≤ _
+    change stepError ((strong big).δ i) (tower t 86615) h ≤ _
     linarith only [a.1,a.2,y]
   linarith only [w,x,e]
 

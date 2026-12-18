@@ -1,0 +1,48 @@
+/- Lean proofs for the group growth gap, 18 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.GapWord
+
+/-! Start from the dimension obstruction alone, then carry only a word from one interval to the next. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule TensorProduct
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {P Q : Submodule ℝ E} {J K : E →L[ℝ] E}
+  {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
+  {r s δ ε : ℝ} {L l k t e j m n : ℕ}
+
+set_option exponentiation.threshold 1200000
+
+variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
+  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {a b c D : Finset (Rot E)}
+
+variable {b₀ r₀ z w : ℕ}
+
+theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
+    (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
+    (lo : 10000 < b₀) (hi : b₀ ≤ 45656) (upper : b₀-1 ≤ 65230)
+    (fit : (gapIndex b₀-3)+8 < 32600) (long : 85891 ≤ w)
+    (fee : 537004 ≤ 236979+213850+w) (room : z+t^w ≤ t^86230)
+    (m : W ∈ (relatives s₀ R)^orbitLength t q z)
+    (seed : BiasedWord t (t^86290) J W) (pos : invPower t b₀ ≤ tau (op W)) :
+    ∃ V ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
+      invPower t (b₀-1) ≤ tau (op V) ∧ ShortTail (t^86290) J V := by
+  apply d.gap_word scale p lo hi upper long
+  intro gap
+  have a := gap_index_fits lo hi
+  obtain ⟨j,_,step,f,c,o,price,tr⟩ := d.filtered_window scale p fee a.2.1 a.1 gap room m seed
+  exact d.gap_ascent scale p o step.le lo hi fit gap price (fun V v => pos.trans (tr V v))
+
+end Sketch
+end BGT.Gap.Power.Rotations

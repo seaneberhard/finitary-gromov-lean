@@ -41,10 +41,10 @@ theorem Design.ascend (p : Ready big i h S R J K) (d : Design law Q q t i h S R 
   obtain ⟨g,into,cl⟩ := orbit_round big (Ready.has_one p) (relatives_inv _ _) o hu sub
   have ep := invPower_pos big 80000
   have dim : power t 260000 ≤ dR E := by
-    refine (power_mono big (by decide : 260000 ≤ 278398)).trans ?_
+    refine (power_mono big (by decide : 260000 ≤ 277498)).trans ?_
     unfold power dR; exact_mod_cast p.rank
   have rank : dR Q ≤ power t 170000 := by
-    refine le_trans ?_ (power_mono big (by decide : 120300 ≤ 170000))
+    refine le_trans ?_ (power_mono big (by decide : 119175 ≤ 170000))
     unfold power dR; exact_mod_cast d.rank
   have h' : invPower t 80000 ≤ 1 :=
     (invPower_tiny big (by decide)).trans (by norm_num)

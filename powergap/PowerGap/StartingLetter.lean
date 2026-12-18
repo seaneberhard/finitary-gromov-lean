@@ -45,30 +45,30 @@ theorem starting_letter (p : Ready big i h a R J K) :
 
 set_option exponentiation.threshold 10000000 in
 theorem Design.biased (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    ∃ W ∈ (relatives a R)^(t^9000001*(q+1)), BiasedWord t (t^56800) J W := by
+    ∃ W ∈ (relatives a R)^(t^9320001*(q+1)), BiasedWord t (t^56510) J W := by
   have sqr := d.can_square p
   have one := Ready.has_one p
   rcases starting_letter p with ⟨V,v,b,g⟩|⟨V,v,b,g⟩
   · obtain ⟨Z,z,e⟩ := sqr 2 v
-    have hi : invPower t 22500 ≤ 1-bias J Z :=
+    have hi : invPower t 23300 ≤ 1-bias J Z :=
       (g.trans (le_mul_of_one_le_left ((invPower_pos big _).le.trans g)
         (by norm_num : (1:ℝ) ≤ 1+1/200))).trans (deficit_grows big g b.le e.upper)
     obtain ⟨m,c,T,u,lo,small⟩ := CanSquare.stop big sqr z ⟨last_bias big b.le e.real,hi⟩
     obtain ⟨W,w,y⟩ := CanSquare.finish big sqr (d.can_mix p) u lo small
     have l := length_twice (length_twice c)
-    have lim : 2^(biasSteps t + 2)*(2*2+4*q+4*q) ≤ t^9000001*(q+1) := by
-      rw [pow_add,mul_assoc,show 9000001=9000000+1 by decide,pow_succ t 9000000,mul_assoc]
+    have lim : 2^(biasSteps t + 2)*(2*2+4*q+4*q) ≤ t^9320001*(q+1) := by
+      rw [pow_add,mul_assoc,show 9320001=9320000+1 by decide,pow_succ t 9320000,mul_assoc]
       apply Nat.mul_le_mul (steps_length big)
       exact le_trans (by omega : 2^2*(2*2+4*q+4*q) ≤ 40*(q+1)) (Nat.mul_le_mul_right _ (by omega))
     have a := l.trans lim
     exact ⟨W,pow_subset_pow_right one (by omega) w,y⟩
   obtain ⟨W,w,e⟩ := sqr 1 (by simpa using v : V ∈ (relatives a R)^1)
-  have l : 2*1+4*q ≤ t^9000001*(q+1) :=
+  have l : 2*1+4*q ≤ t^9320001*(q+1) :=
     le_trans (by omega : 2*1+4*q ≤ 4*(q+1)) (Nat.mul_le_mul_right _
       (le_trans (by omega : 4 ≤ t) (Nat.le_self_pow (by decide) _)))
-  have u : invPower t 10823 ≤ bias J V := b.trans (Complex.abs_re_le_norm (ctau J (op V)))
+  have u : invPower t 11273 ≤ bias J V := b.trans (Complex.abs_re_le_norm (ctau J (op V)))
   exact ⟨W,pow_subset_pow_right one l w,
-    (keep_bias big u (by decide : 10823+10823 < 21650) (by decide)).trans e.real,e.tail g⟩
+    (keep_bias big u (by decide : 11273+11273 < 22550) (by decide)).trans e.real,e.tail g⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations

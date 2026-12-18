@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.SymLaw
 
-/-! The same reversible law works for all product tests of degree at most t^56820. -/
+/-! The same reversible law works for all product tests of degree at most t^56530. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -26,10 +26,10 @@ variable [DecidableEq (Rot E)] {s : Finset A} {U : A → Rot E}
 
 structure Design (ν : Law E) (Q : Submodule ℝ E) (q t i h : ℕ) (s : Finset A)
     (U : A → Rot E) (J K : E →L[ℝ] E) [FiniteDimensional ℝ E] : Prop where
-  rank : finrank ℝ Q ≤ t^120300
+  rank : finrank ℝ Q ≤ t^119175
   short : ν.Short (relatives s U) (2*q)
-  length : q ≤ 2^(t^238200)
-  error : q*scalarTrack t i h ≤ (tower t 57800)⁻¹
+  length : q ≤ 2^(t^238260)
+  error : q*scalarTrack t i h ≤ (tower t 56835)⁻¹
   sym : Reversible ν
   moments : MomentLaw ν t Q J K
 
@@ -41,18 +41,18 @@ theorem design [Finite A] (a : Ready big i h s U J K) :
   exact ⟨Q,symLaw ν,q,rk,sym_short (relatives_inv _ _) m,len,e,reversible_sym _,u.sym⟩
 
 theorem Design.right (d : Design law Q q t i h s U J K) (v : Admissible Q J K V)
-    {I : Type} [Fintype I] (ord : Fintype.card I ≤ t^56820)
+    {I : Type} [Fintype I] (ord : Fintype.card I ≤ t^56530)
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1) :
     |law.mean (fun Y => testProd z w Y⁻¹) - law.mean (fun Y => testProd z w (V*Y⁻¹))| ≤
-      (tower t 56900)⁻¹ := by
+      (tower t 56610)⁻¹ := by
   rw [d.sym (testProd z w),d.sym (fun U => testProd z w (V*U))]
   exact d.moments V v ord z w n m
 
 theorem Design.left (d : Design law Q q t i h s U J K)
-    {I : Type} [Fintype I] (ord : Fintype.card I ≤ t^56820)
+    {I : Type} [Fintype I] (ord : Fintype.card I ≤ t^56530)
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1)
     (v : Admissible Q J K V) :
-    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 56900)⁻¹ :=
+    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 56610)⁻¹ :=
   d.moments V v ord z w n m
 
 end Sketch

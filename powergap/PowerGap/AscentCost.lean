@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.ScoreOdds
 
-/-! An integer schedule for a factor of 1.99 per round. At each rounding step the loss in cardinality is squared and multiplied by a fixed power of two. -/
+/-! An integer schedule for a factor of 1.999 per round. At each rounding step the loss in cardinality is squared and multiplied by a fixed power of two. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -34,33 +34,35 @@ theorem charges_room (p : 0 < t) (lc : k+t^4 ≤ t^j) (nsmall : 2^n ≤ t^z)
   rw [charges_id,pow_add]
   exact Nat.mul_le_mul ((Nat.pow_le_pow_right (by decide) lm).trans nsmall) lc
 
-def rounds (t w : ℕ) := 128*(Nat.log 2 (t^w)/127+1)
+def rounds (t w : ℕ) := 800*(Nat.log 2 (t^w)/799+1)
 
+set_option maxRecDepth 5000 in
+set_option maxHeartbeats 800000 in
 theorem rounds_growth (t w : ℕ) :
-    power t w < (199/100:ℝ)^rounds t w := by
-  let b := Nat.log 2 (t^w)/127+1
+    power t w < (1999/1000:ℝ)^rounds t w := by
+  let b := Nat.log 2 (t^w)/799+1
   have a := Nat.lt_pow_succ_log_self (by decide : 1 < 2) (t^w)
-  have g : t^w < 2^(127*b) :=
+  have g : t^w < 2^(799*b) :=
     a.trans_le (Nat.pow_le_pow_right (by decide) (by unfold b; omega))
-  change power t w < (199/100:ℝ)^(128*b)
-  have u : power t w < (2:ℝ)^(127*b) := by unfold power; exact_mod_cast g
+  change power t w < (1999/1000:ℝ)^(800*b)
+  have u : power t w < (2:ℝ)^(799*b) := by unfold power; exact_mod_cast g
   refine u.trans_le ?_
   rw [pow_mul,pow_mul]
   exact pow_le_pow_left₀ (by positivity) (by norm_num) _
 
-theorem rounds_length (big : 600001 ≤ t) (fit : (w+7)*128 ≤ z*127) :
+theorem rounds_length (big : 600001 ≤ t) (fit : (w+42)*800 ≤ z*799) :
     2^rounds t w ≤ t^z := by
-  let b := Nat.log 2 (t^w)/127+1
+  let b := Nat.log 2 (t^w)/799+1
   have p : 0 < t := by omega
-  have a : 2^(127*b) ≤ t^(w+7) := by
+  have a : 2^(799*b) ≤ t^(w+42) := by
     have k := Nat.pow_log_le_self 2 (pow_pos p w).ne'
     unfold b
     rw [mul_add,mul_one,pow_add,pow_add]
     exact Nat.mul_le_mul ((Nat.pow_le_pow_right (by decide) (Nat.mul_div_le _ _)).trans k)
-      ((by decide : 2^127 ≤ 600001^7).trans (Nat.pow_le_pow_left big 7))
-  apply (Nat.pow_le_pow_iff_left (by decide : 127 ≠ 0)).mp
-  change (2^(128*b))^127 ≤ _
-  rw [← pow_mul,show 128*b*127=127*b*128 by omega,pow_mul _ (127*b)]
+      ((by decide : 2^799 ≤ 600001^42).trans (Nat.pow_le_pow_left big 42))
+  apply (Nat.pow_le_pow_iff_left (by decide : 799 ≠ 0)).mp
+  change (2^(800*b))^799 ≤ _
+  rw [← pow_mul,show 800*b*799=799*b*800 by omega,pow_mul _ (799*b)]
   refine (Nat.pow_le_pow_left a _).trans ?_
   rw [← pow_mul,← pow_mul]
   exact Nat.pow_le_pow_right p fit

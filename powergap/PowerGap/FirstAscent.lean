@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.RestartBudget
 
-/-! The first ascent only has to reach the threshold for restarting. It ends well before the odds are large. -/
+/-! A nonterminal ascent only has to reach the threshold for the next trace exponent. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -28,27 +28,29 @@ variable [DecidableEq (Rot E)]
 variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem odds_threshold (big : 600001 ≤ t) {x : ℝ}
-    (gain : ((199/100)^rounds t 34682*invPower t 43300)*(1-x) ≤ x) :
-    invPower t 8619 ≤ x := by
-  have r : invPower t 8618 ≤ (199/100)^rounds t 34682*invPower t 43300 := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_right (rounds_growth t 34682).le
-      (invPower_pos big _).le)
-    rw [invPower,invPower,show power t 43300 = power t 34682*power t 8618 from
-      (power_mul t 34682 8618).symm,mul_inv,← mul_assoc,mul_inv_cancel₀ (power_pos big _).ne',one_mul]
+theorem odds_threshold (big : 600001 ≤ t) {x : ℝ} {w ℓ s : ℕ}
+    (fit : s ≤ w+(ℓ+2))
+    (gain : ((1999/1000)^rounds t w*invPower t s)*(1-x) ≤ x) :
+    invPower t (ℓ+3) ≤ x := by
+  have r : invPower t (ℓ+2) ≤ (1999/1000)^rounds t w*invPower t s := by
+    refine le_trans ?_ (mul_le_mul (rounds_growth t w).le (invPower_mono big fit)
+      (invPower_pos big _).le (by positivity))
+    rw [invPower,invPower,← power_mul t w (ℓ+2),mul_inv,← mul_assoc,mul_inv_cancel₀ (power_pos big _).ne',one_mul]
   by_contra! z
-  have k : x < 1/2 := z.trans_le ((invPower_tiny big (by decide)).trans (by norm_num))
+  have k : x < 1/2 := z.trans_le ((invPower_tiny big (by omega)).trans (by norm_num))
   have a := mul_le_mul_of_nonneg_left (show 1/2 ≤ 1-x by linarith only [k])
-    (invPower_pos big 8618).le
+    (invPower_pos big (ℓ+2)).le
   have b := (mul_le_mul_of_nonneg_right r (show 0 ≤ 1-x by linarith only [k])).trans gain
-  linarith only [a,b,z,invPower_gain big (by decide : 8618 < 8619) (by norm_num : (2:ℝ) ≤ 600001)]
+  linarith only [a,b,z,invPower_gain big (by omega : ℓ+2 < ℓ+3) (by norm_num : (2:ℝ) ≤ 600001)]
 
 theorem first_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (o : LargeOrbit (relatives S R) t q j b c) :
-    HigherStart t J ((relatives S R)^(6*orbitLength t q j)) := by
+    (o : LargeOrbit (relatives S R) t q j b c) {e ℓ : ℕ} (top : e ≤ 22550)
+    (hi : ∀ V ∈ b, invPower t e ≤ tau (op V))
+    (fit : ℓ+8 < 11650) (gain : e+e ≤ 33836+(ℓ+2)) :
+    HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p
-  have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le o.trace
-  rw [sq,invPower_mul,show 21650+21650 = 43300 by decide] at y
+  have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le hi
+  rw [sq,invPower_mul] at y
   have l : invPower t 201 ≤ (invPower t 100)^2/32 := by
     rw [sq,invPower_mul,le_div_iff₀ (by norm_num : (0:ℝ) < 32),mul_comm]
     exact invPower_gain big (by decide) (by norm_num)
@@ -56,14 +58,16 @@ theorem first_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S R J
     ((mul_le_mul_of_nonneg_right
       ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
       (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
-  have a : 4000*invPower t 80000 ≤ invPower t 43300*invPower t 201 := by
+
+  have a : 40000*invPower t 80000 ≤ invPower t (e+e)*invPower t 201 := by
     rw [invPower_mul]
-    exact invPower_gain big (by decide) (by norm_num)
-  have fee : (34682+7)*128 ≤ 35050*127 := by decide
-  obtain ⟨f,r,n,cost,_,gain⟩ := score_path (n := rounds t 34682) p d o y
-    (invPower_gain big (by decide) (by norm_num)) (invPower_pos big 100) le_rfl g o.cost
-    (fun _ e => restart_cost big p.rank e fee) (invPower_pos big _).le l a
-  exact new_start p d o r n cost (orbit_budget big p.rank le_rfl fee) (odds_threshold big gain)
+    exact invPower_gain big (by omega) (by norm_num)
+  have fee : (33836+42)*800 ≤ 33922*799 := by decide
+  obtain ⟨f,r,n,cost,_,z⟩ := score_path (n := rounds t 33836) p d o y
+    (invPower_gain big (by omega) (by norm_num)) (invPower_pos big 100) le_rfl g o.cost
+    (fun _ x => restart_cost big p.rank x fee) (invPower_pos big _).le l a
+  exact new_start fit p d o r n cost (orbit_budget big p.rank le_rfl fee)
+    (odds_threshold big gain z)
 
 end Sketch
 end BGT.Gap.Power.Rotations

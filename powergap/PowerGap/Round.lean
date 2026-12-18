@@ -62,7 +62,7 @@ theorem price_power {a b j k : ℕ} (tp : 0 < t) (jp : 0 < j) (room : a*j ≤ b*
 
 def OneParameter : Prop :=
   ∃ T : ℕ, ∀ t : ℕ, T ≤ t →
-    RotationPacking (2^(t^278400)) (t^300000) (2^(t^578400))
+    RotationPacking (2^(t^277500)) (t^300000) (2^(t^577500))
 
 theorem OneParameter.saving (H : OneParameter) : RotationSaving := by
   obtain ⟨T,pack⟩ := H

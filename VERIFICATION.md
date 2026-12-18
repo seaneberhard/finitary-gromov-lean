@@ -3,28 +3,33 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{9}{116}.
+0<\alpha\le 2+\frac{3}{37}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
 [statement](powergap/PowerGap/Certificate.lean),
 [proof in natural language](paper/growth-gap.pdf) and
 [TeX source](paper/growth-gap.tex) belong to the same snapshot.
-The endpoint and the full range below it use one absolute positive
-coefficient. Its explicit value is given in
+The absolute and relative results reach the same endpoint. The absolute
+theorem uses one coefficient for the
+full range of exponents. Its explicit value is given in
 [ExactPacking](powergap/PowerGap/ExactPacking.lean) and equation (1)
-of the PDF.
+of the PDF. The [relative theorem](powergap/PowerGap/RatioComplete.lean)
+uses a second positive coefficient throughout that same range, chosen in
+[RatioCertified](powergap/PowerGap/RatioCertified.lean). See also the
+[two-radius statements](powergap/PowerGap/RatioBetween.lean).
 
 ## Checks on 18 December 2026
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 5,262 theorems across 576 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 5,863 theorems across 649 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
 The audit covers all theorem declarations in the local PowerGap proof
 modules. The only axioms reported by `certified_upto`,
-`certified_endpoint` and `endpoint_diameter` are `propext`, `Classical.choice`
+`certified_endpoint`, `certified_relative_upto`,
+`certified_relative_endpoint` and `endpoint_diameter` are `propext`, `Classical.choice`
 and `Quot.sound`. The Vtlean build includes existing deprecation and
 linter warnings. The fresh replay applies to PowerGap and its imports.
 It checks the formal proof. The accompanying PDF is a mathematical
@@ -66,9 +71,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-dc4828dc0c261e900738ab4a1afa2f33968bd3f97d7588b5e6985e80d6cb54ac  -
-ee536ed29a3f5019aa18d97cbe4dc985debf3e55a6a188efd0e0132d27e587be  paper/growth-gap.pdf
-5ba606a0aec1758903e6ce48eebb33093803587f4150eb3055dc20397b06cc6d  paper/growth-gap.tex
+15fae85a5c0ec9761899914aab936245fa7c22494745a3943035b98847674319  -
+884f5ccc878ec66142ce4837b3134a28c6e858bad183d986b1bf00f722c7d656  paper/growth-gap.pdf
+240e76a0972648b57c06030b11d97452fde891b00c187449bcb2e4a9c4367776  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -77,6 +82,6 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-[Commit 361db99](https://github.com/seaneberhard/finitary-gromov-lean/commit/361db9996da3575463e432eb1315f3d8dffa09e6) also passed the clean combined checks with `--fresh` on 18 December 2026. Its Git tree is `05cec875873aa7adb46f560ba15260f9853f35b1`. Its exponent and module count apply to that earlier snapshot.
+[Commit 3eab677](https://github.com/seaneberhard/finitary-gromov-lean/commit/3eab67716e058f1f0dce1b4a8335242ef849ef77) also passed the clean combined checks with `--fresh` on 18 December 2026. Its Git tree is `e27806cd176ec480ff6389bf92b9fbabdb0277af`. Its exponent and module count apply to that earlier snapshot.
 
-[Earlier verification records](https://github.com/seaneberhard/finitary-gromov-lean/blob/361db9996da3575463e432eb1315f3d8dffa09e6/VERIFICATION.md) are in the Git history.
+[Earlier verification records](https://github.com/seaneberhard/finitary-gromov-lean/blob/3eab67716e058f1f0dce1b4a8335242ef849ef77/VERIFICATION.md) are in the Git history.

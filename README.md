@@ -1,21 +1,21 @@
 # Growth of finitely generated groups
 
-**Largest exponent certified in this revision**
+**Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{9}{116}=2.077586206896\ldots
+\alpha_{\ast}=2+\frac{3}{37}=2.081081081081\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
-One explicit absolute constant $c>0$ works for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/278400>2+1/13$ in
+The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
+Lean proves $\alpha_{\ast}=1+300000/277500>2+9/116$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
-the formula for $c$ and explains the exponent.
+the explicit absolute coefficient $c$ and explains the exponent.
 
-## Growth
+## Absolute growth
 
 Let $A$ be any finite generating set of $G$. Write $B_A(R)$ for the set of
 elements represented by words of length at most $\lfloor R\rfloor$ in
@@ -38,6 +38,24 @@ $$
 \log\mathrm{diam}(G,A)\le \left(\frac{\log |G|}{c}\right)^{1/\alpha_{\ast}}.
 $$
 
+## Relative growth at the same exponent
+
+For every real $r\ge1$, a second absolute constant $c_{\rm rel}>0$ gives
+
+$$
+\log\frac{|B_A(R)|}{|B_A(r)|}>c_{\rm rel}(\log(R/r))^\alpha .
+$$
+
+| Groups | Real radii |
+| --- | --- |
+| Finitely generated groups that are not virtually nilpotent | $R\ge2r$ |
+| Nonabelian finite simple groups | $2r<R\le\mathrm{diam}(G,A)$ |
+
+In particular the denominator at $r=1$ is the size of the
+symmetrized generating set with the identity included. Both bounds
+are uniform in that size. See the [relative certificate](powergap/PowerGap/RatioCertified.lean)
+and the [two-radius theorems](powergap/PowerGap/RatioBetween.lean).
+
 ## The common short series
 
 In **any** finitely generated group, a single radius $R\ge1$ satisfying
@@ -48,15 +66,29 @@ least one of the following conditions.
 - $K/H$ is finite and every coset meets $B_A(R^{1/10})$.
 - $K/H$ is cyclic and some generator has a lift in $K\cap B_A(R^{1/10})$.
 
+The [relative criterion](powergap/PowerGap/RatioComplete.lean) uses
+
+$$
+M_R=\log\frac{|B_A(R)|}{|B_A(1)|}\le c_{\rm rel}(\log R)^\alpha ,\qquad R\ge2 .
+$$
+
+It gives the same series with witness radius $\max(2,R^{1/10})$
+and proves virtual nilpotence. A single set of at most $2M_R/\log R$
+elements generates a finite-index subgroup after raising its elements
+to any fixed positive integer power. For $R\ge1024$, if all elements of
+$B_A(R^{1/10})$ have order at most $R^{1/16}$, that ball covers the group.
+
+## Proof method
+
 The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The proof now counts conjugates twice, in disjoint ranges of word
-lengths. A [weighted estimate](powergap/PowerGap/WeightedFrame.lean)
-at the end of the first count gives a word with a larger trace.
-[TwoAscents](powergap/PowerGap/TwoAscents.lean) starts the second count
-with this word. Each count pays separately for its covering set.
+The proof uses [induction on the trace exponent](powergap/PowerGap/TwoAscents.lean).
+Each count of conjugates either contradicts a variance bound or
+produces a new word with a stronger trace estimate. Only that word
+passes to the next count. The proof reserves disjoint ranges of word
+lengths and pays separately for each covering set.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).
@@ -88,6 +120,11 @@ open BGT.Gap.Power
 #check certified_upto
 #check certified_endpoint
 #check endpoint_diameter
+#check certified_relative_upto
+#check certified_relative_endpoint
+#check Ratio.RelativeCertificate.growth_between
+#check Ratio.RelativeCertificate.simple_between
+#print axioms certified_relative_upto
 #print axioms certified_upto
 #print axioms endpoint_diameter
 ```

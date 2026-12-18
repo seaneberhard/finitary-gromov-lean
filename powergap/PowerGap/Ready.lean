@@ -56,19 +56,19 @@ def scalarWidth (t i h q : ℕ) : ℝ :=
 
 structure Ready [DecidableEq (Rot E)] (big : 600001 ≤ t) (i h : ℕ) (s : Finset I)
     (B : I → Rot E) (J K : E →L[ℝ] E) : Prop where
-  index : i*t^120300 < t^300000
+  index : i*t^119175 < t^300000
   stage : h ≤ 2
   dim : finrank ℝ E ≤ t^300000
-  rank : t^278398 ≤ finrank ℝ E
-  size : 2^(t^556799) ≤ price s B ((weak big).ρ 0)
-  bits : 2^(finrank ℝ E*t^278399) ≤ price s B ((weak big).ρ 0)
+  rank : t^277498 ≤ finrank ℝ E
+  size : 2^(t^554999) ≤ price s B ((weak big).ρ 0)
+  bits : 2^(finrank ℝ E*t^277499) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K
-  cells : ScalarCells s B J K (t^120300) (t^397500)
-    ((strong big).τ i-4*scalarTrack t i h) (scalarTrack t i h*tower t 58350) (tower t 4)⁻¹
+  cells : ScalarCells s B J K (t^119175) (t^396625)
+    ((strong big).τ i-4*scalarTrack t i h) (scalarTrack t i h*tower t 57210) (tower t 4)⁻¹
   cap : ∀ q : ℕ, 2*q ≤ 2^(t^260000) →
-    Cap s B q (2^(t^578404)) (scalarWidth t i h q)
+    Cap s B q (2^(t^577504)) (scalarWidth t i h q)
 
 def ReadyBlock (t : ℕ) : Prop :=
   ∃ (big : 600001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)

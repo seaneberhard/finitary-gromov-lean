@@ -23,34 +23,34 @@ theorem track_positive (big : 600001 ≤ t) (i h : ℕ) : 0 < scalarTrack t i h 
   (stage_δ big i).trans_le (track_base big i h)
 
 theorem track_box (big : 600001 ≤ t) (i h : ℕ) :
-    2+scalarTrack t i h ≤ tower t 238200*scalarTrack t i h := by
+    2+scalarTrack t i h ≤ tower t 238260*scalarTrack t i h := by
   have p := track_positive big i h
-  have v : 2*t^179700+2 ≤ t^179701 := by
-    have w : 1 ≤ t^179700 := one_le_pow₀ (by omega)
+  have v : 2*t^180825+2 ≤ t^180826 := by
+    have w : 1 ≤ t^180825 := one_le_pow₀ (by omega)
     rw [pow_succ']
     nlinarith
-  have e := tensor_power (a := 58410) (c := 238200) big v (by decide)
-  have k : 3 ≤ tower t 238200*scalarTrack t i h := by
+  have e := tensor_power (a := 57285) (c := 238260) big v (by decide)
+  have k : 3 ≤ tower t 238260*scalarTrack t i h := by
     refine le_trans ?_ (mul_le_mul e (track_base big i h) (stage_δ big i).le (tower_pos _ _).le)
-    change 3 ≤ (tower t 58410)^(2*t^179700+2) * gap _ (tower t 58410) i
+    change 3 ≤ (tower t 57285)^(2*t^180825+2) * gap _ (tower t 57285) i
     unfold gap
     rw [mul_div_cancel₀ _ (pow_ne_zero _ (tower_pos _ _).ne')]
     exact le_mul_of_one_le_right (by norm_num) (one_le_pow₀ (tower_one _ _))
-  have w := mul_le_mul_of_nonneg_right (tower_big big 238200 (by decide)) p.le
+  have w := mul_le_mul_of_nonneg_right (tower_big big 238260 (by decide)) p.le
   linarith only [k,w]
 
 theorem design_fee (big : 600001 ≤ t) (dim : n ≤ t^300000) :
-    2*(↑(t^238200*n^2+0+1:ℕ):ℝ) * tower t 57800 ≤ tower t 58050 := by
-  let B := tower t 57800
+    2*(↑(t^238260*n^2+0+1:ℕ):ℝ) * tower t 56835 ≤ tower t 56910 := by
+  let B := tower t 56835
   have p : 1 ≤ B := tower_one _ _
   have g : 4 ≤ B := le_trans (by norm_num) (tower_big big _ (by decide))
-  have l : (↑(t^238200:ℕ):ℝ) ≤ B :=
-    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 238200 ≤ 300000)) _ (by decide)
+  have l : (↑(t^238260:ℕ):ℝ) ≤ B :=
+    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 238260 ≤ 300000)) _ (by decide)
   have n' : (n:ℝ) ≤ B := strong_dim big dim _ (by decide)
   rw [add_zero,Nat.cast_add,Nat.cast_one,Nat.cast_mul,Nat.cast_pow n]
   have k := (mul_le_mul l (pow_le_pow_left₀ (by positivity) n' 2)
     (by positivity) (zero_le_one.trans p)).trans_eq (pow_succ' _ 2).symm
-  change (↑(t^238200:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
+  change (↑(t^238260:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
   calc
     _ ≤ B^4*B := by
       apply mul_le_mul_of_nonneg_right _ (tower_pos _ _).le
@@ -60,32 +60,32 @@ theorem design_fee (big : 600001 ≤ t) (dim : n ≤ t^300000) :
     _ = B^5 := (pow_succ _ _).symm
     _ ≤ _ := tower_raise big (by decide) (by omega)
 
-theorem design_precision (big : 600001 ≤ t) (dim : n ≤ t^300000) (ord : q ≤ t^56820)
+theorem design_precision (big : 600001 ≤ t) (dim : n ≤ t^300000) (ord : q ≤ t^56530)
     (i h : ℕ) :
-    (n:ℝ)^q * (q*scalarTrack t i h) ≤ scalarTrack t i h * tower t 58050 := by
+    (n:ℝ)^q * (q*scalarTrack t i h) ≤ scalarTrack t i h * tower t 56910 := by
   have e := array_size big dim ord
-  have v : (q:ℝ) ≤ tower t 56830 :=
+  have v : (q:ℝ) ≤ tower t 56540 :=
     (Nat.cast_le.mpr ord).trans (polynomial_le_tower big (by decide) _ (by decide))
   rw [mul_comm _ (scalarTrack t i h),mul_left_comm]
   apply mul_le_mul_of_nonneg_left _ (track_positive big _ _).le
   exact (mul_le_mul e v (by positivity) (tower_pos _ _).le).trans
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
-theorem design_small (big : 600001 ≤ t) (hi : i*t^120300 < t^300000) (st : h ≤ 2) :
-    scalarTrack t i h*tower t 58050 ≤ 1 := by
-  refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 58050 ≤ 58290))
+theorem design_small (big : 600001 ≤ t) (hi : i*t^119175 < t^300000) (st : h ≤ 2) :
+    scalarTrack t i h*tower t 56910 ≤ 1 := by
+  refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 56910 ≤ 57060))
     (track_positive big i h).le).trans ((test_small big hi st).trans ?_)
   exact inv_le_one_of_one_le₀ (tower_one _ _)
 
 theorem design_move (big : 600001 ≤ t) (i h : ℕ) (sm : ε ≤ 1)
-    (e : ε = scalarTrack t i h*tower t 58050) {δ : ℝ} (d : δ ≤ ε) :
-    2*ε+(1+ε)*δ+2*ε ≤ scalarTrack t i h*tower t 58250 := by
+    (e : ε = scalarTrack t i h*tower t 56910) {δ : ℝ} (d : δ ≤ ε) :
+    2*ε+(1+ε)*δ+2*ε ≤ scalarTrack t i h*tower t 56985 := by
   have p := track_positive big i h
   have ep : 0 ≤ ε := (mul_nonneg p.le (tower_pos _ _).le).trans e.ge
-  have v : 6*ε ≤ scalarTrack t i h*tower t 58250 := by
+  have v : 6*ε ≤ scalarTrack t i h*tower t 56985 := by
     rw [e,mul_left_comm]
     refine mul_le_mul_of_nonneg_left ?_ p.le
-    have b : 6 ≤ tower t 58050 := le_trans (by norm_num) (tower_big big _ (by decide))
+    have b : 6 ≤ tower t 56910 := le_trans (by norm_num) (tower_big big _ (by decide))
     exact (mul_le_mul_of_nonneg_right b (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
   linarith only [v,mul_le_mul_of_nonneg_left d (show 0 ≤ 1+ε by linarith),
@@ -101,21 +101,21 @@ theorem integral_step (p : 0 < ε) (sm : ε ≤ 1) :
   exact ⟨k,by linarith⟩
 
 theorem design_length (big : 600001 ≤ t) (dim : n ≤ t^300000) (i h : ℕ)
-    (step : (q:ℝ)*(scalarTrack t i h*tower t 58050) ≤ 2) :
-    let L := t^238200*n^2+0+1
-    (↑(q*L:ℕ):ℝ)*scalarTrack t i h ≤ (tower t 57800)⁻¹ ∧ q*L ≤ 2^(t^238200) := by
+    (step : (q:ℝ)*(scalarTrack t i h*tower t 56910) ≤ 2) :
+    let L := t^238260*n^2+0+1
+    (↑(q*L:ℕ):ℝ)*scalarTrack t i h ≤ (tower t 56835)⁻¹ ∧ q*L ≤ 2^(t^238260) := by
   intro L
   have p := track_positive big i h
-  have width : (↑(q*L:ℕ):ℝ)*scalarTrack t i h ≤ (tower t 57800)⁻¹ := by
+  have width : (↑(q*L:ℕ):ℝ)*scalarTrack t i h ≤ (tower t 56835)⁻¹ := by
     rw [← one_div,le_div_iff₀ (tower_pos _ _)]
-    apply le_of_mul_le_mul_right _ (tower_pos t 58050)
+    apply le_of_mul_le_mul_right _ (tower_pos t 56910)
     calc
-      _ = (q*(scalarTrack t i h*tower t 58050))*(L*tower t 57800) := by rw [Nat.cast_mul]; ring
-      _ ≤ 2*(L*tower t 57800) :=
+      _ = (q*(scalarTrack t i h*tower t 56910))*(L*tower t 56835) := by rw [Nat.cast_mul]; ring
+      _ ≤ 2*(L*tower t 56835) :=
         mul_le_mul_of_nonneg_right step (mul_nonneg (by positivity) (tower_pos _ _).le)
       _ ≤ _ := by rw [← mul_assoc,one_mul]; exact design_fee big dim
   refine ⟨width,?_⟩
-  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 238200 := by
+  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 238260 := by
     apply le_of_mul_le_mul_right _ p
     exact width.trans ((inv_le_one_of_one_le₀ (tower_one _ _)).trans
       ((by linarith : 1 ≤ 2+scalarTrack t i h).trans (track_box big i h)))

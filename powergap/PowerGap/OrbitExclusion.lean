@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.TwoAscents
 
-/-! Use two separated intervals of word lengths. Each is long enough to pay for its own net entirely from the covering hypothesis. -/
+/-! Use successive disjoint intervals of word lengths. Each is long enough to pay for its own net entirely from the covering hypothesis. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -30,7 +30,7 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 56739) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 56449) (by decide) (by decide) (by decide)
 
 theorem rotation_from_orbits : RotationSaving :=
   from_design (Eventually.of_forall no_design)

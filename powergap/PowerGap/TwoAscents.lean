@@ -6,7 +6,7 @@ public import PowerGap.HigherWord
 public import PowerGap.RestartLength
 public import PowerGap.SecondAscent
 
-/-! Only the new short word passes from the first interval to the second. Both orbit counts use the same coarse packing principle with independently chosen resolutions. -/
+/-! Pass one word to the next interval, with a strictly better trace bound. Finish by induction on its trace exponent. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -31,22 +31,42 @@ variable [DecidableEq (Rot E)]
 variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
+theorem successive_ascents (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+    {w : ℕ} (lo : 4 ≤ w) (fee : 577504 ≤ 277498+243557+w)
+    (e : ℕ) (top : e ≤ 22550) (z : ℕ) (room : z+(2*e+1)*t^w ≤ t^56450)
+    {W : Rot E} (mem : W ∈ (relatives S R)^orbitLength t q z)
+    (bias : invPower t e ≤ tau (op W)) (tail : ShortTail (t^56510) J W) : False := by
+  induction e generalizing W z with
+  | zero =>
+    have start : BiasedWord t (t^56510) J W :=
+      ⟨(invPower_mono big top).trans bias,tail⟩
+    obtain ⟨j,_,_,b,c,o,h⟩ := d.in_window p fee (by simpa using room) mem start
+    exact exclude_orbit p d o (fun _ v => bias.trans (h _ v)) (by decide)
+  | succ e ih =>
+    have start : BiasedWord t (t^56510) J W :=
+      ⟨(invPower_mono big top).trans bias,tail⟩
+    have room' : (z+2*t^w)+(2*e+1)*t^w ≤ t^56450 := by
+      rw [show 2*(e+1)+1 = 2+(2*e+1) by omega,add_mul,← add_assoc] at room
+      exact room
+    have spare : z+t^w ≤ t^56450 := by omega
+    obtain ⟨j,_,early,b,c,o,h⟩ := d.in_window p fee spare mem start
+    have tr (X : Rot E) (m : X ∈ b) := bias.trans (h X m)
+    by_cases last : (e+1)+(e+1)+201 ≤ 33836
+    · exact exclude_orbit p d o tr last
+    let ℓ := (e+1)+(e+1)-(33836+2)
+    have enough : ℓ+8 < 11650 := by unfold ℓ; omega
+    have better : ℓ+4+(ℓ+4) < e := by unfold ℓ; omega
+    have good := first_ascent p d o top tr enough (by unfold ℓ; omega)
+    obtain ⟨V,v,m,k⟩ := d.higher_word (by omega : 3000 < e) (by omega) better p good
+    have a := pow_subset_pow_right (Ready.has_one p) (restart_length big q lo early) v
+    exact ih (by omega) (z+2*t^w) room' a m k
+
 theorem two_ascents (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {w : ℕ} (lo : 4 ≤ w) (hi : w < 56740) (fee : 578404 ≤ 278398+243267+w) : False := by
-  obtain ⟨W,m,e⟩ := d.biased p
-  have r : W ∈ (relatives S R)^orbitLength t q 0 :=
+    {w : ℕ} (lo : 4 ≤ w) (hi : w < 56450) (fee : 577504 ≤ 277498+243557+w) : False := by
+  obtain ⟨W,m,bias,tail⟩ := d.biased p
+  have h : W ∈ (relatives S R)^orbitLength t q 0 :=
     pow_subset_pow_right (Ready.has_one p) (orbit_poly big q 0 _ (by decide)) m
-  have l := windows_fit big hi
-  have a : 0+t^w ≤ t^56740 := by omega
-  obtain ⟨j,_,early,b,c,o,_⟩ := d.in_window p fee a r e
-  rw [zero_add] at early
-  have start := first_ascent p d o
-  obtain ⟨V,v,high,tail⟩ := d.higher_word p start
-  have good : BiasedWord t (t^56800) J V :=
-    ⟨(invPower_mono big (by decide)).trans high,tail⟩
-  have z := pow_subset_pow_right (Ready.has_one p) (restart_length big q lo early) v
-  obtain ⟨k,_,_,u,y,g,tr⟩ := d.in_window p fee l z good
-  exact exclude_orbit p d g (fun _ e => high.trans (tr _ e))
+  exact successive_ascents p d lo fee 22550 le_rfl 0 (windows_fit big hi) h bias tail
 
 end Sketch
 end BGT.Gap.Power.Rotations

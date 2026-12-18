@@ -28,18 +28,18 @@ variable [DecidableEq (Rot E)]
 variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem new_start (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 11650) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^278388)
-    (hi : invPower t 8619 ≤ meanScore a) :
-    HigherStart t J ((relatives S R)^(6*orbitLength t q j)) := by
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^277488)
+    (hi : invPower t (ℓ+3) ≤ meanScore a) :
+    HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p
   by_contra bad
   have mem (U : Rot E) (u : U ∈ a) (V : Rot E) (v : V ∈ a) :
       U⁻¹*V ∈ (relatives S R)^(6*orbitLength t q j) := by
     rw [show 6*orbitLength t q j=3*orbitLength t q j+3*orbitLength t q j by omega,pow_add]
     exact mul_mem_mul (word_inv (relatives_inv _ _) (o.words (sub u))) (o.words (sub v))
-  obtain ⟨f,sf,fn,large,diam⟩ := concentrated_rows big p.rank p.units ne hi
+  obtain ⟨f,sf,fn,large,diam⟩ := concentrated_rows fit big p.rank p.units ne hi
     (one_mem_pow (Ready.has_one p)) mem (fun _ v => word_central p.left v) bad
   obtain ⟨s,ss,ap,more⟩ := Sampling.coarse_letters p d j
   have gap : 4*resolution t (j+1) ≤ invPower t 100 :=

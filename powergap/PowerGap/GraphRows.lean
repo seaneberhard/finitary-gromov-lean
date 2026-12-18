@@ -30,20 +30,20 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
-theorem anchored_phase (big : 600001 ≤ t) (rank : t^278398 ≤ finrank ℝ E)
+theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 11650) (big : 600001 ≤ t) (rank : t^277498 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
-    (hi : invPower t 8619 ≤ meanScore a) (one : 1 ∈ L)
-    (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L) (bad : ¬ HigherStart t J L) :
+    (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
+    (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L) (bad : ¬ HigherStart t ℓ J L) :
     ∃ X ∈ a, ∃ u ⊆ a, u.Nonempty ∧ a.card ≤ rowLoss (finrank ℝ E)^3*u.card ∧
       (∀ Y ∈ u, meanScore a/2 ≤ ⟪point Y,frame (rotMean a)⟫) ∧
-      (∀ Y ∈ u, PhaseClose J (X⁻¹*Y) (invPower t 11250)) ∧
+      (∀ Y ∈ u, PhaseClose J (X⁻¹*Y) (invPower t 11650)) ∧
       ∀ Y ∈ u, ∀ Z ∈ u, ‖rotTrace J ((X⁻¹*Z)*(X⁻¹*Z)) -
-        rotTrace J ((X⁻¹*Y)*(X⁻¹*Y))‖ ≤ invPower t 11250 := by
-  have low : invPower t 8620 ≤ meanScore a/8 := by
+        rotTrace J ((X⁻¹*Y)*(X⁻¹*Y))‖ ≤ invPower t 11650 := by
+  have low : invPower t (ℓ+4) ≤ meanScore a/8 := by
     rw [le_div_iff₀ (by norm_num : (0:ℝ) < 8),mul_comm]
-    exact (invPower_gain big (by decide) (by norm_num)).trans hi
+    exact (invPower_gain big (by omega) (by norm_num)).trans hi
   obtain ⟨X,hX,w,sub,n,c,e⟩ := projection_row ne (rowLoss_pos (finrank ℝ E))
-    (fun Y _ => point_unit Y) (mean_id a) ((row_small big rank).trans low)
+    (fun Y _ => point_unit Y) (mean_id a) ((row_small big rank).trans ((invPower_mono big (by omega)).trans low))
   let B := fun Y => rotTrace J ((X⁻¹*Y)*(X⁻¹*Y))
   obtain ⟨u,us,m,d,j⟩ := phase_cell big rank n B (fun _ _ => rotTrace_bound p _)
   refine ⟨X,hX,u,us.trans sub,m,?_,fun _ v => (e _ (us v)).1,?_,?_⟩
@@ -54,7 +54,7 @@ theorem anchored_phase (big : 600001 ≤ t) (rank : t^278398 ≤ finrank ℝ E)
   · intro Y hy
     have v := (e Y (us hy)).2
     rw [point,point,frame_pair] at v
-    exact phase_bad (b := 8620) big p one bad (mem _ hX _ (sub (us hy)))
+    exact phase_bad (b := (ℓ+4)) big p one bad (mem _ hX _ (sub (us hy)))
       (low.trans (v.trans (le_abs_self _)))
   intro Y hy Z hz
   exact (j Z hz Y hy).trans ((inv_le_inv₀ (tower_pos _ _) (power_pos big _)).mpr

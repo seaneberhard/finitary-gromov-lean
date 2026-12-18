@@ -34,9 +34,9 @@ variable [Nontrivial E]
 
 theorem loop_unweighted (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ t^56820) :
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ t^56530) :
     |law.mean (fun U => fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E * (tower t 56860)⁻¹ := by
+      8*dR E * (tower t 56570)⁻¹ := by
   apply expect_double b law (fun i j U =>
     localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))
   intro i j
@@ -54,7 +54,7 @@ theorem first_cost {d r δ : ℝ} (hd : 0 < d) (hδ : δ ≤ d⁻¹*d⁻¹) (k :
 
 theorem trace_residual_mean (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ t^56820) :
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ t^56530) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k)| ≤
       64*(k+1:ℝ)*(dR Q+1)*(dR E)⁻¹ := by
   obtain ⟨P,h⟩ := shield Q (units4 J K)

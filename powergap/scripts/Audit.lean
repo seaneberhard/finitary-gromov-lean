@@ -578,6 +578,79 @@ import all PowerGap.FirstAscent
 import all PowerGap.RestartLength
 import all PowerGap.SecondAscent
 import all PowerGap.TwoAscents
+import all PowerGap.RatioMinimal
+import all PowerGap.RatioRestart
+import all PowerGap.RatioModel
+import all PowerGap.RatioScales
+import all PowerGap.RatioSplit
+import all PowerGap.RatioBridge
+import all PowerGap.RatioSeries
+import all PowerGap.RatioRank
+import all PowerGap.RatioOverlap
+import all PowerGap.RatioMotion
+import all PowerGap.RatioPairs
+import all PowerGap.RatioWave
+import all PowerGap.RatioRamp
+import all PowerGap.RatioAverage
+import all PowerGap.RatioSource
+import all PowerGap.RatioTests
+import all PowerGap.RatioCharges
+import all PowerGap.RatioRead
+import all PowerGap.RatioSignals
+import all PowerGap.RatioShift
+import all PowerGap.RatioPeak
+import all PowerGap.RatioBulk
+import all PowerGap.RatioTrace
+import all PowerGap.RatioResidual
+import all PowerGap.RatioRetain
+import all PowerGap.RatioCut
+import all PowerGap.RatioNormal
+import all PowerGap.RatioTower
+import all PowerGap.RatioFrame
+import all PowerGap.RatioAngles
+import all PowerGap.RatioSeparated
+import all PowerGap.RatioCell
+import all PowerGap.RatioCoordinates
+import all PowerGap.RatioNets
+import all PowerGap.RatioPad
+import all PowerGap.RatioKernel
+import all PowerGap.RatioQuotient
+import all PowerGap.RatioThrough
+import all PowerGap.RatioAlternative
+import all PowerGap.RatioParameters
+import all PowerGap.RatioCharge
+import all PowerGap.RatioPolynomial
+import all PowerGap.RatioTraceCost
+import all PowerGap.RatioRadius
+import all PowerGap.RatioDepth
+import all PowerGap.RatioRestartCost
+import all PowerGap.RatioTime
+import all PowerGap.RatioScoreCost
+import all PowerGap.RatioWindow
+import all PowerGap.RatioEstimate
+import all PowerGap.RatioGeometric
+import all PowerGap.RatioExact
+import all PowerGap.RatioSquare
+import all PowerGap.RatioRankBound
+import all PowerGap.RatioRadii
+import all PowerGap.RatioTrim
+import all PowerGap.RatioUniform
+import all PowerGap.RatioUniverse
+import all PowerGap.RatioCertificate
+import all PowerGap.RatioCertified
+import all PowerGap.RatioCosets
+import all PowerGap.RatioCover
+import all PowerGap.RatioDiameter
+import all PowerGap.RatioBallReturn
+import all PowerGap.RatioOrderRoom
+import all PowerGap.RatioOrderScale
+import all PowerGap.RatioOrderInduction
+import all PowerGap.RatioOrderRange
+import all PowerGap.RatioOrderLarge
+import all PowerGap.RatioOrderUniform
+import all PowerGap.RatioComplete
+import all PowerGap.RatioRemark
+import all PowerGap.RatioBetween
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -2792,6 +2865,44 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.length_mono
 #check BGT.Gap.Power.Rotations.Sketch.Design.in_window
 #print axioms BGT.Gap.Power.Rotations.Sketch.Design.in_window
+#check BGT.Gap.Power.Rotations.Sketch.successive_ascents
+#print axioms BGT.Gap.Power.Rotations.Sketch.successive_ascents
+#check BGT.Gap.Power.certified_relative_endpoint
+#print axioms BGT.Gap.Power.certified_relative_endpoint
+#check BGT.Gap.Power.certified_relative_upto
+#print axioms BGT.Gap.Power.certified_relative_upto
+#check BGT.Gap.Power.Ratio.relative_series
+#print axioms BGT.Gap.Power.Ratio.relative_series
+#check BGT.Gap.Power.Ratio.relative_of_rotation
+#print axioms BGT.Gap.Power.Ratio.relative_of_rotation
+#check BGT.Gap.Power.Ratio.Result.short
+#print axioms BGT.Gap.Power.Ratio.Result.short
+#check BGT.Gap.Power.Ratio.RelativeCertificate.growth
+#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.growth
+#check BGT.Gap.Power.Ratio.RelativeCertificate.simple
+#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.simple
+#check BGT.Gap.Power.Ratio.RelativeCertificate.growth_between
+#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.growth_between
+#check BGT.Gap.Power.Ratio.RelativeCertificate.simple_between
+#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.simple_between
+#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter
+#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter
+#check BGT.Gap.Power.Ratio.CompleteCertificate.local_orders
+#print axioms BGT.Gap.Power.Ratio.CompleteCertificate.local_orders
+#check BGT.Gap.Power.Ratio.relative_diameter
+#print axioms BGT.Gap.Power.Ratio.relative_diameter
+#check BGT.Gap.Power.Ratio.order_cover
+#print axioms BGT.Gap.Power.Ratio.order_cover
+#check BGT.Gap.Power.Ratio.large_rank
+#print axioms BGT.Gap.Power.Ratio.large_rank
+#check BGT.Gap.Power.Ratio.split
+#print axioms BGT.Gap.Power.Ratio.split
+#check BGT.Gap.Power.Ratio.Parameters.ball_return
+#print axioms BGT.Gap.Power.Ratio.Parameters.ball_return
+#check BGT.Gap.Power.Ratio.Complete.certificate
+#print axioms BGT.Gap.Power.Ratio.Complete.certificate
+#check BGT.Gap.Power.Ratio.coefficient_spec
+#print axioms BGT.Gap.Power.Ratio.coefficient_spec
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -2816,5 +2927,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 1106 then throwError "Only {checked} theorems were audited"
+  if checked < 1125 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

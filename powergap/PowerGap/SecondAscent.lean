@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.RestartBudget
 
-/-! The second ascent starts with the improved trace. Its last step contradicts the variance bound on the second net. -/
+/-! The terminal ascent forces a contradiction with the variance estimate. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -29,11 +29,11 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (o : LargeOrbit (relatives S R) t q j b c)
-    (hi : ∀ V ∈ b, invPower t 17244 ≤ tau (op V)) : False := by
+    (o : LargeOrbit (relatives S R) t q j b c) {e : ℕ}
+    (hi : ∀ V ∈ b, invPower t e ≤ tau (op V)) (small : e+e+201 ≤ 33836) : False := by
   let := Ready.nontrivial p
   have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le hi
-  rw [sq,invPower_mul,show 17244+17244 = 34488 by decide] at y
+  rw [sq,invPower_mul] at y
   have l : invPower t 201 ≤ (invPower t 100)^2/32 := by
     rw [sq,invPower_mul,le_div_iff₀ (by norm_num : (0:ℝ) < 32),mul_comm]
     exact invPower_gain big (by decide) (by norm_num)
@@ -41,15 +41,17 @@ theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R 
     ((mul_le_mul_of_nonneg_right
       ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
       (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
-  have a : 4000*invPower t 80000 ≤ invPower t 34488*invPower t 201 := by
+
+  have a : 40000*invPower t 80000 ≤ invPower t (e+e)*invPower t 201 := by
     rw [invPower_mul]
-    exact invPower_gain big (by decide) (by norm_num)
-  have f := score_limit p d o y (invPower_gain big (by decide) (by norm_num))
-    (invPower_pos big 100) le_rfl g o.cost (fun _ e => restart_cost big p.rank e (by decide : (34689+7)*128 ≤ 35050*127))
+    exact invPower_gain big (by omega) (by norm_num)
+  have fee : (e+e+201+42)*800 ≤ 33922*799 :=
+    (Nat.mul_le_mul_right 800 (Nat.add_le_add small (le_refl 42))).trans (by decide)
+  have f := score_limit (n := rounds t (e+e+201)) p d o y (invPower_gain big (by omega) (by norm_num))
+    (invPower_pos big 100) le_rfl g o.cost (fun _ z => restart_cost big p.rank z fee)
     (invPower_pos big _).le l a
-  rw [invPower_mul,show 34488+201=34689 by decide,invPower,← div_eq_mul_inv,
-    div_le_iff₀ (power_pos big _),one_mul] at f
-  exact (rounds_growth t 34689).not_ge f
+  rw [invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),one_mul] at f
+  exact (rounds_growth t (e+e+201)).not_ge f
 
 end Sketch
 end BGT.Gap.Power.Rotations

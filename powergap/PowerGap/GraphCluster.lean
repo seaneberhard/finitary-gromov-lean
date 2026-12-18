@@ -30,31 +30,32 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
 set_option maxHeartbeats 650000 in
-theorem concentrated_rows (big : 600001 ≤ t) (rank : t^278398 ≤ finrank ℝ E)
+theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 11650) (big : 600001 ≤ t) (rank : t^277498 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
-    (hi : invPower t 8619 ≤ meanScore a) (one : 1 ∈ L)
+    (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L)
-    (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t J L) :
+    (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t ℓ J L) :
     ∃ f ⊆ a, f.Nonempty ∧ a.card ≤ 2^(20*finrank ℝ E)*f.card ∧
       ∀ Y ∈ f, ∀ Z ∈ f, separation Y Z ≤ invPower t 100/2 := by
-  obtain ⟨X,x,u,sub,n,c,dir,ph,h⟩ := anchored_phase big rank p ne hi one mem bad
+  obtain ⟨X,x,u,sub,n,c,dir,ph,h⟩ := anchored_phase fit big rank p ne hi one mem bad
   let A := fun Y => X⁻¹*Y
-  have cheap := row_afford big rank (blade_dim (E := E))
-  have small := invPower_gain big (by decide : 8619 < 8620) (by norm_num : (8:ℝ) ≤ 600001)
-  have margin : invPower t 8620+2*(rowLoss (finrank ℝ E):ℝ)⁻¹*finrank ℝ (Blade E) ≤
+  have cheap := (row_afford big rank (blade_dim (E := E))).trans
+    (invPower_mono big (by omega : ℓ+4 ≤ 12000))
+  have small := invPower_gain big (by omega : (ℓ+3) < (ℓ+4)) (by norm_num : (8:ℝ) ≤ 600001)
+  have margin : invPower t (ℓ+4)+2*(rowLoss (finrank ℝ E):ℝ)⁻¹*finrank ℝ (Blade E) ≤
       ‖frame (rotMean a)‖^2/4 := by
     change _ ≤ meanScore a/4
     linarith only [small.trans hi,cheap]
-  obtain ⟨Y,y,w,us,m,e,z⟩ := kernel_rows n (rowLoss_pos _) (invPower_pos big 8620).le
+  obtain ⟨Y,y,w,us,m,e,z⟩ := kernel_rows n (rowLoss_pos _) (invPower_pos big (ℓ+4)).le
     point (fun U => blade (A U)) dir (fun _ _ => point_unit _) (fun _ _ => blade_unit _) margin
   have high (Z : Rot E) (hz : Z ∈ w) :
-      1-bias J (Y⁻¹*Z) ≤ invPower t 22500 := by
+      1-bias J (Y⁻¹*Z) ≤ invPower t 23300 := by
     have eq : (A Y)⁻¹*A Z = Y⁻¹*Z := by unfold A; group
     obtain ⟨low,det⟩ := z Z hz
     rw [point,point,frame_pair,← eq] at low
     rw [← eq]
     have m' : (A Y)⁻¹*A Z ∈ L := by rw [eq]; exact mem _ (sub y) _ (sub (us hz))
-    exact phase_filter (z := 0) (l := 8616) (by decide) big p one bad (ctr _ (mem _ x _ (sub y)))
+    exact phase_filter (z := 0) (l := ℓ) (by omega) big p one bad (ctr _ (mem _ x _ (sub y)))
       (ctr _ (mem _ x _ (sub (us hz)))) (ph _ y) (ph _ (us hz)) (h _ y _ (us hz))
       m' (low.trans (le_abs_self _)) ((row_detect big finrank_pos).trans_le det)
   obtain ⟨f,fw,good,bound,gap⟩ := scalar_part big rank p m high

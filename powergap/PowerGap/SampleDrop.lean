@@ -45,11 +45,11 @@ theorem defect_symm (u : I → Table M A) (v : (I → A) → E) :
   rw [inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,q]
 
 theorem discarded (big : 600001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
-    (small : ‖vec D‖^2 ≤ power t 287030) :
-    ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^287050 ∧ ‖D*Pᗮ.starProjection‖ ≤ 1/100000 := by
+    (small : ‖vec D‖^2 ≤ power t 286230) :
+    ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^286250 ∧ ‖D*Pᗮ.starProjection‖ ≤ 1/100000 := by
   obtain ⟨b,a,d⟩ := exists_diagonal symm
   let s : Finset (Fin (finrank ℝ E)) := {i | 1/100000 < |a i|}
-  have lim : (s.card:ℝ)*(1/100000:ℝ)^2 ≤ power t 287030 := by
+  have lim : (s.card:ℝ)*(1/100000:ℝ)^2 ≤ power t 286230 := by
     rw [vec_norm b] at small
     refine le_trans ?_ ((sum_le_sum_of_subset_of_nonneg (subset_univ s)
       (fun i _ _ => sq_nonneg ‖D (b i)‖)).trans small)
@@ -58,7 +58,7 @@ theorem discarded (big : 600001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
     rw [d.eval,norm_smul,Real.norm_eq_abs,b.orthonormal.norm_eq_one,mul_one]
     exact pow_le_pow_left₀ (by norm_num) ((mem_filter.mp hi).2.le) _
   refine ⟨axis b s,?_,?_⟩
-  · have m : power t 287030 * (100000:ℝ)^2 ≤ power t 287050 := by
+  · have m : power t 286230 * (100000:ℝ)^2 ≤ power t 286250 := by
       rw [mul_comm]
       refine (mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (by norm_num)
         ((by norm_num : (100000:ℝ) ≤ 600001).trans (power_big big 1 le_rfl)) 2))
@@ -66,7 +66,7 @@ theorem discarded (big : 600001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
       rw [sq,power_mul,power_mul]
       exact power_mono big (by decide)
     rw [axis_rank]
-    have z : (s.card:ℝ) ≤ power t 287050 := by linarith only [m,lim]
+    have z : (s.card:ℝ) ≤ power t 286250 := by linarith only [m,lim]
     exact Nat.cast_le.mp z
   have k := d.residual s 0 (show (0:ℝ) ≤ 1/100000 by norm_num)
     (fun i h => by simpa [s] using h)

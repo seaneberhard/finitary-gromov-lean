@@ -47,7 +47,7 @@ variable [Nontrivial F]
 
 theorem deficit_budget (big : 600001 ≤ t) {d w y : ℝ} (dim : d ≤ power t 300000)
     (b : temp t*invPower t 450000*w ≤ 32*(temp t*((invPower t 450000)^2*d)+1))
-    (h : y ≤ w+d/temp t) : y ≤ invPower t 12088 := by
+    (h : y ≤ w+d/temp t) : y ≤ invPower t 12888 := by
   have p := power_pos big 450000
   have m : temp t*invPower t 450000 = power t 450000 := by
     rw [invPower,← div_eq_mul_inv,div_eq_iff p.ne',power_mul]
@@ -55,13 +55,13 @@ theorem deficit_budget (big : 600001 ≤ t) {d w y : ℝ} (dim : d ≤ power t 3
   have z : temp t*((invPower t 450000)^2*d) = d := by
     rw [sq,← mul_assoc,← mul_assoc,m,invPower,mul_inv_cancel₀ p.ne',one_mul]
   rw [m,z] at b
-  have l : 64*power t 300000 ≤ power t 450000*invPower t 12089 := by
+  have l : 64*power t 300000 ≤ power t 450000*invPower t 12889 := by
     rw [invPower,← div_eq_mul_inv,le_div_iff₀ (power_pos big _),mul_assoc,power_mul]
     exact power_gain big (by decide) (by norm_num)
-  have v : w ≤ invPower t 12089 := le_of_mul_le_mul_left
+  have v : w ≤ invPower t 12889 := le_of_mul_le_mul_left
     (b.trans ((show 32*(d+1) ≤ 64*power t 300000 by
       linarith only [dim,power_one big 300000]).trans l)) p
-  have a : d/temp t ≤ invPower t 12089 := by
+  have a : d/temp t ≤ invPower t 12889 := by
     rw [invPower,← one_div,div_le_div_iff₀ (temp_pos big) (power_pos big _),one_mul]
     refine (mul_le_mul_of_nonneg_right dim (power_pos big _).le).trans ?_
     rw [power_mul,temp]
@@ -72,7 +72,7 @@ theorem deficit_budget (big : 600001 ≤ t) {d w y : ℝ} (dim : d ≤ power t 3
 omit [DecidableEq (Rot F)] in
 theorem field_deficit (big : 600001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
     (ν : Law F) (p : ‖x‖ = 1) (M : F ⊗[ℝ] F) :
-    1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 12088 := by
+    1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 12888 := by
   have l : dR F ≤ power t 300000 := Nat.cast_le.mpr dim
   exact deficit_budget big l (raw_deficit ν (temp_pos big) p M
     (invPower_pos big _).le) (by linarith only [clip_mean ν (temp_pos big) p.le M])

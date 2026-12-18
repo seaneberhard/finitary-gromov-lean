@@ -502,6 +502,12 @@ import all PowerGap.ResidualMotion
 import all PowerGap.Recovery
 import all PowerGap.RecoveryStep
 import all PowerGap.FourSamples
+import all PowerGap.PathBudget
+import all PowerGap.PathEstimate
+import all PowerGap.PairBranch
+import all PowerGap.BranchMotion
+import all PowerGap.PathMotion
+import all PowerGap.PathTransfer
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -2242,6 +2248,38 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Selected.adaptive_record
 #check BGT.Gap.Power.Rotations.Sketch.Selected.adaptive_price
 #print axioms BGT.Gap.Power.Rotations.Sketch.Selected.adaptive_price
+#check BGT.Gap.Power.Rotations.Sketch.path_min
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_min
+#check BGT.Gap.Power.Rotations.Sketch.path_positive
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_positive
+#check BGT.Gap.Power.Rotations.Sketch.path_recur
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_recur
+#check BGT.Gap.Power.Rotations.Sketch.path_pay
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_pay
+#check BGT.Gap.Power.Rotations.Sketch.path_start
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_start
+#check BGT.Gap.Power.Rotations.Sketch.path_spend
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_spend
+#check BGT.Gap.Power.Rotations.Sketch.PathMove.six
+#print axioms BGT.Gap.Power.Rotations.Sketch.PathMove.six
+#check BGT.Gap.Power.Rotations.Sketch.path_zero
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_zero
+#check BGT.Gap.Power.Rotations.Sketch.pair_branch
+#print axioms BGT.Gap.Power.Rotations.Sketch.pair_branch
+#check BGT.Gap.Power.Rotations.Sketch.branch_motion
+#print axioms BGT.Gap.Power.Rotations.Sketch.branch_motion
+#check BGT.Gap.Power.Rotations.Sketch.branch_estimate
+#print axioms BGT.Gap.Power.Rotations.Sketch.branch_estimate
+#check BGT.Gap.Power.Rotations.Sketch.path_step
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_step
+#check BGT.Gap.Power.Rotations.Sketch.path_move
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_move
+#check BGT.Gap.Power.Rotations.Sketch.path_ready
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_ready
+#check BGT.Gap.Power.Rotations.Sketch.path_exact
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_exact
+#check BGT.Gap.Power.Rotations.Sketch.path_invariance
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_invariance
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -2266,5 +2304,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 869 then throwError "Only {checked} theorems were audited"
+  if checked < 885 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

@@ -500,3 +500,9 @@ public import PowerGap.ResidualMotion
 public import PowerGap.Recovery
 public import PowerGap.RecoveryStep
 public import PowerGap.FourSamples
+public import PowerGap.PathBudget
+public import PowerGap.PathEstimate
+public import PowerGap.PairBranch
+public import PowerGap.BranchMotion
+public import PowerGap.PathMotion
+public import PowerGap.PathTransfer

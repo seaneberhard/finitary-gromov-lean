@@ -31,26 +31,26 @@ theorem subspace_margin (big : 600001 ≤ t) (p : 0 < d) (dim : d ≤ power t 30
   rw [mul_div_assoc] at m
   linarith only [v,m]
 
-theorem subspace_floor (big : 600001 ≤ t) (up : j ≤ 4800)
-    (low : power t 293998 ≤ d) (dim : d ≤ power t 300000) :
-    ∃ k : ℕ, (k:ℝ) ≤ d*invPower t (j+1600) ∧
-      invPower t (301900+j) ≤ (k:ℝ)*(invPower t 5/d)^2 := by
+theorem subspace_floor (big : 600001 ≤ t) (up : j ≤ 4950)
+    (low : power t 293598 ≤ d) (dim : d ≤ power t 300000) :
+    ∃ k : ℕ, (k:ℝ) ≤ d*invPower t (j+1650) ∧
+      invPower t (302000+j) ≤ (k:ℝ)*(invPower t 5/d)^2 := by
   have p := (power_pos big _).trans_le low
-  let y := d*invPower t (j+1600)
+  let y := d*invPower t (j+1650)
   have base : 1 ≤ y := by
-    rw [show y = d / power t (j+1600) by rw [div_eq_mul_inv],one_le_div (power_pos big _)]
+    rw [show y = d / power t (j+1650) by rw [div_eq_mul_inv],one_le_div (power_pos big _)]
     exact (power_mono big (by omega)).trans low
   refine ⟨⌊y⌋₊,Nat.floor_le (zero_le_one.trans base),?_⟩
   have r : y ≤ 2*(⌊y⌋₊:ℝ) := by
     have h : 1 ≤ ⌊y⌋₊ := Nat.le_floor (by simpa using base)
     linarith only [Nat.lt_floor_add_one y, show (1:ℝ) ≤ ⌊y⌋₊ by exact_mod_cast h]
-  have s := mul_le_mul_of_nonneg_right dim (invPower_pos big (301900+j)).le
+  have s := mul_le_mul_of_nonneg_right dim (invPower_pos big (302000+j)).le
   have u := (mul_le_mul_of_nonneg_left s (by norm_num : (0:ℝ) ≤ 2)).trans
     ((mul_assoc _ _ _).ge.trans (power_inv_gain big
-      (by omega : 300000+(j+1600+5*2) < 301900+j) (by norm_num)))
+      (by omega : 300000+(j+1650+5*2) < 302000+j) (by norm_num)))
   rw [div_pow,← mul_div_assoc]
   have v := mul_le_mul_of_nonneg_left u p.le
-  rw [← invPower_mul t (j+1600) (5*2),← mul_assoc d (invPower _ _) _,← invPower_pow] at v
+  rw [← invPower_mul t (j+1650) (5*2),← mul_assoc d (invPower _ _) _,← invPower_pow] at v
   have w := v.trans (mul_le_mul_of_nonneg_right r (sq_nonneg _))
   rw [le_div_iff₀ (sq_pos_of_pos p)]
   linarith only [w]

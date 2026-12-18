@@ -19,8 +19,8 @@ set_option exponentiation.threshold 2800000
 variable {t k d q : ℕ} {big : 600001 ≤ t}
 
 theorem mixed_threshold (big : 600001 ≤ t) (dim : d ≤ t^600000) :
-    invPower t 12119+(d:ℝ)*(tower t 5)⁻¹ ≤ invPower t 12118 := by
-  have a : (d:ℝ)*(tower t 5)⁻¹ ≤ invPower t 12119 := by
+    invPower t 12919+(d:ℝ)*(tower t 5)⁻¹ ≤ invPower t 12918 := by
+  have a : (d:ℝ)*(tower t 5)⁻¹ ≤ invPower t 12919 := by
     rw [invPower,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (power_pos big _),
       one_mul]
     refine (mul_le_mul_of_nonneg_right (show (d:ℝ) ≤ power t 600000 from
@@ -30,11 +30,11 @@ theorem mixed_threshold (big : 600001 ≤ t) (dim : d ≤ t^600000) :
   exact (add_le_add le_rfl a).trans ((two_mul _).symm.le.trans
     (invPower_gain big (by decide) (by norm_num)))
 
-theorem mixed_rank (big : 600001 ≤ t) (h : (q:ℝ)*(invPower t 12119)^2 ≤ power t 156005) :
+theorem mixed_rank (big : 600001 ≤ t) (h : (q:ℝ)*(invPower t 12919)^2 ≤ power t 156405) :
     q ≤ t^188000 := by
   rw [invPower_pow,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),power_mul] at h
   exact Nat.cast_le (α := ℝ) |>.mp
-    (h.trans (power_mono big (by decide : 156005+12119*2 ≤ 188000)))
+    (h.trans (power_mono big (by decide : 156405+12919*2 ≤ 188000)))
 
 theorem mixed_margin (big : 600001 ≤ t) (k : ℕ) (dim : d ≤ t^300000) :
     2*slack big k 104*d ≤ slack big k 105 := by
@@ -56,8 +56,8 @@ theorem mixed_cut_error (big : 600001 ≤ t) (k : ℕ) (dim : d ≤ t^600000) :
   exact tower_raise big (by decide) (by omega)
 
 theorem mixed_record_fits (big : 600001 ≤ t) (k : ℕ) :
-    (tower t 18315)⁻¹+2*slack big k 106 ≤ slack big k 150 := by
-  have a : (tower t 18315)⁻¹ ≤ (weak big).δ k := by
+    (tower t 19515)⁻¹+2*slack big k 106 ≤ slack big k 150 := by
+  have a : (tower t 19515)⁻¹ ≤ (weak big).δ k := by
     rw [← one_div,div_le_iff₀ (tower_pos _ _),mul_comm]
     linarith only [weak_box big k,weak_delta big k]
   have b : (weak big).δ k ≤ slack big k 106 :=
@@ -66,8 +66,8 @@ theorem mixed_record_fits (big : 600001 ≤ t) (k : ℕ) :
     (le_trans (by norm_num : (3:ℝ) ≤ 80000) (tower_big big _ (by decide)))]
 
 theorem mixed_record_room (big : 600001 ≤ t) (dim : q ≤ t^188000) :
-    (t^18315+3)*q^2 ≤ t^569857 := by
-  have a : t^18315+3 ≤ t^18316 :=
+    (t^19515+3)*q^2 ≤ t^567857 := by
+  have a : t^19515+3 ≤ t^19516 :=
     (Nat.add_le_add_left (by simpa only [pow_one] using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans
       (power_add (by omega) (by decide) (by decide))
   refine (Nat.mul_le_mul a (Nat.pow_le_pow_left dim 2)).trans ?_

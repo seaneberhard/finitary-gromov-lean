@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{294000}=2+\frac{1}{49}.
+\alpha_{\ast}=1+\frac{300000}{293600}=2+\frac{8}{367}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -29,7 +29,7 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=294000$, and $H=285000$.
+Put $q=10000$, $D=300000$, $E=293600$, and $H=285000$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 Set
@@ -71,11 +71,11 @@ The proof has four main steps.
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-3004}$. Its cost is
-   at most $d t^{293996}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-3204}$. Its cost is
+   at most $d t^{293596}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{293999}$ bits after adjustment. A second code tests the
+   at least $d t^{293599}$ bits after adjustment. A second code tests the
    [exterior product of a graph](PowerGap/GraphVolume.lean). Together
    with the [phase comparison](PowerGap/PhaseCluster.lean), this gives
    [two possible starting words](PowerGap/StartingLetter.lean).
@@ -88,6 +88,11 @@ The proof has four main steps.
    [Tensor sampling](PowerGap/FlatHarmonic.lean) and
    [moment comparison](PowerGap/DesignBlock.lean) use a
    [joint norm bound](PowerGap/EnergySpread.lean) on pair insertions.
+   [PathMotion](PowerGap/PathMotion.lean) uses a single allowance for
+   repeated reductions along each path of the tensor expansion. Insertions
+   lower the tensor order and preserve the allowance. The residual term
+   keeps the order and consumes one step. The resulting
+   [precision bound](PowerGap/PathTransfer.lean) suffices to compare higher moments.
    [Completing the square](PowerGap/ResidualSquare.lean), followed by a
    [weighted choice of sample](PowerGap/WeightedRows.lean) and an
    [asymmetric moment recursion](PowerGap/AsymmetricMoment.lean), yields a word with
@@ -110,11 +115,11 @@ The proof has four main steps.
    skew map on both sides so it ignores the discarded component.
    [Restricting the field](PowerGap/RestrictedField.lean) allows
    [four sampling rounds](PowerGap/FourSamples.lean). Each round
-   reduces the remaining rank by a factor of at least $t^{1600}$
+   reduces the remaining rank by a factor of at least $t^{1650}$
    relative to the previous rank bound. The record contains the four
    input spaces and only the last remainder in addition to the original
-   exceptional space. This costs at most $d t^{293995}$ bits. Selection requires
-   at least $d t^{293998}$ bits for the same covering number.
+   exceptional space. This costs at most $d t^{293595}$ bits. Selection requires
+   at least $d t^{293598}$ bits for the same covering number.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

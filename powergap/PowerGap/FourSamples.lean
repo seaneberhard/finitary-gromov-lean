@@ -50,26 +50,26 @@ variable {U₀ W₀ : Submodule ℝ F} {Y : Finset (Rot F)} {j : ℕ}
 variable [Nontrivial F]
 omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] [Nontrivial F] [FiniteDimensional ℝ F] in
 theorem recovery_rank (big : 600001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
-    (a : (finrank ℝ H:ℝ) ≤ dR F*invPower t 6400) :
-    finrank ℝ H ≤ t^293989 := by
+    (a : (finrank ℝ H:ℝ) ≤ dR F*invPower t 6600) :
+    finrank ℝ H ≤ t^293589 := by
   have v : dR F ≤ power t 300000 := Nat.cast_le.mpr dim
   refine Nat.cast_le (α := ℝ) |>.mp (a.trans ?_)
   rw [invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _)]
-  change dR F ≤ power t 293989*power t 6400
+  change dR F ≤ power t 293589*power t 6600
   rw [power_mul]
   exact v.trans (power_mono big (by decide))
 
 theorem Selected.adaptive_record (s : Selected big k u B ν x M T)
-    (v : k*t^281868 < t^300000)
+    (v : k*t^280668 < t^300000)
     (deg : ∀ H : Submodule ℝ F, ∀ e : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F,
       arraySq (dyadArray e (projected H (kept ν t x M T))) ≤
-      invPower t 8000*meanSq (projected H (kept ν t x M T))) :
-    ∃ H U₀ : Submodule ℝ F, finrank ℝ (U₀ ⊔ H : Submodule ℝ F) ≤ t^293990 ∧
+      invPower t 8500*meanSq (projected H (kept ν t x M T))) :
+    ∃ H U₀ : Submodule ℝ F, finrank ℝ (U₀ ⊔ H : Submodule ℝ F) ≤ t^293590 ∧
       Recovers t (relatives u B) H U₀ 120000 := by
-  let J := Fin (t^293989)
-  let : NeZero (t^293989) := ⟨(pow_pos (by omega : 0 < t) _).ne'⟩
+  let J := Fin (t^293589)
+  let : NeZero (t^293589) := ⟨(pow_pos (by omega : 0 < t) _).ne'⟩
   let b : OrthonormalBasis J ℝ (EuclideanSpace ℝ J) := EuclideanSpace.basisFun _ _
-  have nc : Fintype.card J = t^293989 := Fintype.card_fin _
+  have nc : Fintype.card J = t^293589 := Fintype.card_fin _
   have d : (finrank ℝ Tᗮ:ℝ) ≤ dR F*invPower t 0 := by
     rw [invPower,power,pow_zero,Nat.cast_one,inv_one,mul_one]
     exact Nat.cast_le.mpr Tᗮ.finrank_le
@@ -84,19 +84,19 @@ theorem Selected.adaptive_record (s : Selected big k u B ν x M T)
   refine ⟨H₄,U₄,?_,r₄⟩
   have g := recovery_rank big s.family.dim d₄
   have t₀ := s.cut.rank
-  have p := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 281868 ≤ 293989)
+  have p := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 280668 ≤ 293589)
   have h := finrank_sup_add_finrank_inf_eq U₄ H₄
-  have w : 7*t^293989 ≤ t^293990 := by
-    rw [pow_succ' t 293989]
+  have w : 7*t^293589 ≤ t^293590 := by
+    rw [pow_succ' t 293589]
     exact Nat.mul_le_mul_right _ (by omega)
   omega
 
 theorem Selected.adaptive_price (s : Selected big k u B ν x M T)
-    (v : k*t^281868 < t^300000) {ρ : ℝ} (r : 1/10000 ≤ ρ)
+    (v : k*t^280668 < t^300000) {ρ : ℝ} (r : 1/10000 ≤ ρ)
     (deg : ∀ H : Submodule ℝ F, ∀ e : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F,
       arraySq (dyadArray e (projected H (kept ν t x M T))) ≤
-      invPower t 8000*meanSq (projected H (kept ν t x M T))) :
-    price u B ρ ≤ 2^(finrank ℝ F*t^293995) := by
+      invPower t 8500*meanSq (projected H (kept ν t x M T))) :
+    price u B ρ ≤ 2^(finrank ℝ F*t^293595) := by
   obtain ⟨H,U₀,d,m⟩ := s.adaptive_record v deg
   exact controlled_price big s.family.dim d r (fun _ => m.final big)
 

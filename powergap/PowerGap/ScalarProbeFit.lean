@@ -22,12 +22,12 @@ variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   {t k r : ℕ} {big : 600001 ≤ t} {s ε : ℝ}
   {I : Type} {u : Finset I} {B : I → Rot F}
 
-theorem probe_room (big : 600001 ≤ t) {d : ℕ} (dim : t^293998 ≤ d) :
-    4*(2*t^281868) ≤ d := by
+theorem probe_room (big : 600001 ≤ t) {d : ℕ} (dim : t^293598 ≤ d) :
+    4*(2*t^280668) ≤ d := by
   have p : 0 < t := by omega
   rw [← mul_assoc]
   exact (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
-    ((pow_succ' t 281868).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans dim))
+    ((pow_succ' t 280668).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans dim))
 
 theorem probe_vec_tiny (big : 600001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
     (p : ‖X‖ ≤ invPower t 300000) : ‖vec X‖ ≤ 1 := by
@@ -49,9 +49,9 @@ theorem probe_vec_cut (big : 600001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
   rw [h]
   exact (norm_sub_le _ _).trans (by linarith only [p,u])
 
-theorem scalar_small_hs (big : 600001 ≤ t) (rank : t^293998 ≤ finrank ℝ F)
-    (m : ‖vec (s • (1:F →L[ℝ] F))‖ ≤ 6) : |s| ≤ invPower t 146997 := by
-  have d : power t 293998 ≤ (finrank ℝ F:ℝ) := Nat.cast_le.mpr rank
+theorem scalar_small_hs (big : 600001 ≤ t) (rank : t^293598 ≤ finrank ℝ F)
+    (m : ‖vec (s • (1:F →L[ℝ] F))‖ ≤ 6) : |s| ≤ invPower t 146797 := by
+  have d : power t 293598 ≤ (finrank ℝ F:ℝ) := Nat.cast_le.mpr rank
   have p := (power_pos big _).trans_le d
   have y := pow_le_pow_left₀ (norm_nonneg _) m 2
   rw [vec_smul,norm_smul,Real.norm_eq_abs,mul_pow,vec_id_sq] at y
@@ -60,10 +60,10 @@ theorem scalar_small_hs (big : 600001 ≤ t) (rank : t^293998 ≤ finrank ℝ F)
   rw [invPower_pow,invPower,mul_comm,← div_eq_mul_inv,le_div_iff₀ (power_pos big _)]
   exact (power_gain big (by decide) (by norm_num)).trans d
 
-theorem probe_scalar_hs (big : 600001 ≤ t) (rank : t^293998 ≤ finrank ℝ F)
+theorem probe_scalar_hs (big : 600001 ≤ t) (rank : t^293598 ≤ finrank ℝ F)
     (dim : finrank ℝ F ≤ t^300000) (b : ‖vec X‖ ≤ 1)
-    (e : RankError (X-s • 1) (2*t^281868) (invPower t 300000)) :
-    ‖vec (s • (1:F →L[ℝ] F))‖ ≤ 6 ∧ |s| ≤ invPower t 146997 := by
+    (e : RankError (X-s • 1) (2*t^280668) (invPower t 300000)) :
+    ‖vec (s • (1:F →L[ℝ] F))‖ ≤ 6 ∧ |s| ≤ invPower t 146797 := by
   obtain ⟨P,Y,k,range,c⟩ := e
   have d := probe_room big rank
   have v := probe_vec_cut big dim b c

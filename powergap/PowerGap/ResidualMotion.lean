@@ -44,7 +44,7 @@ theorem residual_precision (big : 600001 ≤ t) {z : ℝ} {j : ℕ}
   rw [abs_of_nonneg (invPower_pos big _).le] at y
   linarith only [y,invPower_gain big (by omega : j < j+160000) (by norm_num : (2:ℝ) ≤ 600001)]
 
-theorem SmoothField.residual_motion (h : SmoothField big k Y f) (v : k*t^281868 < t^300000)
+theorem SmoothField.residual_motion (h : SmoothField big k Y f) (v : k*t^280668 < t^300000)
     (p : ‖P‖ ≤ power t 300000) (q : LinearMap.range (mat P).toLinearMap ≤ W)
     (u : V ∈ Y) (r : ‖(op V-1)*W.starProjection‖ ≤ invPower t 2000000)
     (a : ‖z‖ = 1) {j : ℕ} (l : j ≤ 600000)

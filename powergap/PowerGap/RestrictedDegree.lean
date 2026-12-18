@@ -50,7 +50,7 @@ variable [Nontrivial F]
 theorem Selected.restricted_degree (s : Selected big k u B ν x M T) (H : Submodule ℝ F)
     (e : OrthonormalBasis I ℝ F) :
     arraySq (dyadArray e (projected H (kept ν t x M T))) ≤
-      invPower t 8000*meanSq (projected H (kept ν t x M T)) := by
+      invPower t 8500*meanSq (projected H (kept ν t x M T)) := by
   let f := projected H (kept ν t x M T)
   have c := projected_cont H s.smooth.cont
   have b := projected_le H s.smooth.bound
@@ -58,15 +58,15 @@ theorem Selected.restricted_degree (s : Selected big k u B ν x M T) (H : Submod
     rw [mul_assoc]
     exact (singleton_le e c b z).trans
       (mul_le_mul_of_nonneg_left (s.projected_axis H z) (by norm_num))
-  have p := weighted_criterion e c b (invPower_pos big 8001) h (row_bound e c b)
+  have p := weighted_criterion e c b (invPower_pos big 8501) h (row_bound e c b)
   have pos : 0 ≤ meanSq f := integral_nonneg (fun _ => sq_nonneg _)
   refine absorb_second big (arraySq_nonneg _) pos ?_ p
-  have a : ‖mat (mixed f)‖^2 ≤ invPower t 24236 := by
+  have a : ‖mat (mixed f)‖^2 ≤ invPower t 25836 := by
     have v := pow_le_pow_left₀ (norm_nonneg _)
       ((mixed_projection s.smooth.cont s.smooth.bound H).trans s.mixed_op) 2
     rw [invPower_pow] at v
     exact v
-  have d : 4/dR F ≤ invPower t 24236 := dim_discount big (Nat.cast_le.mpr s.family.rank)
+  have d : 4/dR F ≤ invPower t 25836 := dim_discount big (Nat.cast_le.mpr s.family.rank)
   have m := moment_hs c b (div_nonneg (by norm_num) dR_pos.le) (s.projected_axis H)
   unfold f at a
   linarith only [a,d,m]

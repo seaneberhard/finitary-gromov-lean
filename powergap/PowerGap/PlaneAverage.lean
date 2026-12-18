@@ -47,16 +47,16 @@ variable {i h j : ℕ} {big : 600001 ≤ t}
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   (L : F →ₗᵢ[ℝ] E)
 
-theorem plane_loss (big : 600001 ≤ t) {d r : ℝ} (d₀ : power t 293998 ≤ d)
-    (r₀ : r ≤ power t 144000) :
-    64*(r+1) ≤ d*(invPower t 6025/4) := by
-  have g : 512*power t 144000*power t 6025 ≤ d := by
+theorem plane_loss (big : 600001 ≤ t) {d r : ℝ} (d₀ : power t 293598 ≤ d)
+    (r₀ : r ≤ power t 134000) :
+    64*(r+1) ≤ d*(invPower t 6425/4) := by
+  have g : 512*power t 134000*power t 6425 ≤ d := by
     rw [mul_assoc,power_mul]
     exact (power_gain big (by decide) (by norm_num)).trans d₀
   rw [invPower,← mul_div_assoc,le_div_iff₀ (by norm_num : (0:ℝ) < 4),← div_eq_mul_inv,
     le_div_iff₀ (power_pos big _)]
-  linarith only [g,mul_le_mul_of_nonneg_right r₀ (power_pos big 6025).le,
-    mul_le_mul_of_nonneg_right (power_one big 144000) (power_pos big 6025).le]
+  linarith only [g,mul_le_mul_of_nonneg_right r₀ (power_pos big 6425).le,
+    mul_le_mul_of_nonneg_right (power_one big 134000) (power_pos big 6425).le]
 
 theorem mean_part [Nontrivial E] [Nontrivial F] (a : Law E)
     (w : |a.mean (fun U => tau (op V*spun (plane L) U)) -
@@ -73,13 +73,13 @@ theorem mean_part [Nontrivial E] [Nontrivial F] (a : Law E)
 variable [DecidableEq (Rot E)]
 
 theorem Design.part (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (dim : t^293998 ≤ finrank ℝ F) (v : invPower t 6025 ≤ tau (op V)) :
-    3*invPower t 6025/4 ≤ law.mean (fun U => partTrace L (turn V U⁻¹)) := by
+    (dim : t^293598 ≤ finrank ℝ F) (v : invPower t 6425 ≤ tau (op V)) :
+    3*invPower t 6425/4 ≤ law.mean (fun U => partTrace L (turn V U⁻¹)) := by
   let := Ready.nontrivial p
   let : Nontrivial F := finrank_pos_iff.mp
     ((pow_pos (by omega : 0 < t) _).trans_le dim)
-  have a : power t 293998 ≤ dR F := by unfold dR power; exact_mod_cast dim
-  have b : dR Q ≤ power t 144000 := by unfold dR power; exact_mod_cast d.rank
+  have a : power t 293598 ≤ dR F := by unfold dR power; exact_mod_cast dim
+  have b : dR Q ≤ power t 134000 := by unfold dR power; exact_mod_cast d.rank
   exact mean_part L law (d.linear p (plane_small L) (plane_adj L) (norm_op V))
     (plane_loss big a b) v
 

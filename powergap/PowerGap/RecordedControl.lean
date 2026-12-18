@@ -48,7 +48,7 @@ theorem recorded_control (big : 600001 ≤ t)
   nth_rw 1 [← starProjection_add_starProjection_orthogonal (K := W) (adjoint D z)]
   exact (norm_add_le _ _).trans ((add_le_add p j).trans (by norm_num))
 
-theorem SmoothField.control (h : SmoothField big k Y f) (v : k*t^281868 < t^300000)
+theorem SmoothField.control (h : SmoothField big k Y f) (v : k*t^280668 < t^300000)
     (p : ‖P‖ ≤ power t 300000) (q : LinearMap.range (mat P).toLinearMap ≤ W)
     (l : ∀ z ∈ Wᗮ, invPower t 300005*‖z‖^2 ≤ ⟪signedSample b (outerField f) P,dyad z⟫)
     (u : V ∈ Y) (r : ‖(op V-1)*W.starProjection‖ ≤ (tower t 4)⁻¹) :

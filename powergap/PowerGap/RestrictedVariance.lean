@@ -47,17 +47,18 @@ variable [Nontrivial F]
 variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
   {D : Type} [Fintype D] [Nonempty D] [DecidableEq D]
 
-theorem residual_variance (big : 600001 ≤ t) {j : ℕ} (up : j ≤ 4800)
-    (d : a ≤ 4*invPower t j) (e : b ≤ invPower t 8000*a) :
-    3*(invPower t 293989)^2+invPower t 293989/2*b ≤ invPower t (301901+j) := by
+
+theorem residual_variance (big : 600001 ≤ t) {j : ℕ} (up : j ≤ 4950)
+    (d : a ≤ 4*invPower t j) (e : b ≤ invPower t 8500*a) :
+    3*(invPower t 293589)^2+invPower t 293589/2*b ≤ invPower t (302001+j) := by
   have h := mul_le_mul_of_nonneg_left
     (e.trans (mul_le_mul_of_nonneg_left d (invPower_pos big _).le))
-    (invPower_pos big 293989).le
-  rw [mul_left_comm (invPower t 8000),invPower_mul,mul_left_comm (invPower t 293989),
+    (invPower_pos big 293589).le
+  rw [mul_left_comm (invPower t 8500),invPower_mul,mul_left_comm (invPower t 293589),
     invPower_mul] at h
   rw [invPower_pow]
-  linarith only [h,invPower_mono big (by omega : 293989+(8000+j) ≤ 293989*2),
-    invPower_gain big (by omega : 301901+j < 293989+(8000+j)) (by norm_num : (5:ℝ) ≤ 600001)]
+  linarith only [h,invPower_mono big (by omega : 293589+(8500+j) ≤ 293589*2),
+    invPower_gain big (by omega : 302001+j < 293589+(8500+j)) (by norm_num : (5:ℝ) ≤ 600001)]
 
 theorem energy_by_rank {j : ℕ} (p : 0 < b)
     (d : a ≤ b*invPower t j) :
@@ -67,14 +68,14 @@ theorem energy_by_rank {j : ℕ} (p : 0 < b)
 
 variable (b : OrthonormalBasis D ℝ X)
 
-theorem Selected.residual_sample (s : Selected big k u B ν x M T) (nc : Fintype.card D = t^293989)
-    {H : Submodule ℝ F} {j : ℕ} (up : j ≤ 4800) (d : (finrank ℝ H : ℝ) ≤ dR F*invPower t j)
+theorem Selected.residual_sample (s : Selected big k u B ν x M T) (nc : Fintype.card D = t^293589)
+    {H : Submodule ℝ F} {j : ℕ} (up : j ≤ 4950) (d : (finrank ℝ H : ℝ) ≤ dR F*invPower t j)
     (deg : ∀ e : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F,
       arraySq (dyadArray e (projected H (kept ν t x M T))) ≤
-      invPower t 8000*meanSq (projected H (kept ν t x M T))) :
+      invPower t 8500*meanSq (projected H (kept ν t x M T))) :
     ∃ P : F ⊗[ℝ] X, ‖P‖ ≤ power t 300000 ∧
       ‖signedSample b (outerField (projected H (kept ν t x M T))) P-
-        moment (projected H (kept ν t x M T))‖^2 ≤ invPower t (301900+j) := by
+        moment (projected H (kept ν t x M T))‖^2 ≤ invPower t (302000+j) := by
   let := borel (F ⊗[ℝ] X)
   let : BorelSpace (F ⊗[ℝ] X) := ⟨rfl⟩
   let e := stdOrthonormalBasis ℝ F
@@ -84,11 +85,11 @@ theorem Selected.residual_sample (s : Selected big k u B ν x M T) (nc : Fintype
   rw [nc] at v
   have h := v.trans (residual_variance big up
     ((s.projected_energy H).trans (energy_by_rank dR_pos d)) (deg e))
-  have l : (∫ P : F ⊗[ℝ] X, ‖P‖^2 ∂stdGaussian (F ⊗[ℝ] X)) ≤ power t 593989 := by
+  have l : (∫ P : F ⊗[ℝ] X, ‖P‖^2 ∂stdGaussian (F ⊗[ℝ] X)) ≤ power t 593589 := by
     rw [gaussNormSq,dR,finrank_tensorProduct,finrank_eq_card_basis b.toBasis,nc]
     exact Nat.cast_le.mpr (((Nat.mul_le_mul_right _ s.family.dim).trans
-      (pow_add t 300000 293989).ge).trans (Nat.pow_le_pow_right (by omega) (by decide)))
-  obtain ⟨P,m,n⟩ := joint_choice (invPower_pos big (301901+j)) (power_pos big 593989)
+      (pow_add t 300000 293589).ge).trans (Nat.pow_le_pow_right (by omega) (by decide)))
+  obtain ⟨P,m,n⟩ := joint_choice (invPower_pos big (302001+j)) (power_pos big 593589)
     (sample_error_int b c w) (gaussPow 2)
     (fun _ => sq_nonneg _) (fun _ => sq_nonneg _) h l
   exact ⟨P,matrix_size_budget big n,m.trans (invPower_gain big (by omega) (by norm_num))⟩

@@ -50,25 +50,25 @@ theorem power_gain (big : 600001 ≤ t) (ij : i < j) {x : ℝ} (le : x ≤ 60000
   rw [power_mul]
   exact power_mono big (by omega)
 
-theorem sample_fit (big : 600001 ≤ t) (ord : j ≤ t^61020) :
-    (j:ℝ)*(2 / power t 225000) ≤ 2 / power t 163980 := by
+theorem sample_fit (big : 600001 ≤ t) (ord : j ≤ t^65020) :
+    (j:ℝ)*(2 / power t 222000) ≤ 2 / power t 156980 := by
   rw [← mul_div_assoc,div_le_div_iff₀ (power_pos big _) (power_pos big _),
     mul_comm _ (2:ℝ),mul_assoc]
-  have h : (j:ℝ) ≤ power t 61020 := Nat.cast_le.mpr ord
+  have h : (j:ℝ) ≤ power t 65020 := Nat.cast_le.mpr ord
   exact mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_right h
     (power_pos big _).le).trans_eq (power_mul _ _ _)) (by norm_num)
 
 theorem sample_due (big : 600001 ≤ t) {x : ℝ} (xp : 0 ≤ x)
-    (fit : x ≤ 2 / power t 163980) :
-    2*(x*(2*threshold t) + 2*x^2) ≤ (power t 312979)⁻¹ := by
+    (fit : x ≤ 2 / power t 156980) :
+    2*(x*(2*threshold t) + 2*x^2) ≤ (power t 313779)⁻¹ := by
   have p := threshold_pos big
-  have r := power_pos big 163980
-  have a : x*(2*threshold t) ≤ 4 / power t 312980 := by
+  have r := power_pos big 156980
+  have a : x*(2*threshold t) ≤ 4 / power t 313780 := by
     refine (mul_le_mul_of_nonneg_right fit (by positivity : 0 ≤ 2*threshold t)).trans_eq ?_
-    change 2 / power t 163980 * (2*(power t 149000)⁻¹) = _
+    change 2 / power t 156980 * (2*(power t 156800)⁻¹) = _
     rw [← div_eq_mul_inv,div_mul_div_comm,power_mul]
     norm_num
-  have b : 2*x^2 ≤ 8 / power t 312980 := by
+  have b : 2*x^2 ≤ 8 / power t 313780 := by
     refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ xp fit 2)
       (by norm_num : (0:ℝ) ≤ 2)).trans ?_
     rw [div_pow,← mul_div_assoc,sq (power t _),power_mul,show (2:ℝ)*2^2 = 8 by norm_num]
@@ -80,18 +80,18 @@ theorem sample_due (big : 600001 ≤ t) {x : ℝ} (xp : 0 ≤ x)
 variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-theorem choose_lists (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^61020)
+theorem choose_lists (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^65020)
     {v : (I → D) → E} (norm : ∑ x, ‖v x‖^2 ≤ 1)
     (small : ∀ i : I, purity (splitAt i D) v ≤ 2*threshold t) :
-    ∃ u : I → Table (Fin (t^225000)) D,
-      ‖sampled u v - raw v‖^2 ≤ (power t 312979)⁻¹ ∧
-      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^225000)) := by
+    ∃ u : I → Table (Fin (t^222000)) D,
+      ‖sampled u v - raw v‖^2 ≤ (power t 313779)⁻¹ ∧
+      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^222000)) := by
   have tp : 0 < t := by omega
-  have : NeZero (t^225000) := ⟨by positivity⟩
+  have : NeZero (t^222000) := ⟨by positivity⟩
   have h := sample_fit big ord
-  have l : 2 / power t 163980 ≤ 1/2 := by
+  have l : 2 / power t 156980 ≤ 1/2 := by
     rw [div_le_div_iff₀ (power_pos big _) (by norm_num)]
-    linarith only [power_big big 163980 (by decide)]
+    linarith only [power_big big 156980 (by decide)]
   refine joint_lists _ norm small ?_ (inv_pos.mpr (power_pos big _)) ?_
   · rw [Fintype.card_fin]
     exact h.trans l

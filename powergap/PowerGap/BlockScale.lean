@@ -36,10 +36,10 @@ theorem locate_block (big : 600001 ≤ t)
   exact (Nat.log_mono_right large).trans_eq (Nat.log_pow h _)
 
 theorem scale_sum (a : 290000 ≤ e) (b : e ≤ 300000) :
-    (600021-2*e)+(2*e+2-61000)+1 = 539024 := by omega
+    (600021-2*e)+(2*e+2-65000)+1 = 535024 := by omega
 
 theorem scale_power (big : 600001 ≤ t) (a : 290000 ≤ e) (b : e ≤ 300000) :
-    t^(600021-2*e)*(8*t^(2*e+2-61000)) ≤ t^539024 := by
+    t^(600021-2*e)*(8*t^(2*e+2-65000)) ≤ t^535024 := by
   rw [Nat.mul_left_comm,← pow_add,← scale_sum a b,pow_succ']
   exact Nat.mul_le_mul_right _ (by omega)
 

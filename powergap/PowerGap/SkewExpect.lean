@@ -76,10 +76,10 @@ theorem expect_full (law : Law E) (R : Fin 4 → E →L[ℝ] E) (P B X Z : E →
 
 theorem loop_weak (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^61020) :
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^65020) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤ 8*dR E *
-      ((tower t 61060)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
+      ((tower t 65060)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
   apply expect_full
   intro i j
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)

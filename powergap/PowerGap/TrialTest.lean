@@ -47,7 +47,7 @@ theorem projected_pairing (w : F) (v : ‖y‖ ≤ 1) (h : ⟪dyad y,dyad z⟫ �
   apply abs_le.mpr
   constructor <;> linarith only [(abs_le.mp a).1,(abs_le.mp a).2,(abs_le.mp b).1,(abs_le.mp b).2]
 
-theorem SmoothField.trial_test (h : SmoothField big k Y f) (v : k*t^281868 < t^300000)
+theorem SmoothField.trial_test (h : SmoothField big k Y f) (v : k*t^280668 < t^300000)
     (p : ‖P‖ ≤ power t 300000) (q : LinearMap.range (mat P).toLinearMap ≤ W)
     (u : V ∈ Y) (r : ‖(op V-1)*W.starProjection‖ ≤ invPower t 2000000)
     (a : ‖z‖ = 1) (l : invPower t 789997 ≤ ε)

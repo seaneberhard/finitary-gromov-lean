@@ -48,11 +48,11 @@ variable {H : Submodule ℝ F}
 variable [Nontrivial F]
 
 theorem Selected.residual_lower (s : Selected big k u B ν x M T) {j : ℕ}
-    (up : j ≤ 4800) (h : H ≤ Tᗮ)
-    (e : ‖N-moment (projected H (kept ν t x M T))‖^2 ≤ invPower t (301900+j)) :
-    ∃ Q : Submodule ℝ F, (finrank ℝ Q:ℝ) ≤ dR F*invPower t (j+1600) ∧
+    (up : j ≤ 4950) (h : H ≤ Tᗮ)
+    (e : ‖N-moment (projected H (kept ν t x M T))‖^2 ≤ invPower t (302000+j)) :
+    ∃ Q : Submodule ℝ F, (finrank ℝ Q:ℝ) ≤ dR F*invPower t (j+1650) ∧
       ∀ z ∈ H ⊓ Qᗮ, invPower t 300005*‖z‖^2 ≤ ⟪N,dyad z⟫ := by
-  have low : power t 293998 ≤ dR F := Nat.cast_le.mpr s.family.rank
+  have low : power t 293598 ≤ dR F := Nat.cast_le.mpr s.family.rank
   have dim : dR F ≤ power t 300000 := Nat.cast_le.mpr s.family.dim
   obtain ⟨n,small,r⟩ := subspace_floor big up low dim
   obtain ⟨Q,d,b⟩ := small_singular (X := mat (N-moment (projected H (kept ν t x M T))))

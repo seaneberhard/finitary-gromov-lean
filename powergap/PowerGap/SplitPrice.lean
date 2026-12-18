@@ -37,32 +37,32 @@ set_option exponentiation.threshold 3300000
 
 variable {t m k : ℕ}
 
-theorem linear_cost (big : 600001 ≤ t) (count : m ≤ t^257500) (rank : t^293998 ≤ k) :
-    (t^18325+3)*(m*k)+t^569857 ≤ k*t^275860 := by
+theorem linear_cost (big : 600001 ≤ t) (count : m ≤ t^254700) (rank : t^293598 ≤ k) :
+    (t^19525+3)*(m*k)+t^567857 ≤ k*t^274260 := by
   have tp : 0 < t := by omega
-  have a : t^18325+3 ≤ t^18326 := by
-    rw [pow_succ' t 18325]
-    have v : 1 ≤ t^18325 := one_le_pow₀ (by omega)
-    have w := Nat.mul_le_mul_right (t^18325) (by omega : 4 ≤ t)
+  have a : t^19525+3 ≤ t^19526 := by
+    rw [pow_succ' t 19525]
+    have v : 1 ≤ t^19525 := one_le_pow₀ (by omega)
+    have w := Nat.mul_le_mul_right (t^19525) (by omega : 4 ≤ t)
     omega
-  have w : (t^18325+3)*(m*k) ≤ k*t^275859 := by
+  have w : (t^19525+3)*(m*k) ≤ k*t^274259 := by
     rw [mul_comm m, mul_left_comm]
     refine Nat.mul_le_mul_left _ ((Nat.mul_le_mul a count).trans ?_)
     rw [← pow_add]
     exact Nat.pow_le_pow_right tp (by decide)
-  have x : t^569857 ≤ k*t^275859 := by
-    rw [show (569857:ℕ) = 293998+275859 by decide,pow_add]
+  have x : t^567857 ≤ k*t^274259 := by
+    rw [show (567857:ℕ) = 293598+274259 by decide,pow_add]
     exact Nat.mul_le_mul_right _ rank
-  rw [pow_succ' t 275859,mul_left_comm k t]
+  rw [pow_succ' t 274259,mul_left_comm k t]
   exact (Nat.add_le_add w x).trans ((two_mul _).symm.le.trans
     (Nat.mul_le_mul_right _ (by omega)))
 
 theorem linear_fit (big : 600001 ≤ t) (w k : ℕ) :
-    k*t^275860 ≤ splitPrice (t^300000) (t^593999) (t^281868) w k := by
+    k*t^274260 ≤ splitPrice (t^300000) (t^593599) (t^280668) w k := by
   refine le_trans ?_ (le_max_right _ _)
   rw [Nat.le_div_iff_mul_le (by positivity)]
   have p : 0 < t := by omega
-  rw [mul_comm (t^281868) k, mul_assoc k, mul_assoc k]
+  rw [mul_comm (t^280668) k, mul_assoc k, mul_assoc k]
   apply Nat.mul_le_mul_left
   rw [mul_left_comm,← pow_mul,← pow_add,← pow_add]
   refine (Nat.mul_le_mul_right _ (by omega : 2 ≤ t)).trans ?_

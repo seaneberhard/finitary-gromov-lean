@@ -21,28 +21,28 @@ variable {t i : ℕ} {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProduc
 
 structure Strong (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^293999 ≤ finrank ℝ E
-  room : finrank ℝ E + i*t^144000 ≤ t^300000
-  size : 2^(t^587999) ≤ price s U ((strong big).ρ i)
-  bits : 2^(2*(finrank ℝ E*t^293999)) ≤ price s U ((strong big).ρ i)
+  rank : t^293599 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^134000 ≤ t^300000
+  size : 2^(t^587199) ≤ price s U ((strong big).ρ i)
+  bits : 2^(2*(finrank ℝ E*t^293599)) ≤ price s U ((strong big).ρ i)
   stop : ¬ Splits (strong big) i s U
 
 structure Weak (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^293998 ≤ finrank ℝ E
-  room : finrank ℝ E + i*t^281868 ≤ t^300000
-  size : 2^(t^587997) ≤ price s U ((weak big).ρ i)
-  bits : 2^(2*(finrank ℝ E*t^293998)) ≤ price s U ((weak big).ρ i)
+  rank : t^293598 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^280668 ≤ t^300000
+  size : 2^(t^587197) ≤ price s U ((weak big).ρ i)
+  bits : 2^(2*(finrank ℝ E*t^293598)) ≤ price s U ((weak big).ρ i)
   stop : ¬ Splits (weak big) i s U
 
 theorem select_weak (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (p : 0 < finrank ℝ E)
-    (many : 2^(finrank ℝ E*t^293999) ≤ price s U ((weak big).ρ 0)) :
+    (many : 2^(finrank ℝ E*t^293599) ≤ price s U ((weak big).ρ 0)) :
     ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   obtain ⟨j,F,f₁,f₂,f₃,u,V,L,R,sub,_,room,tracks,dens,rank,mass,stop⟩ :=
-    selection_from_rank (weak big) dim p (Dense.from_rank dim (pow_add t 300000 293999).le many)
+    selection_from_rank (weak big) dim p (Dense.from_rank dim (pow_add t 300000 293599).le many)
   exact ⟨j,F,f₁,f₂,f₃,u,V,L,R,sub,tracks,large_space big rank (by decide),
     room,massive big mass (by decide),dens.linear_bits big (by decide),stop⟩
 
@@ -51,7 +51,7 @@ theorem Strong.weak_block {big : 600001 ≤ t} (a : Strong big i s U) :
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   have tp : 0 < t := by omega
-  have p := (by positivity : 0 < t^293999).trans_le a.rank
+  have p := (by positivity : 0 < t^293599).trans_le a.rank
   have room := a.room
   exact select_weak big (by omega) p ((Nat.pow_le_pow_right (by decide : 0 < 2)
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))).trans

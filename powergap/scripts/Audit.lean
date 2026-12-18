@@ -384,6 +384,19 @@ import all PowerGap.QuadraticCriterion
 import all PowerGap.SingletonBound
 import all PowerGap.MixedEntries
 import all PowerGap.SecondDegree
+import all PowerGap.TranslateGaussian
+import all PowerGap.SymmetricWeight
+import all PowerGap.ShiftApproximation
+import all PowerGap.EvenShift
+import all PowerGap.QuadraticTranslation
+import all PowerGap.AverageExpansion
+import all PowerGap.SquareField
+import all PowerGap.HigherPart
+import all PowerGap.OrthogonalTests
+import all PowerGap.GaussianKernel
+import all PowerGap.SecondRegression
+import all PowerGap.CorrelationSplit
+import all PowerGap.SmallCorrelation
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1400,6 +1413,36 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.absorb_second
 #check BGT.Gap.Power.Rotations.Sketch.Selected.degree_two
 #print axioms BGT.Gap.Power.Rotations.Sketch.Selected.degree_two
+#check BGT.Gap.Power.Rotations.Sketch.translate_law
+#print axioms BGT.Gap.Power.Rotations.Sketch.translate_law
+#check BGT.Gap.Power.Rotations.Sketch.translate_avg
+#print axioms BGT.Gap.Power.Rotations.Sketch.translate_avg
+#check BGT.Gap.Power.Rotations.Sketch.twin_error_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.twin_error_le
+#check BGT.Gap.Power.Rotations.Sketch.shift_l1
+#print axioms BGT.Gap.Power.Rotations.Sketch.shift_l1
+#check BGT.Gap.Power.Rotations.Sketch.even_error
+#print axioms BGT.Gap.Power.Rotations.Sketch.even_error
+#check BGT.Gap.Power.Rotations.Sketch.coeff_diagonal
+#print axioms BGT.Gap.Power.Rotations.Sketch.coeff_diagonal
+#check BGT.Gap.Power.Rotations.Sketch.conditional_approx
+#print axioms BGT.Gap.Power.Rotations.Sketch.conditional_approx
+#check BGT.Gap.Power.Rotations.Sketch.higher_tail
+#print axioms BGT.Gap.Power.Rotations.Sketch.higher_tail
+#check BGT.Gap.Power.Rotations.Sketch.tail_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.tail_energy
+#check BGT.Gap.Power.Rotations.Sketch.corr_symm
+#print axioms BGT.Gap.Power.Rotations.Sketch.corr_symm
+#check BGT.Gap.Power.Rotations.Sketch.chaos_mix_avg
+#print axioms BGT.Gap.Power.Rotations.Sketch.chaos_mix_avg
+#check BGT.Gap.Power.Rotations.Sketch.corr_chaos
+#print axioms BGT.Gap.Power.Rotations.Sketch.corr_chaos
+#check BGT.Gap.Power.Rotations.Sketch.corr_split
+#print axioms BGT.Gap.Power.Rotations.Sketch.corr_split
+#check BGT.Gap.Power.Rotations.Sketch.OrthogonalTail.approx
+#print axioms BGT.Gap.Power.Rotations.Sketch.OrthogonalTail.approx
+#check BGT.Gap.Power.Rotations.Sketch.tail_approx
+#print axioms BGT.Gap.Power.Rotations.Sketch.tail_approx
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1424,5 +1467,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 507 then throwError "Only {checked} theorems were audited"
+  if checked < 522 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

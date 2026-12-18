@@ -382,3 +382,16 @@ public import PowerGap.QuadraticCriterion
 public import PowerGap.SingletonBound
 public import PowerGap.MixedEntries
 public import PowerGap.SecondDegree
+public import PowerGap.TranslateGaussian
+public import PowerGap.SymmetricWeight
+public import PowerGap.ShiftApproximation
+public import PowerGap.EvenShift
+public import PowerGap.QuadraticTranslation
+public import PowerGap.AverageExpansion
+public import PowerGap.SquareField
+public import PowerGap.HigherPart
+public import PowerGap.OrthogonalTests
+public import PowerGap.GaussianKernel
+public import PowerGap.SecondRegression
+public import PowerGap.CorrelationSplit
+public import PowerGap.SmallCorrelation

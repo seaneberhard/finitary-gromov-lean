@@ -1052,6 +1052,38 @@ $$
 
 The coefficient of $V$ on the right is at most $1/2$.
 
+### Correlations at small parameter
+
+For a continuous even field $H$ in the unit ball of a Euclidean space,
+remove its mean and its quadratic projection. Call the result $G$.
+Write $K(r)=\mathbb E\langle G(x),G(rx+ay)\rangle$ for independent
+standard vectors and $r^2+a^2=1$ with $a>0$.
+[CorrelationSplit](PowerGap/CorrelationSplit.lean) gives the exact
+identity for the covariance of $H$. Its quadratic contribution
+is $r^2 V/2$ and the remainder is $K(r)$.
+
+[SmallCorrelation](PowerGap/SmallCorrelation.lean) gives a first
+bound on the remainder,
+
+$$
+|K(r)|\le (r/a)^4\,\mathbb E\left[\lVert x\rVert^4\lVert G(x)\rVert\right].
+$$
+
+The constant here can depend on the dimension. The proof uses
+[TranslateGaussian](PowerGap/TranslateGaussian.lean) to shift $y$
+by $u=rx/a$. With $v=\lVert u\rVert^2/2$ and $w=\langle u,y\rangle$,
+the symmetric density has the elementary lower bound
+
+$$
+\exp(-v)\cosh w\ge (1-v)(1+w^2/2).
+$$
+
+The lower polynomial integrates to $1-v^2$. This bounds the
+$L^1$ distance from the density to $1+w^2/2-v$ by $2v^2$.
+[AverageExpansion](PowerGap/AverageExpansion.lean) identifies
+the resulting polynomial in $x$. Its pairing with $G$ integrates
+to zero by [OrthogonalTests](PowerGap/OrthogonalTests.lean).
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

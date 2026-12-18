@@ -526,6 +526,12 @@ import all PowerGap.AscentCost
 import all PowerGap.ScoreIteration
 import all PowerGap.OrbitExclusion
 import all PowerGap.ScaledRoom
+import all PowerGap.LimitedPacking
+import all PowerGap.PackingStep
+import all PowerGap.PackingScale
+import all PowerGap.PackingIteration
+import all PowerGap.PackingUpgrade
+import all PowerGap.LimitedExpansion
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -2414,6 +2420,42 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.gaussian_exclusion
 #check BGT.Gap.Power.Rotations.Sketch.scaled_joint
 #print axioms BGT.Gap.Power.Rotations.Sketch.scaled_joint
+#check BGT.Gap.Power.Rotations.sym_sub
+#print axioms BGT.Gap.Power.Rotations.sym_sub
+#check BGT.Gap.Power.Rotations.sym_words
+#print axioms BGT.Gap.Power.Rotations.sym_words
+#check BGT.Gap.Power.Rotations.precision_shrink
+#print axioms BGT.Gap.Power.Rotations.precision_shrink
+#check BGT.Gap.Power.Rotations.centers_apart
+#print axioms BGT.Gap.Power.Rotations.centers_apart
+#check BGT.Gap.Power.Rotations.CenterCover.step
+#print axioms BGT.Gap.Power.Rotations.CenterCover.step
+#check BGT.Gap.Power.Rotations.first_scale
+#print axioms BGT.Gap.Power.Rotations.first_scale
+#check BGT.Gap.Power.Rotations.find_scale
+#print axioms BGT.Gap.Power.Rotations.find_scale
+#check BGT.Gap.Power.Rotations.AtScale.next
+#print axioms BGT.Gap.Power.Rotations.AtScale.next
+#check BGT.Gap.Power.Rotations.AtScale.length
+#print axioms BGT.Gap.Power.Rotations.AtScale.length
+#check BGT.Gap.Power.Rotations.stage_start
+#print axioms BGT.Gap.Power.Rotations.stage_start
+#check BGT.Gap.Power.Rotations.stage_fits
+#print axioms BGT.Gap.Power.Rotations.stage_fits
+#check BGT.Gap.Power.Rotations.stage_advance
+#print axioms BGT.Gap.Power.Rotations.stage_advance
+#check BGT.Gap.Power.Rotations.AtScale.last
+#print axioms BGT.Gap.Power.Rotations.AtScale.last
+#check BGT.Gap.Power.Rotations.CenterCover.limit
+#print axioms BGT.Gap.Power.Rotations.CenterCover.limit
+#check BGT.Gap.Power.Rotations.CenterCover.grow
+#print axioms BGT.Gap.Power.Rotations.CenterCover.grow
+#check BGT.Gap.Power.Rotations.power_precision
+#print axioms BGT.Gap.Power.Rotations.power_precision
+#check BGT.Gap.Power.Rotations.upgrade
+#print axioms BGT.Gap.Power.Rotations.upgrade
+#check BGT.Gap.Power.Rotations.limited_of_expansion
+#print axioms BGT.Gap.Power.Rotations.limited_of_expansion
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -2438,5 +2480,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 943 then throwError "Only {checked} theorems were audited"
+  if checked < 961 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

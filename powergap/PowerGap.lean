@@ -524,3 +524,9 @@ public import PowerGap.AscentCost
 public import PowerGap.ScoreIteration
 public import PowerGap.OrbitExclusion
 public import PowerGap.ScaledRoom
+public import PowerGap.LimitedPacking
+public import PowerGap.PackingStep
+public import PowerGap.PackingScale
+public import PowerGap.PackingIteration
+public import PowerGap.PackingUpgrade
+public import PowerGap.LimitedExpansion

@@ -34,11 +34,11 @@ variable [Nontrivial E] [Finite I]
 theorem SafeFamily.gap_rank (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (fit : i+2 ≤ 30000)
-    (many : 2^(finrank ℝ E*t^236985) < price S R ((weak big).ρ 0)) :
-    236980+(i+i) ≤ e+1 := by
+    (many : 2^(finrank ℝ E*t^236235) < price S R ((weak big).ρ 0)) :
+    236230+(i+i) ≤ e+1 := by
   by_contra! h
   apply many.not_ge
-  refine p.gap_thin (j := 236980) big scale s b (by decide : 3 ≤ 4)
+  refine p.gap_thin (j := 236230) big scale s b (by decide : 3 ≤ 4)
     (by decide) (gap_initial_width big) (by decide) ?_
   intro T sub thin
   have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^(min (e+1) 300000) := by

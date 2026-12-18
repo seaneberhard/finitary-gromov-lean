@@ -31,9 +31,9 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K) :
-    Mixes law (invPower t 42900) := by
-  have dim : power t 236000 ≤ dR E := by
-    refine (power_mono big (by decide : 236000 ≤ 236998)).trans ?_
+    Mixes law (invPower t 43010) := by
+  have dim : power t 236100 ≤ dR E := by
+    refine (power_mono big (by decide : 236100 ≤ 236248)).trans ?_
     unfold power dR; exact_mod_cast p.rank
   have rank : dR Q ≤ power t 150000 := by
     refine le_trans ?_ (power_mono big (by decide : 149955 ≤ 150000))
@@ -44,14 +44,14 @@ theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
   have a : 64*(dR Q+1) ≤ 128*power t 150000 := by linarith only [rank,power_one big 150000]
   refine (mul_le_mul_of_nonneg_right a (power_pos big _).le).trans ?_
   rw [mul_assoc,power_mul]
-  exact (power_gain big (by decide : 150000+85800 < 236000) (by norm_num)).trans dim
+  exact (power_gain big (by decide : 150000+86020 < 236100) (by norm_num)).trans dim
 
 theorem coarse_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^236960) < f.card := by
+      2^(finrank ℝ E*t^236210) < f.card := by
   let := Ready.nontrivial p
-  have u : 2*(invPower t 31600)^2 ≤ invPower t 63010 := by
+  have u : 2*(invPower t 31900)^2 ≤ invPower t 63760 := by
     rw [sq,invPower_mul]
     exact invPower_gain big (by decide) (by norm_num)
   obtain ⟨s,ss,large,far⟩ := Ready.letter_packing p (invPower_pos big _) u
@@ -59,7 +59,7 @@ theorem coarse_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R
     (fun _ => atom_word p d) (all_scales p d) ss far
     (((Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.mul_le_mul_left (finrank ℝ E)
       (Nat.pow_le_pow_right (by omega : 0 < t)
-        (by decide : 236960+10 ≤ 236996)))).trans_lt large)) j
+        (by decide : 236210+10 ≤ 236246)))).trans_lt large)) j
 
 end Sampling
 

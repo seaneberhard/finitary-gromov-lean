@@ -47,28 +47,28 @@ theorem Design.not_early (scale : BlockScale t (finrank ℝ E) e)
   have a : 40000*invPower t 84000 ≤ invPower t (2*v)*invPower t 201 := by
     rw [invPower_mul]
     exact invPower_gain big (by omega) (by norm_num)
-  have room : finrank ℝ E*t^236910 ≤ finrank ℝ E*t^236960 :=
+  have room : finrank ℝ E*t^236200 ≤ finrank ℝ E*t^236210 :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by decide))
-  obtain ⟨f,r,n,cost,_,z⟩ := score_path (n := rounds t (2*v-22815)) p d o y
+  obtain ⟨f,r,n,cost,_,z⟩ := score_path (n := rounds t (2*v-21379)) p d o y
     (invPower_gain big (by omega) (by norm_num)) (invPower_pos big 100) le_rfl g card
     (fun _ x => (opening_cost big p.rank low top x).trans room) (invPower_pos big _).le l a
-  have h := new_start (ℓ := 22817) (by decide) p d o r n cost
+  have h := new_start (ℓ := 21381) (by decide) p d o r n cost
     ((opening_budget big p.rank low top le_rfl).trans room)
     (odds_threshold big (by omega) z)
   exact opening_conflict big scale.lo (Ready.has_one p) step.le none h
 
 theorem Design.after_opening (p : Ready big i h s₀ R J K)
     (d : Design law Q q t i h s₀ R J K) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^85990),
-      invPower t 45656 ≤ tau (op W) ∧ ShortTail (t^86290) J W := by
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^85240),
+      invPower t 42784 ≤ tau (op W) ∧ ShortTail (t^85540) J W := by
   obtain ⟨e,scale⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
   exact d.adaptive_word scale p (d.not_early scale p)
 
-theorem opening_windows_fit (big : 600001 ≤ t) {w : ℕ} (lo : 85990 ≤ w) (hi : w < 86230) :
-    t^85990+(2*45656+1)*t^w ≤ t^86230 := by
+theorem opening_windows_fit (big : 600001 ≤ t) {w : ℕ} (lo : 85240 ≤ w) (hi : w < 85480) :
+    t^85240+(2*42784+1)*t^w ≤ t^85480 := by
   have a := Nat.pow_le_pow_right (by omega : 0 < t) lo
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 86230 from hi)
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 85480 from hi)
   rw [pow_succ'] at k
   refine le_trans ?_ ((Nat.mul_le_mul_right _ (by omega : 120000 ≤ t)).trans k)
   omega

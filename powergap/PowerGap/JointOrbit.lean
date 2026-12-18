@@ -30,11 +30,11 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 theorem Design.full_orbit (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^86230)
+    (step : j ≤ t^85480)
     (g : Net ((relatives s₀ R)^orbitLength t q j) (resolution t j) a)
-    (tail : ShortTail (t^86290) J W) (main : SparseAd t e W H)
+    (tail : ShortTail (t^85540) J W) (main : SparseAd t e W H)
     (net : Net (a.image (turn W)) (intermediate t j) b) :
-    a.card ≤ 2^(finrank ℝ E*t^213777)*b.card := by
+    a.card ≤ 2^(finrank ℝ E*t^214527)*b.card := by
   classical
   obtain ⟨f,hf⟩ := net.assign
   refine card_le_mul_card_image_of_maps_to (f := fun V => f (turn W V))

@@ -36,13 +36,13 @@ variable [Nontrivial E]
 
 open TensorProduct Submodule
 
-theorem SafeFamily.fixed_count {b₀ : ℕ} (vl : 22822 ≤ b₀) (vh : b₀ ≤ 31515) (p : SafeFamily t D J S R) (big : 600001 ≤ t)
+theorem SafeFamily.fixed_count {b₀ : ℕ} (vl : 21386 ≤ b₀) (vh : b₀ ≤ 31890) (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : NoStart t e D J) (thin : ThinFamily S R J)
     {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)} {P : Submodule ℝ (E ⊗[ℝ] E)}
-    (cut : ‖Y*Pᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ P ≤ finrank ℝ E*t^(305006-2*b₀))
+    (cut : ‖Y*Pᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ P ≤ finrank ℝ E*t^(300197-2*b₀))
     (moved : ∀ i ∈ S, ‖Y (point (R i))-point (R i)‖ ≤ openingLimit t) :
-    S.card ≤ 2^(finrank ℝ E*t^((259390-2*b₀)+4)) := by
+    S.card ≤ 2^(finrank ℝ E*t^((257455-2*b₀)+4)) := by
   obtain ⟨Q,r,v,unit,h⟩ := fixed_images (v := fun i => point (R i)) cut
     (fun _ _ => point_unit _) (openingLimit_tiny big) moved
   have lim : 2*t^151200 ≤ finrank ℝ E :=
@@ -51,8 +51,8 @@ theorem SafeFamily.fixed_count {b₀ : ℕ} (vl : 22822 ≤ b₀) (vh : b₀ ≤
     (show 2 ≤ t^1 by rw [pow_one]; omega)
     (show ({2}:Finset ℕ).card ≤ t^1 by rw [pow_one,card_singleton]; omega)
     (by decide) (finrank ℝ E)
-  refine filter_card (i := 22812) (j := 259390-2*b₀) big finrank_pos scale.max (r.trans rank)
-    (by omega : 2+166000 ≤ 259390-2*b₀) (by omega) (by omega) (by omega) S R v unit
+  refine filter_card (i := 21376) (j := 257455-2*b₀) big finrank_pos scale.max (r.trans rank)
+    (by omega : 2+166000 ≤ 257455-2*b₀) (by omega) (by omega) (by omega) S R v unit
     (fun _ hq => by simp only [mem_singleton] at hq; omega)
     (fun _ hq => by simp only [mem_singleton] at hq; omega) lim deg ?_
   intro x hx y hy ne

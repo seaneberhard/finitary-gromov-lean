@@ -22,8 +22,8 @@ variable {t i j h q k e : ℕ} {r x y d : ℝ}
 def digitLength (t e q j : ℕ) :=
   6*orbitLength t q j * (digitRank t e*digitBase t e)
 
-theorem digit_upper (big : 600001 ≤ t) (a₀ : 236997 ≤ e) (b₀ : e ≤ 300000) (q : ℕ) (step : j ≤ t^86230) :
-    digitLength t e q j ≤ 2^(t^86490)*(q+1) := by
+theorem digit_upper (big : 600001 ≤ t) (a₀ : 236247 ≤ e) (b₀ : e ≤ 300000) (q : ℕ) (step : j ≤ t^85480) :
+    digitLength t e q j ≤ 2^(t^85740)*(q+1) := by
   have a : 6*(digitRank t e*digitBase t e) ≤ 2^(t^(300027-e)) := by
     have v := (mul_le_mul ((by norm_num : (6:ℝ) ≤ 80000).trans (tower_big big (300022-e) (by omega)))
       (digit_count big b₀) (Nat.cast_nonneg _) (tower_pos _ _).le).trans
@@ -37,34 +37,34 @@ theorem digit_upper (big : 600001 ≤ t) (a₀ : 236997 ≤ e) (b₀ : e ≤ 300
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide)
     (power_add (by omega) (by omega) (by decide)))
 
-theorem digit_limit (big : 600001 ≤ t) (a₀ : 236997 ≤ e) (b₀ : e ≤ 300000) (len : q ≤ 2^(t^236790)) (step : j ≤ t^86230) :
-    2*digitLength t e q j ≤ 2^(t^236850) := by
-  have p : 1 ≤ (2:ℕ)^(t^236790) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^236790) := by omega
+theorem digit_limit (big : 600001 ≤ t) (a₀ : 236247 ≤ e) (b₀ : e ≤ 300000) (len : q ≤ 2^(t^236040)) (step : j ≤ t^85480) :
+    2*digitLength t e q j ≤ 2^(t^236100) := by
+  have p : 1 ≤ (2:ℕ)^(t^236040) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^236040) := by omega
   refine (Nat.mul_le_mul_left 2 (digit_upper big a₀ b₀ q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 86490 < 236791)
-    (by decide : 236790 < 236791)
-  have f : t^236791 + 2 ≤ t^236850 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 85740 < 236041)
+    (by decide : 236040 < 236041)
+  have f : t^236041 + 2 ≤ t^236100 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 236791 < 236850) (by decide : 1 < 236850)
+      (by decide : 236041 < 236100) (by decide : 1 < 236100)
   omega
 
-theorem digit_width (big : 600001 ≤ t) (a₀ : 236997 ≤ e) (b₀ : e ≤ 300000) (hi : i*t^149955 < t^300000) (st : h ≤ 2)
-    (error : q*scalarTrack t i h ≤ (tower t 86505)⁻¹) (step : j ≤ t^86230) :
-    scalarWidth t i h (digitLength t e q j) ≤ (tower t 86490)⁻¹ := by
-  have r : tower t 86505 ≤ ((↑(2^(t^236850):ℕ):ℝ)^100) := by
+theorem digit_width (big : 600001 ≤ t) (a₀ : 236247 ≤ e) (b₀ : e ≤ 300000) (hi : i*t^149955 < t^300000) (st : h ≤ 2)
+    (error : q*scalarTrack t i h ≤ (tower t 85755)⁻¹) (step : j ≤ t^85480) :
+    scalarWidth t i h (digitLength t e q j) ≤ (tower t 85740)⁻¹ := by
+  have r : tower t 85755 ≤ ((↑(2^(t^236100):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 86505 ≤ 236850)).trans
+    exact (tower_mono big (by decide : 85755 ≤ 236100)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
-  have k : (↑(digitLength t e q j):ℝ) ≤ tower t 86490*((q:ℝ)+1) := by
+  have k : (↑(digitLength t e q j):ℝ) ≤ tower t 85740*((q:ℝ)+1) := by
     unfold tower
     exact_mod_cast digit_upper big a₀ b₀ q step
-  have g : digitLength t e q j * scalarTrack t i h ≤ tower t 86490 * (2*(tower t 86505)⁻¹) := by
+  have g : digitLength t e q j * scalarTrack t i h ≤ tower t 85740 * (2*(tower t 85755)⁻¹) := by
     refine (mul_le_mul_of_nonneg_right k (track_positive big _ _).le).trans ?_
     rw [mul_assoc,add_mul,one_mul,two_mul]
     exact mul_le_mul_of_nonneg_left (add_le_add error (track_margin big hi st)) (tower_pos _ _).le

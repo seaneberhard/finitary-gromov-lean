@@ -61,7 +61,7 @@ variable {t i h : ℕ} {big : 600001 ≤ t}
 
 theorem Ready.flat_pair (a : Ready big i h s B J K) (norm : ‖T‖ ≤ 1)
     (fixed : ∀ U ∈ relatives s B, ∃ W : Rot F,
-      2*‖T-congrIsometry (congrIsometry U U) W T‖ ≤ scalarTrack t i h*tower t 86560)
+      2*‖T-congrIsometry (congrIsometry U U) W T‖ ≤ scalarTrack t i h*tower t 85810)
     (flat : (finrank ℝ E:ℝ)*‖marginal (assocIsometry ℝ E E F T)‖ ≤ 10)
     (kill : ∀ z, PairHarmonic J K (mat T z)) :
     ‖marginal T‖ ≤ 2*(threshold t*dimensionFactor t (finrank ℝ E)) := by

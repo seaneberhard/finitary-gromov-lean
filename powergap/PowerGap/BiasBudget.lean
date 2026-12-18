@@ -18,10 +18,10 @@ namespace Sketch
 set_option exponentiation.threshold 1200000
 variable {t i j k : ℕ} {x y c : ℝ}
 
-def biasSteps (t : ℕ) := 150*(Nat.log 2 t+1)*65200
+def biasSteps (t : ℕ) := 150*(Nat.log 2 t+1)*65950
 
 theorem enough_steps (big : 600001 ≤ t) :
-    1 ≤ (1+(1:ℝ)/200)^(biasSteps t)*invPower t 65200 := by
+    1 ≤ (1+(1:ℝ)/200)^(biasSteps t)*invPower t 65950 := by
   rw [invPower,← div_eq_mul_inv,one_le_div (power_pos big _),biasSteps,pow_mul,pow_mul]
   have h : (2:ℝ) ≤ (1+1/200)^150 := by
     have r : (1:ℝ)+25*(1/200) ≤ (1+1/200)^25 := by norm_num
@@ -33,17 +33,17 @@ theorem enough_steps (big : 600001 ≤ t) :
   rw [power,Nat.cast_pow]
   exact pow_le_pow_left₀ (by positivity) (g.trans (pow_le_pow_left₀ (by norm_num) h _)) _
 
-theorem steps_length (big : 600001 ≤ t) : 2^biasSteps t ≤ t^19560000 := by
+theorem steps_length (big : 600001 ≤ t) : 2^biasSteps t ≤ t^19785000 := by
   have r : 2^(Nat.log 2 t+1) ≤ t^2 := by
     rw [pow_succ,sq]
     exact Nat.mul_le_mul (Nat.pow_log_le_self _ (by omega)) (by omega)
-  rw [biasSteps,Nat.mul_comm 150,pow_mul,pow_mul,show 19560000 = 2*150*65200 by decide,
+  rw [biasSteps,Nat.mul_comm 150,pow_mul,pow_mul,show 19785000 = 2*150*65950 by decide,
     pow_mul t,pow_mul t]
   exact Nat.pow_le_pow_left (Nat.pow_le_pow_left r _) _
 
 theorem finish_length (big : 600001 ≤ t) (q : ℕ) :
-    2^(biasSteps t+2)*(1+4*q) ≤ t^19560001*(q+1) := by
-  rw [pow_add,mul_assoc,show 19560001 = 19560000+1 by decide,pow_succ t 19560000,mul_assoc]
+    2^(biasSteps t+2)*(1+4*q) ≤ t^19785001*(q+1) := by
+  rw [pow_add,mul_assoc,show 19785001 = 19785000+1 by decide,pow_succ t 19785000,mul_assoc]
   apply Nat.mul_le_mul (steps_length big)
   exact le_trans (by omega : 2^2*(1+4*q) ≤ 20*(q+1)) (Nat.mul_le_mul_right _ (by omega))
 

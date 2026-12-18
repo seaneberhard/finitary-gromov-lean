@@ -31,17 +31,17 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 variable {b₀ r₀ z w : ℕ}
 
 theorem Design.filtered_window (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 537004 ≤ 236979+213850+r)
+    {r z : ℕ} (fee : 536254 ≤ 236229+214600+r)
     (fit : l+2 ≤ 30000) (lo : 20 ≤ l)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q (z+t^r)) J)
-    (room : z+t^r ≤ t^86230) {W : Rot E}
-    (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^86290) J W) :
+    (room : z+t^r ≤ t^85480) {W : Rot E}
+    (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^85540) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge l)))*b.card ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
   have rank := Ready.gap_rank scale p fit none
-  have pay : 537004 ≤ e+gapCharge l+r := by unfold gapCharge; omega
+  have pay : 536254 ≤ e+gapCharge l+r := by unfold gapCharge; omega
   obtain ⟨H,u⟩ := seed.cut big scale
   obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.variable_window p scale.lower pay z room
   have r' := length_mono t q zj

@@ -32,8 +32,8 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 theorem Design.adaptive_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (start : ¬NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^85990),
-      invPower t 45656 ≤ tau (op W) ∧ ShortTail (t^86290) J W := by
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^85240),
+      invPower t 42784 ≤ tau (op W) ∧ ShortTail (t^85540) J W := by
   have sqr := d.can_square p
   have one := Ready.has_one p
   have le := span_base big q
@@ -48,7 +48,7 @@ theorem Design.adaptive_word (scale : BlockScale t (finrank ℝ E) e)
       le_trans (by omega : 2*openingSpan t q+4*q ≤ 6*openingSpan t q)
         (Nat.mul_le_mul_right _ (le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide) _)))
     exact ⟨W,pow_subset_pow_right one (l.trans (span_room big q)) w,
-      (keep_bias big (show invPower t 22822 ≤ bias J V from hv.le)
+      (keep_bias big (show invPower t 21386 ≤ bias J V from hv.le)
         (by decide) (by decide)).trans con.real,con.tail u⟩
   push Not at hi
   obtain ⟨V,v,b,g⟩ := hi

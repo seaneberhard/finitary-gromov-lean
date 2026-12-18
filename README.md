@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{21}{79}=2.265822784810\ldots
+\alpha_{\ast}=2+\frac{17}{63}=2.269841269841\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/237000>2+31/119$ in
+Lean proves $\alpha_{\ast}=1+300000/236250>2+21/79$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,12 +82,12 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-A [polynomial in eigenvalue ratios](powergap/PowerGap/OrderDetector.lean)
-tests many short orders at once. We then
-[choose a power](powergap/PowerGap/WeightedWord.lean) by weighting its
-squared trace by the time to the first nearly scalar power. A
-[divisor sum](powergap/PowerGap/WeightedGcd.lean) bounds the sum of the
-squared traces. This lowers the dimension needed for counting
+We [choose a power](powergap/PowerGap/WeightedWord.lean) by
+weighting the [clipped fourth power](powergap/PowerGap/TraceClip.lean)
+of its trace by the time to the first nearly scalar power. A
+[sum over divisors](powergap/PowerGap/RootPrice.lean) then gives a
+[bound on the sum of squared traces](powergap/PowerGap/FourthTrace.lean).
+This reduces the dimension needed for counting
 [conjugates](powergap/PowerGap/OpeningCuts.lean).
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series

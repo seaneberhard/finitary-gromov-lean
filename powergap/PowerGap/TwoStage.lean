@@ -31,14 +31,14 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
 omit [Finite I] in
 theorem block_amplify {l : ℕ} (big : 600001 ≤ t) (dp : 0 < l)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)
-    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t 42900))
-    (sub : s ⊆ S) (sep : Separated R s (invPower t 31600))
+    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t 43010))
+    (sub : s ⊆ S) (sep : Separated R s (invPower t 31900))
     (many : 2^(l*t^(k+10)) < s.card) (j : ℕ) :
     ∃ f ⊆ D^(orbitLength t q j), Apart f (invPower t 100) ∧ 2^(l*t^k) < f.card := by
   let m := coarseBlock t q
   have lm : 2*q+1 ≤ m := block_short big q
   have tp : 0 < t := by omega
-  have u := amplify (invPower_pos big 21450) (invPower_pos big 31600)
+  have u := amplify (invPower_pos big 21505) (invPower_pos big 31900)
     (scale_span big (by decide) (by omega)) one sym (by omega : 1 ≤ m) diff short
     (fun _ lo hi => wide_shell big lo hi mix q) sub sep
     ((pack_cost big dp (by omega : k+5+5 ≤ k+10)).trans_lt many)
@@ -51,9 +51,9 @@ theorem block_amplify {l : ℕ} (big : 600001 ≤ t) (dp : 0 < l)
     rw [show 2*1=1+1 by decide,pow_add,pow_one]
     simpa using mul_mem_mul (show z.2 ∈ A from pow_subset_pow_right one
       (by omega : 2*q ≤ m+m) (short _ hz)) ha
-  have y : Separated id a (invPower t 21450) := fa
-  have w := amplify (invPower_pos big 100) (invPower_pos big 21450)
-    (scale_span big (by decide) (by omega)) ha ia (pow_pos tp 42901 : 1 ≤ t^42901)
+  have y : Separated id a (invPower t 21505) := fa
+  have w := amplify (invPower_pos big 100) (invPower_pos big 21505)
+    (scale_span big (by decide) (by omega)) ha ia (pow_pos tp 43011 : 1 ≤ t^43011)
     (relatives_block sym sa) v (fun _ lo hi => regular_shell big lo hi mix)
     Subset.rfl y ((pack_cost big dp (le_refl (k+5))).trans_lt ca)
   obtain ⟨f,sf,af,cf⟩ := w

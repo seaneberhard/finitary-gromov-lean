@@ -23,7 +23,7 @@ variable {t i h : ℕ} {big : 600001 ≤ t}
 
 theorem Ready.pair_bound (a : Ready big i h s B J K) (c : Covariance D)
     (fixed : Fixed (relatives s B) (fun U => congrIsometry U U)
-      D (scalarTrack t i h*tower t 86560))
+      D (scalarTrack t i h*tower t 85810))
     (flat : ∀ y, ‖y‖ = 1 → ∃ v, ‖v‖ ≤ 1 ∧ PairHarmonic J K v ∧
       (finrank ℝ E:ℝ)*‖mat v‖^2 ≤ 10 ∧ ⟪D y,y⟫ = |⟪y,v⟫|^2) :
     ‖D‖ ≤ 2*(threshold t*dimensionFactor t (finrank ℝ E)) := by

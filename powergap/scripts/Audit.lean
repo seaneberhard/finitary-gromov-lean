@@ -988,6 +988,14 @@ import all PowerGap.StablePowers
 import all PowerGap.BalancedTrace
 import all PowerGap.BalancedAdjoint
 import all PowerGap.WeightedWord
+import all PowerGap.RootFactors
+import all PowerGap.RootBand
+import all PowerGap.RootBands
+import all PowerGap.RootPrice
+import all PowerGap.RootGcd
+import all PowerGap.RootAverage
+import all PowerGap.TraceClip
+import all PowerGap.FourthTrace
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -4890,6 +4898,58 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.weighted_word
 #check BGT.Gap.Power.Rotations.Sketch.Ready.balanced_start
 #print axioms BGT.Gap.Power.Rotations.Sketch.Ready.balanced_start
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.root_factors
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.root_factors
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.root_band
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.root_band
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.below_256
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.below_256
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.large_product
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.large_product
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.root_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.root_price
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.root_multiples
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.root_multiples
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.root_gcd
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.root_gcd
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.root_charge
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.root_charge
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.bounded_orders
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.bounded_orders
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.root_average
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.root_average
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.clip_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.clip_le
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.clip_start
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.clip_start
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.clip_floor
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.clip_floor
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.root_tail
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.root_tail
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.fourth_trace
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.fourth_trace
+#check BGT.Gap.Power.Rotations.Sketch.tested_fit
+#print axioms BGT.Gap.Power.Rotations.Sketch.tested_fit
+#check BGT.Gap.Power.Rotations.Sketch.weighted_word
+#print axioms BGT.Gap.Power.Rotations.Sketch.weighted_word
+#check BGT.Gap.Power.Rotations.Sketch.Ready.balanced_start
+#print axioms BGT.Gap.Power.Rotations.Sketch.Ready.balanced_start
+#check BGT.Gap.Power.Rotations.Sketch.OpeningWord.ad_mass
+#print axioms BGT.Gap.Power.Rotations.Sketch.OpeningWord.ad_mass
+#check BGT.Gap.Power.Rotations.Sketch.OpeningWord.cut
+#print axioms BGT.Gap.Power.Rotations.Sketch.OpeningWord.cut
+#check BGT.Gap.Power.Rotations.Sketch.OpeningWord.cell
+#print axioms BGT.Gap.Power.Rotations.Sketch.OpeningWord.cell
+#check BGT.Gap.Power.Rotations.Sketch.Design.opening_window
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.opening_window
+#check BGT.Gap.Power.Rotations.Sketch.Design.opening_family
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.opening_family
+#check BGT.Gap.Power.Rotations.Sketch.opening_budget
+#print axioms BGT.Gap.Power.Rotations.Sketch.opening_budget
+#check BGT.Gap.Power.Rotations.Sketch.Design.not_early
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.not_early
+#check BGT.Gap.Power.Rotations.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Sketch.two_ascents
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -4914,5 +4974,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 1950 then throwError "Only {checked} theorems were audited"
+  if checked < 1976 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

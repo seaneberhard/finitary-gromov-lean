@@ -20,7 +20,7 @@ variable {I E F α β : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {a θ : ℝ} {s : Finset I} {f : I → E} {g : I → F} {k m : ℕ}
 open scoped Classical
 
-set_option exponentiation.threshold 19560000
+set_option exponentiation.threshold 19785000
 variable {t d n r i j z : ℕ}
 
 theorem blade_copies (size : r ≤ 2^(2*d)) :

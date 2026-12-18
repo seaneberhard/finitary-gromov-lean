@@ -14,7 +14,7 @@ open scoped Pointwise
 set_option exponentiation.threshold 600000 in
 theorem relative_series :
     ∃ c > 0, ∀ᶠ R : ℝ in atTop, Uniform endpoint c R :=
-  relative_of_rotation (A := 300000) (B := 237000) (h := 237000) (T := 600001)
+  relative_of_rotation (A := 300000) (B := 236250) (h := 236250) (T := 600001)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     packing_exact (by norm_num)
 

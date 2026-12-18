@@ -42,18 +42,18 @@ theorem common_trace [Nontrivial E] (h : a.Nonempty)
   rw [real_inner_comm,frame_inner,adj_op_inv,inv_one,map_one,one_mul,eq] at f
   exact pow_le_pow_left₀ p (hi.trans f) _
 
-theorem opening_fee {v : ℕ} (top : v ≤ 31515) :
-    (2*v-22815+42)*800 ≤ (2*v-22815+100)*799 := by omega
+theorem opening_fee {v : ℕ} (top : v ≤ 31890) :
+    (2*v-21379+42)*800 ≤ (2*v-21379+100)*799 := by omega
 
-theorem opening_budget (big : 600001 ≤ t) {d v : ℕ} (base : t^236998 ≤ d)
-    (low : 22822 ≤ v) (top : v ≤ 31515) (small : n ≤ rounds t (2*v-22815)) :
-    charges t (2*(d*t^(259400-2*v))) n+20*d ≤ d*t^236910 := by
+theorem opening_budget (big : 600001 ≤ t) {d v : ℕ} (base : t^236248 ≤ d)
+    (low : 21386 ≤ v) (top : v ≤ 31890) (small : n ≤ rounds t (2*v-21379)) :
+    charges t (2*(d*t^(257465-2*v))) n+20*d ≤ d*t^236200 := by
   have dp := (pow_pos (by omega : 0 < t) _).trans_le base
   exact charge_budget big dp (by omega) (by omega) small (opening_fee top)
 
-theorem opening_cost (big : 600001 ≤ t) {d v : ℕ} (base : t^236998 ≤ d)
-    (low : 22822 ≤ v) (top : v ≤ 31515) (small : n ≤ rounds t (2*v-22815)) :
-    charges t (2*(d*t^(259400-2*v))) n+1 ≤ d*t^236910 := by
+theorem opening_cost (big : 600001 ≤ t) {d v : ℕ} (base : t^236248 ≤ d)
+    (low : 21386 ≤ v) (top : v ≤ 31890) (small : n ≤ rounds t (2*v-21379)) :
+    charges t (2*(d*t^(257465-2*v))) n+1 ≤ d*t^236200 := by
   have p : 0 < d := (pow_pos (by omega : 0 < t) _).trans_le base
   exact (Nat.add_le_add_left (by omega : 1 ≤ 20*d) _).trans (opening_budget big base low top small)
 

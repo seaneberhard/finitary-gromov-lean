@@ -33,15 +33,15 @@ set_option exponentiation.threshold 1200000
 variable {t e d f i L : ℕ} {big : 600001 ≤ t}
 
 structure ArcScale (t e d : ℕ) : Prop where
-  lo : 236997 ≤ e
+  lo : 236247 ≤ e
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   max : d ≤ t^300000
 
-def openingLength (t : ℕ) := t^63800
-def openingPowers (t : ℕ) := t^63801
-def openingTrace (t : ℕ) := invPower t 31515
-def openingLimit (t : ℕ) := invPower t 22822
+def openingLength (t : ℕ) := t^84900
+def openingPowers (t : ℕ) := t^84901
+def openingTrace (t : ℕ) := invPower t 31890
+def openingLimit (t : ℕ) := invPower t 21386
 
 abbrev NoStart (t e : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E) :=
   Early D J (arcThreshold t e) (openingLimit t)
@@ -55,7 +55,7 @@ abbrev SafeFamily (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
 
 theorem two_openingLength (big : 600001 ≤ t) :
     2*openingLength t ≤ openingPowers t := by
-  rw [openingLength,openingPowers,pow_succ' t 63800]
+  rw [openingLength,openingPowers,pow_succ' t 84900]
   exact Nat.mul_le_mul_right _ (by omega)
 
 theorem openingLength_pos (big : 600001 ≤ t) : 0 < openingLength t :=
@@ -80,7 +80,7 @@ theorem SafePair.decay (p : SafePair t D J V) (big : 600001 ≤ t)
     (b : NoStart t e D J) (hi : 1/100 < bias J (V^q)) (lo : bias J V ≤ 1/100)
     (pq : 0 < q) (lim : q ≤ openingPowers t)
     (tr : openingTrace t ≤ |tau (op V)|)
-    (cap : j ≤ 237000) (ip : i ≤ 300000) :
+    (cap : j ≤ 236250) (ip : i ≤ 300000) :
     |angleFilter (2*t^151200) q V| ≤ invPower t i^(finrank ℝ E*t^j) := by
   refine (EarlyOrbit.kill p s b hi lo (arcLength_pos t) pq lim
     (invPower_pos big _) tr (arcThreshold_pos big e).le (arcThreshold_small big scale.lo)
@@ -91,7 +91,7 @@ theorem SafePair.decay (p : SafePair t D J V) (big : 600001 ≤ t)
 
 theorem SafeFamily.thin (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
-    (b : NoStart t e D J) (le : startRadius t ≤ δ) (room : 169203 ≤ j+4)
+    (b : NoStart t e D J) (le : startRadius t ≤ δ) (room : 172603 ≤ j+4)
     (cap : ∀ T ⊆ S, ThinFamily T R J → T.card ≤ 2^(finrank ℝ E*t^(j+4))) :
     price S R δ ≤ 2^(finrank ℝ E*t^(j+5)) := by
   exact (EarlyFamily.cluster p s b (arcLength_pos t) (lt_of_lt_of_le (by decide : 0 < 2)

@@ -40,17 +40,17 @@ theorem coarse_fit (big : 600001 ≤ t) (v : e ≤ 300000) (j : ℕ) :
   linarith only [d,w]
 
 theorem fine_fit (big : 600001 ≤ t) :
-    1+(tower t 86302)⁻¹ ≤ 2^(t^86303)*(tower t 86302)⁻¹ := by
-  have a : (tower t 86302)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
-  apply le_trans (by linarith only [a] : 1+(tower t 86302)⁻¹ ≤ 2)
+    1+(tower t 85552)⁻¹ ≤ 2^(t^85553)*(tower t 85552)⁻¹ := by
+  have a : (tower t 85552)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
+  apply le_trans (by linarith only [a] : 1+(tower t 85552)⁻¹ ≤ 2)
   rw [← div_eq_mul_inv,le_div_iff₀ (tower_pos _ _)]
   exact (mul_le_mul_of_nonneg_right
-    ((by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big 86302 (by decide)))
-    (tower_pos _ _).le).trans (radix_product big (by decide : 86302 < 86303) (by decide))
+    ((by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big 85552 (by decide)))
+    (tower_pos _ _).le).trans (radix_product big (by decide : 85552 < 85553) (by decide))
 
 theorem refinement_price (big : 600001 ≤ t) {k d : ℕ}
     (rk : k ≤ t^149955) :
-    t^86303*((8*k+4)*d) ≤ d*t^236259 := by
+    t^85553*((8*k+4)*d) ≤ d*t^235509 := by
   have a : 1 ≤ t^149955 := one_le_pow₀ (by omega)
   have p : 8*k+4 ≤ t^149956 := by
     rw [pow_succ' t 149955]
@@ -68,15 +68,15 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem Design.coarse_net (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^86230)
+    (step : j ≤ t^85480)
     (v : Net ((relatives s₀ R)^orbitLength t q j) (resolution t j) a) :
-    ∃ b ⊆ a, Apart b (coarse t e j) ∧ a.card ≤ 2^(finrank ℝ E*t^236259)*b.card := by
+    ∃ b ⊆ a, Apart b (coarse t e j) ∧ a.card ≤ 2^(finrank ℝ E*t^235509)*b.card := by
   let := Ready.nontrivial p
   have ed : dR E ≤ power t 300000 := Nat.cast_le.mpr p.dim
   obtain ⟨u,_,e,_⟩ := digit_relative big scale.hi (dR_nonneg E) ed
-  have l := (tower_fraction big (by decide : 4 < 86302) (by decide : 86240 < 86302)
+  have l := (tower_fraction big (by decide : 4 < 85552) (by decide : 85490 < 85552)
     (dimension_small big (dR_nonneg E) ed).1).trans (fine_floor big step)
-  obtain ⟨b,sub,w,f⟩ := thin_net p.units v.apart (inv_pos.mpr (tower_pos t 86302))
+  obtain ⟨b,sub,w,f⟩ := thin_net p.units v.apart (inv_pos.mpr (tower_pos t 85552))
     (fine_fit big) l (inv_nonneg.mpr (tower_pos _ _).le) u e
     (inv_nonneg.mpr (tower_pos _ _).le)
     (fun V u W w ne near => d.local_pairs scale p step (v.subset u) (v.subset w)

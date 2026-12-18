@@ -28,7 +28,7 @@ variable [Nontrivial E]
 
 theorem OpeningWord.ad_mass (w : OpeningWord t v J W) (big : 600001 ≤ t) :
     realTr (adjoint (adAverage W (balancedLength t v))*adAverage W (balancedLength t v)) ≤
-      2*dR E^2 / power t (2*v-5005) := by
+      2*dR E^2 / power t (2*v-196) := by
   have i := w.lo
   rw [power,Nat.cast_pow]
   exact Spectrum.ad_mass big (by omega) w.squares
@@ -36,7 +36,7 @@ theorem OpeningWord.ad_mass (w : OpeningWord t v J W) (big : 600001 ≤ t) :
 theorem OpeningWord.edge_mass (w : OpeningWord t v J W) (big : 600001 ≤ t)
     (P : Submodule ℝ E) :
     realTr (adjoint (edges P*adAverage W (balancedLength t v))*(edges P*adAverage W (balancedLength t v))) ≤
-      4*dR P*dR E / power t 22822 := by
+      4*dR P*dR E / power t 21386 := by
   let L := balancedLength t v
   have pl : 0 < (L:ℝ) := Nat.cast_pos.mpr (balancedLength_pos big v)
   have z : 0 ≤ dR E*openingLimit t :=
@@ -53,7 +53,7 @@ theorem OpeningWord.edge_mass (w : OpeningWord t v J W) (big : 600001 ≤ t)
   have a := (edge_sum P W L).trans
     (mul_le_mul_of_nonneg_left sq (by have := dR_nonneg P; positivity))
   refine (mul_le_mul_of_nonneg_left a (sq_nonneg _)).trans ?_
-  have b : (L:ℝ)⁻¹ ≤ openingLimit t := invPower_mono big (show 22822 ≤ 2*v by have i := w.lo; omega)
+  have b : (L:ℝ)⁻¹ ≤ openingLimit t := invPower_mono big (show 21386 ≤ 2*v by have i := w.lo; omega)
   have le := mul_le_mul_of_nonneg_left b (mul_nonneg (dR_nonneg P) (dR_nonneg E))
   change ((L:ℝ)⁻¹)^2*(2*dR P*(L*(dR E+L*(dR E*openingLimit t)))) ≤ _
   rw [div_eq_mul_inv]

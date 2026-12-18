@@ -56,7 +56,7 @@ theorem Design.ascend_at (p : Ready big i h S R J K) (d : Design law Q q t i h S
 theorem Design.accurate (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K) :
     64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t 84000 := by
   have dim : power t 235000 ≤ dR E := by
-    refine (power_mono big (by decide : 235000 ≤ 236998)).trans ?_
+    refine (power_mono big (by decide : 235000 ≤ 236248)).trans ?_
     unfold power dR; exact_mod_cast p.rank
   have rank : dR Q ≤ power t 150000 := by
     refine le_trans ?_ (power_mono big (by decide : 149955 ≤ 150000))

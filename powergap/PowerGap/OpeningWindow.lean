@@ -30,7 +30,7 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {a b c D : Finset (Rot E)}
 
 theorem opening_width (big : 600001 ≤ t) : startRadius t ≤ (weak big).ρ 0 := by
-  change (tower t 18000)⁻¹ ≤ widthAt (t^300000) 3 0
+  change (tower t 21400)⁻¹ ≤ widthAt (t^300000) 3 0
   refine (inv_anti₀ (by norm_num : (0:ℝ) < 80000) (tower_big big _ (by decide))).trans ?_
   norm_num [widthAt]
 
@@ -52,7 +52,7 @@ theorem Ready.balanced_start (p : Ready big i h s₀ R J K)
     ∃ W ∈ (relatives s₀ R)^orbitLength t q 0, ∃ v, OpeningWord t v J W := by
   let := Ready.nontrivial p
   obtain ⟨U,hu,u⟩ := Ready.opening_word p scale none
-  have room := opening_wide big q (by omega : 0 ≤ t^61000)
+  have room := opening_wide big q (by omega : 0 ≤ t^63800)
   have mem (j : ℕ) (l : j ≤ testedLength t) : U^j ∈ (relatives s₀ R)^openingSpan t q := by
     have b := l.trans (tested_fit big q 0)
     exact pow_subset_pow_right (Ready.has_one p) (by omega) (pow_mem_pow hu)
@@ -61,18 +61,18 @@ theorem Ready.balanced_start (p : Ready big i h s₀ R J K)
   exact ⟨U^k,pow_subset_pow_right (Ready.has_one p) (km.trans (tested_fit big q 0))
     (pow_mem_pow hu),v,g⟩
 
-theorem Design.opening_window {v : ℕ} (vh : v ≤ 31515) (p : Ready big i h s₀ R J K)
+theorem Design.opening_window {v : ℕ} (vh : v ≤ 31890) (p : Ready big i h s₀ R J K)
     (d : Design law Q q t i h s₀ R J K)
     (scale : BlockScale t (finrank ℝ E) e)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ j < t^61000, ∃ a c : Finset (Rot E),
+    ∃ j < t^63800, ∃ a c : Finset (Rot E),
       Net ((relatives s₀ R)^orbitLength t q j) (resolution t j) a ∧
       Net ((relatives s₀ R)^(32*orbitLength t q j)) (resolution t (j+1)) c ∧
-      c.card ≤ 2^(finrank ℝ E*t^(259400-2*v))*a.card := by
+      c.card ≤ 2^(finrank ℝ E*t^(257465-2*v))*a.card := by
   have u := Ready.gap_initial scale p none
   obtain ⟨j,_,step,a,c,g,f,y⟩ := d.variable_window p scale.lower
-    (by omega : 537004 ≤ e+(259400-2*v)+61000) 0
-    (by simpa using Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 61000 ≤ 86230))
+    (by omega : 536254 ≤ e+(257465-2*v)+63800) 0
+    (by simpa using Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 63800 ≤ 85480))
   exact ⟨j,by simpa using step,a,c,g,f,y⟩
 
 end Sketch

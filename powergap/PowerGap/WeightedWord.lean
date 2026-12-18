@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.BalancedTrace
+public import PowerGap.FourthTrace
 public import PowerGap.EarlyOrbit
 public import PowerGap.LengthScales
 public import PowerGap.BiasLoss
@@ -36,13 +36,13 @@ theorem balancedLength_pos (big : 600001 ≤ t) (v : ℕ) : 0 < balancedLength t
   pow_pos (by omega) _
 
 structure OpeningWord (t v : ℕ) (J : E →L[ℝ] E) (W : Rot E) : Prop where
-  lo : 22822 ≤ v
-  hi : v ≤ 31515
+  lo : 21386 ≤ v
+  hi : v ≤ 31890
   trace : invPower t v ≤ |tau (op W)|
-  powers : ∀ j, 0 < j → j ≤ balancedLength t v → bias J (W^j) ≤ invPower t 22822
-  squares : ∑ j ∈ range (balancedLength t v), tau (op (W^(j+1)))^2 ≤ (t:ℝ)^5004
+  powers : ∀ j, 0 < j → j ≤ balancedLength t v → bias J (W^j) ≤ invPower t 21386
+  squares : ∑ j ∈ range (balancedLength t v), tau (op (W^(j+1)))^2 ≤ (t:ℝ)^195
 
-def testedLength (t : ℕ) := (t^63800)^63800 * (t^63800*t^63800)
+def testedLength (t : ℕ) := (t^84900)^84900 * (t^84900*t^84900)
 
 theorem tested_fit (big : 600001 ≤ t) (q j : ℕ) :
     testedLength t ≤ orbitLength t q j := by
@@ -52,7 +52,7 @@ theorem tested_fit (big : 600001 ≤ t) (q j : ℕ) :
 
 variable {D : Finset (Rot E)} {ε : ℝ}
 
-theorem high_difference (s : ScalarList J K) (a : Early D J ε (invPower t 22822))
+theorem high_difference (s : ScalarList J K) (a : Early D J ε (invPower t 21386))
     (np : 0 ≤ ε) (tiny : ε ≤ 1/100) (ij : j < n)
     (m : W^n ∈ D) (v : W^j ∈ D)
     (x : 1/100 < bias J (W^n)) (y : 1/100 < bias J (W^j)) :
@@ -65,40 +65,38 @@ theorem high_difference (s : ScalarList J K) (a : Early D J ε (invPower t 22822
     rw [mul_inv_eq_iff_eq_mul,← pow_add,Nat.sub_add_cancel ij.le]] at h
 
 theorem weighted_word (big : 600001 ≤ t) (s : ScalarList J K)
-    (a : Early D J ε (invPower t 22822)) (np : 0 ≤ ε) (tiny : ε ≤ 1/100)
+    (a : Early D J ε (invPower t 21386)) (np : 0 ≤ ε) (tiny : ε ≤ 1/100)
     (mem : ∀ j ≤ testedLength t, W^j ∈ D)
-    (trace : invPower t 31515 ≤ |tau (op W)|)
-    (clear : ∀ j, 0 < j → j ≤ t^63800 → bias J (W^j) ≤ invPower t 22822) :
+    (trace : invPower t 31890 ≤ |tau (op W)|)
+    (clear : ∀ j, 0 < j → j ≤ t^84900 → bias J (W^j) ≤ invPower t 21386) :
     ∃ k ≤ testedLength t, ∃ v, OpeningWord t v J (W^k) := by
-  let M := t^63800
+  let M := t^84900
   let A := fun i : ℕ => 1/100 < bias J (W^i)
   let f := fun i : ℕ => |tau (op (W^i))|
   have mp : 0 < M := pow_pos (by omega) _
   have pos : 0 < M*M := Nat.mul_pos mp mp
-  have word (k i : ℕ) (h : k ≤ M^63800) (u : i ≤ M*M) : W^(k*i) ∈ D :=
+  have word (k i : ℕ) (h : k ≤ M^84900) (u : i ≤ M*M) : W^(k*i) ∈ D :=
     mem _ (Nat.mul_le_mul h u)
-  have tested (k : ℕ) (h : k ≤ M^63800) : W^k ∈ D :=
-    mem _ (h.trans (Nat.le_mul_of_pos_right _ pos))
-  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^63800) (i : ℕ) (u : i ≤ M*M)
+  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^84900) (i : ℕ) (u : i ≤ M*M)
       (j : ℕ) (l : j < i) (x : A (k*i)) (y : A (k*j)) : A (k*(i-j)) := by
     rw [Nat.mul_sub]
     exact high_difference s a np tiny (Nat.mul_lt_mul_of_pos_left l kp)
       (word k i h u) (word k j h (by omega)) x y
-  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^63800) (x : ¬ A k) (y : ¬ A (k*2)) :
-      f k ≤ ((t:ℝ)^22822)⁻¹ := by
+  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^84900*(M*M)) (x : ¬ A k) (y : ¬ A (k*2)) :
+      f k ≤ ((t:ℝ)^21386)⁻¹ := by
     have b : bias J ((W^k)^2) ≤ 1/100 := by rw [← pow_mul]; exact le_of_not_gt y
-    have g := a.low (tested k h) (le_of_not_gt x) b
+    have g := a.low (mem k h) (le_of_not_gt x) b
     rw [← Nat.cast_pow]
     exact (Complex.abs_re_le_norm (ctau J (op (W^k)))).trans g
-  have start : ((t:ℝ)^31515)⁻¹ ≤ f 1 := by
+  have start : ((t:ℝ)^31890)⁻¹ ≤ f 1 := by
     simp only [f,pow_one,← Nat.cast_pow]
     exact trace
   have first (j : ℕ) (jp : 0 < j) (le : j ≤ M) : ¬ A j :=
-    not_lt_of_ge ((clear j jp le).trans ((invPower_tiny big (by decide : 1 ≤ 22822)).trans
+    not_lt_of_ge ((clear j jp le).trans ((invPower_tiny big (by decide : 1 ≤ 21386)).trans
       (by norm_num)))
-  obtain ⟨k,_,km,v,vl,vh,tr,r,c⟩ := balanced_trace (A := A) (W := f)
-    big (by decide : 0 < 22822) (by decide : 22822 ≤ 31515)
-    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 2*31515+3 ≤ 63800))
+  obtain ⟨k,_,km,v,vl,vh,tr,r,c⟩ := fourth_trace (A := A) (W := f)
+    big (by decide : 0 < 21386) (by decide : 21386 ≤ 31890)
+    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 2*(2*31890-21386)+3 ≤ 84900))
     (le_refl M) (fun _ => ⟨abs_nonneg _,(tau_bound _).trans (norm_op _)⟩)
     start first order low
   refine ⟨k,km.trans (Nat.le_mul_of_pos_right _ pos),v,vl,vh,?_,?_,?_⟩

@@ -45,9 +45,9 @@ theorem odds_threshold (big : 600001 ≤ t) {x : ℝ} {w ℓ s : ℕ}
 
 theorem first_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c)
-    (price : c.card ≤ 2^(2*(finrank ℝ E*t^213777))*b.card) {e ℓ : ℕ} (top : e ≤ 37332)
+    (price : c.card ≤ 2^(2*(finrank ℝ E*t^214527))*b.card) {e ℓ : ℕ} (top : e ≤ 37332)
     (hi : ∀ V ∈ b, invPower t e ≤ tau (op V))
-    (fit : ℓ+8 < 32600) (gain : e+e ≤ 21000+(ℓ+2)) :
+    (fit : ℓ+8 < 32975) (gain : e+e ≤ 21000+(ℓ+2)) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p
   have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le hi

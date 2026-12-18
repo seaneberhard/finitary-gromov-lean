@@ -39,7 +39,7 @@ theorem sieveWidth_small (big : 600001 ≤ t) (low : 3 ≤ z) :
     ((by norm_num : (10:ℝ) ≤ 80000).trans (tower_big big z (by omega)))
     (tower_pos _ _).le).trans (radix_product big (by omega) (by omega))
 
-theorem sieveWidth_room (big : 600001 ≤ t) (low : 3 ≤ z) (top : z ≤ 64000) :
+theorem sieveWidth_room (big : 600001 ≤ t) (low : 3 ≤ z) (top : z ≤ 64750) :
     8/(arcLength t:ℝ) ≤ sieveWidth t z ^2 := by
   rw [arcLength_cast,sieveWidth,inv_pow,← one_div,div_le_div_iff₀ (tower_pos _ _)
     (pow_pos (tower_pos _ _) _),one_mul]

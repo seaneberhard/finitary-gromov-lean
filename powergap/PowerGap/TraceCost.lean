@@ -40,9 +40,9 @@ theorem sample_scale (big : 600001 ≤ t) (x : ℝ) :
     div_self (power_pos big 300517).ne',mul_one]
 
 theorem combined_scale (big : 600001 ≤ t) {x y : ℝ}
-    (rank : power t 236998 ≤ x) (fit : y*power t 517 ≤ x) :
+    (rank : power t 236248 ≤ x) (fit : y*power t 517 ≤ x) :
     (2*power t 151000 + 2*y)*power t 508 ≤ x := by
-  have a := (power_gain big (by decide : 151000+508 < 236998)
+  have a := (power_gain big (by decide : 151000+508 < 236248)
     (by norm_num : (4:ℝ) ≤ 600001)).trans rank
   rw [← power_mul] at a
   have b := power_gain big (by decide : 508 < 517)
@@ -62,7 +62,7 @@ def defect (Y : E ⊗[ℝ] E) : E →L[ℝ] E := 1-(finrank ℝ E : ℝ) • mat
 
 theorem defect_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 86560)) :
+    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 85810)) :
     ‖vec (defect (raw v))‖^2 ≤ power t 151000 := by
   obtain ⟨θ,P,u,r,m⟩ := scalar_cut a (raw_symm v) (fixed.comm norm.le)
   refine (scale_close (Nat.cast_nonneg _) P ?_ flat u m).trans (trace_cost big a.dim r)
@@ -71,7 +71,7 @@ theorem defect_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
 
 theorem sampled_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 86560))
+    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 85810))
     (near : ‖Y-raw v‖^2 ≤
       (power t 300517)⁻¹ * samplingScale (power t 300000) (finrank ℝ E)) :
     ‖vec (defect Y)‖^2 * power t 508 ≤ (finrank ℝ E:ℝ) := by
@@ -80,7 +80,7 @@ theorem sampled_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
   have e : vec (defect Y) = vec (defect (raw v)) + d • (raw v-Y) := by
     simp only [defect,vec_sub,vec_smul,vec_mat,d,smul_sub]
     abel
-  have h : power t 236998 ≤ (finrank ℝ E : ℝ) := Nat.cast_le.mpr a.rank
+  have h : power t 236248 ≤ (finrank ℝ E : ℝ) := Nat.cast_le.mpr a.rank
   have b : ‖d • (raw v-Y)‖^2 * power t 517 ≤ d := by
     rw [norm_smul,Real.norm_of_nonneg dp,mul_pow,norm_sub_rev]
     exact (mul_le_mul_of_nonneg_right (scale_cancel ((power_pos big _).trans_le h) near)

@@ -34,7 +34,7 @@ theorem OpeningWord.cell {b₀ : ℕ} (w : OpeningWord t b₀ J W) (big : 600001
     (ap : Apart a r) (hr : startRadius t ≤ r)
     (U : Rot E) (orb : ∀ X ∈ a, separation (turn W U) (turn W X) ≤ δ)
     (room : power t (2*b₀) * δ ≤ openingLimit t) :
-    a.card ≤ 2^(finrank ℝ E*t^((259390-2*b₀)+5)) := by
+    a.card ≤ 2^(finrank ℝ E*t^((257455-2*b₀)+5)) := by
   classical
   let f := fun X : a => U⁻¹*(X:Rot E)
   have p : SafeFamily t D J (univ : Finset a) f := by
@@ -52,7 +52,7 @@ theorem OpeningWord.cell {b₀ : ℕ} (w : OpeningWord t b₀ J W) (big : 600001
     rwa [separation_left]
   apply high.trans
   have r₀ := w.hi
-  apply SafeFamily.thin p (j := 259390-2*b₀) big scale sl b hr (by omega)
+  apply SafeFamily.thin p (j := 257455-2*b₀) big scale sl b hr (by omega)
   intro A sub thin
   obtain ⟨P,rank,cut⟩ := w.cut big scale.max
   have q : SafeFamily t D J A f :=

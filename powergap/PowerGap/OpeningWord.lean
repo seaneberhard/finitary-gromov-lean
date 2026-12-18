@@ -65,7 +65,7 @@ theorem SafePair.filtered (p : SafePair t D J V) (big : 600001 ≤ t)
     (b : NoStart t e D J) (lo : bias J V ≤ 1/100)
     (tr : openingTrace t ≤ |tau (op V)|) (bad : ¬ RawOpening t J V) :
     ∃ q ∈ Icc 1 (openingPowers t),
-      |angleFilter (2*t^151200) q V| ≤ invPower t 31515^(finrank ℝ E*t^236982) := by
+      |angleFilter (2*t^151200) q V| ≤ invPower t 31890^(finrank ℝ E*t^236232) := by
   obtain ⟨q,hq,hi⟩ := (p.start_or_high big b tr).resolve_left bad
   have a := mem_Icc.mp hq
   exact ⟨q,hq,p.decay big scale s b hi lo a.1 a.2 tr (by decide) (by decide)⟩

@@ -34,7 +34,7 @@ variable {b₀ r₀ z w : ℕ}
 def gapIndex (b : ℕ) := (b-6)/2
 def gapGain (b : ℕ) := b+b+2-gapIndex b
 
-theorem gap_index_fits (lo : 10000 < b₀) (hi : b₀ ≤ 45656) :
+theorem gap_index_fits (lo : 10000 < b₀) (hi : b₀ ≤ 42784) :
     20 ≤ gapIndex b₀ ∧ gapIndex b₀+2 ≤ 30000 ∧
     (gapIndex b₀+2)+(gapIndex b₀+2) < b₀-1 ∧
     b₀+b₀ ≤ gapGain b₀+((gapIndex b₀-3)+2) := by
@@ -42,19 +42,19 @@ theorem gap_index_fits (lo : 10000 < b₀) (hi : b₀ ≤ 45656) :
   omega
 
 theorem gap_cost (big : 600001 ≤ t) {d : ℕ} (dp : 0 < d)
-    (lo : 10000 < b₀) (hi : b₀ ≤ 45656) (step : n ≤ rounds t (gapGain b₀)) :
-    charges t (2*(d*t^(gapCharge (gapIndex b₀)))) n+20*d ≤ d*t^236960 := by
+    (lo : 10000 < b₀) (hi : b₀ ≤ 42784) (step : n ≤ rounds t (gapGain b₀)) :
+    charges t (2*(d*t^(gapCharge (gapIndex b₀)))) n+20*d ≤ d*t^236210 := by
   apply charge_budget (z := gapGain b₀+200) big dp _ _ step
   all_goals simp only [gapGain, gapCharge, gapIndex]; omega
 
-theorem gap_rank_slack {b e : ℕ} (top : b ≤ 45656)
-    (rank : 236980+(gapIndex b+gapIndex b) ≤ e+1) : 150000+(b+b+300) < e := by
+theorem gap_rank_slack {b e : ℕ} (top : b ≤ 42784)
+    (rank : 236230+(gapIndex b+gapIndex b) ≤ e+1) : 150000+(b+b+300) < e := by
   unfold gapIndex at rank
   omega
 
 theorem gap_accuracy (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (lo : 10000 < b₀) (hi : b₀ ≤ 45656)
+    (lo : 10000 < b₀) (hi : b₀ ≤ 42784)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J) :
     64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t (b₀+b₀+300) := by
   have rank := Ready.gap_rank scale p (gap_index_fits lo hi).2.1 none

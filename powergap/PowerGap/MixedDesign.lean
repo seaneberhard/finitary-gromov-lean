@@ -43,16 +43,16 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    CanMix (relatives a R) J q (t^86290) (2*(power t 65230)⁻¹) := by
+    CanMix (relatives a R) J q (t^85540) (2*(power t 65980)⁻¹) := by
   let := Ready.nontrivial p
   intro n m V W v w b e
   have x : Commute J (op V) := word_central p.left v
   have z : Commute J (op W) := word_central p.left w
   obtain ⟨U,hu,c,g,f,r⟩ := d.shielded p (norm_op V) (norm_op W) x z
-  have l : 2 ≤ t^86290 := le_trans (by omega : 2 ≤ t)
+  have l : 2 ≤ t^85540 := le_trans (by omega : 2 ≤ t)
     (Nat.le_self_pow (by decide) _)
   have tail := local_mixed_product p.units c l (sample_error big) f r b e
-  have first : Meets 1 (2*(power t 65230)⁻¹) (mixGrid J V W U) (flipGrid J V W U) := g
+  have first : Meets 1 (2*(power t 65980)⁻¹) (mixGrid J V W U) (flipGrid J V W U) := g
   have h := first.first (mix_start p.units b W U).1 (le_refl 1)
   rw [mix_row,traces_first,flip_col p.units c,traces_first,mixGrid,moments_base,pow_one] at h
   exact ⟨_,word_mixed (relatives_inv _ _) v w hu,h,tail.2⟩

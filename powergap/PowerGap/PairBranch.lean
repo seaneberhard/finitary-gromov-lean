@@ -28,21 +28,21 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {t i h : ℕ} {big : 600001 ≤ t} [Finite A] [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem pair_branch (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^86310)
+theorem pair_branch (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^85560)
     (captures : Captures (relatives s U) _root_.id (t^149955)
-      (scalarTrack t i h*tower t 86560) (tower t 86420)⁻¹ Q)
+      (scalarTrack t i h*tower t 85810) (tower t 85670)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ scalarTrack t i h*tower t 86560) :
+    (cost : tower t 5*ε ≤ scalarTrack t i h*tower t 85810) :
     ∃ (X : Pieces I D J K) (W : E ⊗[ℝ] F),
-      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X-W)‖ ≤ (tower t 86420)⁻¹ ∧
+      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X-W)‖ ≤ (tower t 85670)⁻¹ ∧
       ‖W‖ ≤ 2/3 ∧ InPlace b c s U W (tower t 5*ε/4) ∧
       ∀ q, ‖X q‖ ≤ 6 ∧ ∀ V ∈ relatives s U,
         ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*ε := by
   have n := unit_count big ord J K
   have small := n.trans (unit_room a.rank big)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^236998).trans_le a.rank
-  have w : power t 86320 ≤ (power t 43165)^2 := by
+  have pos := (by positivity : 0 < t^236248).trans_le a.rank
+  have w : power t 85570 ≤ (power t 42790)^2 := by
     rw [sq,power_mul]
     exact power_mono big (by decide)
   have sp := assembly_protected b c a.units pos small big a.rank (n.trans w)

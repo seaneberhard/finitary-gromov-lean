@@ -985,3 +985,11 @@ public import PowerGap.StablePowers
 public import PowerGap.BalancedTrace
 public import PowerGap.BalancedAdjoint
 public import PowerGap.WeightedWord
+public import PowerGap.RootFactors
+public import PowerGap.RootBand
+public import PowerGap.RootBands
+public import PowerGap.RootPrice
+public import PowerGap.RootGcd
+public import PowerGap.RootAverage
+public import PowerGap.TraceClip
+public import PowerGap.FourthTrace

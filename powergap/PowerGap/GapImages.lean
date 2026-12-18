@@ -29,13 +29,13 @@ set_option exponentiation.threshold 1200000
 
 theorem orbit_projected_rank (big : 600001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
     (top : e ≤ 300000) (h : SparseAd t e W H) :
-    finrank ℝ H ≤ finrank ℝ E*t^213714 := by
+    finrank ℝ H ≤ finrank ℝ E*t^214464 := by
   have lo := scale.lo
   refine h.2.1.trans ?_
   calc
-    _ ≤ t*t^(2*e+2-86290) := Nat.mul_le_mul_right _ (by omega)
-    _ = t^(2*e+2-86290+1) := (pow_succ' t _).symm
-    _ ≤ t^(e+213714) := Nat.pow_le_pow_right (by omega) (by omega)
+    _ ≤ t*t^(2*e+2-85540) := Nat.mul_le_mul_right _ (by omega)
+    _ = t^(2*e+2-85540+1) := (pow_succ' t _).symm
+    _ ≤ t^(e+214464) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ _ := by rw [pow_add]; exact Nat.mul_le_mul_right _ scale.lower
 
 variable [Nontrivial E]
@@ -43,9 +43,9 @@ variable [Nontrivial E]
 theorem SafeFamily.projected (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
-    (fit : i+2 ≤ 30000) (lo : 150554 ≤ j) (hi : j ≤ 213714)
-    (angle : 213714 < j+(i+i)) (top : e ≤ 300000) (h : SparseAd t e W H)
-    (moved : ∀ x ∈ S, ‖adAverage W (t^86290) (point (R x))-point (R x)‖ ≤ invPower t (i+2)) :
+    (fit : i+2 ≤ 30000) (lo : 150554 ≤ j) (hi : j ≤ 214464)
+    (angle : 214464 < j+(i+i)) (top : e ≤ 300000) (h : SparseAd t e W H)
+    (moved : ∀ x ∈ S, ‖adAverage W (t^85540) (point (R x))-point (R x)‖ ≤ invPower t (i+2)) :
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   obtain ⟨Q,r,v,unit,u⟩ := fixed_images (v := fun x => point (R x)) h.2.2
     (fun _ _ => point_unit _) (gap_tiny big i) moved

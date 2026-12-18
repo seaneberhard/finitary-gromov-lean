@@ -30,15 +30,15 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 variable [Nontrivial E]
 
 theorem phase_near (big : 600001 ≤ t) (p : ScalarList J K) (U : Rot E)
-    (near : 1-bias J U ≤ invPower t 65200) :
+    (near : 1-bias J U ≤ invPower t 65950) :
     ‖frame (deviation J U)‖ ≤ invPower t 101 := by
   apply le_of_sq_le_sq _ (invPower_pos big _).le
   rw [deviation_square p,sq (invPower t 101),invPower_mul]
-  have slack := invPower_gain big (by decide : 101+101 < 65200) (by norm_num : (2:ℝ) ≤ 600001)
+  have slack := invPower_gain big (by decide : 101+101 < 65950) (by norm_num : (2:ℝ) ≤ 600001)
   nlinarith only [near,slack,sq_nonneg (1-bias J U)]
 
 theorem phase_diameter (big : 600001 ≤ t) (p : ScalarList J K)
-    (x : 1-bias J U ≤ invPower t 65200) (y : 1-bias J V ≤ invPower t 65200)
+    (x : 1-bias J U ≤ invPower t 65950) (y : 1-bias J V ≤ invPower t 65950)
     (gap : ‖rotTrace J U-rotTrace J V‖ ≤ ((2:ℝ)^(t^4))⁻¹) :
     separation U V ≤ invPower t 100/2 := by
   let m := fun X => scaleMatrix J (rotTrace J X)

@@ -36,7 +36,7 @@ variable [Nontrivial E] {c : ℝ}
 
 theorem sharp_loop_square (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^86310)
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^85560)
     (cp : 1 ≤ c) (fit : c^2 ≤ dR E) :
     law.mean (fun U => (loopSum (units4 J K) B X (spun Z U) k)^2) ≤
       1024*(k+1:ℝ)^2*(squareRank (dR Q) (dR E)+c⁻¹)*(dR E)⁻¹ := by

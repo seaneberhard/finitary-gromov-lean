@@ -51,7 +51,7 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^86230
+  step : j < t^85480
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b (intermediate t j)
   net : Net (D^(32*orbitLength t q j)) (resolution t (j+1)) c
@@ -63,11 +63,11 @@ theorem length_mono (t q : ℕ) {z j : ℕ} (le : z ≤ j) :
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
 theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 537004 ≤ 236998+213777+r)
-    (room : z+t^r ≤ t^86230) {W : Rot E}
-    (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^86290) J W) :
+    {r z : ℕ} (fee : 536254 ≤ 236248+214527+r)
+    (room : z+t^r ≤ t^85480) {W : Rot E}
+    (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^85540) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
-      c.card ≤ 2^(2*(finrank ℝ E*t^213777))*b.card ∧
+      c.card ≤ 2^(2*(finrank ℝ E*t^214527))*b.card ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
   obtain ⟨e,scale⟩ := locate_block big
@@ -96,7 +96,7 @@ theorem Design.large_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t 
   obtain ⟨W,w,m⟩ := d.biased p
   have h : W ∈ (relatives s₀ R)^orbitLength t q 0 :=
     pow_subset_pow_right (Ready.has_one p) (orbit_poly big q 0 _ (by decide)) w
-  obtain ⟨j,_,_,b,c,o,_⟩ := d.in_window p (r := 86230) (z := 0)
+  obtain ⟨j,_,_,b,c,o,_⟩ := d.in_window p (r := 85480) (z := 0)
     (by decide) (by omega) h m
   exact ⟨j,b,c,o⟩
 

@@ -55,7 +55,7 @@ theorem initial_deficit (big : 600001 ≤ t) (e : ℕ) :
   rw [arcThreshold,sq,invPower_mul]
   exact invPower_mono big (by omega)
 
-theorem adaptive_gain (big : 600001 ≤ t) (lo : 236997 ≤ e)
+theorem adaptive_gain (big : 600001 ≤ t) (lo : 236247 ≤ e)
     (h : invPower t (e-150540) ≤ 1-r) (b : 1/100 ≤ r)
     (v : s ≤ r^2 + 2*invPower t (e-150250)) :
     (1+1/200)*(1-r) ≤ 1-s := by

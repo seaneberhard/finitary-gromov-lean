@@ -32,11 +32,11 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 theorem Design.opening_family (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ v, 22822 ≤ v ∧ v ≤ 31515 ∧ ∃ j < t^61000, ∃ b c : Finset (Rot E),
+    ∃ v, 21386 ≤ v ∧ v ≤ 31890 ∧ ∃ j < t^63800, ∃ b c : Finset (Rot E),
       b ⊆ (relatives s₀ R)^(3*orbitLength t q j) ∧
       Apart b (intermediate t j) ∧ b.Nonempty ∧
       Net ((relatives s₀ R)^(32*orbitLength t q j)) (resolution t (j+1)) c ∧
-      c.card ≤ 2^(2*(finrank ℝ E*t^(259400-2*v)))*b.card ∧
+      c.card ≤ 2^(2*(finrank ℝ E*t^(257465-2*v)))*b.card ∧
       invPower t (2*v) ≤ meanScore b := by
   let := Ready.nontrivial p
   obtain ⟨W,w,v,start⟩ := Ready.balanced_start p scale none

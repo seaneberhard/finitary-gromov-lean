@@ -43,7 +43,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    CanMix (relatives a R) J q (t^61000) (2*(power t 19250)⁻¹) := by
+    CanMix (relatives a R) J q (t^57200) (2*(power t 24050)⁻¹) := by
   let := Ready.nontrivial p
   intro n m V W v w b e
   obtain ⟨U,hu,⟨u,_⟩,f,r⟩ := d.good_sample p (norm_op V) (norm_op W)
@@ -51,7 +51,7 @@ theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R
   have x : Commute J (op V) := word_central p.left v
   have z : Commute J (op W) := word_central p.left w
   have c : Commute J (op U) := u
-  have l : 1 ≤ t^61000 := one_le_pow₀ (by omega)
+  have l : 1 ≤ t^57200 := one_le_pow₀ (by omega)
   exact ⟨_,word_mixed (relatives_inv _ _) v w hu,mixed_product p.units c l (sample_error big)
     (f.meets p.units x (commute_spun c j z)) (reversed_equations p.units x z c r) b e⟩
 

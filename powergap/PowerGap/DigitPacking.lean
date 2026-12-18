@@ -36,9 +36,9 @@ variable [Nontrivial E] [DecidableEq (Rot E)]
 omit [Nontrivial E] in
 theorem Design.digit_cap (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^60940) :
+    (step : j ≤ t^57140) :
     SmallPacking ((relatives s₀ R)^(6*orbitLength t q j))
-      (digitRank t e) (digitBase t e) (tower t 62500)⁻¹ := by
+      (digitRank t e) (digitBase t e) (tower t 58700)⁻¹ := by
   intro F u e
   rw [← pow_mul] at u
   refine lt_of_le_of_lt (p.cap _ (digit_limit big scale.lo scale.hi d.length step) F u ?_) (digit_overflow big scale.lo scale.hi)
@@ -62,15 +62,15 @@ theorem Design.relative_conjugates (p : Ready big i h s₀ R J K)
   rw [pow_zero,one_mul] at m
   exact pow_subset_pow_right (Ready.has_one p) (by omega) w
 
-theorem fine_floor (big : 600001 ≤ t) (step : j ≤ t^60940) :
-    (tower t 60950)⁻¹ ≤ resolution t j :=
-  (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 60950 ≤ 60950))).trans
+theorem fine_floor (big : 600001 ≤ t) (step : j ≤ t^57140) :
+    (tower t 57150)⁻¹ ≤ resolution t j :=
+  (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 57150 ≤ 57150))).trans
     (resolution_floor big step)
 
 omit [Nontrivial E] in
 theorem Design.local_pairs (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^60940)
+    (step : j ≤ t^57140)
     (u : U ∈ (relatives s₀ R)^orbitLength t q j)
     (v : V ∈ (relatives s₀ R)^orbitLength t q j)
     (low : resolution t j < separation U V) (near : separation U V ≤ 2*(tower t (300030-e))⁻¹) :
@@ -84,7 +84,7 @@ theorem Design.local_pairs (scale : BlockScale t (finrank ℝ E) e)
   have b := (op_le_separation U V).trans
     ((mul_le_mul_of_nonneg_left near (sqrt_nonneg _)).trans rr.2.2.2)
   rw [← x] at a b
-  have g : 4 ≤ t^61020 :=
+  have g : 4 ≤ t^57220 :=
     (show 4 ≤ t by omega).trans (le_self_pow₀ (by omega) (by decide))
   exact local_rigidity d.moments g p.units dim.1 dim.2 (digit_precision big (dR_nonneg E) ed)
     (inv_nonneg.mpr (tower_pos _ _).le) rr.2.1 (one_mem_pow (Ready.has_one p))

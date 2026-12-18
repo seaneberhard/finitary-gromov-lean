@@ -48,12 +48,12 @@ theorem branch_motion {V : Rot E} (v : ∀ x ∈ Q, V x = x) {δ a u : ℝ}
 variable {V : Rot E} {q : ℕ}
 
 theorem branch_estimate (a : Ready big i h s U J K)
-    (captures : Captures (relatives s U) _root_.id (t^129000)
-      (scalarTrack t i h*tower t 66440) (tower t 61130)⁻¹ Q)
-    (v : Admissible Q J K V) (ord : Fintype.card I ≤ q) (size : q ≤ t^61020)
+    (captures : Captures (relatives s U) _root_.id (t^127800)
+      (scalarTrack t i h*tower t 62640) (tower t 57330)⁻¹ Q)
+    (v : Admissible Q J K V) (ord : Fintype.card I ≤ q) (size : q ≤ t^57220)
     (prev : PathMove b s U V t i h q) (n : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε)
     (p : 0 ≤ ε) (r : ℕ)
-    (cost : (tower t 5)^r*ε ≤ scalarTrack t i h*tower t 66440) :
+    (cost : (tower t 5)^r*ε ≤ scalarTrack t i h*tower t 62640) :
     ‖firstOp Qᗮ.starProjection (T-rotateFirst b c V T)‖ ≤
       slotCost (Fintype.card (I × UnitIndex J K))*pathLoss t q r := by
   induction r generalizing T ε with

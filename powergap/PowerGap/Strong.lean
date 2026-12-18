@@ -22,10 +22,10 @@ variable {t i : ℕ} {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProduc
 
 structure Strong (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^284999 ≤ finrank ℝ E
-  room : finrank ℝ E + i*t^129000 ≤ t^300000
-  size : 2^(t^569999) ≤ price s U ((strong big).ρ i)
-  bits : 2^(2*(finrank ℝ E*t^284999)) ≤ price s U ((strong big).ρ i)
+  rank : t^281249 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^127800 ≤ t^300000
+  size : 2^(t^562499) ≤ price s U ((strong big).ρ i)
+  bits : 2^(2*(finrank ℝ E*t^281249)) ≤ price s U ((strong big).ρ i)
   stop : ¬ Splits (strong big) i s U
 
 structure Weak (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
@@ -53,16 +53,16 @@ theorem Strong.weak_block {big : 600001 ≤ t} (a : Strong big i s U)
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   have tp : 0 < t := by omega
-  have p := (by positivity : 0 < t^284999).trans_le a.rank
+  have p := (by positivity : 0 < t^281249).trans_le a.rank
   have room := a.room
   exact select_weak big (by omega) p extra
 
 def Bounded [DecidableEq (E ≃ₗᵢ[ℝ] E)] (big : 600001 ≤ t)
     (i : ℕ) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop :=
-  ∀ q : ℕ, 2*q ≤ 2^(t^265000) → ∀ u ⊆ (relatives s U)^q,
+  ∀ q : ℕ, 2*q ≤ 2^(t^260000) → ∀ u ⊆ (relatives s U)^q,
     (∀ X ∈ u, ∀ Y ∈ u, X ≠ Y →
-      2*(2*(q:ℝ)*(strong big).δ i + (((2^(t^265000):ℕ):ℝ)^100)⁻¹) < ‖op X-op Y‖) →
-    u.card ≤ 2^(t^585004)
+      2*(2*(q:ℝ)*(strong big).δ i + (((2^(t^260000):ℕ):ℝ)^100)⁻¹) < ‖op X-op Y‖) →
+    u.card ≤ 2^(t^581254)
 
 /-- All quantifiers are finite-dimensional. This is the remaining
 obstruction in the symmetric packing problem. -/
@@ -73,7 +73,7 @@ def LargeBlock (t : ℕ) : Prop :=
     (U : I → (E ≃ₗᵢ[ℝ] E)), Strong big i s U ∧ Bounded big i s U
 
 theorem no_large_block (big : 600001 ≤ t) (h : ¬ LargeBlock t) :
-    LimitedExpansion (strong big) (2^(t^265000)) (t^585004) := by
+    LimitedExpansion (strong big) (2^(t^260000)) (t^581254) := by
   intro I E f e₁ e₂ e₃ d i s U _ space rank dens mass stop
   have a : Strong big i s U :=
     ⟨large_space big rank (by decide),space,massive big mass (by decide),
@@ -90,7 +90,7 @@ theorem from_blocks (h : ∀ᶠ t : ℕ in atTop, ¬ LargeBlock t) : RotationSav
   obtain ⟨T,H⟩ := eventually_atTop.1 h
   refine ⟨max T 600001,fun t hi => ?_⟩
   obtain ⟨ht,big⟩ := max_le_iff.mp hi
-  apply upgrade (r := 292500) (j := 7501) (l := 265000) (by omega)
+  apply upgrade (r := 290625) (j := 9376) (l := 260000) (by omega)
     (by decide) (by omega) (by omega) (by decide) (by decide) (by decide)
   intro u tu F _ _ _ _ A B dim
   have bu := big.trans tu

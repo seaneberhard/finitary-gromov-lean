@@ -32,10 +32,10 @@ theorem tilt_allowance {k d w f : ℝ} (dp : 0 ≤ d) (wp : 0 ≤ w) (fp : 0 < f
   have b := pow_le_pow_left₀ (show 0 ≤ 2*w*f⁻¹ by positivity) a 2
   linarith only [rank,mul_le_mul_of_nonneg_left b dp]
 
-theorem tilt_price (a : Ready big i h s U J K) (rank : finrank ℝ Q < 2*t^111720) :
+theorem tilt_price (a : Ready big i h s U J K) (rank : finrank ℝ Q < 2*t^129100) :
     (8*(finrank ℝ Q:ℝ)+2*finrank ℝ E*((tower t 4)⁻¹)^2)*(power t 60000)^2 ≤ finrank ℝ E := by
   apply tilt_allowance (by positivity) (power_pos big _).le (tower_pos _ _)
-  · have n : (finrank ℝ Q:ℝ) ≤ 2*power t 111720 := by unfold power; exact_mod_cast rank.le
+  · have n : (finrank ℝ Q:ℝ) ≤ 2*power t 129100 := by unfold power; exact_mod_cast rank.le
     have h := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left n
       (by norm_num : (0:ℝ) ≤ 16)) (sq_nonneg (power t 60000))
     refine h.trans (le_trans ?_ (Nat.cast_le.mpr a.rank))
@@ -46,11 +46,11 @@ theorem tilt_price (a : Ready big i h s U J K) (rank : finrank ℝ Q < 2*t^11172
 
 theorem auxiliary_drops (a : Ready big i h s U J K) (one : 1 ∈ relatives s U)
     (rk : finrank ℝ P * t^500 ≤ finrank ℝ E) :
-    ∃ q : ℕ, (2*(q:ℝ)+1)*(scalarTrack t i h*tower t 78950) ≤ (tower t 78440)⁻¹ ∧
+    ∃ q : ℕ, (2*(q:ℝ)+1)*(scalarTrack t i h*tower t 90226) ≤ (tower t 89716)⁻¹ ∧
       Drops P ((relatives s U)^q) (power t 480) 40 := by
   obtain ⟨law,q,short,len,fix⟩ := turn_law a
   obtain ⟨θ,Q,p,r,c⟩ := coarse_scalar_cut a (tilted_symmetric law P) (fix P)
-  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 268748 ≤ (finrank ℝ E:ℝ))
+  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 264248 ≤ (finrank ℝ E:ℝ))
   refine ⟨q,len,drop_projection d (power_one big _) one short p c ?_ ?_ (tilt_price a r)⟩
   · rw [mul_comm 4,mul_assoc]
     have k : (finrank ℝ P:ℝ)*power t 500 ≤ finrank ℝ E := by unfold power; exact_mod_cast rk

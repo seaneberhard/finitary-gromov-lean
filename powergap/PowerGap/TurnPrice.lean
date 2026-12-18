@@ -33,15 +33,15 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
 
 theorem turned_price [Nonempty D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^78420)
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 78950))
-    (u : I → Table (Fin (t^190200)) D)
-    (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^190200)))
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^89696)
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 90226))
+    (u : I → Table (Fin (t^174444)) D)
+    (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^174444)))
     (small : ‖vec (defect (sampled u v))‖^2 * power t 508 ≤ (finrank ℝ E : ℝ)) :
     ∃ k : ℕ, k*t^19192 ≤ finrank ℝ E ∧
-      price s U ((weak big).ρ 0) ≤ 2^(40*(finrank ℝ E*t^268675)+(18+3)*(k*k)) := by
+      price s U ((weak big).ρ 0) ≤ 2^(40*(finrank ℝ E*t^264175)+(18+3)*(k*k)) := by
   have tp : 0 < t := by omega
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^537499)).trans_le
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^528499)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨P,rank,cut⟩ := tilt_discard (m := 500) big (defect_symm _ _) small
   have one : 1 ∈ relatives s U := by
@@ -50,7 +50,7 @@ theorem turned_price [Nonempty D] (a : Ready big i h s U J K)
   obtain ⟨q,bd,drop⟩ := auxiliary_drops a one rank
   have record : ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
       ∃ z ⊆ r, z.Nonempty ∧
-        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^268675)*price z U ((weak big).ρ 0) ∧
+        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^264175)*price z U ((weak big).ρ 0) ∧
           ∀ x ∈ z, ∀ y ∈ z, ‖(op (U x)-op (U y))-(op (U x)-op (U y))*tilted P W‖ ≤
             3/100000000 := by
     intro W hw r inc n

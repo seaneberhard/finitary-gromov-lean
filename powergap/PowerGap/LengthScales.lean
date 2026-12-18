@@ -1,4 +1,4 @@
-/- Lean proofs for the group growth gap, 17 December 2026.
+/- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.CommutantCount
@@ -29,36 +29,38 @@ theorem orbit_succ (t q j : ℕ) :
 theorem orbit_floor (t q j : ℕ) : 2^(t^20200)*(q+1) ≤ orbitLength t q j :=
   Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
-theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 10000000) :
+theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 600001^2) :
     t^k*(q+1) ≤ orbitLength t q j := by
-  have a := polynomial_le_tower big p 20200 (by decide)
-  unfold tower at a
-  exact (Nat.mul_le_mul_right _ (by exact_mod_cast a : t^k ≤ (2:ℕ)^(t^20200))).trans
-    (orbit_floor t q j)
+  have room := p.trans (Nat.pow_le_pow_left big 2)
+  refine (Nat.mul_le_mul_right _ ?_).trans (orbit_floor t q j)
+  refine (Nat.pow_le_pow_left (Nat.lt_two_pow_self (n := t)).le k).trans ?_
+  rw [← pow_mul]
+  exact Nat.pow_le_pow_right (by decide) ((Nat.mul_le_mul_left _ room).trans
+    ((pow_succ' t 2).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
 
-theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^78340) :
-    orbitLength t q j ≤ 2^(t^78500)*(q+1) := by
+theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^89616) :
+    orbitLength t q j ≤ 2^(t^89776)*(q+1) := by
   have p : 0 < t := by omega
-  have u : 5*j ≤ t^78341 := by
-    rw [pow_succ' t 78340]
+  have u : 5*j ≤ t^89617 := by
+    rw [pow_succ' t 89616]
     exact Nat.mul_le_mul (by omega) step
   refine Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)
   exact (Nat.add_le_add_right u _).trans (power_add (by omega) (by decide) (by decide))
 
-theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^267550)) (step : j ≤ t^78340) :
-    2*orbitLength t q j ≤ 2^(t^267800) := by
-  have p : 1 ≤ (2:ℕ)^(t^267550) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^267550) := by omega
+theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^261470)) (step : j ≤ t^89616) :
+    2*orbitLength t q j ≤ 2^(t^262000) := by
+  have p : 1 ≤ (2:ℕ)^(t^261470) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^261470) := by omega
   refine (Nat.mul_le_mul_left 2 (orbit_upper big q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 78500 < 267551)
-    (by decide : 267550 < 267551)
-  have f : t^267551 + 2 ≤ t^267800 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 89776 < 261471)
+    (by decide : 261470 < 261471)
+  have f : t^261471 + 2 ≤ t^262000 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 267551 < 267800) (by decide : 1 < 267800)
+      (by decide : 261471 < 262000) (by decide : 1 < 262000)
   omega
 
 end Sketch

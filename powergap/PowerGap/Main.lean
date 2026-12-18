@@ -18,7 +18,7 @@ universe u
 
 /-- The common short series and both growth bounds at the rational endpoint. -/
 theorem certified_endpoint :
-    Certificate.{u} (1 + (300000:ℝ)/268750) commonCoefficient :=
+    Certificate.{u} (1 + (300000:ℝ)/264250) commonCoefficient :=
   endpoint_certificate
 
 /-- The full range, with a single explicit coefficient independent of α. -/
@@ -37,7 +37,7 @@ theorem endpoint_diameter {G : Type u} [Group G] [Finite G] [IsSimpleGroup G]
 growth bounds. The coefficient is chosen independently of the exponent,
 marking and group. See RatioComplete and RatioBetween for the ranges. -/
 theorem certified_relative_endpoint :
-    Ratio.CompleteCertificate.{u} (1 + (300000:ℝ)/268750) Ratio.relativeCoefficient :=
+    Ratio.CompleteCertificate.{u} (1 + (300000:ℝ)/264250) Ratio.relativeCoefficient :=
   Ratio.certified_upto (by linarith only [endpoint_gt]) le_rfl
 
 /-- The same coefficient works throughout the positive interval. -/

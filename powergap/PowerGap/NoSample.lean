@@ -34,19 +34,19 @@ theorem anchor_square_budget (big : 600001 ≤ t) (dim : d ≤ t^300000)
 
 theorem recording_room (big : 600001 ≤ t) (dp : 0 < d)
     (dim : d ≤ t^300000) (rk : k*t^19192 ≤ d) :
-    40*(d*t^268675) + (18+3)*(k*k) < d*t^268749 := by
+    40*(d*t^264175) + (18+3)*(k*k) < d*t^264249 := by
   have p : 1 < t := by omega
-  have b : (18+3)*t^261616 ≤ t^268680 := by
+  have b : (18+3)*t^261616 ≤ t^264180 := by
     refine (Nat.mul_le_mul (show 18+3 ≤ t by omega) le_rfl).trans ?_
     rw [← pow_succ']
     exact Nat.pow_le_pow_right (by omega) (by decide)
-  have c : 40*t^268675 ≤ t^268680 := by
+  have c : 40*t^264175 ≤ t^264180 := by
     refine (Nat.mul_le_mul (show 40 ≤ t by omega) le_rfl).trans ?_
     rw [← pow_succ']
     exact Nat.pow_le_pow_right (by omega) (by decide)
-  have h : 40*t^268675 + (18+3)*t^261616 < t^268749 :=
+  have h : 40*t^264175 + (18+3)*t^261616 < t^264249 :=
     ((Nat.add_le_add c b).trans
-    (power_add (k := 268690) p (by decide) (by decide))).trans_lt
+    (power_add (k := 264190) p (by decide) (by decide))).trans_lt
       (Nat.pow_lt_pow_right p (by decide))
   refine lt_of_le_of_lt (Nat.add_le_add_left
     (Nat.mul_le_mul_left _ (anchor_square_budget big dim rk)) _) ?_
@@ -57,23 +57,23 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
 
 theorem no_sample (a : Ready big i h s U J K)
-    (ord : Fintype.card I ≤ t^78420) (norm : ∑ x, ‖v x‖^2 = 1)
+    (ord : Fintype.card I ≤ t^89696) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 78950))
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 78950))
+    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 90226))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 90226))
     (pairs : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (scalarTrack t i h*tower t 78950))
+        (scalarTrack t i h*tower t 90226))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
     False := by
   have tp : 0 < t := by omega
   have : Nonempty D := Fintype.card_pos_iff.mp
-    (((by positivity : 0 < t^268748).trans_le a.rank).trans_eq
+    (((by positivity : 0 < t^264248).trans_le a.rank).trans_eq
       (Module.finrank_eq_card_basis b.toBasis))
   obtain ⟨u,near,en⟩ := sample_from_pairs a b ord norm.le flat pairs harm
   have small := sampled_fit a norm flat fixed near
   obtain ⟨k,rk,cost⟩ := turned_price a b ord test u en small
-  have dp := (by positivity : 0 < t^268748).trans_le a.rank
+  have dp := (by positivity : 0 < t^264248).trans_le a.rank
   exact (a.bits.trans cost).not_gt
     (Nat.pow_lt_pow_right (by decide) (recording_room big dp a.dim rk))
 

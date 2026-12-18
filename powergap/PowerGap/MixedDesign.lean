@@ -43,19 +43,16 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    CanMix (relatives a R) J q (t^78400) (2*(power t 32450)⁻¹) := by
+    CanMix (relatives a R) J q (t^89676) (2*(power t 37030)⁻¹) := by
   let := Ready.nontrivial p
   intro n m V W v w b e
-  obtain ⟨U,hu,⟨u,_⟩,g,f,r⟩ := d.good_sample p (norm_op V) (norm_op W)
-  have j := scalar_skew (scalar_cases p.units).1
   have x : Commute J (op V) := word_central p.left v
   have z : Commute J (op W) := word_central p.left w
-  have c : Commute J (op U) := u
-  have l : 1 ≤ t^78400 := one_le_pow₀ (by omega)
-  have tail := mixed_product p.units c l (sample_error big)
-    (f.meets p.units x (commute_spun c j z)) (reversed_equations p.units x z c r) b e
-  have first : Meets 1 (2*(power t 32450)⁻¹) (mixGrid J V W U) (flipGrid J V W U) :=
-    g.meets p.units x (commute_spun c j z)
+  obtain ⟨U,hu,c,g,f,r⟩ := d.shielded p (norm_op V) (norm_op W) x z
+  have l : 2 ≤ t^89676 := le_trans (by omega : 2 ≤ t)
+    (Nat.le_self_pow (by decide) _)
+  have tail := local_mixed_product p.units c l (sample_error big) f r b e
+  have first : Meets 1 (2*(power t 37030)⁻¹) (mixGrid J V W U) (flipGrid J V W U) := g
   have h := first.first (mix_start p.units b W U).1 (le_refl 1)
   rw [mix_row,traces_first,flip_col p.units c,traces_first,mixGrid,moments_base,pow_one] at h
   exact ⟨_,word_mixed (relatives_inv _ _) v w hu,h,tail.2⟩

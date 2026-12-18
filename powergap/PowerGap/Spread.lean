@@ -1,4 +1,4 @@
-/- Lean proofs for the group growth gap, 17 December 2026.
+/- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.Peel
@@ -79,15 +79,15 @@ theorem Spread.return_flat (a : Spread L l) (rank : finrank ℝ P ≤ r)
 
 set_option exponentiation.threshold 1200000
 
-theorem spread_fit {t n : ℕ} (big : 600001 ≤ t) (dim : t^268748 ≤ n) :
-    20*(power t 39220)^2*√(↑(t^111720:ℕ):ℝ) ≤ √(n:ℝ) := by
+theorem spread_fit {t n : ℕ} (big : 600001 ≤ t) (dim : t^264248 ≤ n) :
+    20*(power t 44858)^2*√(↑(t^60000:ℕ):ℝ) ≤ √(n:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [mul_pow,Real.sq_sqrt (by positivity),mul_pow,← pow_mul]
-  have eq : (power t 39220)^4 = power t 156880 := by simp only [power,← Nat.cast_pow,← pow_mul]
+  have eq : (power t 44858)^4 = power t 179432 := by simp only [power,← Nat.cast_pow,← pow_mul]
   rw [eq,mul_assoc]
-  change 20^2*(power t 156880 * power t 111720) ≤ _
+  change 20^2*(power t 179432 * power t 60000) ≤ _
   rw [power_mul]
-  exact (power_gain big (by decide : 156880+111720 < 268748) (by norm_num)).trans
+  exact (power_gain big (by decide : 179432+60000 < 264248) (by norm_num)).trans
     (Nat.cast_le.mpr dim)
 
 end Sketch

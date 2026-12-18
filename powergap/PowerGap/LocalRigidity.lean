@@ -28,8 +28,8 @@ variable [FiniteDimensional ℝ E]
   {X Y Z : E ⊗[ℝ] E} {T : Submodule ℝ (E ⊗[ℝ] E)}
   {law : Law E} {t : ℕ}
 
-theorem residual_uniform (d : MomentLaw law t Q J K) (ord : 4 ≤ t^78420)
-    (err : dR E^8 * (tower t 78500)⁻¹ ≤ ε^2)
+theorem residual_uniform (d : MomentLaw law t Q J K) (ord : 4 ≤ t^89696)
+    (err : dR E^8 * (tower t 89776)⁻¹ ≤ ε^2)
     (p : ‖X‖ ≤ 1) (base : residualAd law T X ≤ ε^2)
     (V : Rot E) (v : Admissible Q J K V) :
     residualAd law T (adRot V X) ≤ ε^2+ε^2 := by
@@ -46,10 +46,10 @@ theorem residual_uniform (d : MomentLaw law t Q J K) (ord : 4 ≤ t^78420)
 
 variable [Nontrivial E]
 
-theorem small_displacement (d : MomentLaw law t Q J K) (ord : 4 ≤ t^78420)
+theorem small_displacement (d : MomentLaw law t Q J K) (ord : 4 ≤ t^89696)
     (units : ScalarList J K)
     (dim : 4*finrank ℝ Q + 8 + 8*n ≤ finrank ℝ E) (fee : 2*k ≤ n^2)
-    (err : dR E^8 * (tower t 78500)⁻¹ ≤ ε^2)
+    (err : dR E^8 * (tower t 89776)⁻¹ ≤ ε^2)
     (p : 0 ≤ ε) (cost : √(dR E)*(2*ε) ≤ r)
     (norm : 0 < ‖A‖)
     (rank : finrank ℝ H < k)
@@ -70,10 +70,10 @@ variable [DecidableEq (Rot E)] {P : Finset (Rot E)}
 def SmallPacking (P : Finset (Rot E)) (k m : ℕ) (δ : ℝ) :=
   ∀ D ⊆ P^(k*m), (∀ U ∈ D, ∀ V ∈ D, U ≠ V → δ < ‖op U-op V‖) → D.card < m^k
 
-theorem local_rigidity (d : MomentLaw law t Q J K) (ord : 4 ≤ t^78420)
+theorem local_rigidity (d : MomentLaw law t Q J K) (ord : 4 ≤ t^89696)
     (units : ScalarList J K)
     (dim : 4*finrank ℝ Q + 8 + 8*n ≤ finrank ℝ E) (fee : 2*k ≤ n^2)
-    (err : dR E^8 * (tower t 78500)⁻¹ ≤ ε^2)
+    (err : dR E^8 * (tower t 89776)⁻¹ ≤ ε^2)
     (p : 0 ≤ ε) (cost : √(dR E)*(2*ε) ≤ r)
     (one : 1 ∈ P) (cap : SmallPacking P k m δ) (dn : 0 ≤ δ)
     (word : ∀ z ∈ law.atoms, z.2⁻¹ * U * (z.2⁻¹)⁻¹ ∈ P)

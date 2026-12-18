@@ -1,4 +1,4 @@
-/- Lean proofs for the group growth gap, 17 December 2026.
+/- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.LengthScales
@@ -49,10 +49,10 @@ theorem dyadic_fits (big : 600001 ≤ t) (k : ℕ) (i : ℕ)
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
 theorem inter_room (big : 600001 ≤ t) (j : ℕ) :
-    8*(power t 78400*intermediate t j) ≤ resolution t j := by
+    8*(power t 89676*intermediate t j) ≤ resolution t j := by
   rw [← mul_assoc,← inter_step]
   exact mul_le_mul_of_nonneg_right (by
-    simpa only [Nat.cast_ofNat] using dyadic_fits big 78400 8 (by decide) (by decide))
+    simpa only [Nat.cast_ofNat] using dyadic_fits big 89676 8 (by decide) (by decide))
       (dyadic_pos _ _).le
 
 theorem last_room (big : 600001 ≤ t) (j : ℕ) :
@@ -61,22 +61,22 @@ theorem last_room (big : 600001 ≤ t) (j : ℕ) :
   exact mul_le_mul_of_nonneg_right ((by norm_num : (2:ℝ) ≤ 80000).trans
     (tower_big big _ (by decide))) (dyadic_pos _ _).le
 
-theorem resolution_floor (big : 600001 ≤ t) (a : j ≤ t^78340) :
-    (tower t 78350)⁻¹ ≤ resolution t j := by
-  have p : 1 ≤ t^78340 := Nat.one_le_pow _ _ (by omega)
-  have k : 2*j+1 ≤ t^78341 := by
-    rw [pow_succ' t 78340]
-    exact le_trans (by omega : 2*j+1 ≤ 3*t^78340) (Nat.mul_le_mul_right _ (by omega))
+theorem resolution_floor (big : 600001 ≤ t) (a : j ≤ t^89616) :
+    (tower t 89626)⁻¹ ≤ resolution t j := by
+  have p : 1 ≤ t^89616 := Nat.one_le_pow _ _ (by omega)
+  have k : 2*j+1 ≤ t^89617 := by
+    rw [pow_succ' t 89616]
+    exact le_trans (by omega : 2*j+1 ≤ 3*t^89616) (Nat.mul_le_mul_right _ (by omega))
   exact (inv_le_inv₀ (tower_pos _ _) (pow_pos (tower_pos _ _) _)).mpr
     (tensor_power big k (by decide))
 
-theorem orbit_fit (big : 600001 ≤ t) (a : j ≤ t^78340) :
-    1+resolution t j/8 ≤ 2^(t^78360)*(resolution t j/8) := by
-  have m : 9*tower t 78350 ≤ tower t 78360 := by
-    have b := (by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 78350 (by decide))
+theorem orbit_fit (big : 600001 ≤ t) (a : j ≤ t^89616) :
+    1+resolution t j/8 ≤ 2^(t^89636)*(resolution t j/8) := by
+  have m : 9*tower t 89626 ≤ tower t 89636 := by
+    have b := (by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 89626 (by decide))
     exact (mul_le_mul_of_nonneg_right b (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
-  have w : (9:ℝ) ≤ tower t 78360 * resolution t j := by
+  have w : (9:ℝ) ≤ tower t 89636 * resolution t j := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_left (resolution_floor big a) (tower_pos _ _).le)
     rw [← div_eq_mul_inv,le_div_iff₀ (tower_pos _ _)]
     exact m
@@ -84,12 +84,13 @@ theorem orbit_fit (big : 600001 ≤ t) (a : j ≤ t^78340) :
   unfold tower at w
   linarith only [d,w]
 
-theorem fiber_loss (big : 600001 ≤ t) {e : ℕ} (a : 268747 ≤ e) (b : e ≤ 300000) {d : ℕ} (base : t^e ≤ d) :
-    t^490134+t^(300031-e)*(8*t^(2*e+2-78400)) ≤ d*t^221667 := by
-  refine le_trans ?_ (Nat.mul_le_mul_right _ base)
-  rw [← pow_add]
-  exact (Nat.add_le_add le_rfl (scale_power big a b)).trans
-    (power_add (by omega) (by omega) (by omega))
+theorem fiber_loss (big : 600001 ≤ t) {e : ℕ} (a : 264247 ≤ e) (b : e ≤ 300000) {d : ℕ} (base : t^e ≤ d) :
+    d*t^129115+t^(300031-e)*(8*t^(2*e+2-89676)) ≤ d*t^210391 := by
+  have v := scale_power big a b
+  rw [pow_add t e 210358] at v
+  refine (Nat.add_le_add le_rfl (v.trans (Nat.mul_le_mul_right _ base))).trans ?_
+  rw [← Nat.mul_add]
+  exact Nat.mul_le_mul_left _ (power_add (by omega) (by decide) (by decide))
 
 end Sketch
 end BGT.Gap.Power.Rotations

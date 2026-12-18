@@ -1,4 +1,4 @@
-/- Lean proofs for the group growth gap, 17 December 2026.
+/- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.OneRemoval
@@ -35,15 +35,15 @@ theorem first_scalar (M : E →L[ℝ] E) (a : ℝ) (T : E ⊗[ℝ] F) :
   ext x
   simp only [first_apply,map_smul,smul_apply]
 
-theorem repeat_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^78420)
+theorem repeat_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^89696)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : Spread L (power t 39220))
-    (captures : Captures (relatives s U) _root_.id (t^111720)
-      (scalarTrack t i h*tower t 78950) (tower t 78530)⁻¹ Q)
+    (spread : StableSpread L (power t 44858) (t^129100))
+    (captures : Captures (relatives s U) _root_.id (t^129100)
+      (scalarTrack t i h*tower t 90226) (tower t 89806)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (q : ℕ) (cost : (tower t 5)^q*ε ≤ scalarTrack t i h*tower t 78950) :
+    (q : ℕ) (cost : (tower t 5)^q*ε ≤ scalarTrack t i h*tower t 90226) :
     ∃ H ∈ L, ‖H‖ ≤ 3 ∧ InPlace b c s U H ((tower t 5)^q*ε) ∧
-      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 3*(tower t 78530)⁻¹ + (2/3)^q := by
+      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 3*(tower t 89806)⁻¹ + (2/3)^q := by
   induction q generalizing T ε with
   | zero =>
     refine ⟨0,L.zero_mem,by simp,fun V _ => by simpa using p,?_⟩
@@ -56,7 +56,7 @@ theorem repeat_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^7
     have bp : 1 ≤ B := tower_one _ _
     have pos : 0 < B := tower_pos _ _
     rw [pow_succ,mul_assoc] at cost
-    have dp := inv_nonneg.mpr (tower_pos t 78530).le
+    have dp := inv_nonneg.mpr (tower_pos t 89806).le
     have ep := mul_nonneg pos.le p
     have le : B*ε ≤ B^q*(B*ε) := le_mul_of_one_le_left ep (one_le_pow₀ bp)
     obtain ⟨H,W,h,n,f,k,w,y⟩ := one_removal b c a ord stable kill spread captures
@@ -90,27 +90,27 @@ theorem repeat_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^7
       linarith only [z,y,dp,pow_nonneg (by norm_num : (0:ℝ) ≤ 2/3) q]
 
 theorem removal_total (big : 600001 ≤ t) :
-    (tower t 5)^(2*t^78530) ≤ tower t 78536 := by
+    (tower t 5)^(2*t^89806) ≤ tower t 89812 := by
   have pos : 1 ≤ t := by omega
   unfold tower
   rw [← pow_mul,mul_left_comm,← pow_add]
   exact pow_le_pow_right₀ (by norm_num) ((Nat.mul_le_mul_right _ (by omega : 2 ≤ t)).trans
-    (pow_succ' t (5+78530)).symm.le)
+    (pow_succ' t (5+89806)).symm.le)
 
-theorem removal_rem (t : ℕ) : (2/3:ℝ)^(2*t^78530) ≤ (tower t 78530)⁻¹ := by
+theorem removal_rem (t : ℕ) : (2/3:ℝ)^(2*t^89806) ≤ (tower t 89806)⁻¹ := by
   unfold tower
   rw [pow_mul,← inv_pow]
   exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
 
-theorem approximation (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^78420)
+theorem approximation (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^89696)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : Spread L (power t 39220))
-    (captures : Captures (relatives s U) _root_.id (t^111720)
-      (scalarTrack t i h*tower t 78950) (tower t 78530)⁻¹ Q)
+    (spread : StableSpread L (power t 44858) (t^129100))
+    (captures : Captures (relatives s U) _root_.id (t^129100)
+      (scalarTrack t i h*tower t 90226) (tower t 89806)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 78536 * ε ≤ scalarTrack t i h*tower t 78950) :
-    ∃ H ∈ L, ‖H‖ ≤ 3 ∧ InPlace b c s U H (tower t 78536*ε) ∧
-      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 4*(tower t 78530)⁻¹ := by
+    (cost : tower t 89812 * ε ≤ scalarTrack t i h*tower t 90226) :
+    ∃ H ∈ L, ‖H‖ ≤ 3 ∧ InPlace b c s U H (tower t 89812*ε) ∧
+      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 4*(tower t 89806)⁻¹ := by
   have f := mul_le_mul_of_nonneg_right (removal_total big) p
   obtain ⟨H,m,n,u,w⟩ := repeat_removal b c a ord stable kill spread captures norm fix p _ (f.trans cost)
   exact ⟨H,m,n,fun V hV => (u V hV).trans f,by linarith only [w,removal_rem t]⟩

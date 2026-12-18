@@ -28,19 +28,19 @@ variable [DecidableEq (Rot E)]
 variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem orbit_budget (big : 600001 ≤ t) {d w : ℕ} (base : t^268748 ≤ d)
-    (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 47066*799) :
-    charges t (2*(d*t^221667)) n+20*d ≤ d*t^268738 := by
+theorem orbit_budget (big : 600001 ≤ t) {d w : ℕ} (base : t^264248 ≤ d)
+    (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 53830*799) :
+    charges t (2*(d*t^210391)) n+20*d ≤ d*t^264238 := by
   have p : 0 < t := by omega
   have dp : 0 < d := lt_of_lt_of_le (pow_pos p _) base
-  have k : 2*(d*t^221667)+t^4 ≤ d*t^221668 := by
-    have y := (Nat.pow_le_pow_right p (by decide : 4 ≤ 221667)).trans
+  have k : 2*(d*t^210391)+t^4 ≤ d*t^210392 := by
+    have y := (Nat.pow_le_pow_right p (by decide : 4 ≤ 210391)).trans
       (Nat.le_mul_of_pos_left _ dp)
-    rw [pow_succ' t 221667,mul_left_comm d t]
-    exact le_trans (by omega : 2*(d*t^221667)+t^4 ≤ 3*(d*t^221667))
+    rw [pow_succ' t 210391,mul_left_comm d t]
+    exact le_trans (by omega : 2*(d*t^210391)+t^4 ≤ 3*(d*t^210391))
       (Nat.mul_le_mul_right _ (by omega))
   have m := (Nat.pow_le_pow_right (by decide : 0 < 2) small).trans (rounds_length big fit)
-  have c : charges t (2*(d*t^221667)) n ≤ d*t^(47066+221668) := by
+  have c : charges t (2*(d*t^210391)) n ≤ d*t^(53830+210392) := by
     refine (Nat.le_add_right _ (t^4)).trans ?_
     rw [charges_id]
     refine (Nat.mul_le_mul m k).trans ?_
@@ -49,9 +49,9 @@ theorem orbit_budget (big : 600001 ≤ t) {d w : ℕ} (base : t^268748 ≤ d)
   exact (Nat.add_le_add c e).trans ((Nat.left_distrib d _ _).symm.le.trans
     (Nat.mul_le_mul_left _ (power_add (by omega) (by decide) (by decide))))
 
-theorem restart_cost (big : 600001 ≤ t) {d w : ℕ} (base : t^268748 ≤ d)
-    (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 47066*799) :
-    charges t (2*(d*t^221667)) n+1 ≤ d*t^268738 := by
+theorem restart_cost (big : 600001 ≤ t) {d w : ℕ} (base : t^264248 ≤ d)
+    (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 53830*799) :
+    charges t (2*(d*t^210391)) n+1 ≤ d*t^264238 := by
   have p : 0 < d := (pow_pos (by omega : 0 < t) _).trans_le base
   exact (Nat.add_le_add_left (by omega : 1 ≤ 20*d) _).trans (orbit_budget big base small fit)
 

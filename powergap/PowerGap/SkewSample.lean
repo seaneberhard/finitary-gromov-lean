@@ -61,7 +61,7 @@ variable [Nontrivial E]
 
 theorem fast_expectation {c : ℝ} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^78420)
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^89696)
     (cp : 1 ≤ c) (fit : c^2 ≤ dR E) :
     law.mean (sumErrors L (units4 J K) X Z) ≤
       2*(4*(L*(1024*(L:ℝ)^2*(squareRank (dR Q) (dR E)+c⁻¹)*(dR E)⁻¹))) := by

@@ -1,7 +1,8 @@
-/- Lean proofs for the group growth gap, 17 December 2026.
+/- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.CommutatorStep
+public import PowerGap.ScreenDesign
 
 /-! The word length of one step is twice the input length plus four times the design length parameter. No simultaneous choice across different words is required. -/
 
@@ -51,7 +52,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Ready.has_one (p : Ready big i h a R J K) : 1 ∈ relatives a R := by
-  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^537499)).trans_le
+  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^528499)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   exact mem_image.mpr ⟨(y,y),mem_product.mpr ⟨hy,hy⟩,inv_mul_cancel _⟩
 
@@ -60,23 +61,21 @@ theorem Ready.nontrivial (p : Ready big i h a R J K) : Nontrivial E :=
 
 theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
     (v : V ∈ (relatives a R)^n) :
-    ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^78400) (2*(power t 32450)⁻¹) J V ⁅V,U⁆ := by
+    ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^89676) (2*(power t 37030)⁻¹) J V ⁅V,U⁆ := by
   let := Ready.nontrivial p
-  obtain ⟨U,hu,⟨u,_⟩,g,f,r⟩ := d.good_sample p (norm_op V) (show ‖adjoint (op V)‖ ≤ 1 by
-    rw [adj_op_inv]; exact norm_op _)
   have j := scalar_skew (scalar_cases p.units).1
   have x : Commute J (op V) := word_central p.left v
-  have c : Commute J (op U) := u
   have z := commute_adj x j
-  have l : 2 ≤ t^78400 := le_trans (by omega : 2 ≤ t)
+  obtain ⟨U,hu,c,g,f,r⟩ := d.shielded p (norm_op V) (show ‖adjoint (op V)‖ ≤ 1 by
+    rw [adj_op_inv]; exact norm_op _) x z
+  have l : 2 ≤ t^89676 := le_trans (by omega : 2 ≤ t)
     (Nat.le_self_pow (by decide) _)
-  have tail := commutator_step p.units c l (sample_error big)
-    (f.meets p.units x (commute_spun c j z)) (reversed_equations p.units x z c r)
-  have h := commutator_first p.units c (le_refl 1) (g.meets p.units x (commute_spun c j z))
+  have tail := local_commutator_step p.units c l (sample_error big) f r
+  have h := commutator_first p.units c (le_refl 1) g
   exact ⟨U,hu,h,tail.second,tail.tail⟩
 
 theorem Design.can_square (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    CanSquare (relatives a R) J q (t^78400) (2*(power t 32450)⁻¹) := by
+    CanSquare (relatives a R) J q (t^89676) (2*(power t 37030)⁻¹) := by
   intro n V v
   obtain ⟨U,hu,u⟩ := d.commutator p v
   exact ⟨_,word_commutator (relatives_inv _ _) v hu,u⟩

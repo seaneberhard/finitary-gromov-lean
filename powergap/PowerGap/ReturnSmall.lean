@@ -1,6 +1,7 @@
-/- Lean proofs for the group growth gap, 17 December 2026.
+/- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.ProtectedSpread
 public import PowerGap.Spread
 
 /-! The part remaining after the spectral cut must contract by a fixed factor. -/
@@ -59,14 +60,14 @@ theorem renorm_flat (high : 3/5 < ‖T‖) (flat : √(finrank ℝ E:ℝ)*‖mat
   rw [mul_pow,Real.sq_sqrt (by positivity)] at q
   nlinarith
 
-theorem return_small (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^78420)
+theorem return_small (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^89696)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : Spread L (power t 39220))
-    (rank : finrank ℝ P ≤ t^111720) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
+    (spread : StableSpread L (power t 44858) (t^129100))
+    (rank : finrank ℝ P ≤ t^129100) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
-    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ scalarTrack t i h*tower t 78950) :
+    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ scalarTrack t i h*tower t 90226) :
     ‖W‖ ≤ 2/3 := by
-  obtain ⟨small,low⟩ := spread.return_flat rank (power_one big _) (spread_fit big a.rank)
+  obtain ⟨small,low⟩ := spread.return_flat rank (power_one big _)
     hz norm hw flat
   let X := Lᗮ.starProjection W
   have fn : InPlace b c s U X ε := (stable.orth b c).project b c fixed

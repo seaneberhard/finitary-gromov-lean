@@ -361,6 +361,13 @@ import all PowerGap.ProbeParts
 import all PowerGap.ScalarProbeFit
 import all PowerGap.ApproximateProbe
 import all PowerGap.FixedProbe
+import all PowerGap.MixedForm
+import all PowerGap.MixedMotion
+import all PowerGap.MixedSize
+import all PowerGap.UpperWitness
+import all PowerGap.MixedBudget
+import all PowerGap.MixedCell
+import all PowerGap.MixedBound
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1309,6 +1316,34 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Selected.probe_fixed
 #check BGT.Gap.Power.Rotations.Sketch.Selected.probe_cell
 #print axioms BGT.Gap.Power.Rotations.Sketch.Selected.probe_cell
+#check BGT.Gap.Power.Rotations.Sketch.mixed_symmetric
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixed_symmetric
+#check BGT.Gap.Power.Rotations.Sketch.mixed_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixed_test
+#check BGT.Gap.Power.Rotations.Sketch.mixed_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixed_pos
+#check BGT.Gap.Power.Rotations.Sketch.tandem_rot
+#print axioms BGT.Gap.Power.Rotations.Sketch.tandem_rot
+#check BGT.Gap.Power.Rotations.Sketch.mixed_fixed
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixed_fixed
+#check BGT.Gap.Power.Rotations.Sketch.pair_truncate
+#print axioms BGT.Gap.Power.Rotations.Sketch.pair_truncate
+#check BGT.Gap.Power.Rotations.Sketch.mixed_hs
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixed_hs
+#check BGT.Gap.Power.Rotations.Sketch.Selected.mixed_size
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.mixed_size
+#check BGT.Gap.Power.Rotations.Sketch.upper_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.upper_cost
+#check BGT.Gap.Power.Rotations.Sketch.upper_witness
+#print axioms BGT.Gap.Power.Rotations.Sketch.upper_witness
+#check BGT.Gap.Power.Rotations.Sketch.mixed_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixed_rank
+#check BGT.Gap.Power.Rotations.Sketch.mixed_record_room
+#print axioms BGT.Gap.Power.Rotations.Sketch.mixed_record_room
+#check BGT.Gap.Power.Rotations.Sketch.Selected.mixed_cell
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.mixed_cell
+#check BGT.Gap.Power.Rotations.Sketch.Selected.mixed_op
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.mixed_op
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1333,5 +1368,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 473 then throwError "Only {checked} theorems were audited"
+  if checked < 487 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

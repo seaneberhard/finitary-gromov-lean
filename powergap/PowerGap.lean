@@ -359,3 +359,10 @@ public import PowerGap.ProbeParts
 public import PowerGap.ScalarProbeFit
 public import PowerGap.ApproximateProbe
 public import PowerGap.FixedProbe
+public import PowerGap.MixedForm
+public import PowerGap.MixedMotion
+public import PowerGap.MixedSize
+public import PowerGap.UpperWitness
+public import PowerGap.MixedBudget
+public import PowerGap.MixedCell
+public import PowerGap.MixedBound

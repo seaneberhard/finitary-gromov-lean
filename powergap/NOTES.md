@@ -988,6 +988,34 @@ the cost of removing a field of small energy, even if it depends
 on $D$. [SmallProbe](PowerGap/SmallProbe.lean) then deals with the
 low rank pieces by projecting the field onto their ranges.
 
+### The mixed covariance
+
+For the same retained field put
+
+$$
+B=\mathbb E_g\, (f(g)\otimes g)(f(g)\otimes g)^*.
+$$
+
+[`Selected.mixed_op`](PowerGap/MixedBound.lean) proves
+$\lVert B\rVert\le t^{-1164}$ in operator norm. A unit matrix
+in a high eigenspace need not itself be fixed by the original
+family. The proof proceeds in three steps.
+
+1. [MixedMotion](PowerGap/MixedMotion.lean) controls the commutator of
+   $B$ with the tensor action. [MixedSize](PowerGap/MixedSize.lean)
+   bounds its squared Hilbert–Schmidt norm by $t^{150020}$ using
+   the fourth moment of a scalar Gaussian and the output covariance.
+2. If the claimed bound fails, [UpperWitness](PowerGap/UpperWitness.lean)
+   cuts the spectrum just above $t^{-1165}$ along a gap. It gives
+   an almost invariant subspace of rank at most $t^{153000}$
+   and a unit vector in it with quadratic form above $t^{-1165}$.
+3. [MixedCell](PowerGap/MixedCell.lean) records the actions on the
+   subspace within the allowed cost of $t^{594000}$ bits. In the
+   retained cell the unit vector represents a nearly fixed matrix.
+   Its Gaussian test is at most $t^{-1166}$ by the preceding result.
+   [MixedForm](PowerGap/MixedForm.lean) identifies that test with
+   the quadratic form, a contradiction.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

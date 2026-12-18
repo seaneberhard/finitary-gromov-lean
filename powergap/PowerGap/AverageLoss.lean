@@ -52,10 +52,10 @@ theorem loss_integrable (hf : Continuous f) (w : ∀ g, ‖f g‖ ≤ 1) :
 
 variable [DecidableEq (Rot F)]
 
-theorem loss_reach (dim : t^299984 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
+theorem loss_reach (dim : t^299938 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
     (h : WeakLaw big k P ν) (f : F → F) (hf : Continuous f)
     (atoms : ∀ g, ∃ μ : Law F, μ.atoms ⊆ ν.atoms ∧ f g = bary μ x)
-    (mean : (∫ g, lossAt g (f g) ∂stdGaussian F) ≤ invPower t 310) :
+    (mean : (∫ g, lossAt g (f g) ∂stdGaussian F) ≤ invPower t 305) :
     GaussianReach big k P x := by
   have w (g) : ‖f g‖ ≤ 1 := by
     obtain ⟨μ,_,e⟩ := atoms g

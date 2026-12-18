@@ -50,7 +50,7 @@ theorem Strong.stable (h : Strong big i s A) :
   fun u sub keep b base P l k a c => h.stop ⟨u,sub,keep,b,base,P,l,k,a,c⟩
 
 theorem Weak.stable (h : Weak big i s A) :
-    NoSplitAfter s A (t^297450) (t^597150) ((weak big).ρ i) ((weak big).τ i) :=
+    NoSplitAfter s A (t^297100) (t^596950) ((weak big).ρ i) ((weak big).τ i) :=
   fun u sub keep b base P l k a c => h.stop ⟨u,sub,keep,b,base,P,l,k,a,c⟩
 
 end BGT.Gap.Power.Rotations

@@ -54,7 +54,7 @@ theorem probe_cell [Nonempty D] (a : Ready big i h s U J K)
         ‖(op (U x) - op (U y))*mat (sampled u v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
   have : NeZero (t^258000) := ⟨by positivity⟩
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^599985)).trans_le
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^599939)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨r,sub,n,keep,fix⟩ := freeze ne U b u (t^21000) ((weak big).ρ 0)
   refine ⟨r,sub,n,keep.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)),

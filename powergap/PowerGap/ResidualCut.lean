@@ -60,9 +60,9 @@ theorem meanSq_int (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) :
 
 omit [DecidableEq (Rot F)] in
 theorem MedianCut.removed (a : MedianCut big k P f T)
-    (h : Captures P id (2*t^297450) (slack big k 110) (tower t 10)⁻¹ Q)
-    (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (ok : meanSq (projected Q f) ≤ invPower t 2342) :
-    meanSq (projected T f) ≤ invPower t 2340 := by
+    (h : Captures P id (2*t^297100) (slack big k 110) (tower t 10)⁻¹ Q)
+    (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (ok : meanSq (projected Q f) ≤ invPower t 2686) :
+    meanSq (projected T f) ≤ invPower t 2684 := by
   have v := (meanSq_int (projected_cont Q c) (projected_le Q b)).const_mul 2
   have z := integrable_const (μ := stdGaussian F) (2*((tower t 10)⁻¹)^2)
   have stable : Fixed P id T.starProjection (slack big k 110) :=
@@ -78,7 +78,7 @@ theorem WeakFamily.good_inputs [Nontrivial F] (a : WeakFamily big k u B)
     (law : WeakLaw big k (relatives u B) ν) (fix : correction e ν (temp t) M = M) :
     ∃ s : Finset I, (s.card:ℝ) ≤ (Fintype.card I:ℝ)*(testBias t/16) ∧
       ∀ i ∉ s, ∃ T, MedianCut big k (relatives u B) (transverse ν (temp t) (e i) M) T ∧
-        meanSq (projected T (transverse ν (temp t) (e i) M)) ≤ invPower t 2340 := by
+        meanSq (projected T (transverse ν (temp t) (e i) M)) ≤ invPower t 2684 := by
   obtain ⟨Q,r,h⟩ := a.common
   let m (i : I) := meanSq (projected Q (transverse ν (temp t) (e i) M))
   have p (i : I) : 0 ≤ m i := integral_nonneg (fun _ => sq_nonneg _)

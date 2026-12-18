@@ -27,7 +27,7 @@ variable {I : Type} {s u : Finset I} {B : I → Rot F} {P : Finset (Rot F)} {S :
 
 def Allowed (big : 600001 ≤ t) (k n : ℕ) : Prop :=
   n ≤ testLength t ∧ 2*(n:ℝ)*(weak big).δ k ≤ testError t/2 ∧
-    (n:ℝ)*(tower t 2850)⁻¹ ≤ testError t/2
+    (n:ℝ)*(tower t 3200)⁻¹ ≤ testError t/2
 
 variable [DecidableEq (Rot F)]
 

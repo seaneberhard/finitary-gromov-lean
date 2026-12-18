@@ -37,7 +37,7 @@ theorem square_loss {l : ℝ} (hl : 1 ≤ l) (hd : 0 < d) (hr : 0 ≤ r) :
     _ = _ := by ring
 
 theorem moment_sample_cost (big : 600001 ≤ t)
-    (hi : power t 299991 ≤ d) (rp : 0 ≤ r) (lo : r ≤ power t 150000) :
+    (hi : power t 299968 ≤ d) (rp : 0 ≤ r) (lo : r ≤ power t 150000) :
     2*((power t 15000+1)*(4*(power t 15000*(1024*power t 15000^2*(r+1)*d⁻¹)))) *
       power t 15000 ≤ ((power t 35000)⁻¹)^2 := by
   have p := (power_pos big _).trans_le hi
@@ -55,7 +55,7 @@ theorem moment_sample_cost (big : 600001 ≤ t)
       show 3 = 2+1 by decide,pow_succ,sq,power_mul,power_mul,power_mul,power_mul]]
   have e : (power t 35000)^2 = power t 70000 := by rw [sq,power_mul]
   rw [e]
-  have a := power_gain big (by decide : 295000 < 299991)
+  have a := power_gain big (by decide : 295000 < 299968)
     (by norm_num : (32768:ℝ) ≤ 600001)
   refine le_trans ?_ a
   rw [show power t 295000 = power t 75000 * power t 150000 * power t 70000 by

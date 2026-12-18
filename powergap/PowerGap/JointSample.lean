@@ -59,7 +59,7 @@ theorem GoodTrace.partial (v : GoodTrace L ε R X Z U) (n : m ≤ L) (i : Fin 4)
 variable [Nontrivial E]
 
 theorem joint_sample (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^299991 ≤ finrank ℝ E)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^299968 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^150000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
@@ -67,7 +67,7 @@ theorem joint_sample (big : 600001 ≤ t)
       GoodTrace (t^15000) (power t 35000)⁻¹ (units4 J K) X Z u.2 ∧
       GoodTrace (t^15000) (power t 35000)⁻¹ (units4 J K) Z X u.2⁻¹ := by
   obtain ⟨u,hu,w⟩ := sample_errors big dim a rev s x z (test_orders big)
-  have b : power t 299991 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have b : power t 299968 ≤ dR E := by unfold power dR; exact_mod_cast rk
   have c : dR Q ≤ power t 150000 := by unfold power dR; exact_mod_cast q
   have v := (mul_le_mul_of_nonneg_right w (power_pos big 15000).le).trans
     (moment_sample_cost big b (dR_nonneg Q) c)

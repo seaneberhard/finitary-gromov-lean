@@ -59,8 +59,8 @@ structure Ready [DecidableEq (Rot E)] (big : 600001 ≤ t) (i h : ℕ) (s : Fins
   index : i*t^150000 < t^300000
   stage : h ≤ 2
   dim : finrank ℝ E ≤ t^300000
-  rank : t^299991 ≤ finrank ℝ E
-  size : 2^(t^599985) ≤ price s B ((weak big).ρ 0)
+  rank : t^299968 ≤ finrank ℝ E
+  size : 2^(t^599939) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K

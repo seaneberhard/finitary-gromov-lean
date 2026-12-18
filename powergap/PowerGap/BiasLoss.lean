@@ -41,10 +41,10 @@ theorem invPower_tiny (big : 600001 ≤ t) (lt : 1 ≤ i) :
   rw [invPower,one_div]
   exact (inv_le_inv₀ (power_pos big _) (by norm_num)).mpr (power_big big _ lt)
 
-theorem deficit_grows (big : 600001 ≤ t) (h : invPower t 50 ≤ 1-x) (b : 1/100 ≤ x)
+theorem deficit_grows (big : 600001 ≤ t) (h : invPower t 80 ≤ 1-x) (b : 1/100 ≤ x)
     (e : y ≤ x^2 + 2*invPower t 35000) :
     (1+1/200)*(1-x) ≤ 1-y := by
-  have d := invPower_gain big (by decide : 50 < 35000) (by norm_num : (400:ℝ) ≤ 600001)
+  have d := invPower_gain big (by decide : 80 < 35000) (by norm_num : (400:ℝ) ≤ 600001)
   have p := (invPower_pos big _).le.trans h
   linarith only [h,e,d,mul_le_mul_of_nonneg_right b p]
 

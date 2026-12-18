@@ -70,7 +70,7 @@ structure PartOrbit (L : F →ₗᵢ[ℝ] E) (D : Finset (Rot E)) (t q j : ℕ)
   cost : c.card ≤ 2^(3*t^592800)*a.card
 
 theorem Design.part_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (dim : t^299984 ≤ finrank ℝ F) : ∃ j a c, PartOrbit L (relatives s₀ R) t q j a c := by
+    (dim : t^299938 ≤ finrank ℝ F) : ∃ j a c, PartOrbit L (relatives s₀ R) t q j a c := by
   obtain ⟨j,b,c,e⟩ := d.large_orbit p
   obtain ⟨U,u,a,sub,y,v⟩ := d.many_parts L p dim e.trace
   let f := fun V => turn V U⁻¹

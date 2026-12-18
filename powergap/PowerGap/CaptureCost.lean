@@ -18,7 +18,7 @@ namespace Sketch
 set_option exponentiation.threshold 1200000
 variable {t i h d : ℕ}
 
-theorem capture_dim (big : 600001 ≤ t) (large : t^299991 ≤ d) :
+theorem capture_dim (big : 600001 ≤ t) (large : t^299968 ≤ d) :
     3*t^150000 ≤ d := by
   have p : 0 < t := by omega
   exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans

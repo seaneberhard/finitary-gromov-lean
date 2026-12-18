@@ -39,7 +39,7 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [DecidableEq (Rot E)]
     [DecidableEq (Rot F)] in
 theorem Allowed.motion (a : Allowed big k n)
     (g : Shadows L U S (2*(n:ℝ)*(weak big).δ k)) (p : ‖x‖ = 1)
-    (z : ‖S x-x‖ ≤ n*(tower t 2850)⁻¹) : ‖U (L x)-L x‖ ≤ testError t := by
+    (z : ‖S x-x‖ ≤ n*(tower t 3200)⁻¹) : ‖U (L x)-L x‖ ≤ testError t := by
   have e := g x
   rw [p,mul_one] at e
   refine (norm_sub_le_norm_sub_add_norm_sub _ (L (S x)) _).trans ?_
@@ -49,7 +49,7 @@ theorem Allowed.motion (a : Allowed big k n)
 theorem Counting.one_test [Finite I] (h : Counting big L D s B k q j a c) (sub : u ⊆ s)
     (spread : Disperses big k (relatives u B) x) (p : ‖x‖ = 1)
     (old : ∀ i, ‖v i‖ = 1)
-    (slow : ∀ n : ℕ, ∀ U ∈ (relatives u B)^n, ∀ i, ‖U (v i)-v i‖ ≤ n*(tower t 2850)⁻¹)
+    (slow : ∀ n : ℕ, ∀ U ∈ (relatives u B)^n, ∀ i, ‖U (v i)-v i‖ ≤ n*(tower t 3200)⁻¹)
     (d : Finset (Rot E)) (H : Rot E) :
     ∃ U ∈ D^testLength t, (∀ i, ‖U (L (v i))-L (v i)‖ ≤ testError t) ∧
       ∃ d' : Finset (Rot E), testFactor t^2*d'.card ≤ d.card ∧

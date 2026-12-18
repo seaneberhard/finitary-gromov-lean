@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{299993}>2.
+\alpha_{\ast}=1+\frac{300000}{299970}=2+\frac{1}{9999}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -29,7 +29,7 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=299993$, and $H=285000$.
+Put $q=10000$, $D=300000$, $E=299970$, and $H=285000$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 Set
@@ -70,7 +70,10 @@ The proof has four main steps.
    inexpensive splitting. [Scalar selection](NOTES.md#scalar-blocks)
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
-2. [Tensor sampling](PowerGap/FlatHarmonic.lean) and
+2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
+   of matrices with an inner product of at least $t^{-33}$. Its cost is
+   at most $t^{599938}$ bits by [PowerCode](PowerGap/PowerCode.lean).
+   [Tensor sampling](PowerGap/FlatHarmonic.lean) and
    [moment comparison](PowerGap/DesignBlock.lean) yield a word with
    positive trace and [few approximate commutants](PowerGap/CountingBlock.lean).
 3. [Testing one input at a time](NOTES.md#testing-one-input-at-a-time)
@@ -81,7 +84,8 @@ The proof has four main steps.
    field on a low-dimensional subspace.
    [SamplePrice](PowerGap/SamplePrice.lean) then bounds the cost of
    recording enough columns to reconstruct each rotation to fixed
-   accuracy. This contradicts the lower bound from selection.
+   accuracy. This costs at most $t^{599875}$ bits. Selection requires
+   at least $t^{599876}$ bits for the same covering number.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

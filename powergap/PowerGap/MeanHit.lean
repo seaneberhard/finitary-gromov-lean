@@ -50,7 +50,7 @@ def lossAt (g y : F) := 1 - ‖y‖^2 + ‖offAxis g y‖^2
 theorem loss_nonneg (g : F) (e : ‖y‖ ≤ 1) : 0 ≤ lossAt g y :=
   add_nonneg (sub_nonneg.mpr (pow_le_one₀ (norm_nonneg _) e)) (sq_nonneg _)
 
-theorem loss_hit (big : 600001 ≤ t) (dim : t^299984 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
+theorem loss_hit (big : 600001 ≤ t) (dim : t^299938 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
     (eq : y = bary ν x) (low : lossAt g y ≤ invPower t 304) :
     ∃ i ∈ ν.atoms, ∃ a : ℝ, ‖i.2 x-a • g‖ ≤ testBias t/16 ∧
       |a| * capHeight t < testBias t/16 := by

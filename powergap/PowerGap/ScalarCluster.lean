@@ -55,11 +55,11 @@ theorem coordinate_price (a : Finset I) (R : I → Rot E) (s : ScalarList J K) :
   exact m
 
 theorem near_scalar_price [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^300000)
-    (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t 50) :
-    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^299955*finrank ℝ E)) := by
+    (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t 80) :
+    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^299925*finrank ℝ E)) := by
   let V := fun x => U⁻¹*R x
   have h := coordinate_price a V s
-  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^299955)
+  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^299925)
     (fun x _ => deviation_norm s (V x)) (fun x hx => deviation_trace big d s (e x hx))
   rw [pow_add]
   refine (joint_cost a (fun x => op (R x)) (fun x => ctau J (op (V x)))
@@ -73,16 +73,16 @@ theorem near_scalar_price [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E
   norm_num [widthAt]
 
 theorem scalar_price_loss (big : 600001 ≤ t) {d : ℕ} (dim : d ≤ t^300000) :
-    t^599970+(32+40*(t^299955*d)) < t^599985 := by
-  have p : 1 ≤ t^599970 := Nat.one_le_pow _ _ (by omega)
-  have m : t^299955 * d ≤ t^599970 := by
+    t^599938+(32+40*(t^299925*d)) < t^599939 := by
+  have p : 1 ≤ t^599938 := Nat.one_le_pow _ _ (by omega)
+  have m : t^299925 * d ≤ t^599938 := by
     refine (Nat.mul_le_mul_left _ dim).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by omega) (by decide)
-  have a : 74*t^599970 ≤ t^599971 := by
-    rw [show 599971 = 599970+1 by decide,pow_succ' t 599970]
+  have a : 74*t^599938 ≤ t^599939 := by
+    rw [show 599939 = 599938+1 by decide,pow_succ' t 599938]
     exact Nat.mul_le_mul_right _ (by omega)
-  exact lt_of_lt_of_le (by omega : t^599970+(32+40*(t^299955*d)) < t^599971)
+  exact lt_of_lt_of_le (by omega : t^599938+(32+40*(t^299925*d)) < t^599939)
     (Nat.pow_le_pow_right (by omega) (by decide))
 
 end Sketch

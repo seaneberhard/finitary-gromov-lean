@@ -420,3 +420,8 @@ public import PowerGap.TightRound
 public import PowerGap.FractionalExchange
 public import PowerGap.DimensionTransfer
 public import PowerGap.ExactPacking
+public import PowerGap.SymmetricCode
+public import PowerGap.GramCode
+public import PowerGap.OneSidedCode
+public import PowerGap.SymmetricCost
+public import PowerGap.PowerCode

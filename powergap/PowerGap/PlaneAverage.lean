@@ -47,7 +47,7 @@ variable {i h j : ℕ} {big : 600001 ≤ t}
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   (L : F →ₗᵢ[ℝ] E)
 
-theorem plane_loss (big : 600001 ≤ t) {d r : ℝ} (d₀ : power t 299984 ≤ d)
+theorem plane_loss (big : 600001 ≤ t) {d r : ℝ} (d₀ : power t 299938 ≤ d)
     (r₀ : r ≤ power t 150000) :
     64*(r+1) ≤ d*(invPower t 150/4) := by
   have g : 512*power t 150000*power t 150 ≤ d := by
@@ -73,12 +73,12 @@ theorem mean_part [Nontrivial E] [Nontrivial F] (a : Law E)
 variable [DecidableEq (Rot E)]
 
 theorem Design.part (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (dim : t^299984 ≤ finrank ℝ F) (v : invPower t 150 ≤ tau (op V)) :
+    (dim : t^299938 ≤ finrank ℝ F) (v : invPower t 150 ≤ tau (op V)) :
     3*invPower t 150/4 ≤ law.mean (fun U => partTrace L (turn V U⁻¹)) := by
   let := Ready.nontrivial p
   let : Nontrivial F := finrank_pos_iff.mp
     ((pow_pos (by omega : 0 < t) _).trans_le dim)
-  have a : power t 299984 ≤ dR F := by unfold dR power; exact_mod_cast dim
+  have a : power t 299938 ≤ dR F := by unfold dR power; exact_mod_cast dim
   have b : dR Q ≤ power t 150000 := by unfold dR power; exact_mod_cast d.rank
   exact mean_part L law (d.linear p (plane_small L) (plane_adj L) (norm_op V))
     (plane_loss big a b) v

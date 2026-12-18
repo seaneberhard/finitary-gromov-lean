@@ -66,7 +66,7 @@ theorem Design.large_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t 
   obtain ⟨b,n⟩ := rot_net (a.image (turn W))
     (show 0 ≤ intermediate t j from (dyadic_pos _ _).le)
   have v := u.orbit big (dyadic_pos _ _) (orbit_fit big l.le) (inter_room big j) g.apart n
-  have r := (orbit_poly big q j 20001 (by decide))
+  have r := (orbit_poly big q j 32001 (by decide))
   refine ⟨j,b,c,l,?_,n.apart,?_,f,?_⟩
   · intro V hv
     obtain ⟨U,hU,rfl⟩ := mem_image.mp (n.subset hv)

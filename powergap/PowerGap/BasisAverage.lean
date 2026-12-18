@@ -78,10 +78,10 @@ theorem basis_price (big : 600001 ≤ t) {m n : ℕ}
   have h : (m:ℝ)*(testBias t/24) ≤ n := by linarith only [a]
   rw [testBias,invPower,← mul_div_assoc,← div_eq_mul_inv,div_le_iff₀ (by norm_num : (0:ℝ) < 24),
     div_le_iff₀ (power_pos big _)] at h
-  have w : 24*power t 150 ≤ tower t 299000 :=
+  have w : 24*power t 150 ≤ tower t 299250 :=
     (power_gain big (by decide : 150 < 151) (by norm_num : (24:ℝ) ≤ 600001)).trans
       (polynomial_le_tower big (by decide) _ (by decide))
-  have b : (m:ℝ) ≤ tower t 299000*n := by
+  have b : (m:ℝ) ≤ tower t 299250*n := by
     linarith only [h,mul_le_mul_of_nonneg_right w (Nat.cast_nonneg n)]
   unfold tower at b
   unfold testFactor

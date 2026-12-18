@@ -18,12 +18,12 @@ namespace Sketch
 set_option exponentiation.threshold 2800000
 variable {t k m j q d : ℕ} {big : 600001 ≤ t}
 
-theorem weak_space (big : 600001 ≤ t) (large : t^299984 ≤ d) :
-    3*(2*t^297450) ≤ d := by
+theorem weak_space (big : 600001 ≤ t) (large : t^299938 ≤ d) :
+    3*(2*t^297100) ≤ d := by
   have p : 0 < t := by omega
   rw [← mul_assoc]
   exact (Nat.mul_le_mul_right _ (by omega : 6 ≤ t)).trans
-    ((pow_succ' t 297450).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans large))
+    ((pow_succ' t 297100).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans large))
 
 theorem weak_capture_cost (big : 600001 ≤ t) (k : ℕ) (dim : d ≤ t^300000) :
     (d:ℝ)^2 * (((tower t 40)⁻¹)⁻¹*(tower t 30*slack big k 110)) ≤ (weak big).τ k := by

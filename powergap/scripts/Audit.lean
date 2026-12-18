@@ -422,6 +422,11 @@ import all PowerGap.TightRound
 import all PowerGap.FractionalExchange
 import all PowerGap.DimensionTransfer
 import all PowerGap.ExactPacking
+import all PowerGap.SymmetricCode
+import all PowerGap.GramCode
+import all PowerGap.OneSidedCode
+import all PowerGap.SymmetricCost
+import all PowerGap.PowerCode
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1568,6 +1573,30 @@ import Lean
 #print axioms BGT.Gap.Power.certified_upto
 #check BGT.Gap.Power.endpoint_diameter
 #print axioms BGT.Gap.Power.endpoint_diameter
+#check BGT.Gap.Power.Rotations.Sketch.powers_dot
+#print axioms BGT.Gap.Power.Rotations.Sketch.powers_dot
+#check BGT.Gap.Power.Rotations.Sketch.gram_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.gram_rank
+#check BGT.Gap.Power.Rotations.Sketch.power_total
+#print axioms BGT.Gap.Power.Rotations.Sketch.power_total
+#check BGT.Gap.Power.Rotations.Sketch.power_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.power_rank
+#check BGT.Gap.Power.Rotations.Sketch.SmallAngles.even_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmallAngles.even_sum
+#check BGT.Gap.Power.Rotations.Sketch.SmallAngles.symmetric_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmallAngles.symmetric_bound
+#check BGT.Gap.Power.Rotations.Sketch.small_binomial
+#print axioms BGT.Gap.Power.Rotations.Sketch.small_binomial
+#check BGT.Gap.Power.Rotations.Sketch.SmallAngles.short_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmallAngles.short_price
+#check BGT.Gap.Power.Rotations.Sketch.code_choose_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.code_choose_cost
+#check BGT.Gap.Power.Rotations.Sketch.SmallAngles.power_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmallAngles.power_price
+#check BGT.Gap.Power.endpoint_eq
+#print axioms BGT.Gap.Power.endpoint_eq
+#check BGT.Gap.Power.endpoint_improves
+#print axioms BGT.Gap.Power.endpoint_improves
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1592,5 +1621,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 572 then throwError "Only {checked} theorems were audited"
+  if checked < 584 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

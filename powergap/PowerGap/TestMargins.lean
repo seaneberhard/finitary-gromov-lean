@@ -23,9 +23,9 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {q t j m k n : ℕ} {big : 600001 ≤ t} {L : F →ₗᵢ[ℝ] E}
   {D a b c d e : Finset (Rot E)} {U V W H Y Z : Rot E} {x y : F} {r η ε : ℝ}
 
-def testCount (t : ℕ) := t^294000
-def testLength (t : ℕ) := 2^(t^3000)
-def testFactor (t : ℕ) := 2^(t^299000)
+def testCount (t : ℕ) := t^293700
+def testLength (t : ℕ) := 2^(t^3400)
+def testFactor (t : ℕ) := 2^(t^299250)
 def testError (t : ℕ) := invPower t 300000
 def testBias (t : ℕ) := invPower t 150
 
@@ -44,9 +44,9 @@ theorem tests_length (big : 600001 ≤ t) (q j : ℕ) :
     testCount t * testLength t ≤ orbitLength t q j := by
   refine le_trans ?_ (orbit_floor t q j)
   refine le_trans ?_ (Nat.le_mul_of_pos_right _ (Nat.succ_pos q))
-  have e := polynomial_le_tower big (by decide : 294000 ≤ 1000000) 3000 (by decide)
+  have e := polynomial_le_tower big (by decide : 293700 ≤ 1000000) 3400 (by decide)
   unfold tower at e
-  have w : testCount t ≤ 2^(t^3000) := by unfold testCount; exact_mod_cast e
+  have w : testCount t ≤ 2^(t^3400) := by unfold testCount; exact_mod_cast e
   refine (Nat.mul_le_mul_right _ w).trans ?_
   rw [testLength,← pow_add]
   exact Nat.pow_le_pow_right (by decide) (power_add (by omega) (by decide) (by decide))
@@ -58,8 +58,8 @@ theorem test_bias_pos (big : 600001 ≤ t) : 0 < testBias t := invPower_pos big 
 theorem tests_move (big : 600001 ≤ t) (small : m ≤ testCount t) :
     m*testError t ≤ testBias t / 24 := by
   refine (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr small) (test_error_pos big).le).trans ?_
-  change power t 294000 * invPower t 300000 ≤ invPower t 150 / 24
-  have e : power t 294000 * invPower t 300000 = invPower t 6000 := by
+  change power t 293700 * invPower t 300000 ≤ invPower t 150 / 24
+  have e : power t 293700 * invPower t 300000 = invPower t 6300 := by
     rw [invPower,invPower,← div_eq_mul_inv,← one_div,
       div_eq_div_iff (power_pos big _).ne' (power_pos big _).ne',power_mul,one_mul]
   rw [e,le_div_iff₀ (by norm_num : (0:ℝ) < 24),mul_comm]

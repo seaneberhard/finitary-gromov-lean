@@ -61,7 +61,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
 variable [DecidableEq (Rot E)] {q i h : ℕ} {big : 600001 ≤ t}
 
 theorem Design.sparse (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    ∃ W ∈ (relatives a R)^(t^20001*(q+1)), ∃ P, SparseAd t W P := by
+    ∃ W ∈ (relatives a R)^(t^32001*(q+1)), ∃ P, SparseAd t W P := by
   let := Ready.nontrivial p
   obtain ⟨W,w,b⟩ := d.biased p
   exact ⟨W,w,b.cut big p.dim⟩

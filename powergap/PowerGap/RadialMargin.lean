@@ -22,9 +22,9 @@ variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 variable {t k q : ℕ} {big : 600001 ≤ t}
 
-theorem height_margin (big : 600001 ≤ t) (dim : t^299984 ≤ finrank ℝ F) :
+theorem height_margin (big : 600001 ≤ t) (dim : t^299938 ≤ finrank ℝ F) :
     (√(dR F))⁻¹*capHeight t < testBias t/16 := by
-  have l : power t 149992 ≤ √(dR F) := by
+  have l : power t 149969 ≤ √(dR F) := by
     apply Real.le_sqrt_of_sq_le
     rw [sq,power_mul]
     exact Nat.cast_le.mpr dim
@@ -32,7 +32,7 @@ theorem height_margin (big : 600001 ≤ t) (dim : t^299984 ≤ finrank ℝ F) :
   rw [capHeight,testBias,invPower,inv_mul_lt_iff₀ r,← mul_div_assoc,← div_eq_mul_inv,
     lt_div_iff₀ (by norm_num : (0:ℝ) < 16),lt_div_iff₀ (power_pos big _),mul_right_comm,
     power_mul,mul_comm]
-  refine lt_of_lt_of_le ?_ ((power_gain big (by decide : 149600+150 < 149992)
+  refine lt_of_lt_of_le ?_ ((power_gain big (by decide : 149700+150 < 149969)
     (by norm_num : (17:ℝ) ≤ 600001)).trans l)
   exact mul_lt_mul_of_pos_right (by norm_num) (power_pos big _)
 
@@ -54,13 +54,13 @@ theorem offAxis_small [FiniteDimensional ℝ F] [Nontrivial F] (g y : F) :
     ‖offAxis g y‖ ≤ ‖y‖ :=
   away_bound (radial_small (Real.sqrt_pos.mpr dR_pos) _) _
 
-theorem offAxis_hit (big : 600001 ≤ t) (dim : t^299984 ≤ finrank ℝ F)
+theorem offAxis_hit (big : 600001 ≤ t) (dim : t^299938 ≤ finrank ℝ F)
     (e : ‖x-y‖^2 ≤ invPower t 304) (z : ‖offAxis g y‖^2 ≤ invPower t 304) (w : ‖y‖ ≤ 1) :
     ∃ a : ℝ, ‖x-a • g‖ ≤ testBias t/16 ∧ |a| * capHeight t < testBias t/16 := by
   let r := √(dR F)
   have p : 0 < r := by
     apply Real.sqrt_pos.mpr
-    exact lt_of_lt_of_le (power_pos big 299984) (Nat.cast_le.mpr dim)
+    exact lt_of_lt_of_le (power_pos big 299938) (Nat.cast_le.mpr dim)
   let a := ⟪y,radial r g⟫*(max r ‖g‖)⁻¹
   refine ⟨a,?_,?_⟩
   · have eq : offAxis g y = y-a • g := by

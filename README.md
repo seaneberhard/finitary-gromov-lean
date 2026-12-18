@@ -3,13 +3,13 @@
 **Largest exponent certified in this revision**
 
 $$
-\alpha_{\ast}=1+\frac{300000}{299993}=2.0000233338\ldots
+\alpha_{\ast}=2+\frac{1}{9999}=2.000100010001\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 One explicit absolute constant $c>0$ works for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves the strict inequality $\alpha_{\ast}>2$ in
+Lean proves $\alpha_{\ast}=1+300000/299970>2.0001$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -52,7 +52,7 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-Its saving in the dimension is what raises the growth exponent above two.
+The saving in this revision uses a [one-sided bound for spherical codes](powergap/PowerGap/OneSidedCode.lean) to find a word with positive trace.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).
@@ -79,7 +79,8 @@ open BGT.Gap.Power
 #print Certificate
 #print endpoint
 #print commonCoefficient
-#check endpoint_gt
+#check endpoint_eq
+#check endpoint_improves
 #check certified_upto
 #check certified_endpoint
 #check endpoint_diameter

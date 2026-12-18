@@ -69,7 +69,7 @@ def scalarStages (big : 600001 ≤ t) (dim : n ≤ t^300000) (hi : i*t^150000 < 
     (tower_raise big (by decide) (by omega)) (stage_δ big i).le (stage_limit big i)
     ((strong big).range _ hi).2.le
 
-theorem stage_rank (big : 600001 ≤ t) (dim : t^299992 ≤ n) : 3*t^150000 ≤ n := by
+theorem stage_rank (big : 600001 ≤ t) (dim : t^299969 ≤ n) : 3*t^150000 ≤ n := by
   have p : 0 < t := by omega
   exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans
     ((pow_succ' t 150000).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans dim))

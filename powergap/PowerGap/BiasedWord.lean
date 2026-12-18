@@ -42,7 +42,7 @@ theorem CanSquare.finish (big : 600001 ≤ t) (p : CanSquare D J q L (2*invPower
 
 theorem CanSquare.word (big : 600001 ≤ t) (p : CanSquare D J q L (2*invPower t 35000))
     (one : 1 ∈ D) (v : V ∈ D) (start : StartingBias t J V) :
-    ∃ W ∈ D^(t^20001*(q+1)), BiasedWord t L J W := by
+    ∃ W ∈ D^(t^32001*(q+1)), BiasedWord t L J W := by
   obtain ⟨m,c,Z,z,b,e⟩ := p.stop big (by simpa using v : V ∈ D^1) start
   obtain ⟨W,w,a⟩ := p.finish big z b e
   have l := (length_twice (length_twice c)).trans (finish_length big q)
@@ -53,7 +53,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
 
 theorem Design.word (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
     (v : V ∈ relatives a R) (start : StartingBias t J V) :
-    ∃ W ∈ (relatives a R)^(t^20001*(q+1)), BiasedWord t (t^15000) J W :=
+    ∃ W ∈ (relatives a R)^(t^32001*(q+1)), BiasedWord t (t^15000) J W :=
   (d.can_square p).word big (Ready.has_one p) v start
 
 end Sketch

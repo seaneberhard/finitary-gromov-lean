@@ -40,14 +40,14 @@ theorem polynomial_le_tower (big : 600001 ≤ t) (l : k ≤ 1000000) (j : ℕ) (
   unfold tower
   exact_mod_cast b
 
-theorem pair_rank (big : 600001 ≤ t) (dim : t^299991 ≤ d) :
+theorem pair_rank (big : 600001 ≤ t) (dim : t^299968 ≤ d) :
     4*(8*t^150000) ≤ d := by
   have p : 0 < t := by omega
   rw [← mul_assoc]
   exact (Nat.mul_le_mul_right _ (by omega : 4*8 ≤ t)).trans
     ((pow_succ' t 150000).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans dim))
 
-theorem pair_loss (big : 600001 ≤ t) (dim : t^299991 ≤ d)
+theorem pair_loss (big : 600001 ≤ t) (dim : t^299968 ≤ d)
     (flat : (d:ℝ)*β^2 ≤ 10) :
     4*(√(↑(8*t^150000:ℕ):ℝ)*β) ≤ threshold t/2 := by
   have tp : 1 ≤ t := by omega
@@ -66,7 +66,7 @@ theorem pair_loss (big : 600001 ≤ t) (dim : t^299991 ≤ d)
           exact (Nat.pow_le_pow_right tp (by decide)).trans dim
     unfold u
     exact_mod_cast q
-  have dp : 0 < (d:ℝ) := by exact_mod_cast (by positivity : 0 < t^299991).trans_le dim
+  have dp : 0 < (d:ℝ) := by exact_mod_cast (by positivity : 0 < t^299968).trans_le dim
   have e : ((8:ℝ)^2*↑(8*t^150000:ℕ)*u^2)*β^2 ≤ 1 := by
     apply le_of_mul_le_mul_right _ dp
     rw [mul_assoc,mul_comm (β^2),one_mul]

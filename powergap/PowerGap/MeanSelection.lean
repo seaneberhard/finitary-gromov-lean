@@ -84,7 +84,7 @@ theorem many_means {D : Type} {s : Finset D} {f : D → Rot E → ℝ}
 variable [DecidableEq (Rot E)]
 
 theorem Design.many_parts (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (dim : t^299984 ≤ finrank ℝ F) (v : ∀ V ∈ a, invPower t 150 ≤ tau (op V)) :
+    (dim : t^299938 ≤ finrank ℝ F) (v : ∀ V ∈ a, invPower t 150 ≤ tau (op V)) :
     ∃ U ∈ (relatives s₀ R)^(2*q), ∃ b ⊆ a, (a.card:ℝ)*(invPower t 150/4) ≤ b.card ∧
       ∀ V ∈ b, invPower t 150/2 ≤ partTrace L (turn V U⁻¹) := by
   have n := invPower_pos big 150

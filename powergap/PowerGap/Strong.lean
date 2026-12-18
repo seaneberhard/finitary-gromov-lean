@@ -20,20 +20,20 @@ variable {t i : ℕ} {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProduc
 
 structure Strong (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^299992 ≤ finrank ℝ E
+  rank : t^299969 ≤ finrank ℝ E
   room : finrank ℝ E + i*t^150000 ≤ t^300000
-  size : 2^(t^599985) ≤ price s U ((strong big).ρ i)
+  size : 2^(t^599939) ≤ price s U ((strong big).ρ i)
   stop : ¬ Splits (strong big) i s U
 
 structure Weak (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^299984 ≤ finrank ℝ E
-  room : finrank ℝ E + i*t^297450 ≤ t^300000
-  size : 2^(t^599969) ≤ price s U ((weak big).ρ i)
+  rank : t^299938 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^297100 ≤ t^300000
+  size : 2^(t^599877) ≤ price s U ((weak big).ρ i)
   stop : ¬ Splits (weak big) i s U
 
 theorem select_weak (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (many : 2^(t^599985) ≤ price s U ((weak big).ρ 0)) :
+    (dim : finrank ℝ E ≤ t^300000) (many : 2^(t^599939) ≤ price s U ((weak big).ρ 0)) :
     ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
@@ -47,7 +47,7 @@ theorem Strong.weak_block {big : 600001 ≤ t} (a : Strong big i s U) :
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   have tp : 0 < t := by omega
-  have p := (by positivity : 0 < t^299992).trans_le a.rank
+  have p := (by positivity : 0 < t^299969).trans_le a.rank
   have room := a.room
   exact select_weak big (by omega) (a.size.trans (finer s U (between_width big (by omega))))
 

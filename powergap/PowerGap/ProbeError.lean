@@ -63,16 +63,16 @@ theorem probe_switch (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
     exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (map_four X) (inv_pos.mpr p).le)
 
 theorem probe_error (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
-    (e : meanSq f ≤ invPower t 2340) (m : ‖vec X‖ ≤ 8) :
-    probeSq f X ≤ invPower t 1169 := by
-  have a := power_pos big 1170
+    (e : meanSq f ≤ invPower t 2684) (m : ‖vec X‖ ≤ 8) :
+    probeSq f X ≤ invPower t 1341 := by
+  have a := power_pos big 1342
   have l := (mul_le_mul_of_nonneg_left e a.le).trans
-    (power_inv_bound big (by decide : 1170+1170 ≤ 2340))
+    (power_inv_bound big (by decide : 1342+1342 ≤ 2684))
   have d : 3*‖vec X‖^4 ≤ 12288 :=
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) m 4)
       (by norm_num : (0:ℝ) ≤ 3)).trans (by norm_num)
   refine (probe_switch c b X a).trans ?_
-  have g := invPower_gain big (by decide : 1169 < 1170) (by norm_num : (12289:ℝ) ≤ 600001)
+  have g := invPower_gain big (by decide : 1341 < 1342) (by norm_num : (12289:ℝ) ≤ 600001)
   linarith only [l,mul_le_mul_of_nonneg_left d (inv_pos.mpr a).le,g]
 
 theorem probe_complement (Q : Submodule ℝ F) (c : Continuous f)

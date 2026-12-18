@@ -27,7 +27,7 @@ variable {I : Type} {s u : Finset I} {B : I → Rot F} {P : Finset (Rot F)} {S :
 
 def Allowed (big : 600001 ≤ t) (k n : ℕ) : Prop :=
   n ≤ testLength t ∧ 2*(n:ℝ)*(weak big).δ k ≤ testError t/2 ∧
-    (n:ℝ)*(tower t 5550)⁻¹ ≤ testError t/2
+    (n:ℝ)*(tower t 15265)⁻¹ ≤ testError t/2
 
 variable [DecidableEq (Rot F)]
 
@@ -38,8 +38,8 @@ def Disperses (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (x : F) : Prop
         ∀ i ∈ c, testBias t/8 ≤ ⟪S x,z i⟫ → i ∈ d
 
 def BasisDisperses (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) : Prop :=
-  ∃ (b : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F) (M : Finset (Fin (finrank ℝ F))),
-    (M.card:ℝ) ≤ dR F*(testBias t/16) ∧ ∀ i ∉ M, Disperses big k P (b i)
+  ∀ b : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F, ∃ (M : Finset (Fin (finrank ℝ F))),
+    (M.card:ℝ) ≤ dR F*(1/16) ∧ ∀ i ∉ M, Disperses big k P (b i)
 
 def capAxis (L : F →ₗᵢ[ℝ] E) (x : F) (V : Rot E) : F :=
   adjoint (restrictOp L V) x

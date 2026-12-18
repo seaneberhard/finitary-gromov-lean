@@ -33,31 +33,30 @@ theorem few_large {I : Type} [Fintype I] [Nonempty I] {m : I → ℝ}
     (sum_le_sum_of_subset_of_nonneg (subset_univ _) fun i _ _ => n _)
 
 theorem few_budget (big : 600001 ≤ t) {m d : ℕ}
-    (r : m ≤ 2*t^294650) (dim : t^299248 ≤ d) :
-    (m:ℝ)*(8/(d:ℝ)) ≤ testBias t/16*invPower t 3072 := by
-  have rp : 0 < (d:ℝ) := lt_of_lt_of_le (power_pos big 299248) (Nat.cast_le.mpr dim)
-  have z : (m:ℝ) ≤ 2*power t 294650 := by unfold power; exact_mod_cast r
-  have v : 0 < testBias t := invPower_pos big 1519
-  have w := invPower_pos big 3072
+    (r : m ≤ 2*t^284928) (dim : t^296248 ≤ d) :
+    (m:ℝ)*(8/(d:ℝ)) ≤ 1/16*invPower t 11312 := by
+  have rp : 0 < (d:ℝ) := lt_of_lt_of_le (power_pos big 296248) (Nat.cast_le.mpr dim)
+  have z : (m:ℝ) ≤ 2*power t 284928 := by unfold power; exact_mod_cast r
+  have w := invPower_pos big 11312
   rw [← mul_div_assoc,div_le_iff₀ rp]
   refine (mul_le_mul_of_nonneg_right z (by norm_num : (0:ℝ) ≤ 8)).trans ?_
   refine le_trans ?_ (mul_le_mul_of_nonneg_left
-    (show power t 299248 ≤ (d:ℝ) from Nat.cast_le.mpr dim)
-    (show 0 ≤ testBias t/16*invPower t 3072 by positivity))
-  rw [testBias,div_mul_eq_mul_div,invPower_mul,invPower,div_mul_eq_mul_div,
+    (show power t 296248 ≤ (d:ℝ) from Nat.cast_le.mpr dim)
+    (show 0 ≤ 1/16*invPower t 11312 by positivity))
+  rw [div_mul_eq_mul_div,one_mul,invPower,div_mul_eq_mul_div,
     le_div_iff₀ (by norm_num),← div_eq_inv_mul,le_div_iff₀ (power_pos big _)]
-  rw [show 2*power t 294650*8*16*power t (1519+3072) =
-    256*(power t 294650*power t (1519+3072)) by ring,power_mul]
+  rw [show 2*power t 284928*8*16*power t 11312 =
+    256*(power t 284928*power t 11312) by ring,power_mul]
   exact power_gain big (by decide) (by norm_num)
 
 theorem few_removed (big : 600001 ≤ t) :
-    2*invPower t 3072 + 2*((tower t 10)⁻¹)^2 ≤ invPower t 3070 := by
+    2*invPower t 11312 + 2*((tower t 10)⁻¹)^2 ≤ invPower t 11310 := by
   have p := tower_pos t 10
   have v := inv_pos.mpr p
-  have g : ((tower t 10)⁻¹)^2 ≤ invPower t 3072 := by
+  have g : ((tower t 10)⁻¹)^2 ≤ invPower t 11312 := by
     refine (sq_le v.le ((inv_le_one₀ p).mpr (tower_one _ _))).trans ?_
     exact (inv_le_inv₀ p (power_pos big _)).mpr (polynomial_le_tower big (by decide) _ (by decide))
-  linarith only [g,invPower_gain big (by decide : 3070 < 3072)
+  linarith only [g,invPower_gain big (by decide : 11310 < 11312)
     (by norm_num : (4:ℝ) ≤ 600001)]
 
 end Sketch

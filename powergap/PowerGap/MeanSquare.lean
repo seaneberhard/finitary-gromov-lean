@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.SkewExpect
+public import PowerGap.ResidualSquare
 
 /-! The residual has small mean square without an auxiliary concentration theorem. -/
 
@@ -55,7 +55,7 @@ theorem trace_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (hδ : δ ≤ d�
 variable [Nontrivial E]
 
 theorem stride_dimension (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000) :
-    (tower t 33200)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
+    (tower t 45560)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
   rw [← sq,inv_pow]
   apply inv_anti₀ (pow_pos dR_pos _)
   exact (pow_le_pow_left₀ (dR_nonneg E) (strong_dim big dim 4 (by decide)) 2).trans
@@ -63,16 +63,15 @@ theorem stride_dimension (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
 
 theorem trace_residual_square (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^33020) :
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ t^45520) :
     law.mean (fun U => (loopSum (units4 J K) B X (spun Z U) k)^2) ≤
-      1024*(k+1:ℝ)^2*(dR Q+1)*(dR E)⁻¹ := by
+      1024*(k+1:ℝ)^2*(squareRank (dR Q) (dR E)+1)*(dR E)⁻¹ := by
   obtain ⟨P,h⟩ := shield Q (units4 J K)
   let c := stdOrthonormalBasis ℝ E
   have l := loop_weak c big dim a s h x z y small
-  have b := square_trick
-    (fun U => loopSum_bound (units4_bound s) y x (spun_small z U) k)
+  have b := square_comparison
     (fun U => fullDiff_bound c (units4_bound s) h y x (spun_small z U) k) l
-  exact b.trans (trace_budget dR_pos (dR_nonneg _) (stride_dimension big dim) k)
+  exact b.trans (square_budget dR_pos (dR_nonneg _) (stride_dimension big dim) k)
 
 end Sketch
 end BGT.Gap.Power.Rotations

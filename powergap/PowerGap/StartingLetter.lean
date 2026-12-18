@@ -1,9 +1,9 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.ScalarCluster
+public import PowerGap.AlignedLetters
 
-/-! The diameter price of the adjusted family already forces the starting trace interval. Apply the finite commutator construction to this letter. -/
+/-! Use a length-two word in the moderate bias case. In the small bias case one squaring suffices because the first two traces are already controlled. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -41,32 +41,34 @@ variable {s₀ : Finset I}
 variable [DecidableEq (Rot E)] {q : ℕ}
 
 theorem starting_letter (p : Ready big i h a R J K) :
-    ∃ V ∈ relatives a R, StartingBias t J V := by
-  let := Ready.nontrivial p
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^598499)).trans_le
-    (p.size.trans (cost_le_card _ _ _)))
-  have dp : 0 < finrank ℝ E := finrank_pos
-  have d : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^300000 := by
-    rw [finrank_tensorProduct]
-    exact Nat.mul_le_mul_left _ p.dim
-  obtain ⟨b,sub,j,hj,c,g⟩ := angle_cluster big p.dim dp d (s := a) (f := fun x => frame (op (R x)))
-    (fun x _ => frame_unit (R x)) ne (fun x => op (R x)) ((weak big).ρ 0)
-  by_contra! bad
-  have v (x : I) (hx : x ∈ b) : 1 - bias J ((R j)⁻¹*R x) ≤ invPower t 760 := by
-    have m : (R j)⁻¹*R x ∈ relatives a R :=
-      mem_image.mpr ⟨(j,x),mem_product.mpr ⟨hj,sub hx⟩,rfl⟩
-    have e := g x hx
-    rw [frame_pair] at e
-    exact le_of_not_gt fun hi => bad _ m ⟨e.trans (real_le_bias _ _),hi.le⟩
-  have low := (p.bits.trans c).trans (Nat.mul_le_mul_left _
-    (near_scalar_price big p.dim p.units (R j) v))
-  rw [← pow_add] at low
-  exact (Nat.pow_lt_pow_right (by decide : 1 < 2) (scalar_price_loss big dp)).not_ge low
+    TraceStart t J (relatives a R) := trace_choice p
 
+set_option exponentiation.threshold 2100000 in
 theorem Design.biased (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    ∃ W ∈ (relatives a R)^(t^304001*(q+1)), BiasedWord t (t^33000) J W := by
-  obtain ⟨V,v,b⟩ := starting_letter p
-  exact d.word p v b
+    ∃ W ∈ (relatives a R)^(t^1960001*(q+1)), BiasedWord t (t^45500) J W := by
+  have sqr := d.can_square p
+  have one := Ready.has_one p
+  rcases starting_letter p with ⟨V,v,b,g⟩|⟨V,v,b,g⟩
+  · obtain ⟨Z,z,e⟩ := sqr 2 v
+    have hi : invPower t 4900 ≤ 1-bias J Z :=
+      (g.trans (le_mul_of_one_le_left ((invPower_pos big _).le.trans g)
+        (by norm_num : (1:ℝ) ≤ 1+1/200))).trans (deficit_grows big g b.le e.upper)
+    obtain ⟨m,c,T,u,lo,small⟩ := CanSquare.stop big sqr z ⟨last_bias big b.le e.real,hi⟩
+    obtain ⟨W,w,y⟩ := CanSquare.finish big sqr (d.can_mix p) u lo small
+    have l := length_twice (length_twice c)
+    have lim : 2^(biasSteps t + 2)*(2*2+4*q+4*q) ≤ t^1960001*(q+1) := by
+      rw [pow_add,mul_assoc,show 1960001=1960000+1 by decide,pow_succ t 1960000,mul_assoc]
+      apply Nat.mul_le_mul (steps_length big)
+      exact le_trans (by omega : 2^2*(2*2+4*q+4*q) ≤ 40*(q+1)) (Nat.mul_le_mul_right _ (by omega))
+    have a := l.trans lim
+    exact ⟨W,pow_subset_pow_right one (by omega) w,y⟩
+  obtain ⟨W,w,e⟩ := sqr 1 (by simpa using v : V ∈ (relatives a R)^1)
+  have l : 2*1+4*q ≤ t^1960001*(q+1) :=
+    le_trans (by omega : 2*1+4*q ≤ 4*(q+1)) (Nat.mul_le_mul_right _
+      (le_trans (by omega : 4 ≤ t) (Nat.le_self_pow (by decide) _)))
+  have u : invPower t 1886 ≤ bias J V := b.trans (Complex.abs_re_le_norm (ctau J (op V)))
+  exact ⟨W,pow_subset_pow_right one l w,
+    (keep_bias big u (by decide : 1886+1886 < 3775) (by decide)).trans e.real,e.tail g⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations

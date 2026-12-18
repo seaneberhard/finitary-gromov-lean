@@ -35,14 +35,14 @@ variable {n t : ℕ}
 
 variable {x y z : E} {r δ : ℝ}
 
-variable {a b c D : Finset (Rot E)} {m q l : ℕ}
+variable {a b c D : Finset (Rot E)} {m q l e : ℕ}
 
 variable {H : Submodule ℝ (E ⊗[ℝ] E)}
 
-theorem SparseAd.cell [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t W H)
-    (p : 0 < r) (fit : 1+r/8 ≤ 2^l*(r/8)) (room : 8*(power t 33000*δ) ≤ r)
+theorem SparseAd.cell [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t e W H)
+    (p : 0 < r) (fit : 1+r/8 ≤ 2^l*(r/8)) (room : 8*(power t 45500*δ) ≤ r)
     (h : Apart a r) (U : Rot E) (v : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ δ) :
-    a.card ≤ 2^(l*(8*t^567000)) := by
+    a.card ≤ 2^(l*(8*t^(2*e+2-45500))) := by
   refine (almost_fixed_count (f := fun V => point (U⁻¹ * V))
     (P := H) (adAverage_bound W _) w.2.2 p fit room
     (fun V _ => (point_unit (U⁻¹*V)).le) ?_ ?_).trans ?_
@@ -56,10 +56,10 @@ theorem SparseAd.cell [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t W H)
 
 variable [DecidableEq (Rot E)]
 
-theorem SparseAd.orbit [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t W H)
-    (p : 0 < r) (fit : 1+r/8 ≤ 2^l*(r/8)) (room : 8*(power t 33000*δ) ≤ r)
+theorem SparseAd.orbit [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t e W H)
+    (p : 0 < r) (fit : 1+r/8 ≤ 2^l*(r/8)) (room : 8*(power t 45500*δ) ≤ r)
     (h : Apart a r) (net : Net (a.image (turn W)) δ b) :
-    a.card ≤ 2^(l*(8*t^567000))*b.card := by
+    a.card ≤ 2^(l*(8*t^(2*e+2-45500)))*b.card := by
   classical
   obtain ⟨f,hf⟩ := net.assign
   refine card_le_mul_card_image_of_maps_to (f := fun V => f (turn W V))

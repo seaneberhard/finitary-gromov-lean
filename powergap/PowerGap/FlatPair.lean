@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.Marginal
+public import PowerGap.PeakVector
 
 /-! Two-slot reduction of a nearly fixed harmonic tensor. All remaining slots are bundled into an arbitrary real Hilbert space with its own orthogonal action. -/
 
@@ -60,7 +61,7 @@ variable {t i h : ℕ} {big : 600001 ≤ t}
 
 theorem Ready.flat_pair (a : Ready big i h s B J K) (norm : ‖T‖ ≤ 1)
     (fixed : ∀ U ∈ relatives s B, ∃ W : Rot F,
-      2*‖T-congrIsometry (congrIsometry U U) W T‖ ≤ scalarTrack t i h*tower t 67000)
+      2*‖T-congrIsometry (congrIsometry U U) W T‖ ≤ scalarTrack t i h*tower t 91240)
     (flat : (finrank ℝ E:ℝ)*‖marginal (assocIsometry ℝ E E F T)‖ ≤ 10)
     (kill : ∀ z, PairHarmonic J K (mat T z)) :
     ‖marginal T‖ ≤ 2*threshold t := by
@@ -68,12 +69,11 @@ theorem Ready.flat_pair (a : Ready big i h s B J K) (norm : ‖T‖ ≤ 1)
   · intro U hu
     obtain ⟨W,c⟩ := fixed U hu
     exact (marginal_comm norm _ W).trans c
-  intro y n
+  intro y _
+  obtain ⟨z,q,eq⟩ := peak_vector T y
   have b := (mat_op _).trans norm
-  have q : ‖adjoint (mat T) y‖ ≤ 1 :=
-    ((adjoint (mat T)).le_opNorm _).trans (by rw [adjoint.norm_map,n,mul_one]; exact b)
-  refine ⟨((mat T).le_opNorm _).trans ((mul_le_of_le_one_right (norm_nonneg _) q).trans b),
-    kill _,?_⟩
+  refine ⟨mat T z, ((mat T).le_opNorm _).trans
+    ((mul_le_of_le_one_right (norm_nonneg _) q).trans b),kill _,?_,eq⟩
   rw [marginal_norm] at flat
   exact (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (norm_nonneg _) (mat_slice_le T q) 2) (by positivity)).trans flat

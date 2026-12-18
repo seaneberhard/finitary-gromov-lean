@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{299250}=2+\frac{1}{399}.
+\alpha_{\ast}=1+\frac{300000}{296250}=2+\frac{1}{79}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -29,7 +29,7 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=299250$, and $H=285000$.
+Put $q=10000$, $D=300000$, $E=296250$, and $H=285000$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 Set
@@ -71,18 +71,32 @@ The proof has four main steps.
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-379}$. Its cost is
-   at most $d t^{299246}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-1879}$. Its cost is
+   at most $d t^{296246}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{299249}$ bits after adjustment.
+   at least $d t^{296249}$ bits after adjustment. A second code tests the
+   [exterior product of a graph](PowerGap/GraphVolume.lean). Together
+   with the [phase comparison](PowerGap/PhaseCluster.lean), this gives
+   [two possible starting words](PowerGap/StartingLetter.lean).
    [Recording a single vector](PowerGap/SingleRecord.lean) saves
    a factor in the cost of controlling a pair of tensor slots.
+   [PeakVector](PowerGap/PeakVector.lean) squares the saving in the pair estimate.
    [Tensor sampling](PowerGap/FlatHarmonic.lean) and
-   [moment comparison](PowerGap/DesignBlock.lean) yield a word with
+   [moment comparison](PowerGap/DesignBlock.lean) use a
+   [joint norm bound](PowerGap/EnergySpread.lean) on pair insertions.
+   [Completing the square](PowerGap/ResidualSquare.lean), followed by a
+   [weighted choice of sample](PowerGap/WeightedRows.lean) and an
+   [asymmetric moment recursion](PowerGap/AsymmetricMoment.lean), yields a word with
    positive trace and [few approximate commutants](PowerGap/CountingBlock.lean).
+   The [small-ball argument](NOTES.md#counting-in-a-small-ball) separates the
+   cost of the coarse centralizer net from the price of its refinement.
+   [BlockScale](PowerGap/BlockScale.lean) uses the same dimension for
+   the two counts.
 3. [Testing one input at a time](NOTES.md#testing-one-input-at-a-time)
    reduces the count to a statement on the sphere.
+   [BalancedBasis](PowerGap/BalancedBasis.lean) chooses a basis
+   with a lower bound on the average trace test at every vector.
    [OneInput](PowerGap/OneInput.lean) extracts a single transverse
    Gaussian field if this statement fails.
 4. [SignedVariance](PowerGap/SignedVariance.lean) permits sampling the
@@ -93,8 +107,8 @@ The proof has four main steps.
    skew map on both sides so it ignores the discarded component.
    [SamplePrice](PowerGap/SamplePrice.lean) then bounds the cost of
    recording enough columns to reconstruct each rotation to fixed
-   accuracy. This costs at most $t^{598495}$ bits. Selection requires
-   at least $t^{598496}$ bits for the same covering number.
+   accuracy. This costs at most $d t^{296245}$ bits. Selection requires
+   at least $d t^{296248}$ bits for the same covering number.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

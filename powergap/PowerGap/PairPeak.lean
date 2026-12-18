@@ -23,31 +23,32 @@ variable {t i h : ℕ} {big : 600001 ≤ t}
 
 theorem Ready.pair_bound (a : Ready big i h s B J K) (c : Covariance D)
     (fixed : Fixed (relatives s B) (fun U => congrIsometry U U)
-      D (scalarTrack t i h*tower t 67000))
-    (flat : ∀ y, ‖y‖ = 1 → ‖D y‖ ≤ 1 ∧ PairHarmonic J K (D y) ∧
-      (finrank ℝ E:ℝ)*‖mat (D y)‖^2 ≤ 10) :
+      D (scalarTrack t i h*tower t 91240))
+    (flat : ∀ y, ‖y‖ = 1 → ∃ v, ‖v‖ ≤ 1 ∧ PairHarmonic J K v ∧
+      (finrank ℝ E:ℝ)*‖mat v‖^2 ≤ 10 ∧ ⟪D y,y⟫ = |⟪y,v⟫|^2) :
     ‖D‖ ≤ 2*threshold t := by
   have m : finrank ℝ (E ⊗[ℝ] E) = finrank ℝ E * finrank ℝ E := finrank_tensorProduct
   have e := pair_margin big a.dim
   rw [← m] at e
   have tp : 1 ≤ t := by omega
   by_contra! high
-  have k : 1 ≤ (↑(t^105000:ℕ):ℝ)*threshold t :=
-    (mul_inv_cancel₀ (by positivity : (↑(t^105000:ℕ):ℝ) ≠ 0)).ge
+  have k : 1 ≤ (↑(t^152200:ℕ):ℝ)*threshold t :=
+    (mul_inv_cancel₀ (by positivity : (↑(t^152200:ℕ):ℝ) ≠ 0)).ge
   obtain ⟨P,dim,f,y,hy,n,large⟩ := c.peak (threshold_pos big) (inv_pos.mpr (tower_pos t 3))
     k fixed (by linarith only [e,high])
   have pr := pair_stability big a.dim i h
   rw [← m] at pr
   have v := a.pair_space (P := P) (fun U hu => (f _ hu).trans pr) dim y hy n.le
-  obtain ⟨b,kill,loss⟩ := flat y n
+  obtain ⟨w,b,kill,loss,eq⟩ := flat y n
   have tail := pair_tail big a.dim
   have z := v.pair a.units n.le b kill (pair_rank big a.rank)
     (tail.trans (by linarith only [threshold_small big]))
-  rw [real_inner_comm] at large
-  have u := (le_abs_self _).trans z
   have small := pair_loss big a.rank loss
   have pos : 0 ≤ (finrank ℝ (E ⊗[ℝ] E):ℝ)*(tower t 3)⁻¹ :=
     mul_nonneg (by positivity) (inv_nonneg.mpr (tower_pos _ _).le)
-  linarith only [large,u,small,tail,pos]
+  have u : |⟪y,w⟫| ≤ rootThreshold t := by
+    linarith only [z,small,tail,rootThreshold_fit big]
+  have r := (pow_le_pow_left₀ (abs_nonneg _) u 2).trans_eq (rootThreshold_sq _)
+  linarith only [large,r,eq,pos]
 
 end BGT.Gap.Power.Rotations

@@ -53,17 +53,17 @@ theorem mat_adRot (V : Rot F) (z : F ⊗[ℝ] F) :
 
 theorem Selected.mixed_cell (h : Selected big k u B ν x M T)
     {Q : Submodule ℝ (F ⊗[ℝ] F)} {z : F ⊗[ℝ] F}
-    (dim : finrank ℝ Q ≤ t^159950)
+    (dim : finrank ℝ Q ≤ t^177000)
     (stable : Fixed (relatives u B) (fun V => adRot V) Q.starProjection (slack big k 106))
     (m : z ∈ Q) (p : ‖z‖ = 1) :
-    ⟪mat (mixed (kept ν t x M T)) z,z⟫ ≤ invPower t 4572 := by
+    ⟪mat (mixed (kept ν t x M T)) z,z⟫ ≤ invPower t 11310 := by
   obtain ⟨x₀,hx⟩ := h.family.ne
   have fixed : Fixed u (fun i => adRot ((B x₀)⁻¹*B i)) Q.starProjection (slack big k 106) :=
     fun i hi => stable _ (mem_image.mpr ⟨(x₀,i),mem_product.mpr ⟨hx,hi⟩,rfl⟩)
   obtain ⟨c,d,w⟩ := record fixed (slack_pos big k _).le (mixed_record_fits big k)
     (mixed_record_room big dim)
   obtain ⟨s,sub,⟨j,hj⟩,l,cost⟩ := select_color c u (fun i => op (B i)) ((weak big).ρ k) h.family.ne
-  have keep : price u B ((weak big).ρ k) ≤ 2^(t^593000)*price s B ((weak big).ρ k) :=
+  have keep : price u B ((weak big).ρ k) ≤ 2^(t^577417)*price s B ((weak big).ρ k) :=
     l.trans (Nat.mul_le_mul_right _ d)
   rw [mixed_test h.smooth.cont h.smooth.bound]
   refine h.probe_cell sub keep hj ?_ (by rw [vec_mat,p])

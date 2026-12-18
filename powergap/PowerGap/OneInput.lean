@@ -49,20 +49,21 @@ structure Selected (big : 600001 ≤ t) (k : ℕ) (u : Finset A) (B : A → Rot 
   law : WeakLaw big k (relatives u B) ν
   unit : ‖x‖ = 1
   cut : MedianCut big k (relatives u B) (boosted t (transverse ν (temp t) x M)) T
-  removed : meanSq (projected T (transverse ν (temp t) x M)) ≤ invPower t 3070
+  removed : meanSq (projected T (transverse ν (temp t) x M)) ≤ invPower t 11310
   smooth : SmoothField big k (relatives u B) (kept ν t x M T)
   loss : invPower t 2 < ∫ g, cappedLoss t g (fieldAt ν (temp t) x M g) ∂stdGaussian F
 
 theorem WeakFamily.select [Nontrivial F] (a : WeakFamily big k u B)
     (law : WeakLaw big k (relatives u B) ν) (bad : ¬ FitsBasis t ν) :
     ∃ x M T, Selected big k u B ν x M T := by
-  let e := stdOrthonormalBasis ℝ F
+  by_contra no
+  apply bad
+  intro e
   let : NeZero (finrank ℝ F) := ⟨(finrank_pos (R := ℝ) (M := F)).ne'⟩
   obtain ⟨M,fix⟩ := penalty_exists e ν (temp_pos big)
   obtain ⟨s,z,y⟩ := a.boost_inputs law fix
   rw [Fintype.card_fin] at z
-  by_contra no
-  refine bad ⟨e,s,z,fun i hi => ?_⟩
+  refine ⟨s,z,fun i hi => ?_⟩
   have p := e.orthonormal.norm_eq_one i
   obtain ⟨T,h,m⟩ := y i hi
   refine ⟨_,field_fit ν (temp_pos big) p.le M,le_of_not_gt fun l => ?_⟩

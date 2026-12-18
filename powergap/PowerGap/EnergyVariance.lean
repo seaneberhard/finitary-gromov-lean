@@ -42,26 +42,26 @@ theorem ratio_margin (big : 600001 ≤ t) (p : 0 < d) (dim : d ≤ power t 30000
   linarith only [l,v,m]
 
 theorem scaled_variance (big : 600001 ≤ t) (h : invPower t 3 < a)
-    (v : z ≤ invPower t 3045*a) :
-    3*(invPower t 298489)^2+(invPower t 298489/2)*z ≤
-      energyRatio t a^2*invPower t 301536 := by
-  have p := invPower_pos big 298489
+    (v : z ≤ invPower t 7535*a) :
+    3*(invPower t 296239)^2+(invPower t 296239/2)*z ≤
+      energyRatio t a^2*invPower t 303776 := by
+  have p := invPower_pos big 296239
   have u := ratio_one big h
-  have e : z ≤ energyRatio t a^2*invPower t 3048 := by
+  have e : z ≤ energyRatio t a^2*invPower t 7538 := by
     refine v.trans (le_trans ?_ (mul_le_mul_of_nonneg_right
-      (le_self_pow₀ u (by decide : (2:ℕ) ≠ 0)) (invPower_pos big 3048).le))
-    rw [← invPower_mul t 3 3045,← mul_assoc,ratio_energy big,mul_comm]
+      (le_self_pow₀ u (by decide : (2:ℕ) ≠ 0)) (invPower_pos big 7538).le))
+    rw [← invPower_mul t 3 7535,← mul_assoc,ratio_energy big,mul_comm]
   have f := mul_le_mul_of_nonneg_left e p.le
   rw [mul_left_comm,invPower_mul] at f
-  have m := (invPower_mono big (by decide : 298489+3048 ≤ 298489*2)).trans
+  have m := (invPower_mono big (by decide : 296239+7538 ≤ 296239*2)).trans
     (le_mul_of_one_le_left (invPower_pos big _).le (one_le_pow₀ u (n := 2)))
-  have w := mul_le_mul_of_nonneg_left (invPower_gain big (by decide : 301536 < 298489+3048)
+  have w := mul_le_mul_of_nonneg_left (invPower_gain big (by decide : 303776 < 296239+7538)
     (by norm_num : (4:ℝ) ≤ 600001)) (sq_nonneg (energyRatio t a))
-  rw [sq (invPower t 298489),invPower_mul]
-  linarith only [m,f,w,mul_nonneg (sq_nonneg (energyRatio t a)) (invPower_pos big (298489+3048)).le]
+  rw [sq (invPower t 296239),invPower_mul]
+  linarith only [m,f,w,mul_nonneg (sq_nonneg (energyRatio t a)) (invPower_pos big (296239+7538)).le]
 
 theorem ratio_rank (big : 600001 ≤ t) (y : ℝ) :
-    y^2*invPower t 301535 ≤ power t 298488*(y*invPower t 300005)^2 := by
+    y^2*invPower t 303775 ≤ power t 296238*(y*invPower t 300005)^2 := by
   rw [mul_pow,mul_left_comm (power t _)]
   refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
   rw [sq (invPower t 300005),invPower_mul,invPower,invPower,← one_div,← div_eq_mul_inv,

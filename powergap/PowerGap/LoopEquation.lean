@@ -34,7 +34,7 @@ def loopDefect (A B : MomentGrid) (m k : ℕ) : ℂ :=
   ∑ i ∈ range (k+1), convolutionTerm A B m i (k-i)
 
 def Meets (L : ℕ) (ε : ℝ) (A B : MomentGrid) : Prop :=
-  ∀ m ≤ L, ∑ k ∈ range L, ‖loopDefect A B m k‖ ≤ ε
+  ∀ m ≤ L, ∑ k ∈ range L, ‖loopDefect A B m k‖ ≤ ε*2^m
 
 theorem loop_coordinate (s : ScalarList J K) (x : Commute J X) (y : Commute J Y)
     (m i j : ℕ) :
@@ -65,7 +65,7 @@ theorem GoodTrace.meets {ε : ℝ} (v : GoodTrace L ε (units4 J K) X Z U)
     (h : ScalarList J K) (x : Commute J X) (y : Commute J (spun Z U)) :
     Meets L (2*ε) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) := by
   intro m a
-  rw [two_mul]
+  rw [two_mul,add_mul]
   refine le_trans ?_ (add_le_add (v m a 0) (v m a 1))
   rw [← sum_add_distrib]
   apply sum_le_sum

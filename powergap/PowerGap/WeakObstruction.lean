@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.LiftTest
+public import PowerGap.BalancedBasis
 
 /-! The only additional input required by the adaptive count is a cap bound for one weak rotation alphabet at a time. No frame distribution or independence of the steps is assumed. -/
 
@@ -30,10 +31,10 @@ variable [DecidableEq (Rot F)] [DecidableEq (Rot E)] {v : Fin m → F}
 variable [Finite I]
 
 structure WeakFamily (big : 600001 ≤ t) (k : ℕ) (u : Finset I) (B : I → Rot F) : Prop where
-  rank : t^299248 ≤ finrank ℝ F
-  room : finrank ℝ F + k*t^294650 ≤ t^300000
-  size : 2^(t^598496) ≤ price u B ((weak big).ρ k)
-  rigid : NoSplitAfter u B (t^294650) (t^593000) ((weak big).ρ k) ((weak big).τ k)
+  rank : t^296248 ≤ finrank ℝ F
+  room : finrank ℝ F + k*t^284928 ≤ t^300000
+  size : 2^(finrank ℝ F*t^296248) ≤ price u B ((weak big).ρ k)
+  rigid : NoSplitAfter u B (t^284928) (t^577417) ((weak big).ρ k) ((weak big).τ k)
 
 def WeakObstruction (t : ℕ) : Prop :=
   ∃ (big : 600001 ≤ t) (I F : Type) (_ : Finite I) (_ : NormedAddCommGroup F)
@@ -42,20 +43,21 @@ def WeakObstruction (t : ℕ) : Prop :=
     WeakFamily big k u B ∧ ¬ BasisDisperses big k (relatives u B)
 
 omit [DecidableEq (Rot F)] in
-theorem weak_nontrivial (big : 600001 ≤ t) (dim : t^299248 ≤ finrank ℝ F) : Nontrivial F :=
+theorem weak_nontrivial (big : 600001 ≤ t) (dim : t^296248 ≤ finrank ℝ F) : Nontrivial F :=
   finrank_pos_iff.mp ((pow_pos (by omega : 0 < t) _).trans_le dim)
 
 theorem Counting.tests (h : Counting big L D s B k q j a c) (no : ¬ WeakObstruction t) :
     TestChoice t D L := by
   let := weak_nontrivial big h.block.rank
-  intro m len v old b ne high d H
+  intro m len v old b _ne high d H
   obtain ⟨u,sub,_,size,hard,slow⟩ := h.block.fix len.le v (fun i => (old i).le)
   have spread : BasisDisperses big k (relatives u B) := by
     by_contra bad
     exact no ⟨big,I,F,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
       k,u,B,⟨h.block.rank,h.block.room,size,hard⟩,bad⟩
-  obtain ⟨basis,M,small,ok⟩ := spread
-  obtain ⟨i,hi,y⟩ := basis_success big basis small ne high
+  obtain ⟨basis,good⟩ := basis_balance high
+  obtain ⟨M,small,ok⟩ := spread basis
+  obtain ⟨i,hi,y⟩ := balanced_success big basis good small
   have p := basis.orthonormal.norm_eq_one i
   obtain ⟨U,e,z,w⟩ := h.one_test sub (ok i hi) p old slow d H
   exact ⟨basis i,p,U,e,z,y,w⟩

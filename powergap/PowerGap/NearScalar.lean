@@ -49,11 +49,11 @@ theorem deviation_norm (s : ScalarList J K) (V : Rot E) :
   exact (norm_sub_le _ _).trans ((add_le_add (norm_op V) a).trans_eq (by norm_num))
 
 theorem rank_room (big : 600001 ≤ t) :
-    power t 300000 * (2*invPower t 760) ≤ power t 299245 * (1/100000)^2 := by
-  rw [mul_left_comm,show power t 300000 * invPower t 760 = power t 299240 by
+    power t 300000 * (2*invPower t 3760) ≤ power t 296245 * (1/100000)^2 := by
+  rw [mul_left_comm,show power t 300000 * invPower t 3760 = power t 296240 by
     rw [invPower,← div_eq_mul_inv,div_eq_iff (power_pos big _).ne',power_mul]]
-  have a := power_gain big (by decide : 299240 < 299241) (by norm_num : (200000:ℝ) ≤ 600001)
-  have b := power_gain big (by decide : 299241 < 299245) (by norm_num : (100000:ℝ) ≤ 600001)
+  have a := power_gain big (by decide : 296240 < 296241) (by norm_num : (200000:ℝ) ≤ 600001)
+  have b := power_gain big (by decide : 296241 < 296245) (by norm_num : (100000:ℝ) ≤ 600001)
   linarith only [a,b]
 
 variable [Nontrivial E]
@@ -65,12 +65,12 @@ theorem deviation_square (s : ScalarList J K) (V : Rot E) :
   ring
 
 theorem deviation_trace (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^300000)
-    (s : ScalarList J K) (v : 1-bias J V ≤ invPower t 760) :
+    (s : ScalarList J K) (v : 1-bias J V ≤ invPower t 3760) :
     realTr (adjoint (deviation J V)*deviation J V) ≤
-      power t 299245 * (1/100000)^2 := by
+      power t 296245 * (1/100000)^2 := by
   rw [← vec_square,vec_scale,deviation_square s]
   have a : dR E ≤ power t 300000 := by unfold dR power; exact_mod_cast d
-  have b : 1-bias J V ^2 ≤ 2*invPower t 760 := by
+  have b : 1-bias J V ^2 ≤ 2*invPower t 3760 := by
     linarith only [v,sq_nonneg (1-bias J V)]
   exact (mul_le_mul_of_nonneg_left b (dR_nonneg E)).trans
     ((mul_le_mul_of_nonneg_right a (mul_nonneg (by norm_num) (invPower_pos big _).le)).trans

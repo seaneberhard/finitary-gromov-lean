@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.FirstMoment
+public import PowerGap.WeightedRows
 
 /-! One support point with simultaneous control of the residuals in both orientations. -/
 
@@ -37,11 +38,12 @@ def coordinateError (R : Fin 4 → E →L[ℝ] E) (X Z : E →L[ℝ] E) (U : Rot
   loopSum R (adjoint (R i)*X^(m+1)) X (spun Z U) k
 
 def sumErrors (L : ℕ) (R : Fin 4 → E →L[ℝ] E) (X Z : E →L[ℝ] E) (U : Rot E) :=
-  ∑ m ∈ range (L+1), ∑ i, ∑ k ∈ range L, (coordinateError R X Z U m i k)^2
+  ∑ m ∈ range (L+1), rowWeight m * ∑ i, ∑ k ∈ range L, (coordinateError R X Z U m i k)^2
 
 theorem sumErrors_nonneg (L : ℕ) (R : Fin 4 → E →L[ℝ] E) (X Z : E →L[ℝ] E) (U : Rot E) :
     0 ≤ sumErrors L R X Z U :=
-  sum_nonneg fun _ _ => sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _
+  sum_nonneg fun m _ => mul_nonneg (rowWeight_pos m).le
+    (sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _)
 
 omit [FiniteDimensional ℝ E] in
 theorem atom_witness {f : Rot E → ℝ} (h : law.mean f ≤ ε) :
@@ -59,32 +61,36 @@ variable [Nontrivial E]
 
 theorem error_expectation (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^33020) :
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^45520) :
     law.mean (sumErrors L (units4 J K) X Z) ≤
-      (L+1:ℝ)*(4*(L*(1024*(L:ℝ)^2*(dR Q+1)*(dR E)⁻¹))) := by
+      2*(4*(L*(1024*(L:ℝ)^2*(squareRank (dR Q) (dR E)+1)*(dR E)⁻¹))) := by
   have aux (m : ℕ) (i : Fin 4) (k : ℕ) (u : k ∈ range L) :
       law.mean (fun U => (coordinateError (units4 J K) X Z U m i k)^2) ≤
-        1024*(L:ℝ)^2*(dR Q+1)*(dR E)⁻¹ := by
+        1024*(L:ℝ)^2*(squareRank (dR Q) (dR E)+1)*(dR E)⁻¹ := by
     have l := mem_range.mp u
     have r := mul_small ((adjoint.norm_map _).le.trans (units4_bound s i)) (pow_small x (m+1))
     refine (trace_residual_square (k := k) big dim a s x z r (by omega)).trans ?_
-    have h := dR_nonneg Q
+    have h := squareRank_nonneg (r := dR Q) (dR_nonneg E)
     have b := dR_nonneg E
     gcongr
     exact_mod_cast l
   unfold sumErrors
-  simp_rw [expect_sum]
-  refine (sum_le_sum fun m _ => sum_le_sum fun i _ =>
+  simp_rw [expect_sum,weighted_mean,expect_sum]
+  apply rowWeight_bound
+  · have := squareRank_nonneg (r := dR Q) (dR_nonneg E)
+    have := dR_nonneg E
+    positivity
+  intro m
+  refine (sum_le_sum fun i _ =>
     sum_le_sum fun k hk => aux m i k hk).trans_eq ?_
-  simp only [sum_const,card_range,nsmul_eq_mul,card_univ,Fintype.card_fin,Nat.cast_add,
-    Nat.cast_one,Nat.cast_ofNat]
+  simp only [sum_const,card_range,nsmul_eq_mul,card_univ,Fintype.card_fin,Nat.cast_ofNat]
 
 theorem sample_errors (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^33020) :
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^45520) :
     ∃ u ∈ law.atoms,
       sumErrors L (units4 J K) X Z u.2 + sumErrors L (units4 J K) Z X u.2⁻¹ ≤
-        2*((L+1:ℝ)*(4*(L*(1024*(L:ℝ)^2*(dR Q+1)*(dR E)⁻¹)))) := by
+        2*(2*(4*(L*(1024*(L:ℝ)^2*(squareRank (dR Q) (dR E)+1)*(dR E)⁻¹)))) := by
   apply atom_witness (f := fun U => sumErrors L (units4 J K) X Z U +
     sumErrors L (units4 J K) Z X U⁻¹)
   rw [Law.mean_add,rev,two_mul]

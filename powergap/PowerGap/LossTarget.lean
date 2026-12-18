@@ -32,14 +32,15 @@ def FitsOrbit (ν : Law F) (x : F) (f : F → F) : Prop :=
   Continuous f ∧ ∀ g, ∃ μ : Law F, μ.atoms ⊆ ν.atoms ∧ f g = bary μ x
 
 def FitsBasis (t : ℕ) (ν : Law F) : Prop :=
-  ∃ (b : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F) (M : Finset (Fin (finrank ℝ F))),
-    (M.card:ℝ) ≤ dR F*(testBias t/16) ∧ ∀ i ∉ M, ∃ f : F → F,
+  ∀ b : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F, ∃ (M : Finset (Fin (finrank ℝ F))),
+    (M.card:ℝ) ≤ dR F*(1/16) ∧ ∀ i ∉ M, ∃ f : F → F,
       FitsOrbit ν (b i) f ∧ (∫ g, cappedLoss t g (f g) ∂stdGaussian F) ≤ invPower t 2
 
-theorem FitsBasis.disperses (r : t^299248 ≤ finrank ℝ F) (h : WeakLaw big k P ν)
+theorem FitsBasis.disperses (r : t^296248 ≤ finrank ℝ F) (h : WeakLaw big k P ν)
     (a : FitsBasis t ν) : BasisDisperses big k P := by
-  obtain ⟨b,M,z,d⟩ := a
-  refine ⟨b,M,z,fun i hi => ?_⟩
+  intro b
+  obtain ⟨M,z,d⟩ := a b
+  refine ⟨M,z,fun i hi => ?_⟩
   obtain ⟨f,⟨hf,c⟩,m⟩ := d i hi
   exact (capped_reach r (b.orthonormal.norm_eq_one i) h f hf c m).disperses
 

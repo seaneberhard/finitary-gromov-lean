@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.Budget
+public import PowerGap.SplitPrice
 public import PowerGap.VolumeCost
 public import PowerGap.Parts
 
@@ -48,7 +48,7 @@ theorem price_upper (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E)) {ρ : ℝ} (
   exact f
 
 def Splits (i : ℕ) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop :=
-  ∃ t ⊆ s, price s U (a.ρ i) ≤ 2^w * price t U (a.ρ i) ∧
+  ∃ t ⊆ s, price s U (a.ρ i) ≤ 2^splitPrice n h r w (finrank ℝ E) * price t U (a.ρ i) ∧
     ∃ b ∈ t, ∃ P : Submodule ℝ E, r ≤ finrank ℝ P ∧ r ≤ finrank ℝ Pᗮ ∧
       Preserves t U (U b) P (a.τ i) ∧ Preserves t U (U b) Pᗮ (a.τ i)
 
@@ -86,11 +86,14 @@ theorem next_depth {L R : E →ₗᵢ[ℝ] F}
   have c : price t U (a.ρ i) ≤ price t A (a.ρ (i+1)) * price t B (a.ρ (i+1)) :=
     join_cost (by positivity) (by linarith) (by linarith) ac bc
   rw [← ranks] at dim
+  have fit : (2^splitPrice n h r w (finrank ℝ E))^(2*n^2) ≤ (2:ℕ)^(2*(finrank ℝ P*finrank ℝ Pᗮ)*h) := by
+    rw [← ranks]
+    exact split_saving a.np dim big wide a.room
   have hi : Dense n h (finrank ℝ P + finrank ℝ Pᗮ) (price s U (a.ρ i)) := by
     rw [ranks]
     exact high
   rcases hi.descend (cheap.trans (Nat.mul_le_mul_left _ c))
-      (enough_loss a.np dim big wide a.room) with left|right
+      fit with left|right
   · exact ⟨P,inferInstance,inferInstance,inferInstance,t,A,_,_,ts.trans sub,by omega,by rw [Nat.succ_mul]; omega,
       tracks.restrict_block ts ac e,left⟩
   exact ⟨Pᗮ,inferInstance,inferInstance,inferInstance,t,B,_,_,ts.trans sub,by omega,by rw [Nat.succ_mul]; omega,

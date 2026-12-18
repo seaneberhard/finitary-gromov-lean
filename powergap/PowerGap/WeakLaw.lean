@@ -34,27 +34,27 @@ variable {law : Law F}
 def dust (big : 600001 ≤ t) (k : ℕ) := slack big k 100 * (tower t 2400000)⁻¹
 
 structure WeakLaw (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (law : Law F) : Prop where
-  index : k*t^294650 < t^300000
+  index : k*t^284928 < t^300000
   one : 1 ∈ P
   symmetric : ∀ X ∈ P, X⁻¹ ∈ P
   short : ∃ q, Allowed big k q ∧ law.Short P q
   compares : law.Compares P ((weak big).δ k) (slack big k 100) (dust big k)
 
 omit [DecidableEq (Rot F)] in
-theorem WeakFamily.index (a : WeakFamily big k u B) : k*t^294650 < t^300000 :=
+theorem WeakFamily.index (a : WeakFamily big k u B) : k*t^284928 < t^300000 :=
   lt_of_lt_of_le (Nat.lt_add_of_pos_left
     ((pow_pos (by omega : 0 < t) _).trans_le a.rank)) a.room
 
 omit [DecidableEq (Rot F)] in
 theorem WeakFamily.ne (a : WeakFamily big k u B) : u.Nonempty :=
-  card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^598496)).trans_le
+  card_pos.mp ((by positivity : 0 < (2:ℕ)^(finrank ℝ F*t^296248)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
 
 theorem WeakFamily.make_law (a : WeakFamily big k u B) :
     ∃ μ : Law F, WeakLaw big k (relatives u B) μ := by
   have p := slack_pos big k 100
   obtain ⟨j,low,high⟩ := integral_step p (weak_tiny _ _ a.index (by decide))
-  obtain ⟨μ,short,test⟩ := short_law (a := t^2400000) (l := t^5540)
+  obtain ⟨μ,short,test⟩ := short_law (a := t^2400000) (l := t^15255)
     (relatives u B) p (weak_delta big k) (weak_box big k) low le_rfl
   have z := weak_allowed big k (weak_error big k ((Nat.le_add_right _ _).trans a.room) high)
   obtain ⟨i,h⟩ := a.ne

@@ -34,7 +34,7 @@ set_option exponentiation.threshold 1200000
 variable {U : Rot E} {m L : ℕ}
 
 def GoodTrace (L : ℕ) (ε : ℝ) (R : Fin 4 → E →L[ℝ] E) (X Z : E →L[ℝ] E) (U : Rot E) : Prop :=
-  ∀ m ≤ L, ∀ i, ∑ k ∈ range L, |coordinateError R X Z U m i k| ≤ ε
+  ∀ m ≤ L, ∀ i, ∑ k ∈ range L, |coordinateError R X Z U m i k| ≤ ε*2^m
 
 omit [FiniteDimensional ℝ E] in
 theorem sum_abs_square (f : ℕ → ℝ) (L : ℕ) :
@@ -44,34 +44,37 @@ theorem sum_abs_square (f : ℕ → ℝ) (L : ℕ) :
 theorem good_of_square (e : 0 ≤ ε) (a : sumErrors L R X Z U * (L:ℝ) ≤ ε^2) :
     GoodTrace L ε R X Z U := by
   intro m hm i
-  have l : ∑ k ∈ range L, (coordinateError R X Z U m i k)^2 ≤ sumErrors L R X Z U := by
+  have l : rowWeight m * (∑ k ∈ range L, (coordinateError R X Z U m i k)^2) ≤ sumErrors L R X Z U := by
     refine le_trans ?_ (single_le_sum
-      (fun _ _ => sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _)
+      (fun j _ => mul_nonneg (rowWeight_pos j).le
+        (sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _))
       (mem_range.mpr (Nat.lt_succ_of_le hm)))
+    apply mul_le_mul_of_nonneg_left _ (rowWeight_pos m).le
     exact single_le_sum (fun _ _ => sum_nonneg fun _ _ => sq_nonneg _) (mem_univ i)
   exact le_of_sq_le_sq ((sum_abs_square _ _).trans
-    ((mul_le_mul_of_nonneg_right l (Nat.cast_nonneg L)).trans a)) e
+    (rowWeight_extract l (Nat.cast_nonneg L) a)) (by positivity)
 
 theorem GoodTrace.partial (v : GoodTrace L ε R X Z U) (n : m ≤ L) (i : Fin 4) (p : k ≤ L) :
-    ∑ j ∈ range k, |coordinateError R X Z U m i j| ≤ ε :=
+    ∑ j ∈ range k, |coordinateError R X Z U m i j| ≤ ε*2^m :=
   (sum_le_sum_of_subset_of_nonneg (range_mono p) (fun _ _ _ => abs_nonneg _)).trans (v m n i)
 
 variable [Nontrivial E]
 
 theorem joint_sample (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^299248 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^89000)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^296248 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^128000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ u ∈ law.atoms,
-      GoodTrace (t^33000) (power t 15000)⁻¹ (units4 J K) X Z u.2 ∧
-      GoodTrace (t^33000) (power t 15000)⁻¹ (units4 J K) Z X u.2⁻¹ := by
+      GoodTrace (t^45500) (power t 4950)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace (t^45500) (power t 4950)⁻¹ (units4 J K) Z X u.2⁻¹ := by
   obtain ⟨u,hu,w⟩ := sample_errors big dim a rev s x z (test_orders big)
-  have b : power t 299248 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 89000 := by unfold power dR; exact_mod_cast q
-  have v := (mul_le_mul_of_nonneg_right w (power_pos big 33000).le).trans
-    (moment_sample_cost big b (dR_nonneg Q) c)
-  have e := inv_nonneg.mpr (power_pos big 15000).le
+  have b : power t 296248 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 128000 := by unfold power dR; exact_mod_cast q
+  have v := (mul_le_mul_of_nonneg_right w (power_pos big 45500).le).trans
+    (moment_sample_cost big b (squareRank_nonneg (dR_nonneg E))
+      (square_rank_fit big b c (dR_nonneg Q) (by decide)))
+  have e := inv_nonneg.mpr (power_pos big 4950).le
   refine ⟨u,hu,good_of_square e (le_trans ?_ v),good_of_square e (le_trans ?_ v)⟩
   · exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (sumErrors_nonneg _ _ _ _ _))
       (power_pos big _).le
@@ -84,8 +87,8 @@ variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001
 theorem Design.good_sample (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ U ∈ (relatives s T)^(2*q), (J*op U = op U*J ∧ K*op U = op U*K) ∧
-      GoodTrace (t^33000) (power t 15000)⁻¹ (units4 J K) X Z U ∧
-      GoodTrace (t^33000) (power t 15000)⁻¹ (units4 J K) Z X U⁻¹ := by
+      GoodTrace (t^45500) (power t 4950)⁻¹ (units4 J K) X Z U ∧
+      GoodTrace (t^45500) (power t 4950)⁻¹ (units4 J K) Z X U⁻¹ := by
   obtain ⟨u,hu,p⟩ := joint_sample big a.dim a.rank d.rank d.moments d.sym a.units x z
   exact ⟨u.2,atom_word a d hu,atom_central a d hu,p⟩
 

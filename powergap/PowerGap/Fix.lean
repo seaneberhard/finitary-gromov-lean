@@ -25,15 +25,9 @@ theorem power_add (tp : 2 ≤ t) (ha : a < k) (hb : b < k) :
       (Nat.pow_le_pow_right p (by omega))
     _ ≤ t^(j+1) := by rw [← two_mul,pow_succ']; exact Nat.mul_le_mul_right _ tp
 
-theorem fixed_cost (big : 600001 ≤ t) (len : m ≤ t^287580) (dim : k ≤ t^300000) :
-    (t^5550+3)*(m*k)+t^593000 ≤ t^593140 := by
-  have tp : 0 < t := by omega
-  have u : t^5550+3 ≤ t^5551 :=
-    (Nat.add_le_add_left (by simpa using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans
-      (power_add (by omega) (by decide) (by decide))
-  have e := Nat.mul_le_mul u (Nat.mul_le_mul len dim)
-  rw [← pow_add,← pow_add] at e
-  exact (Nat.add_le_add_right e _).trans (power_add (by omega) (by decide) (by decide))
+theorem fixed_cost (big : 600001 ≤ t) (len : m ≤ t^265890) (rank : t^296248 ≤ k) :
+    (t^15265+3)*(m*k)+t^577417 ≤ k*t^281170 :=
+  linear_cost big len rank
 
 variable {I E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {s u : Finset I} {U : I → (E ≃ₗᵢ[ℝ] E)}
@@ -71,7 +65,7 @@ def NoSplitAfter (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E))
 
 theorem no_split_after {n h r w l j : ℕ} {plan : Schedule n h r w}
     (stop : ¬ Splits plan i s U) (sub : u ⊆ s)
-    (cheap : price s U (plan.ρ i) ≤ 2^l * price u U (plan.ρ i)) (room : l+j ≤ w) :
+    (cheap : price s U (plan.ρ i) ≤ 2^l * price u U (plan.ρ i)) (room : l+j ≤ splitPrice n h r w (finrank ℝ E)) :
     NoSplitAfter u U r j (plan.ρ i) (plan.τ i) := by
   intro v vu keep b hb P d e left right
   refine stop ⟨v,vu.trans sub,?_,b,hb,P,d,e,left,right⟩
@@ -80,24 +74,26 @@ theorem no_split_after {n h r w l j : ℕ} {plan : Schedule n h r w}
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) room)
 
 theorem Weak.fix (h : Weak big i s U) [DecidableEq (E ≃ₗᵢ[ℝ] E)]
-    (len : m ≤ t^287580) (v : Fin m → E) (small : ∀ j, ‖v j‖ ≤ 1) :
-    ∃ u ⊆ s, u.Nonempty ∧ 2^(t^598496) ≤ price u U ((weak big).ρ i) ∧
-      NoSplitAfter u U (t^294650) (t^593000) ((weak big).ρ i) ((weak big).τ i) ∧
+    (len : m ≤ t^265890) (v : Fin m → E) (small : ∀ j, ‖v j‖ ≤ 1) :
+    ∃ u ⊆ s, u.Nonempty ∧ 2^(finrank ℝ E*t^296248) ≤ price u U ((weak big).ρ i) ∧
+      NoSplitAfter u U (t^284928) (t^577417) ((weak big).ρ i) ((weak big).τ i) ∧
       ∀ q : ℕ, ∀ X ∈ (relatives u U)^q, ∀ j,
-        ‖X (v j)-v j‖ ≤ q*((2:ℝ)^(t^5550))⁻¹ := by
-  have tp : 2 ≤ t := by omega
-  have ne : s.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^598497)).trans_le
+        ‖X (v j)-v j‖ ≤ q*((2:ℝ)^(t^15265))⁻¹ := by
+  have tp : 0 < t := by omega
+  have ne : s.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^592497)).trans_le
     (h.size.trans (cost_le_card _ _ _)))
-  obtain ⟨u,sub,ok,keep,dist⟩ := fix_tuple ne U v small (t^5550) ((weak big).ρ i)
-  have room := fixed_cost big len ((Nat.le_add_right _ _).trans h.room)
-  refine ⟨u,sub,ok,?_,no_split_after h.stop sub keep room,
+  obtain ⟨u,sub,ok,keep,dist⟩ := fix_tuple ne U v small (t^15265) ((weak big).ρ i)
+  have room := fixed_cost big len h.rank
+  refine ⟨u,sub,ok,?_,no_split_after h.stop sub keep (room.trans (linear_fit big _ _)),
     fun _ _ mem j => word_moves (v j) (fun _ hx _ hy => dist _ hx _ hy j) mem⟩
-  have bound := h.size.trans keep
+  have bound := h.bits.trans keep
   apply Nat.le_of_mul_le_mul_left _ (by positivity :
-    0 < (2:ℕ)^((t^5550+3)*(m*finrank ℝ E)))
+    0 < (2:ℕ)^((t^15265+3)*(m*finrank ℝ E)))
   rw [← pow_add]
   refine le_trans (Nat.pow_le_pow_right (by decide) ?_) bound
-  exact (Nat.add_le_add_right ((Nat.le_add_right _ _).trans room) _).trans
-    (power_add tp (by decide) (by decide))
+  rw [two_mul]
+  refine Nat.add_le_add_right ?_ _
+  exact (Nat.le_add_right _ _).trans (room.trans
+    (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide))))
 
 end BGT.Gap.Power.Rotations

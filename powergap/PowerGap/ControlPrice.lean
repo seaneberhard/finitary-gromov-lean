@@ -30,11 +30,14 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
 variable {A : Type} [Finite A] {u : Finset A} {B : A → Rot F} {ρ : ℝ}
 
 theorem control_budget (big : 600001 ≤ t) {d m : ℕ}
-    (a : d ≤ t^300000) (p : m ≤ t^298490) :
-    (t^4+3)*(m*d) ≤ t^598495 := by
+    (_a : d ≤ t^300000) (p : m ≤ t^296240) :
+    (t^4+3)*(m*d) ≤ d*t^296245 := by
   have g : 3 ≤ t^4 := by exact le_trans (by omega : 3 ≤ t) (Nat.le_self_pow (by decide) t)
   have b := (Nat.add_le_add_left g (t^4)).trans (power_add (k := 5) (by omega) (by decide) (by decide))
-  exact (Nat.mul_le_mul b (Nat.mul_le_mul p a)).trans (by rw [← pow_add,← pow_add])
+  calc
+    _ = d*((t^4+3)*m) := by ring
+    _ ≤ d*(t^5*t^296240) := Nat.mul_le_mul_left _ (Nat.mul_le_mul b p)
+    _ = _ := by rw [← pow_add]
 
 theorem relative_record (r : ‖Rotations.columns W U-Rotations.columns W V‖ ≤ ε) :
     ‖(op (U⁻¹*V)-1)*W.starProjection‖ ≤ ε := by
@@ -43,10 +46,10 @@ theorem relative_record (r : ‖Rotations.columns W U-Rotations.columns W V‖ �
   exact columns_projected r
 
 theorem controlled_price [DecidableEq (Rot F)] (big : 600001 ≤ t)
-    (a : finrank ℝ F ≤ t^300000) (p : finrank ℝ W ≤ t^298490) (z : 1/10000 ≤ ρ)
+    (a : finrank ℝ F ≤ t^300000) (p : finrank ℝ W ≤ t^296240) (z : 1/10000 ≤ ρ)
     (u₀ : ∀ V ∈ relatives u B, ‖(op V-1)*W.starProjection‖ ≤ (tower t 4)⁻¹ →
       ‖op V-1‖ ≤ 1/10000) :
-    price u B ρ ≤ 2^(t^598495) := by
+    price u B ρ ≤ 2^(finrank ℝ F*t^296245) := by
   obtain ⟨c,d,l⟩ := realization u (fun i => Rotations.columns W (B i)) ((tower t 4)⁻¹)
   have e := (d.trans (columns_cost W u B (t^4))).trans
     (Nat.pow_le_pow_right (by decide) (control_budget big a p))

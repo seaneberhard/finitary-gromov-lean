@@ -48,11 +48,11 @@ open ContinuousLinearMap
 variable {D X Y : F →L[ℝ] F}
 
 theorem Selected.impossible (s : Selected big k u B ν x M T) : False := by
-  let I := Fin (t^298489)
-  let : NeZero (t^298489) := ⟨(pow_pos (by omega : 0 < t) _).ne'⟩
+  let I := Fin (t^296239)
+  let : NeZero (t^296239) := ⟨(pow_pos (by omega : 0 < t) _).ne'⟩
   let b : OrthonormalBasis I ℝ (EuclideanSpace ℝ I) := EuclideanSpace.basisFun _ _
-  have nc : Fintype.card I = t^298489 := Fintype.card_fin _
-  have v : k*t^294650 < t^300000 := by
+  have nc : Fintype.card I = t^296239 := Fintype.card_fin _
+  have v : k*t^284928 < t^300000 := by
     have g := s.family.room
     have d := finrank_pos (R := ℝ) (M := F)
     omega
@@ -60,7 +60,8 @@ theorem Selected.impossible (s : Selected big k u B ν x M T) : False := by
   have l := s.smooth.sample_price b s.family.dim v ((weak big).large _ v)
     s.cut.rank nc (ratio_one big s.energy) s.lower p e
   exact (Nat.pow_lt_pow_right (by decide : 1 < 2)
-    (Nat.pow_lt_pow_right (by omega : 1 < t) (by decide : 598495 < 598496))).not_ge
+    (Nat.mul_lt_mul_of_pos_left (Nat.pow_lt_pow_right (by omega : 1 < t)
+      (by decide : 296245 < 296248)) (finrank_pos (R := ℝ) (M := F)))).not_ge
       (s.family.size.trans l)
 
 theorem no_single (t : ℕ) : ¬ SingleObstruction t := by

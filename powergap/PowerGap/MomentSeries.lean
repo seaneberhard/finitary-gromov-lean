@@ -91,9 +91,9 @@ theorem tail_sum_bound (A : MomentGrid) (m K : ℕ) :
     (fun _ => norm_nonneg _) (fun _ => norm_nonneg _) K)
 
 theorem Meets.triangular (p : Meets L ε A B) (a : A 0 0 = 1) (i : m ≤ L) (r : k+1 ≤ L) :
-    sizeTail A m (k+1) ≤ ε + (‖B 1 0‖ + sizeTail B 1 k) *
+    sizeTail A m (k+1) ≤ ε*2^m + (‖B 1 0‖ + sizeTail B 1 k) *
       (‖A (m+1) 0‖ + sizeTail A (m+1) k) + sizeTail A 0 k * sizeTail A m k := by
-  have e : ∑ n ∈ range (k+1), ‖loopDefect A B m n‖ ≤ ε :=
+  have e : ∑ n ∈ range (k+1), ‖loopDefect A B m n‖ ≤ ε*2^m :=
     (sum_le_sum_of_subset_of_nonneg (range_mono r) (fun _ _ _ => norm_nonneg _)).trans (p m i)
   have h n : ‖A m (n+1)‖ ≤ ‖loopDefect A B m n‖ + ‖firstSum A B m n‖ + ‖tailSum A m n‖ := by
     rw [recursion_eq a B]

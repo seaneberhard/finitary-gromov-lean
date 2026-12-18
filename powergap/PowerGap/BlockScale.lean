@@ -1,0 +1,47 @@
+/- Lean proofs for the group growth gap, 18 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.AdAverage
+
+/-! Use the same integer scale for the number of separated infinitesimal directions and for the cost of the approximate centralizer. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+set_option exponentiation.threshold 1200000
+
+variable {t e d : ℕ}
+
+/-- An integer exponent locating the dimension to within a factor of t. -/
+structure BlockScale (t d e : ℕ) : Prop where
+  lo : 290000 ≤ e
+  hi : e ≤ 300000
+  lower : t^e ≤ d
+  upto : d ≤ t^(e+1)
+
+theorem locate_block (big : 600001 ≤ t)
+    (small : t^290000 ≤ d) (large : d ≤ t^300000) :
+    ∃ e, BlockScale t d e := by
+  have h : 1 < t := by omega
+  have p : 0 < d := lt_of_lt_of_le (pow_pos (by omega : 0 < t) _) small
+  refine ⟨Nat.log t d, Nat.le_log_of_pow_le h small, ?_, Nat.pow_log_le_self t p.ne',
+    (Nat.lt_pow_succ_log_self h d).le⟩
+  exact (Nat.log_mono_right large).trans_eq (Nat.log_pow h _)
+
+theorem scale_sum (a : 290000 ≤ e) (b : e ≤ 300000) :
+    (600021-2*e)+(2*e+2-45500)+1 = 554524 := by omega
+
+theorem scale_power (big : 600001 ≤ t) (a : 290000 ≤ e) (b : e ≤ 300000) :
+    t^(600021-2*e)*(8*t^(2*e+2-45500)) ≤ t^554524 := by
+  rw [Nat.mul_left_comm,← pow_add,← scale_sum a b,pow_succ']
+  exact Nat.mul_le_mul_right _ (by omega)
+
+end Sketch
+end BGT.Gap.Power.Rotations

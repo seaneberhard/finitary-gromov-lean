@@ -48,8 +48,8 @@ open ContinuousLinearMap
 variable {D X Y : F →L[ℝ] F}
 
 theorem Selected.small_subspace (h : Selected big k u B ν x M T)
-    (r : finrank ℝ Q ≤ 4*t^294650) :
-    meanSq (projected Q (kept ν t x M T)) ≤ invPower t 4590 := by
+    (r : finrank ℝ Q ≤ 4*t^284928) :
+    meanSq (projected Q (kept ν t x M T)) ≤ invPower t 11319 := by
   let e := stdOrthonormalBasis ℝ Q
   have c := h.smooth.cont
   have b := h.smooth.bound
@@ -59,19 +59,19 @@ theorem Selected.small_subspace (h : Selected big k u B ν x M T)
   rw [← projected_trace Q c b]
   refine (sum_le_sum (s := univ) (fun i _ => a i)).trans ?_
   rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,← mul_div_assoc]
-  have l : (finrank ℝ Q : ℝ) ≤ 4*power t 294650 := by unfold power; exact_mod_cast r
-  have d : power t 299248 ≤ dR F := Nat.cast_le.mpr h.family.rank
+  have l : (finrank ℝ Q : ℝ) ≤ 4*power t 284928 := by unfold power; exact_mod_cast r
+  have d : power t 296248 ≤ dR F := Nat.cast_le.mpr h.family.rank
   have p := (power_pos big _).trans_le d
   refine (div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_right l (by norm_num : (0:ℝ) ≤ 4)) p.le).trans ?_
   refine (div_le_div_of_nonneg_left (by unfold power; positivity) (power_pos big _) d).trans ?_
   rw [div_eq_mul_inv,mul_right_comm 4]
   exact power_inv_gain big
-    (by decide : 294650+4590 < 299248) (by norm_num : (4:ℝ)*4 ≤ 600001)
+    (by decide : 284928+11319 < 296248) (by norm_num : (4:ℝ)*4 ≤ 600001)
 
 theorem Selected.probe_low (h : Selected big k u B ν x M T)
-    (r : finrank ℝ Q ≤ 4*t^294650) (range : ∀ z, Y z ∈ Q) (n : ‖vec Y‖ ≤ 8) :
-    probeSq (kept ν t x M T) Y ≤ invPower t 4575 := by
+    (r : finrank ℝ Q ≤ 4*t^284928) (range : ∀ z, Y z ∈ Q) (n : ‖vec Y‖ ≤ 8) :
+    probeSq (kept ν t x M T) Y ≤ invPower t 11313 := by
   have b := probe_error big (projected_cont Q h.smooth.cont) (projected_le Q h.smooth.bound)
     (h.small_subspace r) n
   simp only [probeSq,projected,inner_starProjection_left_eq_right,
@@ -80,8 +80,8 @@ theorem Selected.probe_low (h : Selected big k u B ν x M T)
 
 theorem Selected.probe_fitted (h : Selected big k u B ν x M T)
     (sk : adjoint X = -X) (b : ‖X‖ ≤ invPower t 140000)
-    (a : |s| ≤ invPower t 149622) (w : ‖vec X‖ ≤ 8) :
-    probeSq (kept ν t x M T) (s • 1 + X) ≤ invPower t 4574 := by
+    (a : |s| ≤ invPower t 148122) (w : ‖vec X‖ ≤ 8) :
+    probeSq (kept ν t x M T) (s • 1 + X) ≤ invPower t 11312 := by
   let f := transverse ν (temp t) x M
   let v := boosted t f
   have c : Continuous f := transverse_cont ν (temp_pos big) h.unit.le M
@@ -89,14 +89,14 @@ theorem Selected.probe_fitted (h : Selected big k u B ν x M T)
   have cc : Continuous v := boost_cont big c
   have ve : ∀ g, ‖v g‖ ≤ 1 := boost_le big f
   have cheap (Y : F →L[ℝ] F) (m : probeSq f Y ≤ invPower t 119998) :
-      probeSq v Y ≤ invPower t 4575 :=
+      probeSq v Y ≤ invPower t 11313 :=
     (boost_probe big c e Y).trans ((mul_le_mul_of_nonneg_left m (power_pos big _).le).trans
       (power_inv_bound big (by decide)))
   have rank := h.cut.rank
   have a₀ := cheap (s • 1) (transverse_scalar_small big ν h.unit.le M
     (a.trans (invPower_mono big (by decide))))
-  have a₁ : probeSq (projected T v) (s • 1) ≤ invPower t 4575 := by
-    have z : (finrank ℝ T:ℝ) ≤ 2*power t 294650 := by unfold power; exact_mod_cast rank
+  have a₁ : probeSq (projected T v) (s • 1) ≤ invPower t 11313 := by
+    have z : (finrank ℝ T:ℝ) ≤ 2*power t 284928 := by unfold power; exact_mod_cast rank
     refine (projected_scalar ve T s).trans ?_
     rw [← sq_abs,mul_comm]
     refine (mul_le_mul z (pow_le_pow_left₀ (abs_nonneg _) a 2) (sq_nonneg _) (by unfold power; positivity)).trans ?_
@@ -104,7 +104,7 @@ theorem Selected.probe_fitted (h : Selected big k u B ν x M T)
     exact power_inv_gain big (by decide) (by norm_num)
   obtain ⟨sk',b'⟩ := compress_skew_op Tᗮ sk
   have a₂ := cheap _ (transverse_skew_small big h.family.dim ν h.unit.le M sk' (b'.trans b))
-  have a₃ : probeSq (kept ν t x M T) (X*T.starProjection) ≤ invPower t 4575 := by
+  have a₃ : probeSq (kept ν t x M T) (X*T.starProjection) ≤ invPower t 11313 := by
     refine h.probe_low (Q := T.map X.toLinearMap) ((Submodule.finrank_map_le _ _).trans
       (by omega)) ?_ ((vec_right_contraction X T.starProjection_norm_le).trans w)
     exact fun z => Submodule.mem_map.mpr ⟨_,T.starProjection_apply_mem z,rfl⟩
@@ -113,12 +113,12 @@ theorem Selected.probe_fitted (h : Selected big k u B ν x M T)
   change probeSq (projected Tᗮ v) (X*T.starProjection) ≤ _ at a₃
   refine (probe_add h.smooth.cont h.smooth.bound _ _).trans ?_
   change 2*(probeSq (projected Tᗮ v) (s • 1)+probeSq (projected Tᗮ v) X) ≤ _
-  linarith only [a₀,a₁,a₂,a₃,sh,xh,invPower_gain big (by decide : 4574 < 4575)
+  linarith only [a₀,a₁,a₂,a₃,sh,xh,invPower_gain big (by decide : 11312 < 11313)
     (by norm_num : (16:ℝ) ≤ 600001)]
 
 omit [Nontrivial F] in
 theorem Selected.probe_tiny (h : Selected big k u B ν x M T) (w : ‖X‖ ≤ invPower t 300000) :
-    probeSq (kept ν t x M T) X ≤ invPower t 4575 := by
+    probeSq (kept ν t x M T) X ≤ invPower t 11313 := by
   have d : dR F ≤ power t 300000 := Nat.cast_le.mpr h.family.dim
   refine (probe_le h.smooth.bound X).trans ((mul_le_mul
     (pow_le_pow_left₀ (norm_nonneg _) w _) d (dR_nonneg _) (sq_nonneg _)).trans ?_)

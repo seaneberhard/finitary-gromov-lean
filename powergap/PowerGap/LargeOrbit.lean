@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.NetPlateau
+public import PowerGap.LocalFees
 
 /-! A large family of positively biased words, compared to one net at a longer word length and finer resolution. -/
 
@@ -51,33 +51,39 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^16400
+  step : j < t^45440
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b (intermediate t j)
-  trace : ∀ V ∈ b, invPower t 1519 ≤ tau (op V)
+  trace : ∀ V ∈ b, invPower t 3775 ≤ tau (op V)
   net : Net (D^(32*orbitLength t q j)) (resolution t (j+1)) c
-  cost : c.card ≤ 2^(2*t^583600)*b.card
+  cost : c.card ≤ 2^(2*t^554560)*b.card
 
 theorem Design.large_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K) :
     ∃ j b c, LargeOrbit (relatives s₀ R) t q j b c := by
   let := Ready.nontrivial p
-  obtain ⟨W,w,H,u⟩ := d.sparse p
+  obtain ⟨e,scale⟩ := locate_block big
+    ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
+  obtain ⟨W,w,H,u⟩ := d.sparse scale p
   obtain ⟨j,l,a,c,g,f,hi⟩ := d.plateau p
-  obtain ⟨b,n⟩ := rot_net (a.image (turn W))
+  obtain ⟨z,sub,a₀,r₀⟩ := d.coarse_net scale p l.le g
+  obtain ⟨b,n⟩ := rot_net (z.image (turn W))
     (show 0 ≤ intermediate t j from (dyadic_pos _ _).le)
-  have v := u.orbit big (dyadic_pos _ _) (orbit_fit big l.le) (inter_room big j) g.apart n
-  have r := (orbit_poly big q j 304001 (by decide))
+  have v := u.orbit big (coarse_pos t e j) (coarse_fit big scale.hi j)
+    ((inter_room big j).trans (le_max_left _ _)) a₀ n
+  have r := (orbit_poly big q j 1960001 (by decide))
   refine ⟨j,b,c,l,?_,n.apart,?_,f,?_⟩
   · intro V hv
     obtain ⟨U,hU,rfl⟩ := mem_image.mp (n.subset hv)
     exact pow_subset_pow_right (Ready.has_one p) (by omega)
-      (turn_word (relatives_inv _ _) w (g.subset hU))
+      (turn_word (relatives_inv _ _) w (g.subset (sub hU)))
   · intro V hv
     obtain ⟨U,_,rfl⟩ := mem_image.mp (n.subset hv)
     rw [trace_turn]
     exact u.1
-  have y := v.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right
-    (by decide : 0 < 2) (fiber_loss big)))
+  have y : a.card ≤ 2^(t^554560)*b.card := by
+    refine (r₀.trans (Nat.mul_le_mul_left _ v)).trans ?_
+    rw [← mul_assoc,← pow_add]
+    exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (fiber_loss big scale.lo scale.hi))
   rw [two_mul,pow_add,mul_assoc]
   exact hi.trans (Nat.mul_le_mul_left _ y)
 

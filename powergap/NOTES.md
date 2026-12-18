@@ -1016,6 +1016,42 @@ family. The proof proceeds in three steps.
    [MixedForm](PowerGap/MixedForm.lean) identifies that test with
    the quadratic form, a contradiction.
 
+### The second Gaussian degree
+
+Set $M_g=f(g)f(g)^*$ and put $C=\mathbb E M_g$. In an orthonormal
+basis write $T_{ij}=\mathbb E[(g_i g_j-\delta_{ij})M_g]$ and
+$V=\sum_{ij}\lVert T_{ij}\rVert_{\mathrm{HS}}^2$. The squared norm of the
+degree-two part of $M$ is $V/2$.
+[`Selected.degree_two`](PowerGap/SecondDegree.lean) proves $V\le t^{-774}$.
+
+Here are the main steps.
+
+* [QuadraticRecovery](PowerGap/QuadraticRecovery.lean) and
+  [QuadraticBessel](PowerGap/QuadraticBessel.lean) give the exact
+  normalization and the Bessel inequality for Hilbert space valued
+  fields. [QuadraticCopies](PowerGap/QuadraticCopies.lean) pairs the
+  centered quadratic form with $M_g$. Replacing the centering by
+  an independent copy and rotating both inputs gives the bilinear
+  contraction $Z(x,y)=\sum_{ij}x_i y_j T_{ij}$.
+* For a rectangular matrix series $A(g)=\sum_i g_i A_i$,
+  [GramSeries](PowerGap/GramSeries.lean) bounds the expected fourth
+  trace by the sum of the squared Hilbert–Schmidt norm of
+  $\sum_i A_i^*A_i$ and twice that of $\sum_i A_i A_i^*$.
+  [DoubleSeries](PowerGap/DoubleSeries.lean) uses this twice, first
+  on $Z$ with $y$ fixed, then on the rectangular map with blocks
+  $\sum_j y_j T_{ij}$ stacked vertically.
+* [SingletonBound](PowerGap/SingletonBound.lean) bounds the column
+  Gram sum by $8/d$ in operator norm. [MixedEntries](PowerGap/MixedEntries.lean)
+  identifies the adjoint in the row estimate using $B$ and $C$.
+  [QuadraticCriterion](PowerGap/QuadraticCriterion.lean) combines
+  the two bounds. With $s=t^{-775}$ it gives
+
+$$
+V\le 2s+60s^{-3}t^{-2328}V.
+$$
+
+The coefficient of $V$ on the right is at most $1/2$.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

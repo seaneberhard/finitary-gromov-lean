@@ -368,6 +368,22 @@ import all PowerGap.UpperWitness
 import all PowerGap.MixedBudget
 import all PowerGap.MixedCell
 import all PowerGap.MixedBound
+import all PowerGap.QuadraticField
+import all PowerGap.PairCoefficients
+import all PowerGap.QuadraticRecovery
+import all PowerGap.QuadraticSquare
+import all PowerGap.QuadraticBessel
+import all PowerGap.GramArray
+import all PowerGap.GramSeries
+import all PowerGap.GramBounds
+import all PowerGap.StackedSeries
+import all PowerGap.DoubleSeries
+import all PowerGap.QuadraticCopies
+import all PowerGap.DecoupleQuadratic
+import all PowerGap.QuadraticCriterion
+import all PowerGap.SingletonBound
+import all PowerGap.MixedEntries
+import all PowerGap.SecondDegree
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1344,6 +1360,46 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Selected.mixed_cell
 #check BGT.Gap.Power.Rotations.Sketch.Selected.mixed_op
 #print axioms BGT.Gap.Power.Rotations.Sketch.Selected.mixed_op
+#check BGT.Gap.Power.Rotations.Sketch.chaos_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.chaos_mean
+#check BGT.Gap.Power.Rotations.Sketch.chaos_pair
+#print axioms BGT.Gap.Power.Rotations.Sketch.chaos_pair
+#check BGT.Gap.Power.Rotations.Sketch.quad_array
+#print axioms BGT.Gap.Power.Rotations.Sketch.quad_array
+#check BGT.Gap.Power.Rotations.Sketch.chaos_sq
+#print axioms BGT.Gap.Power.Rotations.Sketch.chaos_sq
+#check BGT.Gap.Power.Rotations.Sketch.quad_sq_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.quad_sq_le
+#check BGT.Gap.Power.Rotations.Sketch.quad_duality
+#print axioms BGT.Gap.Power.Rotations.Sketch.quad_duality
+#check BGT.Gap.Power.Rotations.Sketch.quad_bessel
+#print axioms BGT.Gap.Power.Rotations.Sketch.quad_bessel
+#check BGT.Gap.Power.Rotations.Sketch.gram_array_sq
+#print axioms BGT.Gap.Power.Rotations.Sketch.gram_array_sq
+#check BGT.Gap.Power.Rotations.Sketch.series_four
+#print axioms BGT.Gap.Power.Rotations.Sketch.series_four
+#check BGT.Gap.Power.Rotations.Sketch.series_four_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.series_four_le
+#check BGT.Gap.Power.Rotations.Sketch.stacked_gram
+#print axioms BGT.Gap.Power.Rotations.Sketch.stacked_gram
+#check BGT.Gap.Power.Rotations.Sketch.double_series
+#print axioms BGT.Gap.Power.Rotations.Sketch.double_series
+#check BGT.Gap.Power.Rotations.Sketch.rotate_dual
+#print axioms BGT.Gap.Power.Rotations.Sketch.rotate_dual
+#check BGT.Gap.Power.Rotations.Sketch.difference_quad
+#print axioms BGT.Gap.Power.Rotations.Sketch.difference_quad
+#check BGT.Gap.Power.Rotations.Sketch.quad_criterion
+#print axioms BGT.Gap.Power.Rotations.Sketch.quad_criterion
+#check BGT.Gap.Power.Rotations.Sketch.singleton_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.singleton_le
+#check BGT.Gap.Power.Rotations.Sketch.row_identity
+#print axioms BGT.Gap.Power.Rotations.Sketch.row_identity
+#check BGT.Gap.Power.Rotations.Sketch.row_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.row_bound
+#check BGT.Gap.Power.Rotations.Sketch.absorb_second
+#print axioms BGT.Gap.Power.Rotations.Sketch.absorb_second
+#check BGT.Gap.Power.Rotations.Sketch.Selected.degree_two
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.degree_two
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1368,5 +1424,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 487 then throwError "Only {checked} theorems were audited"
+  if checked < 507 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

@@ -27,9 +27,9 @@ def testProd {I : Type} [Fintype I] (z w : I → E) (U : Rot E) :=
   ∏ j, ⟪U (z j),w j⟫
 
 def MomentLaw (law : Law E) (t : ℕ) (Q : Submodule ℝ E) (J K : E →L[ℝ] E) :=
-  ∀ V, Admissible Q J K V → ∀ {I : Type} [Fintype I], Fintype.card I ≤ t^56620 →
+  ∀ V, Admissible Q J K V → ∀ {I : Type} [Fintype I], Fintype.card I ≤ t^63420 →
     ∀ z w : I → E, (∀ j, ‖z j‖ ≤ 1) → (∀ j, ‖w j‖ ≤ 1) →
-      |law.mean (testProd z w) - law.mean (fun U => testProd z w (V*U))| ≤ (tower t 56700)⁻¹
+      |law.mean (testProd z w) - law.mean (fun U => testProd z w (V*U))| ≤ (tower t 63500)⁻¹
 
 section
 variable {I D F : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
@@ -62,9 +62,9 @@ variable [Finite A] [FiniteDimensional ℝ E] [DecidableEq (Rot E)] {s : Finset 
 
 theorem design_from_comparison (a : Ready big i h s U J K)
     (captures : Captures (relatives s U) id (t^126000)
-      (scalarTrack t i h*tower t 62040) (tower t 56730)⁻¹ Q)
+      (scalarTrack t i h*tower t 68840) (tower t 63530)⁻¹ Q)
     (test : law.Compares (relatives s U) (scalarTrack t i h)
-      (scalarTrack t i h*tower t 60300) (scalarTrack t i h*tower t 60300)) :
+      (scalarTrack t i h*tower t 67100) (scalarTrack t i h*tower t 67100)) :
     MomentLaw law t Q J K := by
   classical
   intro V v I _ ord z w n m
@@ -83,14 +83,14 @@ theorem design_from_comparison (a : Ready big i h s U J K)
 
 theorem short_design (a : Ready big i h s U J K) :
     ∃ (Q : Submodule ℝ E) (law : Law E) (q : ℕ), finrank ℝ Q ≤ t^126000 ∧
-      law.Short (relatives s U) q ∧ q ≤ 2^(t^237000) ∧
-      q*scalarTrack t i h ≤ (tower t 59300)⁻¹ ∧ MomentLaw law t Q J K := by
+      law.Short (relatives s U) q ∧ q ≤ 2^(t^243500) ∧
+      q*scalarTrack t i h ≤ (tower t 66100)⁻¹ ∧ MomentLaw law t Q J K := by
   obtain ⟨Q,rk,cap⟩ := common a
   have p := track_positive big i h
-  have ep := mul_pos p (tower_pos t 60300)
+  have ep := mul_pos p (tower_pos t 67100)
   obtain ⟨j,low,high⟩ := integral_step ep (design_small big a.index a.stage)
   have fee := design_length big a.dim i h high
-  obtain ⟨ν,short,test⟩ := short_law (a := 0) (l := t^237000)
+  obtain ⟨ν,short,test⟩ := short_law (a := 0) (l := t^243500)
     (relatives s U) ep p (track_box big i h) low le_rfl
   rw [pow_zero,inv_one,mul_one] at test
   exact ⟨Q,ν,_,rk,short,fee.2,fee.1,design_from_comparison a cap test⟩

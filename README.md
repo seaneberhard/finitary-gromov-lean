@@ -3,13 +3,13 @@
 **Largest exponent certified in this revision**
 
 $$
-\alpha_{\ast}=2+\frac{11}{289}=2.038062283737\ldots
+\alpha_{\ast}=2+\frac{1}{23}=2.043478260869\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 One explicit absolute constant $c>0$ works for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/289000>2+1/27$ in
+Lean proves $\alpha_{\ast}=1+300000/287500>2+1/24$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -52,13 +52,14 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The gain in this revision comes from [conditioning on a rounded
-product](powergap/NOTES.md#conditional-means). Each step selects a
-smaller set of conjugates whose mean has larger squared norm.
-[Iteration](powergap/PowerGap/ScoreIteration.lean) keeps the original
-word length and covering set. The [variance bound](powergap/PowerGap/ScoreCeiling.lean)
-prevents this increase from continuing for as many steps as the
-covering estimate allows.
+The new gain comes from [the cost of recording a tensor](powergap/PowerGap/NoSample.lean).
+The test vectors and the remaining columns both cost a multiple of
+the selected dimension $d$. The lower bound for the number of bits
+has the same factor. [Cancelling it](powergap/PowerGap/ScaledRoom.lean)
+allows more tensor slots and hence a stronger estimate for
+[the number of conjugates](powergap/PowerGap/LargeOrbit.lean).
+The [conditional mean argument](powergap/NOTES.md#conditional-means)
+then works at the larger exponent.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).

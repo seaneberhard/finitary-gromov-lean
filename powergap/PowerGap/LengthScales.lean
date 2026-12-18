@@ -29,36 +29,36 @@ theorem orbit_succ (t q j : ℕ) :
 theorem orbit_floor (t q j : ℕ) : 2^(t^20200)*(q+1) ≤ orbitLength t q j :=
   Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
-theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 6000000) :
+theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 6800000) :
     t^k*(q+1) ≤ orbitLength t q j := by
   have a := polynomial_le_tower big p 20200 (by decide)
   unfold tower at a
   exact (Nat.mul_le_mul_right _ (by exact_mod_cast a : t^k ≤ (2:ℕ)^(t^20200))).trans
     (orbit_floor t q j)
 
-theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^56540) :
-    orbitLength t q j ≤ 2^(t^56700)*(q+1) := by
+theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^63340) :
+    orbitLength t q j ≤ 2^(t^63500)*(q+1) := by
   have p : 0 < t := by omega
-  have u : 5*j ≤ t^56541 := by
-    rw [pow_succ' t 56540]
+  have u : 5*j ≤ t^63341 := by
+    rw [pow_succ' t 63340]
     exact Nat.mul_le_mul (by omega) step
   refine Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)
   exact (Nat.add_le_add_right u _).trans (power_add (by omega) (by decide) (by decide))
 
-theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^237000)) (step : j ≤ t^56540) :
+theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^243500)) (step : j ≤ t^63340) :
     2*orbitLength t q j ≤ 2^(t^285000) := by
-  have p : 1 ≤ (2:ℕ)^(t^237000) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^237000) := by omega
+  have p : 1 ≤ (2:ℕ)^(t^243500) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^243500) := by omega
   refine (Nat.mul_le_mul_left 2 (orbit_upper big q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 56700 < 237001)
-    (by decide : 237000 < 237001)
-  have f : t^237001 + 2 ≤ t^285000 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 63500 < 243501)
+    (by decide : 243500 < 243501)
+  have f : t^243501 + 2 ≤ t^285000 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 237001 < 285000) (by decide : 1 < 285000)
+      (by decide : 243501 < 285000) (by decide : 1 < 285000)
   omega
 
 end Sketch

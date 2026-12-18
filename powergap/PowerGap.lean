@@ -523,3 +523,4 @@ public import PowerGap.DesignAscent
 public import PowerGap.AscentCost
 public import PowerGap.ScoreIteration
 public import PowerGap.OrbitExclusion
+public import PowerGap.ScaledRoom

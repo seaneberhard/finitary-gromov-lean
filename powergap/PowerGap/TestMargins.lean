@@ -44,7 +44,7 @@ theorem tests_length (big : 600001 ≤ t) (q j : ℕ) :
     testCount t * testLength t ≤ orbitLength t q j := by
   refine le_trans ?_ (orbit_floor t q j)
   refine le_trans ?_ (Nat.le_mul_of_pos_right _ (Nat.succ_pos q))
-  have e := polynomial_le_tower big (by decide : 254700 ≤ 6000000) 19700 (by decide)
+  have e := polynomial_le_tower big (by decide : 254700 ≤ 6800000) 19700 (by decide)
   unfold tower at e
   have w : testCount t ≤ 2^(t^19700) := by unfold testCount; exact_mod_cast e
   refine (Nat.mul_le_mul_right _ w).trans ?_

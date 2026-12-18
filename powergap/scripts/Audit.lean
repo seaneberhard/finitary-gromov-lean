@@ -525,6 +525,7 @@ import all PowerGap.DesignAscent
 import all PowerGap.AscentCost
 import all PowerGap.ScoreIteration
 import all PowerGap.OrbitExclusion
+import all PowerGap.ScaledRoom
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -2411,6 +2412,8 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.rotation_from_orbits
 #check BGT.Gap.Power.Rotations.Sketch.gaussian_exclusion
 #print axioms BGT.Gap.Power.Rotations.Sketch.gaussian_exclusion
+#check BGT.Gap.Power.Rotations.Sketch.scaled_joint
+#print axioms BGT.Gap.Power.Rotations.Sketch.scaled_joint
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -2435,5 +2438,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 942 then throwError "Only {checked} theorems were audited"
+  if checked < 943 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

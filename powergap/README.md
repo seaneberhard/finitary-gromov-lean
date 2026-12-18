@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{289000}=2+\frac{11}{289}.
+\alpha_{\ast}=1+\frac{300000}{287500}=2+\frac{1}{23}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -29,7 +29,7 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=289000$, and $H=285000$.
+Put $q=10000$, $D=300000$, $E=287500$, and $H=285000$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 Set
@@ -71,11 +71,11 @@ The proof has four main steps.
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-5504}$. Its cost is
-   at most $d t^{288996}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-6254}$. Its cost is
+   at most $d t^{287496}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{288999}$ bits after adjustment. A second code tests the
+   at least $d t^{287499}$ bits after adjustment. A second code tests the
    [exterior product of a graph](PowerGap/GraphVolume.lean). Together
    with the [phase comparison](PowerGap/PhaseCluster.lean), this gives
    [two possible starting words](PowerGap/StartingLetter.lean).
@@ -101,6 +101,12 @@ The proof has four main steps.
    cost of the coarse centralizer net from the price of its refinement.
    [BlockScale](PowerGap/BlockScale.lean) uses the same dimension for
    the two counts.
+   The sign lists and the remaining columns cost at most
+   $d(t^{287400}+21t^{285450})$ bits in the adjusted dimension $d$.
+   [ScaledRoom](PowerGap/ScaledRoom.lean) and
+   [NoSample](PowerGap/NoSample.lean) compare this with $dt^{287499}$
+   before using any upper bound on $d$. This is the improvement in
+   the present revision.
 3. [LargeOrbit](PowerGap/LargeOrbit.lean) supplies many separated
    conjugates with a common positive trace. For two independent uniform
    conjugates $X,Y$, [MiddleLetter](PowerGap/MiddleLetter.lean) chooses

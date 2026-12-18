@@ -3,14 +3,15 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{7}{68}=2.102941176470\ldots
+\alpha_{\ast}=2+\frac{5}{43}=2.116279069767\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves the exact value $1+300000/272000$ in
-[ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The decimal is for orientation.
+Lean proves $\alpha_{\ast}=1+300000/268750>2+38/337$ in
+[ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
+the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
 
@@ -81,10 +82,11 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The gain in this revision comes from [summing the trace errors across matrix entries](powergap/PowerGap/SkewMass.lean).
-Cauchy–Schwarz gives a smaller total than using the largest possible
-entry in every position. This lets the proof control more powers of a
-single word, reducing the number of directions that nearly commute with it.
+This revision uses the same signed test vectors in forty orientations.
+The [averaging argument](powergap/PowerGap/TurnLaw.lean) supplies short
+rotations that reduce the part left undetected by earlier tests.
+The [final count](powergap/PowerGap/TurnPrice.lean) records the remaining
+matrix once, after all forty steps.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).

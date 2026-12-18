@@ -58,14 +58,14 @@ theorem slack_bound (big : 600001 ≤ t) (k : ℕ) {i : ℕ} (lt : i < 180) :
 theorem weak_box (big : 600001 ≤ t) (k : ℕ) :
     2+(weak big).δ k ≤ tower t 19515*(weak big).δ k := by
   have p := weak_delta big k
-  have v : 2*t^19332+2 ≤ t^19333 := by
+  have v : t^19332+2 ≤ t^19333 := by
     have w : 1 ≤ t^19332 := one_le_pow₀ (by omega)
     rw [pow_succ']
     nlinarith
   have e := tensor_power (a := 180) (c := 19515) big v (by decide)
   have z : 3 ≤ tower t 19515*(weak big).δ k := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right e p.le)
-    change 3 ≤ (tower t 180)^(2*t^19332+2) * gap _ (tower t 180) k
+    change 3 ≤ (tower t 180)^(t^19332+2) * gap _ (tower t 180) k
     unfold gap
     rw [mul_div_cancel₀ _ (pow_ne_zero _ (tower_pos _ _).ne')]
     exact le_mul_of_one_le_right (by norm_num) (one_le_pow₀ (tower_one _ _))

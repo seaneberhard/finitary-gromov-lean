@@ -14,8 +14,8 @@ open Module
 
 variable {n h r w i j : ℕ} {D z : ℝ}
 
-def cut (j : ℕ) (z : ℝ) (i : ℕ) := z^(i+1) / z^(2*j+2)
-def gap (j : ℕ) (z : ℝ) (i : ℕ) := 3*z^i / z^(2*j+2)
+def cut (j : ℕ) (z : ℝ) (i : ℕ) := z^(i+1) / z^(j+2)
+def gap (j : ℕ) (z : ℝ) (i : ℕ) := 3*z^i / z^(j+2)
 def widthAt (n : ℕ) (D : ℝ) (i : ℕ) := (D-i/(n:ℝ))/10000
 
 theorem index_bound (steps : n ≤ j*r) (hi : i*r < n) : i < j :=
@@ -26,7 +26,7 @@ theorem frac_bound (rp : 0 < r) (hi : i*r < n) : (i:ℝ)/n < 1 := by
   rw [div_lt_one (by exact_mod_cast (show 0 < n by omega))]
   exact_mod_cast e
 
-theorem cut_upper (big : 1 ≤ z) (ij : i < j) : cut j z i ≤ (z^(j+2))⁻¹ := by
+theorem cut_upper (big : 1 ≤ z) (ij : i < j) : cut j z i ≤ (z^2)⁻¹ := by
   have p : 0 < z := by linarith
   rw [cut,le_inv_comm₀ (by positivity) (by positivity),inv_div]
   rw [le_div_iff₀ (by positivity),← pow_add]
@@ -39,7 +39,7 @@ theorem cut_small (np : 0 < n) (huge : 80000*(n:ℝ) ≤ z) (ij : i < j) :
   refine (cut_upper b ij).trans ?_
   rw [← one_div,← one_div (80000 * (n:ℝ))]
   exact one_div_le_one_div_of_le (by positivity)
-    (huge.trans (le_self_pow₀ b (by omega)))
+    (huge.trans (le_self_pow₀ b (by decide)))
 
 theorem gap_exact (p : 0 < z) (j i : ℕ) : gap j z i = 3/z * cut j z i := by
   unfold gap cut

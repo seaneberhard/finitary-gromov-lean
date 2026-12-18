@@ -44,17 +44,17 @@ theorem regroup_moves (s : Finset (Rot E))
 variable {t i h : ℕ} {big : 600001 ≤ t}
   [Finite L] [DecidableEq (Rot E)] {s : Finset L} {U : L → Rot E}
 
-theorem no_flat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^70320)
+theorem no_flat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^78420)
     (norm : ‖T‖ = 1) (flat : (finrank ℝ E : ℝ)*‖marginal T‖ ≤ 10)
     (harm : FirstHarmonic b c J K T) :
     ∃ V ∈ relatives s U,
-      scalarTrack t i h*tower t 70850 < 2*‖T-rotateFirst b c V T‖ := by
+      scalarTrack t i h*tower t 78950 < 2*‖T-rotateFirst b c V T‖ := by
   by_contra! fixed
   let v := fun x => mat T (c x)
   have p : pack c v = T := rebuild c _
   have m : ∑ x, ‖v x‖^2 = 1 := by rw [← pack_norm c,p,norm,one_pow]
   have f (V) (hV : V ∈ relatives s U) :
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ scalarTrack t i h*tower t 70850 := by
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ scalarTrack t i h*tower t 78950 := by
     rw [p]
     exact fixed V hV
   rw [← p,pack_cov] at flat

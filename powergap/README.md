@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{272000}=2+\frac{7}{68}.
+\alpha_{\ast}=1+\frac{300000}{268750}=2+\frac{5}{43}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,14 +48,16 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=272000$, and $H=272000$.
+Put $q=10000$, $D=300000$, $E=268750$, and $H=268750$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
-[PackingUpgrade](PowerGap/PackingUpgrade.lean) reduces this to a
-smaller covering problem. The new word horizon is $2^{t^{257000}}$
-and the logarithm to base two of the number of centers is at most
-$t^{572004}$. [LimitedExpansion](PowerGap/LimitedExpansion.lean)
-uses this smaller allowance for the rest of the argument.
+[FixedScales](PowerGap/FixedScales.lean) uses the same length
+$2^{t^{268749}}$ at every step. At an enlarged parameter $u$ the
+number of centers is at most $2^{u^{568754}}$ in the smaller problem.
+[LateSelection](PowerGap/LateSelection.lean) uses the original dimension
+bound $t^{300000}$ to limit how many splits can remain. This allows
+[LatePacking](PowerGap/LatePacking.lean) to lift the separated words
+even if the nominal horizon $2^{u^{267800}}$ exceeds the actual length.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
 
@@ -101,11 +103,11 @@ The proof has six main steps.
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-14004}$. Its cost is
-   at most $d t^{271996}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-15629}$. Its cost is
+   at most $d t^{268746}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{271999}$ bits after adjustment. A second code tests the
+   at least $d t^{268749}$ bits after adjustment. A second code tests the
    [exterior product of a graph](PowerGap/GraphVolume.lean). Together
    with the [phase comparison](PowerGap/PhaseCluster.lean), this gives
    [two possible starting words](PowerGap/StartingLetter.lean).
@@ -131,10 +133,10 @@ The proof has six main steps.
    one skew matrix insertion across all ordered pairs of indices.
    [CollectedLoop](PowerGap/CollectedLoop.lean) uses this bound in the
    product rule and [SharpTrace](PowerGap/SharpTrace.lean) saves a
-   factor of $t^{25000}$ in the second moment estimate.
+   factor of $t^{45000}$ in the second moment estimate.
    [PairedErrors](PowerGap/PairedErrors.lean) chooses one word
    at two accuracies. The first trace has error at most
-   $2t^{-29050}$, while the recurrence through order $t^{70300}$
+   $2t^{-32450}$, while the recurrence through order $t^{78400}$
    uses $2/t$ as its error parameter. The two costs add before
    the single choice of word in [JointSample](PowerGap/JointSample.lean).
    The [small-ball argument](NOTES.md#counting-in-a-small-ball) separates the
@@ -146,14 +148,25 @@ The proof has six main steps.
    sharing one slot and otherwise disjoint, the norm bound after
    [partial transpose](PowerGap/BlockProducts.lean) pays the dimension
    only once in the whole product.
+   [CrossedBlocks](PowerGap/CrossedBlocks.lean) bounds mixed products
+   of two covariance operators using the purity on the slots in common.
+   [SharpPurity](PowerGap/SharpPurity.lean) applies this to two-slot sets.
    [SamplingScale](PowerGap/SamplingScale.lean) allows a factor
-   $(t^{300000}/d)^2$ in the initial error and cancels it when
-   the covariance is scaled by $d$.
-   The sign lists and the remaining columns cost at most
-   $d(t^{271925}+21t^{271880})$ bits in the adjusted dimension $d$.
-   [ScaledRoom](PowerGap/ScaledRoom.lean) and
-   [NoSample](PowerGap/NoSample.lean) compare this with $dt^{271999}$
-   before using any upper bound on $d$.
+   $t^{300000}/d$ in the initial error. After the covariance is
+   scaled by $d$, the squared error is still proportional to $d$.
+   [TurnCut](PowerGap/TurnCut.lean) leaves a projection $P$
+   of rank $k$ with $k t^{500}\le d$.
+   [TurnLaw](PowerGap/TurnLaw.lean) and
+   [RetentionBudget](PowerGap/RetentionBudget.lean) give short
+   rotations of the tests. Multiplying the corresponding projections
+   reduces the squared Hilbert–Schmidt norm by a factor $t^{480}$
+   at each step in the inductive bound.
+   [TurnSpectrum](PowerGap/TurnSpectrum.lean) cuts the resulting
+   product after forty steps. Its retained rank $b$ satisfies
+   $b t^{19192}\le d$.
+   [TurnCover](PowerGap/TurnCover.lean) and
+   [NoSample](PowerGap/NoSample.lean) bound the total cost by
+   $40dt^{268675}+21 b^2<dt^{268749}$ bits.
 3. A [signed conjugation](PowerGap/SignedConjugation.lean) takes
    $X$ or $X^{-1}$ with equal probability and conjugates by a draw
    from the design. This makes the [mean displacement](PowerGap/SignedDrift.lean)
@@ -179,8 +192,8 @@ The proof has six main steps.
    determinant to extract a word with trace at least $t^{-(e-1)}$.
 6. [RestartLength](PowerGap/RestartLength.lean) checks that this word
    fits before the next interval. The
-   [induction](PowerGap/TwoAscents.lean) starts at $e=28050$
-   and reserves a fresh net for each count. Once $2e+201\le42086$,
+   [induction](PowerGap/TwoAscents.lean) starts at $e=31300$
+   and reserves a fresh net for each count. Once $2e+201\le46961$,
    the [terminal calculation](PowerGap/SecondAscent.lean) ends the proof.
 
 [Details of the final count](NOTES.md#conditional-means) include the

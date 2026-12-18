@@ -17,20 +17,22 @@ namespace Sketch
 
 variable {n d θ : ℝ}
 
-def samplingScale (n d : ℝ) := (n/d)^2
+def samplingScale (n d : ℝ) := n/d
 
 theorem samplingScale_one (p : 0 < d) (dim : d ≤ n) : 1 ≤ samplingScale n d :=
-  one_le_pow₀ ((one_le_div p).mpr dim)
+  (one_le_div p).mpr dim
 
-theorem samplingScale_identity (p : 0 < d) (n : ℝ) : d^2 * samplingScale n d = n^2 := by
-  rw [samplingScale,← mul_pow,mul_div_cancel₀ _ p.ne']
+theorem samplingScale_identity (p : 0 < d) (n : ℝ) : d^2 * samplingScale n d = d*n := by
+  rw [samplingScale,sq,mul_assoc,mul_div_cancel₀ _ p.ne']
 
 theorem cubic_scale (p : 0 < d) (dim : d ≤ n) (tt : 0 ≤ θ) :
     n^2*θ^3 ≤ d^2*(θ*samplingScale n d)^3 := by
   have a := samplingScale_one p dim
-  have b := le_self_pow₀ a (by decide : 3 ≠ 0)
-  rw [← samplingScale_identity p n,mul_pow,mul_right_comm,← mul_assoc]
-  exact mul_le_mul_of_nonneg_left b (by positivity)
+  have b := pow_le_pow_right₀ a (by decide : 2 ≤ 3)
+  have e : d^2*(samplingScale n d)^2 = n^2 := by
+    rw [samplingScale,← mul_pow,mul_div_cancel₀ _ p.ne']
+  rw [← e,mul_pow θ,mul_right_comm (d^2),mul_assoc]
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left b (by positivity)) (by positivity)
 
 theorem sample_inflate {c a b y w : ℝ} (scale : 1 ≤ c) (bp : 0 ≤ b)
     (yp : 0 ≤ y) (price : 2*(a*(7*θ)+b+y) ≤ w) :
@@ -39,7 +41,7 @@ theorem sample_inflate {c a b y w : ℝ} (scale : 1 ≤ c) (bp : 0 ≤ b)
   linarith only [g,le_mul_of_one_le_right bp scale,le_mul_of_one_le_right yp scale]
 
 theorem scale_cancel {x y : ℝ} (p : 0 < d)
-    (bound : x ≤ y*samplingScale n d) : d^2*x ≤ n^2*y := by
+    (bound : x ≤ y*samplingScale n d) : d^2*x ≤ d*n*y := by
   refine (mul_le_mul_of_nonneg_left bound (sq_nonneg _)).trans_eq ?_
   rw [← mul_assoc,mul_right_comm,samplingScale_identity p]
 

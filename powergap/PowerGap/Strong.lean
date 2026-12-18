@@ -4,6 +4,7 @@ module
 public import PowerGap.Round
 public import PowerGap.Budgets
 public import PowerGap.LimitedExpansion
+public import PowerGap.FastPacking
 public import PowerGap.DensityBudget
 
 /-! A one-parameter obstruction to a higher absolute exponent. A higher initial entropy also permits a second selection, used only in the supplementary Gaussian argument. -/
@@ -22,10 +23,10 @@ variable {t i : ℕ} {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProduc
 
 structure Strong (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^271999 ≤ finrank ℝ E
-  room : finrank ℝ E + i*t^119175 ≤ t^300000
-  size : 2^(t^543999) ≤ price s U ((strong big).ρ i)
-  bits : 2^(2*(finrank ℝ E*t^271999)) ≤ price s U ((strong big).ρ i)
+  rank : t^268749 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^111720 ≤ t^300000
+  size : 2^(t^537499) ≤ price s U ((strong big).ρ i)
+  bits : 2^(2*(finrank ℝ E*t^268749)) ≤ price s U ((strong big).ρ i)
   stop : ¬ Splits (strong big) i s U
 
 structure Weak (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
@@ -53,16 +54,16 @@ theorem Strong.weak_block {big : 600001 ≤ t} (a : Strong big i s U)
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   have tp : 0 < t := by omega
-  have p := (by positivity : 0 < t^271999).trans_le a.rank
+  have p := (by positivity : 0 < t^268749).trans_le a.rank
   have room := a.room
   exact select_weak big (by omega) p extra
 
 def Bounded [DecidableEq (E ≃ₗᵢ[ℝ] E)] (big : 600001 ≤ t)
     (i : ℕ) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop :=
-  ∀ q : ℕ, 2*q ≤ 2^(t^257000) → ∀ u ⊆ (relatives s U)^q,
+  ∀ q : ℕ, 2*q ≤ 2^(t^267800) → ∀ u ⊆ (relatives s U)^q,
     (∀ X ∈ u, ∀ Y ∈ u, X ≠ Y →
-      2*(2*(q:ℝ)*(strong big).δ i + (((2^(t^257000):ℕ):ℝ)^100)⁻¹) < ‖op X-op Y‖) →
-    u.card ≤ 2^(t^572004)
+      2*(2*(q:ℝ)*(strong big).δ i + (((2^(t^267800):ℕ):ℝ)^100)⁻¹) < ‖op X-op Y‖) →
+    u.card ≤ 2^(t^568754)
 
 /-- All quantifiers are finite-dimensional. This is the remaining
 obstruction in the symmetric packing problem. -/
@@ -73,7 +74,7 @@ def LargeBlock (t : ℕ) : Prop :=
     (U : I → (E ≃ₗᵢ[ℝ] E)), Strong big i s U ∧ Bounded big i s U
 
 theorem no_large_block (big : 600001 ≤ t) (h : ¬ LargeBlock t) :
-    LimitedExpansion (strong big) (2^(t^257000)) (t^572004) := by
+    LimitedExpansion (strong big) (2^(t^267800)) (t^568754) := by
   intro I E f e₁ e₂ e₃ d i s U _ space rank dens mass stop
   have a : Strong big i s U :=
     ⟨large_space big rank (by decide),space,massive big mass (by decide),
@@ -90,11 +91,7 @@ theorem from_blocks (h : ∀ᶠ t : ℕ in atTop, ¬ LargeBlock t) : RotationSav
   obtain ⟨T,H⟩ := eventually_atTop.1 h
   refine ⟨max T 600001,fun t hi => ?_⟩
   obtain ⟨ht,big⟩ := max_le_iff.mp hi
-  apply upgrade (r := 286000) (j := 14001) (l := 257000) (by omega)
-    (by decide) (by omega) (by omega) (by decide) (by decide) (by decide)
-  intro u tu F _ _ _ _ A B dim
-  have bu := big.trans tu
-  exact limited_of_expansion (strong bu) (strong_fine bu) (no_large_block bu (H u (ht.trans tu))) A B dim
+  exact Sketch.packed_by_depth big fun u tu => no_large_block (big.trans tu) (H u (ht.trans tu))
 
 universe u
 

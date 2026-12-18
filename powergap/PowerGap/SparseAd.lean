@@ -33,27 +33,27 @@ variable {P Q : Submodule ℝ E}
 set_option exponentiation.threshold 1200000
 variable {n t : ℕ}
 
-theorem ad_size (big : 600001 ≤ t) {e : ℕ} (a : 271997 ≤ e)
+theorem ad_size (big : 600001 ≤ t) {e : ℕ} (a : 268747 ≤ e)
     {d : ℝ} (p : 0 ≤ d) (u : d ≤ power t (e+1)) :
-    2*d^2 / power t 70300 ≤ (↑(8*t^(2*e+2-70300):ℕ):ℝ)*(1/2)^2 := by
+    2*d^2 / power t 78400 ≤ (↑(8*t^(2*e+2-78400):ℕ):ℝ)*(1/2)^2 := by
   rw [div_le_iff₀ (power_pos big _),Nat.cast_mul,Nat.cast_ofNat]
-  change 2*d^2 ≤ 8*power t (2*e+2-70300)*(1/2)^2*power t 70300
+  change 2*d^2 ≤ 8*power t (2*e+2-78400)*(1/2)^2*power t 78400
   refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ p u 2) (by norm_num : (0:ℝ) ≤ 2)).trans_eq ?_
-  rw [mul_assoc (8*power t _),mul_comm (((1:ℝ)/2)^2) (power t 70300),
+  rw [mul_assoc (8*power t _),mul_comm (((1:ℝ)/2)^2) (power t 78400),
     ← mul_assoc (8*power t _),mul_assoc (8:ℝ),power_mul,
     sq (power t (e+1)),power_mul,
-    show 2*e+2-70300+70300=e+1+(e+1) by omega]
+    show 2*e+2-78400+78400=e+1+(e+1) by omega]
   ring
 
 def SparseAd (t e : ℕ) (W : Rot E) (P : Submodule ℝ (E ⊗[ℝ] E)) : Prop :=
-  invPower t 28050 ≤ tau (op W) ∧ finrank ℝ P ≤ 8*t^(2*e+2-70300) ∧
-    ‖adAverage W (t^70300)*Pᗮ.starProjection‖ ≤ 1/2
+  invPower t 31300 ≤ tau (op W) ∧ finrank ℝ P ≤ 8*t^(2*e+2-78400) ∧
+    ‖adAverage W (t^78400)*Pᗮ.starProjection‖ ≤ 1/2
 
 theorem BiasedWord.cut [Nontrivial E] (big : 600001 ≤ t) {e : ℕ} (d : BlockScale t (finrank ℝ E) e)
-    (a : BiasedWord t (t^70300) J W) : ∃ P, SparseAd t e W P := by
+    (a : BiasedWord t (t^78400) J W) : ∃ P, SparseAd t e W P := by
   have h := a.2.trace_bound (pow_pos (by omega : 0 < t) _)
   have dim : dR E ≤ power t (e+1) := by unfold dR power; exact_mod_cast d.upto
-  obtain ⟨P,k,p⟩ := small_singular (k := 8*t^(2*e+2-70300)) (by norm_num : (0:ℝ) < 1/2)
+  obtain ⟨P,k,p⟩ := small_singular (k := 8*t^(2*e+2-78400)) (by norm_num : (0:ℝ) < 1/2)
     (h.trans (ad_size big d.lo (dR_nonneg E) dim))
   exact ⟨P,a.1,k,p⟩
 
@@ -63,7 +63,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
 variable [DecidableEq (Rot E)] {q i h : ℕ} {big : 600001 ≤ t}
 
 theorem Design.sparse {e : ℕ} (e₀ : BlockScale t (finrank ℝ E) e) (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    ∃ W ∈ (relatives a R)^(t^8700001*(q+1)), ∃ P, SparseAd t e W P := by
+    ∃ W ∈ (relatives a R)^(t^9720001*(q+1)), ∃ P, SparseAd t e W P := by
   let := Ready.nontrivial p
   obtain ⟨W,w,b⟩ := d.biased p
   exact ⟨W,w,b.cut big e₀⟩

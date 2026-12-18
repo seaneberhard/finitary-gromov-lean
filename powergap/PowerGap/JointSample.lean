@@ -70,24 +70,24 @@ theorem read_errors {h l : ℕ} (big : 600001 ≤ t) (b : scaledErrors t h l R X
 variable [Nontrivial E]
 
 theorem joint_sample (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^271998 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^119175)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^268748 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^111720)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ u ∈ law.atoms,
-      GoodTrace 1 (power t 29050)⁻¹ (units4 J K) X Z u.2 ∧
-      GoodTrace (t^70300) (power t 1)⁻¹ (units4 J K) X Z u.2 ∧
-      GoodTrace (t^70300) (power t 1)⁻¹ (units4 J K) Z X u.2⁻¹ := by
-  have b : power t 271998 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 119175 := by unfold power dR; exact_mod_cast q
-  have fit : (power t 25000)^2 ≤ dR E := by
+      GoodTrace 1 (power t 32450)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace (t^78400) (power t 1)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace (t^78400) (power t 1)⁻¹ (units4 J K) Z X u.2⁻¹ := by
+  have b : power t 268748 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 111720 := by unfold power dR; exact_mod_cast q
+  have fit : (power t 45000)^2 ≤ dR E := by
     rw [sq,power_mul]
     exact (power_mono big (by decide)).trans b
-  have f := rank_discount (s := 25000) big b c (dR_nonneg Q) (by decide)
-  have l : 10*t^0+17 ≤ t^70320 := by
+  have f := rank_discount (s := 45000) big b c (dR_nonneg Q) (by decide)
+  have l : 10*t^0+17 ≤ t^78420 := by
     rw [pow_zero]
     exact le_trans (by omega : 10*1+17 ≤ t) (Nat.le_self_pow (by decide) _)
-  have first := scaledErrors_mean (l := 29050) big dim a rev s x z l b fit f (by decide)
+  have first := scaledErrors_mean (l := 32450) big dim a rev s x z l b fit f (by decide)
   have all := scaledErrors_mean (l := 1) big dim a rev s x z (test_orders big) b fit f (by decide)
   obtain ⟨u,hu,k,m⟩ := one_atom_pair (fun _ => scaledErrors_nonneg big _ _)
     (fun _ => scaledErrors_nonneg big _ _) first all
@@ -99,9 +99,9 @@ variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001
 theorem Design.good_sample (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ U ∈ (relatives s T)^(2*q), (J*op U = op U*J ∧ K*op U = op U*K) ∧
-      GoodTrace 1 (power t 29050)⁻¹ (units4 J K) X Z U ∧
-      GoodTrace (t^70300) (power t 1)⁻¹ (units4 J K) X Z U ∧
-      GoodTrace (t^70300) (power t 1)⁻¹ (units4 J K) Z X U⁻¹ := by
+      GoodTrace 1 (power t 32450)⁻¹ (units4 J K) X Z U ∧
+      GoodTrace (t^78400) (power t 1)⁻¹ (units4 J K) X Z U ∧
+      GoodTrace (t^78400) (power t 1)⁻¹ (units4 J K) Z X U⁻¹ := by
   obtain ⟨u,hu,p⟩ := joint_sample big a.dim a.rank d.rank d.moments d.sym a.units x z
   exact ⟨u.2,atom_word a d hu,atom_central a d hu,p⟩
 

@@ -36,29 +36,29 @@ theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 1000000
   exact (Nat.mul_le_mul_right _ (by exact_mod_cast a : t^k ≤ (2:ℕ)^(t^20200))).trans
     (orbit_floor t q j)
 
-theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^70240) :
-    orbitLength t q j ≤ 2^(t^70400)*(q+1) := by
+theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^78340) :
+    orbitLength t q j ≤ 2^(t^78500)*(q+1) := by
   have p : 0 < t := by omega
-  have u : 5*j ≤ t^70241 := by
-    rw [pow_succ' t 70240]
+  have u : 5*j ≤ t^78341 := by
+    rw [pow_succ' t 78340]
     exact Nat.mul_le_mul (by omega) step
   refine Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)
   exact (Nat.add_le_add_right u _).trans (power_add (by omega) (by decide) (by decide))
 
-theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^252050)) (step : j ≤ t^70240) :
-    2*orbitLength t q j ≤ 2^(t^257000) := by
-  have p : 1 ≤ (2:ℕ)^(t^252050) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^252050) := by omega
+theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^267550)) (step : j ≤ t^78340) :
+    2*orbitLength t q j ≤ 2^(t^267800) := by
+  have p : 1 ≤ (2:ℕ)^(t^267550) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^267550) := by omega
   refine (Nat.mul_le_mul_left 2 (orbit_upper big q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 70400 < 252051)
-    (by decide : 252050 < 252051)
-  have f : t^252051 + 2 ≤ t^257000 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 78500 < 267551)
+    (by decide : 267550 < 267551)
+  have f : t^267551 + 2 ≤ t^267800 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 252051 < 257000) (by decide : 1 < 257000)
+      (by decide : 267551 < 267800) (by decide : 1 < 267800)
   omega
 
 end Sketch

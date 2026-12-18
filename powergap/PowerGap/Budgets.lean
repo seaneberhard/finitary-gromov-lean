@@ -41,8 +41,8 @@ theorem huge_ratio (big : 600001 ≤ t) (k : ℕ) (kp : 2 ≤ k) :
   exact_mod_cast e
 
 def strong (big : 600001 ≤ t) :
-    Schedule (t^300000) (t^580500) (t^121800) (t^402000) :=
-  geometric (j := t^178200) (z := 2^(t^64860)) (D := 4)
+    Schedule (t^300000) (t^578400) (t^120300) (t^398000) :=
+  geometric (j := t^179700) (z := 2^(t^58410)) (D := 4)
     (by have : 0 < t := by omega
         positivity)
     (by have : 0 < t := by omega
@@ -68,7 +68,7 @@ theorem strong_fine (big : 600001 ≤ t) : (strong big).ρ 0 ≤ 1/2000 := by
   change widthAt (t^300000) 4 0 ≤ 1/2000
   norm_num [widthAt]
 
-theorem between_width (big : 600001 ≤ t) {i : ℕ} (hi : i*t^121800 < t^300000) :
+theorem between_width (big : 600001 ≤ t) {i : ℕ} (hi : i*t^120300 < t^300000) :
     (weak big).ρ 0 ≤ (strong big).ρ i := by
   have tp : 0 < t := by omega
   have a := frac_bound (by positivity) hi

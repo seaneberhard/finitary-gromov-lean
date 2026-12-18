@@ -59,12 +59,12 @@ theorem renorm_flat (high : 3/5 < ‖T‖) (flat : √(finrank ℝ E:ℝ)*‖mat
   rw [mul_pow,Real.sq_sqrt (by positivity)] at q
   nlinarith
 
-theorem return_small (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^59320)
+theorem return_small (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^56820)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : Spread L (power t 29670))
-    (rank : finrank ℝ P ≤ t^121800) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
+    (spread : Spread L (power t 28420))
+    (rank : finrank ℝ P ≤ t^120300) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
-    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ scalarTrack t i h*tower t 64740) :
+    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ scalarTrack t i h*tower t 58290) :
     ‖W‖ ≤ 2/3 := by
   obtain ⟨small,low⟩ := spread.return_flat rank (power_one big _) (spread_fit big a.rank)
     hz norm hw flat

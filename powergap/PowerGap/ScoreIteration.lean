@@ -34,7 +34,7 @@ theorem score_path (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
     (o : LargeOrbit (relatives S R) t q j b c) (seed : u ≤ meanScore b)
     (positive : 10*invPower t 80000 ≤ u) (ep : 0 < ε) (tiny : ε ≤ invPower t 100)
     (gap : 4*resolution t (j+1) ≤ ε) (price : c.card ≤ 2^k*b.card)
-    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^280488)
+    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^278388)
     (vp : 0 ≤ v) (low : v ≤ ε^2/32) (slack : 4000*invPower t 80000 ≤ u*v) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k n*f.card ∧ u ≤ meanScore f ∧
       ((199/100)^n*u)*(1-meanScore f) ≤ meanScore f := by
@@ -58,7 +58,7 @@ theorem score_limit (p : Ready big i h S R J K) (d : Design law Q q t i h S R J 
     (o : LargeOrbit (relatives S R) t q j b c) (seed : u ≤ meanScore b)
     (positive : 10*invPower t 80000 ≤ u) (ep : 0 < ε) (tiny : ε ≤ invPower t 100)
     (gap : 4*resolution t (j+1) ≤ ε) (price : c.card ≤ 2^k*b.card)
-    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^280488)
+    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^278388)
     (vp : 0 ≤ v) (low : v ≤ ε^2/32) (slack : 4000*invPower t 80000 ≤ u*v) :
     (199/100)^n*(u*v) ≤ 1 := by
   obtain ⟨a,r,h,z,_,g⟩ := score_path p d o seed positive ep tiny gap price budget vp low slack

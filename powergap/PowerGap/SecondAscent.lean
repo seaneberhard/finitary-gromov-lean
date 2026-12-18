@@ -1,0 +1,55 @@
+/- Lean proofs for the group growth gap, 18 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.RestartBudget
+
+/-! The second ascent starts with the improved trace. Its last step contradicts the variance bound on the second net. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
+  {δ ε l u v : ℝ}
+
+set_option exponentiation.threshold 1200000
+
+variable [DecidableEq (Rot E)]
+  {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
+
+variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
+  {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
+
+theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+    (o : LargeOrbit (relatives S R) t q j b c)
+    (hi : ∀ V ∈ b, invPower t 17244 ≤ tau (op V)) : False := by
+  let := Ready.nontrivial p
+  have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le hi
+  rw [sq,invPower_mul,show 17244+17244 = 34488 by decide] at y
+  have l : invPower t 201 ≤ (invPower t 100)^2/32 := by
+    rw [sq,invPower_mul,le_div_iff₀ (by norm_num : (0:ℝ) < 32),mul_comm]
+    exact invPower_gain big (by decide) (by norm_num)
+  have g : 4*resolution t (j+1) ≤ invPower t 100 :=
+    ((mul_le_mul_of_nonneg_right
+      ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
+      (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
+  have a : 4000*invPower t 80000 ≤ invPower t 34488*invPower t 201 := by
+    rw [invPower_mul]
+    exact invPower_gain big (by decide) (by norm_num)
+  have f := score_limit p d o y (invPower_gain big (by decide) (by norm_num))
+    (invPower_pos big 100) le_rfl g o.cost (fun _ e => restart_cost big p.rank e (by decide : (34689+7)*128 ≤ 35050*127))
+    (invPower_pos big _).le l a
+  rw [invPower_mul,show 34488+201=34689 by decide,invPower,← div_eq_mul_inv,
+    div_le_iff₀ (power_pos big _),one_mul] at f
+  exact (rounds_growth t 34689).not_ge f
+
+end Sketch
+end BGT.Gap.Power.Rotations

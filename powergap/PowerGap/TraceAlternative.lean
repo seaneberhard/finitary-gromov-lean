@@ -33,14 +33,20 @@ variable [DecidableEq (Rot E)] {D : Finset (Rot E)}
   {i h q : ℕ} {big : 600001 ≤ t} {I : Type} [Finite I]
   {s₀ : Finset I} {R : I → Rot E} {law : Law E} {Q : Submodule ℝ E}
 
-def TraceStart (t : ℕ) (J : E →L[ℝ] E) (D : Finset (Rot E)) : Prop :=
-  (∃ V ∈ D^2, 1/100 < bias J V ∧ invPower t 20300 ≤ 1-bias J V) ∨
-  ∃ V ∈ D, invPower t 9773 ≤ |tau (op V)| ∧ TwoTraces J V
+def StartAt (t b : ℕ) (J : E →L[ℝ] E) (D : Finset (Rot E)) : Prop :=
+  (∃ V ∈ D^2, 1/100 < bias J V ∧ invPower t 22500 ≤ 1-bias J V) ∨
+  ∃ V ∈ D, invPower t b ≤ |tau (op V)| ∧ TwoTraces J V
 
-theorem near_or_low (one : 1 ∈ D) (bad : ¬ TraceStart t J D)
-    (v : V ∈ D) (hi : invPower t 9773 ≤ |tau (op V)|) :
-    1-bias J V ≤ invPower t 20300 ∨
-      bias J V ≤ 1/100 ∧ 1-bias J (V*V) ≤ invPower t 20300 := by
+abbrev TraceStart (t : ℕ) (J : E →L[ℝ] E) (D : Finset (Rot E)) := StartAt t 10823 J D
+
+abbrev HigherStart (t : ℕ) (J : E →L[ℝ] E) (D : Finset (Rot E)) := StartAt t 8620 J D
+
+variable {b : ℕ}
+
+theorem near_or_low (one : 1 ∈ D) (bad : ¬ StartAt t b J D)
+    (v : V ∈ D) (hi : invPower t b ≤ |tau (op V)|) :
+    1-bias J V ≤ invPower t 22500 ∨
+      bias J V ≤ 1/100 ∧ 1-bias J (V*V) ≤ invPower t 22500 := by
   by_cases h : bias J V ≤ 1/100
   · refine Or.inr ⟨h,?_⟩
     by_contra! l
@@ -55,28 +61,38 @@ theorem near_or_low (one : 1 ∈ D) (bad : ¬ TraceStart t J D)
   simpa using mul_mem_mul v one
 
 theorem phase_bad [Nontrivial E] (big : 600001 ≤ t) (p : ScalarList J K) (one : 1 ∈ D)
-    (bad : ¬ TraceStart t J D) (v : V ∈ D) (hi : invPower t 9773 ≤ |tau (op V)|) :
-    PhaseClose J V (invPower t 10150) := by
+    (bad : ¬ StartAt t b J D) (v : V ∈ D) (hi : invPower t b ≤ |tau (op V)|) :
+    PhaseClose J V (invPower t 11250) := by
   have r := near_or_low one bad v hi
   apply phase_close p (invPower_pos big _).le
   rw [sq,invPower_mul]
   exact r.imp_right And.right
 
-theorem phase_decides [Nontrivial E] (big : 600001 ≤ t) (p : ScalarList J K) (one : 1 ∈ D)
-    (bad : ¬ TraceStart t J D) (c : Commute J (op U)) (d : Commute J (op V))
-    (u : PhaseClose J U (invPower t 10150)) (v : PhaseClose J V (invPower t 10150))
-    (e : ‖rotTrace J (V*V)-rotTrace J (U*U)‖ ≤ invPower t 10150)
+theorem phase_filter [Nontrivial E] {z l : ℕ} (fit : (z+1)*4+(l+4) < 11250) (big : 600001 ≤ t) (p : ScalarList J K) (one : 1 ∈ D)
+    (bad : ¬ StartAt t (l+4) J D) (c : Commute J (op U)) (d : Commute J (op V))
+    (u : PhaseClose J U (invPower t 11250)) (v : PhaseClose J V (invPower t 11250))
+    (e : ‖rotTrace J (V*V)-rotTrace J (U*U)‖ ≤ invPower t 11250)
     (mem : U⁻¹*V ∈ D)
-    (lo : invPower t 9773 ≤ |tau (op (U⁻¹*V))|)
-    (det : invPower t 81^finrank ℝ E < ⟪blade U,blade V⟫^2) :
-    1-bias J (U⁻¹*V) ≤ invPower t 20300 := by
+    (lo : invPower t (l+4) ≤ |tau (op (U⁻¹*V))|)
+    (det : invPower t (z+1)^finrank ℝ E < ⟪blade U,blade V⟫^2) :
+    1-bias J (U⁻¹*V) ≤ invPower t 22500 := by
   rcases near_or_low one bad mem lo with a | a
   · exact a
   refine (det.not_ge (phase_excluded p c d u v (phase_bad big p one bad mem lo) e
     ((invPower_pos big _).trans_le lo) ((real_le_bias J _).trans (a.1.trans (by norm_num)))
-    (invPower_pos big _) ((invPower_tiny big (by decide)).trans (by norm_num)) ?_)).elim
-  exact (phase_slack big (by decide : (80+1)*4+(9757+16) < 10150)).trans
+    (invPower_pos big _) ((invPower_tiny big (by omega)).trans (by norm_num)) ?_)).elim
+  exact (phase_slack big fit).trans
     (mul_le_mul_of_nonneg_left lo (pow_nonneg (invPower_pos big _).le _))
+
+theorem phase_decides [Nontrivial E] (big : 600001 ≤ t) (p : ScalarList J K) (one : 1 ∈ D)
+    (bad : ¬ TraceStart t J D) (c : Commute J (op U)) (d : Commute J (op V))
+    (u : PhaseClose J U (invPower t 11250)) (v : PhaseClose J V (invPower t 11250))
+    (e : ‖rotTrace J (V*V)-rotTrace J (U*U)‖ ≤ invPower t 11250)
+    (mem : U⁻¹*V ∈ D)
+    (lo : invPower t 10823 ≤ |tau (op (U⁻¹*V))|)
+    (det : invPower t 89^finrank ℝ E < ⟪blade U,blade V⟫^2) :
+    1-bias J (U⁻¹*V) ≤ invPower t 22500 :=
+  phase_filter (z := 88) (l := 10819) (by decide) big p one bad c d u v e mem lo det
 
 end Sketch
 end BGT.Gap.Power.Rotations

@@ -561,6 +561,23 @@ import all PowerGap.ShellCost
 import all PowerGap.CoarseLetters
 import all PowerGap.CoarseCeiling
 
+import all PowerGap.PositiveRows
+import all PowerGap.WeightedFrame
+import all PowerGap.ScoreRows
+import all PowerGap.KernelRows
+import all PowerGap.ProjectionRows
+import all PowerGap.KernelCost
+import all PowerGap.PhaseDiameter
+import all PowerGap.PhaseCell
+import all PowerGap.GraphRows
+import all PowerGap.GraphCluster
+import all PowerGap.OrbitRestart
+import all PowerGap.HigherWord
+import all PowerGap.RestartBudget
+import all PowerGap.FirstAscent
+import all PowerGap.RestartLength
+import all PowerGap.SecondAscent
+import all PowerGap.TwoAscents
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -2711,6 +2728,70 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.allowance_sum
 #check BGT.Gap.Power.Rotations.enough_loss
 #print axioms BGT.Gap.Power.Rotations.enough_loss
+#check BGT.Gap.Power.Rotations.Sketch.positive_fraction
+#print axioms BGT.Gap.Power.Rotations.Sketch.positive_fraction
+#check BGT.Gap.Power.Rotations.Sketch.complex_cell
+#print axioms BGT.Gap.Power.Rotations.Sketch.complex_cell
+#check BGT.Gap.Power.Rotations.Sketch.paired_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.paired_sum
+#check BGT.Gap.Power.Rotations.Sketch.projected_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.projected_mean
+#check BGT.Gap.Power.Rotations.Sketch.frame_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_rank
+#check BGT.Gap.Power.Rotations.Sketch.rich_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.rich_row
+#check BGT.Gap.Power.Rotations.Sketch.many_projections
+#print axioms BGT.Gap.Power.Rotations.Sketch.many_projections
+#check BGT.Gap.Power.Rotations.Sketch.row_total
+#print axioms BGT.Gap.Power.Rotations.Sketch.row_total
+#check BGT.Gap.Power.Rotations.Sketch.kernel_rows
+#print axioms BGT.Gap.Power.Rotations.Sketch.kernel_rows
+#check BGT.Gap.Power.Rotations.Sketch.projection_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.projection_row
+#check BGT.Gap.Power.Rotations.Sketch.rowLoss_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.rowLoss_pos
+#check BGT.Gap.Power.Rotations.Sketch.row_afford
+#print axioms BGT.Gap.Power.Rotations.Sketch.row_afford
+#check BGT.Gap.Power.Rotations.Sketch.row_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.row_small
+#check BGT.Gap.Power.Rotations.Sketch.row_detect
+#print axioms BGT.Gap.Power.Rotations.Sketch.row_detect
+#check BGT.Gap.Power.Rotations.Sketch.phase_near
+#print axioms BGT.Gap.Power.Rotations.Sketch.phase_near
+#check BGT.Gap.Power.Rotations.Sketch.phase_diameter
+#print axioms BGT.Gap.Power.Rotations.Sketch.phase_diameter
+#check BGT.Gap.Power.Rotations.Sketch.phase_cell
+#print axioms BGT.Gap.Power.Rotations.Sketch.phase_cell
+#check BGT.Gap.Power.Rotations.Sketch.scalar_part
+#print axioms BGT.Gap.Power.Rotations.Sketch.scalar_part
+#check BGT.Gap.Power.Rotations.Sketch.anchored_phase
+#print axioms BGT.Gap.Power.Rotations.Sketch.anchored_phase
+#check BGT.Gap.Power.Rotations.Sketch.concentrated_rows
+#print axioms BGT.Gap.Power.Rotations.Sketch.concentrated_rows
+#check BGT.Gap.Power.Rotations.Sketch.new_start
+#print axioms BGT.Gap.Power.Rotations.Sketch.new_start
+#check BGT.Gap.Power.Rotations.Sketch.Design.higher_word
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.higher_word
+#check BGT.Gap.Power.Rotations.Sketch.restart_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.restart_cost
+#check BGT.Gap.Power.Rotations.Sketch.odds_threshold
+#print axioms BGT.Gap.Power.Rotations.Sketch.odds_threshold
+#check BGT.Gap.Power.Rotations.Sketch.first_ascent
+#print axioms BGT.Gap.Power.Rotations.Sketch.first_ascent
+#check BGT.Gap.Power.Rotations.Sketch.windows_fit
+#print axioms BGT.Gap.Power.Rotations.Sketch.windows_fit
+#check BGT.Gap.Power.Rotations.Sketch.restart_length
+#print axioms BGT.Gap.Power.Rotations.Sketch.restart_length
+#check BGT.Gap.Power.Rotations.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Sketch.phase_filter
+#print axioms BGT.Gap.Power.Rotations.Sketch.phase_filter
+#check BGT.Gap.Power.Rotations.Sketch.Design.window
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.window
+#check BGT.Gap.Power.Rotations.Sketch.length_mono
+#print axioms BGT.Gap.Power.Rotations.Sketch.length_mono
+#check BGT.Gap.Power.Rotations.Sketch.Design.in_window
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.in_window
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -2735,5 +2816,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 1074 then throwError "Only {checked} theorems were audited"
+  if checked < 1106 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

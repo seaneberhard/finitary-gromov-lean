@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{280500}=2+\frac{13}{187}.
+\alpha_{\ast}=1+\frac{300000}{278400}=2+\frac{9}{116}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -29,13 +29,13 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=280500$, and $H=280500$.
+Put $q=10000$, $D=300000$, $E=278400$, and $H=278400$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 [PackingUpgrade](PowerGap/PackingUpgrade.lean) reduces this to a
 smaller covering problem. The new word horizon is $2^{t^{260000}}$
 and the logarithm to base two of the number of centers is at most
-$t^{580504}$. [LimitedExpansion](PowerGap/LimitedExpansion.lean)
+$t^{578404}$. [LimitedExpansion](PowerGap/LimitedExpansion.lean)
 uses this smaller allowance for the rest of the argument.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
@@ -72,7 +72,7 @@ remain conditional on stronger matrix estimates.
 the contradiction in [OrbitExclusion](PowerGap/OrbitExclusion.lean).
 See [the precise hypotheses](NOTES.md#a-sufficient-estimate-for-a-strict-gain)
 for the separation, word horizon and covering assumptions.
-The proof has five main steps.
+The proof has six main steps.
 
 1. [Selection](PowerGap/Selection.lean) passes to blocks with no
    inexpensive splitting. The [covering condition](PowerGap/Budget.lean)
@@ -82,11 +82,11 @@ The proof has five main steps.
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-9754}$. Its cost is
-   at most $d t^{280496}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-10804}$. Its cost is
+   at most $d t^{278396}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{280499}$ bits after adjustment. A second code tests the
+   at least $d t^{278399}$ bits after adjustment. A second code tests the
    [exterior product of a graph](PowerGap/GraphVolume.lean). Together
    with the [phase comparison](PowerGap/PhaseCluster.lean), this gives
    [two possible starting words](PowerGap/StartingLetter.lean).
@@ -113,9 +113,9 @@ The proof has five main steps.
    [BlockScale](PowerGap/BlockScale.lean) uses the same dimension for
    the two counts.
    The sign lists and the remaining columns cost at most
-   $d(t^{280400}+21t^{280300})$ bits in the adjusted dimension $d$.
+   $d(t^{278300}+21t^{277800})$ bits in the adjusted dimension $d$.
    [ScaledRoom](PowerGap/ScaledRoom.lean) and
-   [NoSample](PowerGap/NoSample.lean) compare this with $dt^{280499}$
+   [NoSample](PowerGap/NoSample.lean) compare this with $dt^{278399}$
    before using any upper bound on $d$.
 3. A [signed conjugation](PowerGap/SignedConjugation.lean) takes
    $X$ or $X^{-1}$ with equal probability and conjugates by a draw
@@ -135,8 +135,15 @@ The proof has five main steps.
    the squared norm $a$ of the mean. The ratio $a/(1-a)$ grows by a
    factor of at least $1.99$ per step. [ScoreIteration](PowerGap/ScoreIteration.lean)
    applies this to subsets of the same family with the same covering set.
+   In the first interval, [FirstAscent](PowerGap/FirstAscent.lean)
+   stops once $a\ge t^{-8619}$. A squared graph determinant weights
+   pairs of conjugates. [HigherWord](PowerGap/HigherWord.lean)
+   obtains a new word with real trace at least $t^{-17244}$.
+6. [RestartLength](PowerGap/RestartLength.lean) checks that this word
+   fits before the second interval. [TwoAscents](PowerGap/TwoAscents.lean)
+   applies the same calculation to the new orbit with a fresh covering set.
    The [variance lower bound](PowerGap/CoarseCeiling.lean) forces a
-   contradiction before the family can become too small.
+   contradiction in this second count.
 
 [Details of the final count](NOTES.md#conditional-means) include the
 exact number of steps, the error terms and the cardinality calculation.

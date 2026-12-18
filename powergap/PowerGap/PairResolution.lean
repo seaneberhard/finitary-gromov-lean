@@ -30,37 +30,37 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 omit [DecidableEq I] [DecidableEq (Rot E)] in
-theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^59320)
+theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^56820)
     (J K : E →L[ℝ] E) :
-    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 59330 := by
+    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 56830 := by
   rw [Fintype.card_prod,Nat.cast_mul]
   have u : (Fintype.card (UnitIndex J K):ℝ) ≤ 4 := by
     simpa only [UnitIndex,Fintype.card_fin] using
       (show (finrank ℝ (pairSpace J K):ℝ) ≤ 4 by exact_mod_cast pair_dim J K)
-  have q : (Fintype.card I:ℝ) ≤ power t 59320 := Nat.cast_le.mpr ord
-  refine le_trans ?_ (power_gain big (by decide : 59320 < 59330) (by norm_num : (8:ℝ) ≤ 600001))
+  have q : (Fintype.card I:ℝ) ≤ power t 56820 := Nat.cast_le.mpr ord
+  refine le_trans ?_ (power_gain big (by decide : 56820 < 56830) (by norm_num : (8:ℝ) ≤ 600001))
   linarith only [q,mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (Fintype.card I))]
 
-theorem unit_room {n : ℕ} (dim : t^280498 ≤ n) (big : 600001 ≤ t) :
-    power t 59330 ≤ √(n:ℝ) := by
+theorem unit_room {n : ℕ} (dim : t^278398 ≤ n) (big : 600001 ≤ t) :
+    power t 56830 ≤ √(n:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [sq,power_mul]
-  exact (power_mono big (by decide : 59330+59330 ≤ 280498)).trans (Nat.cast_le.mpr dim)
+  exact (power_mono big (by decide : 56830+56830 ≤ 278398)).trans (Nat.cast_le.mpr dim)
 
-theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^59320)
-    (captures : Captures (relatives s U) _root_.id (t^121800)
-      (scalarTrack t i h*tower t 64740) (tower t 59430)⁻¹ Q)
+theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^56820)
+    (captures : Captures (relatives s U) _root_.id (t^120300)
+      (scalarTrack t i h*tower t 58290) (tower t 56930)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 59436*ε ≤ scalarTrack t i h*tower t 64740) :
+    (cost : tower t 56936*ε ≤ scalarTrack t i h*tower t 58290) :
     ∃ X : Pieces I D J K,
-      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 59430)⁻¹ ∧
+      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 56930)⁻¹ ∧
       ∀ q, ‖X q‖ ≤ 6 ∧ ∀ V ∈ relatives s U,
-        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 59436*ε) := by
+        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 56936*ε) := by
   have n := unit_count big ord J K
   have small := n.trans (unit_room a.rank big)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^280498).trans_le a.rank
-  have w : power t 59330 ≤ (power t 29670)^2 := by
+  have pos := (by positivity : 0 < t^278398).trans_le a.rank
+  have w : power t 56830 ≤ (power t 28420)^2 := by
     rw [sq,power_mul]
     exact power_mono big (by decide)
   have sp := assembly_energy_spread b c a.units pos small (power_pos big _) (n.trans w)

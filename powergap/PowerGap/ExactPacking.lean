@@ -18,20 +18,20 @@ theorem exclude_ready (t : ℕ) : ¬ ReadyBlock t := fun b =>
 
 set_option exponentiation.threshold 600000 in
 theorem packing_exact (t : ℕ) (ht : 600001 ≤ t) :
-    RotationPacking (2^(t^280500)) (t^300000) (2^(t^(300000+280500))) :=
-  upgrade (r := 290250) (j := 9751) (l := 260000) (by omega) (by decide)
+    RotationPacking (2^(t^278400)) (t^300000) (2^(t^(300000+278400))) :=
+  upgrade (r := 289200) (j := 10801) (l := 260000) (by omega) (by decide)
     (by omega) (by omega) (by decide) (by decide) (by decide) fun u tu {_} _ _ _ _ A B dim =>
       limited_of_expansion (strong (ht.trans tu)) (strong_fine _)
         (no_ready _ (exclude_ready u)) A B dim
 
 /-- The rational endpoint. -/
-def endpoint : ℝ := 1 + (300000:ℝ)/280500
+def endpoint : ℝ := 1 + (300000:ℝ)/278400
 
 theorem endpoint_gt : 2 < endpoint := by norm_num [endpoint]
 
-theorem endpoint_eq : endpoint = 2 + 13/187 := by norm_num [endpoint]
+theorem endpoint_eq : endpoint = 2 + 9/116 := by norm_num [endpoint]
 
-theorem endpoint_improves : 2 + 1/15 < endpoint := by norm_num [endpoint]
+theorem endpoint_improves : 2 + 1/13 < endpoint := by norm_num [endpoint]
 
 /-- A dimension multiplier ensuring the least rounding parameter is large enough. -/
 def initialDim : ℕ := 2000000000 + 600001^300000
@@ -57,7 +57,7 @@ theorem commonCoefficient_small : commonCoefficient < 1/2 :=
 universe u
 
 theorem endpoint_certificate : Certificate.{u} endpoint commonCoefficient := by
-  have h := Fractional.levels (E := 280500) (D := 300000) (H := 280500)
+  have h := Fractional.levels (E := 278400) (D := 300000) (H := 278400)
     (T := 600001) (N := initialDim) (by decide) (by decide) (by decide) (by decide)
     (by decide) (Nat.le_add_left _ _) initialDim_large packing_exact
   exact h.certificate initialLevel_large (by positivity) (by norm_num)

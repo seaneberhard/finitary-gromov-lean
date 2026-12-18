@@ -43,15 +43,15 @@ theorem word_commutator (sym : D⁻¹ = D) (v : V ∈ D^n) (u : U ∈ D^(2*q)) :
   exact mul_mem_mul (mul_mem_mul (mul_mem_mul v u) (word_inv sym v)) (word_inv sym u)
 
 omit [FiniteDimensional ℝ E] in
-theorem sample_error (big : 600001 ≤ t) : 2*(power t 23750)⁻¹ ≤ 1/1000 := by
+theorem sample_error (big : 600001 ≤ t) : 2*(power t 1)⁻¹ ≤ 1/1000 := by
   rw [← div_eq_mul_inv,div_le_div_iff₀ (power_pos big _) (by norm_num : (0:ℝ) < 1000)]
-  linarith only [power_big big 23750 (by decide)]
+  linarith only [power_big big 1 (by decide)]
 
 variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Ready.has_one (p : Ready big i h a R J K) : 1 ∈ relatives a R := by
-  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^554399)).trans_le
+  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^543999)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   exact mem_image.mpr ⟨(y,y),mem_product.mpr ⟨hy,hy⟩,inv_mul_cancel _⟩
 
@@ -60,21 +60,23 @@ theorem Ready.nontrivial (p : Ready big i h a R J K) : Nontrivial E :=
 
 theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
     (v : V ∈ (relatives a R)^n) :
-    ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^57300) (2*(power t 23750)⁻¹) J V ⁅V,U⁆ := by
+    ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^70300) (2*(power t 29050)⁻¹) J V ⁅V,U⁆ := by
   let := Ready.nontrivial p
-  obtain ⟨U,hu,⟨u,_⟩,f,r⟩ := d.good_sample p (norm_op V) (show ‖adjoint (op V)‖ ≤ 1 by
+  obtain ⟨U,hu,⟨u,_⟩,g,f,r⟩ := d.good_sample p (norm_op V) (show ‖adjoint (op V)‖ ≤ 1 by
     rw [adj_op_inv]; exact norm_op _)
   have j := scalar_skew (scalar_cases p.units).1
   have x : Commute J (op V) := word_central p.left v
   have c : Commute J (op U) := u
   have z := commute_adj x j
-  have l : 2 ≤ t^57300 := le_trans (by omega : 2 ≤ t)
+  have l : 2 ≤ t^70300 := le_trans (by omega : 2 ≤ t)
     (Nat.le_self_pow (by decide) _)
-  exact ⟨U,hu,commutator_step p.units c l (sample_error big)
-    (f.meets p.units x (commute_spun c j z)) (reversed_equations p.units x z c r)⟩
+  have tail := commutator_step p.units c l (sample_error big)
+    (f.meets p.units x (commute_spun c j z)) (reversed_equations p.units x z c r)
+  have h := commutator_first p.units c (le_refl 1) (g.meets p.units x (commute_spun c j z))
+  exact ⟨U,hu,h,tail.second,tail.tail⟩
 
 theorem Design.can_square (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    CanSquare (relatives a R) J q (t^57300) (2*(power t 23750)⁻¹) := by
+    CanSquare (relatives a R) J q (t^70300) (2*(power t 29050)⁻¹) := by
   intro n V v
   obtain ⟨U,hu,u⟩ := d.commutator p v
   exact ⟨_,word_commutator (relatives_inv _ _) v hu,u⟩

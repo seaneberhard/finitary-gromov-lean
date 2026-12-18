@@ -34,14 +34,16 @@ theorem cubic_room {j d n δ : ℝ} (p : 0 ≤ j) (q : 0 < d) (r : 0 ≤ n)
     _ ≤ _ := by norm_num; exact fit
 
 theorem square_room {j d n : ℝ} (q : 0 < d) (r : 0 ≤ n)
-    (flat : d*n ≤ 10) (fit : 100*j^4 ≤ d) :
-    j^4*(d*n^2) ≤ (1:ℝ)^2 := by
+    (flat : d*n ≤ 10) (fit : 100*j^2 ≤ d) :
+    j^4*(d*n^2) ≤ j^2 := by
   apply le_of_mul_le_mul_left _ q
   calc
     d*(j^4*(d*n^2)) = (d*n)^2*j^4 := by ring
     _ ≤ 10^2*j^4 := mul_le_mul_of_nonneg_right
       (pow_le_pow_left₀ (by positivity) flat 2) (by positivity)
-    _ ≤ _ := by norm_num; exact fit
+    _ ≤ _ := by
+      have a := mul_le_mul_of_nonneg_right fit (sq_nonneg j)
+      linarith only [a]
 
 theorem tight_lists [DecidableEq D] (M : Type) [Fintype M] [Nonempty M] [DecidableEq M]
     (b : OrthonormalBasis D ℝ E) (norm : ∑ x, ‖v x‖^2 ≤ 1)
@@ -49,17 +51,17 @@ theorem tight_lists [DecidableEq D] (M : Type) [Fintype M] [Nonempty M] [Decidab
     (dp : 0 < (finrank ℝ E:ℝ)) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (tp : 0 ≤ θ)
     (fit₁ : 1000*(Fintype.card I:ℝ)^3 ≤ (finrank ℝ E:ℝ)^2*θ^3)
-    (fit₂ : 100*(Fintype.card I:ℝ)^4 ≤ (finrank ℝ E:ℝ))
+    (fit₂ : 100*(Fintype.card I:ℝ)^2 ≤ (finrank ℝ E:ℝ))
     (size : (Fintype.card I:ℝ)*(2 / Fintype.card M) ≤ 1/2)
     {a : ℝ} (ap : 0 < a)
     (cost : 2*((2 / (Fintype.card M:ℝ))*(7*θ) +
-      (2 / (Fintype.card M:ℝ))^2*(2*(Fintype.card I:ℝ)+1) +
+      (2 / (Fintype.card M:ℝ))^2*(2*(Fintype.card I:ℝ)+(Fintype.card I:ℝ)) +
       2*((Fintype.card I:ℝ)*(2 / Fintype.card M))^3) ≤ a) :
     ∃ u : I → Table M D, ‖sampled u v - raw v‖^2 ≤ a ∧
       padEnergy u v ≤ 4*Fintype.card (I → M) := by
   have s := purity_one_total b norm cap (by positivity) tp
     (cubic_room (by positivity) dp (norm_nonneg _) flat fit₁)
-  have t := purity_two_total b norm zero_le_one (square_room dp (norm_nonneg _) flat fit₂)
+  have t := purity_two_total b norm (Nat.cast_nonneg (Fintype.card I)) (square_room dp (norm_nonneg _) flat fit₂)
   have q := ordered_variance M norm (s.trans_eq (by ring : 3*(2*θ)+θ = 7*θ)) t size
   obtain ⟨u,h,e⟩ := joint_budget _ _ (half_pos ap) (by positivity)
     (fun _ => sq_nonneg _) (fun u => padEnergy_nonneg u v)

@@ -22,16 +22,16 @@ def rowLoss (d : ℕ) : ℕ := 2^(4*d)
 
 theorem rowLoss_pos (d : ℕ) : 0 < rowLoss d := by unfold rowLoss; positivity
 
-theorem row_afford (big : 600001 ≤ t) (large : t^277198 ≤ d)
+theorem row_afford (big : 600001 ≤ t) (large : t^271998 ≤ d)
     (cost : r ≤ 2^(2*d)) :
-    2*(rowLoss d:ℝ)⁻¹*r ≤ invPower t 12000 := by
+    2*(rowLoss d:ℝ)⁻¹*r ≤ invPower t 18000 := by
   have p : 0 < t := by omega
   have a : t^4 ≤ d := (Nat.pow_le_pow_right p (by decide)).trans large
-  have z : t^12000 ≤ (2:ℕ)^(t^4) := by
-    have h := polynomial_le_tower big (by decide : 12000 ≤ 10000000) 4 (by decide)
+  have z : t^18000 ≤ (2:ℕ)^(t^4) := by
+    have h := polynomial_le_tower big (by decide : 18000 ≤ 10000000) 4 (by decide)
     unfold power tower at h
     exact_mod_cast h
-  have c : 2*r*t^12000 ≤ rowLoss d := by
+  have c : 2*r*t^18000 ≤ rowLoss d := by
     refine (Nat.mul_le_mul (Nat.mul_le_mul_left _ cost) z).trans ?_
     rw [← pow_succ',← pow_add]
     have q : 1 ≤ t^4 := one_le_pow₀ p
@@ -41,8 +41,8 @@ theorem row_afford (big : 600001 ≤ t) (large : t^277198 ≤ d)
   unfold power
   exact_mod_cast c
 
-theorem row_small (big : 600001 ≤ t) (large : t^277198 ≤ d) :
-    (rowLoss d:ℝ)⁻¹ ≤ invPower t 12000 := by
+theorem row_small (big : 600001 ≤ t) (large : t^271998 ≤ d) :
+    (rowLoss d:ℝ)⁻¹ ≤ invPower t 18000 := by
   have h := row_afford big large (one_le_pow₀ (by decide : (1:ℕ) ≤ 2) : 1 ≤ 2^(2*d))
   rw [Nat.cast_one,mul_one] at h
   linarith only [h,inv_nonneg.mpr (Nat.cast_nonneg (α := ℝ) (rowLoss d))]

@@ -52,23 +52,23 @@ theorem ScalarCells.uniform (a : ScalarCells s B J K r w τ ε η) :
   exact k Y ⟨y.bound,fun i hi => y.fixed _ (sub hi)⟩
 
 def scalarWidth (t i h q : ℕ) : ℝ :=
-  8*(q:ℝ)*scalarTrack t i h + 2*(((2^(t^260000):ℕ):ℝ)^100)⁻¹
+  8*(q:ℝ)*scalarTrack t i h + 2*(((2^(t^257000):ℕ):ℝ)^100)⁻¹
 
 structure Ready [DecidableEq (Rot E)] (big : 600001 ≤ t) (i h : ℕ) (s : Finset I)
     (B : I → Rot E) (J K : E →L[ℝ] E) : Prop where
   index : i*t^119175 < t^300000
   stage : h ≤ 2
   dim : finrank ℝ E ≤ t^300000
-  rank : t^277198 ≤ finrank ℝ E
-  size : 2^(t^554399) ≤ price s B ((weak big).ρ 0)
-  bits : 2^(finrank ℝ E*t^277199) ≤ price s B ((weak big).ρ 0)
+  rank : t^271998 ≤ finrank ℝ E
+  size : 2^(t^543999) ≤ price s B ((weak big).ρ 0)
+  bits : 2^(finrank ℝ E*t^271999) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K
-  cells : ScalarCells s B J K (t^119175) (t^389200)
-    ((strong big).τ i-4*scalarTrack t i h) (scalarTrack t i h*tower t 58000) (tower t 4)⁻¹
-  cap : ∀ q : ℕ, 2*q ≤ 2^(t^260000) →
-    Cap s B q (2^(t^577204)) (scalarWidth t i h q)
+  cells : ScalarCells s B J K (t^119175) (t^378850)
+    ((strong big).τ i-4*scalarTrack t i h) (scalarTrack t i h*tower t 71000) (tower t 4)⁻¹
+  cap : ∀ q : ℕ, 2*q ≤ 2^(t^257000) →
+    Cap s B q (2^(t^572004)) (scalarWidth t i h q)
 
 def ReadyBlock (t : ℕ) : Prop :=
   ∃ (big : 600001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)

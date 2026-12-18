@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.MeanSquare
 
-/-! Numeric margins for simultaneous testing up to order t^57300. -/
+/-! The aggregate error up to degree t^70300 and the first moment get separate precision budgets. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -19,12 +19,12 @@ set_option exponentiation.threshold 1200000
 variable {t : ℕ} {d r : ℝ}
 
 theorem test_orders (big : 600001 ≤ t) :
-    10*t^57300 + 17 ≤ t^57320 := by
-  have p : 1 ≤ t^57300 := Nat.one_le_pow _ _ (by omega)
-  have e : 27*t^57300 ≤ t^57301 := by
-    rw [show 57301 = 57300+1 by decide,pow_succ' t 57300]
+    10*t^70300 + 17 ≤ t^70320 := by
+  have p : 1 ≤ t^70300 := Nat.one_le_pow _ _ (by omega)
+  have e : 27*t^70300 ≤ t^70301 := by
+    rw [show 70301 = 70300+1 by decide,pow_succ' t 70300]
     exact Nat.mul_le_mul_right _ (by omega)
-  exact le_trans (by omega : 10*t^57300 + 17 ≤ 27*t^57300)
+  exact le_trans (by omega : 10*t^70300 + 17 ≤ 27*t^70300)
     (e.trans (Nat.pow_le_pow_right (by omega) (by decide)))
 
 theorem square_loss {l : ℝ} :
@@ -33,30 +33,30 @@ theorem square_loss {l : ℝ} :
   exact le_of_eq (by ring)
 
 theorem moment_sample_cost (big : 600001 ≤ t)
-    (hi : power t 277198 ≤ d) (_rp : 0 ≤ r) (lo : r ≤ power t 0) :
-    2*(2*(4*(power t 57300*(1024*power t 57300^2*(r+1)*d⁻¹)))) *
-      power t 57300 ≤ ((power t 23750)⁻¹)^2 := by
+    {i s h : ℕ} {d r : ℝ} (hi : power t i ≤ d) (lo : r ≤ power t 0)
+    (room : h*4+s*2 < i) :
+    ((power t s)^2*power t h) * (2*(2*(4*(power t h*(1024*power t h^2*(r+1)*d⁻¹))))) ≤
+      1/2 := by
   have p := (power_pos big _).trans_le hi
-  refine square_loss.trans ?_
-  have h : r+1 ≤ 2*power t 0 := by linarith only [lo,power_one big 0]
-  have l := power_pos big 57300
-  refine (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_left h (by positivity : (0:ℝ) ≤ 16384*(power t 57300)^4))
-    (inv_nonneg.mpr p.le)).trans ?_
-  rw [inv_pow,← div_eq_mul_inv,← one_div,
-    div_le_div_iff₀ p (pow_pos (power_pos big _) _),one_mul]
-  refine le_trans ?_ hi
-  rw [show (power t 57300)^4 = power t 229200 by
-    rw [show 4 = 3+1 by decide,pow_succ,
-      show 3 = 2+1 by decide,pow_succ,sq,power_mul,power_mul,power_mul]]
-  have e : (power t 23750)^2 = power t 47500 := by rw [sq,power_mul]
-  rw [e]
-  have a := power_gain big (by decide : 276700 < 277198)
-    (by norm_num : (32768:ℝ) ≤ 600001)
-  refine le_trans ?_ a
-  rw [show power t 276700 = power t 229200 * power t 0 * power t 47500 by
-    rw [power_mul,power_mul]]
-  exact le_of_eq (by ring)
+  have u : r+1 ≤ 2 := by
+    simp only [power,pow_zero,Nat.cast_one] at lo
+    linarith only [lo]
+  have hp := power_pos big h
+  have sp := power_pos big s
+  have a : (power t h)^4 = power t (h*4) := by simp only [power,Nat.cast_pow,pow_mul]
+  have b : (power t s)^2 = power t (s*2) := by simp only [power,Nat.cast_pow,pow_mul]
+  have w := power_gain big room (by norm_num : (65536:ℝ) ≤ 600001)
+  rw [← power_mul,← a,← b] at w
+  apply le_of_mul_le_mul_right _ p
+  simp only [mul_assoc,inv_mul_cancel₀ p.ne',mul_one]
+  linarith only [w,hi,mul_le_mul_of_nonneg_left u
+    (show 0 ≤ 32768*(power t h)^4*(power t s)^2 by positivity)]
+
+theorem read_price (big : 600001 ≤ t) {u : ℝ} {s L : ℕ}
+    (h : ((power t s)^2*(L:ℝ))*u ≤ 1) :
+    u*(L:ℝ) ≤ ((power t s)⁻¹)^2 := by
+  rw [inv_pow,← one_div,le_div_iff₀ (pow_pos (power_pos big _) 2)]
+  exact le_trans (le_of_eq (by ring)) h
 
 end Sketch
 end BGT.Gap.Power.Rotations

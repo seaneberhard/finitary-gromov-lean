@@ -21,13 +21,13 @@ variable {t e d : ℕ}
 
 /-- An integer exponent locating the dimension to within a factor of t. -/
 structure BlockScale (t d e : ℕ) : Prop where
-  lo : 277197 ≤ e
+  lo : 271997 ≤ e
   hi : e ≤ 300000
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
 
 theorem locate_block (big : 600001 ≤ t)
-    (small : t^277197 ≤ d) (large : d ≤ t^300000) :
+    (small : t^271997 ≤ d) (large : d ≤ t^300000) :
     ∃ e, BlockScale t d e := by
   have h : 1 < t := by omega
   have p : 0 < d := lt_of_lt_of_le (pow_pos (by omega : 0 < t) _) small
@@ -35,11 +35,11 @@ theorem locate_block (big : 600001 ≤ t)
     (Nat.lt_pow_succ_log_self h d).le⟩
   exact (Nat.log_mono_right large).trans_eq (Nat.log_pow h _)
 
-theorem scale_sum (a : 277197 ≤ e) (b : e ≤ 300000) :
-    (300031-e)+(2*e+2-57300)+1 = e+242734 := by omega
+theorem scale_sum (a : 271997 ≤ e) (b : e ≤ 300000) :
+    (300031-e)+(2*e+2-70300)+1 = e+229734 := by omega
 
-theorem scale_power (big : 600001 ≤ t) (a : 277197 ≤ e) (b : e ≤ 300000) :
-    t^(300031-e)*(8*t^(2*e+2-57300)) ≤ t^(e+242734) := by
+theorem scale_power (big : 600001 ≤ t) (a : 271997 ≤ e) (b : e ≤ 300000) :
+    t^(300031-e)*(8*t^(2*e+2-70300)) ≤ t^(e+229734) := by
   rw [Nat.mul_left_comm,← pow_add,← scale_sum a b,pow_succ']
   exact Nat.mul_le_mul_right _ (by omega)
 

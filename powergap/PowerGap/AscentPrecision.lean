@@ -29,14 +29,14 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem score_precision (big : 600001 ≤ t) {d r : ℝ}
-    (h : power t 260000 ≤ d) (w : r ≤ power t 170000) :
+    (h : power t 257000 ≤ d) (w : r ≤ power t 170000) :
     64*(r+1)*d⁻¹ ≤ invPower t 80000 := by
   have p : 0 < d := (power_pos big _).trans_le h
   rw [invPower,← div_eq_mul_inv,← one_div,div_le_div_iff₀ p (power_pos big _),one_mul]
   have a : 64*(r+1) ≤ 128*power t 170000 := by linarith only [w,power_one big 170000]
   refine (mul_le_mul_of_nonneg_right a (power_pos big _).le).trans ?_
   rw [mul_assoc,power_mul]
-  exact (power_gain big (by decide : 170000+80000 < 260000) (by norm_num)).trans h
+  exact (power_gain big (by decide : 170000+80000 < 257000) (by norm_num)).trans h
 
 theorem resolution_cost (big : 600001 ≤ t) (j : ℕ) :
     power t 300000*resolution t (j+1) ≤ invPower t 80000 := by

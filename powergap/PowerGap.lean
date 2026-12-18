@@ -667,3 +667,10 @@ public import PowerGap.TotalPurity
 public import PowerGap.OrderSum
 public import PowerGap.OrderVariance
 public import PowerGap.LowOrders
+public import PowerGap.PairedErrors
+public import PowerGap.SamplingScale
+public import PowerGap.SkewMass
+public import PowerGap.SkewProduct
+public import PowerGap.CollectedLoop
+public import PowerGap.SharpTrace
+public import PowerGap.SkewSample

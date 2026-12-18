@@ -670,6 +670,13 @@ import all PowerGap.TotalPurity
 import all PowerGap.OrderSum
 import all PowerGap.OrderVariance
 import all PowerGap.LowOrders
+import all PowerGap.PairedErrors
+import all PowerGap.SamplingScale
+import all PowerGap.SkewMass
+import all PowerGap.SkewProduct
+import all PowerGap.CollectedLoop
+import all PowerGap.SharpTrace
+import all PowerGap.SkewSample
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -3060,6 +3067,50 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.slot_power
 #check BGT.Gap.Power.Rotations.Sketch.order_room
 #print axioms BGT.Gap.Power.Rotations.Sketch.order_room
+#check BGT.Gap.Power.Rotations.Sketch.read_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.read_price
+#check BGT.Gap.Power.Rotations.Sketch.scaledErrors_nonneg
+#print axioms BGT.Gap.Power.Rotations.Sketch.scaledErrors_nonneg
+#check BGT.Gap.Power.Rotations.Sketch.scaledErrors_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.scaledErrors_mean
+#check BGT.Gap.Power.Rotations.Sketch.one_atom_pair
+#print axioms BGT.Gap.Power.Rotations.Sketch.one_atom_pair
+#check BGT.Gap.Power.Rotations.Sketch.read_errors
+#print axioms BGT.Gap.Power.Rotations.Sketch.read_errors
+#check BGT.Gap.Power.Rotations.Sketch.samplingScale_one
+#print axioms BGT.Gap.Power.Rotations.Sketch.samplingScale_one
+#check BGT.Gap.Power.Rotations.Sketch.samplingScale_identity
+#print axioms BGT.Gap.Power.Rotations.Sketch.samplingScale_identity
+#check BGT.Gap.Power.Rotations.Sketch.cubic_scale
+#print axioms BGT.Gap.Power.Rotations.Sketch.cubic_scale
+#check BGT.Gap.Power.Rotations.Sketch.sample_inflate
+#print axioms BGT.Gap.Power.Rotations.Sketch.sample_inflate
+#check BGT.Gap.Power.Rotations.Sketch.scale_cancel
+#print axioms BGT.Gap.Power.Rotations.Sketch.scale_cancel
+#check BGT.Gap.Power.Rotations.Sketch.entry_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.entry_row
+#check BGT.Gap.Power.Rotations.Sketch.rank_mass
+#print axioms BGT.Gap.Power.Rotations.Sketch.rank_mass
+#check BGT.Gap.Power.Rotations.Sketch.skew_mass
+#print axioms BGT.Gap.Power.Rotations.Sketch.skew_mass
+#check BGT.Gap.Power.Rotations.Sketch.collect_double
+#print axioms BGT.Gap.Power.Rotations.Sketch.collect_double
+#check BGT.Gap.Power.Rotations.Sketch.skew_rule
+#print axioms BGT.Gap.Power.Rotations.Sketch.skew_rule
+#check BGT.Gap.Power.Rotations.Sketch.loop_collected
+#print axioms BGT.Gap.Power.Rotations.Sketch.loop_collected
+#check BGT.Gap.Power.Rotations.Sketch.collected_budget
+#print axioms BGT.Gap.Power.Rotations.Sketch.collected_budget
+#check BGT.Gap.Power.Rotations.Sketch.collected_stride
+#print axioms BGT.Gap.Power.Rotations.Sketch.collected_stride
+#check BGT.Gap.Power.Rotations.Sketch.sharp_loop_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.sharp_loop_square
+#check BGT.Gap.Power.Rotations.Sketch.rank_discount
+#print axioms BGT.Gap.Power.Rotations.Sketch.rank_discount
+#check BGT.Gap.Power.Rotations.Sketch.discounted_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.discounted_cost
+#check BGT.Gap.Power.Rotations.Sketch.fast_expectation
+#print axioms BGT.Gap.Power.Rotations.Sketch.fast_expectation
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -3084,5 +3135,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 1194 then throwError "Only {checked} theorems were audited"
+  if checked < 1216 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

@@ -27,13 +27,13 @@ variable {A D E : Type} [Fintype D] [DecidableEq D]
 
 theorem path_step [Finite A] (a : Ready big i h s U J K)
     (captures : Captures (relatives s U) id (t^119175)
-      (scalarTrack t i h*tower t 57850) (tower t 57430)⁻¹ Q)
-    (v : Admissible Q J K V) (qmax : q+1 ≤ t^57320)
+      (scalarTrack t i h*tower t 70850) (tower t 70430)⁻¹ Q)
+    (v : Admissible Q J K V) (qmax : q+1 ≤ t^70320)
     (prev : PathMove b s U V t i h q) : PathMove b s U V t i h (q+1) := by
   intro I F _ _ _ _ _ c ord r X n ε ep cost fix
   have size := ord.trans qmax
   apply (telescope_slots b c Q v.fix X).trans
-  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 57330 :=
+  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 70330 :=
     (le_mul_of_one_le_left (by positivity) (by norm_num)).trans (unit_count big size J K)
   apply le_trans _ (path_spend big size k q r)
   rw [← nsmul_eq_mul,← card_univ,← sum_const]
@@ -54,8 +54,8 @@ theorem path_step [Finite A] (a : Ready big i h s U J K)
 
 theorem path_move [Finite A] (a : Ready big i h s U J K)
     (captures : Captures (relatives s U) id (t^119175)
-      (scalarTrack t i h*tower t 57850) (tower t 57430)⁻¹ Q)
-    (v : Admissible Q J K V) (qmax : q ≤ t^57320) :
+      (scalarTrack t i h*tower t 70850) (tower t 70430)⁻¹ Q)
+    (v : Admissible Q J K V) (qmax : q ≤ t^70320) :
     PathMove b s U V t i h q := by
   induction q with
   | zero => exact path_zero b v

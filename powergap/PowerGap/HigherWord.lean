@@ -31,10 +31,10 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 set_option exponentiation.threshold 10000000
 open scoped commutatorElement
 
-theorem Design.higher_word {ℓ e : ℕ} (low : 3000 < e) (top : e ≤ 23750) (fit : ℓ+4+(ℓ+4) < e) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+theorem Design.higher_word {ℓ e : ℕ} (low : 3000 < e) (top : e ≤ 29050) (fit : ℓ+4+(ℓ+4) < e) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (start : HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j))) :
-    ∃ W ∈ (relatives S R)^(t^9480001*orbitLength t q j),
-      invPower t e ≤ tau (op W) ∧ ShortTail (t^57300) J W := by
+    ∃ W ∈ (relatives S R)^(t^8700001*orbitLength t q j),
+      invPower t e ≤ tau (op W) ∧ ShortTail (t^70300) J W := by
   have sqr := d.can_square p
   have one := Ready.has_one p
   have le : q+1 ≤ orbitLength t q j := by
@@ -42,7 +42,7 @@ theorem Design.higher_word {ℓ e : ℕ} (low : 3000 < e) (top : e ≤ 23750) (f
   rcases start with ⟨V,v,b,g⟩|⟨V,v,b,g⟩
   · rw [← pow_mul] at v
     obtain ⟨Z,z,e⟩ := sqr _ v
-    have hi : invPower t 23700 ≤ 1-bias J Z :=
+    have hi : invPower t 29000 ≤ 1-bias J Z :=
       (g.trans (le_mul_of_one_le_left ((invPower_pos big _).le.trans g)
         (by norm_num : (1:ℝ) ≤ 1+1/200))).trans (deficit_grows big g b.le e.upper)
     obtain ⟨m,c,T,u,lo,small⟩ := CanSquare.stop big sqr z ⟨last_bias big b.le e.real,hi⟩
@@ -50,9 +50,9 @@ theorem Design.higher_word {ℓ e : ℕ} (low : 3000 < e) (top : e ≤ 23750) (f
     obtain ⟨W,a,f,tail⟩ := d.can_mix p _ _ u w small (r.second small)
     have l := length_twice (length_twice c)
     have lim : 2^(biasSteps t+2)*(2*(6*orbitLength t q j*2)+4*q+4*q) ≤
-        t^9480001*orbitLength t q j := by
-      rw [pow_add,mul_assoc,show 9480001=9480000+1 by decide,pow_succ t 9480000,
-        mul_assoc (t^9480000)]
+        t^8700001*orbitLength t q j := by
+      rw [pow_add,mul_assoc,show 8700001=8700000+1 by decide,pow_succ t 8700000,
+        mul_assoc (t^8700000)]
       apply Nat.mul_le_mul (steps_length big)
       refine le_trans ?_ (Nat.mul_le_mul_right _ (show 128 ≤ t by omega))
       omega
@@ -60,7 +60,7 @@ theorem Design.higher_word {ℓ e : ℕ} (low : 3000 < e) (top : e ≤ 23750) (f
     exact ⟨W,pow_subset_pow_right one (by omega) a,real_third big lo small r f
       (by omega) top,tail⟩
   obtain ⟨W,w,con⟩ := sqr _ v
-  have l : 2*(6*orbitLength t q j)+4*q ≤ t^9480001*orbitLength t q j :=
+  have l : 2*(6*orbitLength t q j)+4*q ≤ t^8700001*orbitLength t q j :=
     le_trans (by omega : 2*(6*orbitLength t q j)+4*q ≤ 16*orbitLength t q j)
       (Nat.mul_le_mul_right _ (le_trans (by omega : 16 ≤ t) (Nat.le_self_pow (by decide) _)))
   have u : invPower t (ℓ+4) ≤ bias J V := b.trans (Complex.abs_re_le_norm (ctau J (op V)))

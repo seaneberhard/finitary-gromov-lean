@@ -1,8 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.TraceSample
-public import PowerGap.MomentSizes
+public import PowerGap.PairedErrors
 
 /-! A single sampled word with all the small errors, including the swapped equations for its inverse. -/
 
@@ -58,28 +57,41 @@ theorem GoodTrace.partial (v : GoodTrace L ε R X Z U) (n : m ≤ L) (i : Fin 4)
     ∑ j ∈ range k, |coordinateError R X Z U m i j| ≤ ε*2^m :=
   (sum_le_sum_of_subset_of_nonneg (range_mono p) (fun _ _ _ => abs_nonneg _)).trans (v m n i)
 
-variable [Nontrivial E]
-
-theorem joint_sample (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^277198 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^119175)
-    (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
-    ∃ u ∈ law.atoms,
-      GoodTrace (t^57300) (power t 23750)⁻¹ (units4 J K) X Z u.2 ∧
-      GoodTrace (t^57300) (power t 23750)⁻¹ (units4 J K) Z X u.2⁻¹ := by
-  obtain ⟨u,hu,w⟩ := sample_errors big dim a rev s x z (test_orders big)
-  have b : power t 277198 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 119175 := by unfold power dR; exact_mod_cast q
-  have v := (mul_le_mul_of_nonneg_right w (power_pos big 57300).le).trans
-    (moment_sample_cost big b (squareRank_nonneg (dR_nonneg E))
-      (square_rank_fit big b c (dR_nonneg Q) (by decide)))
-  have e := inv_nonneg.mpr (power_pos big 23750).le
-  refine ⟨u,hu,good_of_square e (le_trans ?_ v),good_of_square e (le_trans ?_ v)⟩
+theorem read_errors {h l : ℕ} (big : 600001 ≤ t) (b : scaledErrors t h l R X Z U ≤ 1) :
+    GoodTrace (t^h) (power t l)⁻¹ R X Z U ∧ GoodTrace (t^h) (power t l)⁻¹ R Z X U⁻¹ := by
+  have e := inv_nonneg.mpr (power_pos big l).le
+  have v := read_price (s := l) (L := t^h) (u := bothErrors (t^h) R X Z U) big b
+  refine ⟨good_of_square e (le_trans ?_ v),good_of_square e (le_trans ?_ v)⟩
   · exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (sumErrors_nonneg _ _ _ _ _))
       (power_pos big _).le
   exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (sumErrors_nonneg _ _ _ _ _))
     (power_pos big _).le
+
+variable [Nontrivial E]
+
+theorem joint_sample (big : 600001 ≤ t)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^271998 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^119175)
+    (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
+    ∃ u ∈ law.atoms,
+      GoodTrace 1 (power t 29050)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace (t^70300) (power t 1)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace (t^70300) (power t 1)⁻¹ (units4 J K) Z X u.2⁻¹ := by
+  have b : power t 271998 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 119175 := by unfold power dR; exact_mod_cast q
+  have fit : (power t 25000)^2 ≤ dR E := by
+    rw [sq,power_mul]
+    exact (power_mono big (by decide)).trans b
+  have f := rank_discount (s := 25000) big b c (dR_nonneg Q) (by decide)
+  have l : 10*t^0+17 ≤ t^70320 := by
+    rw [pow_zero]
+    exact le_trans (by omega : 10*1+17 ≤ t) (Nat.le_self_pow (by decide) _)
+  have first := scaledErrors_mean (l := 29050) big dim a rev s x z l b fit f (by decide)
+  have all := scaledErrors_mean (l := 1) big dim a rev s x z (test_orders big) b fit f (by decide)
+  obtain ⟨u,hu,k,m⟩ := one_atom_pair (fun _ => scaledErrors_nonneg big _ _)
+    (fun _ => scaledErrors_nonneg big _ _) first all
+  exact ⟨u,hu,by simpa only [pow_zero] using (read_errors big k).1,read_errors big m⟩
 
 variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001 ≤ t}
     {s : Finset A} {T : A → Rot E}
@@ -87,8 +99,9 @@ variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001
 theorem Design.good_sample (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ U ∈ (relatives s T)^(2*q), (J*op U = op U*J ∧ K*op U = op U*K) ∧
-      GoodTrace (t^57300) (power t 23750)⁻¹ (units4 J K) X Z U ∧
-      GoodTrace (t^57300) (power t 23750)⁻¹ (units4 J K) Z X U⁻¹ := by
+      GoodTrace 1 (power t 29050)⁻¹ (units4 J K) X Z U ∧
+      GoodTrace (t^70300) (power t 1)⁻¹ (units4 J K) X Z U ∧
+      GoodTrace (t^70300) (power t 1)⁻¹ (units4 J K) Z X U⁻¹ := by
   obtain ⟨u,hu,p⟩ := joint_sample big a.dim a.rank d.rank d.moments d.sym a.units x z
   exact ⟨u.2,atom_word a d hu,atom_central a d hu,p⟩
 

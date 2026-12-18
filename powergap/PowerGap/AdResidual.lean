@@ -52,10 +52,10 @@ theorem Admissible.inverse (u : Admissible Q J K V) : Admissible Q J K V⁻¹ :=
   exact V.symm_apply_eq.mpr (u.fix x hx).symm
 
 theorem residual_rotate (lawtest : MomentLaw law t Q J K)
-    (ord : 4 ≤ t^57320) (x : ‖X‖ ≤ 1) (v : Admissible Q J K V)
+    (ord : 4 ≤ t^70320) (x : ‖X‖ ≤ 1) (v : Admissible Q J K V)
     (T : Submodule ℝ (E ⊗[ℝ] E)) :
     residualAd law T (adRot V X) ≤ residualAd law T X +
-      (dR Tᗮ*dR E^6)*(tower t 57400)⁻¹ := by
+      (dR Tᗮ*dR E^6)*(tower t 70400)⁻¹ := by
   have h := (abs_le.mp (lawtest.poly v.inverse ord (polynomial_projection Tᗮ x))).2
   change law.mean (fun U => ‖Tᗮ.starProjection (adRot (V⁻¹ * U)⁻¹ X)‖^2)
     - residualAd law T X ≤ _ at h

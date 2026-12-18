@@ -51,12 +51,12 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^57240
+  step : j < t^70240
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b (intermediate t j)
-  trace : ∀ V ∈ b, invPower t 22850 ≤ tau (op V)
+  trace : ∀ V ∈ b, invPower t 28050 ≤ tau (op V)
   net : Net (D^(32*orbitLength t q j)) (resolution t (j+1)) c
-  cost : c.card ≤ 2^(2*(finrank ℝ E*t^242767))*b.card
+  cost : c.card ≤ 2^(2*(finrank ℝ E*t^229767))*b.card
 
 theorem length_mono (t q : ℕ) {z j : ℕ} (le : z ≤ j) :
     orbitLength t q z ≤ orbitLength t q j := by
@@ -64,9 +64,9 @@ theorem length_mono (t q : ℕ) {z j : ℕ} (le : z ≤ j) :
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
 theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 577204 ≤ 277198+242767+r)
-    (room : z+t^r ≤ t^57240) {W : Rot E}
-    (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^57300) J W) :
+    {r z : ℕ} (fee : 572004 ≤ 271998+229767+r)
+    (room : z+t^r ≤ t^70240) {W : Rot E}
+    (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^70300) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
@@ -90,7 +90,7 @@ theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i 
     obtain ⟨U,hU,rfl⟩ := mem_image.mp (n.subset hv)
     exact pow_subset_pow_right (Ready.has_one p) (by omega)
       (turn_word (relatives_inv _ _) w (g.subset (sub hU)))
-  have y : a.card ≤ 2^(finrank ℝ E*t^242767)*b.card := by
+  have y : a.card ≤ 2^(finrank ℝ E*t^229767)*b.card := by
     refine (r₀.trans (Nat.mul_le_mul_left _ v)).trans ?_
     rw [← mul_assoc,← pow_add]
     exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (fiber_loss big scale.lo scale.hi scale.lower))
@@ -102,7 +102,7 @@ theorem Design.large_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t 
   obtain ⟨W,w,m⟩ := d.biased p
   have h : W ∈ (relatives s₀ R)^orbitLength t q 0 :=
     pow_subset_pow_right (Ready.has_one p) (orbit_poly big q 0 _ (by decide)) w
-  obtain ⟨j,_,_,b,c,o,_⟩ := d.in_window p (r := 57240) (z := 0)
+  obtain ⟨j,_,_,b,c,o,_⟩ := d.in_window p (r := 70240) (z := 0)
     (by decide) (by omega) h m
   exact ⟨j,b,c,o⟩
 

@@ -962,6 +962,32 @@ and includes the clipping error. The test on the uncut
 transverse field is at most $t^{-119997}$ for $sI+X$ when
 $X$ is skew and $|s|,\lVert X\rVert\le t^{-140000}$.
 
+### Fixed probes on a subfamily
+
+Let $f$ denote the retained field. Suppose a subfamily has lost at most
+$t^{594000}$ bits of cover size and $D$ has Hilbert–Schmidt norm at
+most one. If $D$ commutes up to the prescribed error with all the
+relative letters based at one member of that subfamily, then
+[`Selected.probe_cell`](PowerGap/FixedProbe.lean) proves
+
+$$
+\mathbb E_g\,\langle f(g),Dg\rangle^2\le t^{-1166}.
+$$
+
+Only the symmetric part needs the subfamily rigidity assumption.
+Its spectral median leaves low rank and a small error after a scalar
+is removed. [ScalarProbeFit](PowerGap/ScalarProbeFit.lean) controls
+the size of that scalar from the Hilbert–Schmidt bound. For the skew
+part [ProbeParts](PowerGap/ProbeParts.lean) cuts off the large singular
+values, compressing on both sides to preserve skew symmetry.
+
+[ProbeFourth](PowerGap/ProbeFourth.lean) bounds the fourth moment of
+$\lVert Dg\rVert$ by three times the fourth power of the Hilbert–Schmidt
+norm. [ProbeError](PowerGap/ProbeError.lean) uses this to control
+the cost of removing a field of small energy, even if it depends
+on $D$. [SmallProbe](PowerGap/SmallProbe.lean) then deals with the
+low rank pieces by projecting the field onto their ranges.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

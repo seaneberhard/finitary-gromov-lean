@@ -352,3 +352,10 @@ public import PowerGap.LinearProbe
 public import PowerGap.ProbeClip
 public import PowerGap.ProbeBudget
 public import PowerGap.SkewSmall
+public import PowerGap.ProbeFourth
+public import PowerGap.ProbeError
+public import PowerGap.SmallProbe
+public import PowerGap.ProbeParts
+public import PowerGap.ScalarProbeFit
+public import PowerGap.ApproximateProbe
+public import PowerGap.FixedProbe

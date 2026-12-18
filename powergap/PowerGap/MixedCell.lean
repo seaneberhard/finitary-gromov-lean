@@ -53,10 +53,10 @@ theorem mat_adRot (V : Rot F) (z : F ⊗[ℝ] F) :
 
 theorem Selected.mixed_cell (h : Selected big k u B ν x M T)
     {Q : Submodule ℝ (F ⊗[ℝ] F)} {z : F ⊗[ℝ] F}
-    (dim : finrank ℝ Q ≤ t^156000)
+    (dim : finrank ℝ Q ≤ t^158000)
     (stable : Fixed (relatives u B) (fun V => adRot V) Q.starProjection (slack big k 106))
     (m : z ∈ Q) (p : ‖z‖ = 1) :
-    ⟪mat (mixed (kept ν t x M T)) z,z⟫ ≤ invPower t 2887 := by
+    ⟪mat (mixed (kept ν t x M T)) z,z⟫ ≤ invPower t 3732 := by
   obtain ⟨x₀,hx⟩ := h.family.ne
   have fixed : Fixed u (fun i => adRot ((B x₀)⁻¹*B i)) Q.starProjection (slack big k 106) :=
     fun i hi => stable _ (mem_image.mpr ⟨(x₀,i),mem_product.mpr ⟨hx,hi⟩,rfl⟩)

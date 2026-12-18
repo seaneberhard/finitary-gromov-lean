@@ -17,8 +17,8 @@ set_option exponentiation.threshold 1200000
 variable {t i d h s : ℕ} {big : 600001 ≤ t}
 
 theorem surplus (big : 600001 ≤ t)
-    (h : 2^((t^599850)^2) ≤ s^(64*(t^300000)^2)) :
-    2^(2*t^599699) ≤ s := by
+    (h : 2^((t^599700)^2) ≤ s^(64*(t^300000)^2)) :
+    2^(2*t^599399) ≤ s := by
   have tp : 0 < t := by omega
   by_contra! fail
   have x := Nat.pow_lt_pow_left fail (by positivity : 64*(t^300000)^2 ≠ 0)
@@ -27,13 +27,13 @@ theorem surplus (big : 600001 ≤ t)
   apply le_trans _ h
   apply Nat.pow_le_pow_right (by decide)
   calc
-    _ = 128*t^599699*(t^300000)^2 := by
+    _ = 128*t^599399*(t^300000)^2 := by
       rw [← mul_assoc,mul_right_comm 2,show 2*64 = 128 by decide]
-    _ ≤ t*t^599699*(t^300000)^2 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
+    _ ≤ t*t^599399*(t^300000)^2 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
     _ = _ := by rw [← pow_mul,← pow_mul,← pow_succ',← pow_add]
 
 theorem scalar_expense (big : 600001 ≤ t) (low : h ≤ 2) (dim : d ≤ t^300000) :
-    h*t^390000 + (18+3)*(h*t^150000*d) ≤ t^599697 := by
+    h*t^390000 + (18+3)*(h*t^150000*d) ≤ t^599397 := by
   have tp : 2 ≤ t := by omega
   have first : h*t^390000 ≤ t^390001 :=
     (Nat.mul_le_mul_right _ (by omega : h ≤ t)).trans_eq (pow_succ' _ _).symm

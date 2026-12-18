@@ -44,7 +44,7 @@ theorem regroup_moves (s : Finset (Rot E))
 variable {t i h : ℕ} {big : 600001 ≤ t}
   [Finite L] [DecidableEq (Rot E)] {s : Finset L} {U : L → Rot E}
 
-theorem no_flat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^18000)
+theorem no_flat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^23620)
     (norm : ‖T‖ = 1) (flat : (finrank ℝ E : ℝ)*‖marginal T‖ ≤ 10)
     (harm : FirstHarmonic b c J K T) :
     ∃ V ∈ relatives s U,

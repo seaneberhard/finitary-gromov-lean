@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.SymLaw
 
-/-! The same reversible law works for all product tests of degree at most t^18000. -/
+/-! The same reversible law works for all product tests of degree at most t^23620. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -41,7 +41,7 @@ theorem design [Finite A] (a : Ready big i h s U J K) :
   exact ⟨Q,symLaw ν,q,rk,sym_short (relatives_inv _ _) m,len,e,reversible_sym _,u.sym⟩
 
 theorem Design.right (d : Design law Q q t i h s U J K) (v : Admissible Q J K V)
-    {I : Type} [Fintype I] (ord : Fintype.card I ≤ t^18000)
+    {I : Type} [Fintype I] (ord : Fintype.card I ≤ t^23620)
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1) :
     |law.mean (fun Y => testProd z w Y⁻¹) - law.mean (fun Y => testProd z w (V*Y⁻¹))| ≤
       (tower t 26000)⁻¹ := by
@@ -49,7 +49,7 @@ theorem Design.right (d : Design law Q q t i h s U J K) (v : Admissible Q J K V)
   exact d.moments V v ord z w n m
 
 theorem Design.left (d : Design law Q q t i h s U J K)
-    {I : Type} [Fintype I] (ord : Fintype.card I ≤ t^18000)
+    {I : Type} [Fintype I] (ord : Fintype.card I ≤ t^23620)
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1)
     (v : Admissible Q J K V) :
     |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 26000)⁻¹ :=

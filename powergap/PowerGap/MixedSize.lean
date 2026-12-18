@@ -74,15 +74,15 @@ theorem mixed_hs (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (p : 0 < r)
   simp
 
 theorem mixed_budget (big : 600001 ≤ t) {d : ℝ}
-    (lo : power t 299848 ≤ d) (hi : d ≤ power t 300000) :
-    power t 450000*(4/d)+(power t 450000)⁻¹*(3*(d*(d+2))) ≤ power t 150155 := by
+    (lo : power t 299698 ≤ d) (hi : d ≤ power t 300000) :
+    power t 450000*(4/d)+(power t 450000)⁻¹*(3*(d*(d+2))) ≤ power t 150305 := by
   have dp := (power_pos big _).trans_le lo
-  have u : power t 450000*(4/d) ≤ power t 150153 := by
+  have u : power t 450000*(4/d) ≤ power t 150303 := by
     rw [← mul_div_assoc,div_le_iff₀ dp,mul_comm _ (4:ℝ)]
     refine le_trans ?_ (mul_le_mul_of_nonneg_left lo (power_pos big _).le)
     rw [power_mul]
     exact power_gain big (by decide) (by norm_num)
-  have v : (power t 450000)⁻¹*(3*(d*(d+2))) ≤ power t 150153 := by
+  have v : (power t 450000)⁻¹*(3*(d*(d+2))) ≤ power t 150303 := by
     rw [inv_mul_le_iff₀ (power_pos big _),power_mul]
     have m : d+2 ≤ 3*power t 300000 := by linarith only [hi,power_one big 300000]
     refine (mul_le_mul_of_nonneg_left (mul_le_mul hi m (by positivity)
@@ -96,7 +96,7 @@ variable [DecidableEq (Rot F)] [Nontrivial F]
   {A : Type} [Finite A] {u : Finset A} {B : A → Rot F} {T : Submodule ℝ F}
 
 theorem Selected.mixed_size (s : Selected big k u B ν x M T) :
-    ‖mixed (kept ν t x M T)‖^2 ≤ power t 150155 :=
+    ‖mixed (kept ν t x M T)‖^2 ≤ power t 150305 :=
   (mixed_hs s.smooth.cont s.smooth.bound (power_pos big 450000) (fun z => (s.axis z).1)
     (div_nonneg (by norm_num) dR_pos.le)).trans
       (mixed_budget big (Nat.cast_le.mpr s.family.rank) (Nat.cast_le.mpr s.family.dim))

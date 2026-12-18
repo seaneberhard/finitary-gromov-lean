@@ -60,11 +60,11 @@ theorem design_fee (big : 600001 ≤ t) (dim : n ≤ t^300000) :
     _ = B^5 := (pow_succ _ _).symm
     _ ≤ _ := tower_raise big (by decide) (by omega)
 
-theorem design_precision (big : 600001 ≤ t) (dim : n ≤ t^300000) (ord : q ≤ t^18000)
+theorem design_precision (big : 600001 ≤ t) (dim : n ≤ t^300000) (ord : q ≤ t^23620)
     (i h : ℕ) :
     (n:ℝ)^q * (q*scalarTrack t i h) ≤ scalarTrack t i h * tower t 53000 := by
   have e := array_size big dim ord
-  have v : (q:ℝ) ≤ tower t 19000 :=
+  have v : (q:ℝ) ≤ tower t 23630 :=
     (Nat.cast_le.mpr ord).trans (polynomial_le_tower big (by decide) _ (by decide))
   rw [mul_comm _ (scalarTrack t i h),mul_left_comm]
   apply mul_le_mul_of_nonneg_left _ (track_positive big _ _).le

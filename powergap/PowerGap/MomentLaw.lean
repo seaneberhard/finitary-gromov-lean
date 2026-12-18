@@ -26,7 +26,7 @@ def testProd {I : Type} [Fintype I] (z w : I → E) (U : Rot E) :=
   ∏ j, ⟪U (z j),w j⟫
 
 def MomentLaw (law : Law E) (t : ℕ) (Q : Submodule ℝ E) (J K : E →L[ℝ] E) :=
-  ∀ V, Admissible Q J K V → ∀ {I : Type} [Fintype I], Fintype.card I ≤ t^18000 →
+  ∀ V, Admissible Q J K V → ∀ {I : Type} [Fintype I], Fintype.card I ≤ t^23620 →
     ∀ z w : I → E, (∀ j, ‖z j‖ ≤ 1) → (∀ j, ‖w j‖ ≤ 1) →
       |law.mean (testProd z w) - law.mean (fun U => testProd z w (V*U))| ≤ (tower t 26000)⁻¹
 

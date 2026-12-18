@@ -48,19 +48,19 @@ open ContinuousLinearMap
 variable {D X Y : F →L[ℝ] F}
 
 theorem Selected.impossible (s : Selected big k u B ν x M T) : False := by
-  let I := Fin (t^299689)
-  let : NeZero (t^299689) := ⟨(pow_pos (by omega : 0 < t) _).ne'⟩
+  let I := Fin (t^299389)
+  let : NeZero (t^299389) := ⟨(pow_pos (by omega : 0 < t) _).ne'⟩
   let b : OrthonormalBasis I ℝ (EuclideanSpace ℝ I) := EuclideanSpace.basisFun _ _
-  have nc : Fintype.card I = t^299689 := Fintype.card_fin _
-  have v : k*t^296620 < t^300000 := by
+  have nc : Fintype.card I = t^299389 := Fintype.card_fin _
+  have v : k*t^295310 < t^300000 := by
     have g := s.family.room
     have d := finrank_pos (R := ℝ) (M := F)
     omega
   obtain ⟨P,p,e⟩ := s.sample b nc
   have l := s.smooth.sample_price b s.family.dim v ((weak big).large _ v)
-    s.cut.rank nc s.lower p e
+    s.cut.rank nc (ratio_one big s.energy) s.lower p e
   exact (Nat.pow_lt_pow_right (by decide : 1 < 2)
-    (Nat.pow_lt_pow_right (by omega : 1 < t) (by decide : 599695 < 599696))).not_ge
+    (Nat.pow_lt_pow_right (by omega : 1 < t) (by decide : 599395 < 599396))).not_ge
       (s.family.size.trans l)
 
 theorem no_single (t : ℕ) : ¬ SingleObstruction t := by

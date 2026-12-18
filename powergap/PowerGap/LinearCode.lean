@@ -21,6 +21,7 @@ variable {I E α : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 open scoped Classical
 variable {n k : ℕ}
 
+
 set_option exponentiation.threshold 1200000
 variable {t d m i j : ℕ}
 
@@ -80,6 +81,7 @@ theorem SmallAngles.rectangle_price [FiniteDimensional ℝ E] (big : 600001 ≤ 
   unfold power at e
   have a : s.card ≤ 4*t^i*(finrank ℝ E+d*t^j-1).choose (d*t^j) := by exact_mod_cast e
   exact a.trans (angular_rectangle_cost big (by omega) (by omega) dim dp size)
+
 
 end Sketch
 end BGT.Gap.Power.Rotations

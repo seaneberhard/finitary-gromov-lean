@@ -72,7 +72,7 @@ theorem uniform_zero (v : Admissible Q J K V) :
 theorem uniform_step [Finite A] (a : Ready big i h s U J K)
     (captures : Captures (relatives s U) id (t^150000)
       (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
-    (v : Admissible Q J K V) (qmax : q+1 ≤ t^18000)
+    (v : Admissible Q J K V) (qmax : q+1 ≤ t^23620)
     (prev : UniformMove b s U V t i h q) : UniformMove b s U V t i h (q+1) := by
   intro I F _ _ _ _ _ c ord X n ε ep cost fix
   have pay : (tower t 27006)^q*(tower t 27006*ε) ≤ scalarTrack t i h*tower t 54900 := by
@@ -81,7 +81,7 @@ theorem uniform_step [Finite A] (a : Ready big i h s U J K)
   have lim := (le_mul_of_one_le_left zp (one_le_pow₀ (tower_one t 27006))).trans pay
   have size := ord.trans qmax
   apply (telescope_slots b c Q v.fix X).trans
-  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 19000 :=
+  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 23630 :=
     (le_mul_of_one_le_left (by positivity) (by norm_num)).trans (unit_count big size J K)
   apply le_trans _ (moment_spend big size k q)
   rw [← nsmul_eq_mul,← card_univ,← sum_const]
@@ -105,7 +105,7 @@ theorem uniform_step [Finite A] (a : Ready big i h s U J K)
 theorem uniform_move [Finite A] (a : Ready big i h s U J K)
     (captures : Captures (relatives s U) id (t^150000)
       (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
-    (v : Admissible Q J K V) (qmax : q ≤ t^18000) :
+    (v : Admissible Q J K V) (qmax : q ≤ t^23620) :
     UniformMove b s U V t i h q := by
   induction q with
   | zero => exact uniform_zero b v
@@ -116,7 +116,7 @@ theorem partial_invariance [Finite A] (a : Ready big i h s U J K)
       (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
     {I F : Type} [Fintype I] [DecidableEq I]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ t^18000)
+    (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ t^23620)
     (X : F) (n : ‖X‖ ≤ 1)
     (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ scalarTrack t i h*tower t 54000)
     (v : Admissible Q J K V) :

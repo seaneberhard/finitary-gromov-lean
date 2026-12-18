@@ -430,6 +430,8 @@ import all PowerGap.PowerCode
 import all PowerGap.DensityBudget
 import all PowerGap.LinearCode
 import all PowerGap.ProbeTail
+import all PowerGap.WeightedQuadratic
+import all PowerGap.EnergyVariance
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1616,6 +1618,24 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.probe_tail_estimate
 #check BGT.Gap.Power.Rotations.Sketch.probe_tight
 #print axioms BGT.Gap.Power.Rotations.Sketch.probe_tight
+#check BGT.Gap.Power.Rotations.Sketch.weighted_barrier
+#print axioms BGT.Gap.Power.Rotations.Sketch.weighted_barrier
+#check BGT.Gap.Power.Rotations.Sketch.weighted_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.weighted_test
+#check BGT.Gap.Power.Rotations.Sketch.weighted_criterion
+#print axioms BGT.Gap.Power.Rotations.Sketch.weighted_criterion
+#check BGT.Gap.Power.Rotations.Sketch.ratio_one
+#print axioms BGT.Gap.Power.Rotations.Sketch.ratio_one
+#check BGT.Gap.Power.Rotations.Sketch.ratio_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.ratio_energy
+#check BGT.Gap.Power.Rotations.Sketch.ratio_margin
+#print axioms BGT.Gap.Power.Rotations.Sketch.ratio_margin
+#check BGT.Gap.Power.Rotations.Sketch.scaled_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.scaled_variance
+#check BGT.Gap.Power.Rotations.Sketch.ratio_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.ratio_rank
+#check BGT.Gap.Power.Rotations.Sketch.ratio_perturbation
+#print axioms BGT.Gap.Power.Rotations.Sketch.ratio_perturbation
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1640,5 +1660,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 592 then throwError "Only {checked} theorems were audited"
+  if checked < 601 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

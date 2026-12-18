@@ -85,18 +85,18 @@ theorem loss_total (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) :
   rfl
 
 theorem Selected.large (s : Selected big k u B ν x M T)
-    (length : 1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 645) :
-    invPower t 644 < meanSq (kept ν t x M T) := by
+    (length : 1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 1245) :
+    invPower t 1244 < meanSq (kept ν t x M T) := by
   have l := s.loss
   rw [loss_total (field_fit ν (temp_pos big) s.unit.le M).1
     (fun g => response_le ν _ _ _ s.unit.le)] at l
   have a := meanSq_split T (transverse_cont ν (temp_pos big) s.unit.le M)
     (transverse_le ν (temp t) s.unit.le M)
-  change invPower t 643 < 1-meanSq _ + meanSq (transverse ν (temp t) x M) at l
+  change invPower t 1243 < 1-meanSq _ + meanSq (transverse ν (temp t) x M) at l
   unfold kept
-  linarith only [a,l,length,s.removed,invPower_mono big (by decide : 644 ≤ 2900),
-    invPower_mono big (by decide : 644 ≤ 645),
-    invPower_gain big (by decide : 643 < 644) (by norm_num : (3:ℝ) ≤ 600001)]
+  linarith only [a,l,length,s.removed,invPower_mono big (by decide : 1244 ≤ 3750),
+    invPower_mono big (by decide : 1244 ≤ 1245),
+    invPower_gain big (by decide : 1243 < 1244) (by norm_num : (3:ℝ) ≤ 600001)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

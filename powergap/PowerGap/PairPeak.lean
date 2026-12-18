@@ -32,8 +32,8 @@ theorem Ready.pair_bound (a : Ready big i h s B J K) (c : Covariance D)
   rw [← m] at e
   have tp : 1 ≤ t := by omega
   by_contra! high
-  have k : 1 ≤ (↑(t^66000:ℕ):ℝ)*threshold t :=
-    (mul_inv_cancel₀ (by positivity : (↑(t^66000:ℕ):ℝ) ≠ 0)).ge
+  have k : 1 ≤ (↑(t^74000:ℕ):ℝ)*threshold t :=
+    (mul_inv_cancel₀ (by positivity : (↑(t^74000:ℕ):ℝ) ≠ 0)).ge
   obtain ⟨P,dim,f,y,hy,n,large⟩ := c.peak (threshold_pos big) (inv_pos.mpr (tower_pos t 3))
     k fixed (by linarith only [e,high])
   have pr := pair_stability big a.dim i h

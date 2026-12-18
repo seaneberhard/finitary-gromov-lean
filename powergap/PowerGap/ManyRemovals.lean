@@ -35,9 +35,9 @@ theorem first_scalar (M : E →L[ℝ] E) (a : ℝ) (T : E ⊗[ℝ] F) :
   ext x
   simp only [first_apply,map_smul,smul_apply]
 
-theorem repeat_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^18000)
+theorem repeat_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^23620)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : Spread L (power t 19000))
+    (spread : Spread L (power t 23630))
     (captures : Captures (relatives s U) _root_.id (t^150000)
       (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
@@ -102,9 +102,9 @@ theorem removal_rem (t : ℕ) : (2/3:ℝ)^(2*t^27000) ≤ (tower t 27000)⁻¹ :
   rw [pow_mul,← inv_pow]
   exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
 
-theorem approximation (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^18000)
+theorem approximation (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^23620)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : Spread L (power t 19000))
+    (spread : Spread L (power t 23630))
     (captures : Captures (relatives s U) _root_.id (t^150000)
       (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)

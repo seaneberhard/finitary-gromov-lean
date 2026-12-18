@@ -43,7 +43,7 @@ variable [DecidableEq (Rot E)] {q : ℕ}
 theorem starting_letter (p : Ready big i h a R J K) :
     ∃ V ∈ relatives a R, StartingBias t J V := by
   let := Ready.nontrivial p
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^599699)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^599399)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   have dp : 0 < finrank ℝ E := finrank_pos
   have d : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^300000 := by
@@ -52,7 +52,7 @@ theorem starting_letter (p : Ready big i h a R J K) :
   obtain ⟨b,sub,j,hj,c,g⟩ := angle_cluster big p.dim dp d (s := a) (f := fun x => frame (op (R x)))
     (fun x _ => frame_unit (R x)) ne (fun x => op (R x)) ((weak big).ρ 0)
   by_contra! bad
-  have v (x : I) (hx : x ∈ b) : 1 - bias J ((R j)⁻¹*R x) ≤ invPower t 160 := by
+  have v (x : I) (hx : x ∈ b) : 1 - bias J ((R j)⁻¹*R x) ≤ invPower t 310 := by
     have m : (R j)⁻¹*R x ∈ relatives a R :=
       mem_image.mpr ⟨(j,x),mem_product.mpr ⟨hj,sub hx⟩,rfl⟩
     have e := g x hx
@@ -64,7 +64,7 @@ theorem starting_letter (p : Ready big i h a R J K) :
   exact (Nat.pow_lt_pow_right (by decide : 1 < 2) (scalar_price_loss big dp)).not_ge low
 
 theorem Design.biased (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    ∃ W ∈ (relatives a R)^(t^64001*(q+1)), BiasedWord t (t^17000) J W := by
+    ∃ W ∈ (relatives a R)^(t^124001*(q+1)), BiasedWord t (t^23600) J W := by
   obtain ⟨V,v,b⟩ := starting_letter p
   exact d.word p v b
 

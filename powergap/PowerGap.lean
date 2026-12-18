@@ -428,3 +428,5 @@ public import PowerGap.PowerCode
 public import PowerGap.DensityBudget
 public import PowerGap.LinearCode
 public import PowerGap.ProbeTail
+public import PowerGap.WeightedQuadratic
+public import PowerGap.EnergyVariance

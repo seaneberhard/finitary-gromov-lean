@@ -21,27 +21,27 @@ variable {t i : ℕ} {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProduc
 
 structure Strong (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^299849 ≤ finrank ℝ E
+  rank : t^299699 ≤ finrank ℝ E
   room : finrank ℝ E + i*t^150000 ≤ t^300000
-  size : 2^(t^599699) ≤ price s U ((strong big).ρ i)
-  bits : 2^(2*(finrank ℝ E*t^299849)) ≤ price s U ((strong big).ρ i)
+  size : 2^(t^599399) ≤ price s U ((strong big).ρ i)
+  bits : 2^(2*(finrank ℝ E*t^299699)) ≤ price s U ((strong big).ρ i)
   stop : ¬ Splits (strong big) i s U
 
 structure Weak (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^299848 ≤ finrank ℝ E
-  room : finrank ℝ E + i*t^296620 ≤ t^300000
-  size : 2^(t^599697) ≤ price s U ((weak big).ρ i)
+  rank : t^299698 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^295310 ≤ t^300000
+  size : 2^(t^599397) ≤ price s U ((weak big).ρ i)
   stop : ¬ Splits (weak big) i s U
 
 theorem select_weak (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (p : 0 < finrank ℝ E)
-    (many : 2^(finrank ℝ E*t^299849) ≤ price s U ((weak big).ρ 0)) :
+    (many : 2^(finrank ℝ E*t^299699) ≤ price s U ((weak big).ρ 0)) :
     ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   obtain ⟨j,F,f₁,f₂,f₃,u,V,L,R,sub,_,room,tracks,_,rank,mass,stop⟩ :=
-    selection_from_rank (weak big) dim p (Dense.from_rank dim (pow_add t 300000 299849).le many)
+    selection_from_rank (weak big) dim p (Dense.from_rank dim (pow_add t 300000 299699).le many)
   exact ⟨j,F,f₁,f₂,f₃,u,V,L,R,sub,tracks,large_space big rank (by decide),
     room,massive big mass (by decide),stop⟩
 
@@ -50,7 +50,7 @@ theorem Strong.weak_block {big : 600001 ≤ t} (a : Strong big i s U) :
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   have tp : 0 < t := by omega
-  have p := (by positivity : 0 < t^299849).trans_le a.rank
+  have p := (by positivity : 0 < t^299699).trans_le a.rank
   have room := a.room
   exact select_weak big (by omega) p ((Nat.pow_le_pow_right (by decide : 0 < 2)
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))).trans

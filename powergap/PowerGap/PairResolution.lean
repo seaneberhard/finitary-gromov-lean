@@ -29,24 +29,24 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 omit [DecidableEq I] [DecidableEq (Rot E)] in
-theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^18000)
+theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^23620)
     (J K : E →L[ℝ] E) :
-    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 19000 := by
+    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 23630 := by
   rw [Fintype.card_prod,Nat.cast_mul]
   have u : (Fintype.card (UnitIndex J K):ℝ) ≤ 4 := by
     simpa only [UnitIndex,Fintype.card_fin] using
       (show (finrank ℝ (pairSpace J K):ℝ) ≤ 4 by exact_mod_cast pair_dim J K)
-  have q : (Fintype.card I:ℝ) ≤ power t 18000 := Nat.cast_le.mpr ord
-  refine le_trans ?_ (power_gain big (by decide : 18000 < 19000) (by norm_num : (8:ℝ) ≤ 600001))
+  have q : (Fintype.card I:ℝ) ≤ power t 23620 := Nat.cast_le.mpr ord
+  refine le_trans ?_ (power_gain big (by decide : 23620 < 23630) (by norm_num : (8:ℝ) ≤ 600001))
   linarith only [q,mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (Fintype.card I))]
 
-theorem unit_room {n : ℕ} (dim : t^299848 ≤ n) (big : 600001 ≤ t) :
-    power t 19000 ≤ √(n:ℝ) := by
+theorem unit_room {n : ℕ} (dim : t^299698 ≤ n) (big : 600001 ≤ t) :
+    power t 23630 ≤ √(n:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [sq,power_mul]
-  exact (power_mono big (by decide : 19000+19000 ≤ 299848)).trans (Nat.cast_le.mpr dim)
+  exact (power_mono big (by decide : 23630+23630 ≤ 299698)).trans (Nat.cast_le.mpr dim)
 
-theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^18000)
+theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^23620)
     (captures : Captures (relatives s U) _root_.id (t^150000)
       (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
@@ -58,7 +58,7 @@ theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^
   have n := unit_count big ord J K
   have small := n.trans (unit_room a.rank big)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^299848).trans_le a.rank
+  have pos := (by positivity : 0 < t^299698).trans_le a.rank
   have sp := assembly_spread b c a.units pos small n
   obtain ⟨H,⟨X,rfl⟩,bound,move,error⟩ := approximation b c a ord
     (inserts_stable b c a.left a.right) (fun _ => inserts_orth b c) sp captures norm fix p cost

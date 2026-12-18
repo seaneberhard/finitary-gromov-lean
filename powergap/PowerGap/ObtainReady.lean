@@ -25,7 +25,7 @@ theorem track_base (big : 600001 ≤ t) (i h : ℕ) :
   le_mul_of_one_le_right (stage_δ big i).le (one_le_pow₀ (one_le_pow₀ (tower_one _ _)))
 
 omit [FiniteDimensional ℝ E] in
-theorem Retained.mass {m : ℕ} (e : t^599697 ≤ m) {dim : finrank ℝ F ≤ t^300000} {hi : i*t^150000 < t^300000}
+theorem Retained.mass {m : ℕ} (e : t^599397 ≤ m) {dim : finrank ℝ F ≤ t^300000} {hi : i*t^150000 < t^300000}
     (a : Retained s A (t^390000) ((strong big).ρ i) (scalarStages big dim hi) h u B L R)
     (many : 2^(2*m) ≤ price s A ((strong big).ρ i)) :
     2^m ≤ price u B ((weak big).ρ 0) := by
@@ -49,11 +49,11 @@ theorem Retained.mass {m : ℕ} (e : t^599697 ≤ m) {dim : finrank ℝ F ≤ t^
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem Retained.rank_after {dim : finrank ℝ F ≤ t^300000} {hi : i*t^150000 < t^300000}
     (a : Retained s A (t^390000) ((strong big).ρ i) (scalarStages big dim hi) h u B L R)
-    (large : t^299849 ≤ finrank ℝ F) : t^299848 ≤ finrank ℝ E := by
+    (large : t^299699 ≤ finrank ℝ F) : t^299698 ≤ finrank ℝ E := by
   have p : 0 < t := by omega
   have b : h*t^150000 ≤ t^150001 :=
     (Nat.mul_le_mul_right _ (a.stage.trans (by omega : 2 ≤ t))).trans_eq (pow_succ' _ _).symm
-  have c := power_add (k := 299849) (a := 299848) (b := 150001) (by omega : 2 ≤ t)
+  have c := power_add (k := 299699) (a := 299698) (b := 150001) (by omega : 2 ≤ t)
     (by decide) (by decide)
   have e := a.rank
   omega
@@ -73,11 +73,11 @@ theorem Bounded.pass [DecidableEq (Rot E)] (cap : Bounded big i s A)
   linarith only [mul_le_mul_of_nonneg_left d (Nat.cast_nonneg q : 0 ≤ (q:ℝ))]
 
 theorem Strong.ready (a : Strong big i s A)
-    (many : 2^(2*t^599699) ≤ price s A ((strong big).ρ i)) (cap : Bounded big i s A) :
+    (many : 2^(2*t^599399) ≤ price s A ((strong big).ρ i)) (cap : Bounded big i s A) :
     ReadyBlock t := by
   classical
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^299849).trans_le a.rank
+  have pos := (by positivity : 0 < t^299699).trans_le a.rank
   have dim := (Nat.le_add_right _ _).trans a.room
   have hi : i*t^150000 < t^300000 := by have e := a.room; omega
   have ns : NoSplitAfter s A (t^150000) (3*t^390000) ((strong big).ρ i) ((strong big).τ i) :=
@@ -85,14 +85,14 @@ theorem Strong.ready (a : Strong big i s A)
       (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (stage_price big))))
   obtain ⟨h,E,e₁,e₂,e₃,u,B,L,R,J,K,b⟩ := scalar_block ns (stage_rank big a.rank)
     (scalarStages big dim hi)
-  have size := b.mass (Nat.pow_le_pow_right tp (by decide : 599697 ≤ 599699)) many
-  have cost : t^599697 ≤ finrank ℝ E * t^299849 := by
-    rw [show (599697:ℕ) = 299848+299849 by decide,pow_add]
+  have size := b.mass (Nat.pow_le_pow_right tp (by decide : 599397 ≤ 599399)) many
+  have cost : t^599397 ≤ finrank ℝ E * t^299699 := by
+    rw [show (599397:ℕ) = 299698+299699 by decide,pow_add]
     exact Nat.mul_le_mul_right _ (b.rank_after a.rank)
   have inc := LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective
   have bits := b.mass cost ((Nat.pow_le_pow_right (by decide : 0 < 2)
     (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right _ inc))).trans a.bits)
-  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^599699)).trans_le
+  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^599399)).trans_le
     (size.trans (cost_le_card _ _ _)))
   have d := (LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective).trans dim
   exact ⟨big,I,E,_,e₁,e₂,e₃,_,i,h,u,B,J,K,hi,b.stage,d,b.rank_after a.rank,size,bits,b.units,b.left,

@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{299850}=2+\frac{1}{1999}.
+\alpha_{\ast}=1+\frac{300000}{299700}=2+\frac{1}{999}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -29,7 +29,7 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=299850$, and $H=285000$.
+Put $q=10000$, $D=300000$, $E=299700$, and $H=285000$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 Set
@@ -71,11 +71,11 @@ The proof has four main steps.
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-79}$. Its cost is
-   at most $d t^{299846}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-154}$. Its cost is
+   at most $d t^{299696}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{299849}$ bits after adjustment.
+   at least $d t^{299699}$ bits after adjustment.
    [Tensor sampling](PowerGap/FlatHarmonic.lean) and
    [moment comparison](PowerGap/DesignBlock.lean) yield a word with
    positive trace and [few approximate commutants](PowerGap/CountingBlock.lean).
@@ -84,13 +84,14 @@ The proof has four main steps.
    [OneInput](PowerGap/OneInput.lean) extracts a single transverse
    Gaussian field if this statement fails.
 4. [SignedVariance](PowerGap/SignedVariance.lean) permits sampling the
-   field on a low-dimensional subspace. A
-   [Gaussian tail estimate](PowerGap/ProbeTail.lean) controls
-   the error of removing exceptional directions.
+   field on a low-dimensional subspace. The
+   [quadratic estimate](PowerGap/WeightedQuadratic.lean) and
+   [variance bound](PowerGap/EnergyVariance.lean) keep the factor
+   coming from its energy. This improves the sample size.
    [SamplePrice](PowerGap/SamplePrice.lean) then bounds the cost of
    recording enough columns to reconstruct each rotation to fixed
-   accuracy. This costs at most $t^{599695}$ bits. Selection requires
-   at least $t^{599696}$ bits for the same covering number.
+   accuracy. This costs at most $t^{599395}$ bits. Selection requires
+   at least $t^{599396}$ bits for the same covering number.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

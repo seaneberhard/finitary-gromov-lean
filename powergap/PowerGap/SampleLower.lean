@@ -22,7 +22,7 @@ variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   {ε : ℝ} {f : F → F} {V U : Rot F} {x y z g : F}
 
 theorem sample_rank_budget (big : 600001 ≤ t) :
-    invPower t 301607 ≤ power t 299688*(invPower t 300646)^2 := by
+    invPower t 303112 ≤ power t 299388*(invPower t 301246)^2 := by
   rw [invPower_pow,invPower,invPower,← one_div,← div_eq_mul_inv,
     div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul,power_mul]
   exact power_mono big (by decide)
@@ -39,15 +39,16 @@ theorem small_perturbation (b : ‖mat (N-M)*Qᗮ.starProjection‖ ≤ ε) (v :
   unfold dyad
   linarith only [(abs_le.mp a).1]
 
-theorem sample_lower (big : 600001 ≤ t) (h : ‖N-M‖^2 ≤ invPower t 301607)
-    (l : ∀ z ∈ Tᗮ, invPower t 300645*‖z‖^2 ≤ ⟪M,dyad z⟫) :
-    ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ t^299688 ∧
-      ∀ z ∈ Tᗮ, z ∈ Qᗮ → invPower t 300646*‖z‖^2 ≤ ⟪N,dyad z⟫ := by
-  obtain ⟨Q,d,b⟩ := small_singular (X := mat (N-M)) (k := t^299688)
-    (invPower_pos big 300646) (by rw [← vec_square,vec_mat]; exact h.trans (sample_rank_budget big))
-  refine ⟨Q,d,fun z v w => ?_⟩
-  have g := invPower_gain big (by decide : 300645 < 300646) (by norm_num : (2:ℝ) ≤ 600001)
-  linarith only [(l z v).trans (small_perturbation b w),mul_le_mul_of_nonneg_right g (sq_nonneg ‖z‖)]
+theorem sample_lower (big : 600001 ≤ t) {y : ℝ} (hy : 1 ≤ y)
+    (h : ‖N-M‖^2 ≤ y^2*invPower t 303112)
+    (l : ∀ z ∈ Tᗮ, y*invPower t 301245*‖z‖^2 ≤ ⟪M,dyad z⟫) :
+    ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ t^299388 ∧
+      ∀ z ∈ Tᗮ, z ∈ Qᗮ → invPower t 301246*‖z‖^2 ≤ ⟪N,dyad z⟫ := by
+  obtain ⟨Q,d,b⟩ := small_singular (X := mat (N-M)) (k := t^299388)
+    (mul_pos (zero_lt_one.trans_le hy) (invPower_pos big 301246))
+    (by rw [← vec_square,vec_mat]; exact h.trans (ratio_rank big y))
+  exact ⟨Q,d,fun z v w => ratio_perturbation big hy (sq_nonneg _)
+    ((l z v).trans (small_perturbation b w))⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations

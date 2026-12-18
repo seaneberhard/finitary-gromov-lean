@@ -36,7 +36,7 @@ theorem scale_floor (big : 600001 ≤ t) (i : ℕ) :
   apply div_le_div₀ (by positivity) _ (by positivity) e
   linarith only [show 1 ≤ z^i from one_le_pow₀ p]
 
-theorem record_cost (big : 600001 ≤ t) (dim : m ≤ t^66000) :
+theorem record_cost (big : 600001 ≤ t) (dim : m ≤ t^74000) :
     (t^220000+3)*m^2 ≤ t^390000 := by
   have tp : 0 < t := by omega
   have a : t^220000+3 ≤ t^220001 :=
@@ -68,7 +68,7 @@ theorem Ready.matrix_space (a : Ready big i h s B J K)
     (small : ‖T‖ ≤ 1) (action : ∀ U v, T (R U v) = act U (T v))
     (fixed : ∀ U ∈ relatives s B, commError P.starProjection (R U) ≤
       scalarTrack t i h*tower t 55500)
-    (dim : finrank ℝ P ≤ t^66000)
+    (dim : finrank ℝ P ≤ t^74000)
     (v : P) (norm : ‖v‖ ≤ 1) : Fits (T v) J K (t^150000) (tower t 4)⁻¹ :=
   a.cells.matrix_space R T small action
     (fun b hb x hx => fixed _ (mem_image.mpr ⟨(b,x),mem_product.mpr ⟨hb,hx⟩,rfl⟩))

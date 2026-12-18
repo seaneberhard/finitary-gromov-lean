@@ -47,23 +47,26 @@ variable [Nontrivial F]
 variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
   {D : Type} [Fintype D] [Nonempty D] [DecidableEq D] (b : OrthonormalBasis D ℝ X)
 
-theorem Selected.sample (s : Selected big k u B ν x M T) (nc : Fintype.card D = t^299689) :
+theorem Selected.sample (s : Selected big k u B ν x M T) (nc : Fintype.card D = t^299389) :
     ∃ P : F ⊗[ℝ] X, ‖P‖ ≤ power t 300000 ∧
       ‖signedSample b (outerField (kept ν t x M T)) P-moment (kept ν t x M T)‖^2
-        ≤ invPower t 301607 := by
+        ≤ energyRatio t (meanSq (kept ν t x M T))^2*invPower t 303112 := by
   let := borel (F ⊗[ℝ] X)
   let : BorelSpace (F ⊗[ℝ] X) := ⟨rfl⟩
   let e := stdOrthonormalBasis ℝ F
   have v := signed_variance e b (outer_cont s.smooth.cont) (outer_bound s.smooth.bound)
   rw [nc] at v
-  have h := v.trans (variance_budget big (s.degree_two e))
-  have l : (∫ P : F ⊗[ℝ] X, ‖P‖^2 ∂stdGaussian (F ⊗[ℝ] X)) ≤ power t 599689 := by
+  have h := v.trans (scaled_variance big s.energy (s.degree_two e))
+  have l : (∫ P : F ⊗[ℝ] X, ‖P‖^2 ∂stdGaussian (F ⊗[ℝ] X)) ≤ power t 599389 := by
     rw [gaussNormSq,dR,finrank_tensorProduct,finrank_eq_card_basis b.toBasis,nc]
-    exact Nat.cast_le.mpr ((Nat.mul_le_mul_right _ s.family.dim).trans (pow_add t 300000 299689).ge)
-  obtain ⟨P,m,n⟩ := joint_choice (invPower_pos big 301608) (power_pos big 599689)
+    exact Nat.cast_le.mpr ((Nat.mul_le_mul_right _ s.family.dim).trans (pow_add t 300000 299389).ge)
+  have up := zero_lt_one.trans_le (ratio_one big s.energy)
+  obtain ⟨P,m,n⟩ := joint_choice (mul_pos (sq_pos_of_pos up) (invPower_pos big 303113)) (power_pos big 599389)
     (sample_error_int b (outer_cont s.smooth.cont) (outer_bound s.smooth.bound)) (gaussPow 2)
     (fun _ => sq_nonneg _) (fun _ => sq_nonneg _) h l
-  exact ⟨P,matrix_size_budget big n,m.trans (invPower_gain big (by decide) (by norm_num))⟩
+  exact ⟨P,matrix_size_budget big n,m.trans (by
+    rw [mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (invPower_gain big (by decide) (by norm_num)) (sq_nonneg _))⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations

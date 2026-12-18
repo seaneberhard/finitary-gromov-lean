@@ -35,7 +35,7 @@ theorem trace_cost (big : 600001 ≤ t) (dim : d ≤ t^300000) (rank : r < 2*t^1
     power_gain big (by decide : 150000 < 151000) (by norm_num : (1602:ℝ) ≤ 600001)]
 
 theorem sample_scale (big : 600001 ≤ t) (dim : d ≤ t^300000) :
-    (d:ℝ)^2 * (power t 305999)⁻¹ ≤ power t 294001 := by
+    (d:ℝ)^2 * (power t 301029)⁻¹ ≤ power t 298971 := by
   rw [← div_eq_mul_inv,div_le_iff₀ (power_pos big _),power_mul]
   have p := Nat.pow_le_pow_left dim 2
   rw [← pow_mul] at p
@@ -43,9 +43,9 @@ theorem sample_scale (big : 600001 ≤ t) (dim : d ≤ t^300000) :
   exact_mod_cast p
 
 theorem combined_scale (big : 600001 ≤ t) :
-    2*power t 151000 + 2*power t 294001 ≤ power t 295000 := by
-  linarith only [power_mono big (by decide : 151000 ≤ 294001),
-    power_gain big (by decide : 294001 < 295000) (by norm_num : (4:ℝ) ≤ 600001)]
+    2*power t 151000 + 2*power t 298971 ≤ power t 299000 := by
+  linarith only [power_mono big (by decide : 151000 ≤ 298971),
+    power_gain big (by decide : 298971 < 299000) (by norm_num : (4:ℝ) ≤ 600001)]
 
 open ContinuousLinearMap TensorProduct
 variable {X L E : Type} [Finite L] [Fintype X] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -67,14 +67,14 @@ theorem defect_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
 theorem sampled_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
     (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 54900))
-    (near : ‖Y-raw v‖^2 ≤ (power t 305999)⁻¹) :
-    ‖vec (defect Y)‖^2 ≤ power t 295000 := by
+    (near : ‖Y-raw v‖^2 ≤ (power t 301029)⁻¹) :
+    ‖vec (defect Y)‖^2 ≤ power t 299000 := by
   let d : ℝ := finrank ℝ E
   have dp : 0 ≤ d := Nat.cast_nonneg _
   have e : vec (defect Y) = vec (defect (raw v)) + d • (raw v-Y) := by
     simp only [defect,vec_sub,vec_smul,vec_mat,d,smul_sub]
     abel
-  have b : ‖d • (raw v-Y)‖^2 ≤ power t 294001 := by
+  have b : ‖d • (raw v-Y)‖^2 ≤ power t 298971 := by
     rw [norm_smul,Real.norm_of_nonneg dp,mul_pow,norm_sub_rev]
     exact (mul_le_mul_of_nonneg_left near (sq_nonneg _)).trans (sample_scale big a.dim)
   rw [e]

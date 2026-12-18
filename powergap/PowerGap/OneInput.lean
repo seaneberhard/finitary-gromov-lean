@@ -49,9 +49,9 @@ structure Selected (big : 600001 ≤ t) (k : ℕ) (u : Finset A) (B : A → Rot 
   law : WeakLaw big k (relatives u B) ν
   unit : ‖x‖ = 1
   cut : MedianCut big k (relatives u B) (transverse ν (temp t) x M) T
-  removed : meanSq (projected T (transverse ν (temp t) x M)) ≤ invPower t 2900
+  removed : meanSq (projected T (transverse ν (temp t) x M)) ≤ invPower t 3750
   smooth : SmoothField big k (relatives u B) (kept ν t x M T)
-  loss : invPower t 643 < ∫ g, lossAt g (fieldAt ν (temp t) x M g) ∂stdGaussian F
+  loss : invPower t 1243 < ∫ g, lossAt g (fieldAt ν (temp t) x M g) ∂stdGaussian F
 
 theorem WeakFamily.select [Nontrivial F] (a : WeakFamily big k u B)
     (law : WeakLaw big k (relatives u B) ν) (bad : ¬ FitsBasis t ν) :

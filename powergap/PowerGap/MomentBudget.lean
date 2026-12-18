@@ -27,8 +27,8 @@ theorem tensor_min (t q : ℕ) : (tower t 27000)⁻¹ ≤ tensorLoss t q :=
 theorem tensor_pos (t q : ℕ) : 0 < tensorLoss t q :=
   (inv_pos.mpr (tower_pos _ _)).trans_le (tensor_min _ _)
 
-theorem moment_spend (big : 600001 ≤ t) (dim : n ≤ t^18000)
-    (parts : (m:ℝ) ≤ power t 19000) (q : ℕ) :
+theorem moment_spend (big : 600001 ≤ t) (dim : n ≤ t^23620)
+    (parts : (m:ℝ) ≤ power t 23630) (q : ℕ) :
     n*(2*(4*(tower t 27000)⁻¹) + m*(6*tensorLoss t q)) ≤ tensorLoss t (q+1) := by
   have b : 1 ≤ tower t 4 := tower_one _ _
   have w : 14 ≤ tower t 4 := (by norm_num : (14:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
@@ -56,7 +56,7 @@ theorem tensor_power (big : 600001 ≤ t) {a b c : ℕ}
   rw [← pow_mul,← pow_add]
   exact pow_le_pow_right₀ (by norm_num) (Nat.pow_le_pow_right (by omega) le)
 
-theorem moment_exact (big : 600001 ≤ t) (dim : q ≤ t^18000) :
+theorem moment_exact (big : 600001 ≤ t) (dim : q ≤ t^23620) :
     tensorLoss t q ≤ (tower t 26000)⁻¹ := by
   have f := tensor_power (a := 5) (c := 26000) big dim (by decide)
   rw [tensorLoss,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),
@@ -64,7 +64,7 @@ theorem moment_exact (big : 600001 ≤ t) (dim : q ≤ t^18000) :
   exact (mul_le_mul_of_nonneg_right f (tower_pos _ _).le).trans
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
-theorem moment_ready (big : 600001 ≤ t) (dim : q ≤ t^18000)
+theorem moment_ready (big : 600001 ≤ t) (dim : q ≤ t^23620)
     (p : 0 ≤ ε) (use : ε ≤ scalarTrack t i h*tower t 54000) :
     (tower t 27006)^q*ε ≤ scalarTrack t i h*tower t 54900 := by
   have k := tensor_power (a := 27006) (c := 54000) big dim (by decide)

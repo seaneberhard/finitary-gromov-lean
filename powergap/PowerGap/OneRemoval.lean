@@ -53,9 +53,9 @@ theorem removal_limit (big : 600001 ≤ t) (st : h ≤ 2) (i : ℕ) :
   have k : tower t 54900 ≤ B := tower_mono big (by decide)
   linarith only [k,one_le_pow₀ p (n := 6),le_self_pow₀ p (by decide : 6 ≠ 0)]
 
-theorem one_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^18000)
+theorem one_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^23620)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : Spread L (power t 19000))
+    (spread : Spread L (power t 23630))
     (captures : Captures (relatives s U) _root_.id (t^150000)
       (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
@@ -73,7 +73,7 @@ theorem one_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^1800
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^299848).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^299698).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z

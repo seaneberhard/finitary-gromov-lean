@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.ProjectedField
+public import PowerGap.CappedCut
 
 /-! Every remaining obstruction can be witnessed by one unit input. The radius budget, mixing assertions and cardinality constraints have already been accounted for. -/
 
@@ -41,17 +41,17 @@ open Submodule
 variable {A : Type} [Finite A] {u s₀ : Finset A} {B : A → Rot F} {Q T : Submodule ℝ F}
 
 def kept (ν : Law F) (t : ℕ) (x : F) (M : F ⊗[ℝ] F) (T : Submodule ℝ F) :=
-  projected Tᗮ (transverse ν (temp t) x M)
+  projected Tᗮ (boosted t (transverse ν (temp t) x M))
 
 structure Selected (big : 600001 ≤ t) (k : ℕ) (u : Finset A) (B : A → Rot F)
     (ν : Law F) (x : F) (M : F ⊗[ℝ] F) (T : Submodule ℝ F) : Prop where
   family : WeakFamily big k u B
   law : WeakLaw big k (relatives u B) ν
   unit : ‖x‖ = 1
-  cut : MedianCut big k (relatives u B) (transverse ν (temp t) x M) T
-  removed : meanSq (projected T (transverse ν (temp t) x M)) ≤ invPower t 3750
+  cut : MedianCut big k (relatives u B) (boosted t (transverse ν (temp t) x M)) T
+  removed : meanSq (projected T (transverse ν (temp t) x M)) ≤ invPower t 2500
   smooth : SmoothField big k (relatives u B) (kept ν t x M T)
-  loss : invPower t 1243 < ∫ g, lossAt g (fieldAt ν (temp t) x M g) ∂stdGaussian F
+  loss : invPower t 2 < ∫ g, cappedLoss t g (fieldAt ν (temp t) x M g) ∂stdGaussian F
 
 theorem WeakFamily.select [Nontrivial F] (a : WeakFamily big k u B)
     (law : WeakLaw big k (relatives u B) ν) (bad : ¬ FitsBasis t ν) :
@@ -59,14 +59,14 @@ theorem WeakFamily.select [Nontrivial F] (a : WeakFamily big k u B)
   let e := stdOrthonormalBasis ℝ F
   let : NeZero (finrank ℝ F) := ⟨(finrank_pos (R := ℝ) (M := F)).ne'⟩
   obtain ⟨M,fix⟩ := penalty_exists e ν (temp_pos big)
-  obtain ⟨s,z,y⟩ := a.good_inputs law fix
+  obtain ⟨s,z,y⟩ := a.boost_inputs law fix
   rw [Fintype.card_fin] at z
   by_contra no
   refine bad ⟨e,s,z,fun i hi => ?_⟩
   have p := e.orthonormal.norm_eq_one i
   obtain ⟨T,h,m⟩ := y i hi
   refine ⟨_,field_fit ν (temp_pos big) p.le M,le_of_not_gt fun l => ?_⟩
-  exact no ⟨_,_,_,a,law,p,h,m,h.smooth law p.le fix,l⟩
+  exact no ⟨_,_,_,a,law,p,h,m,h.smooth_boost law p.le fix,l⟩
 
 def SingleObstruction (t : ℕ) : Prop :=
   ∃ (big : 600001 ≤ t) (A F : Type) (_ : Finite A) (_ : NormedAddCommGroup F)

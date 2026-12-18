@@ -49,9 +49,10 @@ theorem Selected.axis (s : Selected big k u B ν x M T) (z : F) :
     (meanSq (kept ν t x M T)/dR F-2*(tower t 4)⁻¹)*‖Tᗮ.starProjection z‖^2 ≤
       ⟪moment (kept ν t x M T),dyad z⟫ := by
   have c := transverse_cont ν (temp_pos big) s.unit.le M
-  have b := transverse_le ν (temp t) s.unit.le M
-  obtain ⟨_,v⟩ := s.cut.is_scalar c b
-  apply v.bounds c b _ _ z
+  have f := boost_cont big c
+  have y := boost_le big (transverse ν (temp t) x M)
+  obtain ⟨_,v⟩ := s.cut.is_scalar f y
+  apply v.bounds f y _ _ z
   · have r := s.cut.rank
     have w := weak_space big s.family.rank
     have j := T.finrank_add_finrank_orthogonal
@@ -85,18 +86,22 @@ theorem loss_total (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) :
   rfl
 
 theorem Selected.large (s : Selected big k u B ν x M T)
-    (length : 1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 1245) :
-    invPower t 1244 < meanSq (kept ν t x M T) := by
+    (length : 1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 2450) :
+    invPower t 3 < meanSq (kept ν t x M T) := by
   have l := s.loss
-  rw [loss_total (field_fit ν (temp_pos big) s.unit.le M).1
+  rw [capped_total big (field_fit ν (temp_pos big) s.unit.le M).1
     (fun g => response_le ν _ _ _ s.unit.le)] at l
-  have a := meanSq_split T (transverse_cont ν (temp_pos big) s.unit.le M)
-    (transverse_le ν (temp t) s.unit.le M)
-  change invPower t 1243 < 1-meanSq _ + meanSq (transverse ν (temp t) x M) at l
-  unfold kept
-  linarith only [a,l,length,s.removed,invPower_mono big (by decide : 1244 ≤ 3750),
-    invPower_mono big (by decide : 1244 ≤ 1245),
-    invPower_gain big (by decide : 1243 < 1244) (by norm_num : (3:ℝ) ≤ 600001)]
+  let v := transverse ν (temp t) x M
+  have c : Continuous v := transverse_cont ν (temp_pos big) s.unit.le M
+  have b : ∀ g, ‖v g‖ ≤ 1 := transverse_le ν (temp t) s.unit.le M
+  have a := meanSq_split T (boost_cont big c) (boost_le big v)
+  change invPower t 2 < power t 2442*(1-meanSq _) + meanSq (boosted t v) at l
+  have q := (boost_projected big c b T).trans
+    ((mul_le_mul_of_nonneg_left s.removed (power_pos big _).le).trans (capped_negligible big (by decide)))
+  have p := (mul_le_mul_of_nonneg_left length (power_pos big 2442).le).trans
+    (capped_negligible big (by decide))
+  change invPower t 3 < meanSq (projected Tᗮ (boosted t v))
+  linarith only [a,l,q,p,invPower_gain big (by decide : 2 < 3) (by norm_num : (3:ℝ) ≤ 600001)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

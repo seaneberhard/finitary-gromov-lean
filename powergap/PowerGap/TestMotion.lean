@@ -30,8 +30,8 @@ theorem fine_mesh (big : 600001 ≤ t) : (tower t 4)⁻¹ ≤ invPower t 2000000
     (polynomial_le_tower big (by decide) 3 (by decide)) _).trans (tower_raise big (by decide)
       (by omega))
 
-theorem motion_slack (big : 600001 ≤ t) (v : k*t^295310 < t^300000) :
-    slack big k 104 ≤ invPower t 799999 := by
+theorem motion_slack (big : 600001 ≤ t) (v : k*t^295630 < t^300000) :
+    slack big k 104 ≤ invPower t 789999 := by
   rw [invPower,← one_div,le_div_iff₀ (power_pos big _),mul_comm]
   exact (slack_grows big k (by decide : 104 < 105)
     (polynomial_le_tower big (by decide) _ (by decide))).trans (weak_tiny big k v (by decide))
@@ -47,19 +47,19 @@ theorem recorded_motion (big : 600001 ≤ t)
   rw [mul_comm]
   exact power_inv_bound big (by decide)
 
-theorem SmoothField.on_record (h : SmoothField big k Y f) (v : k*t^295310 < t^300000)
+theorem SmoothField.on_record (h : SmoothField big k Y f) (v : k*t^295630 < t^300000)
     (a : V ∈ Y) (r : ‖(op V-1)*W.starProjection‖ ≤ invPower t 2000000)
     (m : g ∈ W) (b : ‖g‖ ≤ power t 300000) :
-    ‖(op V-1) (f g)‖ ≤ invPower t 799998 := by
+    ‖(op V-1) (f g)‖ ≤ invPower t 789998 := by
   have u := h.move (V g) g
   have w : ‖V g-g‖ ≤ invPower t 1700000 := recorded_motion big r m b
   have d := (mul_le_mul_of_nonneg_left w
-    (mul_nonneg (by norm_num : (0:ℝ) ≤ 12) (temp_pos big).le)).trans
-    (power_inv_gain big (by decide : 900000+799999 < 1700000) (by norm_num))
+    (mul_nonneg (by norm_num : (0:ℝ) ≤ 12) (power_pos big 910000).le)).trans
+    (power_inv_gain big (by decide : 910000+789999 < 1700000) (by norm_num))
   change ‖V (f g)-f g‖ ≤ _
   refine (norm_sub_le_norm_sub_add_norm_sub _ (f (V g)) _).trans ?_
   linarith only [(h.rot _ a g).trans (motion_slack big v),u.trans d,
-    invPower_gain big (by decide : 799998 < 799999) (by norm_num : (2:ℝ) ≤ 600001)]
+    invPower_gain big (by decide : 789998 < 789999) (by norm_num : (2:ℝ) ≤ 600001)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

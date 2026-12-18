@@ -71,7 +71,7 @@ theorem projected_rot (p : ‖f g‖ ≤ 1) (c : commError T.starProjection V �
 structure SmoothField (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (f : F → F) : Prop where
   cont : Continuous f
   bound : ∀ g, ‖f g‖ ≤ 1
-  move : ∀ g h, ‖f g-f h‖ ≤ 12*temp t*‖g-h‖
+  move : ∀ g h, ‖f g-f h‖ ≤ 12*power t 910000*‖g-h‖
   rot : ∀ V ∈ P, ∀ g, ‖V (f g)-f (V g)‖ ≤ slack big k 104
 
 theorem MedianCut.smooth [Nontrivial F] (law : WeakLaw big k P ν)
@@ -82,7 +82,11 @@ theorem MedianCut.smooth [Nontrivial F] (law : WeakLaw big k P ν)
   refine ⟨projected_cont _ (transverse_cont ν (temp_pos big) p M),
     projected_le _ b,fun g h => ?_,fun V hv g => ?_⟩
   · rw [projected,projected,← map_sub]
-    exact (Tᗮ.norm_starProjection_apply_le _).trans (transverse_move ν (temp_one big) p M g h)
+    refine (Tᗮ.norm_starProjection_apply_le _).trans
+      ((transverse_move ν (temp_one big) p M g h).trans ?_)
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (power_mono big (by decide : 900000 ≤ 910000)) (by norm_num))
+      (norm_nonneg _)
   · refine (projected_rot (b g) (a.stable _ hv) (law.transverse_rot p fix g hv)).trans ?_
     have l : 2 ≤ tower t 103 := le_trans (by norm_num) (tower_big big _ (by decide))
     linarith only [slack_grows big k (by decide : 103 < 104) l,

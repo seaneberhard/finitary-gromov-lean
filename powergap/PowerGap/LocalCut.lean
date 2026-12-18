@@ -46,11 +46,11 @@ set_option exponentiation.threshold 1200000
 variable {t i : ℕ} {big : 600001 ≤ t}
 
 theorem Strong.stable (h : Strong big i s A) :
-    NoSplitAfter s A (t^150000) (t^444000) ((strong big).ρ i) ((strong big).τ i) :=
+    NoSplitAfter s A (t^130000) (t^420000) ((strong big).ρ i) ((strong big).τ i) :=
   fun u sub keep b base P l k a c => h.stop ⟨u,sub,keep,b,base,P,l,k,a,c⟩
 
 theorem Weak.stable (h : Weak big i s A) :
-    NoSplitAfter s A (t^295310) (t^594700) ((weak big).ρ i) ((weak big).τ i) :=
+    NoSplitAfter s A (t^295630) (t^594420) ((weak big).ρ i) ((weak big).τ i) :=
   fun u sub keep b base P l k a c => h.stop ⟨u,sub,keep,b,base,P,l,k,a,c⟩
 
 end BGT.Gap.Power.Rotations

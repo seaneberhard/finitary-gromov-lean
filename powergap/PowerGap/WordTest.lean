@@ -125,9 +125,9 @@ theorem real_word_sum {I : Type} (a : Finset I) {x y : I → Rot E → ℝ}
 
 theorem RealWord.mean {law : Law E} {J K : E →L[ℝ] E} {Q : Submodule ℝ E}
     (p : RealWord V t m u v) (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
-    (s : Admissible Q J K V) (l : m ≤ t^23620) :
-    |law.mean v| ≤ (tower t 25000)⁻¹ := by
-  have e : wordBudget t m ≤ tower t 24500 := tensor_power big l (by decide)
+    (s : Admissible Q J K V) (l : m ≤ t^26620) :
+    |law.mean v| ≤ (tower t 27000)⁻¹ := by
+  have e : wordBudget t m ≤ tower t 26900 := tensor_power big l (by decide)
   exact integral_derivative big h s l p.test p.jet e e
 end
 end Sketch

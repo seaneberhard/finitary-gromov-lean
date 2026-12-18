@@ -29,12 +29,12 @@ set_option exponentiation.threshold 1200000
 variable {t i h q n : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)] {D : Finset (Rot E)}
 
 def StartingBias (t : ℕ) (J : E →L[ℝ] E) (V : Rot E) : Prop :=
-  invPower t 154 ≤ bias J V ∧ invPower t 310 ≤ 1-bias J V
+  invPower t 304 ≤ bias J V ∧ invPower t 610 ≤ 1-bias J V
 
 theorem CanSquare.advance (big : 600001 ≤ t) (p : CanSquare D J q L (2*invPower t 15000))
     (v : V ∈ D^n) (start : StartingBias t J V) (k : ℕ) :
-    ∃ m, m+4*q ≤ 2^k*(n+4*q) ∧ ∃ W ∈ D^m, invPower t 154 ≤ bias J W ∧
-      (bias J W ≤ 1/100 ∨ (1+1/200)^k*invPower t 310 ≤ 1-bias J W) := by
+    ∃ m, m+4*q ≤ 2^k*(n+4*q) ∧ ∃ W ∈ D^m, invPower t 304 ≤ bias J W ∧
+      (bias J W ≤ 1/100 ∨ (1+1/200)^k*invPower t 610 ≤ 1-bias J W) := by
   induction k with
   | zero => exact ⟨n,by simp,V,v,start.1,Or.inr (by simpa using start.2)⟩
   | succ k ih =>
@@ -43,7 +43,7 @@ theorem CanSquare.advance (big : 600001 ≤ t) (p : CanSquare D J q L (2*invPowe
     · exact ⟨m,c.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide)
         (Nat.le_succ _))),W,w,b,Or.inl lo⟩
     have d := e.resolve_left lo
-    have g : invPower t 310 ≤ 1-bias J W :=
+    have g : invPower t 610 ≤ 1-bias J W :=
       (le_mul_of_one_le_left (invPower_pos big _).le
         (one_le_pow₀ (by norm_num))).trans d
     obtain ⟨Z,z,a⟩ := p m w
@@ -54,7 +54,7 @@ theorem CanSquare.advance (big : 600001 ≤ t) (p : CanSquare D J q L (2*invPowe
 
 theorem CanSquare.stop (big : 600001 ≤ t) (p : CanSquare D J q L (2*invPower t 15000))
     (v : V ∈ D^n) (start : StartingBias t J V) :
-    ∃ m, m+4*q ≤ 2^biasSteps t*(n+4*q) ∧ ∃ W ∈ D^m, invPower t 154 ≤ bias J W ∧
+    ∃ m, m+4*q ≤ 2^biasSteps t*(n+4*q) ∧ ∃ W ∈ D^m, invPower t 304 ≤ bias J W ∧
       bias J W ≤ 1/100 := by
   obtain ⟨m,c,W,w,b,e⟩ := p.advance big v start (biasSteps t)
   refine ⟨m,c,W,w,b,e.resolve_right ?_⟩

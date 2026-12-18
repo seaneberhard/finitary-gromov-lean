@@ -53,7 +53,7 @@ theorem mat_adRot (V : Rot F) (z : F ⊗[ℝ] F) :
 
 theorem Selected.mixed_cell (h : Selected big k u B ν x M T)
     {Q : Submodule ℝ (F ⊗[ℝ] F)} {z : F ⊗[ℝ] F}
-    (dim : finrank ℝ Q ≤ t^158000)
+    (dim : finrank ℝ Q ≤ t^158200)
     (stable : Fixed (relatives u B) (fun V => adRot V) Q.starProjection (slack big k 106))
     (m : z ∈ Q) (p : ‖z‖ = 1) :
     ⟪mat (mixed (kept ν t x M T)) z,z⟫ ≤ invPower t 3732 := by

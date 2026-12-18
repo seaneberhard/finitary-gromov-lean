@@ -29,27 +29,27 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
 
 variable {A : Type} [Finite A] {u : Finset A} {B : A → Rot F} {ρ : ℝ}
 
-theorem record_rank (big : 600001 ≤ t) (cut : finrank ℝ T ≤ 2*t^295310)
-    (d : finrank ℝ Q ≤ t^299388) (a : finrank ℝ X ≤ t^299389) (P : F ⊗[ℝ] X) :
-    finrank ℝ ↥(T ⊔ Q ⊔ LinearMap.range (mat P).toLinearMap) ≤ t^299390 := by
+theorem record_rank (big : 600001 ≤ t) (cut : finrank ℝ T ≤ 2*t^295630)
+    (d : finrank ℝ Q ≤ t^298788) (a : finrank ℝ X ≤ t^298789) (P : F ⊗[ℝ] X) :
+    finrank ℝ ↥(T ⊔ Q ⊔ LinearMap.range (mat P).toLinearMap) ≤ t^298790 := by
   have u := finrank_sup_add_finrank_inf_eq T Q
   have v := finrank_sup_add_finrank_inf_eq (T ⊔ Q) (LinearMap.range (mat P).toLinearMap)
   have l := (LinearMap.finrank_range_le (mat P).toLinearMap).trans a
   have tp : 0 < t := by omega
-  have h := Nat.pow_le_pow_right tp (by decide : 295310 ≤ 299389)
-  have j := Nat.pow_le_pow_right tp (by decide : 299388 ≤ 299389)
-  have w : 4*t^299389 ≤ t^299390 := by
-    rw [pow_succ' t 299389]
+  have h := Nat.pow_le_pow_right tp (by decide : 295630 ≤ 298789)
+  have j := Nat.pow_le_pow_right tp (by decide : 298788 ≤ 298789)
+  have w : 4*t^298789 ≤ t^298790 := by
+    rw [pow_succ' t 298789]
     exact Nat.mul_le_mul_right _ (by omega)
   omega
 
 theorem SmoothField.sample_price [DecidableEq (Rot F)] (h : SmoothField big k (relatives u B) f)
-    (a : finrank ℝ F ≤ t^300000) (v : k*t^295310 < t^300000) (r : 1/10000 ≤ ρ)
-    (cut : finrank ℝ T ≤ 2*t^295310) (nc : Fintype.card I = t^299389)
-    {y : ℝ} (hy : 1 ≤ y) (l : ∀ z ∈ Tᗮ, y*invPower t 301245*‖z‖^2 ≤ ⟪M,dyad z⟫)
+    (a : finrank ℝ F ≤ t^300000) (v : k*t^295630 < t^300000) (r : 1/10000 ≤ ρ)
+    (cut : finrank ℝ T ≤ 2*t^295630) (nc : Fintype.card I = t^298789)
+    {y : ℝ} (hy : 1 ≤ y) (l : ∀ z ∈ Tᗮ, y*invPower t 300004*‖z‖^2 ≤ ⟪M,dyad z⟫)
     (p : ‖P‖ ≤ power t 300000)
-    (e : ‖signedSample b (outerField f) P-M‖^2 ≤ y^2*invPower t 303112) :
-    price u B ρ ≤ 2^(t^599395) := by
+    (e : ‖signedSample b (outerField f) P-M‖^2 ≤ y^2*invPower t 301275) :
+    price u B ρ ≤ 2^(t^598795) := by
   obtain ⟨Q,d,c⟩ := sample_lower big hy e l
   have m := record_rank big cut d ((finrank_eq_card_basis b.toBasis).trans nc).le P
   refine controlled_price big a m r fun V hv => h.control b v p le_sup_right ?_ hv

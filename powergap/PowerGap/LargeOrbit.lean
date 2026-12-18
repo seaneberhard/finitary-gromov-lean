@@ -51,12 +51,12 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^11780
+  step : j < t^13250
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b (intermediate t j)
-  trace : ∀ V ∈ b, invPower t 619 ≤ tau (op V)
+  trace : ∀ V ∈ b, invPower t 1219 ≤ tau (op V)
   net : Net (D^(32*orbitLength t q j)) (resolution t (j+1)) c
-  cost : c.card ≤ 2^(2*t^588220)*b.card
+  cost : c.card ≤ 2^(2*t^586750)*b.card
 
 theorem Design.large_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K) :
     ∃ j b c, LargeOrbit (relatives s₀ R) t q j b c := by
@@ -66,7 +66,7 @@ theorem Design.large_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t 
   obtain ⟨b,n⟩ := rot_net (a.image (turn W))
     (show 0 ≤ intermediate t j from (dyadic_pos _ _).le)
   have v := u.orbit big (dyadic_pos _ _) (orbit_fit big l.le) (inter_room big j) g.apart n
-  have r := (orbit_poly big q j 124001 (by decide))
+  have r := (orbit_poly big q j 244001 (by decide))
   refine ⟨j,b,c,l,?_,n.apart,?_,f,?_⟩
   · intro V hv
     obtain ⟨U,hU,rfl⟩ := mem_image.mp (n.subset hv)

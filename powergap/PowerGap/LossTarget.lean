@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.AverageLoss
+public import PowerGap.CappedLoss
 
 /-! A mean-loss criterion implying the conditional exponent. The criterion only asks for continuous orbit means under distributions on the specified finite support. -/
 
@@ -34,14 +34,14 @@ def FitsOrbit (ν : Law F) (x : F) (f : F → F) : Prop :=
 def FitsBasis (t : ℕ) (ν : Law F) : Prop :=
   ∃ (b : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F) (M : Finset (Fin (finrank ℝ F))),
     (M.card:ℝ) ≤ dR F*(testBias t/16) ∧ ∀ i ∉ M, ∃ f : F → F,
-      FitsOrbit ν (b i) f ∧ (∫ g, lossAt g (f g) ∂stdGaussian F) ≤ invPower t 1243
+      FitsOrbit ν (b i) f ∧ (∫ g, cappedLoss t g (f g) ∂stdGaussian F) ≤ invPower t 2
 
-theorem FitsBasis.disperses (r : t^299698 ≤ finrank ℝ F) (h : WeakLaw big k P ν)
+theorem FitsBasis.disperses (r : t^299398 ≤ finrank ℝ F) (h : WeakLaw big k P ν)
     (a : FitsBasis t ν) : BasisDisperses big k P := by
   obtain ⟨b,M,z,d⟩ := a
   refine ⟨b,M,z,fun i hi => ?_⟩
   obtain ⟨f,⟨hf,c⟩,m⟩ := d i hi
-  exact (loss_reach r (b.orthonormal.norm_eq_one i) h f hf c m).disperses
+  exact (capped_reach r (b.orthonormal.norm_eq_one i) h f hf c m).disperses
 
 def MeanObstruction (t : ℕ) : Prop :=
   ∃ (big : 600001 ≤ t) (I F : Type) (_ : Finite I) (_ : NormedAddCommGroup F)

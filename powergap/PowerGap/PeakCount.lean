@@ -24,24 +24,24 @@ variable {r a ε : ℝ} {g z x y : F}
 
 variable {t k q : ℕ} {big : 600001 ≤ t} {A : Type} {c : Finset A} {v : A → F}
 
-def capHeight (t : ℕ) := power t 149229
+def capHeight (t : ℕ) := power t 148479
 
 theorem height_pos (big : 600001 ≤ t) : 0 < capHeight t := power_pos big _
 
 theorem height_grows (big : 600001 ≤ t) :
     8*(testFactor t:ℝ)^2 ≤ exp ((capHeight t)^2/2) := by
   have y : 2 ≤ exp 1 := by linarith only [Real.add_one_le_exp 1]
-  have h : (8:ℝ)*(testFactor t:ℝ)^2 ≤ 2^(3+2*t^298450) := by
+  have h : (8:ℝ)*(testFactor t:ℝ)^2 ≤ 2^(3+2*t^296950) := by
     rw [testFactor,Nat.cast_pow,Nat.cast_ofNat,pow_add,mul_comm 2,pow_mul]
     norm_num
   refine h.trans ((pow_le_pow_left₀ (by norm_num) y _).trans ?_)
   rw [← Real.exp_nat_mul,mul_one,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_ofNat,
     capHeight,sq,power_mul]
   apply Real.exp_le_exp.mpr
-  have g : 10*power t 298450 ≤ power t (149229+149229) :=
+  have g : 10*power t 296950 ≤ power t (148479+148479) :=
     power_gain big (by decide) (by norm_num)
-  have m := power_one big 298450
-  change 3+2*power t 298450 ≤ power t (149229+149229)/2
+  have m := power_one big 296950
+  change 3+2*power t 296950 ≤ power t (148479+148479)/2
   linarith only [g,m]
 
 def peakList (a : ℝ) (c : Finset A) (v : A → F) (g : F) :=

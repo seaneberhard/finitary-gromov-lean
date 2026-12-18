@@ -48,7 +48,7 @@ variable [Nontrivial F]
 open ContinuousLinearMap
 variable {D X Y : F →L[ℝ] F}
 
-theorem dim_discount (big : 600001 ≤ t) {d : ℝ} (a : power t 299698 ≤ d) :
+theorem dim_discount (big : 600001 ≤ t) {d : ℝ} (a : power t 299398 ≤ d) :
     4/d ≤ invPower t 7460 := by
   rw [invPower,← one_div,div_le_div_iff₀ ((power_pos big _).trans_le a)
     (power_pos big _),one_mul]

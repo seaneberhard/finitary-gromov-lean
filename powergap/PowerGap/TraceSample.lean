@@ -59,7 +59,7 @@ variable [Nontrivial E]
 
 theorem error_expectation (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^23620) :
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^26620) :
     law.mean (sumErrors L (units4 J K) X Z) ≤
       (L+1:ℝ)*(4*(L*(1024*(L:ℝ)^2*(dR Q+1)*(dR E)⁻¹))) := by
   have aux (m : ℕ) (i : Fin 4) (k : ℕ) (u : k ∈ range L) :
@@ -81,7 +81,7 @@ theorem error_expectation (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000
 
 theorem sample_errors (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^23620) :
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ t^26620) :
     ∃ u ∈ law.atoms,
       sumErrors L (units4 J K) X Z u.2 + sumErrors L (units4 J K) Z X u.2⁻¹ ≤
         2*((L+1:ℝ)*(4*(L*(1024*(L:ℝ)^2*(dR Q+1)*(dR E)⁻¹)))) := by

@@ -52,18 +52,18 @@ theorem loss_integrable (hf : Continuous f) (w : ∀ g, ‖f g‖ ≤ 1) :
 
 variable [DecidableEq (Rot F)]
 
-theorem loss_reach (dim : t^299698 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
+theorem loss_reach (dim : t^299398 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
     (h : WeakLaw big k P ν) (f : F → F) (hf : Continuous f)
     (atoms : ∀ g, ∃ μ : Law F, μ.atoms ⊆ ν.atoms ∧ f g = bary μ x)
-    (mean : (∫ g, lossAt g (f g) ∂stdGaussian F) ≤ invPower t 1243) :
+    (mean : (∫ g, lossAt g (f g) ∂stdGaussian F) ≤ invPower t 2443) :
     GaussianReach big k P x := by
   have w (g) : ‖f g‖ ≤ 1 := by
     obtain ⟨μ,_,e⟩ := atoms g
     rw [e]
     exact bary_le _ hx.le
   obtain ⟨q,a,y⟩ := h.words
-  have p := invPower_pos big 1242
-  refine ⟨q,a,fun g => lossAt g (f g) / invPower t 1242,
+  have p := invPower_pos big 2442
+  refine ⟨q,a,fun g => lossAt g (f g) / invPower t 2442,
     fun g => div_nonneg (loss_nonneg g (w g)) p.le, (loss_integrable hf w).div_const _,?_,?_⟩
   · rw [integral_div,div_le_div_iff₀ p (by norm_num : (0:ℝ) < 4),one_mul,mul_comm]
     exact (mul_le_mul_of_nonneg_left mean (by norm_num : (0:ℝ) ≤ 4)).trans

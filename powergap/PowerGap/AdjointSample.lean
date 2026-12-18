@@ -35,8 +35,8 @@ theorem recorded_adjoint (r : ‖D*W.starProjection‖ ≤ ε) (a : ‖z‖ = 1)
 
 theorem residual_pairing (big : 600001 ≤ t) (a : ‖z‖ = 1)
     (r : ‖D*W.starProjection‖ ≤ invPower t 2000000)
-    (m : ‖D y‖ ≤ invPower t 799998) (u : ‖y‖ ≤ 1) :
-    ⟪dyad y,dyad (Wᗮ.starProjection (adjoint D z))⟫ ≤ (invPower t 799997)^2 := by
+    (m : ‖D y‖ ≤ invPower t 789998) (u : ‖y‖ ≤ 1) :
+    ⟪dyad y,dyad (Wᗮ.starProjection (adjoint D z))⟫ ≤ (invPower t 789997)^2 := by
   rw [dyad_inner,starProjection_orthogonal_val,inner_sub_right,adjoint_inner_right]
   refine sq_le_sq.mpr (le_trans (abs_sub _ _) ?_)
   rw [abs_of_nonneg (invPower_pos big _).le]
@@ -44,15 +44,15 @@ theorem residual_pairing (big : 600001 ≤ t) (a : ‖z‖ = 1)
   rw [a,mul_one] at e
   have h := (abs_real_inner_le_norm y (W.starProjection (adjoint D z))).trans
     ((mul_le_of_le_one_left (norm_nonneg _) u).trans (recorded_adjoint r a))
-  linarith only [e.trans m,h,invPower_mono big (by decide : 799998 ≤ 2000000),
-    invPower_gain big (by decide : 799997 < 799998) (by norm_num : (2:ℝ) ≤ 600001)]
+  linarith only [e.trans m,h,invPower_mono big (by decide : 789998 ≤ 2000000),
+    invPower_gain big (by decide : 789997 < 789998) (by norm_num : (2:ℝ) ≤ 600001)]
 
-theorem SmoothField.record_test (h : SmoothField big k Y f) (v : k*t^295310 < t^300000)
+theorem SmoothField.record_test (h : SmoothField big k Y f) (v : k*t^295630 < t^300000)
     (p : ‖P‖ ≤ power t 300000) (q : LinearMap.range (mat P).toLinearMap ≤ W)
     (u : V ∈ Y) (r : ‖(op V-1)*W.starProjection‖ ≤ invPower t 2000000)
     (a : ‖z‖ = 1) :
     ⟪signedSample b (outerField f) P,dyad (Wᗮ.starProjection (adjoint (op V-1) z))⟫
-      ≤ (invPower t 799997)^2 := by
+      ≤ (invPower t 789997)^2 := by
   have g (w : F) (m : w ∈ W) (l : ‖w‖ ≤ power t 300000) :=
     residual_pairing big a r (h.on_record v u r m l) (h.bound w)
   rw [signedSample,finiteAvg_inner]

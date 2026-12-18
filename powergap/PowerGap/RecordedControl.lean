@@ -28,18 +28,18 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
   {P : F ⊗[ℝ] X}
 
 theorem unrecorded_norm (big : 600001 ≤ t) {r : ℝ}
-    (b : invPower t 301246*r^2 ≤ (invPower t 799997)^2) : r ≤ 1/600001 := by
+    (b : invPower t 300005*r^2 ≤ (invPower t 789997)^2) : r ≤ 1/600001 := by
   refine (le_of_sq_le_sq ?_ (invPower_pos big 1).le).trans (invPower_tiny big (by decide))
-  apply le_of_mul_le_mul_left _ (invPower_pos big 301246)
+  apply le_of_mul_le_mul_left _ (invPower_pos big 300005)
   refine b.trans ?_
   rw [invPower_pow,invPower_pow,invPower_mul]
   exact invPower_mono big (by decide)
 
 theorem recorded_control (big : 600001 ≤ t)
     (r : ‖D*W.starProjection‖ ≤ invPower t 2000000)
-    (l : ∀ z ∈ Wᗮ, invPower t 301246*‖z‖^2 ≤ ⟪N,dyad z⟫)
+    (l : ∀ z ∈ Wᗮ, invPower t 300005*‖z‖^2 ≤ ⟪N,dyad z⟫)
     (m : ∀ z : F, ‖z‖ = 1 →
-      ⟪N,dyad (Wᗮ.starProjection (adjoint D z))⟫ ≤ (invPower t 799997)^2) :
+      ⟪N,dyad (Wᗮ.starProjection (adjoint D z))⟫ ≤ (invPower t 789997)^2) :
     ‖D‖ ≤ 1/10000 := by
   rw [← adjoint.norm_map D]
   refine opNorm_le_of_unit_norm (by norm_num) fun z a => ?_
@@ -48,9 +48,9 @@ theorem recorded_control (big : 600001 ≤ t)
   nth_rw 1 [← starProjection_add_starProjection_orthogonal (K := W) (adjoint D z)]
   exact (norm_add_le _ _).trans ((add_le_add p j).trans (by norm_num))
 
-theorem SmoothField.control (h : SmoothField big k Y f) (v : k*t^295310 < t^300000)
+theorem SmoothField.control (h : SmoothField big k Y f) (v : k*t^295630 < t^300000)
     (p : ‖P‖ ≤ power t 300000) (q : LinearMap.range (mat P).toLinearMap ≤ W)
-    (l : ∀ z ∈ Wᗮ, invPower t 301246*‖z‖^2 ≤ ⟪signedSample b (outerField f) P,dyad z⟫)
+    (l : ∀ z ∈ Wᗮ, invPower t 300005*‖z‖^2 ≤ ⟪signedSample b (outerField f) P,dyad z⟫)
     (u : V ∈ Y) (r : ‖(op V-1)*W.starProjection‖ ≤ (tower t 4)⁻¹) :
     ‖op V-1‖ ≤ 1/10000 :=
   recorded_control big (r.trans (fine_mesh big)) l

@@ -47,7 +47,7 @@ variable [Nontrivial F]
 
 theorem deficit_budget (big : 600001 ≤ t) {d w y : ℝ} (dim : d ≤ power t 300000)
     (b : temp t*invPower t 450000*w ≤ 32*(temp t*((invPower t 450000)^2*d)+1))
-    (h : y ≤ w+d/temp t) : y ≤ invPower t 1245 := by
+    (h : y ≤ w+d/temp t) : y ≤ invPower t 2450 := by
   have p := power_pos big 450000
   have m : temp t*invPower t 450000 = power t 450000 := by
     rw [invPower,← div_eq_mul_inv,div_eq_iff p.ne',power_mul]
@@ -55,13 +55,13 @@ theorem deficit_budget (big : 600001 ≤ t) {d w y : ℝ} (dim : d ≤ power t 3
   have z : temp t*((invPower t 450000)^2*d) = d := by
     rw [sq,← mul_assoc,← mul_assoc,m,invPower,mul_inv_cancel₀ p.ne',one_mul]
   rw [m,z] at b
-  have l : 64*power t 300000 ≤ power t 450000*invPower t 1246 := by
+  have l : 64*power t 300000 ≤ power t 450000*invPower t 2451 := by
     rw [invPower,← div_eq_mul_inv,le_div_iff₀ (power_pos big _),mul_assoc,power_mul]
     exact power_gain big (by decide) (by norm_num)
-  have v : w ≤ invPower t 1246 := le_of_mul_le_mul_left
+  have v : w ≤ invPower t 2451 := le_of_mul_le_mul_left
     (b.trans ((show 32*(d+1) ≤ 64*power t 300000 by
       linarith only [dim,power_one big 300000]).trans l)) p
-  have a : d/temp t ≤ invPower t 1246 := by
+  have a : d/temp t ≤ invPower t 2451 := by
     rw [invPower,← one_div,div_le_div_iff₀ (temp_pos big) (power_pos big _),one_mul]
     refine (mul_le_mul_of_nonneg_right dim (power_pos big _).le).trans ?_
     rw [power_mul,temp]
@@ -72,30 +72,30 @@ theorem deficit_budget (big : 600001 ≤ t) {d w y : ℝ} (dim : d ≤ power t 3
 omit [DecidableEq (Rot F)] in
 theorem field_deficit (big : 600001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
     (ν : Law F) (p : ‖x‖ = 1) (M : F ⊗[ℝ] F) :
-    1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 1245 := by
+    1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 2450 := by
   have l : dR F ≤ power t 300000 := Nat.cast_le.mpr dim
   exact deficit_budget big l (raw_deficit ν (temp_pos big) p M
     (invPower_pos big _).le) (by linarith only [clip_mean ν (temp_pos big) p.le M])
 
 theorem Selected.energy (s : Selected big k u B ν x M T) :
-    invPower t 1244 < meanSq (kept ν t x M T) :=
+    invPower t 3 < meanSq (kept ν t x M T) :=
   s.large (field_deficit big s.family.dim ν s.unit M)
 
 theorem covariance_margin (big : 600001 ≤ t) {d : ℝ} (p : 0 < d) (dim : d ≤ power t 300000)
-    (h : invPower t 1244 < a) :
-    invPower t 301245 ≤ a/d-2*(tower t 4)⁻¹ := by
-  have l : invPower t 301244 ≤ a/d := by
-    rw [show invPower t 301244 = invPower t 1244 / power t 300000 by
-      rw [div_eq_mul_inv]; exact (invPower_mul t 1244 300000).symm]
-    exact (div_le_div_of_nonneg_left (invPower_pos big 1244).le p dim).trans
+    (h : invPower t 3 < a) :
+    invPower t 300004 ≤ a/d-2*(tower t 4)⁻¹ := by
+  have l : invPower t 300003 ≤ a/d := by
+    rw [show invPower t 300003 = invPower t 3 / power t 300000 by
+      rw [div_eq_mul_inv]; exact (invPower_mul t 3 300000).symm]
+    exact (div_le_div_of_nonneg_left (invPower_pos big 3).le p dim).trans
       (div_le_div_of_nonneg_right h.le p.le)
-  have v : (tower t 4)⁻¹ ≤ invPower t 301245 :=
+  have v : (tower t 4)⁻¹ ≤ invPower t 300004 :=
     (inv_le_inv₀ (tower_pos _ _) (power_pos big _)).mpr (polynomial_le_tower big (by decide) _ (by decide))
-  linarith only [v,l,invPower_gain big (by decide : 301244 < 301245)
+  linarith only [v,l,invPower_gain big (by decide : 300003 < 300004)
     (by norm_num : (3:ℝ) ≤ 600001)]
 
 theorem Selected.lower (s : Selected big k u B ν x M T) (z : F) (hz : z ∈ Tᗮ) :
-    energyRatio t (meanSq (kept ν t x M T))*invPower t 301245 * ‖z‖^2 ≤ ⟪moment (kept ν t x M T),dyad z⟫ := by
+    energyRatio t (meanSq (kept ν t x M T))*invPower t 300004 * ‖z‖^2 ≤ ⟪moment (kept ν t x M T),dyad z⟫ := by
   have e := (s.axis z).2
   rw [starProjection_eq_self_iff.mpr hz] at e
   exact (mul_le_mul_of_nonneg_right (ratio_margin big dR_pos

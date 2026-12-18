@@ -56,16 +56,16 @@ def scalarWidth (t i h q : ℕ) : ℝ :=
 
 structure Ready [DecidableEq (Rot E)] (big : 600001 ≤ t) (i h : ℕ) (s : Finset I)
     (B : I → Rot E) (J K : E →L[ℝ] E) : Prop where
-  index : i*t^150000 < t^300000
+  index : i*t^130000 < t^300000
   stage : h ≤ 2
   dim : finrank ℝ E ≤ t^300000
-  rank : t^299698 ≤ finrank ℝ E
-  size : 2^(t^599399) ≤ price s B ((weak big).ρ 0)
-  bits : 2^(finrank ℝ E*t^299699) ≤ price s B ((weak big).ρ 0)
+  rank : t^299398 ≤ finrank ℝ E
+  size : 2^(t^598799) ≤ price s B ((weak big).ρ 0)
+  bits : 2^(finrank ℝ E*t^299399) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K
-  cells : ScalarCells s B J K (t^150000) (t^390000)
+  cells : ScalarCells s B J K (t^130000) (t^410000)
     ((strong big).τ i-4*scalarTrack t i h) (scalarTrack t i h*tower t 57000) (tower t 4)⁻¹
   cap : ∀ q : ℕ, 2*q ≤ 2^(t^285000) →
     Cap s B q (2^((t^300000)^2)) (scalarWidth t i h q)

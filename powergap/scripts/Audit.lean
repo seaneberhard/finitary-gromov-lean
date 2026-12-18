@@ -432,6 +432,10 @@ import all PowerGap.LinearCode
 import all PowerGap.ProbeTail
 import all PowerGap.WeightedQuadratic
 import all PowerGap.EnergyVariance
+import all PowerGap.CappedLoss
+import all PowerGap.RadialField
+import all PowerGap.CappedCut
+import all PowerGap.ProjectedProbe
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1636,6 +1640,26 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.ratio_rank
 #check BGT.Gap.Power.Rotations.Sketch.ratio_perturbation
 #print axioms BGT.Gap.Power.Rotations.Sketch.ratio_perturbation
+#check BGT.Gap.Power.Rotations.Sketch.capped_hit
+#print axioms BGT.Gap.Power.Rotations.Sketch.capped_hit
+#check BGT.Gap.Power.Rotations.Sketch.capped_reach
+#print axioms BGT.Gap.Power.Rotations.Sketch.capped_reach
+#check BGT.Gap.Power.Rotations.Sketch.boost_axis
+#print axioms BGT.Gap.Power.Rotations.Sketch.boost_axis
+#check BGT.Gap.Power.Rotations.Sketch.WeakLaw.fixed_boost
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakLaw.fixed_boost
+#check BGT.Gap.Power.Rotations.Sketch.WeakFamily.boost_inputs
+#print axioms BGT.Gap.Power.Rotations.Sketch.WeakFamily.boost_inputs
+#check BGT.Gap.Power.Rotations.Sketch.capped_total
+#print axioms BGT.Gap.Power.Rotations.Sketch.capped_total
+#check BGT.Gap.Power.Rotations.Sketch.MedianCut.smooth_boost
+#print axioms BGT.Gap.Power.Rotations.Sketch.MedianCut.smooth_boost
+#check BGT.Gap.Power.Rotations.Sketch.projected_scalar
+#print axioms BGT.Gap.Power.Rotations.Sketch.projected_scalar
+#check BGT.Gap.Power.Rotations.Sketch.projected_skew_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.projected_skew_bound
+#check BGT.Gap.Power.Rotations.Sketch.compress_skew_op
+#print axioms BGT.Gap.Power.Rotations.Sketch.compress_skew_op
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1660,5 +1684,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 601 then throwError "Only {checked} theorems were audited"
+  if checked < 611 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.CoverMargin
 
-/-! Telescope exactly t^11780 steps. The endpoint bound equals the product of the allowable factors, so a strict excess at every step is impossible. -/
+/-! Telescope exactly t^13250 steps. The endpoint bound equals the product of the allowable factors, so a strict excess at every step is impossible. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -57,20 +57,20 @@ theorem telescope_card {f : ℕ → ℕ} {N A : ℕ} (p : 0 < N) (start : 1 ≤ 
   exact (g N le_rfl).2 p |>.not_ge stop
 
 theorem Design.net_bound (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^11780)
+    (step : j ≤ t^13250)
     (a : Finset (Rot E)) (net : Net ((relatives s₀ R)^orbitLength t q j) (resolution t j) a) :
-    a.card ≤ 2^(t^588220*t^11780) := by
-  rw [← pow_add,show 588220+11780=300000*2 by decide,pow_mul t]
+    a.card ≤ 2^(t^586750*t^13250) := by
+  rw [← pow_add,show 586750+13250=300000*2 by decide,pow_mul t]
   refine p.cap _ (orbit_limit big d.length step) a net.subset ?_
   intro U u V v ne
   exact (width_margin big p.index p.stage d.error step).trans_lt
     ((net.apart U u V v ne).trans_le (separation_le U V))
 
 theorem Design.plateau (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K) :
-    ∃ j < t^11780, ∃ a c : Finset (Rot E),
+    ∃ j < t^13250, ∃ a c : Finset (Rot E),
       Net ((relatives s₀ R)^orbitLength t q j) (resolution t j) a ∧
       Net ((relatives s₀ R)^(32*orbitLength t q j)) (resolution t (j+1)) c ∧
-      c.card ≤ 2^(t^588220)*a.card := by
+      c.card ≤ 2^(t^586750)*a.card := by
   have b (j : ℕ) := rot_net ((relatives s₀ R)^orbitLength t q j)
     (show 0 ≤ resolution t j from (dyadic_pos _ _).le)
   choose f hf using b

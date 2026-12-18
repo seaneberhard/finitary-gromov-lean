@@ -17,7 +17,7 @@ set_option exponentiation.threshold 1200000
 variable {t i n k j : ℕ}
 
 def tower (t k : ℕ) := (2:ℝ)^(t^k)
-def scalarTrack (t i h : ℕ) := stepError (gap (t^150000) (tower t 61500) i) (tower t 57000) h
+def scalarTrack (t i h : ℕ) := stepError (gap (t^170000) (tower t 61500) i) (tower t 57000) h
 
 theorem tower_one (t k : ℕ) : 1 ≤ tower t k :=
   one_le_pow₀ (by norm_num)
@@ -62,21 +62,21 @@ theorem stage_δ (big : 600001 ≤ t) (i : ℕ) : 0 < (strong big).δ i := by
   unfold gap
   positivity
 
-def scalarStages (big : 600001 ≤ t) (dim : n ≤ t^300000) (hi : i*t^150000 < t^300000) :
-    Stages n (t^150000) ((strong big).τ i) :=
+def scalarStages (big : 600001 ≤ t) (dim : n ≤ t^300000) (hi : i*t^130000 < t^300000) :
+    Stages n (t^130000) ((strong big).τ i) :=
   scaleStages (strong big).rp (tower_one t 4) (strong_dim big dim 4 (by decide))
     (le_trans (by norm_num) (tower_big big 57000 (by decide)))
     (tower_raise big (by decide) (by omega)) (stage_δ big i).le (stage_limit big i)
     ((strong big).range _ hi).2.le
 
-theorem stage_rank (big : 600001 ≤ t) (dim : t^299699 ≤ n) : 3*t^150000 ≤ n := by
+theorem stage_rank (big : 600001 ≤ t) (dim : t^299399 ≤ n) : 3*t^130000 ≤ n := by
   have p : 0 < t := by omega
   exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans
-    ((pow_succ' t 150000).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans dim))
+    ((pow_succ' t 130000).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans dim))
 
-theorem stage_price (big : 600001 ≤ t) : 3*t^390000 ≤ t^444000 := by
+theorem stage_price (big : 600001 ≤ t) : 3*t^410000 ≤ t^420000 := by
   have p : 0 < t := by omega
   exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans
-    ((pow_succ' t 390000).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
+    ((pow_succ' t 410000).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
 
 end BGT.Gap.Power.Rotations

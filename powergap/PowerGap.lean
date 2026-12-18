@@ -430,3 +430,7 @@ public import PowerGap.LinearCode
 public import PowerGap.ProbeTail
 public import PowerGap.WeightedQuadratic
 public import PowerGap.EnergyVariance
+public import PowerGap.CappedLoss
+public import PowerGap.RadialField
+public import PowerGap.CappedCut
+public import PowerGap.ProjectedProbe

@@ -30,11 +30,11 @@ theorem mixed_threshold (big : 600001 ≤ t) (dim : d ≤ t^600000) :
   exact (add_le_add le_rfl a).trans ((two_mul _).symm.le.trans
     (invPower_gain big (by decide) (by norm_num)))
 
-theorem mixed_rank (big : 600001 ≤ t) (h : (q:ℝ)*(invPower t 3731)^2 ≤ power t 150305) :
-    q ≤ t^158000 := by
+theorem mixed_rank (big : 600001 ≤ t) (h : (q:ℝ)*(invPower t 3731)^2 ≤ power t 150605) :
+    q ≤ t^158200 := by
   rw [invPower_pow,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),power_mul] at h
   exact Nat.cast_le (α := ℝ) |>.mp
-    (h.trans (power_mono big (by decide : 150305+3731*2 ≤ 158000)))
+    (h.trans (power_mono big (by decide : 150605+3731*2 ≤ 158200)))
 
 theorem mixed_margin (big : 600001 ≤ t) (k : ℕ) (dim : d ≤ t^300000) :
     2*slack big k 104*d ≤ slack big k 105 := by
@@ -56,8 +56,8 @@ theorem mixed_cut_error (big : 600001 ≤ t) (k : ℕ) (dim : d ≤ t^600000) :
   exact tower_raise big (by decide) (by omega)
 
 theorem mixed_record_fits (big : 600001 ≤ t) (k : ℕ) :
-    (tower t 4880)⁻¹+2*slack big k 106 ≤ slack big k 150 := by
-  have a : (tower t 4880)⁻¹ ≤ (weak big).δ k := by
+    (tower t 4560)⁻¹+2*slack big k 106 ≤ slack big k 150 := by
+  have a : (tower t 4560)⁻¹ ≤ (weak big).δ k := by
     rw [← one_div,div_le_iff₀ (tower_pos _ _),mul_comm]
     linarith only [weak_box big k,weak_delta big k]
   have b : (weak big).δ k ≤ slack big k 106 :=
@@ -65,9 +65,9 @@ theorem mixed_record_fits (big : 600001 ≤ t) (k : ℕ) :
   linarith only [a,b,slack_grows big k (by decide : 106 < 150)
     (le_trans (by norm_num : (3:ℝ) ≤ 80000) (tower_big big _ (by decide)))]
 
-theorem mixed_record_room (big : 600001 ≤ t) (dim : q ≤ t^158000) :
-    (t^4880+3)*q^2 ≤ t^594000 := by
-  have a : t^4880+3 ≤ t^4881 :=
+theorem mixed_record_room (big : 600001 ≤ t) (dim : q ≤ t^158200) :
+    (t^4560+3)*q^2 ≤ t^594000 := by
+  have a : t^4560+3 ≤ t^4561 :=
     (Nat.add_le_add_left (by simpa only [pow_one] using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans
       (power_add (by omega) (by decide) (by decide))
   refine (Nat.mul_le_mul a (Nat.pow_le_pow_left dim 2)).trans ?_

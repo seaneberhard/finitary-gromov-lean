@@ -60,11 +60,11 @@ variable {J : Type} {v : Finset J} {A₀ : J → Rot F}
 
 omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] [Nontrivial F] in
 theorem WeakFamily.probe_cut (a : WeakFamily big k u B)
-    (rig : Rigid v (fun i => op (A₀ i)) (t^295310) ((weak big).τ k))
+    (rig : Rigid v (fun i => op (A₀ i)) (t^295630) ((weak big).τ k))
     (symm : X.toLinearMap.IsSymmetric) (fix : Fixed v A₀ X (slack big k 150)) :
-    ∃ s : ℝ, RankError (X-s • 1) (2*t^295310) (invPower t 300000) := by
+    ∃ s : ℝ, RankError (X-s • 1) (2*t^295630) (invPower t 300000) := by
   have d := probe_room big a.rank
-  have p : 0 < t^295310 := pow_pos (by omega) _
+  have p : 0 < t^295630 := pow_pos (by omega) _
   obtain ⟨s,P,_,b,_,e⟩ := rig.median p (by omega) symm fix
     (inv_pos.mpr (tower_pos _ _)) (late_gap big k a.dim)
   refine ⟨s,rankError_proj b.le (e.trans ((median_width big a.dim).trans ?_))⟩
@@ -72,7 +72,7 @@ theorem WeakFamily.probe_cut (a : WeakFamily big k u B)
     (polynomial_le_tower big (by decide) _ (by decide))
 
 theorem Selected.probe_fixed (h : Selected big k u B ν x M T)
-    (rig : Rigid v (fun i => op (A₀ i)) (t^295310) ((weak big).τ k))
+    (rig : Rigid v (fun i => op (A₀ i)) (t^295630) ((weak big).τ k))
     (fix : Fixed v A₀ D (slack big k 150)) (b : ‖vec D‖ ≤ 1) :
     probeSq (kept ν t x M T) D ≤ invPower t 3732 := by
   obtain ⟨X,Y,rfl,s,f,m,a,n⟩ := probe_parts fix b

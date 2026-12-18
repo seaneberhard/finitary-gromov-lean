@@ -18,7 +18,7 @@ namespace Sketch
 set_option exponentiation.threshold 1200000
 variable {t q i j h k n N l : ℕ}
 
-theorem track_margin (big : 600001 ≤ t) (hi : i*t^150000 < t^300000) (st : h ≤ 2) :
+theorem track_margin (big : 600001 ≤ t) (hi : i*t^130000 < t^300000) (st : h ≤ 2) :
     scalarTrack t i h ≤ (tower t 52000)⁻¹ := by
   have b := tower_big big 57000 (by decide)
   have a := (stepError_hold (le_trans (by norm_num) b) (stage_δ big i).le
@@ -32,10 +32,10 @@ theorem track_margin (big : 600001 ≤ t) (hi : i*t^150000 < t^300000) (st : h �
   rw [← one_div,le_div_iff₀ (tower_pos _ _),mul_comm]
   exact (mul_le_mul_of_nonneg_right m (track_positive big _ _).le).trans (a.trans g.le)
 
-theorem length_margin (big : 600001 ≤ t) (hi : i*t^150000 < t^300000) (st : h ≤ 2)
-    (error : q*scalarTrack t i h ≤ (tower t 52000)⁻¹) (step : j ≤ t^11780) :
-    orbitLength t q j * scalarTrack t i h ≤ tower t 12500 * (2*(tower t 52000)⁻¹) := by
-  have a : (↑(orbitLength t q j):ℝ) ≤ tower t 12500*((q:ℝ)+1) := by
+theorem length_margin (big : 600001 ≤ t) (hi : i*t^130000 < t^300000) (st : h ≤ 2)
+    (error : q*scalarTrack t i h ≤ (tower t 52000)⁻¹) (step : j ≤ t^13250) :
+    orbitLength t q j * scalarTrack t i h ≤ tower t 13500 * (2*(tower t 52000)⁻¹) := by
+  have a : (↑(orbitLength t q j):ℝ) ≤ tower t 13500*((q:ℝ)+1) := by
     unfold tower
     exact_mod_cast orbit_upper big q step
   refine (mul_le_mul_of_nonneg_right a (track_positive big _ _).le).trans ?_
@@ -51,8 +51,8 @@ theorem small_margin {x y : ℝ} (p : 80000 ≤ x) (b : x^3 ≤ y) :
   refine le_trans ?_ b
   nlinarith only [mul_le_mul_of_nonneg_right p (sq_nonneg x),mul_le_mul_of_nonneg_right p a.le,a]
 
-theorem width_margin (big : 600001 ≤ t) (hi : i*t^150000 < t^300000) (st : h ≤ 2)
-    (error : q*scalarTrack t i h ≤ (tower t 52000)⁻¹) (step : j ≤ t^11780) :
+theorem width_margin (big : 600001 ≤ t) (hi : i*t^130000 < t^300000) (st : h ≤ 2)
+    (error : q*scalarTrack t i h ≤ (tower t 52000)⁻¹) (step : j ≤ t^13250) :
     scalarWidth t i h (orbitLength t q j) ≤ resolution t j := by
   have r : tower t 52000 ≤ ((↑(2^(t^285000):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
@@ -65,7 +65,7 @@ theorem width_margin (big : 600001 ≤ t) (hi : i*t^150000 < t^300000) (st : h �
     (by norm_num : (0:ℝ) ≤ 8)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
   exact (small_margin (tower_big big _ (by decide)) (tower_raise big (by decide)
     (by omega))).trans (((inv_le_inv₀ (tower_pos _ _) (tower_pos _ _)).mpr
-      (tower_mono big (by decide : 11790 ≤ 12500))).trans (resolution_floor big step))
+      (tower_mono big (by decide : 13260 ≤ 13500))).trans (resolution_floor big step))
 
 end Sketch
 end BGT.Gap.Power.Rotations

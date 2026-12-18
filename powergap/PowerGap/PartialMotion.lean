@@ -36,7 +36,7 @@ def UniformMove (b : OrthonormalBasis D ℝ E) (s : Finset A) (U : A → Rot E)
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (c : OrthonormalBasis (I → D) ℝ F), Fintype.card I ≤ q →
     ∀ X : F, ‖X‖ ≤ 1 → ∀ ε : ℝ, 0 ≤ ε →
-    (tower t 27006)^q*ε ≤ scalarTrack t i h*tower t 54900 →
+    (tower t 28006)^q*ε ≤ scalarTrack t i h*tower t 55600 →
     (∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ ε) →
     ‖X - liftRot b c V X‖ ≤ tensorLoss t q
 
@@ -51,7 +51,7 @@ theorem UniformMove.six (prev : UniformMove b s U V t i h q)
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ q)
     (X : F) (n : ‖X‖ ≤ 6) {ε : ℝ} (ep : 0 ≤ ε)
-    (pay : (tower t 27006)^q*ε ≤ scalarTrack t i h*tower t 54900)
+    (pay : (tower t 28006)^q*ε ≤ scalarTrack t i h*tower t 55600)
     (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ 2*ε) :
     ‖X - liftRot b c V X‖ ≤ 6*tensorLoss t q := by
   have y : ‖(1/6:ℝ) • X‖ ≤ 1 := by rw [norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/6)]; linarith
@@ -70,18 +70,18 @@ theorem uniform_zero (v : Admissible Q J K V) :
   exact (tensor_pos _ _).le
 
 theorem uniform_step [Finite A] (a : Ready big i h s U J K)
-    (captures : Captures (relatives s U) id (t^150000)
-      (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
-    (v : Admissible Q J K V) (qmax : q+1 ≤ t^23620)
+    (captures : Captures (relatives s U) id (t^130000)
+      (scalarTrack t i h*tower t 55600) (tower t 28000)⁻¹ Q)
+    (v : Admissible Q J K V) (qmax : q+1 ≤ t^26620)
     (prev : UniformMove b s U V t i h q) : UniformMove b s U V t i h (q+1) := by
   intro I F _ _ _ _ _ c ord X n ε ep cost fix
-  have pay : (tower t 27006)^q*(tower t 27006*ε) ≤ scalarTrack t i h*tower t 54900 := by
+  have pay : (tower t 28006)^q*(tower t 28006*ε) ≤ scalarTrack t i h*tower t 55600 := by
     rwa [pow_succ,mul_assoc] at cost
-  have zp := mul_nonneg (tower_pos t 27006).le ep
-  have lim := (le_mul_of_one_le_left zp (one_le_pow₀ (tower_one t 27006))).trans pay
+  have zp := mul_nonneg (tower_pos t 28006).le ep
+  have lim := (le_mul_of_one_le_left zp (one_le_pow₀ (tower_one t 28006))).trans pay
   have size := ord.trans qmax
   apply (telescope_slots b c Q v.fix X).trans
-  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 23630 :=
+  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 26630 :=
     (le_mul_of_one_le_left (by positivity) (by norm_num)).trans (unit_count big size J K)
   apply le_trans _ (moment_spend big size k q)
   rw [← nsmul_eq_mul,← card_univ,← sum_const]
@@ -103,25 +103,25 @@ theorem uniform_step [Finite A] (a : Ready big i h s U J K)
   exact Nat.cast_le.mpr (Nat.mul_le_mul_right _ d.le)
 
 theorem uniform_move [Finite A] (a : Ready big i h s U J K)
-    (captures : Captures (relatives s U) id (t^150000)
-      (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
-    (v : Admissible Q J K V) (qmax : q ≤ t^23620) :
+    (captures : Captures (relatives s U) id (t^130000)
+      (scalarTrack t i h*tower t 55600) (tower t 28000)⁻¹ Q)
+    (v : Admissible Q J K V) (qmax : q ≤ t^26620) :
     UniformMove b s U V t i h q := by
   induction q with
   | zero => exact uniform_zero b v
   | succ _ ih => exact uniform_step b a captures v qmax (ih (by omega))
 
 theorem partial_invariance [Finite A] (a : Ready big i h s U J K)
-    (captures : Captures (relatives s U) id (t^150000)
-      (scalarTrack t i h*tower t 54900) (tower t 27000)⁻¹ Q)
+    (captures : Captures (relatives s U) id (t^130000)
+      (scalarTrack t i h*tower t 55600) (tower t 28000)⁻¹ Q)
     {I F : Type} [Fintype I] [DecidableEq I]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ t^23620)
+    (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ t^26620)
     (X : F) (n : ‖X‖ ≤ 1)
-    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ scalarTrack t i h*tower t 54000)
+    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ scalarTrack t i h*tower t 55000)
     (v : Admissible Q J K V) :
-    ‖X - liftRot b c V X‖ ≤ (tower t 26000)⁻¹ := by
-  have ep := mul_nonneg ((stage_δ big i).le.trans (track_base big i h)) (tower_pos t 54000).le
+    ‖X - liftRot b c V X‖ ≤ (tower t 27700)⁻¹ := by
+  have ep := mul_nonneg ((stage_δ big i).le.trans (track_base big i h)) (tower_pos t 55000).le
   exact (uniform_move b a captures v ord c le_rfl X n _ ep
     (moment_ready big ord ep le_rfl) fix).trans (moment_exact big ord)
 

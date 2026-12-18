@@ -49,7 +49,7 @@ variable {D X Y : F →L[ℝ] F}
 
 theorem Selected.approx (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1)
     (z : ‖vec X‖ ≤ 6) (m : probeSq (kept ν t x M T) X ≤ invPower t 3734)
-    (e : RankError (D-X) (2*t^295310) (invPower t 300000)) :
+    (e : RankError (D-X) (2*t^295630) (invPower t 300000)) :
     probeSq (kept ν t x M T) D ≤ invPower t 3733 := by
   obtain ⟨P,Y,d,r,c⟩ := e
   let H := D-X-Y
@@ -68,26 +68,26 @@ theorem Selected.approx (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1
     invPower_gain big (by decide : 3733 < 3734) (by norm_num : (10:ℝ) ≤ 600001)]
 
 theorem Selected.symm (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1)
-    (e : RankError (D-s • 1) (2*t^295310) (invPower t 300000)) :
+    (e : RankError (D-s • 1) (2*t^295630) (invPower t 300000)) :
     probeSq (kept ν t x M T) D ≤ invPower t 3733 := by
   obtain ⟨a,b⟩ := probe_scalar_hs big h.family.rank h.family.dim w e
   refine h.approx w a ?_ e
   simpa only [add_zero] using h.probe_fitted
     (show adjoint (0 : F →L[ℝ] F) = -0 by simp)
     (by rw [norm_zero]; exact (invPower_pos big _).le) b
-    (by rw [add_zero]; exact a.trans (by norm_num))
+    (by simp [vec])
 
 theorem Selected.skew (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1)
     (sk : adjoint D = -D) :
     probeSq (kept ν t x M T) D ≤ invPower t 3733 := by
-  have room : 1 ≤ power t 295310*(invPower t 140000)^2 := by
+  have room : 1 ≤ power t 295630*(invPower t 140000)^2 := by
     rw [invPower_pow,invPower,← div_eq_mul_inv,one_le_div (power_pos big _)]
     exact power_mono big (by decide)
-  obtain ⟨X,p,b,m,e⟩ := compress_skew (r := t^295310) sk w (invPower_pos big 140000) room
+  obtain ⟨X,p,b,m,e⟩ := compress_skew (r := t^295630) sk w (invPower_pos big 140000) room
   refine h.approx w (m.trans (by norm_num)) ?_ (e.relax le_rfl (invPower_pos big _).le)
   simpa only [zero_smul,zero_add] using h.probe_fitted p b
-    (show |(0:ℝ)| ≤ invPower t 140000 by rw [abs_zero]; exact (invPower_pos big _).le)
-    (by rw [zero_smul,zero_add]; exact m.trans (by norm_num))
+    (show |(0:ℝ)| ≤ invPower t 149697 by rw [abs_zero]; exact (invPower_pos big _).le)
+    (m.trans (by norm_num))
 
 end Sketch
 end BGT.Gap.Power.Rotations

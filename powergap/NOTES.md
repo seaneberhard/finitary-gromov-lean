@@ -111,7 +111,7 @@ The proof uses the integer parameter in
 [ExactPacking](PowerGap/ExactPacking.lean) directly. At each $t\ge600001$ put
 
 $$
-n=t^{300000},\qquad m=t^{285000},\qquad h=t^{599700}.
+n=t^{300000},\qquad m=t^{285000},\qquad h=t^{599400}.
 $$
 
 Let $W$ be a finite set of orthogonal matrices in dimension at most $n$,
@@ -123,7 +123,7 @@ $1/1000$. The conclusion of `packing_exact` is $|W|<2^h$.
 See [RotationPacking](PowerGap/Rotations.lean).
 
 [DimensionTransfer](PowerGap/DimensionTransfer.lean) converts this to the
-common exponent $1+300000/299700$. The
+common exponent $1+300000/299400$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
 inequalities and the explicit coefficient.
 
@@ -153,7 +153,7 @@ group action.
 The proof retains extra information from the selection step
 to obtain the adjusted obstruction below. In this part write
 $N=t^{300000}$ for the dimension bound, with word horizon
-$2^{t^{285000}}$ and lower bound $t^{599700}$ on the number
+$2^{t^{285000}}$ and lower bound $t^{599400}$ on the number
 of bits in the alphabet.
 For a labelled family of rotations define its price at width $\rho$
 to be the least number of classes of operator diameter at most $\rho$
@@ -172,18 +172,18 @@ compressions, keeping input and output embeddings separately.
 [TraceBlock](PowerGap/TraceBlock.lean) transfers the upper bound on
 separated families of relative words to the selected block.
 
-The resulting block has dimension at least $t^{299699}$ and price
-at least $2^{t^{599399}}$. Even after losing $t^{444000}$ bits,
+The resulting block has dimension at least $t^{299399}$ and price
+at least $2^{t^{598799}}$. Even after losing $t^{420000}$ bits,
 the relative rotations based at a retained label cannot preserve
 both sides of an orthogonal splitting to the scheduled tolerance
-if both dimensions are at least $t^{150000}$. The second selection
+if both dimensions are at least $t^{130000}$. The second selection
 in `Strong.weak_block` uses a higher rank threshold and allows
 a larger loss. [Fix](PowerGap/Fix.lean) proves that in this second
-block one can prescribe up to $t^{289790}$ unit vectors and ensure
+block one can prescribe up to $t^{289840}$ unit vectors and ensure
 every relative word of length $q$ moves each vector by at most
-$q\,2^{-t^{4900}}$. This leaves another $t^{594000}$ bits of
+$q\,2^{-t^{4570}}$. This leaves another $t^{594000}$ bits of
 restriction before a splitting can occur with both dimensions at
-least $t^{295310}$.
+least $t^{295630}$.
 
 ## Spectral cuts and averaging
 
@@ -305,18 +305,18 @@ The stronger form used here is `no_ready`. At each $t\ge600001$,
 failure of the expansion property would produce an adjusted family
 [`ReadyBlock t`](PowerGap/Ready.lean). The proof continues on this block.
 
-Write $d$ for the new dimension. Then $t^{299698}\le d\le t^{300000}$.
-The adjusted letters have price at least $2^{t^{599399}}$ at
+Write $d$ for the new dimension. Then $t^{299398}\le d\le t^{300000}$.
+The adjusted letters have price at least $2^{t^{598799}}$ at
 diameter $3/10000$, even after the corrections and loss of columns.
 [DensityBudget](PowerGap/DensityBudget.lean) also gives at least
-$2d_0t^{299699}$ bits in the original selected dimension $d_0$.
-The log loss is at most $t^{599397}$. Since $d\le d_0$,
-the adjusted price still requires at least $dt^{299699}$ bits.
-This restarts the selection inequality with $h=t^{599699}$
+$2d_0t^{299399}$ bits in the original selected dimension $d_0$.
+The log loss is at most $t^{598797}$. Since $d\le d_0$,
+the adjusted price still requires at least $dt^{299399}$ bits.
+This restarts the selection inequality with $h=t^{599399}$
 and pays for the dimension-dependent code estimate below.
 
 The letters commute exactly with the scalar list. Every partition of their
-labels into at most $2^{t^{390000}}$ classes has a nonempty cell
+labels into at most $2^{t^{410000}}$ classes has a nonempty cell
 on which the scalar tests above work after rebasing.
 [Cap](PowerGap/Cap.lean) also carries the upper packing bound for
 relative words through the adjustments. Both restrictions on the
@@ -336,25 +336,25 @@ and multiplying by the transpose. Suppose that
 - every contraction against a vector in $F$ is orthogonal to the
   scalar list in Hilbert–Schmidt inner product, and
 - for each relative letter $U$ there is an orthogonal $W$ on $F$
-  with $2\|T-(U\otimes U\otimes W)T\|\le a\,2^{t^{54900}}$.
+  with $2\|T-(U\otimes U\otimes W)T\|\le a\,2^{t^{55600}}$.
 
-Then $\|R_{12}\|\le2t^{-74000}$. In particular the estimate is
+Then $\|R_{12}\|\le2t^{-84500}$. In particular the estimate is
 independent of the number of slots grouped into $F$.
 
 Here is why the rank error is affordable.
 [SpectralPeak](PowerGap/SpectralPeak.lean) isolates a nearly invariant
-space of dimension at most $t^{74000}$ containing a unit vector $Y$
+space of dimension at most $t^{84500}$ containing a unit vector $Y$
 with large quadratic form if the bound fails.
 [RecordBounds](PowerGap/RecordBounds.lean) records the induced action
 on this space. On a common cell the scalar test then applies to $Y$.
 Its low-rank part has Hilbert–Schmidt norm at most four, since a
-scalar matrix and a matrix of rank at most $8t^{150000}$ make an angle
+scalar matrix and a matrix of rank at most $8t^{130000}$ make an angle
 close to a right angle. Pair $Y$ with $R_{12}Y$. The scalar vanishes
 by the second assumption. The first gives an operator norm bound
 $\sqrt{10/d}$ for $R_{12}Y$ viewed as a matrix.
 [FlatTest](PowerGap/FlatTest.lean) and [PairBudget](PowerGap/PairBudget.lean)
-bound the low-rank contribution by $4\sqrt{80t^{150000}/d}$ and the
-tail by $4\sqrt d\,2^{-t^4}$. Their sum is at most $t^{-74000}$.
+bound the low-rank contribution by $4\sqrt{80t^{130000}/d}$ and the
+tail by $4\sqrt d\,2^{-t^4}$. Their sum is at most $t^{-84500}$.
 Thus no deletion of exceptional directions is needed for this estimate.
 
 ### Sampling a tensor with signs
@@ -386,24 +386,24 @@ kernel has nonnegative entries and row sums at most $(2/m)^k$.
 [MultiCut](PowerGap/MultiCut.lean) uses the hypothesis on $\theta$
 for $k=1$. The other terms need only the total mass bound.
 
-[PairSample](PowerGap/PairSample.lean) supplies $\theta=2t^{-74000}$
+[PairSample](PowerGap/PairSample.lean) supplies $\theta=2t^{-84500}$
 from the preceding tensor estimate, for every choice of the second
 slot. The coefficient space for the remaining slots may depend on that
-choice. Taking $j\le t^{23620}$ and $m=t^{250650}$ gives squared error
-at most $t^{-301029}$. The proof below uses this error after scaling the sample by $d$.
+choice. Taking $j\le t^{26620}$ and $m=t^{244550}$ gives squared error
+at most $t^{-302429}$. The proof below uses this error after scaling the sample by $d$.
 
 ### Excluding a flat harmonic tensor
 
 [FlatHarmonic](PowerGap/FlatHarmonic.lean) proves `Sketch.no_flat`.
 Take a family satisfying the adjusted obstruction in dimension $d$.
 Let $T$ be a unit real tensor with a distinguished slot and
-$j\le t^{23620}$ other slots. Suppose its row covariance $R$ in the
+$j\le t^{26620}$ other slots. Suppose its row covariance $R$ in the
 distinguished slot satisfies $d\|R\|\le10$. Suppose also that
 contracting that slot and any one other slot against any member of
 the scalar list gives zero. Then there is a relative letter $U$ with
 
 $$
-2\|T-U^{\otimes(j+1)}T\|>a\,2^{t^{54900}}.
+2\|T-U^{\otimes(j+1)}T\|>a\,2^{t^{55600}}.
 $$
 
 Here $a$ is the tracking error as above. The harmonicity assumption
@@ -414,13 +414,13 @@ also handles $j=0$.
 
 The proof uses the sample $Y$ above. [ProbeCell](PowerGap/ProbeCell.lean)
 records the images of the signed rows divided by $d$ to diameter
-$2^{-t^{23650}}$. This costs at most $t^{598000}$ bits. On a retained
+$2^{-t^{26750}}$. This costs at most $t^{598000}$ bits. On a retained
 cell any two letters $V,W$ satisfy $\|(V-W)Y\|\le 2^{-t^4}$ if the
 displacement test fails for every relative letter.
 [TraceCost](PowerGap/TraceCost.lean) uses the median cut and trace
-normalization to show $\|I-dY\|_{\mathrm{HS}}^2\le t^{299000}$.
+normalization to show $\|I-dY\|_{\mathrm{HS}}^2\le t^{298000}$.
 [SampleDrop](PowerGap/SampleDrop.lean) cuts this error at $1/100000$,
-leaving at most $t^{299100}$ exceptional columns. Recording just these
+leaving at most $t^{298100}$ exceptional columns. Recording just these
 columns at diameter $2^{-18}$ also fits inside the initial budget.
 [NoSample](PowerGap/NoSample.lean) gives the resulting contradiction
 to the lower bound for the price.
@@ -432,15 +432,15 @@ arguments are required to exclude the block itself.
 
 [ProjectionCapture](PowerGap/ProjectionCapture.lean) proves `Sketch.common` for the same
 adjusted block. There is **one** subspace $Q$ of dimension at most
-$t^{150000}$ such that the following holds for every orthogonal
-projection $P$ of rank at most $t^{150000}$. Suppose
+$t^{130000}$ such that the following holds for every orthogonal
+projection $P$ of rank at most $t^{130000}$. Suppose
 
 $$
-\|PV-VP\|\le a\,2^{t^{54900}}
+\|PV-VP\|\le a\,2^{t^{55600}}
 $$
 
 for all relative letters $V$. Then every unit vector $x$ orthogonal
-to $Q$ satisfies $\|Px\|\le2^{-t^{27000}}$. The dual estimate
+to $Q$ satisfies $\|Px\|\le2^{-t^{28000}}$. The dual estimate
 bounds the distance to $Q$ of every unit vector in the range of $P$.
 There is no bound on the number of projections tested.
 
@@ -466,25 +466,25 @@ gives the general statement with all the required inequalities, and
 [PairResolution](PowerGap/PairResolution.lean) proves
 `Sketch.pair_resolution`. Work with the adjusted block and the
 single space $Q$ from the preceding argument. A real tensor $T$ of
-norm at most one has a distinguished slot and $j\le t^{23620}$
+norm at most one has a distinguished slot and $j\le t^{26620}$
 other slots. Assume all relative letters move $T$ by at most
 $\epsilon$, where
 
 $$
-2^{t^{27006}}\epsilon \le a\,2^{t^{54900}}.
+2^{t^{28006}}\epsilon \le a\,2^{t^{55600}}.
 $$
 
 Then there is a sum $H$ of at most $4j$ pair insertions such that
 
 $$
-\|(I-P_Q)_1(T-H)\|\le 4\cdot 2^{-t^{27000}}.
+\|(I-P_Q)_1(T-H)\|\le 4\cdot 2^{-t^{28000}}.
 $$
 
 Here $P_Q$ projects onto $Q$ and the subscript indicates the
 distinguished slot. Each summand pairs that slot with one other slot
 using a unit tensor in the scalar space. The remaining tensor has two
 fewer slots, norm at most six, and displacement under each relative
-letter at most $2\cdot 2^{t^{27006}}\epsilon$. When $j=0$, the sum is empty.
+letter at most $2\cdot 2^{t^{28006}}\epsilon$. When $j=0$, the sum is empty.
 
 [SlotTest](PowerGap/SlotTest.lean) bounds overlap for different pairs
 by $1/\sqrt d$ times the product of the input norms.
@@ -493,7 +493,7 @@ input norm by twice the norm of the sum. For any tensor $W$ in this
 space of sums, it also proves
 
 $$
-\sqrt d\,\|\mathrm{mat}(W)\|\le t^{23630}\|W\|.
+\sqrt d\,\|\mathrm{mat}(W)\|\le t^{26630}\|W\|.
 $$
 
 [Peel](PowerGap/Peel.lean) cuts off the concentrated part of the
@@ -502,7 +502,7 @@ component introduced in the insertion space by that cut.
 [ReturnSmall](PowerGap/ReturnSmall.lean) then applies the flat
 harmonic obstruction to bound the residual norm by $2/3$.
 [ManyRemovals](PowerGap/ManyRemovals.lean) iterates the argument
-$2t^{27000}$ times, with a separate bound for the accumulated
+$2t^{28000}$ times, with a separate bound for the accumulated
 displacement. It uses the same $Q$ throughout.
 
 ### Simultaneous moment comparison
@@ -510,24 +510,24 @@ displacement. It uses the same $Q$ throughout.
 [Design](PowerGap/Design.lean) constructs a probability law $\nu$
 on words in the relative letters of the adjusted block. Its inverse
 has the same distribution. There is a single exceptional subspace $Q$
-of dimension at most $t^{150000}$. Let $V$ be any rotation commuting
+of dimension at most $t^{130000}$. Let $V$ be any rotation commuting
 with the scalar list and fixing $Q$ pointwise. For every product
-$f$ of at most $t^{23620}$ real matrix coefficients between vectors
+$f$ of at most $t^{26620}$ real matrix coefficients between vectors
 in the unit ball, the same law satisfies
 
 $$
 \left|\mathbb E_{X\sim\nu} f(X)-\mathbb E_{X\sim\nu} f(VX)\right|
- \le 2^{-t^{26000}}.
+ \le 2^{-t^{27700}}.
 $$
 
-The words have length at most $2q$, where $q\le 2^{t^{212000}}$
+The words have length at most $2q$, where $q\le 2^{t^{232000}}$
 and $qa\le 2^{-t^{52000}}$. The control of the product $qa$
 matters when comparing the adjusted words with the original ones.
 
 [SlotProjection](PowerGap/SlotProjection.lean) telescopes the
 projections in different slots. [PartialMotion](PowerGap/PartialMotion.lean)
 uses this and the reduction by two slots in an induction on tensor order.
-The input displacement allowance is $a\,2^{t^{54000}}$.
+The input displacement allowance is $a\,2^{t^{55000}}$.
 [MomentLaw](PowerGap/MomentLaw.lean) applies the result to the finite
 average from [LawCost](PowerGap/LawCost.lean).
 [SymLaw](PowerGap/SymLaw.lean) makes it reversible by taking the
@@ -543,9 +543,9 @@ which kills the exceptional space and commutes with the scalar list.
 At step $s$ its Cayley rotation has operator distance at most $s^2$
 from $I+sH$. [PolyTest](PowerGap/PolyTest.lean) controls matrix
 coefficient products by duality. [FirstOrder](PowerGap/FirstOrder.lean)
-tracks the first-order error. With $s=2^{-t^{25500}}$,
+tracks the first-order error. With $s=2^{-t^{27500}}$,
 [PolyMean](PowerGap/PolyMean.lean) bounds the mean derivative in
-absolute value by $2^{-t^{25000}}$ under the stated degree and cost
+absolute value by $2^{-t^{27000}}$ under the stated degree and cost
 bounds.
 
 Let $X,Z$ be contractions, put $Y=UZU^*$ and write $A_k=Y(XY)^k$.
@@ -560,11 +560,11 @@ contraction $D$.
 from sums of products of two traces to act as the weight.
 For contractions $B,S$, with $H$ thin at cost $\epsilon$ and
 $BS$ thin at cost $\eta$, the bound in `Tangent.loop_average`
-for $10k+17\le t^{23620}$ is
+for $10k+17\le t^{26620}$ is
 
 $$
 \left|\mathbb E_U f(U)\tau(BS\,\partial_H A_k)\right|
-\le 2^{-t^{25000}}+16(k+1)(k+2)\epsilon\eta .
+\le 2^{-t^{27000}}+16(k+1)(k+2)\epsilon\eta .
 $$
 
 The two small factors come from distinct insertions in the
@@ -613,7 +613,7 @@ $$
 
 [JointSample](PowerGap/JointSample.lean) selects one relative word
 $U$ of length at most $2q$ for each given pair $X,Z$ of contractions.
-With $L=t^{23600}$, each of the four coordinates and each $m\le L$
+With $L=t^{26600}$, each of the four coordinates and each $m\le L$
 has a sum of absolute errors over $0\le k<L$ at most $t^{-15000}$.
 The same holds for $Z,X$ and $U^{-1}$. The next step interprets
 these errors as scalar moment recurrences.
@@ -647,17 +647,17 @@ Take $Y=UX^{-1}U^{-1}$. The new word $XY$ has trace within
 $2t^{-15000}$ of $|\sigma(X)|^2$ by
 [CommutatorStep](PowerGap/CommutatorStep.lean).
 While $|\sigma(X)|>1/100$, the deficit from one grows by a factor
-of at least $201/200$ if it starts at least $t^{-310}$. Each step
+of at least $201/200$ if it starts at least $t^{-610}$. Each step
 changes word length $n$ to at most $2n+4q$.
 
 [BiasedWord](PowerGap/BiasedWord.lean) combines these estimates.
 Given the design and **one relative letter** with
-$t^{-154}\le|\sigma(X)|\le 1-t^{-310}$, there is a relative word
-$W$ of length at most $t^{124001}(q+1)$ with
+$t^{-304}\le|\sigma(X)|\le 1-t^{-610}$, there is a relative word
+$W$ of length at most $t^{244001}(q+1)$ with
 
 $$
-\tau(W)\ge t^{-619},\qquad
-\sum_{k=1}^{t^{23600}}|\sigma(W^k)|\le 1/100 .
+\tau(W)\ge t^{-1219},\qquad
+\sum_{k=1}^{t^{26600}}|\sigma(W^k)|\le 1/100 .
 $$
 
 ### Finding the starting letter and cutting the average
@@ -684,20 +684,20 @@ $8(N+k-1)\theta^2\le k$, then $4B\theta^{2k}\le1$. Thus
 [OneSidedCode](PowerGap/OneSidedCode.lean) gives $M\le4B/\theta$.
 
 [LinearCode](PowerGap/LinearCode.lean) applies this with
-$N\le d t^{300000}$ and $k=d t^{299693}$. Take $\theta=t^{-154}$ and normalize matrices in the Hilbert–Schmidt
-norm. One can partition into at most $2^{dt^{299696}}$ clusters
+$N\le d t^{300000}$ and $k=d t^{299393}$. Take $\theta=t^{-304}$ and normalize matrices in the Hilbert–Schmidt
+norm. One can partition into at most $2^{dt^{299396}}$ clusters
 whose members have inner product at least $\theta$ with the center.
 Subtract the scalar projection from a relative matrix $X$ based at
 the center. The squared normalized norm that remains is
-$1-|\sigma(X)|^2$. If every $|\sigma(X)|$ exceeds $1-t^{-310}$,
+$1-|\sigma(X)|^2$. If every $|\sigma(X)|$ exceeds $1-t^{-610}$,
 [ScalarCluster](PowerGap/ScalarCluster.lean) covers that cluster
 at the original operator diameter with at most
-$2^{32+40t^{299695}d}$ cells, where $d$ is the dimension.
-Together these costs are less than $dt^{299699}$ bits, too few for the adjusted family.
+$2^{32+40t^{299395}d}$ cells, where $d$ is the dimension.
+Together these costs are less than $dt^{299399}$ bits, too few for the adjusted family.
 
 [StartingLetter](PowerGap/StartingLetter.lean) therefore removes
 the extra hypothesis in the word construction. For its output
-$W$ let $L=t^{23600}$ and let $B$ average conjugation by
+$W$ let $L=t^{26600}$ and let $B$ average conjugation by
 $W^j$ for $0\le j<L$. On the real tensor square,
 [AdAverage](PowerGap/AdAverage.lean) gives
 
@@ -706,9 +706,9 @@ $$
 $$
 
 [SparseAd](PowerGap/SparseAd.lean) obtains a subspace of dimension
-at most $8t^{576400}$ on whose orthogonal complement $B$ has operator
+at most $8t^{573400}$ on whose orthogonal complement $B$ has operator
 norm at most $1/2$. The same word has normalized real trace at least
-$t^{-619}$ and length at most $t^{124001}(q+1)$.
+$t^{-1219}$ and length at most $t^{244001}(q+1)$.
 
 ### Comparing a biased family with one final net
 
@@ -718,10 +718,10 @@ $r$, the projected differences retain at least $r/4$ if their
 conjugates lie within $\delta$ of a common conjugate and
 $8L\delta\le r$. Thus
 [CommutantCount](PowerGap/CommutantCount.lean) bounds the number
-per cell by $2^{8\ell t^{576400}}$ when
+per cell by $2^{8\ell t^{573400}}$ when
 $1+r/8\le 2^\ell r/8$.
 
-[NetPlateau](PowerGap/NetPlateau.lean) takes $t^{11780}$ steps with
+[NetPlateau](PowerGap/NetPlateau.lean) takes $t^{13250}$ steps with
 
 $$
 N_j=2^{5j+t^{6000}}(q+1),\qquad
@@ -731,16 +731,16 @@ $$
 
 The logarithms of cardinalities use base two. At some step the
 net size from length $N_j$ at resolution $r_j$ to length $32N_j$
-at resolution $r_{j+1}$ grows by a factor at most $2^{t^{588220}}$.
+at resolution $r_{j+1}$ grows by a factor at most $2^{t^{586750}}$.
 Conjugating the biased word and taking an $s_j$-net costs at most
 that much again, by the cell estimate.
 
 [PlaneAverage](PowerGap/PlaneAverage.lean) transfers the trace
-to a weak input space of dimension at least $t^{299698}$.
+to a weak input space of dimension at least $t^{299398}$.
 [PartOrbit](PowerGap/PartOrbit.lean) gives a family of words
 of length at most $8N_j$, separated by $s_j$, whose normalized
-compression traces are at least $t^{-619}/2$. A **single** finer
-net at length $32N_j$ has at most $2^{3t^{588220}}$ times as
+compression traces are at least $t^{-1219}/2$. A **single** finer
+net at length $32N_j$ has at most $2^{3t^{586750}}$ times as
 many elements as this family.
 
 [CountingBlock](PowerGap/CountingBlock.lean) retains the weak block,
@@ -750,10 +750,10 @@ It suffices to exclude this configuration for all sufficiently large $t$.
 ### Testing one input at a time
 
 [WeakObstruction](PowerGap/WeakObstruction.lean) reduces the remaining
-task to a cap estimate on a single weak space. Write $b=t^{-619}$,
-$T=t^{289790}$ and $G=2^{t^{298450}}$. After fixing at most $T$
+task to a cap estimate on a single weak space. Write $b=t^{-1219}$,
+$T=t^{289840}$ and $G=2^{t^{296950}}$. After fixing at most $T$
 previous inputs, the current weak family still has covering number
-at least $2^{t^{599396}}$. Its no-splitting condition allows a further
+at least $2^{t^{598796}}$. Its no-splitting condition allows a further
 restriction costing at most $t^{594000}$ bits.
 
 The required estimate is
@@ -781,7 +781,7 @@ there are no corrections left, separation forces an injection
 into the surviving centers, contradicting
 
 $$
-G^T=2^{t^{588240}}>2^{3t^{588220}}.
+G^T=2^{t^{586790}}>2^{3t^{586750}}.
 $$
 
 [WeakLaw](PowerGap/WeakLaw.lean) constructs a finite distribution
@@ -792,7 +792,7 @@ reweighting.
 [GaussianReach](PowerGap/GaussianReach.lean) proves a sufficient
 condition for the cap estimate. For a standard real Gaussian $g$,
 it suffices to reach within $b/16$ of some multiple $a g$ with
-$|a|\, t^{149229}<b/16$ outside an exceptional set controlled
+$|a|\, t^{148479}<b/16$ outside an exceptional set controlled
 by a nonnegative function of mean at most $1/4$. Both signs are
 allowed. [GaussianPeak](PowerGap/GaussianPeak.lean) and
 [PeakCount](PowerGap/PeakCount.lean) give the exact Gaussian
@@ -810,13 +810,17 @@ z=\frac{g}{\max(\sqrt d,\lVert g\rVert)},\qquad
 u=f(g)-\langle f(g),z\rangle z.
 $$
 
-It suffices for all but a $b/16$ fraction of a basis to admit
-such a choice with
+[CappedLoss](PowerGap/CappedLoss.lean) uses the rescaled vector
+$h=u/\max(t^{-1221},\lVert u\rVert)$. It suffices for all but
+a $b/16$ fraction of a basis to admit such a choice with
 
 $$
-\mathbb E_g\left(1-\lVert f(g)\rVert^2+\lVert u\rVert^2\right)
- \le t^{-1243}.
+\mathbb E_g\left(t^{2442}(1-\lVert f(g)\rVert^2)+\lVert h\rVert^2\right)
+ \le t^{-2}.
 $$
+
+At a point where this loss is at most $1/t$, one has
+$\lVert u\rVert\le t^{-1221}$.
 
 [TruncatedAxis](PowerGap/TruncatedAxis.lean) makes $z$ globally
 Lipschitz, including at zero. [Transverse](PowerGap/Transverse.lean)
@@ -877,19 +881,27 @@ This permits the spectral cut used in the next step.
 
 ### A single input
 
+[RadialField](PowerGap/RadialField.lean) proves that the rescaled
+field $h$ is approximately equivariant as well.
 [WeakMedian](PowerGap/WeakMedian.lean) cuts the covariance of
-the transverse residual at each basis input separately. Each
+$h$ at each basis input separately. Each
 cut produces an exceptional subspace $T$ of dimension at most
-$2t^{295310}$. [WeakCapture](PowerGap/WeakCapture.lean) gives
+$2t^{295630}$. [WeakCapture](PowerGap/WeakCapture.lean) gives
 one subspace $Q$ of at most the same dimension with
 $\lVert P_T P_{Q^\perp}\rVert\le 2^{-t^{10}}$ for every cut.
 This permits the average bound on $Q$ to control the exceptions
 even though they vary with the input.
 
-[ResidualCut](PowerGap/ResidualCut.lean) discards at most a
-$b/16$ fraction of the input basis. For every other input,
-$\mathbb E\lVert P_T u\rVert^2\le t^{-3750}$.
-Write $f=P_{T^\perp}u$, $C=\mathbb E ff^*$ and
+[CappedCut](PowerGap/CappedCut.lean) applies the average bound for
+the original field $u$ to the subspaces chosen using $h$. Outside
+at most a $b/16$ fraction of the basis this gives
+
+$$
+\mathbb E\lVert P_T u\rVert^2\le t^{-2500},\qquad
+\mathbb E\lVert P_T h\rVert^2\le t^{-58}.
+$$
+
+From now on write $f=P_{T^\perp}h$, $C=\mathbb E ff^*$ and
 $a=\mathbb E\lVert f\rVert^2$. Then
 [ProjectedField](PowerGap/ProjectedField.lean) controls the
 equivariance of $f$ globally. [ScalarBounds](PowerGap/ScalarBounds.lean)
@@ -903,19 +915,19 @@ $$
 
 [OneInput](PowerGap/OneInput.lean) reduces a possible failure
 of the rotation estimate to a single unit input with these
-properties and mean loss greater than $t^{-1243}$. The next two
+properties and mean capped loss greater than $t^{-2}$. The next two
 steps control the length deficit of the tilted mean and the
 residual energy $a$. If the average deficit
-of squared length is at most $t^{-1245}$, then this input
-must have $a>t^{-1244}$.
+of squared length is at most $t^{-2450}$, then this input
+must have $a>t^{-3}$.
 
 ### Length of the tilted mean
 
 [ForcedEnergy](PowerGap/ForcedEnergy.lean) verifies the length
 estimate for every unit input. The resulting transverse energy
-satisfies $a>t^{-1244}$ in any remaining obstruction. Its covariance
-on the retained subspace has lower bound $Yt^{-301245}I$, where
-$Y=a t^{1244}>1$.
+satisfies $a>t^{-3}$ in any remaining obstruction. Its covariance
+on the retained subspace has lower bound $Yt^{-300004}I$, where
+$Y=a t^{3}>1$.
 
 Here is the reason for the length estimate. Before clipping, let
 $Y=Vx$ under the tilted law at $g$, let $m(g)$ be its mean, and
@@ -945,7 +957,7 @@ $$
 
 [LengthDeficit](PowerGap/LengthDeficit.lean) bounds the additional
 loss from clipping by $d/L$. Choosing $s=t^{-450000}$ gives the
-claimed squared-length deficit of at most $t^{-1245}$.
+claimed squared-length deficit of at most $t^{-2450}$.
 We now exclude this much energy in the retained transverse field.
 
 ### Testing the transverse residual
@@ -1005,15 +1017,27 @@ values, compressing on both sides to preserve skew symmetry.
 row of $D$ against a Gaussian vector. For any continuous field $v$
 in the unit ball, this gives
 
-$$
+$
 \mathbb E\langle v(g),Dg\rangle^2
 \le \lVert D\rVert_{\mathrm{HS}}^2
 (t^4\mathbb E\lVert v(g)\rVert^2+2t^{-300000}).
+$
+
+[ProjectedProbe](PowerGap/ProjectedProbe.lean) treats the small skew
+part $X$ differently. Write $P=P_T$ and $Q=I-P$. Then
+
+$$
+\langle f(g),Xg\rangle =
+ \langle h(g),QXQg\rangle+\langle f(g),XPg\rangle .
 $$
 
-[ProbeError](PowerGap/ProbeError.lean) applies this to a discarded
-field which can depend on $D$ and $g$. [SmallProbe](PowerGap/SmallProbe.lean) then deals with the
-low rank pieces by projecting the field onto their ranges.
+The first term uses a skew map on the full rescaled field.
+Its mean square costs at most $t^{2442}$ times the corresponding
+estimate on $u$. The second map has rank at most $\dim T$.
+For the scalar $sI$ the cost of replacing $f$ by $h$ is at most
+$s^2\dim T$ in squared mean, and $|s|\le t^{-149697}$.
+[SmallProbe](PowerGap/SmallProbe.lean) handles the low-rank
+pieces by projecting the field onto their ranges.
 
 ### The mixed covariance
 
@@ -1030,11 +1054,11 @@ family. The proof proceeds in three steps.
 
 1. [MixedMotion](PowerGap/MixedMotion.lean) controls the commutator of
    $B$ with the tensor action. [MixedSize](PowerGap/MixedSize.lean)
-   bounds its squared Hilbert–Schmidt norm by $t^{150305}$ using
+   bounds its squared Hilbert–Schmidt norm by $t^{150605}$ using
    the fourth moment of a scalar Gaussian and the output covariance.
 2. If the claimed bound fails, [UpperWitness](PowerGap/UpperWitness.lean)
    cuts the spectrum just above $t^{-3731}$ along a gap. It gives
-   an almost invariant subspace of rank at most $t^{158000}$
+   an almost invariant subspace of rank at most $t^{158200}$
    and a unit vector in it with quadratic form above $t^{-3731}$.
 3. [MixedCell](PowerGap/MixedCell.lean) records the actions on the
    subspace within the allowed cost of $t^{594000}$ bits. In the
@@ -1137,24 +1161,24 @@ $$
 $$
 
 For the outer product of the selected field,
-[EmpiricalField](PowerGap/EmpiricalField.lean) takes $m=t^{299389}$
+[EmpiricalField](PowerGap/EmpiricalField.lean) takes $m=t^{298789}$
 and finds a single matrix of Hilbert–Schmidt norm at most
-$t^{300000}$ with squared sampling error at most $Y^2t^{-303112}$.
-Indeed $a t^{-2485}=Yt^{-3729}\le Y^2t^{-3729}$, and
-$299389+3729>303113$. [EnergyVariance](PowerGap/EnergyVariance.lean)
+$t^{300000}$ with squared sampling error at most $Y^2t^{-301275}$.
+Indeed $a t^{-2485}=Yt^{-2488}\le Y^2t^{-2488}$, and
+$298789+2488>301276$. [EnergyVariance](PowerGap/EnergyVariance.lean)
 uses this same $Y$ for the covariance and the squared error.
 
 ### The price of the recorded columns
 
-[SampleLower](PowerGap/SampleLower.lean) discards at most $t^{299388}$
-right singular directions of the sampling error above $Yt^{-301246}$.
+[SampleLower](PowerGap/SampleLower.lean) discards at most $t^{298788}$
+right singular directions of the sampling error above $Yt^{-300005}$.
 The factor $Y$ cancels when comparing the squared error with this
 threshold squared. Adjoin these directions,
 the original exceptional space and the range of the Gaussian matrix to
-form $W$. Then $\dim W\le t^{299390}$ and the sign average $R$ satisfies
+form $W$. Then $\dim W\le t^{298790}$ and the sign average $R$ satisfies
 
 $$
-\langle Rw,w\rangle\ge t^{-301246}\lVert w\rVert^2\qquad(w\perp W).
+\langle Rw,w\rangle\ge t^{-300005}\lVert w\rVert^2\qquad(w\perp W).
 $$
 
 Let $D$ be a relative letter minus the identity. If its restriction to
@@ -1165,14 +1189,14 @@ vector $z$ and the projection $w$ of $D^*z$ onto $W^\perp$,
 
 $$
 \lVert w-D^*z\rVert\le t^{-2000000},\qquad
-\langle Rw,w\rangle\le t^{-1599994}.
+\langle Rw,w\rangle\le t^{-1579994}.
 $$
 
 Consequently $\lVert D\rVert\le1/10000$. Recording the columns on $W$
 to diameter $2^{-t^4}$ therefore suffices to cover the family.
 [SamplePrice](PowerGap/SamplePrice.lean) gives an upper bound of
-$(t^4+3)t^{299390}t^{300000}\le t^{599395}$ bits. The lower bound
-on the same covering number is $t^{599396}$ bits.
+$(t^4+3)t^{298790}t^{300000}\le t^{598795}$ bits. The lower bound
+on the same covering number is $t^{598796}$ bits.
 [RotationTheorem](PowerGap/RotationTheorem.lean) obtains the contradiction
 and proves the rotation estimate. [Main](PowerGap/Main.lean) applies
 it to the full growth theorem.

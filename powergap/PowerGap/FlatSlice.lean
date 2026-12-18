@@ -53,10 +53,10 @@ set_option exponentiation.threshold 1200000
 theorem slice_bound (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 ≤ 1)
     (fixed : ∀ V ∈ relatives s U, ∃ W : Rot F,
       2*‖slice e b c v-congrIsometry (congrIsometry V V) W (slice e b c v)‖ ≤
-        scalarTrack t i h*tower t 57060)
+        scalarTrack t i h*tower t 57850)
     (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (harm : ∀ y, PairHarmonic J K (reframe e b v y)) :
-    purity e v ≤ 2*threshold t := by
+    ‖mat (raw (reframe e b v))‖ ≤ 2*threshold t := by
   have n : ‖slice e b c v‖ ≤ 1 := by
     apply le_of_sq_le_sq _ zero_le_one
     rw [slice_mass,one_pow]
@@ -72,9 +72,7 @@ theorem slice_bound (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 ≤ 1
     exact q
   have w := a.flat_pair n fixed (by rwa [slice_cov]) u
   rw [slice,pack_cov] at w
-  rw [purity_eq e b]
-  exact (raw_sq _).trans ((mul_le_of_le_one_right (norm_nonneg _)
-    ((reframe_total e b v).le.trans norm)).trans w)
+  exact w
 
 end Sketch
 end BGT.Gap.Power.Rotations

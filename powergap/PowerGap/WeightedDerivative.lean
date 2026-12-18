@@ -78,9 +78,9 @@ theorem Tangent.weighted (h : Tangent Q J K H) (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (a : MomentLaw law t Q J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (l : Thin B ε) (k : ℕ)
-    (w : Weight (h.cayley (stride t)) t m D u) (ord : m + (5*k+4) + 1 ≤ t^56530) :
+    (w : Weight (h.cayley (stride t)) t m D u) (ord : m + (5*k+4) + 1 ≤ t^57320) :
     |law.mean (fun U => u U * tau (B*insertions X (Sketch.spun Z U) H k))| ≤
-      (tower t 56570)⁻¹ + D*ε := by
+      (tower t 57360)⁻¹ + D*ε := by
   obtain ⟨v,p,c⟩ := w
   have r := (p.mul (h.trace big dim x z b k) big).mean big a
     (h.admissible _) ord

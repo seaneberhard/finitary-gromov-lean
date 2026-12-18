@@ -30,7 +30,7 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
 set_option maxHeartbeats 650000 in
-theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 11650) (big : 600001 ≤ t) (rank : t^277498 ≤ finrank ℝ E)
+theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 11850) (big : 600001 ≤ t) (rank : t^277198 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L)
@@ -49,7 +49,7 @@ theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 11650) (big : 600001 ≤ t)
   obtain ⟨Y,y,w,us,m,e,z⟩ := kernel_rows n (rowLoss_pos _) (invPower_pos big (ℓ+4)).le
     point (fun U => blade (A U)) dir (fun _ _ => point_unit _) (fun _ _ => blade_unit _) margin
   have high (Z : Rot E) (hz : Z ∈ w) :
-      1-bias J (Y⁻¹*Z) ≤ invPower t 23300 := by
+      1-bias J (Y⁻¹*Z) ≤ invPower t 23700 := by
     have eq : (A Y)⁻¹*A Z = Y⁻¹*Z := by unfold A; group
     obtain ⟨low,det⟩ := z Z hz
     rw [point,point,frame_pair,← eq] at low

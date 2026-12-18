@@ -62,9 +62,9 @@ theorem rigid_rel (a : Ready big i h s U J K) :
 
 theorem common (a : Ready big i h s U J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^119175 ∧
-      Captures (relatives s U) id (t^119175) (scalarTrack t i h*tower t 57060)
-        (tower t 56640)⁻¹ Q := by
-  apply CaptureBudget.common (m := 2^(t^56650)) (g := (tower t 56660)⁻¹)
+      Captures (relatives s U) id (t^119175) (scalarTrack t i h*tower t 57850)
+        (tower t 57430)⁻¹ Q := by
+  apply CaptureBudget.common (m := 2^(t^57440)) (g := (tower t 57450)⁻¹)
     (τ := (strong big).τ i-4*scalarTrack t i h)
   have p := (stage_δ big i).le.trans (track_base big i h)
   refine ⟨rigid_rel a,capture_dim big a.rank,mul_nonneg p (tower_pos _ _).le,

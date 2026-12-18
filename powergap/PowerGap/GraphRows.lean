@@ -30,15 +30,15 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
-theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 11650) (big : 600001 ≤ t) (rank : t^277498 ≤ finrank ℝ E)
+theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 11850) (big : 600001 ≤ t) (rank : t^277198 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L) (bad : ¬ HigherStart t ℓ J L) :
     ∃ X ∈ a, ∃ u ⊆ a, u.Nonempty ∧ a.card ≤ rowLoss (finrank ℝ E)^3*u.card ∧
       (∀ Y ∈ u, meanScore a/2 ≤ ⟪point Y,frame (rotMean a)⟫) ∧
-      (∀ Y ∈ u, PhaseClose J (X⁻¹*Y) (invPower t 11650)) ∧
+      (∀ Y ∈ u, PhaseClose J (X⁻¹*Y) (invPower t 11850)) ∧
       ∀ Y ∈ u, ∀ Z ∈ u, ‖rotTrace J ((X⁻¹*Z)*(X⁻¹*Z)) -
-        rotTrace J ((X⁻¹*Y)*(X⁻¹*Y))‖ ≤ invPower t 11650 := by
+        rotTrace J ((X⁻¹*Y)*(X⁻¹*Y))‖ ≤ invPower t 11850 := by
   have low : invPower t (ℓ+4) ≤ meanScore a/8 := by
     rw [le_div_iff₀ (by norm_num : (0:ℝ) < 8),mul_comm]
     exact (invPower_gain big (by omega) (by norm_num)).trans hi

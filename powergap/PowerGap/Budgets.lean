@@ -41,8 +41,8 @@ theorem huge_ratio (big : 600001 ≤ t) (k : ℕ) (kp : 2 ≤ k) :
   exact_mod_cast e
 
 def strong (big : 600001 ≤ t) :
-    Schedule (t^300000) (t^577500) (t^119175) (t^396655) :=
-  geometric (j := t^180825) (z := 2^(t^57285)) (D := 4)
+    Schedule (t^300000) (t^577200) (t^119175) (t^389300) :=
+  geometric (j := t^180825) (z := 2^(t^58075)) (D := 4)
     (by have : 0 < t := by omega
         positivity)
     (by have : 0 < t := by omega

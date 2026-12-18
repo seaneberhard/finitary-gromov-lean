@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{3}{37}=2.081081081081\ldots
+\alpha_{\ast}=2+\frac{19}{231}=2.082251082251\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/277500>2+9/116$ in
+Lean proves $\alpha_{\ast}=1+300000/277200>2+3/37$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -84,11 +84,10 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The proof uses [induction on the trace exponent](powergap/PowerGap/TwoAscents.lean).
-Each count of conjugates either contradicts a variance bound or
-produces a new word with a stronger trace estimate. Only that word
-passes to the next count. The proof reserves disjoint ranges of word
-lengths and pays separately for each covering set.
+The gain in this revision comes from [summing the purities](powergap/PowerGap/TotalPurity.lean)
+of tensor reductions that share a distinguished slot. A partial transpose
+bounds products on disjoint sets of other slots. This improves the
+sampling error without recording any more sign vectors.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).

@@ -23,8 +23,8 @@ variable {t i j h q k e : ℕ} {r x y d : ℝ}
 def digitRank (t e : ℕ) : ℕ := t^(2*e-10)
 def digitBase (t e : ℕ) : ℕ := 2^(t^(300021-e))
 
-theorem digit_overflow (big : 600001 ≤ t) (u : 277497 ≤ e) (v : e ≤ 300000) :
-    2^(t^577504) < digitBase t e ^ digitRank t e := by
+theorem digit_overflow (big : 600001 ≤ t) (u : 277197 ≤ e) (v : e ≤ 300000) :
+    2^(t^577204) < digitBase t e ^ digitRank t e := by
   rw [digitBase,digitRank,← pow_mul,← pow_add]
   exact Nat.pow_lt_pow_right (by decide)
     (Nat.pow_lt_pow_right (by omega : 1 < t) (by omega))
@@ -59,7 +59,7 @@ theorem digit_dimensions (big : 600001 ≤ t) {d k : ℕ}
   exact Nat.pow_le_pow_right tp (by omega)
 
 theorem digit_precision (big : 600001 ≤ t) (p : 0 ≤ d) (dim : d ≤ power t 300000) :
-    d^8 * (tower t 56610)⁻¹ ≤ ((tower t 5)⁻¹)^2 := by
+    d^8 * (tower t 57400)⁻¹ ≤ ((tower t 5)⁻¹)^2 := by
   have v : d ≤ tower t 4 := dim.trans (polynomial_le_tower big (by decide) 4 (by decide))
   rw [← div_eq_mul_inv,inv_pow,← one_div,div_le_div_iff₀ (tower_pos _ _)
     (pow_pos (tower_pos _ _) _),one_mul]

@@ -3,6 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.Round
 public import PowerGap.Budgets
+public import PowerGap.DensityBudget
 
 /-! A one-parameter obstruction to a higher absolute exponent. One strong block also contains a weak block with a larger allowance for restricting labels. -/
 
@@ -20,25 +21,27 @@ variable {t i : ℕ} {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProduc
 
 structure Strong (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^299969 ≤ finrank ℝ E
+  rank : t^299849 ≤ finrank ℝ E
   room : finrank ℝ E + i*t^150000 ≤ t^300000
-  size : 2^(t^599939) ≤ price s U ((strong big).ρ i)
+  size : 2^(t^599699) ≤ price s U ((strong big).ρ i)
+  bits : 2^(2*(finrank ℝ E*t^299849)) ≤ price s U ((strong big).ρ i)
   stop : ¬ Splits (strong big) i s U
 
 structure Weak (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
-  rank : t^299938 ≤ finrank ℝ E
-  room : finrank ℝ E + i*t^297100 ≤ t^300000
-  size : 2^(t^599877) ≤ price s U ((weak big).ρ i)
+  rank : t^299848 ≤ finrank ℝ E
+  room : finrank ℝ E + i*t^296620 ≤ t^300000
+  size : 2^(t^599697) ≤ price s U ((weak big).ρ i)
   stop : ¬ Splits (weak big) i s U
 
 theorem select_weak (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (many : 2^(t^599939) ≤ price s U ((weak big).ρ 0)) :
+    (dim : finrank ℝ E ≤ t^300000) (p : 0 < finrank ℝ E)
+    (many : 2^(finrank ℝ E*t^299849) ≤ price s U ((weak big).ρ 0)) :
     ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   obtain ⟨j,F,f₁,f₂,f₃,u,V,L,R,sub,_,room,tracks,_,rank,mass,stop⟩ :=
-    selection (weak big) dim many
+    selection_from_rank (weak big) dim p (Dense.from_rank dim (pow_add t 300000 299849).le many)
   exact ⟨j,F,f₁,f₂,f₃,u,V,L,R,sub,tracks,large_space big rank (by decide),
     room,massive big mass (by decide),stop⟩
 
@@ -47,9 +50,11 @@ theorem Strong.weak_block {big : 600001 ≤ t} (a : Strong big i s U) :
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → (F ≃ₗᵢ[ℝ] F))
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u U V L R ((weak big).δ j) ∧ Weak big j u V := by
   have tp : 0 < t := by omega
-  have p := (by positivity : 0 < t^299969).trans_le a.rank
+  have p := (by positivity : 0 < t^299849).trans_le a.rank
   have room := a.room
-  exact select_weak big (by omega) (a.size.trans (finer s U (between_width big (by omega))))
+  exact select_weak big (by omega) p ((Nat.pow_le_pow_right (by decide : 0 < 2)
+    (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))).trans
+      (a.bits.trans (finer s U (between_width big (by omega)))))
 
 def Bounded [DecidableEq (E ≃ₗᵢ[ℝ] E)] (big : 600001 ≤ t)
     (i : ℕ) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop :=
@@ -68,9 +73,10 @@ def LargeBlock (t : ℕ) : Prop :=
 
 theorem no_large_block (big : 600001 ≤ t) (h : ¬ LargeBlock t) :
     Expansion (strong big) (2^(t^285000)) := by
-  intro I E f e₁ e₂ e₃ d i s U _ space rank _ mass stop
+  intro I E f e₁ e₂ e₃ d i s U _ space rank dens mass stop
   have a : Strong big i s U :=
-    ⟨large_space big rank (by decide),space,massive big mass (by decide),stop⟩
+    ⟨large_space big rank (by decide),space,massive big mass (by decide),
+      dens.linear_bits big (by decide),stop⟩
   by_contra! no
   refine h ⟨big,I,E,f,e₁,e₂,e₃,d,i,s,U,a,?_⟩
   intro q len u sub sep

@@ -3,13 +3,13 @@
 **Largest exponent certified in this revision**
 
 $$
-\alpha_{\ast}=2+\frac{1}{9999}=2.000100010001\ldots
+\alpha_{\ast}=2+\frac{1}{1999}=2.000500250125\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 One explicit absolute constant $c>0$ works for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/299970>2.0001$ in
+Lean proves $\alpha_{\ast}=1+300000/299850>2.0005$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -52,7 +52,11 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The saving in this revision uses a [one-sided bound for spherical codes](powergap/PowerGap/OneSidedCode.lean) to find a word with positive trace.
+This revision [tracks the dimension](powergap/PowerGap/DensityBudget.lean)
+of each selected block when applying the
+[one-sided bound for spherical codes](powergap/PowerGap/LinearCode.lean).
+A [Gaussian tail estimate](powergap/PowerGap/ProbeTail.lean)
+also reduces the error in the final count.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).

@@ -30,10 +30,10 @@ variable [DecidableEq (Rot F)] [DecidableEq (Rot E)] {v : Fin m → F}
 variable [Finite I]
 
 structure WeakFamily (big : 600001 ≤ t) (k : ℕ) (u : Finset I) (B : I → Rot F) : Prop where
-  rank : t^299938 ≤ finrank ℝ F
-  room : finrank ℝ F + k*t^297100 ≤ t^300000
-  size : 2^(t^599876) ≤ price u B ((weak big).ρ k)
-  rigid : NoSplitAfter u B (t^297100) (t^594000) ((weak big).ρ k) ((weak big).τ k)
+  rank : t^299848 ≤ finrank ℝ F
+  room : finrank ℝ F + k*t^296620 ≤ t^300000
+  size : 2^(t^599696) ≤ price u B ((weak big).ρ k)
+  rigid : NoSplitAfter u B (t^296620) (t^594000) ((weak big).ρ k) ((weak big).τ k)
 
 def WeakObstruction (t : ℕ) : Prop :=
   ∃ (big : 600001 ≤ t) (I F : Type) (_ : Finite I) (_ : NormedAddCommGroup F)
@@ -42,7 +42,7 @@ def WeakObstruction (t : ℕ) : Prop :=
     WeakFamily big k u B ∧ ¬ BasisDisperses big k (relatives u B)
 
 omit [DecidableEq (Rot F)] in
-theorem weak_nontrivial (big : 600001 ≤ t) (dim : t^299938 ≤ finrank ℝ F) : Nontrivial F :=
+theorem weak_nontrivial (big : 600001 ≤ t) (dim : t^299848 ≤ finrank ℝ F) : Nontrivial F :=
   finrank_pos_iff.mp ((pow_pos (by omega : 0 < t) _).trans_le dim)
 
 theorem Counting.tests (h : Counting big L D s B k q j a c) (no : ¬ WeakObstruction t) :

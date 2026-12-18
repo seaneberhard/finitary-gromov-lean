@@ -73,7 +73,7 @@ theorem one_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^1800
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^299968).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^299848).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z

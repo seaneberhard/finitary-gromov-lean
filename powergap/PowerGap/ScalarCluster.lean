@@ -55,11 +55,11 @@ theorem coordinate_price (a : Finset I) (R : I → Rot E) (s : ScalarList J K) :
   exact m
 
 theorem near_scalar_price [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^300000)
-    (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t 80) :
-    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^299925*finrank ℝ E)) := by
+    (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t 160) :
+    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^299845*finrank ℝ E)) := by
   let V := fun x => U⁻¹*R x
   have h := coordinate_price a V s
-  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^299925)
+  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^299845)
     (fun x _ => deviation_norm s (V x)) (fun x hx => deviation_trace big d s (e x hx))
   rw [pow_add]
   refine (joint_cost a (fun x => op (R x)) (fun x => ctau J (op (V x)))
@@ -72,18 +72,18 @@ theorem near_scalar_price [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E
   change 2/10000 ≤ widthAt (t^300000) 3 0
   norm_num [widthAt]
 
-theorem scalar_price_loss (big : 600001 ≤ t) {d : ℕ} (dim : d ≤ t^300000) :
-    t^599938+(32+40*(t^299925*d)) < t^599939 := by
-  have p : 1 ≤ t^599938 := Nat.one_le_pow _ _ (by omega)
-  have m : t^299925 * d ≤ t^599938 := by
-    refine (Nat.mul_le_mul_left _ dim).trans ?_
-    rw [← pow_add]
-    exact Nat.pow_le_pow_right (by omega) (by decide)
-  have a : 74*t^599938 ≤ t^599939 := by
-    rw [show 599939 = 599938+1 by decide,pow_succ' t 599938]
-    exact Nat.mul_le_mul_right _ (by omega)
-  exact lt_of_lt_of_le (by omega : t^599938+(32+40*(t^299925*d)) < t^599939)
-    (Nat.pow_le_pow_right (by omega) (by decide))
+theorem scalar_price_loss (big : 600001 ≤ t) {d : ℕ} (dp : 0 < d) :
+    d*t^299846+(32+40*(t^299845*d)) < d*t^299849 := by
+  have tp : 0 < t := by omega
+  have one : 1 ≤ d*t^299846 := Nat.mul_pos dp (pow_pos tp _)
+  have small : t^299845*d ≤ d*t^299846 := by
+    rw [mul_comm]
+    exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide))
+  have a : 74*(d*t^299846) ≤ d*t^299847 := by
+    rw [mul_left_comm,pow_succ' t 299846]
+    exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
+  exact lt_of_lt_of_le (by omega : d*t^299846+(32+40*(t^299845*d)) < d*t^299847)
+    (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide)))
 
 end Sketch
 end BGT.Gap.Power.Rotations

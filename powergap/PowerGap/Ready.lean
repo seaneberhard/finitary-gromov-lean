@@ -59,8 +59,9 @@ structure Ready [DecidableEq (Rot E)] (big : 600001 ≤ t) (i h : ℕ) (s : Fins
   index : i*t^150000 < t^300000
   stage : h ≤ 2
   dim : finrank ℝ E ≤ t^300000
-  rank : t^299968 ≤ finrank ℝ E
-  size : 2^(t^599939) ≤ price s B ((weak big).ρ 0)
+  rank : t^299848 ≤ finrank ℝ E
+  size : 2^(t^599699) ≤ price s B ((weak big).ρ 0)
+  bits : 2^(finrank ℝ E*t^299849) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K
@@ -80,6 +81,6 @@ theorem Ready.weak_block [DecidableEq (Rot E)] {big : 600001 ≤ t}
     ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
       (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → Rot F)
       (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u B V L R ((weak big).δ j) ∧ Weak big j u V :=
-  select_weak big a.dim a.size
+  select_weak big a.dim ((pow_pos (by omega : 0 < t) _).trans_le a.rank) a.bits
 
 end BGT.Gap.Power.Rotations

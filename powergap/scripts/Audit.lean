@@ -427,6 +427,9 @@ import all PowerGap.GramCode
 import all PowerGap.OneSidedCode
 import all PowerGap.SymmetricCost
 import all PowerGap.PowerCode
+import all PowerGap.DensityBudget
+import all PowerGap.LinearCode
+import all PowerGap.ProbeTail
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1597,6 +1600,22 @@ import Lean
 #print axioms BGT.Gap.Power.endpoint_eq
 #check BGT.Gap.Power.endpoint_improves
 #print axioms BGT.Gap.Power.endpoint_improves
+#check BGT.Gap.Power.Rotations.Dense.per_rank
+#print axioms BGT.Gap.Power.Rotations.Dense.per_rank
+#check BGT.Gap.Power.Rotations.Dense.from_rank
+#print axioms BGT.Gap.Power.Rotations.Dense.from_rank
+#check BGT.Gap.Power.Rotations.Dense.linear_bits
+#print axioms BGT.Gap.Power.Rotations.Dense.linear_bits
+#check BGT.Gap.Power.Rotations.selection_from_rank
+#print axioms BGT.Gap.Power.Rotations.selection_from_rank
+#check BGT.Gap.Power.Rotations.Sketch.angular_rectangle_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.angular_rectangle_cost
+#check BGT.Gap.Power.Rotations.Sketch.SmallAngles.rectangle_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmallAngles.rectangle_price
+#check BGT.Gap.Power.Rotations.Sketch.probe_tail_estimate
+#print axioms BGT.Gap.Power.Rotations.Sketch.probe_tail_estimate
+#check BGT.Gap.Power.Rotations.Sketch.probe_tight
+#print axioms BGT.Gap.Power.Rotations.Sketch.probe_tight
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1621,5 +1640,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 584 then throwError "Only {checked} theorems were audited"
+  if checked < 592 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

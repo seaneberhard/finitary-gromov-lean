@@ -34,9 +34,9 @@ def FitsOrbit (ν : Law F) (x : F) (f : F → F) : Prop :=
 def FitsBasis (t : ℕ) (ν : Law F) : Prop :=
   ∃ (b : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F) (M : Finset (Fin (finrank ℝ F))),
     (M.card:ℝ) ≤ dR F*(testBias t/16) ∧ ∀ i ∉ M, ∃ f : F → F,
-      FitsOrbit ν (b i) f ∧ (∫ g, lossAt g (f g) ∂stdGaussian F) ≤ invPower t 305
+      FitsOrbit ν (b i) f ∧ (∫ g, lossAt g (f g) ∂stdGaussian F) ≤ invPower t 643
 
-theorem FitsBasis.disperses (r : t^299938 ≤ finrank ℝ F) (h : WeakLaw big k P ν)
+theorem FitsBasis.disperses (r : t^299848 ≤ finrank ℝ F) (h : WeakLaw big k P ν)
     (a : FitsBasis t ν) : BasisDisperses big k P := by
   obtain ⟨b,M,z,d⟩ := a
   refine ⟨b,M,z,fun i hi => ?_⟩

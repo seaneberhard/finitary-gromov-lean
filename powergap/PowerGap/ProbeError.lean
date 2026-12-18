@@ -1,9 +1,9 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.ProbeFourth
+public import PowerGap.ProbeTail
 
-/-! A small mean square in the output can be discarded uniformly in the input probe, at the cost of a square root. The probe is allowed to depend on the field. -/
+/-! Gaussian row estimates discard a small mean square at a cost of only five integer powers. The probe is allowed to depend on the field. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -63,17 +63,9 @@ theorem probe_switch (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
     exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (map_four X) (inv_pos.mpr p).le)
 
 theorem probe_error (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
-    (e : meanSq f ≤ invPower t 2684) (m : ‖vec X‖ ≤ 8) :
-    probeSq f X ≤ invPower t 1341 := by
-  have a := power_pos big 1342
-  have l := (mul_le_mul_of_nonneg_left e a.le).trans
-    (power_inv_bound big (by decide : 1342+1342 ≤ 2684))
-  have d : 3*‖vec X‖^4 ≤ 12288 :=
-    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) m 4)
-      (by norm_num : (0:ℝ) ≤ 3)).trans (by norm_num)
-  refine (probe_switch c b X a).trans ?_
-  have g := invPower_gain big (by decide : 1341 < 1342) (by norm_num : (12289:ℝ) ≤ 600001)
-  linarith only [l,mul_le_mul_of_nonneg_left d (inv_pos.mpr a).le,g]
+    (e : meanSq f ≤ invPower t 2900) (m : ‖vec X‖ ≤ 8) :
+    probeSq f X ≤ invPower t 2890 := by
+  exact probe_tight big (by decide) (by decide) c b e m
 
 theorem probe_complement (Q : Submodule ℝ F) (c : Continuous f)
     (b : ∀ g, ‖f g‖ ≤ 1) (X : F →L[ℝ] F) :

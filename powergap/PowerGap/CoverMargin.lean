@@ -33,9 +33,9 @@ theorem track_margin (big : 600001 ≤ t) (hi : i*t^150000 < t^300000) (st : h �
   exact (mul_le_mul_of_nonneg_right m (track_positive big _ _).le).trans (a.trans g.le)
 
 theorem length_margin (big : 600001 ≤ t) (hi : i*t^150000 < t^300000) (st : h ≤ 2)
-    (error : q*scalarTrack t i h ≤ (tower t 52000)⁻¹) (step : j ≤ t^7200) :
-    orbitLength t q j * scalarTrack t i h ≤ tower t 8000 * (2*(tower t 52000)⁻¹) := by
-  have a : (↑(orbitLength t q j):ℝ) ≤ tower t 8000*((q:ℝ)+1) := by
+    (error : q*scalarTrack t i h ≤ (tower t 52000)⁻¹) (step : j ≤ t^8250) :
+    orbitLength t q j * scalarTrack t i h ≤ tower t 9000 * (2*(tower t 52000)⁻¹) := by
+  have a : (↑(orbitLength t q j):ℝ) ≤ tower t 9000*((q:ℝ)+1) := by
     unfold tower
     exact_mod_cast orbit_upper big q step
   refine (mul_le_mul_of_nonneg_right a (track_positive big _ _).le).trans ?_
@@ -52,7 +52,7 @@ theorem small_margin {x y : ℝ} (p : 80000 ≤ x) (b : x^3 ≤ y) :
   nlinarith only [mul_le_mul_of_nonneg_right p (sq_nonneg x),mul_le_mul_of_nonneg_right p a.le,a]
 
 theorem width_margin (big : 600001 ≤ t) (hi : i*t^150000 < t^300000) (st : h ≤ 2)
-    (error : q*scalarTrack t i h ≤ (tower t 52000)⁻¹) (step : j ≤ t^7200) :
+    (error : q*scalarTrack t i h ≤ (tower t 52000)⁻¹) (step : j ≤ t^8250) :
     scalarWidth t i h (orbitLength t q j) ≤ resolution t j := by
   have r : tower t 52000 ≤ ((↑(2^(t^285000):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
@@ -65,7 +65,7 @@ theorem width_margin (big : 600001 ≤ t) (hi : i*t^150000 < t^300000) (st : h �
     (by norm_num : (0:ℝ) ≤ 8)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
   exact (small_margin (tower_big big _ (by decide)) (tower_raise big (by decide)
     (by omega))).trans (((inv_le_inv₀ (tower_pos _ _) (tower_pos _ _)).mpr
-      (tower_mono big (by decide : 7210 ≤ 8000))).trans (resolution_floor big step))
+      (tower_mono big (by decide : 8260 ≤ 9000))).trans (resolution_floor big step))
 
 end Sketch
 end BGT.Gap.Power.Rotations

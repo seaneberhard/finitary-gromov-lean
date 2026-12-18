@@ -59,7 +59,7 @@ theorem median_width (big : 600001 ≤ t) {d : ℕ} (dim : d ≤ t^300000) :
 
 structure MedianCut (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (f : F → F)
     (T : Submodule ℝ F) : Prop where
-  rank : finrank ℝ T ≤ 2*t^297100
+  rank : finrank ℝ T ≤ 2*t^296620
   stable : Fixed P id T.starProjection (slack big k 103)
   scalar : ∃ θ : ℝ, ‖Tᗮ.starProjection * (mat (moment f) - θ • 1)‖ ≤ (tower t 4)⁻¹
 
@@ -68,7 +68,7 @@ theorem WeakFamily.cut [Nontrivial F] (a : WeakFamily big k u B)
     (fix : correction e ν (temp t) M = M) :
     ∃ T, MedianCut big k (relatives u B) (transverse ν (temp t) x M) T := by
   have space := weak_space big a.rank
-  have rp : 0 < t^297100 := pow_pos (by omega) _
+  have rp : 0 < t^296620 := pow_pos (by omega) _
   have symm := moment_symmetric (transverse_cont ν (temp_pos big) p M)
     (transverse_le ν (temp t) p M)
   have near := median_gap big k a.dim

@@ -40,11 +40,11 @@ theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^18000)
   refine le_trans ?_ (power_gain big (by decide : 18000 < 19000) (by norm_num : (8:ℝ) ≤ 600001))
   linarith only [q,mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (Fintype.card I))]
 
-theorem unit_room {n : ℕ} (dim : t^299968 ≤ n) (big : 600001 ≤ t) :
+theorem unit_room {n : ℕ} (dim : t^299848 ≤ n) (big : 600001 ≤ t) :
     power t 19000 ≤ √(n:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [sq,power_mul]
-  exact (power_mono big (by decide : 19000+19000 ≤ 299968)).trans (Nat.cast_le.mpr dim)
+  exact (power_mono big (by decide : 19000+19000 ≤ 299848)).trans (Nat.cast_le.mpr dim)
 
 theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^18000)
     (captures : Captures (relatives s U) _root_.id (t^150000)
@@ -58,7 +58,7 @@ theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^
   have n := unit_count big ord J K
   have small := n.trans (unit_room a.rank big)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^299968).trans_le a.rank
+  have pos := (by positivity : 0 < t^299848).trans_le a.rank
   have sp := assembly_spread b c a.units pos small n
   obtain ⟨H,⟨X,rfl⟩,bound,move,error⟩ := approximation b c a ord
     (inserts_stable b c a.left a.right) (fun _ => inserts_orth b c) sp captures norm fix p cost

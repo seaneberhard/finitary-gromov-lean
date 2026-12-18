@@ -36,17 +36,17 @@ theorem joint_choice (p : 0 < a) (q : 0 < b) (m : Integrable f μ) (n : Integrab
   exact ⟨x,(div_le_iff₀ p).mp ((le_add_of_nonneg_right (div_nonneg (v x) q.le)).trans l),
     (div_le_iff₀ q).mp ((le_add_of_nonneg_left (div_nonneg (u x) p.le)).trans l)⟩
 
-theorem variance_budget (big : 600001 ≤ t) (v : a ≤ invPower t 888) :
-    3*(invPower t 299869)^2+(invPower t 299869/2)*a ≤ invPower t 300756 := by
-  have p := invPower_pos big 299869
+theorem variance_budget (big : 600001 ≤ t) (v : a ≤ invPower t 1920) :
+    3*(invPower t 299689)^2+(invPower t 299689/2)*a ≤ invPower t 301608 := by
+  have p := invPower_pos big 299689
   have h := mul_le_mul_of_nonneg_left v p.le
   rw [invPower_mul] at h
   rw [invPower_pow]
-  have m := invPower_mono big (by decide : 299869+888 ≤ 299869*2)
-  linarith only [h,m,invPower_gain big (by decide : 300756 < 299869+888)
-    (by norm_num : (4:ℝ) ≤ 600001),invPower_pos big (299869+888)]
+  have m := invPower_mono big (by decide : 299689+1920 ≤ 299689*2)
+  linarith only [h,m,invPower_gain big (by decide : 301608 < 299689+1920)
+    (by norm_num : (4:ℝ) ≤ 600001),invPower_pos big (299689+1920)]
 
-theorem matrix_size_budget (big : 600001 ≤ t) (p : a^2 ≤ 3*power t 599869) :
+theorem matrix_size_budget (big : 600001 ≤ t) (p : a^2 ≤ 3*power t 599689) :
     a ≤ power t 300000 := by
   refine le_of_sq_le_sq (p.trans ?_) (power_pos big _).le
   rw [power_pow]

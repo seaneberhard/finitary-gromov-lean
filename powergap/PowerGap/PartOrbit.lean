@@ -48,29 +48,29 @@ variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   (L : F →ₗᵢ[ℝ] E)
 
 theorem retain_loss (big : 600001 ≤ t) {m n : ℕ}
-    (le : (m:ℝ)*(invPower t 150/4) ≤ n) : m ≤ 2^(t^592800)*n := by
-  have p := power_pos big 150
+    (le : (m:ℝ)*(invPower t 319/4) ≤ n) : m ≤ 2^(t^591750)*n := by
+  have p := power_pos big 319
   rw [invPower,← mul_div_assoc,← div_eq_mul_inv,div_le_iff₀ (by norm_num : (0:ℝ) < 4),
     div_le_iff₀ p] at le
-  have a : 4*power t 150 ≤ tower t 592800 := by
-    exact (power_gain big (by decide : 150 < 151) (by norm_num : (4:ℝ) ≤ 600001)).trans
+  have a : 4*power t 319 ≤ tower t 591750 := by
+    exact (power_gain big (by decide : 319 < 320) (by norm_num : (4:ℝ) ≤ 600001)).trans
       (polynomial_le_tower big (by decide) _ (by decide))
-  have b : (m:ℝ) ≤ tower t 592800*n := by
+  have b : (m:ℝ) ≤ tower t 591750*n := by
     linarith only [le,mul_le_mul_of_nonneg_right a (Nat.cast_nonneg n)]
   unfold tower at b
   exact_mod_cast b
 
 structure PartOrbit (L : F →ₗᵢ[ℝ] E) (D : Finset (Rot E)) (t q j : ℕ)
     (a c : Finset (Rot E)) : Prop where
-  step : j < t^7200
+  step : j < t^8250
   words : a ⊆ D^(8*orbitLength t q j)
   apart : Apart a (intermediate t j)
-  trace : ∀ V ∈ a, invPower t 150/2 ≤ partTrace L V
+  trace : ∀ V ∈ a, invPower t 319/2 ≤ partTrace L V
   net : Net (D^(32*orbitLength t q j)) (resolution t (j+1)) c
-  cost : c.card ≤ 2^(3*t^592800)*a.card
+  cost : c.card ≤ 2^(3*t^591750)*a.card
 
 theorem Design.part_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (dim : t^299938 ≤ finrank ℝ F) : ∃ j a c, PartOrbit L (relatives s₀ R) t q j a c := by
+    (dim : t^299848 ≤ finrank ℝ F) : ∃ j a c, PartOrbit L (relatives s₀ R) t q j a c := by
   obtain ⟨j,b,c,e⟩ := d.large_orbit p
   obtain ⟨U,u,a,sub,y,v⟩ := d.many_parts L p dim e.trace
   let f := fun V => turn V U⁻¹
@@ -92,7 +92,7 @@ theorem Design.part_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t i
   · intro X x
     obtain ⟨V,z,rfl⟩ := mem_image.mp x
     exact v V z
-  rw [Apart.card_image (dyadic_pos _ _).le h₀,show 3*t^592800 = 2*t^592800+t^592800 by omega,
+  rw [Apart.card_image (dyadic_pos _ _).le h₀,show 3*t^591750 = 2*t^591750+t^591750 by omega,
     pow_add,mul_assoc]
   exact e.cost.trans (Nat.mul_le_mul_left _ (retain_loss big y))
 

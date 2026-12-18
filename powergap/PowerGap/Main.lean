@@ -15,7 +15,7 @@ universe u
 
 /-- The common short series and both growth bounds at the rational endpoint. -/
 theorem certified_endpoint :
-    Certificate.{u} (1 + (300000:ℝ)/299970) commonCoefficient :=
+    Certificate.{u} (1 + (300000:ℝ)/299850) commonCoefficient :=
   endpoint_certificate
 
 /-- The full range, with a single explicit coefficient independent of α. -/

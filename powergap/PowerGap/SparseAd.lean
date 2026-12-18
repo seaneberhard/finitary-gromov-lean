@@ -34,24 +34,24 @@ set_option exponentiation.threshold 1200000
 variable {n t : ℕ}
 
 theorem ad_size (big : 600001 ≤ t) {d : ℝ} (p : 0 ≤ d) (a : d ≤ power t 300000) :
-    2*d^2 / power t 15000 ≤ (↑(8*t^585000:ℕ):ℝ)*(1/2)^2 := by
+    2*d^2 / power t 17000 ≤ (↑(8*t^583000:ℕ):ℝ)*(1/2)^2 := by
   rw [div_le_iff₀ (power_pos big _),Nat.cast_mul,Nat.cast_ofNat]
-  change 2*d^2 ≤ 8*power t 585000*(1/2)^2*power t 15000
+  change 2*d^2 ≤ 8*power t 583000*(1/2)^2*power t 17000
   refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ p a 2) (by norm_num : (0:ℝ) ≤ 2)).trans_eq ?_
-  rw [mul_assoc (8*power t 585000),mul_comm (((1:ℝ)/2)^2) (power t 15000),
-    ← mul_assoc (8*power t 585000),mul_assoc (8:ℝ),power_mul,
+  rw [mul_assoc (8*power t 583000),mul_comm (((1:ℝ)/2)^2) (power t 17000),
+    ← mul_assoc (8*power t 583000),mul_assoc (8:ℝ),power_mul,
     sq (power t 300000),power_mul]
   ring
 
 def SparseAd (t : ℕ) (W : Rot E) (P : Submodule ℝ (E ⊗[ℝ] E)) : Prop :=
-  invPower t 150 ≤ tau (op W) ∧ finrank ℝ P ≤ 8*t^585000 ∧
-    ‖adAverage W (t^15000)*Pᗮ.starProjection‖ ≤ 1/2
+  invPower t 319 ≤ tau (op W) ∧ finrank ℝ P ≤ 8*t^583000 ∧
+    ‖adAverage W (t^17000)*Pᗮ.starProjection‖ ≤ 1/2
 
 theorem BiasedWord.cut [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^300000)
-    (a : BiasedWord t (t^15000) J W) : ∃ P, SparseAd t W P := by
+    (a : BiasedWord t (t^17000) J W) : ∃ P, SparseAd t W P := by
   have h := a.2.trace_bound (pow_pos (by omega : 0 < t) _)
   have dim : dR E ≤ power t 300000 := by unfold dR power; exact_mod_cast d
-  obtain ⟨P,k,p⟩ := small_singular (k := 8*t^585000) (by norm_num : (0:ℝ) < 1/2)
+  obtain ⟨P,k,p⟩ := small_singular (k := 8*t^583000) (by norm_num : (0:ℝ) < 1/2)
     (h.trans (ad_size big (dR_nonneg E) dim))
   exact ⟨P,a.1,k,p⟩
 
@@ -61,7 +61,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
 variable [DecidableEq (Rot E)] {q i h : ℕ} {big : 600001 ≤ t}
 
 theorem Design.sparse (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    ∃ W ∈ (relatives a R)^(t^32001*(q+1)), ∃ P, SparseAd t W P := by
+    ∃ W ∈ (relatives a R)^(t^64001*(q+1)), ∃ P, SparseAd t W P := by
   let := Ready.nontrivial p
   obtain ⟨W,w,b⟩ := d.biased p
   exact ⟨W,w,b.cut big p.dim⟩

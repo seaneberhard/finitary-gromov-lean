@@ -425,3 +425,6 @@ public import PowerGap.GramCode
 public import PowerGap.OneSidedCode
 public import PowerGap.SymmetricCost
 public import PowerGap.PowerCode
+public import PowerGap.DensityBudget
+public import PowerGap.LinearCode
+public import PowerGap.ProbeTail

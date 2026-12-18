@@ -397,6 +397,26 @@ import all PowerGap.GaussianKernel
 import all PowerGap.SecondRegression
 import all PowerGap.CorrelationSplit
 import all PowerGap.SmallCorrelation
+import all PowerGap.GaussianPairLaw
+import all PowerGap.CommonGaussian
+import all PowerGap.NoiseSquare
+import all PowerGap.FourthBootstrap
+import all PowerGap.FourthRemainder
+import all PowerGap.EvenField
+import all PowerGap.GaussianMatrix
+import all PowerGap.SignSums
+import all PowerGap.SignDirections
+import all PowerGap.VectorAverage
+import all PowerGap.SignedVariance
+import all PowerGap.PickSample
+import all PowerGap.EmpiricalField
+import all PowerGap.SampleLower
+import all PowerGap.TestMotion
+import all PowerGap.AdjointSample
+import all PowerGap.RecordedControl
+import all PowerGap.ControlPrice
+import all PowerGap.SamplePrice
+import all PowerGap.RotationTheorem
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1443,6 +1463,74 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.OrthogonalTail.approx
 #check BGT.Gap.Power.Rotations.Sketch.tail_approx
 #print axioms BGT.Gap.Power.Rotations.Sketch.tail_approx
+#check BGT.Gap.Power.Rotations.Sketch.corr_pair_preserving
+#print axioms BGT.Gap.Power.Rotations.Sketch.corr_pair_preserving
+#check BGT.Gap.Power.Rotations.Sketch.common_law
+#print axioms BGT.Gap.Power.Rotations.Sketch.common_law
+#check BGT.Gap.Power.Rotations.Sketch.noise_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.noise_square
+#check BGT.Gap.Power.Rotations.Sketch.fourth_bootstrap
+#print axioms BGT.Gap.Power.Rotations.Sketch.fourth_bootstrap
+#check BGT.Gap.Power.Rotations.Sketch.higher_fourth
+#print axioms BGT.Gap.Power.Rotations.Sketch.higher_fourth
+#check BGT.Gap.Power.Rotations.Sketch.evenField_corr
+#print axioms BGT.Gap.Power.Rotations.Sketch.evenField_corr
+#check BGT.Gap.Power.Rotations.Sketch.matrix_law
+#print axioms BGT.Gap.Power.Rotations.Sketch.matrix_law
+#check BGT.Gap.Power.Rotations.Sketch.matrix_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.matrix_bound
+#check BGT.Gap.Power.Rotations.Sketch.sign_fourth
+#print axioms BGT.Gap.Power.Rotations.Sketch.sign_fourth
+#check BGT.Gap.Power.Rotations.Sketch.direction_average
+#print axioms BGT.Gap.Power.Rotations.Sketch.direction_average
+#check BGT.Gap.Power.Rotations.Sketch.vector_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.vector_variance
+#check BGT.Gap.Power.Rotations.Sketch.signed_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.signed_variance
+#check BGT.Gap.Power.Rotations.Sketch.joint_choice
+#print axioms BGT.Gap.Power.Rotations.Sketch.joint_choice
+#check BGT.Gap.Power.Rotations.Sketch.variance_budget
+#print axioms BGT.Gap.Power.Rotations.Sketch.variance_budget
+#check BGT.Gap.Power.Rotations.Sketch.Selected.sample
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.sample
+#check BGT.Gap.Power.Rotations.Sketch.sample_lower
+#print axioms BGT.Gap.Power.Rotations.Sketch.sample_lower
+#check BGT.Gap.Power.Rotations.Sketch.small_perturbation
+#print axioms BGT.Gap.Power.Rotations.Sketch.small_perturbation
+#check BGT.Gap.Power.Rotations.Sketch.fine_mesh
+#print axioms BGT.Gap.Power.Rotations.Sketch.fine_mesh
+#check BGT.Gap.Power.Rotations.Sketch.recorded_motion
+#print axioms BGT.Gap.Power.Rotations.Sketch.recorded_motion
+#check BGT.Gap.Power.Rotations.Sketch.SmoothField.on_record
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmoothField.on_record
+#check BGT.Gap.Power.Rotations.Sketch.recorded_adjoint
+#print axioms BGT.Gap.Power.Rotations.Sketch.recorded_adjoint
+#check BGT.Gap.Power.Rotations.Sketch.residual_pairing
+#print axioms BGT.Gap.Power.Rotations.Sketch.residual_pairing
+#check BGT.Gap.Power.Rotations.Sketch.SmoothField.record_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmoothField.record_test
+#check BGT.Gap.Power.Rotations.Sketch.recorded_control
+#print axioms BGT.Gap.Power.Rotations.Sketch.recorded_control
+#check BGT.Gap.Power.Rotations.Sketch.SmoothField.control
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmoothField.control
+#check BGT.Gap.Power.Rotations.Sketch.controlled_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.controlled_price
+#check BGT.Gap.Power.Rotations.Sketch.record_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.record_rank
+#check BGT.Gap.Power.Rotations.Sketch.SmoothField.sample_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.SmoothField.sample_price
+#check BGT.Gap.Power.Rotations.Sketch.Selected.impossible
+#print axioms BGT.Gap.Power.Rotations.Sketch.Selected.impossible
+#check BGT.Gap.Power.Rotations.Sketch.no_single
+#print axioms BGT.Gap.Power.Rotations.Sketch.no_single
+#check BGT.Gap.Power.Rotations.Sketch.rotation_saving
+#print axioms BGT.Gap.Power.Rotations.Sketch.rotation_saving
+#check BGT.Gap.Power.certified_gain_range
+#print axioms BGT.Gap.Power.certified_gain_range
+#check BGT.Gap.Power.certified_gain
+#print axioms BGT.Gap.Power.certified_gain
+#check BGT.Gap.Power.gain_diameter
+#print axioms BGT.Gap.Power.gain_diameter
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1467,5 +1555,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 522 then throwError "Only {checked} theorems were audited"
+  if checked < 556 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

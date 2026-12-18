@@ -106,12 +106,13 @@ The construction uses Gupta’s `GrowthGap.ShortTower` and
 
 ## A sufficient estimate for a strict gain
 
-[RotationSaving](PowerGap/Saving.lean) is an **open hypothesis**.
-[Gain](PowerGap/Gain.lean) checks that it implies a common coefficient
-for every positive exponent up to $1+\log(10001)/\log(10000)>2$.
-The unconditional range in [Main](PowerGap/Main.lean) is unchanged.
+[RotationTheorem](PowerGap/RotationTheorem.lean) proves
+[RotationSaving](PowerGap/Saving.lean). [Gain](PowerGap/Gain.lean) uses
+this estimate to give a common coefficient for every positive exponent
+up to $1+\log(10001)/\log(10000)>2$. The resulting theorem in
+[Main](PowerGap/Main.lean) has no packing hypothesis.
 
-Here is the full estimate one would need. For all sufficiently large
+Here is the precise estimate. For all sufficiently large
 integers $n$ and all integers $m,h\ge0$ satisfying $n^{24}\le m^{25}$
 and $n^{119999}\le h^{60000}$, put $p=2^m$.
 Let $W$ be a finite subset of the orthogonal group of a real Hilbert
@@ -122,7 +123,9 @@ closed operator balls of radius $p^{-100}$. The centers can be arbitrary
 endomorphisms at pairwise distances greater than $1/1000$. The desired
 conclusion is $|W|<2^h$. See [RotationPacking](PowerGap/Rotations.lean).
 
-The inverse condition is supplied by the original action. In the
+The inverse condition is supplied by the original action. It is an
+extra property of the compressed letters beyond the hypotheses of
+`ProductCover`. The proof of the gain takes advantage of it. In the
 notation of the matrix question, write $\epsilon=L^{-1599}$.
 Each $X\in A$ has some $Y\in A$ with $\|XY-I\|\le\epsilon$.
 [Polar](PowerGap/Polar.lean) gives an orthogonal $U$ within $\epsilon$
@@ -144,7 +147,8 @@ of length $5000$ using $(q+1)^{5000}\le2q^{5000}$.
 [Strong](PowerGap/Strong.lean) proves `Rotations.obstruction`.
 If the common conclusion up to $1+\log(10001)/\log(10000)$ fails,
 then there are arbitrarily large integers $t$ with `LargeBlock t`.
-The existence of such blocks has yet to be ruled out.
+The proof uses additional information about the covering number
+from the selection step to obtain the adjusted obstruction below.
 
 [Round](PowerGap/Round.lean) replaces $n,m,h$ by a single scale
 $N=t^{300000}$, a word horizon $2^{t^{285000}}$, and a lower bound
@@ -181,9 +185,8 @@ least $t^{297450}$.
 
 ## Spectral cuts and averaging
 
-Two estimates used in studying these blocks have unconditional Lean
-proofs. Both address intermediate steps. The exclusion of the blocks
-themselves remains open here.
+The following two estimates give the spectral cuts and the averaging
+procedure used in the selection of the scalar algebra.
 
 [LocalCut](PowerGap/LocalCut.lean) applies to an adjusted family in
 dimension $d$ that tracks a retained family with error $\delta$.
@@ -298,8 +301,7 @@ hypothesis.
 [ObtainReady](PowerGap/ObtainReady.lean) proves `ready_obstruction`.
 Failure of the common conclusion up to $1+\log(10001)/\log(10000)$
 would give arbitrarily large $t$ with an adjusted family
-[`ReadyBlock t`](PowerGap/Ready.lean). It is enough to rule out
-these families. This remains open.
+[`ReadyBlock t`](PowerGap/Ready.lean). The proof continues on this block.
 
 Write $d$ for the new dimension. Then $t^{299991}\le d\le t^{300000}$.
 The adjusted letters have price at least $2^{t^{599985}}$ at
@@ -523,8 +525,8 @@ average from [LawCost](PowerGap/LawCost.lean).
 product of a sample and the inverse of an independent sample.
 
 [DesignBlock](PowerGap/DesignBlock.lean) proves that failure of the
-proposed gain forces blocks with these estimates for arbitrarily
-large $t$. Ruling them out remains open in the certificate.
+growth conclusion forces blocks with these estimates for arbitrarily
+large $t$.
 
 ### Differentiation of the moment comparison
 
@@ -558,9 +560,9 @@ $$
 $$
 
 The two small factors come from distinct insertions in the
-product rule. To bound the mean square of the residual one
-still has to sum over appropriate skew generators and account
-for the exceptional space.
+product rule. The mean square estimate for the residual then uses a
+sum over appropriate skew generators and a bound for the contribution
+of the exceptional space.
 
 ### A simultaneous sample for the trace recurrence
 
@@ -719,11 +721,9 @@ compression traces are at least $t^{-150}/2$. A **single** finer
 net at length $32N_j$ has at most $2^{3t^{592800}}$ times as
 many elements as this family.
 
-[CountingBlock](PowerGap/CountingBlock.lean) packages the remaining
-problem. It retains the weak block, the lifts of its relative words
-and the comparison with the final net. Excluding these configurations
-for all sufficiently large $t$ suffices for the conditional growth
-exponent.
+[CountingBlock](PowerGap/CountingBlock.lean) retains the weak block,
+the lifts of its relative words and the comparison with the final net.
+It suffices to exclude this configuration for all sufficiently large $t$.
 
 ### Testing one input at a time
 
@@ -734,7 +734,7 @@ previous inputs, the current weak family still has covering number
 at least $2^{t^{599968}}$. Its no-splitting condition allows a further
 restriction costing at most $t^{594000}$ bits.
 
-The open estimate is
+The required estimate is
 [BasisDisperses](PowerGap/DirectionalTest.lean). For some orthonormal
 basis and all but a $b/16$ fraction of its vectors $x$, any finite
 list of vectors $z_i$ of norm at most one admits a word $U$ of
@@ -774,8 +774,8 @@ $|a|\, t^{149600}<b/16$ outside an exceptional set controlled
 by a nonnegative function of mean at most $1/4$. Both signs are
 allowed. [GaussianPeak](PowerGap/GaussianPeak.lean) and
 [PeakCount](PowerGap/PeakCount.lean) give the exact Gaussian
-calculation and the finite list count. Proving that such words
-exist is still necessary for this route to the conditional exponent.
+calculation and the finite list count. The proof below produces
+the required words.
 
 ### A clipped Gaussian direction
 
@@ -804,7 +804,7 @@ $\left|\lVert g\rVert^2-d\right|/\sqrt d$.
 [AverageLoss](PowerGap/AverageLoss.lean) extract a supporting
 atom from the loss estimate.
 
-The proposed choice uses the finite exponential tilt from
+The proof uses the finite exponential tilt from
 [ExponentialLaw](PowerGap/ExponentialLaw.lean). The log potential
 has a supporting plane at every input. The first and second
 moments of the tilted law change by at most four times the
@@ -812,8 +812,7 @@ maximum change in log weights. The second moment has a nonpositive
 monotonicity pairing with the quadratic penalty, as proved in
 [UtilityOrder](PowerGap/UtilityOrder.lean).
 [Cooling](PowerGap/Cooling.lean) gives the fixed point argument
-for Lipschitz maps with this property. The mean-loss bound
-itself remains open.
+for Lipschitz maps with this property.
 
 ### The common penalty
 
@@ -852,8 +851,7 @@ conditional mean and its transverse residual are approximately
 equivariant at every Gaussian input. At each basis vector the
 residual covariance commutes with the letters to within
 $\delta_k 2^{t^{102}}$, where $\delta_k$ is the weak error scale.
-This permits a spectral cut. Turning that cut into the required
-mean-loss bound needs further arguments.
+This permits the spectral cut used in the next step.
 
 ### A single input
 
@@ -882,10 +880,10 @@ $$
 $$
 
 [OneInput](PowerGap/OneInput.lean) reduces a possible failure
-of the conditional exponent to a single unit input with these
-properties and mean loss greater than $t^{-310}$. To exclude
-it, we still need control of the length deficit of the tilted
-mean and of the residual energy $a$. If the average deficit
+of the growth conclusion to a single unit input with these
+properties and mean loss greater than $t^{-310}$. The next two
+steps control the length deficit of the tilted mean and the
+residual energy $a$. If the average deficit
 of squared length is at most $t^{-316}$, then this input
 must have $a>t^{-315}$.
 
@@ -925,8 +923,7 @@ $$
 [LengthDeficit](PowerGap/LengthDeficit.lean) bounds the additional
 loss from clipping by $d/L$. Choosing $s=t^{-450000}$ gives the
 claimed squared-length deficit of at most $t^{-316}$.
-The remaining question is whether this much energy can persist
-in the retained transverse field.
+We now exclude this much energy in the retained transverse field.
 
 ### Testing the transverse residual
 
@@ -1083,6 +1080,65 @@ $L^1$ distance from the density to $1+w^2/2-v$ by $2v^2$.
 [AverageExpansion](PowerGap/AverageExpansion.lean) identifies
 the resulting polynomial in $x$. Its pairing with $G$ integrates
 to zero by [OrthogonalTests](PowerGap/OrthogonalTests.lean).
+
+### Sampling on a small subspace
+
+A preliminary fourth-order bound with an unspecified finite
+constant suffices. [NoiseSquare](PowerGap/NoiseSquare.lean) gives
+$K(r)^2\le K(r^2)$ by conditioning two Gaussians on a common
+Gaussian component and using the energy bound for the remainder.
+Since $|K(r)|/r^4$ is bounded for $0<|r|\le 1$, taking its supremum
+gives $|K(r)|\le r^4$ by
+[FourthBootstrap](PowerGap/FourthBootstrap.lean).
+
+Let $P$ be a standard Gaussian matrix with $m$ columns.
+Apply the even part of $H$ to $Pv$ for all $2^m$ normalized sign
+vectors $v$, and denote the average by $R$. For a pair of directions
+the correlation is their inner product. Its second and fourth moments
+are $1/m$ and at most $3/m^2$ when the directions are chosen
+independently and uniformly. Hence
+[SignedVariance](PowerGap/SignedVariance.lean) gives
+
+$$
+\mathbb E\lVert R-\mathbb EH\rVert^2
+\le \frac{3}{m^2}+\frac{V}{2m}.
+$$
+
+For the outer product of the selected field,
+[EmpiricalField](PowerGap/EmpiricalField.lean) takes $m=t^{299944}$
+and finds a single matrix of Hilbert–Schmidt norm at most
+$t^{300000}$ with squared sampling error at most $t^{-300716}$.
+
+### The price of the recorded columns
+
+[SampleLower](PowerGap/SampleLower.lean) discards at most $t^{299920}$
+right singular directions of the sampling error. Adjoin these directions,
+the original exceptional space and the range of the Gaussian matrix to
+form $W$. Then $\dim W\le t^{299945}$ and the sign average $R$ satisfies
+
+$$
+\langle Rw,w\rangle\ge t^{-300317}\lVert w\rVert^2\qquad(w\perp W).
+$$
+
+Let $D$ be a relative letter minus the identity. If its restriction to
+$W$ has norm at most $2^{-t^4}$, every sampled input moves by at most
+$t^{-1700000}$. The [field estimate](PowerGap/TestMotion.lean) and
+[adjoint argument](PowerGap/AdjointSample.lean) then give, for a unit
+vector $z$ and the projection $w$ of $D^*z$ onto $W^\perp$,
+
+$$
+\lVert w-D^*z\rVert\le t^{-2000000},\qquad
+\langle Rw,w\rangle\le t^{-1599994}.
+$$
+
+Consequently $\lVert D\rVert\le1/10000$. Recording the columns on $W$
+to diameter $2^{-t^4}$ therefore suffices to cover the family.
+[SamplePrice](PowerGap/SamplePrice.lean) gives an upper bound of
+$(t^4+3)t^{299945}t^{300000}\le t^{599950}$ bits. The lower bound
+on the same covering number is $t^{599968}$ bits.
+[RotationTheorem](PowerGap/RotationTheorem.lean) obtains the contradiction
+and proves the rotation estimate. [Main](PowerGap/Main.lean) applies
+it to the full growth theorem.
 
 ## Relative growth and the cost of ascent
 
@@ -1322,8 +1378,9 @@ for $\alpha>0$ and $0<a<1$. Its hypothesis is a uniform short-series
 criterion at length $R^a$ under the relative cap
 $\exp((\log R)^\alpha)$ for all sufficiently large $R$. The resulting
 growth estimate is uniform over groups and generating sets.
-This implication alone supplies no such series criterion. A general
-estimate at powers above two remains outside the certificate.
+The certificate above two uses an absolute cap on the ball volume.
+A uniform bound above two for the logarithm of the ratio to the
+size of the marking is a separate question.
 
 ## Provenance
 

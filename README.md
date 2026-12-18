@@ -1,15 +1,27 @@
 # Growth of finitely generated groups
 
-**The strongest common exponent certified here is $\alpha=2$.**
-The [Lean certificate](powergap/PowerGap/Main.lean) covers the full range
-$0<\alpha\le2$ with the same absolute constant $c=10^{-34}$.
-
-Let $A$ be any finite generating set of $G$. Let $B_A(R)$ be the set of elements
-represented by words of length at most $\lfloor R\rfloor$ in $A\cup A^{-1}$. All
-logarithms are natural.
+**Largest exponent certified in this revision**
 
 $$
-\log |B_A(R)|> c(\log R)^\alpha .
+\alpha_{\ast}=1+\frac{\log 10001}{\log 10000}=2.0000108568\ldots
+$$
+
+[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
+
+One absolute constant $c>0$ works for **every** $0<\alpha\le\alpha_{\ast}$.
+Lean proves the strict inequality $\alpha_{\ast}>2$ in
+[Gain.lean](powergap/PowerGap/Gain.lean). The exact expression above defines
+the endpoint. The decimal is for orientation.
+
+## Growth
+
+Let $A$ be any finite generating set of $G$. Write $B_A(R)$ for the set of
+elements represented by words of length at most $\lfloor R\rfloor$ in
+$A\cup A^{-1}$. All logarithms are natural. For the groups and real radii
+below, the certificate gives
+
+$$
+\log |B_A(R)|>c(\log R)^\alpha .
 $$
 
 | Groups | Real radii |
@@ -17,14 +29,12 @@ $$
 | Finitely generated groups that are not virtually nilpotent | $R\ge1$ |
 | Nonabelian finite simple groups | $1\le R\le\mathrm{diam}(G,A)$ |
 
-The finite simple group result includes the diameter itself. At
-$\alpha=2$ it yields
+The finite simple group result includes the undirected Cayley diameter.
+Evaluating the bound there gives
 
 $$
-\log\mathrm{diam}(G,A)\le 10^{17}\sqrt{\log |G|}.
+\log\mathrm{diam}(G,A)\le \left(\frac{\log |G|}{c}\right)^{1/\alpha_{\ast}}.
 $$
-
-The diameter is that of the undirected Cayley graph in Mathlib.
 
 ## The common short series
 
@@ -36,21 +46,17 @@ least one of the following conditions.
 - $K/H$ is finite and every coset meets $B_A(R^{1/10})$.
 - $K/H$ is cyclic and some generator has a lift in $K\cap B_A(R^{1/10})$.
 
-The [proof](powergap/PowerGap/Upgrade.lean) uses a low-rank approximation
-of translations on one ball. A least counterexample would yield a large
-family of separated operators with a small cover of its long products.
-The [one-scale packing estimate](powergap/PowerGap/Matrices.lean) suffices
-for the exponent $\alpha=2$. The [induction](powergap/PowerGap/Iteration.lean)
-shows how a stronger packing estimate would improve the exponent.
-
-In the general case the proof ascends through the short series. In the
-simple case its last strict step forces the short ball to cover the group.
+The [proof](paper/growth-gap.pdf) compresses translations on one ball.
+A least counterexample would yield many separated rotations whose
+long products admit a small cover. The
+[rotation estimate](powergap/PowerGap/RotationTheorem.lean) rules this out.
+Its saving in the dimension is what raises the growth exponent above two.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).
-[Proof guide](powergap/README.md) · [Source credits](powergap/NOTES.md)
+[Proof guide](powergap/README.md) · [Source credits](powergap/NOTES.md#provenance)
 
-## Check the result
+## Check this milestone
 
 With Git and elan installed, run the following from the repository root.
 
@@ -60,8 +66,8 @@ bash scripts/check.sh
 ```
 
 Add `--fresh` for a full kernel replay including dependencies.
-[Verification](VERIFICATION.md) identifies tested revisions. The
-[Lean proof guide](powergap/README.md) gives the pinned toolchain and sources.
+The [formal statement](powergap/PowerGap/Certificate.lean) and the
+[proof of the endpoint](powergap/PowerGap/Main.lean) can be inspected with
 
 ```lean
 import PowerGap.Main
@@ -69,13 +75,16 @@ import PowerGap.Main
 open BGT.Gap.Power
 
 #print Certificate
-#check certified_two
-#check certified_range
-#check simple_diameter
-#print axioms certified_two
-#print axioms certified_range
+#print gain
+#check gain_gt
+#check certified_gain_range
+#check certified_gain
+#check gain_diameter
+#print axioms certified_gain_range
+#print axioms gain_diameter
 ```
 
-The current certificate is in `powergap/`. The separate
-[Vtlean development](RESEARCH.md) has its own toolchain and manifest.
-Use `bash scripts/check-release.sh` at the repository root to check both.
+The [separate Vtlean development](RESEARCH.md) uses its own toolchain.
+Run `bash scripts/check-release.sh --fresh` at the root to check both
+projects and replay PowerGap. The [verification record](VERIFICATION.md)
+explains how to identify and reproduce this milestone.

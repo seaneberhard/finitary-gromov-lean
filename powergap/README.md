@@ -1,10 +1,17 @@
 # PowerGap
 
-[Main.lean](PowerGap/Main.lean) proves `certified_two` and
-`certified_range`. The largest certified logarithmic exponent is
-$\alpha=2$. For each $0<\alpha\le2$ the coefficient $10^{-34}$
-works for the common short series and both growth conclusions.
-The namespace is `BGT.Gap.Power`.
+The [Lean certificate](PowerGap/Main.lean) and the
+[natural-language proof](../paper/growth-gap.pdf) give the same endpoint
+
+$$
+\alpha_{\ast}=1+\frac{\log 10001}{\log 10000}>2.
+$$
+
+`certified_gain_range` proves the three conclusions of
+[Certificate](PowerGap/Certificate.lean) with a single absolute
+$c>0$ for all $0<\alpha\le\alpha_{\ast}$. `certified_gain`
+specializes to the endpoint and `gain_diameter` bounds the
+Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Reading the proof
 
@@ -15,7 +22,8 @@ The namespace is `BGT.Gap.Power`.
 | Restart | [Lost](PowerGap/Lost.lean), [Reentry](PowerGap/Reentry.lean), [LayersCost](PowerGap/LayersCost.lean), [Angles](PowerGap/Angles.lean) | A generating set obtained by taking commutators admits a full ball in the old short ball. |
 | Least counterexample | [Trial](PowerGap/Trial.lean), [TwoSides](PowerGap/TwoSides.lean), [Discrete](PowerGap/Discrete.lean), [Obstruction](PowerGap/Obstruction.lean) | Short words near the identity in the compressed action would permit descent on both the kernel and the quotient. |
 | Operators | [Local](PowerGap/Local.lean), [Matrices](PowerGap/Matrices.lean) | The compressed words give separated contractions. The operator norm covering estimate costs at most $16(2k+4)^2$ bits. |
-| Induction | [StepSize](PowerGap/StepSize.lean), [Iteration](PowerGap/Iteration.lean) | The one-scale bound gives a complete proof for $K=10000$. |
+| Rotations | [Saving](PowerGap/Saving.lean), [RotationTheorem](PowerGap/RotationTheorem.lean) | A cover of long products saves a fixed power of the dimension in the logarithm of the packing number. |
+| Induction | [StepSize](PowerGap/StepSize.lean), [Iteration](PowerGap/Iteration.lean), [Gain](PowerGap/Gain.lean) | The rotation bound allows $K=10001$ when $q=10000$. |
 | Real radii | [Slots](PowerGap/Slots.lean), [Exchange](PowerGap/Exchange.lean), [Upgrade](PowerGap/Upgrade.lean) | The discrete conclusions imply a certificate for every eligible real exponent. |
 | Deductions | [Common](PowerGap/Common.lean), [Ascent](PowerGap/Ascent.lean), [Metric](PowerGap/Metric.lean), [Both](PowerGap/Both.lean) | Ascent gives virtual nilpotence. Collapse of the series in a simple group gives growth through the diameter. |
 
@@ -35,27 +43,37 @@ $$
 c=\frac{M}{100(10^{10}M)^\alpha}.
 $$
 
-The unconditional choice $K=q$, $M=10^{12}$ yields $\alpha=2$ and
-$c=10^{-34}$. Downward closure also handles $0<\alpha<1$.
-For higher exponents `cubic_of_packing` and `quartic_of_packing`
-are **conditional implications**. They require `MatrixBound` with
-$K=q^2$ and $K=q^3$ respectively. The corresponding matrix bounds
-remain open in this development.
+For the current certificate $K=10001$, so
+$q^{\alpha_{\ast}}=qK$. The proof supplies an existential choice of
+$M$, hence of $c$. Downward closure also handles $0<\alpha<1$.
+The implications `cubic_of_packing` and `quartic_of_packing`
+remain conditional on stronger matrix estimates.
 
-The [symmetric rotation problem](NOTES.md#a-sufficient-estimate-for-a-strict-gain)
-gives a more focused target for a strict gain. The checked implication
-[`gain_of_rotations`](PowerGap/Gain.lean) requires the unproved hypothesis
-[`RotationSaving`](PowerGap/Saving.lean). A further
-[reduction to a single parameter](NOTES.md#a-one-parameter-obstruction)
-identifies a family of finite-dimensional obstructions to this approach.
-The [spectral cut and finite averaging lemmas](NOTES.md#spectral-cuts-and-averaging)
-apply to these blocks. The [scalar selection theorem](NOTES.md#scalar-blocks)
-controls almost commuting matrices after at most two restrictions.
-The [adjusted obstruction](NOTES.md#the-adjusted-obstruction) retains both
-packing bounds and gives a [two-slot covariance estimate](PowerGap/FlatPair.lean).
-[Sign sampling](NOTES.md#sampling-a-tensor-with-signs) now gives a
-[displacement estimate for flat harmonic tensors](PowerGap/FlatHarmonic.lean).
-The unconditional range is unchanged.
+## The rotation bound
+
+[RotationTheorem](PowerGap/RotationTheorem.lean) proves
+[RotationSaving](PowerGap/Saving.lean) and [Gain](PowerGap/Gain.lean)
+converts it into the stated growth range. For the precise separation,
+horizon, radii and cardinality assumptions see the
+[statement in the notes](NOTES.md#a-sufficient-estimate-for-a-strict-gain).
+The proof has four main steps.
+
+1. [Selection](PowerGap/Selection.lean) passes to blocks with no
+   inexpensive splitting. [Scalar selection](NOTES.md#scalar-blocks)
+   makes the approximately commuting operators close to a scalar
+   algebra outside a small exceptional space.
+2. [Tensor sampling](PowerGap/FlatHarmonic.lean) and
+   [moment comparison](PowerGap/DesignBlock.lean) yield a word with
+   positive trace and [few approximate commutants](PowerGap/CountingBlock.lean).
+3. [Testing one input at a time](NOTES.md#testing-one-input-at-a-time)
+   reduces the count to a statement on the sphere.
+   [OneInput](PowerGap/OneInput.lean) extracts a single transverse
+   Gaussian field if this statement fails.
+4. [SignedVariance](PowerGap/SignedVariance.lean) permits sampling the
+   field on a low-dimensional subspace.
+   [SamplePrice](PowerGap/SamplePrice.lean) then bounds the cost of
+   recording enough columns to reconstruct each rotation to fixed
+   accuracy. This contradicts the lower bound from selection.
 
 [Source credits and additional results](NOTES.md) include a separate
 proof using the growth theorem in Gupta's library.

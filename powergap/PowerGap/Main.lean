@@ -1,11 +1,10 @@
-/- Lean proofs for the group growth gap, 17 December 2026.
+/- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.Upgrade
+public import PowerGap.RotationTheorem
 
-/-! The strongest common logarithmic exponent established here.
-The reductions for larger values keep the packing estimate as an
-explicit hypothesis. -/
+/-! An unconditional exponent above two. The series and both growth
+bounds hold with the same absolute coefficient throughout the stated range. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power
@@ -13,6 +12,28 @@ open Finset Filter Real
 open scoped Pointwise
 
 universe u
+
+/-- A single absolute coefficient works simultaneously for every positive
+exponent up to and including 1 + log 10001 / log 10000. -/
+theorem certified_gain_range :
+    ∃ c : ℝ, 0 < c ∧ ∀ α : ℝ, 0 < α → α ≤ gain → Certificate.{u} α c := by
+  obtain ⟨c,h⟩ := gain_of_rotations.{u} Rotations.Sketch.rotation_saving
+  exact ⟨c,(h gain (by linarith only [gain_gt]) le_rfl).positive,h⟩
+
+/-- The endpoint short series and both growth inequalities, with no
+packing hypothesis. See gain_gt for the strict improvement over 2. -/
+theorem certified_gain : ∃ c : ℝ, Certificate.{u} gain c := by
+  obtain ⟨c,_,h⟩ := certified_gain_range.{u}
+  exact ⟨c,h gain (by linarith only [gain_gt]) le_rfl⟩
+
+/-- The same endpoint gives the corresponding Cayley diameter bound. -/
+theorem gain_diameter :
+    ∃ c : ℝ, 0 < c ∧ ∀ {G : Type u} [Group G] [Finite G] [IsSimpleGroup G]
+      (A : Finset G), Subgroup.closure (A:Set G) = ⊤ → ¬ IsMulCommutative G →
+        log ((SimpleGraph.mulCayley (A:Set G)).diam:ℝ) ≤
+          (log (Nat.card G:ℝ) / c)^(1/gain) := by
+  obtain ⟨c,h⟩ := certified_gain.{u}
+  exact ⟨c,h.positive,fun A t n => h.diameter (by linarith only [gain_gt]) A t n⟩
 
 /-- At K = 10000 the ordinary one-scale packing bound suffices.
 The coefficient follows from the fixed choice of initial level. -/

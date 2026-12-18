@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.PairedErrors
+public import PowerGap.RankAllowance
 
 /-! A single sampled word with all the small errors, including the swapped equations for its inverse. -/
 
@@ -70,29 +70,26 @@ theorem read_errors {h l : ℕ} (big : 600001 ≤ t) (b : scaledErrors t h l R X
 variable [Nontrivial E]
 
 theorem joint_sample (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^264248 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^129100)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^260598 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^146500)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ u ∈ law.atoms,
-      GoodTrace 1 (power t 37030)⁻¹ (units4 J K) X Z u.2 ∧
-      GoodTrace (t^60000) (power t 1)⁻¹ (units4 J K) X Z u.2 ∧
-      GoodTrace (t^60000) (power t 1)⁻¹ (units4 J K) Z X u.2⁻¹ := by
-  have b : power t 264248 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 129100 := by unfold power dR; exact_mod_cast q
-  have fit : (power t 1000)^2 ≤ dR E := by
-    rw [sq,power_mul]
-    exact (power_mono big (by decide)).trans b
-  have f := rank_discount (s := 1000) big b c (dR_nonneg Q) (by decide)
-  have l : 10*t^0+17 ≤ t^89696 := by
+      GoodTrace 1 (power t 40810)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace (t^50000) (power t 1)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace (t^50000) (power t 1)⁻¹ (units4 J K) Z X u.2⁻¹ := by
+  have b : power t 260598 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 146500 := by unfold power dR; exact_mod_cast q
+  have f := rank_allowance (s := 40000) big b c (dR_nonneg Q) (by decide)
+  have l : 10*t^0+17 ≤ t^98820 := by
     rw [pow_zero]
     exact le_trans (by omega : 10*1+17 ≤ t) (Nat.le_self_pow (by decide) _)
-  have first := scaledErrors_mean (l := 37030) big dim a rev s x z l b fit f (by decide)
-  have test : 10*t^60000+17 ≤ t^89696 := by
-    have w := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 60000 ≤ 89676)
+  have first := relaxed_errors (l := 40810) big dim a rev s x z l b f (by decide)
+  have test : 10*t^50000+17 ≤ t^98820 := by
+    have w := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 50000 ≤ 98800)
     have u := test_orders big
     omega
-  have all := scaledErrors_mean (l := 1) big dim a rev s x z test b fit f (by decide)
+  have all := relaxed_errors (l := 1) big dim a rev s x z test b f (by decide)
   obtain ⟨u,hu,k,m⟩ := one_atom_pair (fun _ => scaledErrors_nonneg big _ _)
     (fun _ => scaledErrors_nonneg big _ _) first all
   exact ⟨u,hu,by simpa only [pow_zero] using (read_errors big k).1,read_errors big m⟩
@@ -103,9 +100,9 @@ variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001
 theorem Design.good_sample (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ U ∈ (relatives s T)^(2*q), (J*op U = op U*J ∧ K*op U = op U*K) ∧
-      GoodTrace 1 (power t 37030)⁻¹ (units4 J K) X Z U ∧
-      GoodTrace (t^60000) (power t 1)⁻¹ (units4 J K) X Z U ∧
-      GoodTrace (t^60000) (power t 1)⁻¹ (units4 J K) Z X U⁻¹ := by
+      GoodTrace 1 (power t 40810)⁻¹ (units4 J K) X Z U ∧
+      GoodTrace (t^50000) (power t 1)⁻¹ (units4 J K) X Z U ∧
+      GoodTrace (t^50000) (power t 1)⁻¹ (units4 J K) Z X U⁻¹ := by
   obtain ⟨u,hu,p⟩ := joint_sample big a.dim a.rank d.rank d.moments d.sym a.units x z
   exact ⟨u.2,atom_word a d hu,atom_central a d hu,p⟩
 

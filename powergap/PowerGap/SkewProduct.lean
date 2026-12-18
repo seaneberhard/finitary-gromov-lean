@@ -58,11 +58,11 @@ theorem collect_double (law : Law E) (f : Rot E → ℝ)
 theorem skew_rule (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1)
-    (small : 10*k+17 ≤ t^89696) (i j : I) :
+    (small : 10*k+17 ≤ t^98820) (i j : I) :
     ∃ g : Rot E → ℝ, (∀ U, |g U| ≤ (k+1:ℝ)*(k+2)*16*(dR E)⁻¹ *
         |tau (B*crossGen (b i) (b j)*altWord X (spun Z U) k)|) ∧
       |law.mean (fun U => g U + loopSum (units4 J K) B X (spun Z U) k *
-        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 89736)⁻¹ := by
+        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 98860)⁻¹ := by
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)
   have r := cross_thin (b.orthonormal.1 i) (b.orthonormal.1 j)
   have h := p.tangent s (cross_skew _ _) c

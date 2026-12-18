@@ -53,10 +53,10 @@ set_option exponentiation.threshold 1200000
 theorem slice_bound (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 ≤ 1)
     (fixed : ∀ V ∈ relatives s U, ∃ W : Rot F,
       2*‖slice e b c v-congrIsometry (congrIsometry V V) W (slice e b c v)‖ ≤
-        scalarTrack t i h*tower t 90226)
+        scalarTrack t i h*tower t 99350)
     (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (harm : ∀ y, PairHarmonic J K (reframe e b v y)) :
-    ‖mat (raw (reframe e b v))‖ ≤ 2*threshold t := by
+    ‖mat (raw (reframe e b v))‖ ≤ 2*(threshold t*dimensionFactor t (finrank ℝ E)) := by
   have n : ‖slice e b c v‖ ≤ 1 := by
     apply le_of_sq_le_sq _ zero_le_one
     rw [slice_mass,one_pow]

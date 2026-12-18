@@ -48,7 +48,7 @@ variable [Nontrivial E]
 
 theorem scaledErrors_mean {i h l u : ℕ} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
-    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ t^89696)
+    (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ t^98820)
     (hi : power t i ≤ dR E) (fit : (power t u)^2 ≤ dR E)
     (lo : squareRank (dR Q) (dR E) ≤ (power t u)⁻¹)
     (room : h*4+l*2 < i+u) :

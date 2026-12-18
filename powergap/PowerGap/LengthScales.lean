@@ -38,29 +38,29 @@ theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 600001^
   exact Nat.pow_le_pow_right (by decide) ((Nat.mul_le_mul_left _ room).trans
     ((pow_succ' t 2).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
 
-theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^89616) :
-    orbitLength t q j ≤ 2^(t^89776)*(q+1) := by
+theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^98740) :
+    orbitLength t q j ≤ 2^(t^98900)*(q+1) := by
   have p : 0 < t := by omega
-  have u : 5*j ≤ t^89617 := by
-    rw [pow_succ' t 89616]
+  have u : 5*j ≤ t^98741 := by
+    rw [pow_succ' t 98740]
     exact Nat.mul_le_mul (by omega) step
   refine Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)
   exact (Nat.add_le_add_right u _).trans (power_add (by omega) (by decide) (by decide))
 
-theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^261470)) (step : j ≤ t^89616) :
-    2*orbitLength t q j ≤ 2^(t^262000) := by
-  have p : 1 ≤ (2:ℕ)^(t^261470) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^261470) := by omega
+theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^253300)) (step : j ≤ t^98740) :
+    2*orbitLength t q j ≤ 2^(t^254000) := by
+  have p : 1 ≤ (2:ℕ)^(t^253300) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^253300) := by omega
   refine (Nat.mul_le_mul_left 2 (orbit_upper big q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 89776 < 261471)
-    (by decide : 261470 < 261471)
-  have f : t^261471 + 2 ≤ t^262000 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 98900 < 253301)
+    (by decide : 253300 < 253301)
+  have f : t^253301 + 2 ≤ t^254000 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 261471 < 262000) (by decide : 1 < 262000)
+      (by decide : 253301 < 254000) (by decide : 1 < 254000)
   omega
 
 end Sketch

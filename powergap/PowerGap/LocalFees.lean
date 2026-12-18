@@ -40,21 +40,21 @@ theorem coarse_fit (big : 600001 ≤ t) (v : e ≤ 300000) (j : ℕ) :
   linarith only [d,w]
 
 theorem fine_fit (big : 600001 ≤ t) :
-    1+(tower t 89688)⁻¹ ≤ 2^(t^89689)*(tower t 89688)⁻¹ := by
-  have a : (tower t 89688)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
-  apply le_trans (by linarith only [a] : 1+(tower t 89688)⁻¹ ≤ 2)
+    1+(tower t 98812)⁻¹ ≤ 2^(t^98813)*(tower t 98812)⁻¹ := by
+  have a : (tower t 98812)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
+  apply le_trans (by linarith only [a] : 1+(tower t 98812)⁻¹ ≤ 2)
   rw [← div_eq_mul_inv,le_div_iff₀ (tower_pos _ _)]
   exact (mul_le_mul_of_nonneg_right
-    ((by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big 89688 (by decide)))
-    (tower_pos _ _).le).trans (radix_product big (by decide : 89688 < 89689) (by decide))
+    ((by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big 98812 (by decide)))
+    (tower_pos _ _).le).trans (radix_product big (by decide : 98812 < 98813) (by decide))
 
 theorem refinement_price (big : 600001 ≤ t) {k d : ℕ}
-    (rk : k ≤ t^129100) :
-    t^89689*((8*k+4)*d) ≤ d*t^218790 := by
-  have a : 1 ≤ t^129100 := one_le_pow₀ (by omega)
-  have p : 8*k+4 ≤ t^129101 := by
-    rw [pow_succ' t 129100]
-    exact (by omega : 8*k+4 ≤ 12*t^129100).trans (Nat.mul_le_mul_right _ (by omega))
+    (rk : k ≤ t^146500) :
+    t^98813*((8*k+4)*d) ≤ d*t^245314 := by
+  have a : 1 ≤ t^146500 := one_le_pow₀ (by omega)
+  have p : 8*k+4 ≤ t^146501 := by
+    rw [pow_succ' t 146500]
+    exact (by omega : 8*k+4 ≤ 12*t^146500).trans (Nat.mul_le_mul_right _ (by omega))
   rw [← Nat.mul_assoc,Nat.mul_comm _ d]
   refine Nat.mul_le_mul_left _ ((Nat.mul_le_mul_left _ p).trans ?_)
   rw [← pow_add]
@@ -68,15 +68,15 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem Design.coarse_net (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^89616)
+    (step : j ≤ t^98740)
     (v : Net ((relatives s₀ R)^orbitLength t q j) (resolution t j) a) :
-    ∃ b ⊆ a, Apart b (coarse t e j) ∧ a.card ≤ 2^(finrank ℝ E*t^218790)*b.card := by
+    ∃ b ⊆ a, Apart b (coarse t e j) ∧ a.card ≤ 2^(finrank ℝ E*t^245314)*b.card := by
   let := Ready.nontrivial p
   have ed : dR E ≤ power t 300000 := Nat.cast_le.mpr p.dim
   obtain ⟨u,_,e,_⟩ := digit_relative big scale.hi (dR_nonneg E) ed
-  have l := (tower_fraction big (by decide : 4 < 89688) (by decide : 89626 < 89688)
+  have l := (tower_fraction big (by decide : 4 < 98812) (by decide : 98750 < 98812)
     (dimension_small big (dR_nonneg E) ed).1).trans (fine_floor big step)
-  obtain ⟨b,sub,w,f⟩ := thin_net p.units v.apart (inv_pos.mpr (tower_pos t 89688))
+  obtain ⟨b,sub,w,f⟩ := thin_net p.units v.apart (inv_pos.mpr (tower_pos t 98812))
     (fine_fit big) l (inv_nonneg.mpr (tower_pos _ _).le) u e
     (inv_nonneg.mpr (tower_pos _ _).le)
     (fun V u W w ne near => d.local_pairs scale p step (v.subset u) (v.subset w)

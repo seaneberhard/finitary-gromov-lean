@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{143}{1057}=2.135288552507\ldots
+\alpha_{\ast}=2+\frac{197}{1303}=2.151189562548\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/264250>2+7/53$ in
+Lean proves $\alpha_{\ast}=1+300000/260600>2+81/544$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,11 +82,11 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The improvement comes from counting conjugators whose conjugates
-are close to the same rotation. A [trace estimate](powergap/PowerGap/EdgeMass.lean)
-on the exceptional rows and columns saves a factor equal to the
-number of powers tested. The [fine and coarse counts](powergap/PowerGap/JointNet.lean)
-use this estimate within each conjugacy cell.
+The [trace calculation](powergap/PowerGap/SkewCoefficient.lean)
+adds the signed derivatives before estimating their size.
+The sum is one derivative in a direction of norm at most $1/d$.
+This gives a [second moment](powergap/PowerGap/JoinedRule.lean)
+of order $(k+1)^2/d^2$ for the projected test.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).

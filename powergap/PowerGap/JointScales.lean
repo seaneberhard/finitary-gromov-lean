@@ -25,11 +25,11 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 1200000
 
 theorem two_steps (big : 600001 ≤ t) (j : ℕ) :
-    8*(power t 89676*(2*intermediate t j)) ≤ resolution t j := by
-  rw [← inter_step,show 8*(power t 89676*(2*intermediate t j)) =
-    16*power t 89676*intermediate t j by ring]
+    8*(power t 98800*(2*intermediate t j)) ≤ resolution t j := by
+  rw [← inter_step,show 8*(power t 98800*(2*intermediate t j)) =
+    16*power t 98800*intermediate t j by ring]
   exact mul_le_mul_of_nonneg_right (by
-    simpa only [Nat.cast_ofNat] using dyadic_fits big 89676 16 (by decide) (by decide))
+    simpa only [Nat.cast_ofNat] using dyadic_fits big 98800 16 (by decide) (by decide))
     (dyadic_pos _ _).le
 
 theorem dimension_square (big : 600001 ≤ t) {d : ℝ} (p : 0 ≤ d)
@@ -41,23 +41,23 @@ theorem dimension_square (big : 600001 ≤ t) {d : ℝ} (p : 0 ≤ d)
   rw [sq,power_mul]
   exact h
 
-theorem joint_room (big : 600001 ≤ t) (step : j ≤ t^89616) {d : ℝ} (p : 0 ≤ d)
+theorem joint_room (big : 600001 ≤ t) (step : j ≤ t^98740) {d : ℝ} (p : 0 ≤ d)
     (u : d ≤ power t 300000) :
     8*d^2*(2*(tower t 4)⁻¹) ≤ 1 ∧
-      64*d^2*(tower t 89688)⁻¹ ≤ resolution t j := by
+      64*d^2*(tower t 98812)⁻¹ ≤ resolution t j := by
   have a := dimension_square big p u
-  refine ⟨?_,(tower_fraction big (by decide : 4 < 89688) (by decide : 89626 < 89688)
+  refine ⟨?_,(tower_fraction big (by decide : 4 < 98812) (by decide : 98750 < 98812)
     a).trans (fine_floor big step)⟩
   rw [← mul_assoc,← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),one_mul]
   linarith only [a,sq_nonneg d]
 
-theorem joint_price (big : 600001 ≤ t) {k d : ℕ} (v : k ≤ d*t^39425) :
-    t^89689*(k+4*d) ≤ d*t^129115 := by
-  have a : k+4*d ≤ d*t^39426 := by
+theorem joint_price (big : 600001 ≤ t) {k d : ℕ} (v : k ≤ d*t^47701) :
+    t^98813*(k+4*d) ≤ d*t^146515 := by
+  have a : k+4*d ≤ d*t^47702 := by
     refine (Nat.add_le_add v le_rfl).trans ?_
-    rw [Nat.mul_comm 4,← Nat.mul_add,pow_succ' t 39425]
-    have e : 1 ≤ t^39425 := one_le_pow₀ (by omega)
-    exact Nat.mul_le_mul_left _ ((by omega : t^39425+4 ≤ 5*t^39425).trans
+    rw [Nat.mul_comm 4,← Nat.mul_add,pow_succ' t 47701]
+    have e : 1 ≤ t^47701 := one_le_pow₀ (by omega)
+    exact Nat.mul_le_mul_left _ ((by omega : t^47701+4 ≤ 5*t^47701).trans
       (Nat.mul_le_mul_right _ (by omega)))
   refine (Nat.mul_le_mul_left _ a).trans ?_
   rw [mul_left_comm,← pow_add]

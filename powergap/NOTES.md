@@ -889,6 +889,45 @@ mean and of the residual energy $a$. If the average deficit
 of squared length is at most $t^{-316}$, then this input
 must have $a>t^{-315}$.
 
+### Length of the tilted mean
+
+[ForcedEnergy](PowerGap/ForcedEnergy.lean) verifies the length
+estimate for every unit input. The resulting transverse energy
+satisfies $a>t^{-315}$ in any remaining obstruction. Its covariance
+on the retained subspace has lower bound $t^{-300316}I$.
+
+Here is the reason for the length estimate. Before clipping, let
+$Y=Vx$ under the tilted law at $g$, let $m(g)$ be its mean, and
+let $F(g)$ be the log partition function divided by $L$.
+For an independent standard $h$,
+[TiltDeviation](PowerGap/TiltDeviation.lean) applies Jensen's
+inequality to the positive part of the centered change in log
+weight. [WickIdentity](PowerGap/WickIdentity.lean) and
+[FirstAbsolute](PowerGap/FirstAbsolute.lean) give
+
+$$
+16\,\mathbb E_h|\langle y,h\rangle|\ge\lVert y\rVert^2
+\qquad (\lVert y\rVert\le2).
+$$
+
+Apply this with $y=Y-m(g)$. The mean of the right side is
+$1-\lVert m(g)\rVert^2$.
+[GaussianDeviation](PowerGap/GaussianDeviation.lean) bounds this
+deficit by the expected change in $F$ in the direction $s h$.
+The law of $g+s h$ is that of $\sqrt{1+s^2}\,g$, so the average
+change is at most $s^2d$ by the Lipschitz bound. In all,
+
+$$
+Ls\,\mathbb E_g(1-\lVert m(g)\rVert^2)
+ \le 32(Ls^2d+1).
+$$
+
+[LengthDeficit](PowerGap/LengthDeficit.lean) bounds the additional
+loss from clipping by $d/L$. Choosing $s=t^{-450000}$ gives the
+claimed squared-length deficit of at most $t^{-316}$.
+The remaining question is whether this much energy can persist
+in the retained transverse field.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

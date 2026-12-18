@@ -330,3 +330,13 @@ public import PowerGap.OneInput
 public import PowerGap.ScalarMoment
 public import PowerGap.ScalarBounds
 public import PowerGap.SelectedMoment
+public import PowerGap.GaussianPairs
+public import PowerGap.GaussianMix
+public import PowerGap.GaussianFour
+public import PowerGap.WickIdentity
+public import PowerGap.FirstAbsolute
+public import PowerGap.TiltDeviation
+public import PowerGap.GaussianDeviation
+public import PowerGap.GaussianIncrease
+public import PowerGap.LengthDeficit
+public import PowerGap.ForcedEnergy

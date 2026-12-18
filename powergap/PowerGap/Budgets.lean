@@ -16,17 +16,14 @@ set_option exponentiation.threshold 1200000
 
 variable {t a b c j : ℕ}
 
-theorem power_room (big : 600001 ≤ t) (space : 3*300000+b+1 ≤ c+2*a) :
-    64*(t^300000)^3*t^b ≤ t^c*(t^a)^2 := by
-  have tp : 0 < t := by omega
+theorem power_room (big : 600001 ≤ t) (space : 300000+b+1 ≤ c+a) :
+    2*(t^300000)*t^b ≤ t^c*t^a := by
   calc
-    _ ≤ t*(t^300000)^3*t^b :=
-      Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
-    _ = t^(3*300000+b+1) := by
-      rw [← pow_mul,← pow_succ',← pow_add,show
-        300000*3+1+b = 3*300000+b+1 by omega]
-    _ ≤ t^(c+2*a) := Nat.pow_le_pow_right tp space
-    _ = _ := by rw [pow_add,mul_comm 2,pow_mul]
+    _ ≤ t*(t^300000)*t^b := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
+    _ = t^(300000+b+1) := by
+      rw [← pow_succ',← pow_add,show 300000+1+b = 300000+b+1 by omega]
+    _ ≤ t^(c+a) := Nat.pow_le_pow_right (by omega) space
+    _ = _ := pow_add _ _ _
 
 theorem huge_ratio (big : 600001 ≤ t) (k : ℕ) (kp : 2 ≤ k) :
     80000*(((t^300000:ℕ)):ℝ) ≤ 2^(t^k) := by
@@ -44,8 +41,8 @@ theorem huge_ratio (big : 600001 ≤ t) (k : ℕ) (kp : 2 ≤ k) :
   exact_mod_cast e
 
 def strong (big : 600001 ≤ t) :
-    Schedule (t^300000) (t^581250) (t^127800) (t^389500) :=
-  geometric (j := t^172200) (z := 2^(t^62760)) (D := 4)
+    Schedule (t^300000) (t^580500) (t^121800) (t^402000) :=
+  geometric (j := t^178200) (z := 2^(t^64860)) (D := 4)
     (by have : 0 < t := by omega
         positivity)
     (by have : 0 < t := by omega
@@ -71,7 +68,7 @@ theorem strong_fine (big : 600001 ≤ t) : (strong big).ρ 0 ≤ 1/2000 := by
   change widthAt (t^300000) 4 0 ≤ 1/2000
   norm_num [widthAt]
 
-theorem between_width (big : 600001 ≤ t) {i : ℕ} (hi : i*t^127800 < t^300000) :
+theorem between_width (big : 600001 ≤ t) {i : ℕ} (hi : i*t^121800 < t^300000) :
     (weak big).ρ 0 ≤ (strong big).ρ i := by
   have tp : 0 < t := by omega
   have a := frac_bound (by positivity) hi

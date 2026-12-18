@@ -3,13 +3,13 @@
 **Largest exponent certified in this revision**
 
 $$
-\alpha_{\ast}=2+\frac{1}{15}=2.066666666666\ldots
+\alpha_{\ast}=2+\frac{13}{187}=2.069518716577\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 One explicit absolute constant $c>0$ works for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/281250>2+1/16$ in
+Lean proves $\alpha_{\ast}=1+300000/280500>2+1/15$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -52,11 +52,12 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The gain in this revision comes from [increasing separation by signed products](powergap/NOTES.md#increasing-separation-by-signed-products).
-Short random products make a fine packing visible at a coarser scale.
-The [Lean estimate](powergap/PowerGap/LiftPacking.lean) bounds the
-loss in the number of distinguishable rotations. This gives a stronger
-variance estimate and reduces the number of steps in the final count.
+The proof uses the same [covering estimate](powergap/PowerGap/Budget.lean)
+at every split. If both new blocks have dimension at least $r$, the split
+frees $rh/(2N)$ bits from an initial budget of $h$ bits in dimension
+at most $N$. The [exterior product argument](powergap/PowerGap/WedgeBudget.lean)
+uses more copies of the graph vector, which reduces the precision
+required in the trace estimates.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).

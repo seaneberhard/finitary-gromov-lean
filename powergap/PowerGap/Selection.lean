@@ -26,7 +26,7 @@ structure Schedule (n h r w : ℕ) where
   np : 0 < n
   hp : 0 < h
   rp : 0 < r
-  room : 64*n^3*w ≤ r*h^2
+  room : 2*n*w ≤ r*h
   initial : 0 ≤ δ 0
   large : ∀ i, i*r < n → 1/10000 ≤ ρ i
   range : ∀ i, i*r < n → 0 ≤ τ i ∧ τ i < 1
@@ -58,20 +58,20 @@ def Reached (W : I → (F ≃ₗᵢ[ℝ] F)) (s₀ : Finset I) (i : ℕ) : Prop 
   ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E)
     (_ : FiniteDimensional ℝ E) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E))
     (L R : E →ₗᵢ[ℝ] F), s ⊆ s₀ ∧ 0 < finrank ℝ E ∧ finrank ℝ E + i*r ≤ n ∧
-      Tracks s W U L R (a.δ i) ∧ Dense n h (finrank ℝ E) (price s U (a.ρ i))
+      Tracks s W U L R (a.δ i) ∧ Dense n h r (finrank ℝ E) (price s U (a.ρ i))
 
 def Selected (W : I → (F ≃ₗᵢ[ℝ] F)) (s₀ : Finset I) : Prop :=
   ∃ (i : ℕ) (E : Type) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E)
     (_ : FiniteDimensional ℝ E) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E))
     (L R : E →ₗᵢ[ℝ] F), s ⊆ s₀ ∧ 0 < finrank ℝ E ∧ finrank ℝ E + i*r ≤ n ∧
-      Tracks s W U L R (a.δ i) ∧ Dense n h (finrank ℝ E) (price s U (a.ρ i)) ∧
+      Tracks s W U L R (a.δ i) ∧ Dense n h r (finrank ℝ E) (price s U (a.ρ i)) ∧
       h ≤ 32*n*finrank ℝ E ∧ 2^(h^2) ≤ (price s U (a.ρ i))^(64*n^2) ∧ ¬ Splits a i s U
 
 theorem next_depth {L R : E →ₗᵢ[ℝ] F}
     (sub : s ⊆ s₀) (space : finrank ℝ E + i*r ≤ n)
     (tracks : Tracks s W U L R (a.δ i))
-    (high : Dense n h (finrank ℝ E) (price s U (a.ρ i)))
-    (dim : h ≤ 32*n*finrank ℝ E) (step : Splits a i s U) :
+    (high : Dense n h r (finrank ℝ E) (price s U (a.ρ i)))
+    (step : Splits a i s U) :
     Reached a W s₀ (i+1) := by
   obtain ⟨t,ts,cheap,b,_,P,big,wide,p,q⟩ := step
   have ranks := P.finrank_add_finrank_orthogonal
@@ -85,14 +85,12 @@ theorem next_depth {L R : E →ₗᵢ[ℝ] F}
   have u := a.large _ idx
   have c : price t U (a.ρ i) ≤ price t A (a.ρ (i+1)) * price t B (a.ρ (i+1)) :=
     join_cost (by positivity) (by linarith) (by linarith) ac bc
-  rw [← ranks] at dim
-  have fit : (2^splitPrice n h r w (finrank ℝ E))^(2*n^2) ≤ (2:ℕ)^(2*(finrank ℝ P*finrank ℝ Pᗮ)*h) := by
-    rw [← ranks]
-    exact split_saving a.np dim big wide a.room
-  have hi : Dense n h (finrank ℝ P + finrank ℝ Pᗮ) (price s U (a.ρ i)) := by
+  have fit : (2^splitPrice n h r w (finrank ℝ E))^(2*n^2) ≤ (2:ℕ)^(n*r*h) := by
+    exact split_saving (by omega) a.room
+  have hi : Dense n h r (finrank ℝ P + finrank ℝ Pᗮ) (price s U (a.ρ i)) := by
     rw [ranks]
     exact high
-  rcases hi.descend (cheap.trans (Nat.mul_le_mul_left _ c))
+  rcases hi.descend big wide (cheap.trans (Nat.mul_le_mul_left _ c))
       fit with left|right
   · exact ⟨P,inferInstance,inferInstance,inferInstance,t,A,_,_,ts.trans sub,by omega,by rw [Nat.succ_mul]; omega,
       tracks.restrict_block ts ac e,left⟩
@@ -126,7 +124,7 @@ theorem selection [FiniteDimensional ℝ F] (dim : finrank ℝ F ≤ n)
   have dim' := high.dimension np pos (price_upper s U (a.large i (by omega)))
   refine ⟨i,E,e₁,e₂,e₃,s,U,L,R,sub,pos,space,tracks,high,dim',high.mass dim',?_⟩
   intro cut
-  have next := next_depth a sub space tracks high dim' cut
+  have next := next_depth a sub space tracks high cut
   have bound : i ≤ i*r := Nat.le_mul_of_pos_right _ rp
   have fail := last (i+1) (mem_filter.mpr ⟨mem_range.mpr (by omega),next⟩)
   exact Nat.not_succ_le_self i fail

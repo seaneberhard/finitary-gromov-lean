@@ -560,6 +560,7 @@ import all PowerGap.DrawCount
 import all PowerGap.ShellCost
 import all PowerGap.CoarseLetters
 import all PowerGap.CoarseCeiling
+
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -2706,6 +2707,10 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.coarse_letters
 #check BGT.Gap.Power.Rotations.Sketch.Sampling.coarse_ceiling
 #print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.coarse_ceiling
+#check BGT.Gap.Power.Rotations.allowance_sum
+#print axioms BGT.Gap.Power.Rotations.allowance_sum
+#check BGT.Gap.Power.Rotations.enough_loss
+#print axioms BGT.Gap.Power.Rotations.enough_loss
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -2730,5 +2735,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 1072 then throwError "Only {checked} theorems were audited"
+  if checked < 1074 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

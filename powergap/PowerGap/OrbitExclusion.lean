@@ -28,19 +28,19 @@ variable [DecidableEq (Rot E)]
 variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem orbit_budget (big : 600001 ≤ t) {d : ℕ} (base : t^281248 ≤ d)
-    (small : n ≤ rounds t 37751) :
-    charges t (2*(d*t^242866)) n+1 ≤ d*t^281238 := by
+theorem orbit_budget (big : 600001 ≤ t) {d : ℕ} (base : t^280498 ≤ d)
+    (small : n ≤ rounds t 39301) :
+    charges t (2*(d*t^240766)) n+1 ≤ d*t^280488 := by
   have p : 0 < t := by omega
   have dp : 0 < d := lt_of_lt_of_le (pow_pos p _) base
-  have k : 2*(d*t^242866)+t^4 ≤ d*t^242867 := by
-    have y := (Nat.pow_le_pow_right p (by decide : 4 ≤ 242866)).trans
+  have k : 2*(d*t^240766)+t^4 ≤ d*t^240767 := by
+    have y := (Nat.pow_le_pow_right p (by decide : 4 ≤ 240766)).trans
       (Nat.le_mul_of_pos_left _ dp)
-    rw [pow_succ' t 242866,mul_left_comm d t]
-    exact le_trans (by omega : 2*(d*t^242866)+t^4 ≤ 3*(d*t^242866))
+    rw [pow_succ' t 240766,mul_left_comm d t]
+    exact le_trans (by omega : 2*(d*t^240766)+t^4 ≤ 3*(d*t^240766))
       (Nat.mul_le_mul_right _ (by omega))
   have m := (Nat.pow_le_pow_right (by decide : 0 < 2) small).trans
-    (rounds_length big (by decide : (37751+7)*128 ≤ 38100*127))
+    (rounds_length big (by decide : (39301+7)*128 ≤ 39650*127))
   refine (Nat.add_le_add_left (pow_pos p 4) _).trans ?_
   rw [charges_id]
   refine (Nat.mul_le_mul m k).trans ?_
@@ -51,7 +51,7 @@ theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R 
     (o : LargeOrbit (relatives S R) t q j b c) : False := by
   let := Ready.nontrivial p
   have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le o.trace
-  rw [sq,invPower_mul,show 18775+18775 = 37550 by decide] at y
+  rw [sq,invPower_mul,show 19550+19550 = 39100 by decide] at y
   have l : invPower t 201 ≤ (invPower t 100)^2/32 := by
     rw [sq,invPower_mul,le_div_iff₀ (by norm_num : (0:ℝ) < 32),mul_comm]
     exact invPower_gain big (by decide) (by norm_num)
@@ -59,15 +59,15 @@ theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R 
     ((mul_le_mul_of_nonneg_right
       ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
       (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
-  have a : 4000*invPower t 80000 ≤ invPower t 37550*invPower t 201 := by
+  have a : 4000*invPower t 80000 ≤ invPower t 39100*invPower t 201 := by
     rw [invPower_mul]
     exact invPower_gain big (by decide) (by norm_num)
   have f := score_limit p d o y (invPower_gain big (by decide) (by norm_num))
     (invPower_pos big 100) le_rfl g o.cost (fun _ e => orbit_budget big p.rank e)
     (invPower_pos big _).le l a
-  rw [invPower_mul,show 37550+201=37751 by decide,invPower,← div_eq_mul_inv,
+  rw [invPower_mul,show 39100+201=39301 by decide,invPower,← div_eq_mul_inv,
     div_le_iff₀ (power_pos big _),one_mul] at f
-  exact (rounds_growth t 37751).not_ge f
+  exact (rounds_growth t 39301).not_ge f
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩

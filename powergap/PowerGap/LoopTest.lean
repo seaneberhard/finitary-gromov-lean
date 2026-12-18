@@ -79,7 +79,7 @@ theorem Tangent.loop_term (h : Tangent Q J K H) (big : 600001 ≤ t)
 
 theorem Tangent.loop_weight (h : Tangent Q J K H) (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
-    (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε) (small : k+1 ≤ t^57220) :
+    (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε) (small : k+1 ≤ t^59320) :
     Weight (h.cayley (stride t)) t (5*k+12) ((k+1:ℝ)*(k+2)*16*ε)
       (fun U => loopSum R B X (Sketch.spun Z U) k) := by
   have d : (↑(range (k+1)).card:ℝ) ≤ tower t 4 := by
@@ -102,10 +102,10 @@ theorem Tangent.loop_average (h : Tangent Q J K H) (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (a : MomentLaw law t Q J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε)
-    (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ t^57220) :
+    (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ t^59320) :
     |law.mean (fun U => loopSum R B X (Sketch.spun Z U) k *
       tau (B*S*insertions X (Sketch.spun Z U) H k))| ≤
-        (tower t 57260)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
+        (tower t 59360)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
   h.weighted big dim a x z (mul_small b s) w k
     (h.loop_weight big dim x z b r e l (by omega)) (by omega)
 

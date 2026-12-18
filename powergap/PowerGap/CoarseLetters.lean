@@ -34,10 +34,10 @@ theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
     (low : invPower t 20000 ≤ ρ) (high : ρ < invPower t 100) (j : ℕ) :
     Feasible law q (orbitLength t q j) ρ (invPower t 100) := by
   have dim : power t 260000 ≤ dR E := by
-    refine (power_mono big (by decide : 260000 ≤ 281248)).trans ?_
+    refine (power_mono big (by decide : 260000 ≤ 280498)).trans ?_
     unfold power dR; exact_mod_cast p.rank
   have rank : dR Q ≤ power t 170000 := by
-    refine le_trans ?_ (power_mono big (by decide : 127800 ≤ 170000))
+    refine le_trans ?_ (power_mono big (by decide : 121800 ≤ 170000))
     unfold power dR; exact_mod_cast d.rank
   have prec := score_precision big dim rank
   have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
@@ -50,9 +50,9 @@ theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
 theorem coarse_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^281238) < f.card := by
+      2^(finrank ℝ E*t^280488) < f.card := by
   let := Ready.nontrivial p
-  have u : 2*(invPower t 20000)^2 ≤ invPower t 18760 := by
+  have u : 2*(invPower t 20000)^2 ≤ invPower t 19510 := by
     rw [sq,invPower_mul]
     exact invPower_gain big (by decide) (by norm_num)
   obtain ⟨s,ss,large,far⟩ := Ready.letter_packing p (invPower_pos big _) u
@@ -61,7 +61,7 @@ theorem coarse_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R
   exact amplify (invPower_pos big _) (invPower_pos big _) (scale_span big)
     (Ready.has_one p) (relatives_inv _ _) l Subset.rfl (fun _ => atom_word p d)
     (fun _ a b => all_scales p d a b j) ss far
-    ((pack_cost big finrank_pos (by decide : 281238+5 ≤ 281246)).trans_lt large)
+    ((pack_cost big finrank_pos (by decide : 280488+5 ≤ 280496)).trans_lt large)
 
 end Sampling
 

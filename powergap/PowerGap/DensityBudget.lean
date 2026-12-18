@@ -11,29 +11,29 @@ open Finset Filter Real
 open scoped Pointwise
 
 open Module
-variable {n h d s j t i : ℕ}
+variable {n h d s j t i r : ℕ}
 
-theorem Dense.per_rank (a : Dense n h d s) (p : 0 < n) (cost : 2*n*j ≤ h) :
+theorem Dense.per_rank (a : Dense n h r d s) (p : 0 < n) (cost : 2*n*j ≤ h) :
     2^(d*j) ≤ s := by
   apply (Nat.pow_le_pow_iff_left (by positivity : 2*n^2 ≠ 0)).mp
   rw [← pow_mul]
   refine le_trans (Nat.pow_le_pow_right (by decide : 0 < 2) ?_) a
   calc
     d*j*(2*n^2) = (n*d)*(2*n*j) := by ring
-    _ ≤ allowance n h d := Nat.mul_le_mul (Nat.le_add_right _ _) cost
+    _ ≤ allowance n h r d := Nat.mul_le_mul (Nat.le_add_right _ _) cost
 
-theorem Dense.from_rank (dim : d ≤ n) (cost : h ≤ n*j) (a : 2^(d*j) ≤ s) :
-    Dense n h d s := by
+theorem Dense.from_rank (cost : h ≤ n*j) (a : 2^(d*j) ≤ s) :
+    Dense n h r d s := by
   unfold Dense
   refine le_trans ?_ (Nat.pow_le_pow_left a _)
   rw [← pow_mul]
   apply Nat.pow_le_pow_right (by decide)
   calc
-    allowance n h d ≤ (n*d+n*d)*(n*j) :=
-      Nat.mul_le_mul (Nat.add_le_add_left (by rw [sq]; exact Nat.mul_le_mul_right _ dim) _) cost
+    allowance n h r d ≤ (n*d+n*d)*(n*j) :=
+      Nat.mul_le_mul (Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.sub_le _ _)) _) cost
     _ = _ := by ring
 
-theorem Dense.linear_bits (big : 600001 ≤ t) (a : Dense (t^n) (t^h) d s)
+theorem Dense.linear_bits (big : 600001 ≤ t) (a : Dense (t^n) (t^h) r d s)
     (le : n+i < h) :
     2^(2*(d*t^i)) ≤ s := by
   rw [mul_left_comm]
@@ -45,11 +45,11 @@ theorem Dense.linear_bits (big : 600001 ≤ t) (a : Dense (t^n) (t^h) d s)
 
 open scoped Classical
 variable {I F : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-  [FiniteDimensional ℝ F] {W : I → (F ≃ₗᵢ[ℝ] F)} {s₀ : Finset I} {r w : ℕ}
+  [FiniteDimensional ℝ F] {W : I → (F ≃ₗᵢ[ℝ] F)} {s₀ : Finset I} {w : ℕ}
 
 theorem selection_from_rank (a : Schedule n h r w)
     (dim : finrank ℝ F ≤ n) (pos : 0 < finrank ℝ F)
-    (high : Dense n h (finrank ℝ F) (price s₀ W (a.ρ 0))) : Selected a W s₀ := by
+    (high : Dense n h r (finrank ℝ F) (price s₀ W (a.ρ 0))) : Selected a W s₀ := by
   have rp := a.rp
   have np := a.np
   have start : Reached a W s₀ 0 := by
@@ -66,7 +66,7 @@ theorem selection_from_rank (a : Schedule n h r w)
   have dim' := b.dimension np ep (price_upper v U (a.large i (by omega)))
   refine ⟨i,E,e₁,e₂,e₃,v,U,L,R,sub,ep,space,tracks,b,dim',b.mass dim',?_⟩
   intro cut
-  have next := next_depth a sub space tracks b dim' cut
+  have next := next_depth a sub space tracks b cut
   have bound : i ≤ i*r := Nat.le_mul_of_pos_right _ rp
   have fail := last (i+1) (mem_filter.mpr ⟨mem_range.mpr (by omega),next⟩)
   exact Nat.not_succ_le_self i fail

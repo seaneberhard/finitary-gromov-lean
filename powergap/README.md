@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{281250}=2+\frac{1}{15}.
+\alpha_{\ast}=1+\frac{300000}{280500}=2+\frac{13}{187}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -29,13 +29,13 @@ Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=281250$, and $H=281250$.
+Put $q=10000$, $D=300000$, $E=280500$, and $H=280500$.
 At each integer $t\ge600001$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 [PackingUpgrade](PowerGap/PackingUpgrade.lean) reduces this to a
 smaller covering problem. The new word horizon is $2^{t^{260000}}$
 and the logarithm to base two of the number of centers is at most
-$t^{581254}$. [LimitedExpansion](PowerGap/LimitedExpansion.lean)
+$t^{580504}$. [LimitedExpansion](PowerGap/LimitedExpansion.lean)
 uses this smaller allowance for the rest of the argument.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
@@ -75,15 +75,18 @@ for the separation, word horizon and covering assumptions.
 The proof has five main steps.
 
 1. [Selection](PowerGap/Selection.lean) passes to blocks with no
-   inexpensive splitting. [Scalar selection](NOTES.md#scalar-blocks)
+   inexpensive splitting. The [covering condition](PowerGap/Budget.lean)
+   charges for dimension above the minimum rank on each side. At every
+   split it releases the same number of bits, even if the two dimensions
+   are very different. [Scalar selection](NOTES.md#scalar-blocks)
    makes the approximately commuting operators close to a scalar
    algebra outside a small exceptional space.
 2. A [one-sided code bound](PowerGap/OneSidedCode.lean) finds a pair
-   of matrices with an inner product of at least $t^{-9379}$. Its cost is
-   at most $d t^{281246}$ bits in dimension $d$ by
+   of matrices with an inner product of at least $t^{-9754}$. Its cost is
+   at most $d t^{280496}$ bits in dimension $d$ by
    [LinearCode](PowerGap/LinearCode.lean). The
    [selection bound](PowerGap/DensityBudget.lean) leaves
-   at least $d t^{281249}$ bits after adjustment. A second code tests the
+   at least $d t^{280499}$ bits after adjustment. A second code tests the
    [exterior product of a graph](PowerGap/GraphVolume.lean). Together
    with the [phase comparison](PowerGap/PhaseCluster.lean), this gives
    [two possible starting words](PowerGap/StartingLetter.lean).
@@ -110,9 +113,9 @@ The proof has five main steps.
    [BlockScale](PowerGap/BlockScale.lean) uses the same dimension for
    the two counts.
    The sign lists and the remaining columns cost at most
-   $d(t^{281150}+21t^{280700})$ bits in the adjusted dimension $d$.
+   $d(t^{280400}+21t^{280300})$ bits in the adjusted dimension $d$.
    [ScaledRoom](PowerGap/ScaledRoom.lean) and
-   [NoSample](PowerGap/NoSample.lean) compare this with $dt^{281249}$
+   [NoSample](PowerGap/NoSample.lean) compare this with $dt^{280499}$
    before using any upper bound on $d$.
 3. A [signed conjugation](PowerGap/SignedConjugation.lean) takes
    $X$ or $X^{-1}$ with equal probability and conjugates by a draw

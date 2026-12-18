@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.Budget
 
-/-! An extra admissible loss is proportional to the actual rank of the block. Keep the uniform allowance as well. -/
+/-! A linear allowance above the minimum child dimension pays for the same restriction at every split, including unbalanced ones. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -18,20 +18,17 @@ def splitPrice (n h r w d : ℕ) := max w (r*d*h/(2*n^2))
 
 theorem split_base : w ≤ splitPrice n h r w d := le_max_left _ _
 
-theorem split_saving (np : 0 < n) (dim : h ≤ 32*n*(a+b))
-    (wide : r ≤ a) (tall : r ≤ b) (room : 64*n^3*w ≤ r*h^2) :
-    (2^splitPrice n h r w (a+b))^(2*n^2) ≤ (2:ℕ)^(2*(a*b)*h) := by
+theorem split_saving (dim : d ≤ n) (room : 2*n*w ≤ r*h) :
+    (2^splitPrice n h r w d)^(2*n^2) ≤ (2:ℕ)^(n*r*h) := by
   unfold splitPrice
-  rcases le_total (r*(a+b)*h/(2*n^2)) w with m|m
+  rcases le_total (r*d*h/(2*n^2)) w with m|m
   · rw [max_eq_left m]
-    exact enough_loss np dim wide tall room
+    exact enough_loss room
   rw [max_eq_right m,← pow_mul]
   apply Nat.pow_le_pow_right (by decide)
-  have p : r*(a+b) ≤ 2*(a*b) := by
-    rw [mul_add,two_mul]
-    exact Nat.add_le_add ((Nat.mul_le_mul_right _ tall).trans_eq (mul_comm _ _))
-      (Nat.mul_le_mul_right _ wide)
-  exact (Nat.div_mul_le_self _ _).trans (Nat.mul_le_mul_right _ p)
+  refine (Nat.div_mul_le_self _ _).trans ?_
+  rw [mul_comm r d]
+  exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ dim)
 
 set_option exponentiation.threshold 6000000
 

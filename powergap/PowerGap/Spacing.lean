@@ -48,7 +48,7 @@ theorem gap_exact (p : 0 < z) (j i : ℕ) : gap j z i = 3/z * cut j z i := by
   rw [pow_succ]
 
 def geometric (np : 0 < n) (hp : 0 < h) (rp : 0 < r)
-    (room : 64*n^3*w ≤ r*h^2) (steps : n ≤ j*r)
+    (room : 2*n*w ≤ r*h) (steps : n ≤ j*r)
     (huge : 80000*(n:ℝ) ≤ z) (dp : 2 ≤ D) :
     Schedule n h r w where
   ρ := widthAt n D

@@ -26,14 +26,14 @@ theorem tower_fraction (big : 600001 ≤ t) {a b c : ℕ} (ha : a < c) (hb : b <
   exact (mul_le_mul_of_nonneg_right u (tower_pos _ _).le).trans (radix_product big ha hb)
 
 theorem digit_room (big : 600001 ≤ t) (v : e ≤ 300000)
-    (lo : (tower t 57150)⁻¹ ≤ x) (hi : x ≤ (tower t (300027-e))⁻¹) :
-    (tower t 58700)⁻¹ + 2*((digitRank t e*digitBase t e:ℕ)*x)^2 ≤ (tower t 5)⁻¹*x := by
-  have a : 2 * (tower t 58700)⁻¹ ≤ (tower t 5)⁻¹*x := by
+    (lo : (tower t 59250)⁻¹ ≤ x) (hi : x ≤ (tower t (300027-e))⁻¹) :
+    (tower t 60800)⁻¹ + 2*((digitRank t e*digitBase t e:ℕ)*x)^2 ≤ (tower t 5)⁻¹*x := by
+  have a : 2 * (tower t 60800)⁻¹ ≤ (tower t 5)⁻¹*x := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_left lo (inv_nonneg.mpr (tower_pos t 5).le))
     rw [← div_eq_mul_inv,← mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _)
       (mul_pos (tower_pos _ _) (tower_pos _ _)),one_mul]
-    exact (mul_le_mul ((by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big 57151 (by decide)))
-      (radix_product big (by decide : 5 < 57151) (by decide))
+    exact (mul_le_mul ((by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big 59251 (by decide)))
+      (radix_product big (by decide : 5 < 59251) (by decide))
       (mul_nonneg (tower_pos _ _).le (tower_pos _ _).le) (tower_pos _ _).le).trans
       (radix_product big (by decide) (by decide))
   have ax : 4 * (↑(digitRank t e*digitBase t e):ℝ)^2 ≤ tower t (300025-e) :=

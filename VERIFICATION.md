@@ -3,7 +3,7 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{1}{15}.
+0<\alpha\le 2+\frac{13}{187}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -19,7 +19,7 @@ of the PDF.
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 5,187 theorems across 559 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 5,188 theorems across 559 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
 The audit covers all theorem declarations in the local PowerGap proof
@@ -66,9 +66,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-c040dabbce90b8122bc3cf8fc9b20c18e3cde94c8f0d1111a70e04e99212d3c2  -
-9d5710ef38b4cd027ab0ddbb77e13f792b16aa3441aa3ff27598b4ddd7fb7772  paper/growth-gap.pdf
-4a6c838c73b7fbc6271bb9ba1d018dfa5382537381fcd4ee2a170d9cec7becfa  paper/growth-gap.tex
+8671f0e71e8e37096538eef23212e618c64efd8340f7b6ad30c1f3b2a28f4893  -
+ef1f634102a3da20606b869ad31df62c6800916379b3d1d137cc4838ccdb7ef9  paper/growth-gap.pdf
+9328780de89229eef380714be2e334f88ee6cad8eacd70d6667dd6cce2f26b2d  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -77,6 +77,6 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-[Commit c84ffc9](https://github.com/seaneberhard/finitary-gromov-lean/commit/c84ffc9172e206ebc1a80f21b2e5e4faefefd84f) also passed the clean combined checks with `--fresh` on 18 December 2026. Its Git tree is `2049e357c6e101ad6d947df7c27cacf1ecfe4de1`. Its exponent and module count apply to that earlier snapshot.
+[Commit f03a321](https://github.com/seaneberhard/finitary-gromov-lean/commit/f03a321c74204bc55e6e4c2464c5367353dfc3a3) also passed the clean combined checks with `--fresh` on 18 December 2026. Its Git tree is `e09d7eea493c06ed127937a21f6c10dba19bdd28`. Its exponent and module count apply to that earlier snapshot.
 
-[Earlier verification records](https://github.com/seaneberhard/finitary-gromov-lean/blob/c84ffc9172e206ebc1a80f21b2e5e4faefefd84f/VERIFICATION.md) are in the Git history.
+[Earlier verification records](https://github.com/seaneberhard/finitary-gromov-lean/blob/f03a321c74204bc55e6e4c2464c5367353dfc3a3/VERIFICATION.md) are in the Git history.

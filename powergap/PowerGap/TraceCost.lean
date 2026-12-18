@@ -19,7 +19,7 @@ set_option exponentiation.threshold 1200000
 
 variable {t d r : ℕ}
 
-theorem trace_cost (big : 600001 ≤ t) (dim : d ≤ t^300000) (rank : r < 2*t^127800) :
+theorem trace_cost (big : 600001 ≤ t) (dim : d ≤ t^300000) (rank : r < 2*t^121800) :
     (800:ℝ)*r + 2*d*((d:ℝ)*(tower t 4)⁻¹)^2 ≤ power t 151000 := by
   have q : (d:ℝ)^3 ≤ tower t 4 := by
     have p := Nat.pow_le_pow_left dim 3
@@ -30,12 +30,12 @@ theorem trace_cost (big : 600001 ≤ t) (dim : d ≤ t^300000) (rank : r < 2*t^1
   have b : (d:ℝ)*((d:ℝ)*(tower t 4)⁻¹)^2 ≤ 1 := by
     rw [mul_pow,← mul_assoc,← pow_succ',inv_pow,← div_eq_mul_inv,div_le_one (by positivity)]
     exact q.trans (le_self_pow₀ (tower_one _ _) (by decide))
-  have a : (r:ℝ) ≤ 2*power t 127800 := by unfold power; exact_mod_cast rank.le
-  linarith only [a,b,power_one big 127800,
-    power_gain big (by decide : 127800 < 151000) (by norm_num : (1602:ℝ) ≤ 600001)]
+  have a : (r:ℝ) ≤ 2*power t 121800 := by unfold power; exact_mod_cast rank.le
+  linarith only [a,b,power_one big 121800,
+    power_gain big (by decide : 121800 < 151000) (by norm_num : (1602:ℝ) ≤ 600001)]
 
 theorem sample_scale (big : 600001 ≤ t) (dim : d ≤ t^300000) :
-    (d:ℝ)^2 * (power t 319329)⁻¹ ≤ power t 280671 := by
+    (d:ℝ)^2 * (power t 319729)⁻¹ ≤ power t 280271 := by
   rw [← div_eq_mul_inv,div_le_iff₀ (power_pos big _),power_mul]
   have p := Nat.pow_le_pow_left dim 2
   rw [← pow_mul] at p
@@ -43,9 +43,9 @@ theorem sample_scale (big : 600001 ≤ t) (dim : d ≤ t^300000) :
   exact_mod_cast p
 
 theorem combined_scale (big : 600001 ≤ t) :
-    2*power t 151000 + 2*power t 280671 ≤ power t 280680 := by
-  linarith only [power_mono big (by decide : 151000 ≤ 280671),
-    power_gain big (by decide : 280671 < 280680) (by norm_num : (4:ℝ) ≤ 600001)]
+    2*power t 151000 + 2*power t 280271 ≤ power t 280280 := by
+  linarith only [power_mono big (by decide : 151000 ≤ 280271),
+    power_gain big (by decide : 280271 < 280280) (by norm_num : (4:ℝ) ≤ 600001)]
 
 open ContinuousLinearMap TensorProduct
 variable {X L E : Type} [Finite L] [Fintype X] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -57,7 +57,7 @@ def defect (Y : E ⊗[ℝ] E) : E →L[ℝ] E := 1-(finrank ℝ E : ℝ) • mat
 
 theorem defect_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 62640)) :
+    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 64740)) :
     ‖vec (defect (raw v))‖^2 ≤ power t 151000 := by
   obtain ⟨θ,P,u,r,m⟩ := scalar_cut a (raw_symm v) (fixed.comm norm.le)
   refine (scale_close (Nat.cast_nonneg _) P ?_ flat u m).trans (trace_cost big a.dim r)
@@ -66,15 +66,15 @@ theorem defect_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
 
 theorem sampled_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 62640))
-    (near : ‖Y-raw v‖^2 ≤ (power t 319329)⁻¹) :
-    ‖vec (defect Y)‖^2 ≤ power t 280680 := by
+    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 64740))
+    (near : ‖Y-raw v‖^2 ≤ (power t 319729)⁻¹) :
+    ‖vec (defect Y)‖^2 ≤ power t 280280 := by
   let d : ℝ := finrank ℝ E
   have dp : 0 ≤ d := Nat.cast_nonneg _
   have e : vec (defect Y) = vec (defect (raw v)) + d • (raw v-Y) := by
     simp only [defect,vec_sub,vec_smul,vec_mat,d,smul_sub]
     abel
-  have b : ‖d • (raw v-Y)‖^2 ≤ power t 280671 := by
+  have b : ‖d • (raw v-Y)‖^2 ≤ power t 280271 := by
     rw [norm_smul,Real.norm_of_nonneg dp,mul_pow,norm_sub_rev]
     exact (mul_le_mul_of_nonneg_left near (sq_nonneg _)).trans (sample_scale big a.dim)
   rw [e]

@@ -25,7 +25,7 @@ def Expansion (p : ℕ) : Prop :=
     [FiniteDimensional ℝ E] [DecidableEq (E ≃ₗᵢ[ℝ] E)]
     (i : ℕ) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E)),
     0 < finrank ℝ E → finrank ℝ E + i*r ≤ n → h ≤ 32*n*finrank ℝ E →
-    Dense n h (finrank ℝ E) (price s U (a.ρ i)) →
+    Dense n h r (finrank ℝ E) (price s U (a.ρ i)) →
     2^(h^2) ≤ (price s U (a.ρ i))^(64*n^2) →
     ¬ Splits a i s U →
     ∃ q : ℕ, 2*q ≤ p ∧ ∃ t ⊆ (relatives s U)^q, 2^(n^2) < t.card ∧

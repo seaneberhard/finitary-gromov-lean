@@ -20,7 +20,7 @@ variable {I E F α β : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {a θ : ℝ} {s : Finset I} {f : I → E} {g : I → F} {k m : ℕ}
 open scoped Classical
 
-set_option exponentiation.threshold 9600000
+set_option exponentiation.threshold 8120000
 variable {t d n r i j z : ℕ}
 
 theorem score_net (s : Finset I) (H : I → I → ℝ) (c : ℝ) (sym : ∀ i j, H i j = H j i)
@@ -86,10 +86,10 @@ theorem joint_cluster (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300000)
     (p : ∀ i ∈ s, ‖f i‖ = 1) (q : ∀ i ∈ s, ‖g i‖ = 1)
     (ne : s.Nonempty) (A : I → Z) (ρ : ℝ) :
     ∃ r ⊆ s, ∃ l ∈ s, cost s A ρ ≤ 2^(d*t^(j+4))*cost r A ρ ∧
-      ∀ u ∈ r, invPower t (i+4)^(2*(d*t^j)) ≤
-        (⟪f l,f u⟫^2)^(d*t^j)*(⟪g l,g u⟫^2)^(32*t^j) := by
-  let H := fun (l u : I) => (⟪f l,f u⟫^2)^(d*t^j)*(⟪g l,g u⟫^2)^(32*t^j)
-  let c := invPower t (i+4)^(2*(d*t^j))
+      ∀ u ∈ r, invPower t (i+16)^(2*(d*t^j)) ≤
+        (⟪f l,f u⟫^2)^(d*t^j)*(⟪g l,g u⟫^2)^(256*t^j) := by
+  let H := fun (l u : I) => (⟪f l,f u⟫^2)^(d*t^j)*(⟪g l,g u⟫^2)^(256*t^j)
+  let c := invPower t (i+16)^(2*(d*t^j))
   have h (l : I) (hl : l ∈ s) : H l l = 1 := by
     simp [H,p l hl,q l hl]
   refine score_cluster s ne A ρ H c (fun l u => by
@@ -103,7 +103,7 @@ theorem joint_cluster (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300000)
     (fun l hl u hu neq => (e l hl u hu neq).le) _ (wedge_small big dp size rank hi hj room)
     (pow_nonneg (invPower_pos big _).le _)
   have g₀ := joint_gram_rank (stdOrthonormalBasis ℝ E) (stdOrthonormalBasis ℝ F)
-    f g (d*t^j) (32*t^j) (s := b) (fun l hl => p l (sub hl)) (fun l hl => q l (sub hl))
+    f g (d*t^j) (256*t^j) (s := b) (fun l hl => p l (sub hl)) (fun l hl => q l (sub hl))
   simpa only [H,Fintype.card_fin,Nat.cast_mul,Nat.cast_pow] using g₀
 
 theorem score_first {x y : ℝ} (kp : 0 < k)
@@ -114,8 +114,8 @@ theorem score_first {x y : ℝ} (kp : 0 < k)
   exact le_of_not_gt fun e => v.not_gt (pow_lt_pow_left₀ e (abs_nonneg _) (by positivity))
 
 theorem score_second {x y : ℝ} (big : 600001 ≤ t) (dp : 0 < d)
-    (enough : 2*(i+4) ≤ 32*z) (q : |x| ≤ 1)
-    (h : invPower t (i+4)^(2*(d*t^j)) ≤ (x^2)^(d*t^j)*(y^2)^(32*t^j)) :
+    (enough : 2*(i+16) ≤ 256*z) (q : |x| ≤ 1)
+    (h : invPower t (i+16)^(2*(d*t^j)) ≤ (x^2)^(d*t^j)*(y^2)^(256*t^j)) :
     invPower t (z+1)^d < y^2 := by
   have e := (blade_gain big j d enough).trans (h.trans
     (mul_le_of_le_one_left (pow_nonneg (sq_nonneg _) _)

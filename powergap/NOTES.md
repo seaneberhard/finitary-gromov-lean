@@ -928,6 +928,40 @@ claimed squared-length deficit of at most $t^{-316}$.
 The remaining question is whether this much energy can persist
 in the retained transverse field.
 
+### Testing the transverse residual
+
+For a field $u$ and a linear map $X$ the next test is
+
+$$
+\mathbb E_g\,\langle u(g),Xg\rangle^2.
+$$
+
+[LinearProbe](PowerGap/LinearProbe.lean) bounds this by two for
+the uncut transverse residual when $X=I$, using the exact
+variance $2d$ of the squared Gaussian radius.
+
+[RotationVariance](PowerGap/RotationVariance.lean) compares
+the unclipped potential $F$ at $g$ and any fixed rotation of $g$.
+Insert an independent standard vector $h$. The path
+$g\cos v+h\sin v$ has a velocity independent of its position.
+[QuarterTurn](PowerGap/QuarterTurn.lean) samples it in $d$
+equal steps from $g$ to $h$. At each step the supporting planes
+at the two ends bound the squared increment. Summing gives
+
+$$
+\mathbb E\,|F(Ug)-F(g)|^2\le 320.
+$$
+
+For a skew map $X$ with $\lVert X\rVert^2\le\varepsilon<1$,
+[SkewMotion](PowerGap/SkewMotion.lean) corrects each of
+$I\pm X$ to a rotation within $3\varepsilon$. Combining both
+signs in [SkewEstimate](PowerGap/SkewEstimate.lean) bounds
+the test on the unclipped mean by $1280+18\varepsilon^2d$.
+[SkewSmall](PowerGap/SkewSmall.lean) rescales the skew map
+and includes the clipping error. The test on the uncut
+transverse field is at most $t^{-119997}$ for $sI+X$ when
+$X$ is skew and $|s|,\lVert X\rVert\le t^{-140000}$.
+
 ## Relative growth and the cost of ascent
 
 Let $A$ generate $G$ and put $S=\{1\}\cup A\cup A^{-1}$.

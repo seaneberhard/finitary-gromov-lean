@@ -342,6 +342,18 @@ import all PowerGap.GaussianDeviation
 import all PowerGap.GaussianIncrease
 import all PowerGap.LengthDeficit
 import all PowerGap.ForcedEnergy
+import all PowerGap.PlaneMotion
+import all PowerGap.SpinScore
+import all PowerGap.ScoreCost
+import all PowerGap.QuarterTurn
+import all PowerGap.RotationVariance
+import all PowerGap.SkewMotion
+import all PowerGap.SkewEstimate
+import all PowerGap.RadiusVariation
+import all PowerGap.LinearProbe
+import all PowerGap.ProbeClip
+import all PowerGap.ProbeBudget
+import all PowerGap.SkewSmall
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1228,6 +1240,36 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Selected.energy
 #check BGT.Gap.Power.Rotations.Sketch.Selected.lower
 #print axioms BGT.Gap.Power.Rotations.Sketch.Selected.lower
+#check BGT.Gap.Power.Rotations.Sketch.spin_law
+#print axioms BGT.Gap.Power.Rotations.Sketch.spin_law
+#check BGT.Gap.Power.Rotations.Sketch.spinScore_both
+#print axioms BGT.Gap.Power.Rotations.Sketch.spinScore_both
+#check BGT.Gap.Power.Rotations.Sketch.speed_avg
+#print axioms BGT.Gap.Power.Rotations.Sketch.speed_avg
+#check BGT.Gap.Power.Rotations.Sketch.path_finish
+#print axioms BGT.Gap.Power.Rotations.Sketch.path_finish
+#check BGT.Gap.Power.Rotations.Sketch.rotation_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.rotation_variance
+#check BGT.Gap.Power.Rotations.Sketch.skew_motion
+#print axioms BGT.Gap.Power.Rotations.Sketch.skew_motion
+#check BGT.Gap.Power.Rotations.Sketch.skew_estimate
+#print axioms BGT.Gap.Power.Rotations.Sketch.skew_estimate
+#check BGT.Gap.Power.Rotations.Sketch.gauss_radius_four
+#print axioms BGT.Gap.Power.Rotations.Sketch.gauss_radius_four
+#check BGT.Gap.Power.Rotations.Sketch.gauss_radius_var
+#print axioms BGT.Gap.Power.Rotations.Sketch.gauss_radius_var
+#check BGT.Gap.Power.Rotations.Sketch.transverse_probe_id
+#print axioms BGT.Gap.Power.Rotations.Sketch.transverse_probe_id
+#check BGT.Gap.Power.Rotations.Sketch.transverse_probe_skew
+#print axioms BGT.Gap.Power.Rotations.Sketch.transverse_probe_skew
+#check BGT.Gap.Power.Rotations.Sketch.probe_clip
+#print axioms BGT.Gap.Power.Rotations.Sketch.probe_clip
+#check BGT.Gap.Power.Rotations.Sketch.response_skew
+#print axioms BGT.Gap.Power.Rotations.Sketch.response_skew
+#check BGT.Gap.Power.Rotations.Sketch.skew_room
+#print axioms BGT.Gap.Power.Rotations.Sketch.skew_room
+#check BGT.Gap.Power.Rotations.Sketch.transverse_sum_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.transverse_sum_small
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -1252,5 +1294,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 442 then throwError "Only {checked} theorems were audited"
+  if checked < 457 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

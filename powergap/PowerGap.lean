@@ -340,3 +340,15 @@ public import PowerGap.GaussianDeviation
 public import PowerGap.GaussianIncrease
 public import PowerGap.LengthDeficit
 public import PowerGap.ForcedEnergy
+public import PowerGap.PlaneMotion
+public import PowerGap.SpinScore
+public import PowerGap.ScoreCost
+public import PowerGap.QuarterTurn
+public import PowerGap.RotationVariance
+public import PowerGap.SkewMotion
+public import PowerGap.SkewEstimate
+public import PowerGap.RadiusVariation
+public import PowerGap.LinearProbe
+public import PowerGap.ProbeClip
+public import PowerGap.ProbeBudget
+public import PowerGap.SkewSmall

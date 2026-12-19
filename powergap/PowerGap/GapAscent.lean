@@ -33,7 +33,7 @@ variable {b₀ r₀ z w : ℕ}
 theorem Design.gap_ascent (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (o : LargeOrbit (relatives s₀ R) t q j b c) (step : j ≤ n)
-    (lo : 3000 < b₀) (top : b₀ ≤ 43550) (fit : (gapIndex b₀-3)+8 < 33500)
+    (lo : 400 < b₀) (top : b₀ ≤ 45952) (fit : (gapIndex b₀-3)+8 < 35310)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J)
     (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀))))*b.card)
     (hi : ∀ V ∈ b, invPower t b₀ ≤ tau (op V)) : False := by
@@ -53,7 +53,7 @@ theorem Design.gap_ascent (scale : BlockScale t (finrank ℝ E) e)
   have dp : 0 < finrank ℝ E := finrank_pos
   have fee (u : ℕ) (hu : u ≤ rounds t (gapGain b₀)) :=
     (gap_cost big dp lo top hu).trans (Nat.mul_le_mul_left _
-      (Nat.pow_le_pow_right (by omega) (by decide : 235160 ≤ 235160)))
+      (Nat.pow_le_pow_right (by omega) (by decide : 231560 ≤ 231560)))
   have prec := gap_accuracy scale p d lo top none
   obtain ⟨f,r,v,cost,_,z⟩ := score_path_at (n := rounds t (gapGain b₀)) p d
     (by omega) (by omega) prec o start
@@ -63,7 +63,7 @@ theorem Design.gap_ascent (scale : BlockScale t (finrank ℝ E) e)
   have fit' := gap_index_fits lo top
   have h := new_start fit p d o r v cost (fee _ le_rfl)
     (odds_threshold big fit'.2.2.2 z)
-  exact gap_conflict big ((le_refl 235197).trans (le_trans (by decide) scale.lo))
+  exact gap_conflict big ((le_refl 231597).trans (le_trans (by decide) scale.lo))
     (Ready.has_one p) step fit'.1 none h
 
 end Sketch

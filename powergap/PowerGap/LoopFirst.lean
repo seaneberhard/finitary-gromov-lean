@@ -36,7 +36,7 @@ theorem loop_unweighted (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E * (tower t 87510)⁻¹ := by
+      8*dR E * (tower t 92040)⁻¹ := by
   apply expect_double b law (fun i j U =>
     localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))
   intro i j

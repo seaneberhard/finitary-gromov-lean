@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{235200}=2+\frac{27}{98}.
+\alpha_{\ast}=1+\frac{300000}{231600}=2+\frac{57}{193}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,17 +48,17 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=235200$, and $H=235200$.
+Put $q=10000$, $D=300000$, $E=231600$, and $H=231600$.
 Let $T_*=600001+2^{2^{360}}$, the lower bound in
 [DivisorScale](PowerGap/DivisorScale.lean). At each integer $t\ge T_*$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 [FixedScales](PowerGap/FixedScales.lean) uses the same length
-$2^{t^{235199}}$ at every step. At an enlarged parameter $u$ the
-number of centers is at most $2^{u^{535204}}$ in the smaller problem.
+$2^{t^{231599}}$ at every step. At an enlarged parameter $u$ the
+number of centers is at most $2^{u^{531604}}$ in the smaller problem.
 [LateSelection](PowerGap/LateSelection.lean) uses the original dimension
 bound $t^{300000}$ to limit how many splits can remain. This allows
 [LatePacking](PowerGap/LatePacking.lean) to lift the separated words
-even if the nominal horizon $2^{u^{235050}}$ exceeds the actual length.
+even if the nominal horizon $2^{u^{231450}}$ exceeds the actual length.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
 
@@ -102,8 +102,8 @@ The proof has six main steps.
    real, complex or quaternionic.
 2. [SampleCost](PowerGap/SampleCost.lean) gives the first moment bound.
    [TwinPurity](PowerGap/TwinPurity.lean) applies it to reduced states.
-   [AdaptiveOrder](PowerGap/AdaptiveOrder.lean) chooses the new order
-   from the dimension of the block. [TwinLists](PowerGap/TwinLists.lean)
+   [SamplingBands](PowerGap/SamplingBands.lean) chooses the sample
+   length and order from the dimension of the block. [TwinLists](PowerGap/TwinLists.lean)
    supplies a shorter sample, and [WideFlat](PowerGap/WideFlat.lean)
    excludes flat harmonic tensors through the new order.
 3. [AdaptiveStop](PowerGap/AdaptiveStop.lean) handles a large scalar trace
@@ -117,7 +117,7 @@ The proof has six main steps.
    tuples of eigenvalue ratios. [SymmetricDegree](PowerGap/SymmetricDegree.lean)
    expresses the permutation average in power sums without increasing
    its degree. [OpeningFamily](PowerGap/OpeningFamily.lean) applies
-   this test. [WeightedWord](PowerGap/WeightedWord.lean) chooses a
+   this test with the dimension of the actual block. [WeightedWord](PowerGap/WeightedWord.lean) chooses a
    power with a [bound on the squared traces](PowerGap/BalancedTrace.lean).
    [OpeningAscent](PowerGap/OpeningAscent.lean) supplies the word for
    the next interval.

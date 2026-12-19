@@ -54,17 +54,17 @@ variable {t i h : ℕ} {big : 600001 ≤ t} [Finite I] [DecidableEq (Rot E)]
   {J K : E →L[ℝ] E}
 
 theorem rigid_rel (a : Ready big i h s U J K) :
-    Rigid (relatives s U) (fun V => op V) (t^153000)
+    Rigid (relatives s U) (fun V => op V) (t^160950)
       ((strong big).τ i-4*scalarTrack t i h) := by
   obtain ⟨b,hb,rig,_⟩ := a.cells.uniform
   intro P p
   exact rig P fun x hx => p _ (mem_image.mpr ⟨(b,x),mem_product.mpr ⟨hb,hx⟩,rfl⟩)
 
 theorem common (a : Ready big i h s U J K) :
-    ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^153000 ∧
-      Captures (relatives s U) id (t^153000) (scalarTrack t i h*tower t 87700)
-        (tower t 87580)⁻¹ Q := by
-  apply CaptureBudget.common (m := 2^(t^87590)) (g := (tower t 87600)⁻¹)
+    ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^160950 ∧
+      Captures (relatives s U) id (t^160950) (scalarTrack t i h*tower t 92230)
+        (tower t 92110)⁻¹ Q := by
+  apply CaptureBudget.common (m := 2^(t^92120)) (g := (tower t 92130)⁻¹)
     (τ := (strong big).τ i-4*scalarTrack t i h)
   have p := (stage_δ big i).le.trans (track_base big i h)
   refine ⟨rigid_rel a,capture_dim big a.rank,mul_nonneg p (tower_pos _ _).le,

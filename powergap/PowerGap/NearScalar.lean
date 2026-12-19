@@ -49,11 +49,11 @@ theorem deviation_norm (s : ScalarList J K) (V : Rot E) :
   exact (norm_sub_le _ _).trans ((add_le_add (norm_op V) a).trans_eq (by norm_num))
 
 theorem rank_room {u : ℕ} (big : 600001 ≤ t) :
-    power t (235190+u) * (2*invPower t u) ≤ power t 235195 * (1/100000)^2 := by
-  rw [mul_left_comm,show power t (235190+u) * invPower t u = power t 235190 by
+    power t (231590+u) * (2*invPower t u) ≤ power t 231595 * (1/100000)^2 := by
+  rw [mul_left_comm,show power t (231590+u) * invPower t u = power t 231590 by
     rw [invPower,← div_eq_mul_inv,div_eq_iff (power_pos big _).ne',power_mul]]
-  have a := power_gain big (by decide : 235190 < 235191) (by norm_num : (200000:ℝ) ≤ 600001)
-  have b := power_gain big (by decide : 235191 < 235195) (by norm_num : (100000:ℝ) ≤ 600001)
+  have a := power_gain big (by decide : 231590 < 231591) (by norm_num : (200000:ℝ) ≤ 600001)
+  have b := power_gain big (by decide : 231591 < 231595) (by norm_num : (100000:ℝ) ≤ 600001)
   linarith only [a,b]
 
 variable [Nontrivial E]
@@ -64,12 +64,12 @@ theorem deviation_square (s : ScalarList J K) (V : Rot E) :
     frame_square,ctau_conj_mul (scalar_cases s).1,map_smul,smul_eq_mul,tau_one,bias]
   ring
 
-theorem deviation_trace {u : ℕ} (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^(235190+u))
+theorem deviation_trace {u : ℕ} (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^(231590+u))
     (s : ScalarList J K) (v : 1-bias J V ≤ invPower t u) :
     realTr (adjoint (deviation J V)*deviation J V) ≤
-      power t 235195 * (1/100000)^2 := by
+      power t 231595 * (1/100000)^2 := by
   rw [← vec_square,vec_scale,deviation_square s]
-  have a : dR E ≤ power t (235190+u) := by unfold dR power; exact_mod_cast d
+  have a : dR E ≤ power t (231590+u) := by unfold dR power; exact_mod_cast d
   have b : 1-bias J V ^2 ≤ 2*invPower t u := by
     linarith only [v,sq_nonneg (1-bias J V)]
   exact (mul_le_mul_of_nonneg_left b (dR_nonneg E)).trans

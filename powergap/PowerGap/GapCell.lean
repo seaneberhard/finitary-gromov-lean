@@ -27,13 +27,13 @@ variable {D a : Finset (Rot E)} [Nontrivial E]
 
 theorem SparseAd.gap_cell (w : SparseAd t e W H) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (sl : ScalarList J K) (top : e ≤ 300000)
-    (b : GapAt t e i D J) (fit : i+2 ≤ 21800) (lo : 20 ≤ i)
-    (rank : 235180+(i+i) ≤ e+1)
+    (b : GapAt t e i D J) (fit : i+2 ≤ 23000) (lo : 20 ≤ i)
+    (rank : 231580+(i+i) ≤ e+1)
     (safe : ∀ X ∈ a, ∀ Y ∈ a, SafePair t D J (X⁻¹*Y))
-    (ap : Apart a r) (hr : (tower t ((535200-2*e)+30))⁻¹ ≤ r)
+    (ap : Apart a r) (hr : (tower t ((531600-2*e)+30))⁻¹ ≤ r)
     (U : Rot E) (orb : ∀ X ∈ a, separation (turn W U) (turn W X) ≤ δ)
     (room : power t (powerLength t (finrank ℝ E)) * δ ≤ invPower t (i+2)) :
-    a.card ≤ 2^(finrank ℝ E*t^((234700-(i+i+i))+5)) := by
+    a.card ≤ 2^(finrank ℝ E*t^((231100-(i+i+i))+5)) := by
   classical
   let f := fun X : a => U⁻¹*(X:Rot E)
   have p : SafeFamily t D J (univ : Finset a) f := by
@@ -51,8 +51,8 @@ theorem SparseAd.gap_cell (w : SparseAd t e W H) (big : 600001 ≤ t)
     rwa [separation_left]
   apply high.trans
   have low := scale.lo
-  apply SafeFamily.gap_thin p (j := 234700-(i+i+i)) big scale sl b
-    (by omega : 3 ≤ (535200-2*e)+30) (by omega) hr (by omega)
+  apply SafeFamily.gap_thin p (j := 231100-(i+i+i)) big scale sl b
+    (by omega : 3 ≤ (531600-2*e)+30) (by omega) hr (by omega)
   intro A sub thin
   have q : SafeFamily t D J A f :=
     fun X hx Y hy => p X (sub hx) Y (sub hy)

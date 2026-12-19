@@ -42,25 +42,26 @@ theorem dimension_square (big : 600001 ≤ t) {d : ℝ} (p : 0 ≤ d)
   rw [sq,power_mul]
   exact h
 
-theorem joint_room (big : 600001 ≤ t) (step : j ≤ t^87390) {d : ℝ} (p : 0 ≤ d)
+theorem joint_room (big : 600001 ≤ t) (step : j ≤ t^91920) {d : ℝ} (p : 0 ≤ d)
     (u : d ≤ power t 300000) :
     8*d^2*(2*(tower t 4)⁻¹) ≤ 1 ∧
-      64*d^2*(tower t 87462)⁻¹ ≤ resolution t j := by
+      64*d^2*(tower t 91992)⁻¹ ≤ resolution t j := by
   have a := dimension_square big p u
-  refine ⟨?_,(tower_fraction big (by decide : 4 < 87462) (by decide : 87400 < 87462)
+  refine ⟨?_,(tower_fraction big (by decide : 4 < 91992) (by decide : 91930 < 91992)
     a).trans (fine_floor big step)⟩
   rw [← mul_assoc,← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),one_mul]
   linarith only [a,sq_nonneg d]
 
-theorem joint_price (big : 600001 ≤ t) {k d : ℕ} (v : k ≤ d*t^79010) :
-    t^87463*(k+4*d) ≤ d*t^166474 := by
-  have a : k+4*d ≤ d*t^79011 := by
+theorem joint_price (big : 600001 ≤ t) {k d : ℕ} (v : k ≤ d*t^(edgeOrder t d)) :
+    t^91993*(k+4*d) ≤ d*t^(fineOrder t d) := by
+  have a : k+4*d ≤ d*t^(edgeOrder t d+1) := by
     refine (Nat.add_le_add v le_rfl).trans ?_
-    rw [Nat.mul_comm 4,← Nat.mul_add,pow_succ' t 79010]
-    have e : 1 ≤ t^79010 := one_le_pow₀ (by omega)
-    exact Nat.mul_le_mul_left _ ((by omega : t^79010+4 ≤ 5*t^79010).trans
+    rw [Nat.mul_comm 4,← Nat.mul_add,pow_succ' t (edgeOrder t d)]
+    have e : 1 ≤ t^(edgeOrder t d) := one_le_pow₀ (by omega)
+    exact Nat.mul_le_mul_left _ ((by omega : t^(edgeOrder t d)+4 ≤ 5*t^(edgeOrder t d)).trans
       (Nat.mul_le_mul_right _ (by omega)))
   refine (Nat.mul_le_mul_left _ a).trans ?_
+  unfold fineOrder
   rw [mul_left_comm,← pow_add]
 
 end Sketch

@@ -31,9 +31,9 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (lo : 3000 < b₀) (hi : b₀ ≤ 43550) (upper : b₀-1 ≤ 67090)
-    (fit : (gapIndex b₀-3)+8 < 33500) (long : 87102 ≤ w)
-    (fee : 535204+21800 ≤ 235179+234800+w) (room : z+t^w ≤ t^87390)
+    (lo : 400 < b₀) (hi : b₀ ≤ 45952) (upper : b₀-1 ≤ 70630)
+    (fit : (gapIndex b₀-3)+8 < 35310) (long : 91632 ≤ w)
+    (fee : 531604+23000 ≤ 231579+231200+w) (room : z+t^w ≤ t^91920)
     (m : W ∈ (relatives s₀ R)^orbitLength t q z)
     (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) (pos : invPower t b₀ ≤ tau (op W)) :
     ∃ V ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),

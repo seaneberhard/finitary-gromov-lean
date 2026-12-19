@@ -33,16 +33,16 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
 
 theorem turned_price [Nonempty D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^87470)
-    {samples : ℕ} (ys : samples ≤ 300000) (fee : Fintype.card I*t^samples ≤ t^235140)
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 87700))
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^92000)
+    {samples : ℕ} (ys : samples ≤ 300000) (fee : Fintype.card I*t^samples ≤ t^231540)
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 92230))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^samples)))
     (small : ‖vec (defect (sampled u v))‖^2 * power t 516 ≤ (finrank ℝ E : ℝ)) :
-    ∃ k : ℕ, k*t^32440 ≤ finrank ℝ E ∧
-      price s U ((weak big).ρ 0) ≤ 2^(64*(finrank ℝ E*t^235169)+(18+3)*(k*k)) := by
+    ∃ k : ℕ, k*t^34240 ≤ finrank ℝ E ∧
+      price s U ((weak big).ρ 0) ≤ 2^(68*(finrank ℝ E*t^231569)+(18+3)*(k*k)) := by
   have tp : 0 < t := by omega
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^470399)).trans_le
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^463199)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨P,rank,cut⟩ := tilt_discard (m := 508) big (defect_symm _ _) small
   have one : 1 ∈ relatives s U := by
@@ -51,7 +51,7 @@ theorem turned_price [Nonempty D] (a : Ready big i h s U J K)
   obtain ⟨q,bd,drop⟩ := auxiliary_drops a one rank
   have record : ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
       ∃ z ⊆ r, z.Nonempty ∧
-        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^235169)*price z U ((weak big).ρ 0) ∧
+        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^231569)*price z U ((weak big).ρ 0) ∧
           ∀ x ∈ z, ∀ y ∈ z, ‖(op (U x)-op (U y))-(op (U x)-op (U y))*tilted P W‖ ≤
             3/100000000 := by
     intro W hw r inc n

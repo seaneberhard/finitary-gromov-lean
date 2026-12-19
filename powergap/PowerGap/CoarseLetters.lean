@@ -31,16 +31,16 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {a b : ℕ} (size : t^b ≤ finrank ℝ E) (fit : 153100+(a+a)<b) :
+    {a b : ℕ} (size : t^b ≤ finrank ℝ E) (fit : 161050+(a+a)<b) :
     Mixes law (invPower t a) := by
   have dim : power t b ≤ dR E := by unfold power dR; exact_mod_cast size
-  have rank : dR Q ≤ power t 153100 := by
-    refine le_trans ?_ (power_mono big (by decide : 153000 ≤ 153100))
+  have rank : dR Q ≤ power t 161050 := by
+    refine le_trans ?_ (power_mono big (by decide : 160950 ≤ 161050))
     unfold power dR; exact_mod_cast d.rank
   apply mixes_of_design p d
   rw [sq,invPower_mul,invPower,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ ((power_pos big _).trans_le dim) (power_pos big _),one_mul]
-  have a : 64*(dR Q+1) ≤ 128*power t 153100 := by linarith only [rank,power_one big 153100]
+  have a : 64*(dR Q+1) ≤ 128*power t 161050 := by linarith only [rank,power_one big 161050]
   refine (mul_le_mul_of_nonneg_right a (power_pos big _).le).trans ?_
   rw [mul_assoc,power_mul]
   exact (power_gain big fit (by norm_num)).trans dim
@@ -48,10 +48,10 @@ theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
 theorem coarse_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^235160) < f.card := by
+      2^(finrank ℝ E*t^231560) < f.card := by
   let := Ready.nontrivial p
-  by_cases high : t^250000 ≤ finrank ℝ E
-  · have u : 2*(invPower t 32440)^2 ≤ invPower t 64810 := by
+  by_cases high : t^255000 ≤ finrank ℝ E
+  · have u : 2*(invPower t 34240)^2 ≤ invPower t 68410 := by
       rw [sq,invPower_mul]
       exact invPower_gain big (by decide) (by norm_num)
     obtain ⟨s,ss,large,far⟩ := Ready.letter_packing p (invPower_pos big _) u
@@ -59,16 +59,16 @@ theorem coarse_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R
       (fun _ => atom_word p d) (all_scales p d high (by decide)) ss far
       (((Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.mul_le_mul_left (finrank ℝ E)
         (Nat.pow_le_pow_right (by omega : 0 < t)
-          (by decide : 235160+10 ≤ 235196)))).trans_lt large)) j
-  have u : 2*(invPower t 16000)^2 ≤ invPower t 14810 := by
+          (by decide : 231560+10 ≤ 231596)))).trans_lt large)) j
+  have u : 2*(invPower t 16000)^2 ≤ invPower t 23410 := by
     rw [sq,invPower_mul]
     exact invPower_gain big (by decide) (by norm_num)
-  obtain ⟨s,ss,large,far⟩ := Ready.scaled_packing (u := 14810) (le_of_not_ge high) p (invPower_pos big _) u
+  obtain ⟨s,ss,large,far⟩ := Ready.scaled_packing (u := 23410) (le_of_not_ge high) p (invPower_pos big _) u
   exact direct_amplify big finrank_pos (Ready.has_one p) (relatives_inv _ _) Subset.rfl
     (fun _ => atom_word p d) (all_scales p d p.rank (by decide)) ss far
     (((Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.mul_le_mul_left (finrank ℝ E)
       (Nat.pow_le_pow_right (by omega : 0 < t)
-        (by decide : 235160+5 ≤ 235196)))).trans_lt large)) j
+        (by decide : 231560+5 ≤ 231596)))).trans_lt large)) j
 
 end Sampling
 

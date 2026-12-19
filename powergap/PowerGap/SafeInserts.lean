@@ -29,23 +29,23 @@ set_option exponentiation.threshold 1200000
 
 theorem assembly_protected {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
-    (big : 600001 ≤ t) (dim : t^235198 ≤ finrank ℝ E)
+    (big : 600001 ≤ t) (dim : t^231598 ≤ finrank ℝ E)
     (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t 30020)^2) :
-    StableSpread (inserts b c J K) (power t 30020) (t^153000) := by
+    StableSpread (inserts b c J K) (power t 30020) (t^160950) := by
   refine ⟨assembly_energy_spread b c jk pos small (power_pos big _) size,?_⟩
   intro P rank H h
   have sqr : (power t 30020)^2 = power t 60040 := by rw [sq,power_mul]
-  have u : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 153000 := by
+  have u : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 160950 := by
     rw [sqr] at size
-    linarith only [size,power_mono big (by decide : 60040 ≤ 153000),
+    linarith only [size,power_mono big (by decide : 60040 ≤ 160950),
       Nat.cast_nonneg (α := ℝ) (Fintype.card (I × UnitIndex J K))]
-  have rp : (finrank ℝ P:ℝ) ≤ power t 153000 := Nat.cast_le.mpr rank
-  have room : 4000*power t 60040*power t 153000 ≤ (finrank ℝ E:ℝ) := by
+  have rp : (finrank ℝ P:ℝ) ≤ power t 160950 := Nat.cast_le.mpr rank
+  have room : 4000*power t 60040*power t 160950 ≤ (finrank ℝ E:ℝ) := by
     rw [mul_assoc,power_mul]
-    exact (power_gain big (by decide : 60040+153000 < 235198) (by norm_num)).trans
+    exact (power_gain big (by decide : 60040+160950 < 231598) (by norm_num)).trans
       (Nat.cast_le.mpr dim)
   have cap : (finrank ℝ E:ℝ)*‖firstOp P.starProjection H‖^2 ≤
-      (5*power t 153000)*(2*‖H‖^2) :=
+      (5*power t 160950)*(2*‖H‖^2) :=
     (insertion_rank b c jk pos small P H h).trans
       (mul_le_mul_of_nonneg_right (by linarith only [rp,u]) (by positivity))
   apply le_of_sq_le_sq _ (by positivity)

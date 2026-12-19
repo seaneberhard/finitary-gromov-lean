@@ -35,30 +35,30 @@ theorem wide_flat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ momentOr
     (norm : ‖T‖ = 1) (flat : (finrank ℝ E : ℝ)*‖marginal T‖ ≤ 10)
     (harm : FirstHarmonic b c J K T) :
     ∃ V ∈ relatives s U,
-      scalarTrack t i h*tower t 87699 < 2*‖T-rotateFirst b c V T‖ := by
+      scalarTrack t i h*tower t 92229 < 2*‖T-rotateFirst b c V T‖ := by
   by_contra! fixed
   let v := fun x => mat T (c x)
   have p : pack c v = T := rebuild c _
   have m : ∑ x, ‖v x‖^2 = 1 := by rw [← pack_norm c,p,norm,one_pow]
   have f (V) (hV : V ∈ relatives s U) :
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ scalarTrack t i h*tower t 87699 := by
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ scalarTrack t i h*tower t 92229 := by
     rw [p]
     exact fixed V hV
   rw [← p,pack_cov] at flat
   have tp : 0 < t := by omega
-  have dp := (by positivity : 0 < t^235198).trans_le a.rank
+  have dp := (by positivity : 0 < t^231598).trans_le a.rank
   have : Nonempty D := Fintype.card_pos_iff.mp
     (dp.trans_eq (Module.finrank_eq_card_basis b.toBasis))
   obtain ⟨room,low⟩ := sample_headroom t (finrank ℝ E)
   obtain ⟨u,near,en⟩ := twin_lists b c a ord room low (sample_gain big a.rank) m.le flat f harm
   have f' (V) (hV : V ∈ relatives s U) :
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ scalarTrack t i h*tower t 87700 :=
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ scalarTrack t i h*tower t 92230 :=
     (f V hV).trans (mul_le_mul_of_nonneg_left (tower_mono big (by decide))
       ((stage_δ big i).le.trans (track_base big i h)))
   have small := sampled_fit a m flat
     ⟨F,inferInstance,inferInstance,inferInstance,c,fun V hV => ⟨liftRot b c V,f' V hV⟩⟩ near
   obtain ⟨k,rk,cost⟩ := turned_price a b (ord.trans (moment_order_le big _))
-    (by decide : 147300 ≤ 300000) (wide_fee big ord)
+    (by unfold listOrder; omega : listOrder t (finrank ℝ E) ≤ 300000) (wide_fee big ord)
     (fun V hV => tracked b c v V (f' V hV)) u en small
   exact (a.bits.trans cost).not_gt
     (Nat.pow_lt_pow_right (by decide) (recording_room big dp a.dim rk))

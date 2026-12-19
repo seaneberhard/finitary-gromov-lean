@@ -38,12 +38,13 @@ theorem tilt_gram_symm (D : E →L[ℝ] E) :
   rw [adjoint_inner_left,adjoint_inner_right]
 
 theorem turn_spectrum (big : 600001 ≤ t) (h : ‖D‖ ≤ 1)
-    (size : ‖vec D‖^2*(power t 507)^64 ≤ finrank ℝ E) :
-    ∃ Q : Submodule ℝ E, finrank ℝ Q * t^32440 ≤ finrank ℝ E ∧
+    (size : ‖vec D‖^2*(power t 507)^68 ≤ finrank ℝ E) :
+    ∃ Q : Submodule ℝ E, finrank ℝ Q * t^34240 ≤ finrank ℝ E ∧
       ‖D * Qᗮ.starProjection‖ ≤ 1/100000000 := by
-  have y : ‖vec (adjoint D * D)‖^2 * power t (32440+8) ≤ finrank ℝ E := by
+  have y : ‖vec (adjoint D * D)‖^2 * power t (34240+8) ≤ finrank ℝ E := by
     rw [slot_power] at size
-    exact (mul_le_mul_of_nonneg_right (tilt_gram D h) (power_pos big _).le).trans size
+    exact (mul_le_mul (tilt_gram D h) (power_mono big (by decide : 34240+8 ≤ 507*68))
+      (power_pos big _).le (sq_nonneg _)).trans size
   obtain ⟨Q,rk,cut⟩ := tilt_discard big (tilt_gram_symm D) y
   refine ⟨Q,rk,le_trans ?_ (turn_fine big (by decide : 2 ≤ 2))⟩
   apply le_of_sq_le_sq _ (inv_nonneg.mpr (power_pos big _).le)

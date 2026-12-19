@@ -32,25 +32,25 @@ theorem tilt_allowance {k d w f : ℝ} (dp : 0 ≤ d) (wp : 0 ≤ w) (fp : 0 < f
   have b := pow_le_pow_left₀ (show 0 ≤ 2*w*f⁻¹ by positivity) a 2
   linarith only [rank,mul_le_mul_of_nonneg_left b dp]
 
-theorem tilt_price (a : Ready big i h s U J K) (rank : finrank ℝ Q < 2*t^153000) :
-    (8*(finrank ℝ Q:ℝ)+2*finrank ℝ E*((tower t 4)⁻¹)^2)*(power t 40000)^2 ≤ finrank ℝ E := by
+theorem tilt_price (a : Ready big i h s U J K) (rank : finrank ℝ Q < 2*t^160950) :
+    (8*(finrank ℝ Q:ℝ)+2*finrank ℝ E*((tower t 4)⁻¹)^2)*(power t 35000)^2 ≤ finrank ℝ E := by
   apply tilt_allowance (by positivity) (power_pos big _).le (tower_pos _ _)
-  · have n : (finrank ℝ Q:ℝ) ≤ 2*power t 153000 := by unfold power; exact_mod_cast rank.le
+  · have n : (finrank ℝ Q:ℝ) ≤ 2*power t 160950 := by unfold power; exact_mod_cast rank.le
     have h := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left n
-      (by norm_num : (0:ℝ) ≤ 16)) (sq_nonneg (power t 40000))
+      (by norm_num : (0:ℝ) ≤ 16)) (sq_nonneg (power t 35000))
     refine h.trans (le_trans ?_ (Nat.cast_le.mpr a.rank))
     rw [← mul_assoc,mul_assoc,slot_power,power_mul]
     exact power_gain big (by decide) (by norm_num)
-  have t0 : 2*power t 40000 ≤ power t 300000 := power_gain big (by decide) (by norm_num)
+  have t0 : 2*power t 35000 ≤ power t 300000 := power_gain big (by decide) (by norm_num)
   exact t0.trans (strong_dim big le_rfl 4 (by decide))
 
 theorem auxiliary_drops (a : Ready big i h s U J K) (one : 1 ∈ relatives s U)
     (rk : finrank ℝ P * t^508 ≤ finrank ℝ E) :
-    ∃ q : ℕ, (2*(q:ℝ)+1)*(scalarTrack t i h*tower t 87700) ≤ (tower t 87490)⁻¹ ∧
-      Drops P ((relatives s U)^q) (power t 507) 64 := by
+    ∃ q : ℕ, (2*(q:ℝ)+1)*(scalarTrack t i h*tower t 92230) ≤ (tower t 92020)⁻¹ ∧
+      Drops P ((relatives s U)^q) (power t 507) 68 := by
   obtain ⟨law,q,short,len,fix⟩ := turn_law a
   obtain ⟨θ,Q,p,r,c⟩ := coarse_scalar_cut a (tilted_symmetric law P) (fix P)
-  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 235198 ≤ (finrank ℝ E:ℝ))
+  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 231598 ≤ (finrank ℝ E:ℝ))
   refine ⟨q,len,drop_projection d (power_one big _) one short p c ?_ ?_ (tilt_price a r)⟩
   · rw [mul_comm 4,mul_assoc]
     have k : (finrank ℝ P:ℝ)*power t 508 ≤ finrank ℝ E := by unfold power; exact_mod_cast rk

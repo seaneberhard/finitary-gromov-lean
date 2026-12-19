@@ -49,9 +49,9 @@ theorem twin_purity (a : Ready big i h l U J K) (ord : s.card ≤ 7)
     (harm : ∀ j y, PairHarmonic J K (reframe (splitAt j D) b v y))
     (c : OrthonormalBasis (Twin s → D) ℝ F) {ε : ℝ} (p : 0 ≤ ε)
     (move : InPlace b c l U (pack c (twinRows b s v)) ε)
-    (cost : (finrank ℝ E:ℝ) * (tower t 5 * ε) ≤ scalarTrack t i h*tower t 87700) :
+    (cost : (finrank ℝ E:ℝ) * (tower t 5 * ε) ≤ scalarTrack t i h*tower t 92230) :
     (finrank ℝ E:ℝ)^2 * purity (splitSet s D) v ≤
-      10^7*(finrank ℝ E:ℝ) + 1800*(power t 153000)^2 := by
+      10^7*(finrank ℝ E:ℝ) + 1800*(power t 160950)^2 := by
   let T := pack c (twinRows b s v)
   have n : Fintype.card (Twin s) ≤ 15 := by rw [twin_card,Fintype.card_coe]; omega
   have ms : 2*(Fintype.card (Twin s × UnitIndex J K):ℝ) ≤ 120 := by
@@ -67,13 +67,13 @@ theorem twin_purity (a : Ready big i h l U J K) (ord : s.card ≤ 7)
   by_cases small : (finrank ℝ E:ℝ) * ‖T‖ ≤ 1
   · have q := pow_le_pow_left₀ (by positivity) small 2
     rw [mul_pow] at q
-    exact q.trans (by linarith only [d,sq_nonneg (power t 153000)])
+    exact q.trans (by linarith only [d,sq_nonneg (power t 160950)])
   have dp : (0:ℝ) < finrank ℝ E := by positivity
   have tn : 0 < ‖T‖ := by
     by_contra! q
     exact small ((mul_nonpos_of_nonneg_of_nonpos dp.le q).trans zero_le_one)
   have tp := tower_pos t 5
-  have g : tower t 5 * ε ≤ ‖T‖*(scalarTrack t i h*tower t 87700) := by
+  have g : tower t 5 * ε ≤ ‖T‖*(scalarTrack t i h*tower t 92230) := by
     apply le_of_mul_le_mul_left _ dp
     rw [← mul_assoc _ ‖T‖]
     exact cost.trans (le_mul_of_one_le_left ((by positivity : 0 ≤ (finrank ℝ E:ℝ) *

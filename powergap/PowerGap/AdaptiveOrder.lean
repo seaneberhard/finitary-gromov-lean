@@ -1,9 +1,9 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.SampleCost
+public import PowerGap.SamplingBands
 
-/-! The order of the highest moment depends on the dimension of the selected subspace. -/
+/-! The selected orders pay for both the number of tests and their variance. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -20,21 +20,8 @@ open scoped ComplexConjugate Classical
 set_option exponentiation.threshold 1200000
 variable {t d : ℕ}
 
-def powerLength (t d : ℕ) : ℕ := if t^258000 ≤ d then 87450 else 74000
-def momentOrder (t d : ℕ) : ℕ := t^(powerLength t d + 20)
-def spreadDegree (t d : ℕ) : ℕ := powerLength t d / 2 + 20
-def sampleGain (t d : ℕ) : ℕ := 147279 - powerLength t d
-
-theorem powerLength_lo (t d : ℕ) : 74000 ≤ powerLength t d := by
-  unfold powerLength
-  split <;> decide
-
-theorem powerLength_hi (t d : ℕ) : powerLength t d ≤ 87450 := by
-  unfold powerLength
-  split <;> decide
-
 theorem moment_order_le (big : 600001 ≤ t) (d : ℕ) :
-    momentOrder t d ≤ t^87470 :=
+    momentOrder t d ≤ t^92000 :=
   Nat.pow_le_pow_right (by omega) (by have := powerLength_hi t d; omega)
 
 theorem moment_order_base (big : 600001 ≤ t) (d : ℕ) :
@@ -45,47 +32,49 @@ theorem spread_degree_sq (t d : ℕ) :
     (power t (spreadDegree t d))^2 = power t (powerLength t d+40) := by
   rw [sq,power_mul]
   unfold spreadDegree powerLength
-  split <;> rfl
+  split_ifs <;> rfl
 
-theorem spread_cost (big : 600001 ≤ t) (rank : t^235198 ≤ d) :
-    4000*power t (powerLength t d+40)*power t 153000 ≤ (d:ℝ) := by
+theorem spread_cost (big : 600001 ≤ t) (rank : t^231598 ≤ d) :
+    4000*power t (powerLength t d+40)*power t 160950 ≤ (d:ℝ) := by
   rw [mul_assoc,power_mul]
+  have go {l e : ℕ} (h : t^e ≤ d) (room : l+40+160950 < e) :
+      4000*power t (l+40+160950) ≤ (d:ℝ) :=
+    (power_gain big room (by norm_num)).trans (Nat.cast_le.mpr h)
   unfold powerLength
-  split
-  · rename_i high
-    exact (power_gain big (by decide : 87450+40+153000 < 258000) (by norm_num)).trans
-      (Nat.cast_le.mpr high)
-  exact (power_gain big (by decide : 74000+40+153000 < 235198) (by norm_num)).trans
-    (Nat.cast_le.mpr rank)
+  split_ifs with u v w
+  · exact go u (by decide)
+  · exact go v (by decide)
+  · exact go w (by decide)
+  · exact go rank (by decide)
 
 theorem sample_headroom (t d : ℕ) :
-    powerLength t d+20+sampleGain t d < 147300 ∧ 50000 ≤ sampleGain t d := by
-  unfold sampleGain
+    powerLength t d+20+sampleGain t d < listOrder t d ∧ 46000 ≤ sampleGain t d := by
+  unfold sampleGain listOrder
   have := powerLength_hi t d
   omega
 
-theorem sample_gain (big : 600001 ≤ t) (rank : t^235198 ≤ d) :
-    (power t 153000)^2 ≤ (d:ℝ) * power t (sampleGain t d-600) := by
-  unfold sampleGain powerLength
-  rw [sq,power_mul]
-  split
-  · rename_i high
-    refine le_trans ?_ (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr high : power t 258000 ≤ (d:ℝ))
+theorem sample_gain (big : 600001 ≤ t) (rank : t^231598 ≤ d) :
+    (power t 160950)^2 ≤ (d:ℝ)*power t (sampleGain t d-600) := by
+  have go {e g : ℕ} (h : t^e ≤ d) (room : 160950+160950 ≤ e+g) :
+      (power t 160950)^2 ≤ (d:ℝ)*power t g := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr h : power t e ≤ (d:ℝ))
       (power_pos big _).le)
-    change power t (153000+153000) ≤ power t 258000 * power t (147279-87450-600)
-    rw [power_mul]
-    exact power_mono big (by decide)
-  refine le_trans ?_ (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr rank : power t 235198 ≤ (d:ℝ))
-    (power_pos big _).le)
-  change power t (153000+153000) ≤ power t 235198 * power t (147279-74000-600)
-  rw [power_mul]
-  exact power_mono big (by decide)
+    change (power t 160950)^2 ≤ power t e * power t g
+    rw [sq,power_mul,power_mul]
+    exact power_mono big room
+  unfold sampleGain powerLength
+  split_ifs with u v w
+  · exact go u (by decide)
+  · exact go v (by decide)
+  · exact go w (by decide)
+  · exact go rank (by decide)
 
 theorem wide_fee (big : 600001 ≤ t) {j : ℕ} (ord : j ≤ momentOrder t d) :
-    j*t^147300 ≤ t^235140 := by
-  refine (Nat.mul_le_mul_right _ (ord.trans (moment_order_le big d))).trans ?_
+    j*t^(listOrder t d) ≤ t^231540 := by
+  refine (Nat.mul_le_mul_right _ ord).trans ?_
+  unfold momentOrder listOrder
   rw [← pow_add]
-  exact Nat.pow_le_pow_right (by omega) (by decide)
+  exact Nat.pow_le_pow_right (by omega) (by have := powerLength_hi t d; omega)
 
 end Sketch
 end BGT.Gap.Power.Rotations

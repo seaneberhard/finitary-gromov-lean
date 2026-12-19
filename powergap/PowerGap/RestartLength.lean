@@ -30,24 +30,24 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 variable {r : ℕ}
 
-theorem windows_fit (big : 600001 ≤ t) (l : r < 87390) :
-    0+(2*65010+1)*t^r ≤ t^87390 := by
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show r+1 ≤ 87390 from l)
+theorem windows_fit (big : 600001 ≤ t) (l : r < 91920) :
+    0+(2*68610+1)*t^r ≤ t^91920 := by
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show r+1 ≤ 91920 from l)
   rw [pow_succ'] at k
   rw [zero_add]
   exact (Nat.mul_le_mul_right _ (by omega)).trans k
 
 theorem restart_length (big : 600001 ≤ t) (q : ℕ) (lower : 4 ≤ r) {z : ℕ}
     (early : j < z+t^r) :
-    t^20100001*orbitLength t q j ≤ orbitLength t q (z+2*t^r) := by
+    t^21186001*orbitLength t q j ≤ orbitLength t q (z+2*t^r) := by
   have u := polynomial_le_tower big (by decide : 10000000 ≤ 10000000) 3 (by decide)
-  have a : power t 20100001 ≤ tower t 4 := by
-    refine (power_mono big (by decide : 20100001 ≤ 10000000+10000000+10000000)).trans ?_
+  have a : power t 21186001 ≤ tower t 4 := by
+    refine (power_mono big (by decide : 21186001 ≤ 10000000+10000000+10000000)).trans ?_
     rw [← power_mul,← power_mul,← sq,← pow_succ]
     exact (pow_le_pow_left₀ (power_pos big _).le u _).trans (tower_raise big (by decide) (by omega))
   unfold power tower at a
   have l := Nat.pow_le_pow_right (by omega : 0 < t) lower
-  refine (Nat.mul_le_mul_right _ (by exact_mod_cast a : t^20100001 ≤ (2:ℕ)^(t^4))).trans ?_
+  refine (Nat.mul_le_mul_right _ (by exact_mod_cast a : t^21186001 ≤ (2:ℕ)^(t^4))).trans ?_
   unfold orbitLength
   rw [← mul_assoc,← pow_add]
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))

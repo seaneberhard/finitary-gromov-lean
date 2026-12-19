@@ -30,15 +30,15 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-def gapCharge (i : ℕ) := 234800-(i+i+i)
+def gapCharge (i : ℕ) := 231200-(i+i+i)
 
-theorem gap_price_sum (big : 600001 ≤ t) (d : ℕ) (fit : l+2 ≤ 21800) :
-    d*t^166474 + d*t^((234700-(l+l+l))+5) ≤ d*t^(gapCharge l) := by
+theorem gap_price_sum (big : 600001 ≤ t) (d : ℕ) (fit : l+2 ≤ 23000) (lo : t^e ≤ d) (bound : 231580+(l+l) ≤ e+1) :
+    d*t^(fineOrder t d) + d*t^((231100-(l+l+l))+5) ≤ d*t^(gapCharge l) := by
   rw [← Nat.mul_add]
   unfold gapCharge
-  exact Nat.mul_le_mul_left _ (power_add (by omega) (by omega) (by omega))
+  exact Nat.mul_le_mul_left _ (power_add (by omega) (fine_band big fit lo bound) (by omega))
 
-theorem gap_motion (big : 600001 ≤ t) (j d : ℕ) (fit : l+2 ≤ 21800) :
+theorem gap_motion (big : 600001 ≤ t) (j d : ℕ) (fit : l+2 ≤ 23000) :
     power t (powerLength t d)*intermediate t j ≤ invPower t (l+2) := by
   have := powerLength_hi t d
   have a := (inter_step t j).le.trans (dyadic_small _ _)
@@ -48,9 +48,9 @@ theorem gap_motion (big : 600001 ≤ t) (j d : ℕ) (fit : l+2 ≤ 21800) :
     (dyadic_pos _ _).le).trans a
 
 theorem Ready.gap_rank (scale : BlockScale t (finrank ℝ E) e)
-    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 21800)
+    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 23000)
     (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J) :
-    235180+(l+l) ≤ e+1 := by
+    231580+(l+l) ≤ e+1 := by
   let := Ready.nontrivial p
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩

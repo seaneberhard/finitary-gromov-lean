@@ -28,7 +28,7 @@ set_option exponentiation.threshold 1200000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-def coarseBlock (t q : ℕ) := t^21300*(4*q+1)
+def coarseBlock (t q : ℕ) := t^22200*(4*q+1)
 
 theorem block_short (big : 600001 ≤ t) (q : ℕ) : 2*q+1 ≤ coarseBlock t q := by
   unfold coarseBlock
@@ -36,16 +36,16 @@ theorem block_short (big : 600001 ≤ t) (q : ℕ) : 2*q+1 ≤ coarseBlock t q :
   exact (show 2*q+1 ≤ 4*q+1 by omega).trans (Nat.le_mul_of_pos_left _ (pow_pos tp _))
 
 theorem block_length (big : 600001 ≤ t) (q j : ℕ) :
-    (coarseBlock t q+coarseBlock t q)*t^43781 ≤ orbitLength t q j := by
-  refine le_trans ?_ (orbit_poly big q j 65082 (by decide))
-  rw [show 65082=21300+43781+1 by decide,pow_succ t (21300+43781),pow_add t 21300 43781]
+    (coarseBlock t q+coarseBlock t q)*t^46501 ≤ orbitLength t q j := by
+  refine le_trans ?_ (orbit_poly big q j 68702 (by decide))
+  rw [show 68702=22200+46501+1 by decide,pow_succ t (22200+46501),pow_add t 22200 46501]
   have b : (4*q+1)+(4*q+1) ≤ t*(q+1) := by
     have f := Nat.mul_le_mul_right (q+1) (by omega : 8 ≤ t)
     omega
   unfold coarseBlock
   calc
-    _ = (t^21300*t^43781)*((4*q+1)+(4*q+1)) := by ring
-    _ ≤ _ := by rw [mul_assoc (t^21300*t^43781) t]; exact Nat.mul_le_mul_left _ b
+    _ = (t^22200*t^46501)*((4*q+1)+(4*q+1)) := by ring
+    _ ≤ _ := by rw [mul_assoc (t^22200*t^46501) t]; exact Nat.mul_le_mul_left _ b
 
 omit [FiniteDimensional ℝ E] in
 theorem relatives_block {a : Finset (Rot E)} (sym : D⁻¹ = D) (sub : a ⊆ D^m) :
@@ -59,9 +59,9 @@ theorem relatives_block {a : Finset (Rot E)} (sym : D⁻¹ = D) (sub : a ⊆ D^m
   exact mul_mem_mul u (sub y)
 
 omit [DecidableEq (Rot E)] in
-theorem regular_shell {u : ℕ} (big : 600001 ≤ t) (small : u ≤ 21890) (low : invPower t u ≤ ρ)
+theorem regular_shell {u : ℕ} (big : 600001 ≤ t) (small : u ≤ 23250) (low : invPower t u ≤ ρ)
     (high : ρ < invPower t 100) (mix : Mixes law (invPower t (u+u))) :
-    Feasible law 1 (t^43781) ρ (invPower t 100) := by
+    Feasible law 1 (t^46501) ρ (invPower t 100) := by
   have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
   rw [sq (invPower _ _),invPower_mul] at a
   have w : Mixes law (ρ^2) := by

@@ -73,8 +73,8 @@ theorem divisor_degree {q : ℕ} (hq : q ≠ 0) :
   exact Nat.mul_le_mul_right _ (count_minor_primes q.primeFactors primeCutoff 3240)
 
 theorem divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
-    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^65000) :
-    r*q.divisors.card ≤ t^191*q := by
+    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^68600) :
+    r*q.divisors.card ≤ t^201*q := by
   have big := divisorBase_start.trans base
   have scale : 2^primeCutoff ≤ t :=
     (Nat.le_add_left _ 600001).trans (divisorBase_eq.ge.trans base)
@@ -87,7 +87,7 @@ theorem divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
     _ ≤ (r*q^359)*(2^(3240*primeCutoff)*q) := Nat.mul_le_mul (by
       rw [pow_succ' r 359]
       exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left le _)) (divisor_degree hq.ne')
-    _ ≤ (t^65000*q^359)*(t^3760*q) := Nat.mul_le_mul
+    _ ≤ (t^68600*q^359)*(t^3760*q) := Nat.mul_le_mul
       (Nat.mul_le_mul_right _ cap) (Nat.mul_le_mul_right _ c)
     _ = _ := by rw [mul_mul_mul_comm,← pow_add,← pow_succ,← pow_mul]
 

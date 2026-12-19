@@ -30,8 +30,8 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c)
-    (price : c.card ≤ 2^(2*(finrank ℝ E*t^227000))*b.card) {e : ℕ}
-    (hi : ∀ V ∈ b, invPower t e ≤ tau (op V)) (small : e+e+201 ≤ 7000) : False := by
+    (price : c.card ≤ 2^(2*(finrank ℝ E*t^230000))*b.card) {e : ℕ}
+    (hi : ∀ V ∈ b, invPower t e ≤ tau (op V)) (small : e+e+201 ≤ 1100) : False := by
   let := Ready.nontrivial p
   have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le hi
   rw [sq,invPower_mul] at y
@@ -43,10 +43,10 @@ theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R 
       ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
       (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
 
-  have a : 40000*invPower t 81000 ≤ invPower t (e+e)*invPower t 201 := by
+  have a : 40000*invPower t 70000 ≤ invPower t (e+e)*invPower t 201 := by
     rw [invPower_mul]
     exact invPower_gain big (by omega) (by norm_num)
-  have fee : (e+e+201+42)*800 ≤ 7100*799 :=
+  have fee : (e+e+201+42)*800 ≤ 1200*799 :=
     (Nat.mul_le_mul_right 800 (Nat.add_le_add small (le_refl 42))).trans (by decide)
   have f := score_limit (n := rounds t (e+e+201)) p d o y (invPower_gain big (by omega) (by norm_num))
     (invPower_pos big 100) le_rfl g price (fun _ z => restart_cost big p.rank z fee)

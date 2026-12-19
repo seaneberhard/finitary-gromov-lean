@@ -43,18 +43,18 @@ variable [Nontrivial E]
 
 theorem OpeningWord.edge_pairs (w : OpeningWord t v J W) (big : 600001 ≤ t) :
     ∑ i ∈ range (balancedLength t v), ∑ j ∈ range (balancedLength t v), edgeWeight W i j ≤
-      (balancedLength t v:ℝ)^2*dR E / power t (v-98) := by
+      (balancedLength t v:ℝ)^2*dR E / power t (v-103) := by
   let n : ℝ := balancedLength t v
   have tp : (3:ℝ) ≤ t := by exact_mod_cast (by omega : 3 ≤ t)
-  have p := power_pos big (v-98)
-  have one : (1:ℝ) ≤ (t:ℝ)^195 := one_le_pow₀ (by linarith)
-  have b : 1+2*(t:ℝ)^195 ≤ (t:ℝ)^196 := by
-    rw [pow_succ' _ 195]
-    linarith only [one,mul_le_mul_of_nonneg_right tp (by positivity : (0:ℝ) ≤ (t:ℝ)^195)]
-  have k : (t:ℝ)^196 * (power t (v-98))^2 = n := by
+  have p := power_pos big (v-103)
+  have one : (1:ℝ) ≤ (t:ℝ)^205 := one_le_pow₀ (by linarith)
+  have b : 1+2*(t:ℝ)^205 ≤ (t:ℝ)^206 := by
+    rw [pow_succ' _ 205]
+    linarith only [one,mul_le_mul_of_nonneg_right tp (by positivity : (0:ℝ) ≤ (t:ℝ)^205)]
+  have k : (t:ℝ)^206 * (power t (v-103))^2 = n := by
     have lo := w.lo
     unfold n balancedLength power
-    rw [Nat.cast_pow,Nat.cast_pow,← pow_mul,← pow_add,show 196+(v-98)*2=2*v by omega]
+    rw [Nat.cast_pow,Nat.cast_pow,← pow_mul,← pow_add,show 206+(v-103)*2=2*v by omega]
   rw [le_div_iff₀ p]
   apply le_of_sq_le_sq _ (mul_nonneg (sq_nonneg _) (dR_nonneg E))
   rw [mul_pow]
@@ -62,14 +62,14 @@ theorem OpeningWord.edge_pairs (w : OpeningWord t v J W) (big : 600001 ≤ t) :
     (mul_le_mul_of_nonneg_left b (by positivity))
   refine (mul_le_mul_of_nonneg_right ((edge_cauchy _ _).trans
     (mul_le_mul_of_nonneg_left a (sq_nonneg _))) (sq_nonneg _)).trans_eq ?_
-  change n^2*(n*dR E^2*(t:ℝ)^196)*(power t (v-98))^2 = (n^2 * dR E)^2
+  change n^2*(n*dR E^2*(t:ℝ)^206)*(power t (v-103))^2 = (n^2 * dR E)^2
   rw [mul_assoc,mul_assoc,k]
   ring
 
 theorem OpeningWord.edge_gain (w : OpeningWord t v J W) (big : 600001 ≤ t)
     (P : Submodule ℝ E) :
     realTr (adjoint (edges P*adAverage W (balancedLength t v))*(edges P*adAverage W (balancedLength t v))) ≤
-      4*dR P*dR E / power t (v-98) := by
+      4*dR P*dR E / power t (v-103) := by
   let L := balancedLength t v
   have pl : 0 < (L:ℝ) := Nat.cast_pos.mpr (balancedLength_pos big v)
   have sc : edges P * adAverage W L = (L:ℝ)⁻¹ • (edges P * adSum W L) := by
@@ -81,8 +81,8 @@ theorem OpeningWord.edge_gain (w : OpeningWord t v J W) (big : 600001 ≤ t)
   have a := (edge_sum P W L).trans
     (mul_le_mul_of_nonneg_left (w.edge_pairs big) (by have := dR_nonneg P; positivity))
   refine (mul_le_mul_of_nonneg_left a (sq_nonneg _)).trans ?_
-  change ((L:ℝ)⁻¹)^2*(2*dR P*(L^2*dR E / power t (v-98))) ≤ _
-  have pp := power_pos big (v-98)
+  change ((L:ℝ)⁻¹)^2*(2*dR P*(L^2*dR E / power t (v-103))) ≤ _
+  have pp := power_pos big (v-103)
   field_simp
   nlinarith only [mul_nonneg (dR_nonneg P) (dR_nonneg E)]
 

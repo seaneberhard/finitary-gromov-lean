@@ -19,11 +19,11 @@ set_option exponentiation.threshold 1200000
 variable {t q n m r : ℕ} {ε : ℝ}
 
 def pathLoss (t q r : ℕ) : ℝ :=
-  (tower t 5)^q*((tower t 87580)⁻¹+(5/6)^r)
+  (tower t 5)^q*((tower t 92110)⁻¹+(5/6)^r)
 
 def slotCost (m : ℕ) : ℝ := 16+36*(m:ℝ)
 
-theorem path_min (t q r : ℕ) : (tower t 87580)⁻¹ ≤ pathLoss t q r :=
+theorem path_min (t q r : ℕ) : (tower t 92110)⁻¹ ≤ pathLoss t q r :=
   (le_add_of_nonneg_right (pow_nonneg (by norm_num : (0:ℝ) ≤ 5/6) r)).trans
     (le_mul_of_one_le_left (add_nonneg (inv_nonneg.mpr (tower_pos _ _).le)
       (pow_nonneg (by norm_num) r)) (one_le_pow₀ (tower_one _ _)))
@@ -35,10 +35,10 @@ theorem path_recur (t q r : ℕ) :
     (5/6:ℝ)*pathLoss t q r ≤ pathLoss t q (r+1) := by
   rw [pathLoss,pathLoss,mul_left_comm,pow_succ' (5/6:ℝ)]
   apply mul_le_mul_of_nonneg_left _ (pow_nonneg (tower_pos _ _).le _)
-  linarith only [inv_pos.mpr (tower_pos t 87580)]
+  linarith only [inv_pos.mpr (tower_pos t 92110)]
 
 theorem path_pay (t q r m : ℕ) :
-    2*(tower t 87580)⁻¹+(m:ℝ)*(6*pathLoss t q (r+1))+
+    2*(tower t 92110)⁻¹+(m:ℝ)*(6*pathLoss t q (r+1))+
       2/3*(slotCost m*pathLoss t q r) ≤ slotCost m*pathLoss t q (r+1) := by
   have u : 0 ≤ slotCost m := by unfold slotCost; positivity
   have a := mul_le_mul_of_nonneg_left (path_recur t q r) u
@@ -54,8 +54,8 @@ theorem path_start (t q m : ℕ) : 2 ≤ slotCost m*pathLoss t q 0 := by
   have k : 2 ≤ slotCost m := by unfold slotCost; linarith only [Nat.cast_nonneg (α := ℝ) m]
   exact k.trans (le_mul_of_one_le_right ((by norm_num : (0:ℝ) ≤ 2).trans k) a)
 
-theorem path_spend (big : 600001 ≤ t) (dim : n ≤ t^87470)
-    (parts : (m:ℝ) ≤ power t 87480) (q r : ℕ) :
+theorem path_spend (big : 600001 ≤ t) (dim : n ≤ t^92000)
+    (parts : (m:ℝ) ≤ power t 92010) (q r : ℕ) :
     n*(slotCost m*pathLoss t q r) ≤ pathLoss t (q+1) r := by
   have b : 1 ≤ tower t 4 := tower_one _ _
   have w : 52 ≤ tower t 4 := (by norm_num : (52:ℝ) ≤ 80000).trans (tower_big big _ (by decide))

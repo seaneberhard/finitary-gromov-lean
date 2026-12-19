@@ -33,12 +33,12 @@ variable [Nontrivial E] [Finite I]
 
 theorem SafeFamily.gap_rank (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
-    (b : GapAt t e i D J) (fit : i+2 ≤ 21800)
-    (many : 2^(finrank ℝ E*t^235185) < price S R ((weak big).ρ 0)) :
-    235180+(i+i) ≤ e+1 := by
+    (b : GapAt t e i D J) (fit : i+2 ≤ 23000)
+    (many : 2^(finrank ℝ E*t^231585) < price S R ((weak big).ρ 0)) :
+    231580+(i+i) ≤ e+1 := by
   by_contra! h
   apply many.not_ge
-  refine p.gap_thin (j := 235180) big scale s b (by decide : 3 ≤ 4)
+  refine p.gap_thin (j := 231580) big scale s b (by decide : 3 ≤ 4)
     (by decide) (gap_initial_width big) (by decide) ?_
   intro T sub thin
   have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^(min (e+1) 300000) := by
@@ -49,7 +49,7 @@ theorem SafeFamily.gap_rank (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     rw [h]; exact scale.max
   have g : SafeFamily t D J T R := fun _ x _ y => p _ (sub x) _ (sub y)
   have lo := scale.lo
-  apply g.gap_count big scale s b thin fit (by decide : 153600 ≤ 154200)
+  apply g.gap_count big scale s b thin fit (by decide : 160970 ≤ 162150)
     (by decide) (by decide) (by decide) size (by omega) (by omega) (by omega)
     (fun x => point (R x)) (fun _ _ => point_unit _)
   intro x _ y _

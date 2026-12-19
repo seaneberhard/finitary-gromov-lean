@@ -37,13 +37,13 @@ theorem Ready.aligned_cell (p : Ready big i h s₀ R J K)
     (bad : ¬ TraceStart t J (relatives s₀ R)) :
     ∃ s ⊆ s₀, s.Nonempty ∧ ∃ base ∈ s₀,
       price s₀ R ((weak big).ρ 0) ≤
-        2^(finrank ℝ E*t^235196+(t^4+3)*2)*price s R ((weak big).ρ 0) ∧
-      (∀ l ∈ s, PhaseClose J ((R base)⁻¹*R l) (invPower t 33500)) ∧
+        2^(finrank ℝ E*t^231596+(t^4+3)*2)*price s R ((weak big).ρ 0) ∧
+      (∀ l ∈ s, PhaseClose J ((R base)⁻¹*R l) (invPower t 35310)) ∧
       (∀ l ∈ s, ∀ m ∈ s,
         ‖rotTrace J (((R base)⁻¹*R m)*((R base)⁻¹*R m)) -
-          rotTrace J (((R base)⁻¹*R l)*((R base)⁻¹*R l))‖ ≤ invPower t 33500) := by
+          rotTrace J (((R base)⁻¹*R l)*((R base)⁻¹*R l))‖ ≤ invPower t 35310) := by
   let := Ready.nontrivial p
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^470399)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^463199)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   have dp : 0 < finrank ℝ E := finrank_pos
   have d : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^300000 := by
@@ -52,7 +52,7 @@ theorem Ready.aligned_cell (p : Ready big i h s₀ R J K)
   obtain ⟨b,sub,j,hj,c,g⟩ := angle_cluster big p.dim dp d (s := s₀) (f := fun x => frame (op (R x)))
     (fun x _ => frame_unit (R x)) ne (fun x => op (R x)) ((weak big).ρ 0)
   have bn : b.Nonempty := by
-    have u := (by positivity : 0 < (2:ℕ)^(t^470399)).trans_le
+    have u := (by positivity : 0 < (2:ℕ)^(t^463199)).trans_le
       ((p.size.trans c).trans (Nat.mul_le_mul_left _ (cost_le_card _ _ _)))
     exact card_pos.mp (Nat.pos_of_mul_pos_left u)
   let A l := (R j)⁻¹*R l
@@ -70,7 +70,7 @@ theorem Ready.aligned_cell (p : Ready big i h s₀ R J K)
     have m : A l ∈ relatives s₀ R :=
       mem_image.mpr ⟨(j,l),mem_product.mpr ⟨hj,sub (sb hl)⟩,rfl⟩
     exact phase_bad big p.units (Ready.has_one p) bad m
-      ((invPower_mono big (by decide : 32404 ≤ 32423)).trans (a.trans (le_abs_self _)))
+      ((invPower_mono big (by decide : 34204 ≤ 34223)).trans (a.trans (le_abs_self _)))
   intro l hl m hm
   exact (f m hm l hl).trans ((inv_le_inv₀ (tower_pos _ _) (power_pos big _)).mpr
     (polynomial_le_tower big (by decide) _ (by decide)))
@@ -80,8 +80,8 @@ theorem Ready.concentrated_cell (p : Ready big i h s₀ R J K)
     (bad : ¬ TraceStart t J (relatives s₀ R)) :
     ∃ s ⊆ s₀, ∃ l ∈ s₀,
       price s₀ R ((weak big).ρ 0) ≤
-        2^(finrank ℝ E*t^235196+(t^4+3)*2+finrank ℝ E*t^235191)*price s R ((weak big).ρ 0) ∧
-      ∀ m ∈ s, 1-bias J ((R l)⁻¹*R m) ≤ invPower t 67000 := by
+        2^(finrank ℝ E*t^231596+(t^4+3)*2+finrank ℝ E*t^231591)*price s R ((weak big).ρ 0) ∧
+      ∀ m ∈ s, 1-bias J ((R l)⁻¹*R m) ≤ invPower t 70620 := by
   let := Ready.nontrivial p
   obtain ⟨b,sub,ne,j,hj,w,u,g⟩ := Ready.aligned_cell p bad
   let A l := (R j)⁻¹*R l
@@ -90,7 +90,7 @@ theorem Ready.concentrated_cell (p : Ready big i h s₀ R J K)
     rw [finrank_tensorProduct]
     exact Nat.mul_le_mul_left _ p.dim
   obtain ⟨r,rb,l,hl,c,e⟩ := joint_cluster (f := fun x => frame (op (A x)))
-    (g := fun x => blade (A x)) (i := 32407) (j := 235187) big dp p.dim d blade_dim
+    (g := fun x => blade (A x)) (i := 34207) (j := 231587) big dp p.dim d blade_dim
     (by decide) (by decide) (by decide) (fun x _ => frame_unit _) (fun x _ => blade_unit _)
     ne (fun x => op (R x)) ((weak big).ρ 0)
   refine ⟨r,rb.trans sub,l,sub hl,?_,?_⟩
@@ -111,28 +111,28 @@ theorem Ready.concentrated_cell (p : Ready big i h s₀ R J K)
   have y : |⟪blade (A l),blade (A m)⟫| ≤ 1 :=
     (abs_real_inner_le_norm (blade (A l)) (blade (A m))).trans (by rw [blade_unit,blade_unit,mul_one])
   have tp : 0 < t := by omega
-  have low := score_first (k := finrank ℝ E*t^235187) (by positivity) y ev
+  have low := score_first (k := finrank ℝ E*t^231587) (by positivity) y ev
   rw [frame_pair] at low
   rw [← a]
   exact phase_decides big p.units (Ready.has_one p) bad (central _ hl) (central _ (rb hm))
     (u _ hl) (u _ (rb hm)) (g l hl m (rb hm)) mem low
-    (score_second (i := 32407) (z := 254) big dp (by decide) small ev)
+    (score_second (i := 34207) (z := 268) big dp (by decide) small ev)
 
 theorem alignment_cost (big : 600001 ≤ t) (dp : 0 < d) :
-    d*t^235196+(t^4+3)*2+d*t^235191+(32+40*(t^235195*d)) < d*t^235199 := by
-  have a := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 235191 ≤ 235196)
-  have b := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 235195 ≤ 235196)
-  have c := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 4 ≤ 235196)
-  have h : t^4 ≤ d*t^235196 := c.trans (Nat.le_mul_of_pos_left _ dp)
+    d*t^231596+(t^4+3)*2+d*t^231591+(32+40*(t^231595*d)) < d*t^231599 := by
+  have a := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 231591 ≤ 231596)
+  have b := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 231595 ≤ 231596)
+  have c := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 4 ≤ 231596)
+  have h : t^4 ≤ d*t^231596 := c.trans (Nat.le_mul_of_pos_left _ dp)
   have e := Nat.mul_le_mul_left d a
   have f := Nat.mul_le_mul_left d b
-  have p : 0 < d*t^235196 := Nat.mul_pos dp (pow_pos (by omega) _)
-  have j : t^235196 * 100 ≤ t^235199 :=
+  have p : 0 < d*t^231596 := Nat.mul_pos dp (pow_pos (by omega) _)
+  have j : t^231596 * 100 ≤ t^231599 :=
     (Nat.mul_le_mul_left _ (by omega : 100 ≤ t)).trans (by
       rw [← pow_succ]; exact Nat.pow_le_pow_right (by omega) (by decide))
   have g := Nat.mul_le_mul_left d j
   rw [← mul_assoc] at g
-  rw [mul_comm (t^235195)]
+  rw [mul_comm (t^231595)]
   omega
 
 theorem trace_choice (p : Ready big i h s₀ R J K) :
@@ -140,7 +140,7 @@ theorem trace_choice (p : Ready big i h s₀ R J K) :
   let := Ready.nontrivial p
   by_contra bad
   obtain ⟨b,_,j,_,c,e⟩ := Ready.concentrated_cell p bad
-  have f := near_scalar_price (u := 64810) big p.dim p.units (R j) (R := R) (a := b)
+  have f := near_scalar_price (u := 68410) big p.dim p.units (R j) (R := R) (a := b)
     (fun l hl => (e l hl).trans (invPower_mono big (by decide)))
   have a := (p.bits.trans c).trans (Nat.mul_le_mul_left _ f)
   rw [← pow_add] at a

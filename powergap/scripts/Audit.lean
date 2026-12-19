@@ -1018,6 +1018,7 @@ import all PowerGap.WideReturn
 import all PowerGap.DivisorScale
 import all PowerGap.EdgePairs
 import all PowerGap.RemovalBudget
+import all PowerGap.SamplingBands
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -5044,6 +5045,32 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Design.not_early
 #check BGT.Gap.Power.Rotations.Sketch.two_ascents
 #print axioms BGT.Gap.Power.Rotations.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Sketch.projected_band
+#print axioms BGT.Gap.Power.Rotations.Sketch.projected_band
+#check BGT.Gap.Power.Rotations.Sketch.fine_band
+#print axioms BGT.Gap.Power.Rotations.Sketch.fine_band
+#check BGT.Gap.Power.Rotations.Sketch.fine_end
+#print axioms BGT.Gap.Power.Rotations.Sketch.fine_end
+#check BGT.Gap.Power.Rotations.Sketch.sample_gain
+#print axioms BGT.Gap.Power.Rotations.Sketch.sample_gain
+#check BGT.Gap.Power.Rotations.Sketch.sample_headroom
+#print axioms BGT.Gap.Power.Rotations.Sketch.sample_headroom
+#check BGT.Gap.Power.Rotations.Sketch.spread_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.spread_cost
+#check BGT.Gap.Power.Rotations.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Sketch.SafeFamily.opening
+#print axioms BGT.Gap.Power.Rotations.Sketch.SafeFamily.opening
+#check BGT.Gap.Power.Rotations.Sketch.weighted_word
+#print axioms BGT.Gap.Power.Rotations.Sketch.weighted_word
+#check BGT.Gap.Power.Rotations.Sketch.Ready.balanced_start
+#print axioms BGT.Gap.Power.Rotations.Sketch.Ready.balanced_start
+#check BGT.Gap.Power.Rotations.Sketch.Design.opening_window
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.opening_window
+#check BGT.Gap.Power.Rotations.Sketch.Design.opening_family
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.opening_family
+#check BGT.Gap.Power.Rotations.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Sketch.two_ascents
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -5068,5 +5095,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 2012 then throwError "Only {checked} theorems were audited"
+  if checked < 2025 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

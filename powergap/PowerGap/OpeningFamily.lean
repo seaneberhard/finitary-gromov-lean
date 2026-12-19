@@ -35,45 +35,67 @@ variable [Nontrivial E]
 
 open TensorProduct BGT.Gap.Power.Rotations.Sketch.Spectrum
 
+def openingAngle (e : ℕ) := min 34213 ((e+30-231600)/2)
+
+theorem opening_angle_bound (e : ℕ) :
+    min (e+1) 300000 < 231582+(openingAngle e+openingAngle e) := by
+  unfold openingAngle
+  have u := Nat.min_le_right (e+1) 300000
+  have l := Nat.min_le_left (e+1) 300000
+  rcases le_total 34213 ((e+30-231600)/2) with h|h
+  · rw [min_eq_left h]
+    exact lt_of_le_of_lt u (by decide)
+  · rw [min_eq_right h]
+    exact lt_of_le_of_lt l (by omega)
+
 theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : NoStart t e D J) (le : startRadius t ≤ δ)
-    (many : 2^(finrank ℝ E*t^235187) < price S R δ) :
-    ∃ V ∈ relatives S R, RawOpening t J V := by
+    (high : 277515 ≤ e) (many : 2^(finrank ℝ E*t^231587) < price S R δ) :
+    ∃ V ∈ relatives S R, invPower t (openingAngle e+2) ≤ |tau (op V)| ∧ RawOpening t J V := by
   by_contra! bad
   apply many.not_ge
-  apply p.thin (j := 235182) big scale s b le (by decide)
+  apply p.thin (j := 231582) big scale s b le (by decide)
   intro T sub thin
-  have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^300000 := by
+  have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^(min (e+1) 300000) := by
     rw [finrank_tensorProduct]
-    exact Nat.mul_le_mul_left _ scale.max
+    apply Nat.mul_le_mul_left
+    rcases le_total (e+1) 300000 with h|h
+    · rw [min_eq_left h]
+      exact scale.upto
+    · rw [min_eq_right h]
+      exact scale.max
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (lt_of_lt_of_le
     (by decide : 0 < 2) (openingPowers_two big))
-    (show openingPowers t ≤ t^65099 from Nat.pow_le_pow_right (by omega) (by decide))
-    (by decide : 65101 ≤ 154200) (by decide)
-    (show 4 ≤ (e-153590)/2 by have l := scale.lo; omega) (by decide : 3 < 87100)
-    (by decide : 87100 < 87101)
+    (show openingPowers t ≤ t^68699 from Nat.pow_le_pow_right (by omega) (by decide))
+    (by decide : 68701 ≤ 162150) (by decide)
+    (show 4 ≤ (e-160960)/2 by have l := scale.lo; omega) (by decide : 3 < 91630)
+    (by decide : 91630 < 91631)
   have safe : SafeFamily t D J T R := fun x hx y hy => p x (sub hx) y (sub hy)
-  have deg := degree_price big (show openingPowers t ≤ t^65001 from le_rfl) (finrank ℝ E) 154200
-  have decay : (tower t 87100)⁻¹^(finrank ℝ E*t^154200) ≤
-      invPower t (32413+1)^(finrank ℝ E*t^235182) := by
-    refine le_trans ?_ (resonance_decay big (scale.large big) (by decide) (by decide))
+  have deg := degree_price big (show openingPowers t ≤ t^68601 from le_rfl) (finrank ℝ E) 162150
+  have decay : (tower t 91630)⁻¹^(finrank ℝ E*t^162150) ≤
+      invPower t (openingAngle e+1)^(finrank ℝ E*t^231582) := by
+    refine le_trans ?_ (resonance_decay big (scale.large big) (by decide) (by unfold openingAngle; omega))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
-  refine w.card (i := 32413) (j := 235182) big s b (arcThreshold_pos big e).le
+  refine w.card (i := openingAngle e) (j := 231582) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) T R safe thin (fun x => point (R x))
     (fun x _ => point_unit _) scale.max size
-    (by decide : 2+(154200+65001+19) ≤ 235182) (by decide) (by decide) (by decide)
+    (by decide : 2+(162150+68601+19) ≤ 231582) (by omega) (by omega)
+    (opening_angle_bound e)
     deg decay ?_
   intro x hx y hy ne
   rw [point,point,frame_pair]
-  by_cases low : |tau (op ((R x)⁻¹*R y))| ≤ openingTrace t
+  by_cases low : |tau (op ((R x)⁻¹*R y))| ≤ invPower t (openingAngle e+2)
   · exact Or.inl low
   have present : (R x)⁻¹ * R y ∈ relatives S R :=
     mem_image.mpr ⟨(x,y),mem_product.mpr ⟨sub hx,sub hy⟩,rfl⟩
-  exact Or.inr ((SafePair.start_or_high (p x (sub hx) y (sub hy)) big b (not_le.mp low).le).resolve_left
-    (bad _ present))
+  have large : openingTrace t ≤ |tau (op ((R x)⁻¹*R y))| :=
+    (invPower_mono big (by unfold openingAngle; omega : openingAngle e+2 ≤ 34215)).trans
+      (not_le.mp low).le
+  exact Or.inr ((SafePair.start_or_high (p x (sub hx) y (sub hy)) big b large).resolve_left
+    (bad _ present (not_le.mp low).le))
 
 end Sketch
 end BGT.Gap.Power.Rotations

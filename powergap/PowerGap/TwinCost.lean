@@ -32,7 +32,7 @@ theorem twin_fraction (big : 600001 ≤ t) (ord : j ≤ t^l)
   rw [power_mul]
   exact power_gain big cut (by norm_num)
 
-theorem twin_cost (big : 600001 ≤ t) (low : 50000 ≤ u)
+theorem twin_cost (big : 600001 ≤ t) (low : 46000 ≤ u)
     (dp : 0 < d) (dim : d ≤ power t 300000) (cut : r^2 ≤ d*power t (u-600))
     (xp : 0 ≤ x) (ratio : x ≤ (power t u)⁻¹) :
     2*(2*x*((10^7*d+1800*r^2)/d^2) + 2*x^7) ≤

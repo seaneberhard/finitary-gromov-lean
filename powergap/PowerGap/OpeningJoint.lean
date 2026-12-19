@@ -30,12 +30,12 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 theorem Design.opening_fiber {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^64860)
+    (step : j ≤ t^46400)
     (sub : a ⊆ (relatives s₀ R)^orbitLength t q j) (sep : Apart a (resolution t j))
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J)
     (start : OpeningWord t b₀ J W)
     (orbit : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ intermediate t j) :
-    a.card ≤ 2^(finrank ℝ E*t^(256705-2*b₀)) := by
+    a.card ≤ 2^(finrank ℝ E*t^(254315-2*b₀)) := by
   let := Ready.nontrivial p
   have ed : dR E ≤ power t 300000 := Nat.cast_le.mpr p.dim
   have arc : ArcScale t e (finrank ℝ E) :=
@@ -45,7 +45,7 @@ theorem Design.opening_fiber {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) 
   obtain ⟨T,sz,cut⟩ := start.edges_cut big K
     (d.rank.trans (Nat.pow_le_pow_right (by omega) (by decide)))
   obtain ⟨y,inside,ap,card⟩ := fiber_cells p.units sep
-    (balancedLength_pos big b₀) (inv_pos.mpr (tower_pos t 64990)) (opening_fit big) fit
+    (balancedLength_pos big b₀) (inv_pos.mpr (tower_pos t 46530)) (opening_fit big) fit
     (inv_nonneg.mpr (tower_pos _ _).le) sm w (inv_nonneg.mpr (tower_pos _ _).le)
     (fun A u B v ne near => d.local_pairs scale p
       (step.trans (Nat.pow_le_pow_right (by omega) (by decide))) (sub u) (sub v)
@@ -60,12 +60,12 @@ theorem Design.opening_fiber {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) 
 
 theorem Design.opening_orbit {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^64860)
+    (step : j ≤ t^46400)
     (g : Net ((relatives s₀ R)^orbitLength t q j) (resolution t j) a)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J)
     (start : OpeningWord t b₀ J W)
     (net : Net (a.image (turn W)) (intermediate t j) b) :
-    a.card ≤ 2^(finrank ℝ E*t^(256705-2*b₀))*b.card := by
+    a.card ≤ 2^(finrank ℝ E*t^(254315-2*b₀))*b.card := by
   classical
   obtain ⟨f,hf⟩ := net.assign
   refine card_le_mul_card_image_of_maps_to (f := fun V => f (turn W V))

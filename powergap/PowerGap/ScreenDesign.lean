@@ -40,7 +40,7 @@ variable [Nontrivial E]
 theorem Design.shielded (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (cx : Commute J X) (cz : Commute J Z) :
     ∃ U ∈ (relatives s T)^(2*q), Commute J (op U) ∧
-      Meets 1 (2*(power t 67090)⁻¹) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) ∧
+      Meets 1 (2*(power t 70630)⁻¹) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) ∧
       StepMeets (t^(powerLength t (finrank ℝ E))) (2*(power t 1)⁻¹)
         (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) ∧
       StepMeets (t^(powerLength t (finrank ℝ E))) (2*(power t 1)⁻¹)

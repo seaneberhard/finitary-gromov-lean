@@ -44,31 +44,31 @@ theorem Design.not_early (scale : BlockScale t (finrank ℝ E) e)
     ((mul_le_mul_of_nonneg_right
       ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
       (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
-  have a : 40000*invPower t 81000 ≤ invPower t (2*v)*invPower t 201 := by
+  have a : 40000*invPower t 70000 ≤ invPower t (2*v)*invPower t 201 := by
     rw [invPower_mul]
     exact invPower_gain big (by omega) (by norm_num)
-  have room : finrank ℝ E*t^235150 ≤ finrank ℝ E*t^235160 :=
+  have room : finrank ℝ E*t^231550 ≤ finrank ℝ E*t^231560 :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by decide))
-  obtain ⟨f,r,n,cost,_,z⟩ := score_path (n := rounds t (2*v-21762)) p d o y
+  obtain ⟨f,r,n,cost,_,z⟩ := score_path (n := rounds t (2*v-22963)) p d o y
     (invPower_gain big (by omega) (by norm_num)) (invPower_pos big 100) le_rfl g card
     (fun _ x => (opening_cost big p.rank low top x).trans room) (invPower_pos big _).le l a
-  have h := new_start (ℓ := 21764) (by decide) p d o r n cost
+  have h := new_start (ℓ := 22965) (by decide) p d o r n cost
     ((opening_budget big p.rank low top le_rfl).trans room)
     (odds_threshold big (by omega) z)
   exact opening_conflict big scale.lo (Ready.has_one p) step.le none h
 
 theorem Design.after_opening (p : Ready big i h s₀ R J K)
     (d : Design law Q q t i h s₀ R J K) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^87150),
-      invPower t 43550 ≤ tau (op W) ∧ ShortTail (t^(powerLength t (finrank ℝ E))) J W := by
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^91680),
+      invPower t 45952 ≤ tau (op W) ∧ ShortTail (t^(powerLength t (finrank ℝ E))) J W := by
   obtain ⟨e,scale⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
   exact d.adaptive_word scale p (d.not_early scale p)
 
-theorem opening_windows_fit (big : 600001 ≤ t) {w : ℕ} (lo : 87150 ≤ w) (hi : w < 87390) :
-    t^87150+(2*43550+1)*t^w ≤ t^87390 := by
+theorem opening_windows_fit (big : 600001 ≤ t) {w : ℕ} (lo : 91680 ≤ w) (hi : w < 91920) :
+    t^91680+(2*45952+1)*t^w ≤ t^91920 := by
   have a := Nat.pow_le_pow_right (by omega : 0 < t) lo
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 87390 from hi)
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 91920 from hi)
   rw [pow_succ'] at k
   refine le_trans ?_ ((Nat.mul_le_mul_right _ (by omega : 120000 ≤ t)).trans k)
   omega

@@ -71,10 +71,10 @@ variable {I : Type} [Finite I] [DecidableEq (Rot E)] {t i h : ℕ} {big : 600001
 
 theorem Ready.pair_space (a : Ready big i h s B J K)
     (fixed : ∀ U ∈ relatives s B, commError P.starProjection (congrIsometry U U) ≤
-      scalarTrack t i h*tower t 87750)
-    (dim : finrank ℝ P ≤ t^146900)
+      scalarTrack t i h*tower t 92280)
+    (dim : finrank ℝ P ≤ t^138950)
     (v : E ⊗[ℝ] E) (mem : v ∈ P) (norm : ‖v‖ ≤ 1) :
-    Fits (mat v) J K (t^153000) (tower t 4)⁻¹ :=
+    Fits (mat v) J K (t^160950) (tower t 4)⁻¹ :=
   a.matrix_space (fun U => congrIsometry U U) mat mat_bound mat_act fixed dim ⟨v,mem⟩ norm
 
 end BGT.Gap.Power.Rotations

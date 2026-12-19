@@ -51,15 +51,15 @@ theorem arc_steps_length (big : 600001 ≤ t) : 2^arcSteps t ≤ t^45000000 := b
   exact Nat.pow_le_pow_left (Nat.pow_le_pow_left r _) _
 
 theorem initial_deficit (big : 600001 ≤ t) (e : ℕ) :
-    invPower t (e-153590) ≤ arcThreshold t e ^ 2 := by
+    invPower t (e-160960) ≤ arcThreshold t e ^ 2 := by
   rw [arcThreshold,sq,invPower_mul]
   exact invPower_mono big (by omega)
 
-theorem adaptive_gain (big : 600001 ≤ t) (lo : 235197 ≤ e)
-    (h : invPower t (e-153590) ≤ 1-r) (b : 1/100 ≤ r)
-    (v : s ≤ r^2 + 2*invPower t (e-153300)) :
+theorem adaptive_gain (big : 600001 ≤ t) (lo : 231597 ≤ e)
+    (h : invPower t (e-160960) ≤ 1-r) (b : 1/100 ≤ r)
+    (v : s ≤ r^2 + 2*invPower t (e-160953)) :
     (1+1/200)*(1-r) ≤ 1-s := by
-  have d := invPower_gain big (by omega : e-153590 < e-153300) (by norm_num : (400:ℝ) ≤ 600001)
+  have d := invPower_gain big (by omega : e-160960 < e-160953) (by norm_num : (400:ℝ) ≤ 600001)
   have p := (invPower_pos big _).le.trans h
   linarith only [h,v,d,mul_le_mul_of_nonneg_right b p]
 

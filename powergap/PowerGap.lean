@@ -1015,3 +1015,4 @@ public import PowerGap.WideReturn
 public import PowerGap.DivisorScale
 public import PowerGap.EdgePairs
 public import PowerGap.RemovalBudget
+public import PowerGap.SamplingBands

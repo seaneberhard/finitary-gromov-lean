@@ -31,8 +31,8 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_fiber (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^87390) (inside : j ≤ n)
-    (fit : l+2 ≤ 21800) (lo : 20 ≤ l)
+    (step : j ≤ t^91920) (inside : j ≤ n)
+    (fit : l+2 ≤ 23000) (lo : 20 ≤ l)
     (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (sub : a ⊆ (relatives s₀ R)^orbitLength t q j) (sep : Apart a (resolution t j))
     (tail : ShortTail (t^(powerLength t (finrank ℝ E))) J W) (main : SparseAd t e W H)
@@ -44,7 +44,7 @@ theorem Design.gap_fiber (scale : BlockScale t (finrank ℝ E) e)
   obtain ⟨sm,fit'⟩ := joint_room big step (dR_nonneg E) ed
   obtain ⟨T,sz,cut⟩ := tail.joint_cut big K d.rank
   obtain ⟨y,inside',ap,card⟩ := fiber_cells p.units sep
-    (pow_pos (by omega : 0 < t) (powerLength t (finrank ℝ E))) (inv_pos.mpr (tower_pos t 87462)) (fine_fit big) fit'
+    (pow_pos (by omega : 0 < t) (powerLength t (finrank ℝ E))) (inv_pos.mpr (tower_pos t 91992)) (fine_fit big) fit'
     (inv_nonneg.mpr (tower_pos _ _).le) sm w (inv_nonneg.mpr (tower_pos _ _).le)
     (fun A u B v ne near => d.local_pairs scale p step (sub u) (sub v)
       (sep A u B v ne) near) cut (two_steps big j (finrank ℝ E)) orbit
@@ -55,12 +55,12 @@ theorem Design.gap_fiber (scale : BlockScale t (finrank ℝ E) e)
     (le_max_right _ _) U (fun _ h => orbit _ (inside' h)) (gap_motion big j (finrank ℝ E) fit)
   refine (card.trans (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) (joint_price big sz)) v)).trans ?_
   rw [← pow_add]
-  exact Nat.pow_le_pow_right (by decide) (gap_price_sum big _ fit)
+  exact Nat.pow_le_pow_right (by decide) (gap_price_sum big _ fit scale.lower (Ready.gap_rank scale p fit b))
 
 theorem Design.gap_orbit (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^87390) (inside : j ≤ n)
-    (fit : l+2 ≤ 21800) (lo : 20 ≤ l)
+    (step : j ≤ t^91920) (inside : j ≤ n)
+    (fit : l+2 ≤ 23000) (lo : 20 ≤ l)
     (g : Net ((relatives s₀ R)^orbitLength t q j) (resolution t j) a)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (tail : ShortTail (t^(powerLength t (finrank ℝ E))) J W) (main : SparseAd t e W H)

@@ -32,18 +32,18 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 theorem Design.one_fiber (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^87390)
+    (step : j ≤ t^91920)
     (sub : a ⊆ (relatives s₀ R)^orbitLength t q j) (sep : Apart a (resolution t j))
     (tail : ShortTail (t^(powerLength t (finrank ℝ E))) J W) (main : SparseAd t e W H)
     (orbit : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ intermediate t j) :
-    a.card ≤ 2^(finrank ℝ E*t^227000) := by
+    a.card ≤ 2^(finrank ℝ E*t^230000) := by
   let := Ready.nontrivial p
   have ed : dR E ≤ power t 300000 := Nat.cast_le.mpr p.dim
   obtain ⟨_,_,w,_⟩ := digit_relative big scale.hi (dR_nonneg E) ed
   obtain ⟨sm,fit⟩ := joint_room big step (dR_nonneg E) ed
   obtain ⟨T,sz,cut⟩ := tail.joint_cut big K d.rank
   obtain ⟨y,inside,ap,card⟩ := fiber_cells p.units sep
-    (pow_pos (by omega : 0 < t) (powerLength t (finrank ℝ E))) (inv_pos.mpr (tower_pos t 87462)) (fine_fit big) fit
+    (pow_pos (by omega : 0 < t) (powerLength t (finrank ℝ E))) (inv_pos.mpr (tower_pos t 91992)) (fine_fit big) fit
     (inv_nonneg.mpr (tower_pos _ _).le) sm w (inv_nonneg.mpr (tower_pos _ _).le)
     (fun A u B v ne near => d.local_pairs scale p step (sub u) (sub v)
       (sep A u B v ne) near) cut (two_steps big j (finrank ℝ E)) orbit

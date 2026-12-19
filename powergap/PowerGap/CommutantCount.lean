@@ -40,9 +40,9 @@ variable {a b c D : Finset (Rot E)} {m q l e : ℕ}
 variable {H : Submodule ℝ (E ⊗[ℝ] E)}
 
 theorem SparseAd.cell [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t e W H)
-    (p : 0 < r) (fit : 1+r/8 ≤ 2^l*(r/8)) (room : 8*(power t 85540*δ) ≤ r)
+    (p : 0 < r) (fit : 1+r/8 ≤ 2^l*(r/8)) (room : 8*(power t (powerLength t (finrank ℝ E))*δ) ≤ r)
     (h : Apart a r) (U : Rot E) (v : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ δ) :
-    a.card ≤ 2^(l*(8*t^(2*e+2-85540))) := by
+    a.card ≤ 2^(l*(8*t^(2*e+2-74000))) := by
   refine (almost_fixed_count (f := fun V => point (U⁻¹ * V))
     (P := H) (adAverage_bound W _) w.2.2 p fit room
     (fun V _ => (point_unit (U⁻¹*V)).le) ?_ ?_).trans ?_
@@ -52,14 +52,16 @@ theorem SparseAd.cell [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t e W H)
     change r < separation (U⁻¹*V) (U⁻¹*Z)
     rw [separation_left]
     exact h V hv Z hz ne
-  exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ w.2.1)
+  exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (w.2.1.trans
+    (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t)
+      (by have := powerLength_lo t (finrank ℝ E); omega)))))
 
 variable [DecidableEq (Rot E)]
 
 theorem SparseAd.orbit [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t e W H)
-    (p : 0 < r) (fit : 1+r/8 ≤ 2^l*(r/8)) (room : 8*(power t 85540*δ) ≤ r)
+    (p : 0 < r) (fit : 1+r/8 ≤ 2^l*(r/8)) (room : 8*(power t (powerLength t (finrank ℝ E))*δ) ≤ r)
     (h : Apart a r) (net : Net (a.image (turn W)) δ b) :
-    a.card ≤ 2^(l*(8*t^(2*e+2-85540)))*b.card := by
+    a.card ≤ 2^(l*(8*t^(2*e+2-74000)))*b.card := by
   classical
   obtain ⟨f,hf⟩ := net.assign
   refine card_le_mul_card_image_of_maps_to (f := fun V => f (turn W V))

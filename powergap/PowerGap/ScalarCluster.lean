@@ -54,13 +54,13 @@ theorem coordinate_price (a : Finset I) (R : I → Rot E) (s : ScalarList J K) :
   rw [Complex.finrank_real_complex] at m
   exact m
 
-theorem near_scalar_price [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^300000)
-    (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t 63760) :
-    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^236245*finrank ℝ E)) := by
+theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^(235190+u))
+    (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t u) :
+    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^235195*finrank ℝ E)) := by
   let V := fun x => U⁻¹*R x
   have h := coordinate_price a V s
-  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^236245)
-    (fun x _ => deviation_norm s (V x)) (fun x hx => deviation_trace big d s (e x hx))
+  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^235195)
+    (fun x _ => deviation_norm s (V x)) (fun x hx => deviation_trace (u := u) big d s (e x hx))
   rw [pow_add]
   refine (joint_cost a (fun x => op (R x)) (fun x => ctau J (op (V x)))
     (fun x => deviation J (V x)) (σ := 1/10000) ?_).trans (Nat.mul_le_mul h k)
@@ -73,16 +73,16 @@ theorem near_scalar_price [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E
   norm_num [widthAt]
 
 theorem scalar_price_loss (big : 600001 ≤ t) {d : ℕ} (dp : 0 < d) :
-    d*t^236246+(32+40*(t^236245*d)) < d*t^236249 := by
+    d*t^235196+(32+40*(t^235195*d)) < d*t^235199 := by
   have tp : 0 < t := by omega
-  have one : 1 ≤ d*t^236246 := Nat.mul_pos dp (pow_pos tp _)
-  have small : t^236245*d ≤ d*t^236246 := by
+  have one : 1 ≤ d*t^235196 := Nat.mul_pos dp (pow_pos tp _)
+  have small : t^235195*d ≤ d*t^235196 := by
     rw [mul_comm]
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide))
-  have a : 74*(d*t^236246) ≤ d*t^236247 := by
-    rw [mul_left_comm,pow_succ' t 236246]
+  have a : 74*(d*t^235196) ≤ d*t^235197 := by
+    rw [mul_left_comm,pow_succ' t 235196]
     exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
-  exact lt_of_lt_of_le (by omega : d*t^236246+(32+40*(t^236245*d)) < d*t^236247)
+  exact lt_of_lt_of_le (by omega : d*t^235196+(32+40*(t^235195*d)) < d*t^235197)
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide)))
 
 end Sketch

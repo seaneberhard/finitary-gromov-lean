@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.OpeningMass
+public import PowerGap.EdgePairs
 public import PowerGap.JointCut
 
 /-! The two singular value cutoffs for the early interval. The edge projection will be used at the finer resolution. -/
@@ -24,25 +24,25 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 set_option exponentiation.threshold 1200000
 
-theorem opening_edge_size (big : 600001 ≤ t) (Q : Submodule ℝ E) (J K : E →L[ℝ] E)
-    (rk : finrank ℝ Q ≤ t^149955) :
-    4*dR (forbidden J K Q)*dR E/power t 21386 ≤
-      (↑(finrank ℝ E * t^128570:ℕ):ℝ)*(1/2)^2 := by
-  have r : dR (forbidden J K Q) ≤ 4*power t 149955 := by
+theorem opening_edge_size (lo : 21769 ≤ v) (hi : v ≤ 32415) (big : 600001 ≤ t) (Q : Submodule ℝ E) (J K : E →L[ℝ] E)
+    (rk : finrank ℝ Q ≤ t^153000) :
+    4*dR (forbidden J K Q)*dR E/power t (v-98) ≤
+      (↑(finrank ℝ E * t^(153102-v):ℕ):ℝ)*(1/2)^2 := by
+  have r : dR (forbidden J K Q) ≤ 4*power t 153000 := by
     have a := (forbidden_rank J K Q).trans (Nat.mul_le_mul_left 4 rk)
     unfold dR power
     exact_mod_cast a
-  have w : 64*power t 149955 ≤ power t 128570*power t 21386 := by
+  have w : 64*power t 153000 ≤ power t (153102-v)*power t (v-98) := by
     rw [power_mul]
     exact power_gain big (by omega) (by norm_num)
   rw [div_le_iff₀ (power_pos big _),Nat.cast_mul]
-  change _ ≤ (dR E*power t 128570)*(1/2)^2*power t 21386
+  change _ ≤ (dR E*power t (153102-v))*(1/2)^2*power t (v-98)
   refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left r
     (by norm_num : (0:ℝ) ≤ 4)) (dR_nonneg E)).trans ?_
   linarith only [mul_le_mul_of_nonneg_right w (dR_nonneg E)]
 
 omit [FiniteDimensional ℝ E] in
-theorem opening_size (lo : 21386 ≤ v) (hi : v ≤ 31890) (big : 600001 ≤ t) (h : finrank ℝ E ≤ t^300000) :
+theorem opening_size (lo : 21769 ≤ v) (hi : v ≤ 32415) (big : 600001 ≤ t) (h : finrank ℝ E ≤ t^300000) :
     2*dR E^2 / power t (2*v-196) ≤ (↑(finrank ℝ E*t^(300197-2*v):ℕ):ℝ)*(1/2)^2 := by
   have r : dR E ≤ power t 300000 := Nat.cast_le.mpr h
   have w : 8*power t 300000 ≤ power t (300197-2*v)*power t (2*v-196) := by
@@ -63,11 +63,11 @@ theorem OpeningWord.cut (w : OpeningWord t v J W) (big : 600001 ≤ t)
     ((w.ad_mass big).trans (opening_size w.lo w.hi big h))
 
 theorem OpeningWord.edges_cut (w : OpeningWord t v J W) (big : 600001 ≤ t)
-    (K : E →L[ℝ] E) (rk : finrank ℝ Q ≤ t^149955) :
-    ∃ H : Submodule ℝ (E ⊗[ℝ] E), finrank ℝ H ≤ finrank ℝ E*t^128570 ∧
+    (K : E →L[ℝ] E) (rk : finrank ℝ Q ≤ t^153000) :
+    ∃ H : Submodule ℝ (E ⊗[ℝ] E), finrank ℝ H ≤ finrank ℝ E*t^(153102-v) ∧
       ‖edges (forbidden J K Q) * adAverage W (balancedLength t v) * Hᗮ.starProjection‖ ≤ 1/2 :=
   small_singular (by norm_num : (0:ℝ) < 1/2)
-    ((w.edge_mass big _).trans (opening_edge_size big Q J K rk))
+    ((w.edge_gain big _).trans (opening_edge_size w.lo w.hi big Q J K rk))
 
 end Sketch
 end BGT.Gap.Power.Rotations

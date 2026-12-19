@@ -36,16 +36,16 @@ theorem block_short (big : 600001 ≤ t) (q : ℕ) : 2*q+1 ≤ coarseBlock t q :
   exact (show 2*q+1 ≤ 4*q+1 by omega).trans (Nat.le_mul_of_pos_left _ (pow_pos tp _))
 
 theorem block_length (big : 600001 ≤ t) (q j : ℕ) :
-    (coarseBlock t q+coarseBlock t q)*t^43011 ≤ orbitLength t q j := by
-  refine le_trans ?_ (orbit_poly big q j 64312 (by decide))
-  rw [show 64312=21300+43011+1 by decide,pow_succ t (21300+43011),pow_add t 21300 43011]
+    (coarseBlock t q+coarseBlock t q)*t^43781 ≤ orbitLength t q j := by
+  refine le_trans ?_ (orbit_poly big q j 65082 (by decide))
+  rw [show 65082=21300+43781+1 by decide,pow_succ t (21300+43781),pow_add t 21300 43781]
   have b : (4*q+1)+(4*q+1) ≤ t*(q+1) := by
     have f := Nat.mul_le_mul_right (q+1) (by omega : 8 ≤ t)
     omega
   unfold coarseBlock
   calc
-    _ = (t^21300*t^43011)*((4*q+1)+(4*q+1)) := by ring
-    _ ≤ _ := by rw [mul_assoc (t^21300*t^43011) t]; exact Nat.mul_le_mul_left _ b
+    _ = (t^21300*t^43781)*((4*q+1)+(4*q+1)) := by ring
+    _ ≤ _ := by rw [mul_assoc (t^21300*t^43781) t]; exact Nat.mul_le_mul_left _ b
 
 omit [FiniteDimensional ℝ E] in
 theorem relatives_block {a : Finset (Rot E)} (sym : D⁻¹ = D) (sub : a ⊆ D^m) :
@@ -59,9 +59,9 @@ theorem relatives_block {a : Finset (Rot E)} (sym : D⁻¹ = D) (sub : a ⊆ D^m
   exact mul_mem_mul u (sub y)
 
 omit [DecidableEq (Rot E)] in
-theorem regular_shell (big : 600001 ≤ t) (low : invPower t 21505 ≤ ρ)
-    (high : ρ < invPower t 100) (mix : Mixes law (invPower t 43010)) :
-    Feasible law 1 (t^43011) ρ (invPower t 100) := by
+theorem regular_shell {u : ℕ} (big : 600001 ≤ t) (small : u ≤ 21890) (low : invPower t u ≤ ρ)
+    (high : ρ < invPower t 100) (mix : Mixes law (invPower t (u+u))) :
+    Feasible law 1 (t^43781) ρ (invPower t 100) := by
   have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
   rw [sq (invPower _ _),invPower_mul] at a
   have w : Mixes law (ρ^2) := by
@@ -70,7 +70,7 @@ theorem regular_shell (big : 600001 ≤ t) (low : invPower t 21505 ≤ ρ)
       (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (invPower_pos big _).le a 2) (by norm_num)))
   obtain ⟨n,h,y,z⟩ := choose_steps ((invPower_pos big _).trans_le low)
     (invPower_pos big 100) (scale_small big) high
-  refine ⟨ρ^2,n,w,le_rfl,h,y,?_,z,steps_fit big low y⟩
+  refine ⟨ρ^2,n,w,le_rfl,h,y,?_,z,steps_fit big ((invPower_mono big small).trans low) y⟩
   linarith only [mul_le_mul_of_nonneg_right y (sq_nonneg ρ)]
 
 end Sampling

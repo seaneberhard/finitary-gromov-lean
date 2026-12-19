@@ -32,23 +32,23 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 theorem Design.one_fiber (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^85480)
+    (step : j ≤ t^87390)
     (sub : a ⊆ (relatives s₀ R)^orbitLength t q j) (sep : Apart a (resolution t j))
-    (tail : ShortTail (t^85540) J W) (main : SparseAd t e W H)
+    (tail : ShortTail (t^(powerLength t (finrank ℝ E))) J W) (main : SparseAd t e W H)
     (orbit : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ intermediate t j) :
-    a.card ≤ 2^(finrank ℝ E*t^214527) := by
+    a.card ≤ 2^(finrank ℝ E*t^227000) := by
   let := Ready.nontrivial p
   have ed : dR E ≤ power t 300000 := Nat.cast_le.mpr p.dim
   obtain ⟨_,_,w,_⟩ := digit_relative big scale.hi (dR_nonneg E) ed
   obtain ⟨sm,fit⟩ := joint_room big step (dR_nonneg E) ed
   obtain ⟨T,sz,cut⟩ := tail.joint_cut big K d.rank
   obtain ⟨y,inside,ap,card⟩ := fiber_cells p.units sep
-    (pow_pos (by omega : 0 < t) 85540) (inv_pos.mpr (tower_pos t 85552)) (fine_fit big) fit
+    (pow_pos (by omega : 0 < t) (powerLength t (finrank ℝ E))) (inv_pos.mpr (tower_pos t 87462)) (fine_fit big) fit
     (inv_nonneg.mpr (tower_pos _ _).le) sm w (inv_nonneg.mpr (tower_pos _ _).le)
     (fun A u B v ne near => d.local_pairs scale p step (sub u) (sub v)
-      (sep A u B v ne) near) cut (two_steps big j) orbit
+      (sep A u B v ne) near) cut (two_steps big j (finrank ℝ E)) orbit
   have v := main.cell big (coarse_pos t e j) (coarse_fit big scale.hi j)
-    ((inter_room big j).trans (le_max_left _ _)) ap U (fun _ u => orbit _ (inside u))
+    ((inter_room big j (finrank ℝ E)).trans (le_max_left _ _)) ap U (fun _ u => orbit _ (inside u))
   refine (card.trans (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) (joint_price big sz)) v)).trans ?_
   rw [← pow_add]
   exact Nat.pow_le_pow_right (by decide) (fiber_loss big scale.lo scale.hi scale.lower)

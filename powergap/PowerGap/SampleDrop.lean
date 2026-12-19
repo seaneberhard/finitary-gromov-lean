@@ -45,7 +45,7 @@ theorem defect_symm (u : I → Table M A) (v : (I → A) → E) :
   rw [inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,q]
 
 theorem discarded (big : 600001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
-    (small : ‖vec D‖^2 * power t 508 ≤ (finrank ℝ E : ℝ)) :
+    (small : ‖vec D‖^2 * power t 516 ≤ (finrank ℝ E : ℝ)) :
     ∃ P : Submodule ℝ E, finrank ℝ P * t^488 ≤ finrank ℝ E ∧
       ‖D*Pᗮ.starProjection‖ ≤ 1/100000 := by
   obtain ⟨b,a,d⟩ := exists_diagonal symm
@@ -59,7 +59,7 @@ theorem discarded (big : 600001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
     rw [d.eval,norm_smul,Real.norm_eq_abs,b.orthonormal.norm_eq_one,mul_one]
     exact pow_le_pow_left₀ (by norm_num) ((mem_filter.mp hi).2.le) _
   refine ⟨axis b s,?_,?_⟩
-  · have m : power t 488 * (100000:ℝ)^2 ≤ power t 508 := by
+  · have m : power t 488 * (100000:ℝ)^2 ≤ power t 516 := by
       rw [mul_comm]
       refine (mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (by norm_num)
         ((by norm_num : (100000:ℝ) ≤ 600001).trans (power_big big 1 le_rfl)) 2))
@@ -69,7 +69,7 @@ theorem discarded (big : 600001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
     rw [axis_rank]
     have z : (s.card:ℝ) * power t 488 ≤ (finrank ℝ E:ℝ) := by
       refine le_trans ?_ small
-      linarith only [mul_le_mul_of_nonneg_right lim (power_pos big 508).le,
+      linarith only [mul_le_mul_of_nonneg_right lim (power_pos big 516).le,
         mul_le_mul_of_nonneg_left m (Nat.cast_nonneg (α := ℝ) s.card)]
     unfold power at z
     exact_mod_cast z

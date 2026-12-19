@@ -4,7 +4,7 @@ module
 public import PowerGap.DimensionTransfer
 public import PowerGap.OrbitExclusion
 
-/-! The packing bound at every integer t ≥ 600001. Keeping the rounding constants explicit will give an explicit growth coefficient. -/
+/-! The packing bound at every integer t above divisorBase. Keeping the rounding constants explicit will give an explicit growth coefficient. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power
@@ -17,21 +17,22 @@ theorem exclude_ready (t : ℕ) : ¬ ReadyBlock t := fun b =>
   no_design t (design_block b)
 
 set_option exponentiation.threshold 600000 in
-theorem packing_exact (t : ℕ) (ht : 600001 ≤ t) :
-    RotationPacking (2^(t^236250)) (t^300000) (2^(t^(300000+236250))) :=
-  packed_by_depth ht fun u tu => no_ready (ht.trans tu) (exclude_ready u)
+theorem packing_exact (t : ℕ) (ht : divisorBase ≤ t) :
+    RotationPacking (2^(t^235200)) (t^300000) (2^(t^(300000+235200))) :=
+  packed_by_depth (divisorBase_start.trans ht) fun u tu =>
+    no_ready (divisorBase_start.trans (ht.trans tu)) (ht.trans tu) (exclude_ready u)
 
 /-- The rational endpoint. -/
-def endpoint : ℝ := 1 + (300000:ℝ)/236250
+def endpoint : ℝ := 1 + (300000:ℝ)/235200
 
 theorem endpoint_gt : 2 < endpoint := by norm_num [endpoint]
 
-theorem endpoint_eq : endpoint = 2 + 17/63 := by norm_num [endpoint]
+theorem endpoint_eq : endpoint = 2 + 27/98 := by norm_num [endpoint]
 
-theorem endpoint_improves : 2 + 21/79 < endpoint := by norm_num [endpoint]
+theorem endpoint_improves : 2 + 17/63 < endpoint := by norm_num [endpoint]
 
 /-- A dimension multiplier ensuring the least rounding parameter is large enough. -/
-def initialDim : ℕ := 2000000000 + 600001^300000
+def initialDim : ℕ := 2000000000 + divisorBase^300000
 
 def initialLevel : ℕ := 4*initialDim^2
 
@@ -54,9 +55,9 @@ theorem commonCoefficient_small : commonCoefficient < 1/2 :=
 universe u
 
 theorem endpoint_certificate : Certificate.{u} endpoint commonCoefficient := by
-  have h := Fractional.levels (E := 236250) (D := 300000) (H := 236250)
-    (T := 600001) (N := initialDim) (by decide) (by decide) (by decide) (by decide)
-    (by decide) (Nat.le_add_left _ _) initialDim_large packing_exact
+  have h := Fractional.levels (E := 235200) (D := 300000) (H := 235200)
+    (T := divisorBase) (N := initialDim) (by decide) (by decide) (by decide) (by decide)
+    divisorBase_start (Nat.le_add_left _ _) initialDim_large packing_exact
   exact h.certificate initialLevel_large (by positivity) (by norm_num)
 
 end BGT.Gap.Power

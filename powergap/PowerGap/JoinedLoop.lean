@@ -46,12 +46,12 @@ theorem joined_loop_term (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ 
 
 theorem joined_loop_weight (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
-    (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (small : k+1 ≤ t^85560) :
+    (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (small : k+1 ≤ momentOrder t (finrank ℝ E)) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+12) ((k+1:ℝ)*(k+2)*16*ε)
       (fun U => loopSum R B X (Sketch.spun Z U) k) := by
   have d : (↑(range (k+1)).card:ℝ) ≤ tower t 4 := by
     rw [card_range]
-    exact strong_dim big (small.trans (Nat.pow_le_pow_right (by omega) (by decide))) _ (by decide)
+    exact strong_dim big ((small.trans (moment_order_le big _)).trans (Nat.pow_le_pow_right (by omega) (by decide))) _ (by decide)
   have c : (↑(univ : Finset (Fin 4)).card:ℝ) ≤ tower t 4 := by
     simpa using four_cost big
   have p (i : ℕ) (hi : i ∈ range (k+1)) (j : Fin 4) (_ : j ∈ (univ : Finset (Fin 4))) :

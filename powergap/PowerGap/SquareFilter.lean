@@ -36,8 +36,8 @@ variable [Nontrivial E]
 theorem SafePair.square_filter (p : SafePair t D J V) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : NoStart t e D J) (lo : bias J V ≤ 1/100)
-    (tr : openingLimit t < |tau (op V)|) (fit : j ≤ 236250) :
-    |angleFilter (2*t^151200) 2 V| ≤ invPower t 21377^(finrank ℝ E*t^j) := by
+    (tr : openingLimit t < |tau (op V)|) (fit : j ≤ 235200) :
+    |angleFilter (2*t^154200) 2 V| ≤ invPower t 21760^(finrank ℝ E*t^j) := by
   have up : |tau (op V)| ≤ bias J V := Complex.abs_re_le_norm (ctau J (op V))
   have a := openingPowers_two big
   have v := EarlyOrbit.mem p (by omega : 0 < openingPowers t) (arcLength_pos t)
@@ -45,18 +45,18 @@ theorem SafePair.square_filter (p : SafePair t D J V) (big : 600001 ≤ t)
     by_contra! small
     exact tr.not_ge (up.trans (b.low v lo small))
   exact p.decay big scale s b hi lo (by decide) a
-    ((invPower_mono big (by decide : 21386 ≤ 31890)).trans tr.le) fit (by decide)
+    ((invPower_mono big (by decide : 21769 ≤ 32415)).trans tr.le) fit (by decide)
 
 omit [Nontrivial E] in
 theorem square_filter_room (big : 600001 ≤ t) :
-    openingLimit t+8*openingLimit t ≤ invPower t 21377 := by
+    openingLimit t+8*openingLimit t ≤ invPower t 21760 := by
   unfold openingLimit
-  linarith only [invPower_gain big (by decide : 21377 < 21386) (by norm_num : (9:ℝ) ≤ 600001)]
+  linarith only [invPower_gain big (by decide : 21760 < 21769) (by norm_num : (9:ℝ) ≤ 600001)]
 
 omit [Nontrivial E] in
 theorem openingLimit_tiny (big : 600001 ≤ t) : 2*openingLimit t < 1 := by
   unfold openingLimit
-  linarith only [invPower_tiny big (by decide : 1 ≤ 21386)]
+  linarith only [invPower_tiny big (by decide : 1 ≤ 21769)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

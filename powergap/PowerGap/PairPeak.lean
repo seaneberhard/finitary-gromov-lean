@@ -23,7 +23,7 @@ variable {t i h : ℕ} {big : 600001 ≤ t}
 
 theorem Ready.pair_bound (a : Ready big i h s B J K) (c : Covariance D)
     (fixed : Fixed (relatives s B) (fun U => congrIsometry U U)
-      D (scalarTrack t i h*tower t 85810))
+      D (scalarTrack t i h*tower t 87700))
     (flat : ∀ y, ‖y‖ = 1 → ∃ v, ‖v‖ ≤ 1 ∧ PairHarmonic J K v ∧
       (finrank ℝ E:ℝ)*‖mat v‖^2 ≤ 10 ∧ ⟪D y,y⟫ = |⟪y,v⟫|^2) :
     ‖D‖ ≤ 2*(threshold t*dimensionFactor t (finrank ℝ E)) := by
@@ -35,8 +35,8 @@ theorem Ready.pair_bound (a : Ready big i h s B J K) (c : Covariance D)
   have cp := zero_lt_one.trans_le h₁
   have raised := le_mul_of_one_le_right (threshold_pos big).le h₁
   by_contra! high
-  have k : 1 ≤ (↑(t^149926:ℕ):ℝ)*threshold t :=
-    (mul_inv_cancel₀ (by positivity : (↑(t^149926:ℕ):ℝ) ≠ 0)).ge
+  have k : 1 ≤ (↑(t^146900:ℕ):ℝ)*threshold t :=
+    (mul_inv_cancel₀ (by positivity : (↑(t^146900:ℕ):ℝ) ≠ 0)).ge
   have pay := k.trans (mul_le_mul_of_nonneg_left raised (by positivity))
   obtain ⟨P,dim,f,y,hy,n,large⟩ := c.peak (mul_pos (threshold_pos big) cp) (inv_pos.mpr (tower_pos t 3))
     pay fixed (by linarith only [e,high,raised])

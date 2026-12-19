@@ -31,7 +31,7 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem Design.ascend_at (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {r₀ : ℕ} (low : 1 ≤ r₀) (top : r₀ ≤ 150000)
+    {r₀ : ℕ} (low : 1 ≤ r₀) (top : r₀ ≤ 153100)
     (prec : 64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t r₀)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card) (start : 10*invPower t r₀ ≤ meanScore a) :
@@ -54,20 +54,20 @@ theorem Design.ascend_at (p : Ready big i h S R J K) (d : Design law Q q t i h S
     (m.trans (add_le_add_right prec _))
 
 theorem Design.accurate (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K) :
-    64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t 84000 := by
+    64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t 81000 := by
   have dim : power t 235000 ≤ dR E := by
-    refine (power_mono big (by decide : 235000 ≤ 236248)).trans ?_
+    refine (power_mono big (by decide : 235000 ≤ 235198)).trans ?_
     unfold power dR; exact_mod_cast p.rank
-  have rank : dR Q ≤ power t 150000 := by
-    refine le_trans ?_ (power_mono big (by decide : 149955 ≤ 150000))
+  have rank : dR Q ≤ power t 153100 := by
+    refine le_trans ?_ (power_mono big (by decide : 153000 ≤ 153100))
     unfold power dR; exact_mod_cast d.rank
   exact score_precision big dim rank
 
 theorem Design.ascend (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
-    (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card) (start : 10*invPower t 84000 ≤ meanScore a) :
+    (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card) (start : 10*invPower t 81000 ≤ meanScore a) :
     ∃ f ⊆ a, f.Nonempty ∧ c.card ≤ 2^(2*k+t^4)*f.card ∧
-      2*meanScore a*(1+meanScore a)-19*invPower t 84000 <
+      2*meanScore a*(1+meanScore a)-19*invPower t 81000 <
         (1+meanScore a)^2*meanScore f :=
   Design.ascend_at p d (by decide) (by decide) (Design.accurate p d) o sub ne size start
 

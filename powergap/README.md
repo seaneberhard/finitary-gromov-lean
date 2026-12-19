@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{236250}=2+\frac{17}{63}.
+\alpha_{\ast}=1+\frac{300000}{235200}=2+\frac{27}{98}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,16 +48,17 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=236250$, and $H=236250$.
-At each integer $t\ge600001$, the rotation theorem has dimension
+Put $q=10000$, $D=300000$, $E=235200$, and $H=235200$.
+Let $T_*=600001+2^{2^{360}}$, the lower bound in
+[DivisorScale](PowerGap/DivisorScale.lean). At each integer $t\ge T_*$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 [FixedScales](PowerGap/FixedScales.lean) uses the same length
-$2^{t^{236249}}$ at every step. At an enlarged parameter $u$ the
-number of centers is at most $2^{u^{536254}}$ in the smaller problem.
+$2^{t^{235199}}$ at every step. At an enlarged parameter $u$ the
+number of centers is at most $2^{u^{535204}}$ in the smaller problem.
 [LateSelection](PowerGap/LateSelection.lean) uses the original dimension
 bound $t^{300000}$ to limit how many splits can remain. This allows
 [LatePacking](PowerGap/LatePacking.lean) to lift the separated words
-even if the nominal horizon $2^{u^{236100}}$ exceeds the actual length.
+even if the nominal horizon $2^{u^{235050}}$ exceeds the actual length.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
 
@@ -72,7 +73,7 @@ witnesses in $S^{2L_i^{5020}}$. The starting parameters and coefficient
 are explicit in [ExactPacking](PowerGap/ExactPacking.lean).
 
 $$
-N=2\cdot10^9+600001^D,\quad M=4N^2,\quad
+N=2\cdot10^9+T_*^D,\quad M=4N^2,\quad
 c=\frac{M}{100(10^{10} M)^{\alpha_{\ast}}}.
 $$
 
@@ -99,10 +100,12 @@ The proof has six main steps.
    no cheap splitting. [StrongStages](PowerGap/StrongStages.lean) pays
    for the loss of dimension and accuracy. The scalar algebra may be
    real, complex or quaternionic.
-2. [SampleCost](PowerGap/SampleCost.lean) keeps the cost of recording
-   a tensor test below the available number of bits. The resulting
-   moment comparison uses a common exceptional subspace. Within a
-   block the letters are allowed to have multiplicities.
+2. [SampleCost](PowerGap/SampleCost.lean) gives the first moment bound.
+   [TwinPurity](PowerGap/TwinPurity.lean) applies it to reduced states.
+   [AdaptiveOrder](PowerGap/AdaptiveOrder.lean) chooses the new order
+   from the dimension of the block. [TwinLists](PowerGap/TwinLists.lean)
+   supplies a shorter sample, and [WideFlat](PowerGap/WideFlat.lean)
+   excludes flat harmonic tensors through the new order.
 3. [AdaptiveStop](PowerGap/AdaptiveStop.lean) handles a large scalar trace
    by iterating on its deficit. [GraphCluster](PowerGap/GraphCluster.lean)
    uses the exterior product of a graph to handle nearly involutory
@@ -115,7 +118,7 @@ The proof has six main steps.
    expresses the permutation average in power sums without increasing
    its degree. [OpeningFamily](PowerGap/OpeningFamily.lean) applies
    this test. [WeightedWord](PowerGap/WeightedWord.lean) chooses a
-   power with a [bound on the squared traces](PowerGap/FourthTrace.lean).
+   power with a [bound on the squared traces](PowerGap/BalancedTrace.lean).
    [OpeningAscent](PowerGap/OpeningAscent.lean) supplies the word for
    the next interval.
 5. [GapRank](PowerGap/GapRank.lean) and [GapWindow](PowerGap/GapWindow.lean)

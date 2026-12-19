@@ -31,13 +31,13 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (lo : 10000 < b₀) (hi : b₀ ≤ 42784) (upper : b₀-1 ≤ 65980)
-    (fit : (gapIndex b₀-3)+8 < 32975) (long : 85141 ≤ w)
-    (fee : 536254 ≤ 236229+214600+w) (room : z+t^w ≤ t^85480)
+    (lo : 3000 < b₀) (hi : b₀ ≤ 43550) (upper : b₀-1 ≤ 67090)
+    (fit : (gapIndex b₀-3)+8 < 33500) (long : 87102 ≤ w)
+    (fee : 535204+21800 ≤ 235179+234800+w) (room : z+t^w ≤ t^87390)
     (m : W ∈ (relatives s₀ R)^orbitLength t q z)
-    (seed : BiasedWord t (t^85540) J W) (pos : invPower t b₀ ≤ tau (op W)) :
+    (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) (pos : invPower t b₀ ≤ tau (op W)) :
     ∃ V ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
-      invPower t (b₀-1) ≤ tau (op V) ∧ ShortTail (t^85540) J V := by
+      invPower t (b₀-1) ≤ tau (op V) ∧ ShortTail (t^(powerLength t (finrank ℝ E))) J V := by
   apply d.gap_word scale p lo hi upper long
   intro gap
   have a := gap_index_fits lo hi

@@ -19,14 +19,14 @@ set_option exponentiation.threshold 1200000
 variable {t d e n j i k m l r M L H a : ℕ}
 
 theorem arcRadius_fit (big : 600001 ≤ t) :
-    2+arcRadius t/4 ≤ 2^(t^21402)*(arcRadius t/4) := by
-  have y : (9:ℝ) ≤ tower t 21402*arcRadius t := by
+    2+arcRadius t/4 ≤ 2^(t^21785)*(arcRadius t/4) := by
+  have y : (9:ℝ) ≤ tower t 21785*arcRadius t := by
     rw [arcRadius,← div_eq_mul_inv,le_div_iff₀ (tower_pos _ _)]
     exact (mul_le_mul_of_nonneg_right
-      ((by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 21401 (by decide)))
+      ((by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 21784 (by decide)))
       (tower_pos _ _).le).trans (radix_product big (by decide) (by decide))
   have h : arcRadius t ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
-  change _ ≤ tower t 21402*(arcRadius t/4)
+  change _ ≤ tower t 21785*(arcRadius t/4)
   linarith only [y,h]
 
 theorem arcRadius_small (big : 600001 ≤ t) :
@@ -34,7 +34,7 @@ theorem arcRadius_small (big : 600001 ≤ t) :
   rw [arcRadius,startRadius,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
   exact (mul_le_mul_of_nonneg_right
-    ((by norm_num : (10:ℝ) ≤ 80000).trans (tower_big big 21400 (by decide)))
+    ((by norm_num : (10:ℝ) ≤ 80000).trans (tower_big big 21783 (by decide)))
     (tower_pos _ _).le).trans (radix_product big (by decide) (by decide))
 
 theorem arcRadius_room (big : 600001 ≤ t) :
@@ -42,18 +42,18 @@ theorem arcRadius_room (big : 600001 ≤ t) :
   rw [arcLength_cast,arcRadius,inv_pow,← one_div,div_le_div_iff₀ (tower_pos _ _)
     (pow_pos (tower_pos _ _) _),one_mul]
   refine (mul_le_mul ((by norm_num : (8:ℝ) ≤ 80000).trans
-    (tower_big big 21402 (by decide)))
-    (tower_raise big (by decide : 21401 < 21402) (by omega : 2 ≤ t))
+    (tower_big big 21785 (by decide)))
+    (tower_raise big (by decide : 21784 < 21785) (by omega : 2 ≤ t))
     (sq_nonneg _) (tower_pos _ _).le).trans ?_
   exact radix_product big (by decide) (by decide)
 
 theorem resonance_room (big : 600001 ≤ t) :
-    8/(arcLength t:ℝ) ≤ (tower t 85139)⁻¹*(invPower t 31890/100) := by
-  have a := (power_gain big (by decide : 31890 < 31891)
+    8/(arcLength t:ℝ) ≤ (tower t 87100)⁻¹*(invPower t 32415/100) := by
+  have a := (power_gain big (by decide : 32415 < 32416)
     (by norm_num : (800:ℝ) ≤ 600001)).trans
     (polynomial_le_tower big (by decide) 3 (by decide))
-  have c := (mul_le_mul_of_nonneg_left a (tower_pos t 85139).le).trans
-    (radix_product big (by decide : 85139 < 85140) (by decide))
+  have c := (mul_le_mul_of_nonneg_left a (tower_pos t 87100).le).trans
+    (radix_product big (by decide : 87100 < 87101) (by decide))
   rw [arcLength_cast,invPower,← mul_div_assoc,← mul_inv,← one_div,div_div,
     div_le_div_iff₀ (tower_pos _ _) (mul_pos (mul_pos (tower_pos _ _) (power_pos big _))
       (by norm_num : (0:ℝ) < 100))]

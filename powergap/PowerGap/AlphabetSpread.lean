@@ -35,12 +35,12 @@ theorem close_bias [Nontrivial E] (J : E →L[ℝ] E) (X Y : Rot E)
   rw [separation,norm_sub_sq_real,point_unit,point_unit,point,point,frame_pair] at y
   linarith only [y,real_le_bias J (X⁻¹*Y)]
 
-theorem Ready.letter_packing [DecidableEq (Rot E)] (p : Ready big i h S R J K) (l : 0 < ε)
-    (v : 2*ε^2 ≤ invPower t 63760) :
-    ∃ s ⊆ S, 2^(finrank ℝ E*t^236246) < s.card ∧
+theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ E ≤ t^(235190+u)) (p : Ready big i h S R J K) (l : 0 < ε)
+    (v : 2*ε^2 ≤ invPower t u) :
+    ∃ s ⊆ S, 2^(finrank ℝ E*t^235196) < s.card ∧
       ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε < separation (R x) (R y) := by
   let := Ready.nontrivial p
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^472499)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^470399)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   obtain ⟨s,sub,ap,net⟩ := net_exists S (fun x => point (R x)) l.le
   refine ⟨s,sub,?_,ap⟩
@@ -49,11 +49,17 @@ theorem Ready.letter_packing [DecidableEq (Rot E)] (p : Ready big i h S R J K) (
   obtain ⟨a,_,ha,z,w⟩ := select_data ne (add_nonneg l.le l.le) (f.trans small)
     (fun x => op (R x)) ((weak big).ρ 0)
   obtain ⟨x,hx⟩ := ha
-  have g := near_scalar_price big p.dim p.units (R x) (R := R) (a := a)
+  have g := near_scalar_price (u := u) big dim p.units (R x) (R := R) (a := a)
     (fun y hy => (close_bias J (R x) (R y) (w x hx y hy)).trans v)
   have r := (p.bits.trans z).trans (Nat.mul_le_mul_left _ g)
   rw [← pow_add] at r
   exact (Nat.pow_lt_pow_right (by decide : 1 < 2) (scalar_price_loss big finrank_pos)).not_ge r
+
+theorem Ready.letter_packing [DecidableEq (Rot E)] (p : Ready big i h S R J K) (l : 0 < ε)
+    (v : 2*ε^2 ≤ invPower t 64810) :
+    ∃ s ⊆ S, 2^(finrank ℝ E*t^235196) < s.card ∧
+      ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε < separation (R x) (R y) :=
+  Ready.scaled_packing (u := 64810) p.dim p l v
 
 end Sketch
 end BGT.Gap.Power.Rotations

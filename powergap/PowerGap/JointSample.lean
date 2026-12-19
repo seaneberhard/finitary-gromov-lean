@@ -70,24 +70,24 @@ theorem read_errors {h l : ℕ} (big : 600001 ≤ t) (b : scaledErrors t h l R X
 variable [Nontrivial E]
 
 theorem joint_sample (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^236248 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^149955)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^235198 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^153000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ u ∈ law.atoms,
-      GoodTrace 1 (power t 65980)⁻¹ (units4 J K) X Z u.2 ∧
+      GoodTrace 1 (power t 67090)⁻¹ (units4 J K) X Z u.2 ∧
       GoodTrace (t^40000) (power t 1)⁻¹ (units4 J K) X Z u.2 ∧
       GoodTrace (t^40000) (power t 1)⁻¹ (units4 J K) Z X u.2⁻¹ := by
-  have b : power t 236248 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 149955 := by unfold power dR; exact_mod_cast q
-  have f := rank_allowance (s := 63750) big b c (dR_nonneg Q) (by decide)
-  have l : 10*t^0+17 ≤ t^85560 := by
+  have b : power t 235198 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 153000 := by unfold power dR; exact_mod_cast q
+  have f := rank_allowance (s := 70810) big b c (dR_nonneg Q) (by decide)
+  have l : 10*t^0+17 ≤ momentOrder t (finrank ℝ E) := by
     rw [pow_zero]
-    exact le_trans (by omega : 10*1+17 ≤ t) (Nat.le_self_pow (by decide) _)
-  have first := relaxed_errors (l := 65980) big dim a rev s x z l b f (by decide)
-  have test : 10*t^40000+17 ≤ t^85560 := by
-    have w := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 40000 ≤ 85540)
-    have u := test_orders big
+    exact le_trans (by omega : 10*1+17 ≤ t) ((Nat.le_self_pow (by decide : 60000 ≠ 0) _).trans (moment_order_base big _))
+  have first := relaxed_errors (l := 67090) big dim a rev s x z l b f (by decide)
+  have test : 10*t^40000+17 ≤ momentOrder t (finrank ℝ E) := by
+    have w := Nat.pow_le_pow_right (by omega : 0 < t) (by have := powerLength_lo t (finrank ℝ E); omega : 40000 ≤ powerLength t (finrank ℝ E))
+    have u := test_orders big (finrank ℝ E)
     omega
   have all := relaxed_errors (l := 1) big dim a rev s x z test b f (by decide)
   obtain ⟨u,hu,k,m⟩ := one_atom_pair (fun _ => scaledErrors_nonneg big _ _)
@@ -100,7 +100,7 @@ variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001
 theorem Design.good_sample (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
     ∃ U ∈ (relatives s T)^(2*q), (J*op U = op U*J ∧ K*op U = op U*K) ∧
-      GoodTrace 1 (power t 65980)⁻¹ (units4 J K) X Z U ∧
+      GoodTrace 1 (power t 67090)⁻¹ (units4 J K) X Z U ∧
       GoodTrace (t^40000) (power t 1)⁻¹ (units4 J K) X Z U ∧
       GoodTrace (t^40000) (power t 1)⁻¹ (units4 J K) Z X U⁻¹ := by
   obtain ⟨u,hu,p⟩ := joint_sample big a.dim a.rank d.rank d.moments d.sym a.units x z

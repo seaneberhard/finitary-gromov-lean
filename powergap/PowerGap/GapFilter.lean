@@ -39,8 +39,8 @@ variable [Nontrivial E]
 theorem SafePair.gap_filter (p : SafePair t D J V) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (lo : bias J V ≤ 1/100) (tr : invPower t (i+2) < |tau (op V)|)
-    (fit : i+2 ≤ 30000) (small : 150550 ≤ a) (large : a ≤ 151200)
-    (cap : j+5 ≤ 85139+a) :
+    (fit : i+2 ≤ 21800) (small : 153600 ≤ a) (large : a ≤ 154200)
+    (cap : j+5 ≤ 87100+a) :
     |angleFilter (2*t^a) 2 V| ≤ invPower t (i+1)^(finrank ℝ E*t^j) := by
   have up : |tau (op V)| ≤ bias J V := Complex.abs_re_le_norm (ctau J (op V))
   have u := openingPowers_two big
@@ -58,8 +58,8 @@ theorem SafePair.gap_filter (p : SafePair t D J V) (big : 600001 ≤ t)
 
 theorem SafeFamily.gap_thin [Finite I] (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
-    (b : GapAt t e i D J) (low : 3 ≤ z) (top : z ≤ 64750)
-    (le : (tower t z)⁻¹ ≤ δ) (room : z+2+150550+1 ≤ j+4)
+    (b : GapAt t e i D J) (low : 3 ≤ z) (top : z ≤ 65860)
+    (le : (tower t z)⁻¹ ≤ δ) (room : z+2+153600+1 ≤ j+4)
     (cap : ∀ T ⊆ S, ThinFamily T R J → T.card ≤ 2^(finrank ℝ E*t^(j+4))) :
     price S R δ ≤ 2^(finrank ℝ E*t^(j+5)) := by
   exact (EarlyFamily.cluster p s b (arcLength_pos t) (lt_of_lt_of_le (by decide : 0 < 2)

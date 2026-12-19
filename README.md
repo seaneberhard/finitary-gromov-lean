@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{17}{63}=2.269841269841\ldots
+\alpha_{\ast}=2+\frac{27}{98}=2.275510204081\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/236250>2+21/79$ in
+Lean proves $\alpha_{\ast}=1+300000/235200>2+17/63$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,13 +82,13 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-We [choose a power](powergap/PowerGap/WeightedWord.lean) by
-weighting the [clipped fourth power](powergap/PowerGap/TraceClip.lean)
-of its trace by the time to the first nearly scalar power. A
-[sum over divisors](powergap/PowerGap/RootPrice.lean) then gives a
-[bound on the sum of squared traces](powergap/PowerGap/FourthTrace.lean).
-This reduces the dimension needed for counting
-[conjugates](powergap/PowerGap/OpeningCuts.lean).
+We use the tensor estimate twice. Applying it to the
+[reduced states](powergap/PowerGap/TwinPurity.lean) of a tensor
+bounds the error of a [shorter sample](powergap/PowerGap/TwinLists.lean)
+at higher orders. The [order](powergap/PowerGap/AdaptiveOrder.lean)
+depends on the dimension of the selected block. A separate
+[Cauchy–Schwarz estimate](powergap/PowerGap/EdgePairs.lean)
+reduces the cost of recording the exceptional rows.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).

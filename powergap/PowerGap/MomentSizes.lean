@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.MeanSquare
 
-/-! The aggregate error up to degree t^85540 and the first moment get separate precision budgets. -/
+/-! The aggregate error up to the adaptive degree and the first moment get separate precision budgets. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -18,14 +18,14 @@ namespace Sketch
 set_option exponentiation.threshold 1200000
 variable {t : ℕ} {d r : ℝ}
 
-theorem test_orders (big : 600001 ≤ t) :
-    10*t^85540 + 17 ≤ t^85560 := by
-  have p : 1 ≤ t^85540 := Nat.one_le_pow _ _ (by omega)
-  have e : 27*t^85540 ≤ t^85541 := by
-    rw [show 85541 = 85540+1 by decide,pow_succ' t 85540]
+theorem test_orders (big : 600001 ≤ t) (d : ℕ) :
+    10*t^(powerLength t d) + 17 ≤ momentOrder t d := by
+  have p : 1 ≤ t^(powerLength t d) := Nat.one_le_pow _ _ (by omega)
+  have e : 27*t^(powerLength t d) ≤ t^(powerLength t d+1) := by
+    rw [pow_succ' t (powerLength t d)]
     exact Nat.mul_le_mul_right _ (by omega)
-  exact le_trans (by omega : 10*t^85540 + 17 ≤ 27*t^85540)
-    (e.trans (Nat.pow_le_pow_right (by omega) (by decide)))
+  exact le_trans (by omega : 10*t^(powerLength t d) + 17 ≤ 27*t^(powerLength t d))
+    (e.trans (Nat.pow_le_pow_right (by omega) (by omega)))
 
 theorem square_loss {l : ℝ} :
     2*(2*(4*(l*(1024*l^2*(r+1)*d⁻¹)))) * l ≤

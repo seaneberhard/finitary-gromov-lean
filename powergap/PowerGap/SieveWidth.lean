@@ -39,7 +39,7 @@ theorem sieveWidth_small (big : 600001 ≤ t) (low : 3 ≤ z) :
     ((by norm_num : (10:ℝ) ≤ 80000).trans (tower_big big z (by omega)))
     (tower_pos _ _).le).trans (radix_product big (by omega) (by omega))
 
-theorem sieveWidth_room (big : 600001 ≤ t) (low : 3 ≤ z) (top : z ≤ 64750) :
+theorem sieveWidth_room (big : 600001 ≤ t) (low : 3 ≤ z) (top : z ≤ 65860) :
     8/(arcLength t:ℝ) ≤ sieveWidth t z ^2 := by
   rw [arcLength_cast,sieveWidth,inv_pow,← one_div,div_le_div_iff₀ (tower_pos _ _)
     (pow_pos (tower_pos _ _) _),one_mul]
@@ -50,19 +50,19 @@ theorem sieveWidth_room (big : 600001 ≤ t) (low : 3 ≤ z) (top : z ≤ 64750)
   exact radix_product big (by omega) (by omega)
 
 theorem sieveWidth_price (big : 600001 ≤ t) (dp : 0 < d) :
-    t^(z+2)*2+2*t^(z+2)*(t^150550*d) ≤ d*t^(z+2+150550+1) := by
+    t^(z+2)*2+2*t^(z+2)*(t^153600*d) ≤ d*t^(z+2+153600+1) := by
   have tp : 0 < t := by omega
-  have u : t^(z+2) ≤ d*t^(z+2+150550) := (Nat.pow_le_pow_right tp (by omega : (z+2) ≤ (z+2+150550))).trans
+  have u : t^(z+2) ≤ d*t^(z+2+153600) := (Nat.pow_le_pow_right tp (by omega : (z+2) ≤ (z+2+153600))).trans
     (Nat.le_mul_of_pos_left _ dp)
-  have a : 2*t^(z+2)*(t^150550*d) = 2*(d*t^(z+2+150550)) := by
-    rw [pow_add t (z+2) 150550]
+  have a : 2*t^(z+2)*(t^153600*d) = 2*(d*t^(z+2+153600)) := by
+    rw [pow_add t (z+2) 153600]
     ring
-  rw [a,pow_succ' t (z+2+150550),mul_left_comm d]
-  exact (show t^(z+2)*2+2*(d*t^(z+2+150550)) ≤ 4*(d*t^(z+2+150550)) by omega).trans
+  rw [a,pow_succ' t (z+2+153600),mul_left_comm d]
+  exact (show t^(z+2)*2+2*(d*t^(z+2+153600)) ≤ 4*(d*t^(z+2+153600)) by omega).trans
     (Nat.mul_le_mul_right _ (by omega))
 
-theorem sieveWidth_total (big : 600001 ≤ t) (dp : 0 < d) (room : (z+2+150550+1) ≤ j+4) :
-    2^(d*t^(j+4))*2^(t^(z+2)*2+2*t^(z+2)*(t^150550*d)) ≤ 2^(d*t^(j+5)) := by
+theorem sieveWidth_total (big : 600001 ≤ t) (dp : 0 < d) (room : (z+2+153600+1) ≤ j+4) :
+    2^(d*t^(j+4))*2^(t^(z+2)*2+2*t^(z+2)*(t^153600*d)) ≤ 2^(d*t^(j+5)) := by
   rw [← pow_add]
   apply Nat.pow_le_pow_right (by decide)
   have h := (sieveWidth_price (z := z) big dp).trans (Nat.mul_le_mul_left d

@@ -25,8 +25,8 @@ theorem track_base (big : 600001 ≤ t) (i h : ℕ) :
   le_mul_of_one_le_right (stage_δ big i).le (one_le_pow₀ (one_le_pow₀ (tower_one _ _)))
 
 omit [FiniteDimensional ℝ E] in
-theorem Retained.mass {m : ℕ} (e : t^472497 ≤ m) {dim : finrank ℝ F ≤ t^300000} {hi : i*t^149955 < t^300000}
-    (a : Retained s A (t^386040) ((strong big).ρ i) (scalarStages big dim hi) h u B L R)
+theorem Retained.mass {m : ℕ} (e : t^470397 ≤ m) {dim : finrank ℝ F ≤ t^300000} {hi : i*t^153000 < t^300000}
+    (a : Retained s A (t^387990) ((strong big).ρ i) (scalarStages big dim hi) h u B L R)
     (many : 2^(2*m) ≤ price s A ((strong big).ρ i)) :
     2^m ≤ price u B ((weak big).ρ 0) := by
   have ne : u.Nonempty := by
@@ -40,20 +40,20 @@ theorem Retained.mass {m : ℕ} (e : t^472497 ≤ m) {dim : finrank ℝ F ≤ t^
   have cost := many.trans (a.price_ok.trans (Nat.mul_le_mul_left _ f))
   rw [← mul_assoc,← pow_add] at cost
   apply Nat.le_of_mul_le_mul_left _ (by positivity :
-    0 < (2:ℕ)^(h*t^386040+(18+3)*(h*t^149955*finrank ℝ F)))
+    0 < (2:ℕ)^(h*t^387990+(18+3)*(h*t^153000*finrank ℝ F)))
   rw [← pow_add]
   refine le_trans (Nat.pow_le_pow_right (by decide) ?_) cost
   have k := scalar_expense big a.stage dim
   omega
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-theorem Retained.rank_after {dim : finrank ℝ F ≤ t^300000} {hi : i*t^149955 < t^300000}
-    (a : Retained s A (t^386040) ((strong big).ρ i) (scalarStages big dim hi) h u B L R)
-    (large : t^236249 ≤ finrank ℝ F) : t^236248 ≤ finrank ℝ E := by
+theorem Retained.rank_after {dim : finrank ℝ F ≤ t^300000} {hi : i*t^153000 < t^300000}
+    (a : Retained s A (t^387990) ((strong big).ρ i) (scalarStages big dim hi) h u B L R)
+    (large : t^235199 ≤ finrank ℝ F) : t^235198 ≤ finrank ℝ E := by
   have p : 0 < t := by omega
-  have b : h*t^149955 ≤ t^149956 :=
+  have b : h*t^153000 ≤ t^153001 :=
     (Nat.mul_le_mul_right _ (a.stage.trans (by omega : 2 ≤ t))).trans_eq (pow_succ' _ _).symm
-  have c := power_add (k := 236249) (a := 236248) (b := 149956) (by omega : 2 ≤ t)
+  have c := power_add (k := 235199) (a := 235198) (b := 153001) (by omega : 2 ≤ t)
     (by decide) (by decide)
   have e := a.rank
   omega
@@ -63,49 +63,49 @@ variable [DecidableEq (Rot F)]
 omit [Finite I] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem Bounded.pass [DecidableEq (Rot E)] (cap : Bounded big i s A)
     (sub : u ⊆ s) (a : Tracks u A B L R (scalarTrack t i h))
-    (q : ℕ) (len : 2*q ≤ 2^(t^236100)) : Cap u B q (2^(t^536254)) (scalarWidth t i h q) := by
+    (q : ℕ) (len : 2*q ≤ 2^(t^235050)) : Cap u B q (2^(t^535204)) (scalarWidth t i h q) := by
   have p := stage_δ big i
   have d := track_base big i h
-  have c : Cap s A q (2^(t^536254))
-      (2*(2*(q:ℝ)*(strong big).δ i + (((2^(t^236100):ℕ):ℝ)^100)⁻¹)) := cap q len
+  have c : Cap s A q (2^(t^535204))
+      (2*(2*(q:ℝ)*(strong big).δ i + (((2^(t^235050):ℕ):ℝ)^100)⁻¹)) := cap q len
   apply c.pullback a sub (p.le.trans d) (by positivity)
   unfold scalarWidth
   linarith only [mul_le_mul_of_nonneg_left d (Nat.cast_nonneg q : 0 ≤ (q:ℝ))]
 
-theorem Strong.ready (a : Strong big i s A)
-    (many : 2^(2*t^472499) ≤ price s A ((strong big).ρ i)) (cap : Bounded big i s A) :
+theorem Strong.ready (a : Strong big i s A) (scale : Sketch.divisorBase ≤ t)
+    (many : 2^(2*t^470399) ≤ price s A ((strong big).ρ i)) (cap : Bounded big i s A) :
     ReadyBlock t := by
   classical
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^236249).trans_le a.rank
+  have pos := (by positivity : 0 < t^235199).trans_le a.rank
   have dim := (Nat.le_add_right _ _).trans a.room
-  have hi : i*t^149955 < t^300000 := by have e := a.room; omega
-  have ns : NoSplitAfter s A (t^149955) (3*t^386040) ((strong big).ρ i) ((strong big).τ i) :=
+  have hi : i*t^153000 < t^300000 := by have e := a.room; omega
+  have ns : NoSplitAfter s A (t^153000) (3*t^387990) ((strong big).ρ i) ((strong big).τ i) :=
     fun v sub keep => a.stable v sub (keep.trans
       (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (stage_price big))))
   obtain ⟨h,E,e₁,e₂,e₃,u,B,L,R,J,K,b⟩ := scalar_block ns (stage_rank big a.rank)
     (scalarStages big dim hi)
-  have size := b.mass (Nat.pow_le_pow_right tp (by decide : 472497 ≤ 472499)) many
-  have cost : t^472497 ≤ finrank ℝ E * t^236249 := by
-    rw [show (472497:ℕ) = 236248+236249 by decide,pow_add]
+  have size := b.mass (Nat.pow_le_pow_right tp (by decide : 470397 ≤ 470399)) many
+  have cost : t^470397 ≤ finrank ℝ E * t^235199 := by
+    rw [show (470397:ℕ) = 235198+235199 by decide,pow_add]
     exact Nat.mul_le_mul_right _ (b.rank_after a.rank)
   have inc := LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective
   have bits := b.mass cost ((Nat.pow_le_pow_right (by decide : 0 < 2)
     (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right _ inc))).trans a.bits)
-  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^472499)).trans_le
+  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^470399)).trans_le
     (size.trans (cost_le_card _ _ _)))
   have d := (LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective).trans dim
-  exact ⟨big,I,E,_,e₁,e₂,e₃,_,i,h,u,B,J,K,hi,b.stage,d,b.rank_after a.rank,size,bits,b.units,b.left,
+  exact ⟨big,I,E,_,e₁,e₂,e₃,_,i,h,u,B,J,K,scale,hi,b.stage,d,b.rank_after a.rank,size,bits,b.units,b.left,
     b.right,b.cells ns (stage_rank big a.rank) ne,cap.pass b.sub b.track⟩
 
-theorem no_ready (big : 600001 ≤ t) (h : ¬ ReadyBlock t) :
-    LimitedExpansion (strong big) (2^(t^236100)) (t^536254) := by
+theorem no_ready (big : 600001 ≤ t) (scale : Sketch.divisorBase ≤ t) (h : ¬ ReadyBlock t) :
+    LimitedExpansion (strong big) (2^(t^235050)) (t^535204) := by
   intro I E f e₁ e₂ e₃ d i s U _ space rank dens mass stop
   have a : Strong big i s U :=
     ⟨large_space big rank (by decide),space,massive big mass (by decide),
       dens.linear_bits big (by decide),stop⟩
   by_contra! no
-  refine h (a.ready (surplus big mass) ?_)
+  refine h (a.ready scale (surplus big mass) ?_)
   intro q len u sub sep
   exact le_of_not_gt fun large => by
     obtain ⟨X,hx,Y,hy,ne,small⟩ := no q len u sub large
@@ -114,9 +114,13 @@ theorem no_ready (big : 600001 ≤ t) (h : ¬ ReadyBlock t) :
 theorem from_ready (h : ∀ᶠ t : ℕ in atTop, ¬ ReadyBlock t) : RotationSaving := by
   apply OneParameter.saving
   obtain ⟨T,H⟩ := eventually_atTop.1 h
-  refine ⟨max T 600001,fun t hi => ?_⟩
-  obtain ⟨ht,big⟩ := max_le_iff.mp hi
-  exact Sketch.packed_by_depth big fun u tu => no_ready (big.trans tu) (H u (ht.trans tu))
+  refine ⟨max T Sketch.divisorBase,fun t hi => ?_⟩
+  obtain ⟨ht,scale⟩ := max_le_iff.mp hi
+  have big := Sketch.divisorBase_start.trans scale
+  apply Sketch.packed_by_depth big
+  intro u tu
+  apply no_ready (big.trans tu) (scale.trans tu)
+  exact H u (ht.trans tu)
 
 universe u
 

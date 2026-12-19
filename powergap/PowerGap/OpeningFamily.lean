@@ -38,11 +38,11 @@ open TensorProduct BGT.Gap.Power.Rotations.Sketch.Spectrum
 theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : NoStart t e D J) (le : startRadius t ≤ δ)
-    (many : 2^(finrank ℝ E*t^236237) < price S R δ) :
+    (many : 2^(finrank ℝ E*t^235187) < price S R δ) :
     ∃ V ∈ relatives S R, RawOpening t J V := by
   by_contra! bad
   apply many.not_ge
-  apply p.thin (j := 236232) big scale s b le (by decide)
+  apply p.thin (j := 235182) big scale s b le (by decide)
   intro T sub thin
   have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^300000 := by
     rw [finrank_tensorProduct]
@@ -50,21 +50,21 @@ theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (lt_of_lt_of_le
     (by decide : 0 < 2) (openingPowers_two big))
-    (show openingPowers t ≤ t^84999 from Nat.pow_le_pow_right (by omega) (by decide))
-    (by decide : 85001 ≤ 151200) (by decide)
-    (show 4 ≤ (e-150540)/2 by have l := scale.lo; omega) (by decide : 3 < 85139)
-    (by decide : 85139 < 85140)
+    (show openingPowers t ≤ t^65099 from Nat.pow_le_pow_right (by omega) (by decide))
+    (by decide : 65101 ≤ 154200) (by decide)
+    (show 4 ≤ (e-153590)/2 by have l := scale.lo; omega) (by decide : 3 < 87100)
+    (by decide : 87100 < 87101)
   have safe : SafeFamily t D J T R := fun x hx y hy => p x (sub hx) y (sub hy)
-  have deg := degree_price big (show openingPowers t ≤ t^84901 from le_rfl) (finrank ℝ E) 151200
-  have decay : (tower t 85139)⁻¹^(finrank ℝ E*t^151200) ≤
-      invPower t (31888+1)^(finrank ℝ E*t^236232) := by
+  have deg := degree_price big (show openingPowers t ≤ t^65001 from le_rfl) (finrank ℝ E) 154200
+  have decay : (tower t 87100)⁻¹^(finrank ℝ E*t^154200) ≤
+      invPower t (32413+1)^(finrank ℝ E*t^235182) := by
     refine le_trans ?_ (resonance_decay big (scale.large big) (by decide) (by decide))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
-  refine w.card (i := 31888) (j := 236232) big s b (arcThreshold_pos big e).le
+  refine w.card (i := 32413) (j := 235182) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) T R safe thin (fun x => point (R x))
     (fun x _ => point_unit _) scale.max size
-    (by decide : 2+(151200+84901+19) ≤ 236232) (by decide) (by decide) (by decide)
+    (by decide : 2+(154200+65001+19) ≤ 235182) (by decide) (by decide) (by decide)
     deg decay ?_
   intro x hx y hy ne
   rw [point,point,frame_pair]

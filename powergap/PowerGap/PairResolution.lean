@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.SafeInserts
+public import PowerGap.ManyRemovals
 public import PowerGap.PairSpace
 public import PowerGap.EnergySpread
 
@@ -31,40 +31,50 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 omit [DecidableEq I] [DecidableEq (Rot E)] in
-theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^85560)
+theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^87470)
     (J K : E →L[ℝ] E) :
-    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 85570 := by
+    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 87480 := by
   rw [Fintype.card_prod,Nat.cast_mul]
   have u : (Fintype.card (UnitIndex J K):ℝ) ≤ 4 := by
     simpa only [UnitIndex,Fintype.card_fin] using
       (show (finrank ℝ (pairSpace J K):ℝ) ≤ 4 by exact_mod_cast pair_dim J K)
-  have q : (Fintype.card I:ℝ) ≤ power t 85560 := Nat.cast_le.mpr ord
-  refine le_trans ?_ (power_gain big (by decide : 85560 < 85570) (by norm_num : (8:ℝ) ≤ 600001))
+  have q : (Fintype.card I:ℝ) ≤ power t 87470 := Nat.cast_le.mpr ord
+  refine le_trans ?_ (power_gain big (by decide : 87470 < 87480) (by norm_num : (8:ℝ) ≤ 600001))
   linarith only [q,mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (Fintype.card I))]
 
-theorem unit_room {n : ℕ} (dim : t^236248 ≤ n) (big : 600001 ≤ t) :
-    power t 85570 ≤ √(n:ℝ) := by
+theorem unit_room {n : ℕ} (dim : t^235198 ≤ n) (big : 600001 ≤ t) :
+    power t 87480 ≤ √(n:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [sq,power_mul]
-  exact (power_mono big (by decide : 85570+85570 ≤ 236248)).trans (Nat.cast_le.mpr dim)
+  exact (power_mono big (by decide : 87480+87480 ≤ 235198)).trans (Nat.cast_le.mpr dim)
 
-theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^85560)
-    (captures : Captures (relatives s U) _root_.id (t^149955)
-      (scalarTrack t i h*tower t 85810) (tower t 85670)⁻¹ Q)
+omit [DecidableEq I] [DecidableEq (Rot E)] in
+theorem unit_wide (big : 600001 ≤ t) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
+    (J K : E →L[ℝ] E) :
+    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t (spreadDegree t (finrank ℝ E)))^2 := by
+  rw [Fintype.card_prod,Nat.cast_mul]
+  have u : (Fintype.card (UnitIndex J K):ℝ) ≤ 4 := by
+    simpa only [UnitIndex,Fintype.card_fin] using
+      (show (finrank ℝ (pairSpace J K):ℝ) ≤ 4 by exact_mod_cast pair_dim J K)
+  have q : (Fintype.card I:ℝ) ≤ power t (powerLength t (finrank ℝ E)+20) := Nat.cast_le.mpr ord
+  rw [spread_degree_sq]
+  refine le_trans ?_ (power_gain big (by omega : powerLength t (finrank ℝ E)+20 < powerLength t (finrank ℝ E)+40) (by norm_num : (8:ℝ) ≤ 600001))
+  linarith only [q,mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (Fintype.card I))]
+
+theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
+    (captures : Captures (relatives s U) _root_.id (t^153000)
+      (scalarTrack t i h*tower t 87700) (tower t 87580)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 85676*ε ≤ scalarTrack t i h*tower t 85810) :
+    (cost : tower t 87586*ε ≤ scalarTrack t i h*tower t 87699) :
     ∃ X : Pieces I D J K,
-      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 85670)⁻¹ ∧
+      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 87580)⁻¹ ∧
       ∀ q, ‖X q‖ ≤ 6 ∧ ∀ V ∈ relatives s U,
-        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 85676*ε) := by
-  have n := unit_count big ord J K
+        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 87586*ε) := by
+  have n := unit_count big (ord.trans (moment_order_le big _)) J K
   have small := n.trans (unit_room a.rank big)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^236248).trans_le a.rank
-  have w : power t 85570 ≤ (power t 42790)^2 := by
-    rw [sq,power_mul]
-    exact power_mono big (by decide)
-  have sp := assembly_protected b c a.units pos small big a.rank (n.trans w)
+  have pos := (by positivity : 0 < t^235198).trans_le a.rank
+  have sp := assembly_wide b c a.units pos small big a.rank (unit_wide big ord J K)
   obtain ⟨H,⟨X,rfl⟩,bound,move,error⟩ := approximation b c a ord
     (inserts_stable b c a.left a.right) (fun _ => inserts_orth b c) sp captures norm fix p cost
   refine ⟨X,error,fun q => ⟨?_,?_⟩⟩

@@ -79,12 +79,12 @@ theorem Tangent.loop_term (h : Tangent Q J K H) (big : 600001 ≤ t)
 
 theorem Tangent.loop_weight (h : Tangent Q J K H) (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
-    (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε) (small : k+1 ≤ t^85560) :
+    (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε) (small : k+1 ≤ momentOrder t (finrank ℝ E)) :
     Weight (h.cayley (stride t)) t (5*k+12) ((k+1:ℝ)*(k+2)*16*ε)
       (fun U => loopSum R B X (Sketch.spun Z U) k) := by
   have d : (↑(range (k+1)).card:ℝ) ≤ tower t 4 := by
     rw [card_range]
-    exact strong_dim big (small.trans (Nat.pow_le_pow_right (by omega) (by decide))) _ (by decide)
+    exact strong_dim big ((small.trans (moment_order_le big _)).trans (Nat.pow_le_pow_right (by omega) (by decide))) _ (by decide)
   have c : (↑(univ : Finset (Fin 4)).card:ℝ) ≤ tower t 4 := by
     simpa using four_cost big
   have p (i : ℕ) (hi : i ∈ range (k+1)) (j : Fin 4) (_ : j ∈ (univ : Finset (Fin 4))) :
@@ -102,10 +102,10 @@ theorem Tangent.loop_average (h : Tangent Q J K H) (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (a : MomentLaw law t Q J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε)
-    (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ t^85560) :
+    (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum R B X (Sketch.spun Z U) k *
       tau (B*S*insertions X (Sketch.spun Z U) H k))| ≤
-        (tower t 85600)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
+        (tower t 87510)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
   h.weighted big dim a x z (mul_small b s) w k
     (h.loop_weight big dim x z b r e l (by omega)) (by omega)
 

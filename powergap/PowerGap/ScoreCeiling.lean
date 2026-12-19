@@ -31,15 +31,15 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 theorem mean_ceiling (p : Ready big i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
-    (ne : a.Nonempty) (ep : 0 < ε) (tiny : 2*ε^2 ≤ invPower t 63760)
+    (ne : a.Nonempty) (ep : 0 < ε) (tiny : 2*ε^2 ≤ invPower t 64810)
     (fine : 2*resolution t (j+1) ≤ intermediate t j) (gap : 4*resolution t (j+1) ≤ ε)
-    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^236246) :
+    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^235196) :
     ε^2/32 < 1-meanScore a := by
   let := Ready.nontrivial p
   by_contra! high
   obtain ⟨f,sf,large,diam⟩ := half_diameter ne ep high
   obtain ⟨s,ss,more,ap⟩ := Ready.letter_packing p ep tiny
-  obtain ⟨x,w⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(finrank ℝ E*t^236246)).trans more)
+  obtain ⟨x,w⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(finrank ℝ E*t^235196)).trans more)
   let T (y : A) := (R x)⁻¹ * R y
   have sep : ∀ y ∈ s, ∀ z ∈ s, y ≠ z → ε < separation (T y) (T z) := by
     intro y hy z hz d

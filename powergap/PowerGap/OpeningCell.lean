@@ -4,6 +4,7 @@ module
 public import PowerGap.OpeningCuts
 public import PowerGap.ThinImages
 public import PowerGap.RotationNets
+public import PowerGap.CommonGuard
 
 /-! Conjugators near one value of the orbit have low entropy at the coarser resolution. -/
 
@@ -27,14 +28,16 @@ set_option exponentiation.threshold 1200000
 
 variable {D a : Finset (Rot E)} [Nontrivial E]
 
-theorem OpeningWord.cell {b₀ : ℕ} (w : OpeningWord t b₀ J W) (big : 600001 ≤ t)
+theorem OpeningWord.cell [DecidableEq (Rot E)] {b₀ : ℕ} (w : OpeningWord t b₀ J W) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (sl : ScalarList J K)
-    (b : NoStart t e D J)
+    (highRank : 245879 ≤ e) (b : NoStart t e D J)
     (safe : ∀ X ∈ a, ∀ Y ∈ a, SafePair t D J (X⁻¹*Y))
     (ap : Apart a r) (hr : startRadius t ≤ r)
-    (U : Rot E) (orb : ∀ X ∈ a, separation (turn W U) (turn W X) ≤ δ)
-    (room : power t (2*b₀) * δ ≤ openingLimit t) :
-    a.card ≤ 2^(finrank ℝ E*t^((254305-2*b₀)+5)) := by
+    (U : Rot E)
+    (guard : Common t D J (univ : Finset a) (fun X : a => U⁻¹*(X:Rot E)))
+    (orb : ∀ X ∈ a, separation (turn W U) (turn W X) ≤ δ)
+    (room : power t (2*b₀) * δ ≤ invPower t (openIndex e+2)) :
+    a.card ≤ 2^(finrank ℝ E*t^((openPrice e b₀-10)+5)) := by
   classical
   let f := fun X : a => U⁻¹*(X:Rot E)
   have p : SafeFamily t D J (univ : Finset a) f := by
@@ -52,9 +55,16 @@ theorem OpeningWord.cell {b₀ : ℕ} (w : OpeningWord t b₀ J W) (big : 600001
     rwa [separation_left]
   apply high.trans
   have r₀ := w.hi
-  apply SafeFamily.thin p (j := 254305-2*b₀) big scale sl b hr (by omega)
+  have ix := openIndex_range e
+  apply Common.thin guard (j := openPrice e b₀-10) big scale sl b hr (by unfold openPrice; omega)
   intro A sub thin
-  obtain ⟨P,rank,cut⟩ := w.cut big scale.max
+  have u : finrank ℝ E ≤ t^(openDim e) := by
+    unfold openDim
+    rcases le_total 300000 (max 250000 (e+1)) with h|h
+    · rw [min_eq_left h]; exact scale.max
+    rw [min_eq_right h]
+    exact scale.upto.trans (Nat.pow_le_pow_right (by omega) (le_max_right _ _))
+  obtain ⟨P,rank,cut⟩ := w.cut (e := e) big u
   have q : SafeFamily t D J A f :=
     fun X hx Y hy => p X (sub hx) Y (sub hy)
   apply SafeFamily.fixed_count w.lo w.hi q big scale sl b thin cut rank

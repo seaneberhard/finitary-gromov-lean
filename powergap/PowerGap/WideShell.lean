@@ -39,27 +39,28 @@ theorem scale_move (big : 600001 ≤ t) (a b : ℕ) :
   rw [invPower,← power_mul,mul_inv,← mul_assoc,mul_inv_cancel₀ (power_pos big _).ne',one_mul]
 
 omit [DecidableEq (Rot E)] in
-theorem wide_shell (big : 600001 ≤ t) (low : invPower t 34240 ≤ ρ)
-    (high : ρ < invPower t 23250) (mix : Mixes law (invPower t 46500)) (q : ℕ) :
-    Feasible law q (t^22200*(4*q+1)) ρ (invPower t 23250) := by
+theorem wide_shell {x h y : ℕ} (big : 600001 ≤ t) (small : 200 ≤ x)
+    (large : x ≤ 40800) (heq : h = (x+x)/3) (yeq : y = h+20)
+    (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
+    (mix : Mixes law (invPower t (y+y))) (q : ℕ) :
+    Feasible law q (t^30000*(4*q+1)) ρ (invPower t y) := by
   have tp : 0 < t := by omega
   have u := pow_le_pow_left₀ (invPower_pos big _).le low 2
   have v := pow_le_pow_left₀ ((invPower_pos big _).le.trans low) high.le 2
   rw [sq (invPower _ _),invPower_mul] at u v
-  refine ⟨invPower t 46500,t^22200,mix,v,by positivity,?_,?_,?_,le_rfl⟩
-  · rw [mul_assoc]
-    change 1000000*(power t 22200*invPower t (22200+24300)) ≤ 1
-    rw [scale_move big]
-    exact (million_shift big (by decide : 0+2 ≤ 24300)).trans (by simp [invPower,power])
-  · rw [mul_assoc,sq (invPower _ _),invPower_mul]
-    change 1000000*(power t 22200*invPower t (22200+70800)) ≤ _
-    rw [scale_move big]
-    exact (million_shift big (by decide : 68480+2 ≤ 70800)).trans u
+  have mv (z : ℕ) (p : h ≤ z) : (↑(t^h:ℕ):ℝ)*invPower t z = invPower t (z-h) := by
+    have a := scale_move big h (z-h)
+    rwa [Nat.add_sub_of_le p] at a
+  refine ⟨invPower t (y+y),t^h,mix,v,by positivity,?_,?_,?_,
+    Nat.mul_le_mul_right _ (Nat.pow_le_pow_right tp (by omega))⟩
+  · rw [mul_assoc,mv _ (by omega)]
+    exact (million_shift big (by omega : 0+2 ≤ y+y-h)).trans (by simp [invPower,power])
+  · rw [mul_assoc,sq (invPower _ _),invPower_mul,mv _ (by omega)]
+    exact (million_shift big (by omega : x+x+2 ≤ (y+y+(y+y))-h)).trans u
   rw [sq (invPower _ _),invPower_mul]
-  have a := mul_le_mul_of_nonneg_left u (power_pos big 22200).le
-  change power t 22200*invPower t (22200+46280) ≤ _ at a
-  rw [scale_move big] at a
-  exact (million_shift big (by decide : 46280+2 ≤ 46500)).trans a
+  have a := mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (t^h))
+  rw [mv _ (by omega)] at a
+  exact (million_shift big (by omega : x+x-h+2 ≤ y+y)).trans a
 
 end Sampling
 

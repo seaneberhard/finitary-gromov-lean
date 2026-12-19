@@ -25,15 +25,19 @@ set_option exponentiation.threshold 1200000
 
 variable {D a : Finset (Rot E)} [Nontrivial E]
 
-theorem SparseAd.gap_cell (w : SparseAd t e W H) (big : 600001 ≤ t)
-    (scale : ArcScale t e (finrank ℝ E)) (sl : ScalarList J K) (top : e ≤ 300000)
-    (b : GapAt t e i D J) (fit : i+2 ≤ 23000) (lo : 20 ≤ i)
-    (rank : 231580+(i+i) ≤ e+1)
+theorem gap_cell_at [DecidableEq (Rot E)] (pos : 0 < L)
+    (cut : ‖adAverage W L*Hᗮ.starProjection‖ ≤ 1/2)
+    (dim : finrank ℝ H ≤ finrank ℝ E*t^191065) (big : 600001 ≤ t)
+    (scale : ArcScale t e (finrank ℝ E)) (sl : ScalarList J K)
+    (b : GapAt t e i D J) (fit : i+2 ≤ 27220) (lo : 20 ≤ i)
+    (rank : 218880+(i+i) ≤ e+1)
     (safe : ∀ X ∈ a, ∀ Y ∈ a, SafePair t D J (X⁻¹*Y))
-    (ap : Apart a r) (hr : (tower t ((531600-2*e)+30))⁻¹ ≤ r)
-    (U : Rot E) (orb : ∀ X ∈ a, separation (turn W U) (turn W X) ≤ δ)
-    (room : power t (powerLength t (finrank ℝ E)) * δ ≤ invPower t (i+2)) :
-    a.card ≤ 2^(finrank ℝ E*t^((231100-(i+i+i))+5)) := by
+    (ap : Apart a r) (hr : (tower t 39)⁻¹ ≤ r)
+    (U : Rot E)
+    (guard : Common t D J (univ : Finset a) (fun X : a => U⁻¹*(X:Rot E)))
+    (orb : ∀ X ∈ a, separation (turn W U) (turn W X) ≤ δ)
+    (room : (L:ℝ) * δ ≤ invPower t (i+2)) :
+    a.card ≤ 2^(finrank ℝ E*t^((218300-(i+i+i))+5)) := by
   classical
   let f := fun X : a => U⁻¹*(X:Rot E)
   have p : SafeFamily t D J (univ : Finset a) f := by
@@ -51,15 +55,28 @@ theorem SparseAd.gap_cell (w : SparseAd t e W H) (big : 600001 ≤ t)
     rwa [separation_left]
   apply high.trans
   have low := scale.lo
-  apply SafeFamily.gap_thin p (j := 231100-(i+i+i)) big scale sl b
-    (by omega : 3 ≤ (531600-2*e)+30) (by omega) hr (by omega)
+  apply Common.thin guard (j := 218300-(i+i+i)) big scale sl b hr (by omega)
   intro A sub thin
   have q : SafeFamily t D J A f :=
     fun X hx Y hy => p X (sub hx) Y (sub hy)
-  apply SafeFamily.projected q big scale sl b thin fit (by omega) (by omega) (by omega) top w
+  apply SafeFamily.projected q big scale sl b thin fit (by omega) (by omega) (by omega) (by omega) cut dim
   intro X _
-  exact (ad_motion (pow_pos (by omega : 0 < t) (powerLength t (finrank ℝ E)))
+  exact (ad_motion pos
     ((turn_relative U X W).le.trans (orb X X.property))).trans room
+
+theorem SparseAd.gap_cell [DecidableEq (Rot E)] (w : SparseAd t e W H) (big : 600001 ≤ t)
+    (scale : ArcScale t e (finrank ℝ E)) (sl : ScalarList J K) (top : e ≤ 300000)
+    (b : GapAt t e i D J) (fit : i+2 ≤ 27220) (lo : 20 ≤ i)
+    (rank : 218880+(i+i) ≤ e+1)
+    (safe : ∀ X ∈ a, ∀ Y ∈ a, SafePair t D J (X⁻¹*Y))
+    (ap : Apart a r) (hr : (tower t 39)⁻¹ ≤ r)
+    (U : Rot E)
+    (guard : Common t D J (univ : Finset a) (fun X : a => U⁻¹*(X:Rot E)))
+    (orb : ∀ X ∈ a, separation (turn W U) (turn W X) ≤ δ)
+    (room : power t (powerLength t (finrank ℝ E)) * δ ≤ invPower t (i+2)) :
+    a.card ≤ 2^(finrank ℝ E*t^((218300-(i+i+i))+5)) := by
+  exact gap_cell_at (pow_pos (by omega : 0 < t) _) w.2.2
+    (orbit_projected_rank big scale top w) big scale sl b fit lo rank safe ap hr U guard orb room
 
 end Sketch
 end BGT.Gap.Power.Rotations

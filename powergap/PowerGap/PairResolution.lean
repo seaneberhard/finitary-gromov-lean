@@ -31,22 +31,22 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 omit [DecidableEq I] [DecidableEq (Rot E)] in
-theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^92000)
+theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^108960)
     (J K : E →L[ℝ] E) :
-    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 92010 := by
+    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 108970 := by
   rw [Fintype.card_prod,Nat.cast_mul]
   have u : (Fintype.card (UnitIndex J K):ℝ) ≤ 4 := by
     simpa only [UnitIndex,Fintype.card_fin] using
       (show (finrank ℝ (pairSpace J K):ℝ) ≤ 4 by exact_mod_cast pair_dim J K)
-  have q : (Fintype.card I:ℝ) ≤ power t 92000 := Nat.cast_le.mpr ord
-  refine le_trans ?_ (power_gain big (by decide : 92000 < 92010) (by norm_num : (8:ℝ) ≤ 600001))
+  have q : (Fintype.card I:ℝ) ≤ power t 108960 := Nat.cast_le.mpr ord
+  refine le_trans ?_ (power_gain big (by decide : 108960 < 108970) (by norm_num : (8:ℝ) ≤ 600001))
   linarith only [q,mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (Fintype.card I))]
 
-theorem unit_room {n : ℕ} (dim : t^231598 ≤ n) (big : 600001 ≤ t) :
-    power t 92010 ≤ √(n:ℝ) := by
+theorem unit_room {n : ℕ} (dim : t^218898 ≤ n) (big : 600001 ≤ t) :
+    power t 108970 ≤ √(n:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [sq,power_mul]
-  exact (power_mono big (by decide : 92010+92010 ≤ 231598)).trans (Nat.cast_le.mpr dim)
+  exact (power_mono big (by decide : 108970+108970 ≤ 218898)).trans (Nat.cast_le.mpr dim)
 
 omit [DecidableEq I] [DecidableEq (Rot E)] in
 theorem unit_wide (big : 600001 ≤ t) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
@@ -62,18 +62,18 @@ theorem unit_wide (big : 600001 ≤ t) (ord : Fintype.card I ≤ momentOrder t (
   linarith only [q,mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (Fintype.card I))]
 
 theorem pair_resolution (a : Ready big i h s U J K) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
-    (captures : Captures (relatives s U) _root_.id (t^160950)
-      (scalarTrack t i h*tower t 92230) (tower t 92110)⁻¹ Q)
+    (captures : Captures (relatives s U) _root_.id (t^190650)
+      (scalarTrack t i h*tower t 109190) (tower t 109070)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 92116*ε ≤ scalarTrack t i h*tower t 92229) :
+    (cost : tower t 109076*ε ≤ scalarTrack t i h*tower t 109189) :
     ∃ X : Pieces I D J K,
-      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 92110)⁻¹ ∧
+      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 109070)⁻¹ ∧
       ∀ q, ‖X q‖ ≤ 6 ∧ ∀ V ∈ relatives s U,
-        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 92116*ε) := by
+        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 109076*ε) := by
   have n := unit_count big (ord.trans (moment_order_le big _)) J K
   have small := n.trans (unit_room a.rank big)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^231598).trans_le a.rank
+  have pos := (by positivity : 0 < t^218898).trans_le a.rank
   have sp := assembly_wide b c a.units pos small big a.rank (unit_wide big ord J K)
   obtain ⟨H,⟨X,rfl⟩,bound,move,error⟩ := approximation b c a ord
     (inserts_stable b c a.left a.right) (fun _ => inserts_orth b c) sp captures norm fix p cost

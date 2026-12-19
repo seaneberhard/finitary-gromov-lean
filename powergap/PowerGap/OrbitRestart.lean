@@ -30,7 +30,7 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 35310) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^231560)
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^218860)
     (hi : invPower t (ℓ+3) ≤ meanScore a) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p
@@ -42,13 +42,13 @@ theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 35310) (p : Ready big i h S R J K) 
   obtain ⟨f,sf,fn,large,diam⟩ := concentrated_rows fit big p.rank p.units ne hi
     (one_mem_pow (Ready.has_one p)) mem (fun _ v => word_central p.left v) bad
   obtain ⟨s,ss,ap,more⟩ := Sampling.coarse_letters p d j
-  have gap : 4*resolution t (j+1) ≤ invPower t 100 :=
+  have gap : 4*fixedFine t ≤ invPower t 100 :=
     ((mul_le_mul_of_nonneg_right
       ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
-      (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
+      (dyadic_pos _ _).le).trans (resolution_cost big (t^32))).trans (invPower_mono big (by decide))
   have cost : s.card*f.card ≤ c.card := by
     refine translate_count (A := id) ap (o.apart.restrict (sf.trans sub))
-      diam (last_room big j) gap ?_
+      diam (last_room big (t^32)) gap ?_
     intro y hy X hx
     apply o.net.covers
     refine pow_subset_pow_right (Ready.has_one p)

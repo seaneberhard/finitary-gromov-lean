@@ -4,6 +4,7 @@ module
 public import PowerGap.TwoStage
 public import PowerGap.AlphabetSpread
 public import PowerGap.AscentPrecision
+public import PowerGap.BlockScale
 
 /-! A packing at inverse hundredth power resolution, with the same leading exponent in the logarithm of its cardinality. -/
 
@@ -31,16 +32,16 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {a b : ℕ} (size : t^b ≤ finrank ℝ E) (fit : 161050+(a+a)<b) :
+    {a b : ℕ} (size : t^b ≤ finrank ℝ E) (fit : 190750+(a+a)<b) :
     Mixes law (invPower t a) := by
   have dim : power t b ≤ dR E := by unfold power dR; exact_mod_cast size
-  have rank : dR Q ≤ power t 161050 := by
-    refine le_trans ?_ (power_mono big (by decide : 160950 ≤ 161050))
+  have rank : dR Q ≤ power t 190750 := by
+    refine le_trans ?_ (power_mono big (by decide : 190650 ≤ 190750))
     unfold power dR; exact_mod_cast d.rank
   apply mixes_of_design p d
   rw [sq,invPower_mul,invPower,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ ((power_pos big _).trans_le dim) (power_pos big _),one_mul]
-  have a : 64*(dR Q+1) ≤ 128*power t 161050 := by linarith only [rank,power_one big 161050]
+  have a : 64*(dR Q+1) ≤ 128*power t 190750 := by linarith only [rank,power_one big 190750]
   refine (mul_le_mul_of_nonneg_right a (power_pos big _).le).trans ?_
   rw [mul_assoc,power_mul]
   exact (power_gain big fit (by norm_num)).trans dim
@@ -48,27 +49,27 @@ theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
 theorem coarse_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^231560) < f.card := by
+      2^(finrank ℝ E*t^218860) < f.card := by
   let := Ready.nontrivial p
-  by_cases high : t^255000 ≤ finrank ℝ E
-  · have u : 2*(invPower t 34240)^2 ≤ invPower t 68410 := by
-      rw [sq,invPower_mul]
-      exact invPower_gain big (by decide) (by norm_num)
-    obtain ⟨s,ss,large,far⟩ := Ready.letter_packing p (invPower_pos big _) u
-    exact block_amplify big finrank_pos (Ready.has_one p) (relatives_inv _ _) Subset.rfl
-      (fun _ => atom_word p d) (all_scales p d high (by decide)) ss far
-      (((Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.mul_le_mul_left (finrank ℝ E)
-        (Nat.pow_le_pow_right (by omega : 0 < t)
-          (by decide : 231560+10 ≤ 231596)))).trans_lt large)) j
-  have u : 2*(invPower t 16000)^2 ≤ invPower t 23410 := by
+  obtain ⟨e,sc⟩ := locate_block big
+    ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
+  let x := (e-218897)/2+200
+  let y := (x+x)/3+20
+  have l := sc.lo
+  have h := sc.hi
+  have low : 200 ≤ x := by unfold x; omega
+  have high : x ≤ 40800 := by unfold x; omega
+  have u : 2*(invPower t x)^2 ≤ invPower t (e+1-218890) := by
     rw [sq,invPower_mul]
-    exact invPower_gain big (by decide) (by norm_num)
-  obtain ⟨s,ss,large,far⟩ := Ready.scaled_packing (u := 23410) (le_of_not_ge high) p (invPower_pos big _) u
-  exact direct_amplify big finrank_pos (Ready.has_one p) (relatives_inv _ _) Subset.rfl
-    (fun _ => atom_word p d) (all_scales p d p.rank (by decide)) ss far
+    exact invPower_gain big (by unfold x; omega) (by norm_num)
+  obtain ⟨s,ss,large,far⟩ := Ready.scaled_packing (u := e+1-218890)
+    (sc.upto.trans (Nat.pow_le_pow_right (by omega) (by omega))) p (invPower_pos big _) u
+  exact block_amplify (y := y) big low high rfl finrank_pos (Ready.has_one p)
+    (relatives_inv _ _) Subset.rfl (fun _ => atom_word p d)
+    (all_scales p d sc.lower (by unfold y x; omega)) ss far
     (((Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.mul_le_mul_left (finrank ℝ E)
       (Nat.pow_le_pow_right (by omega : 0 < t)
-        (by decide : 231560+5 ≤ 231596)))).trans_lt large)) j
+        (by decide : 218860+10 ≤ 218896)))).trans_lt large)) j
 
 end Sampling
 

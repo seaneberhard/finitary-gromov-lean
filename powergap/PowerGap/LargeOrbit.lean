@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.JointOrbit
+public import PowerGap.FixedOrbit
 
 /-! A separated family of words and a net at a longer word length and finer resolution. -/
 
@@ -51,10 +51,10 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^91920
+  step : j < t^108880
   words : b ⊆ D^(3*orbitLength t q j)
-  apart : Apart b (intermediate t j)
-  net : Net (D^(32*orbitLength t q j)) (resolution t (j+1)) c
+  apart : Apart b (fixedS t)
+  net : Net (D^(32*orbitLength t q j)) (fixedFine t) c
   nonempty : 1 ∈ D → b.Nonempty
 
 theorem length_mono (t q : ℕ) {z j : ℕ} (le : z ≤ j) :
@@ -63,22 +63,26 @@ theorem length_mono (t q : ℕ) {z j : ℕ} (le : z ≤ j) :
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
 theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 531604 ≤ 231598+230000+r)
-    (room : z+t^r ≤ t^91920) {W : Rot E}
+    {r z : ℕ} (fee : 518905 ≤ 218897+216900+r)
+    (room : z+t^r ≤ t^108880) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
-      c.card ≤ 2^(2*(finrank ℝ E*t^230000))*b.card ∧
+      c.card ≤ 2^(2*(finrank ℝ E*t^216900))*b.card ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
   obtain ⟨e,scale⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
   obtain ⟨H,u⟩ := seed.cut big scale
-  obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.window p fee z room
+  have ww : r ≤ 108880 := (Nat.pow_le_pow_iff_right (by omega : 1 < t)).mp
+    (le_trans (Nat.le_add_left _ _) room)
+  have el := scale.lo
+  obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.fixed_window p scale
+    (k := 216900) (by omega) (by decide) ww z room
   have r' := length_mono t q zj
   have l := jw.trans_le room
   obtain ⟨b,n⟩ := rot_net (a.image (turn W))
-    (show 0 ≤ intermediate t j from (dyadic_pos _ _).le)
-  have y := d.full_orbit scale p l.le g seed.2 u n
+    (show 0 ≤ fixedS t from (dyadic_pos _ _).le)
+  have y := u.fixed_orbit big scale g.apart n
   have trace (V : Rot E) (hv : V ∈ b) : tau (op W) ≤ tau (op V) := by
     obtain ⟨U,_,rfl⟩ := mem_image.mp (n.subset hv)
     rw [trace_turn]
@@ -90,15 +94,6 @@ theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i 
       (turn_word (relatives_inv _ _) w (g.subset hU))
   rw [two_mul,pow_add,mul_assoc]
   exact hi.trans (Nat.mul_le_mul_left _ y)
-
-theorem Design.large_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K) :
-    ∃ j b c, LargeOrbit (relatives s₀ R) t q j b c := by
-  obtain ⟨W,w,m⟩ := d.biased p
-  have h : W ∈ (relatives s₀ R)^orbitLength t q 0 :=
-    pow_subset_pow_right (Ready.has_one p) (orbit_poly big q 0 _ (by decide)) w
-  obtain ⟨j,_,_,b,c,o,_⟩ := d.in_window p (r := 91920) (z := 0)
-    (by decide) (by omega) h m
-  exact ⟨j,b,c,o⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations

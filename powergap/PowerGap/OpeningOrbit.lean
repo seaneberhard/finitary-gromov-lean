@@ -32,23 +32,23 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 theorem Design.opening_family (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ v, 22970 ≤ v ∧ v ≤ 34215 ∧ ∃ j < t^46400, ∃ b c : Finset (Rot E),
+    ∃ v, openIndex e+2 ≤ v ∧ v ≤ 40565 ∧ 2*v+218900 ≤ e+34 ∧ ∃ j < t^68000, ∃ b c : Finset (Rot E),
       b ⊆ (relatives s₀ R)^(3*orbitLength t q j) ∧
-      Apart b (intermediate t j) ∧ b.Nonempty ∧
-      Net ((relatives s₀ R)^(32*orbitLength t q j)) (resolution t (j+1)) c ∧
-      c.card ≤ 2^(2*(finrank ℝ E*t^(254315-2*v)))*b.card ∧
+      Apart b (fixedS t) ∧ b.Nonempty ∧
+      Net ((relatives s₀ R)^(32*orbitLength t q j)) (fixedFine t) c ∧
+      c.card ≤ 2^(2*(finrank ℝ E*t^(openPrice e v)))*b.card ∧
       invPower t (2*v) ≤ meanScore b := by
   let := Ready.nontrivial p
-  obtain ⟨W,w,v,sharp,start⟩ := Ready.balanced_start p scale none
+  obtain ⟨W,w,v,lo,sharp,start⟩ := Ready.balanced_start p scale none
   obtain ⟨j,l,a,c,g,f,hi⟩ := d.opening_window start.hi sharp p scale none
   obtain ⟨b,n⟩ := rot_net (a.image (turn W))
-    (show 0 ≤ intermediate t j from (dyadic_pos _ _).le)
+    (show 0 ≤ fixedS t from (dyadic_pos _ _).le)
   have y := d.opening_orbit scale p l.le g none start n
   have trace (V : Rot E) (hv : V ∈ b) : tau (op V) = tau (op W) := by
     obtain ⟨U,_,rfl⟩ := mem_image.mp (n.subset hv)
     rw [trace_turn]
   have ne := n.nonempty ((g.nonempty ⟨1,one_mem_pow (Ready.has_one p)⟩).image _)
-  refine ⟨v,start.lo,start.hi,j,l,b,c,?_,n.apart,ne,f,?_,?_⟩
+  refine ⟨v,lo,start.hi,sharp,j,l,b,c,?_,n.apart,ne,f,?_,?_⟩
   · intro V hv
     obtain ⟨U,hU,rfl⟩ := mem_image.mp (n.subset hv)
     have z : W ∈ (relatives s₀ R)^orbitLength t q j :=

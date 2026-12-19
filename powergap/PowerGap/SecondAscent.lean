@@ -30,7 +30,7 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c)
-    (price : c.card ≤ 2^(2*(finrank ℝ E*t^230000))*b.card) {e : ℕ}
+    (price : c.card ≤ 2^(2*(finrank ℝ E*t^216900))*b.card) {e : ℕ}
     (hi : ∀ V ∈ b, invPower t e ≤ tau (op V)) (small : e+e+201 ≤ 1100) : False := by
   let := Ready.nontrivial p
   have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le hi
@@ -38,12 +38,12 @@ theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R 
   have l : invPower t 201 ≤ (invPower t 100)^2/32 := by
     rw [sq,invPower_mul,le_div_iff₀ (by norm_num : (0:ℝ) < 32),mul_comm]
     exact invPower_gain big (by decide) (by norm_num)
-  have g : 4*resolution t (j+1) ≤ invPower t 100 :=
+  have g : 4*fixedFine t ≤ invPower t 100 :=
     ((mul_le_mul_of_nonneg_right
       ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
-      (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
+      (dyadic_pos _ _).le).trans (resolution_cost big (t^32))).trans (invPower_mono big (by decide))
 
-  have a : 40000*invPower t 70000 ≤ invPower t (e+e)*invPower t 201 := by
+  have a : 40000*invPower t 2000 ≤ invPower t (e+e)*invPower t 201 := by
     rw [invPower_mul]
     exact invPower_gain big (by omega) (by norm_num)
   have fee : (e+e+201+42)*800 ≤ 1200*799 :=

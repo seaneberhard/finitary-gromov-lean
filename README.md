@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{57}{193}=2.295336787564\ldots
+\alpha_{\ast}=2+\frac{811}{2189}=2.370488807674\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/231600>2+27/98$ in
+Lean proves $\alpha_{\ast}=1+300000/218900>2+57/193$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,17 +82,24 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The [first trace bound](powergap/PowerGap/OpeningFamily.lean)
-gets stronger as the dimension of the selected block decreases.
-This shortens the [initial interval](powergap/PowerGap/OpeningWindow.lean).
-We also [choose the sample length and moment order together](powergap/PowerGap/SamplingBands.lean)
-using that dimension.
+Two changes drive the gain. In the second
+[tensor sample](powergap/PowerGap/FittedLists.lean) we first project
+one factor away from an exceptional subspace. This improves the
+variance estimate. The [rank bound](powergap/PowerGap/FittedCut.lean)
+then accounts for the discarded directions. When comparing nets of
+products we hold the resolution fixed and [refine only once](powergap/PowerGap/FixedWindow.lean).
+It suffices to record a [square block](powergap/PowerGap/FixedCover.lean)
+on a common subspace. This saves enough to use longer products.
+
+The simple group deduction uses no classification. The last proper
+subgroup of the series is normal in $G$, hence trivial. Since $G$ is
+noncyclic, the short ball must cover all of $G$.
 
 The proof builds on Sean Eberhard and Freddie Manners’ short-series
 method and [Anish Gupta’s GrowthGap library](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/gromov-growth-gap/lean).
 [Proof guide](powergap/README.md) · [Source credits](powergap/NOTES.md#provenance)
 
-## Check this milestone
+## Building and checking
 
 With Git and elan installed, run the following from the repository root.
 

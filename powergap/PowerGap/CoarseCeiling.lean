@@ -32,14 +32,14 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
 theorem coarse_ceiling (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (ep : 0 < ε) (coarse : ε ≤ invPower t 100)
-    (fine : 2*resolution t (j+1) ≤ intermediate t j) (gap : 4*resolution t (j+1) ≤ ε)
-    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^231560) :
+    (fine : 2*fixedFine t ≤ fixedS t) (gap : 4*fixedFine t ≤ ε)
+    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^218860) :
     ε^2/32 < 1-meanScore a := by
   let := Ready.nontrivial p
   by_contra! high
   obtain ⟨f,sf,large,diam⟩ := half_diameter ne ep high
   obtain ⟨s,ss,ap,more⟩ := coarse_letters p d j
-  have far : Apart f (intermediate t j) := o.apart.restrict (sf.trans sub)
+  have far : Apart f (fixedS t) := o.apart.restrict (sf.trans sub)
   have cost : s.card*f.card ≤ c.card := by
     refine translate_count (A := id) (ap.mono coarse) far diam fine gap ?_
     intro y hy X hx

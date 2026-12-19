@@ -33,10 +33,10 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 
 theorem wide_return (a : Ready big i h s U J K) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : StableSpread L (power t (spreadDegree t (finrank ℝ E))) (t^160950))
-    (rank : finrank ℝ P ≤ t^160950) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
+    (spread : StableSpread L (power t (spreadDegree t (finrank ℝ E))) (t^190650))
+    (rank : finrank ℝ P ≤ t^190650) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
-    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ scalarTrack t i h*tower t 92229) :
+    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ scalarTrack t i h*tower t 109189) :
     ‖W‖ ≤ 2/3 := by
   obtain ⟨small,low⟩ := spread.return_flat rank (power_one big _)
     hz norm hw flat

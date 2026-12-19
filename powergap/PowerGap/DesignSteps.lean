@@ -52,7 +52,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Ready.has_one (p : Ready big i h a R J K) : 1 ∈ relatives a R := by
-  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^463199)).trans_le
+  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^437799)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   exact mem_image.mpr ⟨(y,y),mem_product.mpr ⟨hy,hy⟩,inv_mul_cancel _⟩
 
@@ -60,13 +60,14 @@ theorem Ready.nontrivial (p : Ready big i h a R J K) : Nontrivial E :=
   finrank_pos_iff.mp ((pow_pos (by omega : 0 < t) _).trans_le p.rank)
 
 theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
+    {τ : ℕ} (cut : τ ≤ 64010) (ok : t^(190660+τ) ≤ finrank ℝ E)
     (v : V ∈ (relatives a R)^n) :
-    ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^(powerLength t (finrank ℝ E))) (2*(power t 70630)⁻¹) J V ⁅V,U⁆ := by
+    ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) J V ⁅V,U⁆ := by
   let := Ready.nontrivial p
   have j := scalar_skew (scalar_cases p.units).1
   have x : Commute J (op V) := word_central p.left v
   have z := commute_adj x j
-  obtain ⟨U,hu,c,g,f,r⟩ := d.shielded p (norm_op V) (show ‖adjoint (op V)‖ ≤ 1 by
+  obtain ⟨U,hu,c,g,f,r⟩ := d.shielded p cut ok (norm_op V) (show ‖adjoint (op V)‖ ≤ 1 by
     rw [adj_op_inv]; exact norm_op _) x z
   have l : 2 ≤ t^(powerLength t (finrank ℝ E)) := le_trans (by omega : 2 ≤ t)
     (Nat.le_self_pow (by have := powerLength_lo t (finrank ℝ E); omega) _)
@@ -74,10 +75,11 @@ theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h 
   have h := commutator_first p.units c (le_refl 1) g
   exact ⟨U,hu,h,tail.second,tail.tail⟩
 
-theorem Design.can_square (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    CanSquare (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t 70630)⁻¹) := by
+theorem Design.can_square (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
+    {τ : ℕ} (cut : τ ≤ 64010) (ok : t^(190660+τ) ≤ finrank ℝ E) :
+    CanSquare (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) := by
   intro n V v
-  obtain ⟨U,hu,u⟩ := d.commutator p v
+  obtain ⟨U,hu,u⟩ := d.commutator p cut ok v
   exact ⟨_,word_commutator (relatives_inv _ _) v hu,u⟩
 
 end Sketch

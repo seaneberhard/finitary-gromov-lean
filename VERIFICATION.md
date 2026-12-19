@@ -3,7 +3,7 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{57}{193}.
+0<\alpha\le 2+\frac{811}{2189}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -23,11 +23,12 @@ uses a second positive coefficient throughout that same range, chosen in
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 8,036 theorems across 1017 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 8,239 theorems across 1,054 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The audit covers all theorem declarations in the local PowerGap proof
-modules. The only axioms reported by `certified_upto`,
+The [audit](powergap/scripts/Audit.lean) includes 2,354 individual type and
+axiom reports. A separate pass covers all theorem declarations in the
+local PowerGap proof modules. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
 `certified_relative_endpoint` and `endpoint_diameter` are `propext`, `Classical.choice`
 and `Quot.sound`. The Vtlean build includes existing deprecation and
@@ -71,9 +72,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-505c1048b32450a369518e135ff9206d6259d4475363646f6ecaa00d3f4621ad  -
-c8b3d670c9235abad32eff467cd0f7f2207c060c37ccfdcce7546c184466cc5f  paper/growth-gap.pdf
-f3c9ecc2c2730637139bd474bcf3bfdb4932ff38dbc7e4c1415424b579bdfabd  paper/growth-gap.tex
+64616c0fd0a42bc3fb6c15a341abc6147943321ce13edfc8076ae71d35b17161  -
+be703028dccad6e11292369ceadd1390544a0ab29670f8f6e835ddaaf15dc6af  paper/growth-gap.pdf
+af310fd4027e836c0dc5108fa8b08ea651d0342dc0d4492de157cc6f75461f52  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -82,6 +83,8 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-[Commit b4a27c2](https://github.com/seaneberhard/finitary-gromov-lean/commit/b4a27c24eeddfe7e96d318218185820e484de931) also passed the clean combined checks with `--fresh` on 19 December 2026. Its Git tree is `e0e66ccc0384275d0560d58650ec9096db47d0df`. Its exponent and module count apply to that earlier snapshot.
-
-[Earlier verification records](https://github.com/seaneberhard/finitary-gromov-lean/blob/b4a27c24eeddfe7e96d318218185820e484de931/VERIFICATION.md) are in the Git history.
+[Commit 2d4f627](https://github.com/seaneberhard/finitary-gromov-lean/commit/2d4f627b51eac6ae43c4ac91fef061c8e7505891)
+passed the clean combined checks with `--fresh` on 19 December 2026.
+Its Git tree is `7dc814058f5fd5b1a9fd494f3948cc5449920362`.
+See its [verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/2d4f627b51eac6ae43c4ac91fef061c8e7505891/VERIFICATION.md)
+for the preceding exponent and module count.

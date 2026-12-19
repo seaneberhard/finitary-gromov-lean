@@ -30,15 +30,15 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
-theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 35310) (big : 600001 ≤ t) (rank : t^231598 ≤ finrank ℝ E)
+theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 35310) (big : 600001 ≤ t) (rank : t^218898 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L) (bad : ¬ HigherStart t ℓ J L) :
     ∃ X ∈ a, ∃ u ⊆ a, u.Nonempty ∧ a.card ≤ rowLoss (finrank ℝ E)^3*u.card ∧
       (∀ Y ∈ u, meanScore a/2 ≤ ⟪point Y,frame (rotMean a)⟫) ∧
-      (∀ Y ∈ u, PhaseClose J (X⁻¹*Y) (invPower t 35310)) ∧
+      (∀ Y ∈ u, PhaseClose J (X⁻¹*Y) (invPower t (ℓ+4+1087))) ∧
       ∀ Y ∈ u, ∀ Z ∈ u, ‖rotTrace J ((X⁻¹*Z)*(X⁻¹*Z)) -
-        rotTrace J ((X⁻¹*Y)*(X⁻¹*Y))‖ ≤ invPower t 35310 := by
+        rotTrace J ((X⁻¹*Y)*(X⁻¹*Y))‖ ≤ invPower t (ℓ+4+1087) := by
   have low : invPower t (ℓ+4) ≤ meanScore a/8 := by
     rw [le_div_iff₀ (by norm_num : (0:ℝ) < 8),mul_comm]
     exact (invPower_gain big (by omega) (by norm_num)).trans hi
@@ -58,7 +58,7 @@ theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 35310) (big : 600001 ≤ t) (r
       (low.trans (v.trans (le_abs_self _)))
   intro Y hy Z hz
   exact (j Z hz Y hy).trans ((inv_le_inv₀ (tower_pos _ _) (power_pos big _)).mpr
-    (polynomial_le_tower big (by decide) _ (by decide)))
+    (polynomial_le_tower big (by omega) _ (by decide)))
 
 end Sketch
 end BGT.Gap.Power.Rotations

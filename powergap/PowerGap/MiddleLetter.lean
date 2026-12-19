@@ -44,10 +44,10 @@ theorem orbit_round (big : 600001 ≤ t) {D : Finset (Rot E)}
     (one : 1 ∈ D) (sym : D⁻¹ = D) (v : LargeOrbit D t q j b c)
     (u : U ∈ D^(2*q)) (sub : a ⊆ b) :
     ∃ g : Rot E × Rot E → Rot E, (∀ x ∈ a ×ˢ a, g x ∈ c) ∧
-      ∀ x ∈ a ×ˢ a, separation (x.1*U*x.2⁻¹) (g x) ≤ resolution t (j+1) := by
+      ∀ x ∈ a ×ˢ a, separation (x.1*U*x.2⁻¹) (g x) ≤ fixedFine t := by
   have i : q+1 ≤ orbitLength t q j := by simpa using orbit_poly big q j 0 (by decide)
   have w (x : Rot E × Rot E) (e : x ∈ a ×ˢ a) :
-      ∃ V ∈ c, separation (x.1*U*x.2⁻¹) V ≤ resolution t (j+1) := by
+      ∃ V ∈ c, separation (x.1*U*x.2⁻¹) V ≤ fixedFine t := by
     obtain ⟨l,r⟩ := mem_product.mp e
     apply v.net.covers
     refine pow_subset_pow_right one

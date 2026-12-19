@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.ArcCosts
+public import PowerGap.SieveScales
 
 /-! Apply the scalar concentration and the filter with the same dimension parameter. -/
 
@@ -33,18 +33,35 @@ set_option exponentiation.threshold 1200000
 variable {t e d f i L : ℕ} {big : 600001 ≤ t}
 
 structure ArcScale (t e d : ℕ) : Prop where
-  lo : 231597 ≤ e
+  lo : 218897 ≤ e
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   max : d ≤ t^300000
 
-def openingLength (t : ℕ) := t^68600
-def openingPowers (t : ℕ) := t^68601
-def openingTrace (t : ℕ) := invPower t 34215
-def openingLimit (t : ℕ) := invPower t 22970
+def openingLength (t : ℕ) := t^81300
+def openingPowers (t : ℕ) := t^81301
+def openingTrace (t : ℕ) := invPower t 40565
+
+def openDim (e : ℕ) := min 300000 (max 250000 (e+1))
+def openIndex (e : ℕ) := max 13500 ((openDim e + 540 - 218900)/3)
+def openPrice (e v : ℕ) := openIndex e + 218652 - 2*v
+def openGain (e v : ℕ) := 2*v + 5 - openIndex e
+def openStart (e : ℕ) := 2*openIndex e+16
+
+theorem openIndex_range (e : ℕ) : 13500 ≤ openIndex e ∧ openIndex e ≤ 27213 := by
+  unfold openIndex openDim
+  omega
+
+theorem openStart_range (e : ℕ) : openStart e ≤ 54442 ∧
+    (openStart e ≤ 27016 ∨ 190750+2*openStart e+300 < e) := by
+  unfold openStart openIndex openDim
+  omega
+
+def startRadius (t : ℕ) := (tower t 39)⁻¹
+def openingLimit (t : ℕ) := invPower t 13502
 
 abbrev NoStart (t e : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E) :=
-  Early D J (arcThreshold t e) (openingLimit t)
+  Early D J (arcThreshold t e) (invPower t (openIndex e+2))
 
 abbrev SafePair (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E) (V : Rot E) :=
   EarlyOrbit D J (arcLength t) (openingPowers t) V
@@ -55,7 +72,7 @@ abbrev SafeFamily (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
 
 theorem two_openingLength (big : 600001 ≤ t) :
     2*openingLength t ≤ openingPowers t := by
-  rw [openingLength,openingPowers,pow_succ' t 68600]
+  rw [openingLength,openingPowers,pow_succ' t 81300]
   exact Nat.mul_le_mul_right _ (by omega)
 
 theorem openingLength_pos (big : 600001 ≤ t) : 0 < openingLength t :=
@@ -65,40 +82,9 @@ theorem openingPowers_two (big : 600001 ≤ t) : 2 ≤ openingPowers t := by
   have := openingLength_pos big
   exact (show 2 ≤ 2*openingLength t by omega).trans (two_openingLength big)
 
-theorem ArcScale.room (scale : ArcScale t e d) (big : 600001 ≤ t) :
-    1024*t^162150 ≤ d := arcThreshold_space big scale.lo scale.lower
-
-theorem ArcScale.large (scale : ArcScale t e d) (big : 600001 ≤ t) :
-    1024 ≤ d :=
-  (Nat.le_mul_of_pos_right _ (pow_pos (by omega : 0 < t) _)).trans (scale.room big)
-
-variable [Nontrivial E]
-
-omit [Finite I] in
-theorem SafePair.decay (p : SafePair t D J V) (big : 600001 ≤ t)
-    (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
-    (b : NoStart t e D J) (hi : 1/100 < bias J (V^q)) (lo : bias J V ≤ 1/100)
-    (pq : 0 < q) (lim : q ≤ openingPowers t)
-    (tr : openingTrace t ≤ |tau (op V)|)
-    (cap : j ≤ 231600) (ip : i ≤ 300000) :
-    |angleFilter (2*t^162150) q V| ≤ invPower t i^(finrank ℝ E*t^j) := by
-  refine (EarlyOrbit.kill p s b hi lo (arcLength_pos t) pq lim
-    (invPower_pos big _) tr (arcThreshold_pos big e).le (arcThreshold_small big scale.lo)
-    (arcThreshold_gap big scale.lo) (arcThreshold_few big scale.lo scale.upto)
-    (scale.room big) (Nat.mul_div_le _ _) (inv_nonneg.mpr (tower_pos _ _).le)
-    (inv_le_one_of_one_le₀ (tower_one _ _)) (resonance_room big)).trans ?_
-  exact resonance_decay big (scale.large big) cap ip
-
-theorem SafeFamily.thin (p : SafeFamily t D J S R) (big : 600001 ≤ t)
-    (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
-    (b : NoStart t e D J) (le : startRadius t ≤ δ) (room : 185137 ≤ j+4)
-    (cap : ∀ T ⊆ S, ThinFamily T R J → T.card ≤ 2^(finrank ℝ E*t^(j+4))) :
-    price S R δ ≤ 2^(finrank ℝ E*t^(j+5)) := by
-  exact (EarlyFamily.cluster p s b (arcLength_pos t) (lt_of_lt_of_le (by decide : 0 < 2)
-    (openingPowers_two big)) (arcThreshold_pos big e).le (arcThreshold_small big scale.lo)
-    (arcThreshold_few big scale.lo scale.upto) (inv_pos.mpr (tower_pos _ _))
-    (arcRadius_room big) (arcRadius_fit big) ((arcRadius_small big).trans le) cap).trans
-      (arc_total big (finrank_pos (R := ℝ) (M := E)) room)
+theorem ArcScale.large (scale : ArcScale t e d) (big : 600001 ≤ t) : 1024 ≤ d := by
+  have a := scale.lo
+  exact (le_trans (by omega : 1024 ≤ t) (Nat.le_self_pow (by omega : e ≠ 0) _)).trans scale.lower
 
 end Sketch
 end BGT.Gap.Power.Rotations

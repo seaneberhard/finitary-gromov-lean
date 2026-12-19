@@ -41,21 +41,9 @@ theorem invPower_tiny (big : 600001 ≤ t) (lt : 1 ≤ i) :
   rw [invPower,one_div]
   exact (inv_le_inv₀ (power_pos big _) (by norm_num)).mpr (power_big big _ lt)
 
-theorem deficit_grows (big : 600001 ≤ t) (h : invPower t 70620 ≤ 1-x) (b : 1/100 ≤ x)
-    (e : y ≤ x^2 + 2*invPower t 70630) :
-    (1+1/200)*(1-x) ≤ 1-y := by
-  have d := invPower_gain big (by decide : 70620 < 70630) (by norm_num : (400:ℝ) ≤ 600001)
-  have p := (invPower_pos big _).le.trans h
-  linarith only [h,e,d,mul_le_mul_of_nonneg_right b p]
-
-theorem last_bias (big : 600001 ≤ t) (b : 1/100 ≤ x)
-    (e : x^2 - 2*invPower t 70630 ≤ y) : invPower t 1000 ≤ y := by
-  linarith only [pow_le_pow_left₀ (by norm_num) b 2,e,invPower_tiny big (by decide : 1 ≤ 1000),
-    invPower_tiny big (by decide : 1 ≤ 70630)]
-
-theorem keep_bias (big : 600001 ≤ t) (b : invPower t i ≤ x)
-    (j₁ : i+i < j) (j₂ : j ≤ 70630) :
-    invPower t j ≤ x^2 - 2*invPower t 70630 := by
+theorem keep_bias {k : ℕ} (big : 600001 ≤ t) (b : invPower t i ≤ x)
+    (j₁ : i+i < j) (j₂ : j ≤ k) :
+    invPower t j ≤ x^2 - 2*invPower t k := by
   have g := invPower_gain big j₁ (by norm_num : (3:ℝ) ≤ 600001)
   rw [← invPower_mul,← sq] at g
   linarith only [g,invPower_mono big j₂,pow_le_pow_left₀ (invPower_pos big _).le b 2]

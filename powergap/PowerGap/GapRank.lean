@@ -1,7 +1,8 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.GapCount
+public import PowerGap.CheapScreen
+public import PowerGap.CommonBudget
 
 /-! If no restart is available, the ambient block is already large. This improves the subsequent comparison of scales. -/
 
@@ -31,15 +32,18 @@ theorem gap_initial_width (big : 600001 ≤ t) : (tower t 4)⁻¹ ≤ (weak big)
 
 variable [Nontrivial E] [Finite I]
 
-theorem SafeFamily.gap_rank (p : SafeFamily t D J S R) (big : 600001 ≤ t)
+theorem SafeFamily.gap_rank [DecidableEq (Rot E)] (p : SafeFamily t D J S R)
+    (guard : Common t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
-    (b : GapAt t e i D J) (fit : i+2 ≤ 23000)
-    (many : 2^(finrank ℝ E*t^231585) < price S R ((weak big).ρ 0)) :
-    231580+(i+i) ≤ e+1 := by
+    (b : GapAt t e i D J) (fit : i+2 ≤ 27220)
+    (many : 2^(finrank ℝ E*t^218887) < price S R ((weak big).ρ 0)) :
+    218880+(i+i) ≤ e+1 := by
   by_contra! h
   apply many.not_ge
-  refine p.gap_thin (j := 231580) big scale s b (by decide : 3 ≤ 4)
-    (by decide) (gap_initial_width big) (by decide) ?_
+  have lo := scale.lo
+  refine Common.thin guard (j := 218882) big scale s b
+    ((inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 4 ≤ 39))).trans
+      (gap_initial_width big)) (by omega) ?_
   intro T sub thin
   have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^(min (e+1) 300000) := by
     rw [finrank_tensorProduct]
@@ -48,9 +52,8 @@ theorem SafeFamily.gap_rank (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     · rw [h]; exact scale.upto
     rw [h]; exact scale.max
   have g : SafeFamily t D J T R := fun _ x _ y => p _ (sub x) _ (sub y)
-  have lo := scale.lo
-  apply g.gap_count big scale s b thin fit (by decide : 160970 ≤ 162150)
-    (by decide) (by decide) (by decide) size (by omega) (by omega) (by omega)
+  apply g.cheap_count (i := i) big scale s b thin (by omega) (by omega)
+    (by decide) (by decide) size (by omega) (by omega) (by omega)
     (fun x => point (R x)) (fun _ _ => point_unit _)
   intro x _ y _
   rw [point,point,frame_pair]

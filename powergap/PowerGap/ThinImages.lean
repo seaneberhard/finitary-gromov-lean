@@ -1,7 +1,8 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.SquareFilter
+public import PowerGap.OpeningWord
+public import PowerGap.CheapScreen
 public import PowerGap.FixedImages
 
 /-! The square filter bounds a thin family near an almost fixed subspace. -/
@@ -36,32 +37,29 @@ variable [Nontrivial E]
 
 open TensorProduct Submodule
 
-theorem SafeFamily.fixed_count {b₀ : ℕ} (vl : 22970 ≤ b₀) (vh : b₀ ≤ 34215) (p : SafeFamily t D J S R) (big : 600001 ≤ t)
+theorem SafeFamily.fixed_count {b₀ : ℕ} (_vl : 13502 ≤ b₀) (vh : b₀ ≤ 40565) (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : NoStart t e D J) (thin : ThinFamily S R J)
     {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)} {P : Submodule ℝ (E ⊗[ℝ] E)}
-    (cut : ‖Y*Pᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ P ≤ finrank ℝ E*t^(300207-2*b₀))
-    (moved : ∀ i ∈ S, ‖Y (point (R i))-point (R i)‖ ≤ openingLimit t) :
-    S.card ≤ 2^(finrank ℝ E*t^((254305-2*b₀)+4)) := by
+    (cut : ‖Y*Pᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ P ≤ finrank ℝ E*t^(openDim e+241-2*b₀))
+    (moved : ∀ i ∈ S, ‖Y (point (R i))-point (R i)‖ ≤ invPower t (openIndex e+2)) :
+    S.card ≤ 2^(finrank ℝ E*t^((openPrice e b₀-10)+4)) := by
   obtain ⟨Q,r,v,unit,h⟩ := fixed_images (v := fun i => point (R i)) cut
-    (fun _ _ => point_unit _) (openingLimit_tiny big) moved
-  have lim : 2*t^162150 ≤ finrank ℝ E :=
-    (Nat.mul_le_mul_right _ (by decide : 2 ≤ 1024)).trans (scale.room big)
-  have deg := sieve_degree_budget big (i := 1) (m := 166000)
-    (show 2 ≤ t^1 by rw [pow_one]; omega)
-    (show ({2}:Finset ℕ).card ≤ t^1 by rw [pow_one,card_singleton]; omega)
-    (by decide) (finrank ℝ E)
-  refine filter_card (i := 22960) (j := 254305-2*b₀) big finrank_pos scale.max (r.trans rank)
-    (by omega : 2+166000 ≤ 254305-2*b₀) (by omega) (by omega) (by omega) S R v unit
-    (fun _ hq => by simp only [mem_singleton] at hq; omega)
-    (fun _ hq => by simp only [mem_singleton] at hq; omega) lim deg ?_
-  intro x hx y hy ne
+    (fun _ _ => point_unit _) (gap_tiny big (openIndex e)) moved
+  have r₁ := openIndex_range e
+  have r₂ : 250000 ≤ openDim e ∧ openDim e ≤ 300000 := by unfold openDim; omega
+  have r₃ : openDim e+540-218900 ≤ 3*openIndex e+2 := by unfold openIndex; omega
+  generalize hj : openPrice e b₀-10 = j₀
+  unfold openPrice at hj
+  refine p.cheap_count (i := openIndex e) big scale s b thin (by omega)
+    (by omega) (by omega) (by omega)
+    (r.trans (rank.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right
+      (by omega : 0 < t) (le_max_right j₀ (openDim e+241-2*b₀))))))
+    (le_max_left j₀ _) (by omega) (by omega) v unit ?_
+  intro x hx y hy
   have w := h x hx y hy
   rw [point,point,frame_pair] at w
-  rcases lt_or_ge (openingLimit t) |tau (op ((R x)⁻¹*R y))| with hi|lo
-  · exact Or.inr ⟨2,mem_singleton_self _,SafePair.square_filter (p x hx y hy) big scale s b
-      (thin x hx y hy ne) hi (by omega)⟩
-  exact Or.inl (w.trans ((add_le_add lo le_rfl).trans (square_filter_room big)))
+  exact w
 
 end Sketch
 end BGT.Gap.Power.Rotations

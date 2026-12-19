@@ -29,18 +29,19 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 omit [Finite I] in
-theorem block_amplify {l : ℕ} (big : 600001 ≤ t) (dp : 0 < l)
+theorem block_amplify {l x y : ℕ} (big : 600001 ≤ t) (small : 200 ≤ x)
+    (large : x ≤ 40800) (yeq : y = (x+x)/3+20) (dp : 0 < l)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)
-    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t 46500))
-    (sub : s ⊆ S) (sep : Separated R s (invPower t 34240))
+    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t (y+y)))
+    (sub : s ⊆ S) (sep : Separated R s (invPower t x))
     (many : 2^(l*t^(k+10)) < s.card) (j : ℕ) :
     ∃ f ⊆ D^(orbitLength t q j), Apart f (invPower t 100) ∧ 2^(l*t^k) < f.card := by
   let m := coarseBlock t q
   have lm : 2*q+1 ≤ m := block_short big q
   have tp : 0 < t := by omega
-  have u := amplify (invPower_pos big 23250) (invPower_pos big 34240)
-    (scale_span big (by decide) (by omega)) one sym (by omega : 1 ≤ m) diff short
-    (fun _ lo hi => wide_shell big lo hi mix q) sub sep
+  have u := amplify (invPower_pos big y) (invPower_pos big x)
+    (scale_span big (by omega) (by omega)) one sym (by omega : 1 ≤ m) diff short
+    (fun _ lo hi => wide_shell big small large rfl yeq lo hi mix q) sub sep
     ((pack_cost big dp (by omega : k+5+5 ≤ k+10)).trans_lt many)
   obtain ⟨a,sa,fa,ca⟩ := u
   let A := D^(m+m)
@@ -51,42 +52,11 @@ theorem block_amplify {l : ℕ} (big : 600001 ≤ t) (dp : 0 < l)
     rw [show 2*1=1+1 by decide,pow_add,pow_one]
     simpa using mul_mem_mul (show z.2 ∈ A from pow_subset_pow_right one
       (by omega : 2*q ≤ m+m) (short _ hz)) ha
-  have y : Separated id a (invPower t 23250) := fa
-  have w := amplify (invPower_pos big 100) (invPower_pos big 23250)
-    (scale_span big (by decide) (by omega)) ha ia (pow_pos tp 46501 : 1 ≤ t^46501)
-    (relatives_block sym sa) v (fun _ lo hi => regular_shell big le_rfl lo hi mix)
-    Subset.rfl y ((pack_cost big dp (le_refl (k+5))).trans_lt ca)
-  obtain ⟨f,sf,af,cf⟩ := w
-  refine ⟨f,sf.trans ?_,af,cf⟩
-  unfold A
-  rw [← pow_mul]
-  exact pow_subset_pow_right one (block_length big q j)
-
-omit [Finite I] in
-theorem direct_amplify {l : ℕ} (big : 600001 ≤ t) (dp : 0 < l)
-    (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)
-    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t 32000))
-    (sub : s ⊆ S) (sep : Separated R s (invPower t 16000))
-    (many : 2^(l*t^(k+5)) < s.card) (j : ℕ) :
-    ∃ f ⊆ D^(orbitLength t q j), Apart f (invPower t 100) ∧ 2^(l*t^k) < f.card := by
-  let m := coarseBlock t q
-  have lm : 2*q+1 ≤ m := block_short big q
-  have tp : 0 < t := by omega
-  let A := D^(m+m)
-  have ha : 1 ∈ A := one_mem_pow one
-  have ia : A⁻¹ = A := by unfold A; rw [← inv_pow,sym]
-  have v : ∀ u ∈ law.atoms, u.2 ∈ A^(2*1) := by
-    intro z hz
-    rw [show 2*1=1+1 by decide,pow_add,pow_one]
-    simpa using mul_mem_mul (show z.2 ∈ A from pow_subset_pow_right one
-      (by omega : 2*q ≤ m+m) (short _ hz)) ha
-  have rel : relatives S R ⊆ A := by
-    refine diff.trans ?_
-    simpa only [pow_one] using pow_subset_pow_right one (by omega : 1 ≤ m+m)
-  have w := amplify (invPower_pos big 100) (invPower_pos big 16000)
-    (scale_span big (by decide) (by omega)) ha ia (pow_pos tp 46501 : 1 ≤ t^46501)
-    rel v (fun _ lo hi => regular_shell big (by decide : 16000 ≤ 23250) lo hi mix)
-    sub sep ((pack_cost big dp (le_refl (k+5))).trans_lt many)
+  have sep₂ : Separated id a (invPower t y) := fa
+  have w := amplify (invPower_pos big 100) (invPower_pos big y)
+    (scale_span big (by decide) (by omega)) ha ia (pow_pos tp 60001 : 1 ≤ t^60001)
+    (relatives_block sym sa) v (fun _ lo hi => regular_shell big (by omega) lo hi mix)
+    Subset.rfl sep₂ ((pack_cost big dp (le_refl (k+5))).trans_lt ca)
   obtain ⟨f,sf,af,cf⟩ := w
   refine ⟨f,sf.trans ?_,af,cf⟩
   unfold A

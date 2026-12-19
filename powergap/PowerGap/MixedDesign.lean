@@ -42,17 +42,18 @@ theorem word_mixed (sym : D⁻¹ = D) (v : V ∈ D^n) (w : W ∈ D^m) (u : U ∈
 variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
-theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    CanMix (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t 70630)⁻¹) := by
+theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
+    {τ : ℕ} (cut : τ ≤ 64010) (ok : t^(190660+τ) ≤ finrank ℝ E) :
+    CanMix (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) := by
   let := Ready.nontrivial p
   intro n m V W v w b e
   have x : Commute J (op V) := word_central p.left v
   have z : Commute J (op W) := word_central p.left w
-  obtain ⟨U,hu,c,g,f,r⟩ := d.shielded p (norm_op V) (norm_op W) x z
+  obtain ⟨U,hu,c,g,f,r⟩ := d.shielded p cut ok (norm_op V) (norm_op W) x z
   have l : 2 ≤ t^(powerLength t (finrank ℝ E)) := le_trans (by omega : 2 ≤ t)
     (Nat.le_self_pow (by have := powerLength_lo t (finrank ℝ E); omega) _)
   have tail := local_mixed_product p.units c l (sample_error big) f r b e
-  have first : Meets 1 (2*(power t 70630)⁻¹) (mixGrid J V W U) (flipGrid J V W U) := g
+  have first : Meets 1 (2*(power t τ)⁻¹) (mixGrid J V W U) (flipGrid J V W U) := g
   have h := first.first (mix_start p.units b W U).1 (le_refl 1)
   rw [mix_row,traces_first,flip_col p.units c,traces_first,mixGrid,moments_base,pow_one] at h
   exact ⟨_,word_mixed (relatives_inv _ _) v w hu,h,tail.2⟩

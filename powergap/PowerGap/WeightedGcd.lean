@@ -21,6 +21,28 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
+set_option exponentiation.threshold 1200000
+
+theorem weighted_divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
+    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^81300) :
+    r*q.divisors.card ≤ t^235*q := by
+  have big := divisorBase_start.trans base
+  have scale : 2^primeCutoff ≤ t :=
+    (Nat.le_add_left _ 600001).trans (divisorBase_eq.ge.trans base)
+  have c : (2:ℕ)^(3240*primeCutoff) ≤ t^3300 := by
+    rw [mul_comm,pow_mul]
+    exact (Nat.pow_le_pow_left scale 3240).trans (Nat.pow_le_pow_right (by omega) (by decide))
+  apply le_of_pow_le_pow_left₀ (by decide : (360:ℕ) ≠ 0) (Nat.zero_le _)
+  rw [mul_pow,mul_pow]
+  calc
+    _ ≤ (r*q^359)*(2^(3240*primeCutoff)*q) := Nat.mul_le_mul (by
+      rw [pow_succ' r 359]
+      exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left le _)) (divisor_degree hq.ne')
+    _ ≤ (t^81300*q^359)*(t^3300*q) := Nat.mul_le_mul
+      (Nat.mul_le_mul_right _ cap) (Nat.mul_le_mul_right _ c)
+    _ = _ := by rw [mul_mul_mul_comm,← pow_add,← pow_succ,← pow_mul]
+
+
 variable {M q r t : ℕ} {a b : ℝ}
 
 private theorem weighted_step {j s : ℕ}
@@ -48,22 +70,22 @@ private theorem weighted_step {j s : ℕ}
 set_option exponentiation.threshold 1200000
 
 theorem weighted_total {L : ℕ} {W : ℕ → ℝ} {S : ℕ → ℕ} (big : 600001 ≤ t) (scale : divisorBase ≤ t)
-    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^68600)
+    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^81300)
     (hp : 0 ≤ a) (wp : ∀ j ∈ range L, 0 ≤ W j)
     (sp : ∀ j ∈ range L, 0 < S j)
     (order : ∀ j ∈ range L, q ∣ (j+1)*S j ∨ S j = M)
     (gain : ∀ j ∈ range L, (S j:ℝ)*W j ≤ (r:ℝ)*(t*a)) :
-    ∑ j ∈ range L, W j ≤ (L:ℝ)*((t:ℝ)^203*a) := by
+    ∑ j ∈ range L, W j ≤ (L:ℝ)*((t:ℝ)^237*a) := by
   have tp : (2:ℝ) ≤ t := by exact_mod_cast (by omega : 2 ≤ t)
   have tp' : (1:ℝ) ≤ t := one_le_two.trans tp
-  have t1 : (1:ℝ) ≤ (t:ℝ)^201 := one_le_pow₀ tp'
-  have charge : 1+(t:ℝ)^201 ≤ (t:ℝ)^202 := by
-    rw [show (202:ℕ) = 201+1 from rfl,pow_succ _ 201]
+  have t1 : (1:ℝ) ≤ (t:ℝ)^235 := one_le_pow₀ tp'
+  have charge : 1+(t:ℝ)^235 ≤ (t:ℝ)^236 := by
+    rw [show (236:ℕ) = 235+1 from rfl,pow_succ _ 235]
     exact (add_le_add_left t1 _).trans (by rw [← mul_two]; gcongr)
   have gc : ∑ j ∈ range L, (q.gcd (j+1):ℝ) ≤ q.divisors.card*(L:ℝ) := by
     exact_mod_cast gcd_total qp L
-  have pr : (r:ℝ)*q.divisors.card ≤ (t:ℝ)^201*q := by
-    exact_mod_cast divisor_limit scale qp rq cap
+  have pr : (r:ℝ)*q.divisors.card ≤ (t:ℝ)^235*q := by
+    exact_mod_cast weighted_divisor_limit scale qp rq cap
   apply le_of_mul_le_mul_left _ (by exact_mod_cast qp : (0:ℝ) < q)
   rw [mul_sum]
   refine (sum_le_sum fun j h => weighted_step rm (order j h)
@@ -72,10 +94,10 @@ theorem weighted_total {L : ℕ} {W : ℕ → ℝ} {S : ℕ → ℕ} (big : 6000
   calc
     _ ≤ ((L:ℝ)*q+r*(q.divisors.card*(L:ℝ)))*(t*a) := by gcongr
     _ = ((L:ℝ)*q+(r*q.divisors.card:ℝ)*L)*(t*a) := by rw [mul_assoc (r:ℝ)]
-    _ ≤ ((L:ℝ)*q+((t:ℝ)^201*q)*L)*(t*a) := by gcongr
-    _ = (q:ℝ)*L*(1+(t:ℝ)^201)*(t*a) := by ring
-    _ ≤ (q:ℝ)*L*(t:ℝ)^202*(t*a) := by gcongr
-    _ = _ := by rw [show (203:ℕ) = 202+1 from rfl,pow_succ _ 202]; ring
+    _ ≤ ((L:ℝ)*q+((t:ℝ)^235*q)*L)*(t*a) := by gcongr
+    _ = (q:ℝ)*L*(1+(t:ℝ)^235)*(t*a) := by ring
+    _ ≤ (q:ℝ)*L*(t:ℝ)^236*(t*a) := by gcongr
+    _ = _ := by rw [show (237:ℕ) = 236+1 from rfl,pow_succ _ 236]; ring
 
 end Spectrum
 end Sketch

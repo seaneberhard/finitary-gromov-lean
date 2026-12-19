@@ -37,13 +37,13 @@ theorem balancedLength_pos (big : 600001 ≤ t) (v : ℕ) : 0 < balancedLength t
   pow_pos (by omega) _
 
 structure OpeningWord (t v : ℕ) (J : E →L[ℝ] E) (W : Rot E) : Prop where
-  lo : 22970 ≤ v
-  hi : v ≤ 34215
+  lo : 13502 ≤ v
+  hi : v ≤ 40565
   trace : invPower t v ≤ |tau (op W)|
-  powers : ∀ j, 0 < j → j ≤ balancedLength t v → bias J (W^j) ≤ invPower t 22970
-  squares : ∑ j ∈ range (balancedLength t v), tau (op (W^(j+1)))^2 ≤ (t:ℝ)^205
+  powers : ∀ j, 0 < j → j ≤ balancedLength t v → bias J (W^j) ≤ invPower t 13502
+  squares : ∑ j ∈ range (balancedLength t v), tau (op (W^(j+1)))^2 ≤ (t:ℝ)^239
 
-def testedLength (t : ℕ) := (t^68600)^68600 * (t^68600*t^68600)
+def testedLength (t : ℕ) := (t^81300)^81300 * (t^81300*t^81300)
 
 theorem tested_fit (big : 600001 ≤ t) (q j : ℕ) :
     testedLength t ≤ orbitLength t q j := by
@@ -53,7 +53,7 @@ theorem tested_fit (big : 600001 ≤ t) (q j : ℕ) :
 
 variable {D : Finset (Rot E)} {ε : ℝ}
 
-theorem high_difference (s : ScalarList J K) (a : Early D J ε (invPower t 22970))
+theorem high_difference {idx : ℕ} (s : ScalarList J K) (a : Early D J ε (invPower t idx))
     (np : 0 ≤ ε) (tiny : ε ≤ 1/100) (ij : j < n)
     (m : W^n ∈ D) (v : W^j ∈ D)
     (x : 1/100 < bias J (W^n)) (y : 1/100 < bias J (W^j)) :
@@ -65,27 +65,27 @@ theorem high_difference (s : ScalarList J K) (a : Early D J ε (invPower t 22970
   rwa [show W^n*(W^j)⁻¹ = W^(n-j) by
     rw [mul_inv_eq_iff_eq_mul,← pow_add,Nat.sub_add_cancel ij.le]] at h
 
-theorem weighted_word (big : 600001 ≤ t) (scale : divisorBase ≤ t) (s : ScalarList J K)
-    (a : Early D J ε (invPower t 22970)) (np : 0 ≤ ε) (tiny : ε ≤ 1/100)
+theorem weighted_word {idx : ℕ} (ul : 13502 ≤ idx) (big : 600001 ≤ t) (scale : divisorBase ≤ t) (s : ScalarList J K)
+    (a : Early D J ε (invPower t idx)) (np : 0 ≤ ε) (tiny : ε ≤ 1/100)
     (mem : ∀ j ≤ testedLength t, W^j ∈ D)
-    {B : ℕ} (blo : 22970 ≤ B) (bhi : B ≤ 34215)
+    {B : ℕ} (blo : idx ≤ B) (bhi : B ≤ 40565)
     (trace : invPower t B ≤ |tau (op W)|)
-    (clear : ∀ j, 0 < j → j ≤ t^68600 → bias J (W^j) ≤ invPower t 22970) :
-    ∃ k ≤ testedLength t, ∃ v, v ≤ B ∧ OpeningWord t v J (W^k) := by
-  let M := t^68600
+    (clear : ∀ j, 0 < j → j ≤ t^81300 → bias J (W^j) ≤ invPower t 13502) :
+    ∃ k ≤ testedLength t, ∃ v, v ≤ B ∧ idx ≤ v ∧ OpeningWord t v J (W^k) := by
+  let M := t^81300
   let A := fun i : ℕ => 1/100 < bias J (W^i)
   let f := fun i : ℕ => |tau (op (W^i))|
   have mp : 0 < M := pow_pos (by omega) _
   have pos : 0 < M*M := Nat.mul_pos mp mp
-  have word (k i : ℕ) (h : k ≤ M^68600) (u : i ≤ M*M) : W^(k*i) ∈ D :=
+  have word (k i : ℕ) (h : k ≤ M^81300) (u : i ≤ M*M) : W^(k*i) ∈ D :=
     mem _ (Nat.mul_le_mul h u)
-  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^68600) (i : ℕ) (u : i ≤ M*M)
+  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^81300) (i : ℕ) (u : i ≤ M*M)
       (j : ℕ) (l : j < i) (x : A (k*i)) (y : A (k*j)) : A (k*(i-j)) := by
     rw [Nat.mul_sub]
     exact high_difference s a np tiny (Nat.mul_lt_mul_of_pos_left l kp)
       (word k i h u) (word k j h (by omega)) x y
-  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^68600*(M*M)) (x : ¬ A k) (y : ¬ A (k*2)) :
-      f k ≤ ((t:ℝ)^22970)⁻¹ := by
+  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^81300*(M*M)) (x : ¬ A k) (y : ¬ A (k*2)) :
+      f k ≤ ((t:ℝ)^idx)⁻¹ := by
     have b : bias J ((W^k)^2) ≤ 1/100 := by rw [← pow_mul]; exact le_of_not_gt y
     have g := a.low (mem k h) (le_of_not_gt x) b
     rw [← Nat.cast_pow]
@@ -94,14 +94,14 @@ theorem weighted_word (big : 600001 ≤ t) (scale : divisorBase ≤ t) (s : Scal
     simp only [f,pow_one,← Nat.cast_pow]
     exact trace
   have first (j : ℕ) (jp : 0 < j) (le : j ≤ M) : ¬ A j :=
-    not_lt_of_ge ((clear j jp le).trans ((invPower_tiny big (by decide : 1 ≤ 22970)).trans
+    not_lt_of_ge ((clear j jp le).trans ((invPower_tiny big (by decide : 1 ≤ 13502)).trans
       (by norm_num)))
   obtain ⟨k,_,km,v,vl,vh,tr,r,c⟩ := balanced_trace (A := A) (W := f)
-    big scale (by decide : 0 < 22970) blo
-    (Nat.pow_le_pow_right (by omega : 0 < t) (by omega : 2*B+3 ≤ 68600))
+    big scale (by omega : 0 < idx) blo
+    (Nat.pow_le_pow_right (by omega : 0 < t) (by omega : 2*B+3 ≤ 81300))
     (le_refl M) (fun _ => ⟨abs_nonneg _,(tau_bound _).trans (norm_op _)⟩)
     start first order (fun k kp km => low k kp (km.trans (Nat.le_mul_of_pos_right _ pos)))
-  refine ⟨k,km.trans (Nat.le_mul_of_pos_right _ pos),v,vh,vl,vh.trans bhi,?_,?_,?_⟩
+  refine ⟨k,km.trans (Nat.le_mul_of_pos_right _ pos),v,vh,vl,ul.trans vl,vh.trans bhi,?_,?_,?_⟩
   · rwa [invPower,power,Nat.cast_pow]
   · intro j jp le
     change j ≤ t^(2*v) at le
@@ -110,6 +110,7 @@ theorem weighted_word (big : 600001 ≤ t) (scale : divisorBase ≤ t) (s : Scal
     have b := local_clear jp (by omega : j < localOrder A M k)
     have d := local_clear (by omega : 0 < j*2) (by omega : j*2 < localOrder A M k)
     rw [← pow_mul]
+    refine le_trans ?_ (invPower_mono big ul)
     apply a.low (word k j km ((show j ≤ M by omega).trans (Nat.le_mul_of_pos_left _ mp))) (le_of_not_gt b)
     rw [← pow_mul,mul_assoc]
     exact le_of_not_gt d

@@ -34,13 +34,13 @@ theorem power_two (big : 600001 ≤ t) (le : k ≤ 600000) : t^k ≤ 2^(t^2) := 
   rw [← pow_mul,sq]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
-theorem bin_price (big : 600001 ≤ t) (q : Q ≤ t^68699) :
+theorem bin_price (big : 600001 ≤ t) (q : Q ≤ t^81399) :
     binCount Q (width t) ≤ 2^(t^8) := by
   have tp : 0 < t := by omega
-  have a : 256*Q+1 ≤ t^68700 := by
-    have v : 0 < t^68699 := by positivity
-    rw [pow_succ' t 68699]
-    exact (show 256*Q+1 ≤ 257*t^68699 by omega).trans (Nat.mul_le_mul_right _ (by omega))
+  have a : 256*Q+1 ≤ t^81400 := by
+    have v : 0 < t^81399 := by positivity
+    rw [pow_succ' t 81399]
+    exact (show 256*Q+1 ≤ 257*t^81399 by omega).trans (Nat.mul_le_mul_right _ (by omega))
   have b : (256*Q+1)*(256*Q+1) ≤ 2^(t^2) :=
     (Nat.mul_le_mul a a).trans (by rw [← pow_add]; exact power_two big (by decide))
   refine (Nat.pow_le_pow_left b _).trans ?_
@@ -50,7 +50,7 @@ theorem bin_price (big : 600001 ≤ t) (q : Q ≤ t^68699) :
   rw [← pow_add]
   exact Nat.pow_le_pow_right tp (by decide)
 
-theorem bins_fit (big : 600001 ≤ t) (q : Q ≤ t^68699) (dim : d ≤ t^300000)
+theorem bins_fit (big : 600001 ≤ t) (q : Q ≤ t^81399) (dim : d ≤ t^300000)
     (upper : h ≤ 200000) :
     32*(d*t^h)*binCount Q (width t) ≤ 2^(t^12) := by
   have tp : 0 < t := by omega
@@ -63,21 +63,21 @@ theorem bins_fit (big : 600001 ≤ t) (q : Q ≤ t^68699) (dim : d ≤ t^300000)
   exact Nat.pow_le_pow_right (by decide)
     (power_add (by omega) (by decide) (by decide))
 
-theorem tests_fit (big : 600001 ≤ t) (q : Q ≤ t^68699) :
-    Fintype.card (Fin Q × Bool) ≤ t^68700 := by
-  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 68699]
+theorem tests_fit (big : 600001 ≤ t) (q : Q ≤ t^81399) :
+    Fintype.card (Fin Q × Bool) ≤ t^81400 := by
+  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 81399]
   exact Nat.mul_le_mul q (by omega)
 
-theorem test_count (big : 600001 ≤ t) (q : Q ≤ t^68699)
-    (lower : 68701 ≤ h) (d : ℕ) :
+theorem test_count (big : 600001 ≤ t) (q : Q ≤ t^81399)
+    (lower : 81401 ≤ h) (d : ℕ) :
     d*2 * (1+Fintype.card (Fin Q × Bool)) ≤ d*t^h := by
   have e := tests_fit big q
-  have v : 0 < t^68700 := by exact pow_pos (by omega) _
+  have v : 0 < t^81400 := by exact pow_pos (by omega) _
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
   refine le_trans ?_ (Nat.pow_le_pow_right (by omega : 0 < t) lower)
-  rw [pow_succ' t 68700]
-  exact (show _ ≤ 4*t^68700 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^68700)).trans
+  rw [pow_succ' t 81400]
+  exact (show _ ≤ 4*t^81400 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^81400)).trans
     (Nat.mul_le_mul_right _ (by omega))
 
 end Spectrum

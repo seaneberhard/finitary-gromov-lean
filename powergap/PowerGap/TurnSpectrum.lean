@@ -1,6 +1,7 @@
-/- Lean proofs for the group growth gap, 18 December 2026.
+/- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.TurnBands
 public import PowerGap.ProjectionProduct
 
 /-! Truncate the product using the positive operator X*X. Its squared Hilbert–Schmidt norm is at most that of X. -/
@@ -38,12 +39,12 @@ theorem tilt_gram_symm (D : E →L[ℝ] E) :
   rw [adjoint_inner_left,adjoint_inner_right]
 
 theorem turn_spectrum (big : 600001 ≤ t) (h : ‖D‖ ≤ 1)
-    (size : ‖vec D‖^2*(power t 507)^68 ≤ finrank ℝ E) :
-    ∃ Q : Submodule ℝ E, finrank ℝ Q * t^34240 ≤ finrank ℝ E ∧
+    (size : ‖vec D‖^2*(power t 507)^(turns t (finrank ℝ E)) ≤ finrank ℝ E) :
+    ∃ Q : Submodule ℝ E, finrank ℝ Q * t^(turnRank t (finrank ℝ E)) ≤ finrank ℝ E ∧
       ‖D * Qᗮ.starProjection‖ ≤ 1/100000000 := by
-  have y : ‖vec (adjoint D * D)‖^2 * power t (34240+8) ≤ finrank ℝ E := by
+  have y : ‖vec (adjoint D * D)‖^2 * power t ((turnRank t (finrank ℝ E))+8) ≤ finrank ℝ E := by
     rw [slot_power] at size
-    exact (mul_le_mul (tilt_gram D h) (power_mono big (by decide : 34240+8 ≤ 507*68))
+    exact (mul_le_mul (tilt_gram D h) (power_mono big (turns_target t _))
       (power_pos big _).le (sq_nonneg _)).trans size
   obtain ⟨Q,rk,cut⟩ := tilt_discard big (tilt_gram_symm D) y
   refine ⟨Q,rk,le_trans ?_ (turn_fine big (by decide : 2 ≤ 2))⟩

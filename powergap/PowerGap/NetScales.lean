@@ -62,38 +62,28 @@ theorem last_room (big : 600001 ≤ t) (j : ℕ) :
   exact mul_le_mul_of_nonneg_right ((by norm_num : (2:ℝ) ≤ 80000).trans
     (tower_big big _ (by decide))) (dyadic_pos _ _).le
 
-theorem resolution_floor (big : 600001 ≤ t) (a : j ≤ t^91920) :
-    (tower t 91930)⁻¹ ≤ resolution t j := by
-  have p : 1 ≤ t^91920 := Nat.one_le_pow _ _ (by omega)
-  have k : 2*j+1 ≤ t^91921 := by
-    rw [pow_succ' t 91920]
-    exact le_trans (by omega : 2*j+1 ≤ 3*t^91920) (Nat.mul_le_mul_right _ (by omega))
+theorem resolution_floor (big : 600001 ≤ t) (a : j ≤ t^108880) :
+    (tower t 108890)⁻¹ ≤ resolution t j := by
+  have p : 1 ≤ t^108880 := Nat.one_le_pow _ _ (by omega)
+  have k : 2*j+1 ≤ t^108881 := by
+    rw [pow_succ' t 108880]
+    exact le_trans (by omega : 2*j+1 ≤ 3*t^108880) (Nat.mul_le_mul_right _ (by omega))
   exact (inv_le_inv₀ (tower_pos _ _) (pow_pos (tower_pos _ _) _)).mpr
     (tensor_power big k (by decide))
 
-theorem orbit_fit (big : 600001 ≤ t) (a : j ≤ t^91920) :
-    1+resolution t j/8 ≤ 2^(t^91940)*(resolution t j/8) := by
-  have m : 9*tower t 91930 ≤ tower t 91940 := by
-    have b := (by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 91930 (by decide))
+theorem orbit_fit (big : 600001 ≤ t) (a : j ≤ t^108880) :
+    1+resolution t j/8 ≤ 2^(t^108900)*(resolution t j/8) := by
+  have m : 9*tower t 108890 ≤ tower t 108900 := by
+    have b := (by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 108890 (by decide))
     exact (mul_le_mul_of_nonneg_right b (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
-  have w : (9:ℝ) ≤ tower t 91940 * resolution t j := by
+  have w : (9:ℝ) ≤ tower t 108900 * resolution t j := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_left (resolution_floor big a) (tower_pos _ _).le)
     rw [← div_eq_mul_inv,le_div_iff₀ (tower_pos _ _)]
     exact m
   have d : resolution t j ≤ 1 := dyadic_small _ _
   unfold tower at w
   linarith only [d,w]
-
-theorem fiber_loss (big : 600001 ≤ t) {e : ℕ} (a : 231597 ≤ e) (b : e ≤ 300000) {d : ℕ} (base : t^e ≤ d) :
-    d*t^(fineOrder t d)+t^((531600-2*e)+31)*(8*t^(2*e+2-70200)) ≤ d*t^230000 := by
-  have v := (Nat.mul_le_mul_right (8*t^(2*e+2-70200))
-    (Nat.pow_le_pow_right (by omega : 0 < t)
-      (by omega : (531600-2*e)+31 ≤ 300041-e))).trans (scale_power big a b)
-  rw [pow_add t e 229844] at v
-  refine (Nat.add_le_add le_rfl (v.trans (Nat.mul_le_mul_right _ base))).trans ?_
-  rw [← Nat.mul_add]
-  exact Nat.mul_le_mul_left _ (power_add (by omega) (fine_end t d) (by decide))
 
 end Sketch
 end BGT.Gap.Power.Rotations

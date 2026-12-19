@@ -33,7 +33,7 @@ variable {P Q : Submodule ℝ E}
 set_option exponentiation.threshold 1200000
 variable {n t : ℕ}
 
-theorem ad_size (big : 600001 ≤ t) {e : ℕ} (a : 231597 ≤ e) (n : ℕ)
+theorem ad_size (big : 600001 ≤ t) {e : ℕ} (a : 218897 ≤ e) (n : ℕ)
     {d : ℝ} (p : 0 ≤ d) (u : d ≤ power t (e+1)) :
     2*d^2 / power t (powerLength t n) ≤ (↑(8*t^(2*e+2-(powerLength t n)):ℕ):ℝ)*(1/2)^2 := by
   have := powerLength_hi t n
@@ -57,17 +57,6 @@ theorem BiasedWord.cut [Nontrivial E] (big : 600001 ≤ t) {e : ℕ} (d : BlockS
   obtain ⟨P,k,p⟩ := small_singular (k := 8*t^(2*e+2-(powerLength t (finrank ℝ E)))) (by norm_num : (0:ℝ) < 1/2)
     (h.trans (ad_size big d.lo (finrank ℝ E) (dR_nonneg E) dim))
   exact ⟨P,a.1,k,p⟩
-
-variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
-  {law : Law E} {Q : Submodule ℝ E}
-
-variable [DecidableEq (Rot E)] {q i h : ℕ} {big : 600001 ≤ t}
-
-theorem Design.sparse {e : ℕ} (e₀ : BlockScale t (finrank ℝ E) e) (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K) :
-    ∃ W ∈ (relatives a R)^(t^21186001*(q+1)), ∃ P, SparseAd t e W P := by
-  let := Ready.nontrivial p
-  obtain ⟨W,w,b⟩ := d.biased p
-  exact ⟨W,w,b.cut big e₀⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations

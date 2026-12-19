@@ -30,11 +30,11 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem gap_conflict (big : 600001 ≤ t) (lo : 231597 ≤ e)
+theorem gap_conflict (big : 600001 ≤ t) (rank : 218880+(l+l) ≤ e+1)
     (one : 1 ∈ D) (step : j ≤ n) (level : 20 ≤ l)
     (none : GapAt t e l (D^gapSpan t q n) J)
     (good : HigherStart t (l-3) J (D^(6*orbitLength t q j))) : False := by
-  have tight : arcThreshold t e ^ 2 < invPower t 70625 := by
+  have tight : arcThreshold t e ^ 2 < invPower t ((l-3+4+1087)+(l-3+4+1087)) := by
     rw [arcThreshold,sq,invPower_mul]
     exact (lt_mul_of_one_lt_left (invPower_pos big _) (by norm_num : (1:ℝ) < 2)).trans_le
       (invPower_gain big (by omega) (by norm_num))
@@ -43,7 +43,7 @@ theorem gap_conflict (big : 600001 ≤ t) (lo : 231597 ≤ e)
   · rw [← pow_mul] at v
     have m := pow_subset_pow_right one (show 6*orbitLength t q j*2 ≤ gapSpan t q n by omega) v
     exact tight.not_ge
-      ((invPower_mono big (by decide)).trans (d.trans (none.upper V m hi)))
+      (d.trans (none.upper V m hi))
   have m := pow_subset_pow_right one (show 6*orbitLength t q j ≤ gapSpan t q n by omega) v
   have g := (y.trans (Complex.abs_re_le_norm (ctau J (op V)))).trans (none.lower V m u)
   exact ((lt_mul_of_one_lt_left (invPower_pos big (l+2))

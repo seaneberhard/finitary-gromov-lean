@@ -21,56 +21,47 @@ set_option exponentiation.threshold 1200000
 variable {t d : ℕ}
 
 theorem moment_order_le (big : 600001 ≤ t) (d : ℕ) :
-    momentOrder t d ≤ t^92000 :=
+    momentOrder t d ≤ t^108960 :=
   Nat.pow_le_pow_right (by omega) (by have := powerLength_hi t d; omega)
 
 theorem moment_order_base (big : 600001 ≤ t) (d : ℕ) :
-    t^60000 ≤ momentOrder t d :=
+    t^15000 ≤ momentOrder t d :=
   Nat.pow_le_pow_right (by omega) (by have := powerLength_lo t d; omega)
 
 theorem spread_degree_sq (t d : ℕ) :
     (power t (spreadDegree t d))^2 = power t (powerLength t d+40) := by
   rw [sq,power_mul]
   unfold spreadDegree powerLength
-  split_ifs <;> rfl
+  congr 1
+  omega
 
-theorem spread_cost (big : 600001 ≤ t) (rank : t^231598 ≤ d) :
-    4000*power t (powerLength t d+40)*power t 160950 ≤ (d:ℝ) := by
+theorem spread_cost (big : 600001 ≤ t) (rank : t^218898 ≤ d) :
+    4000*power t (powerLength t d+40)*power t 190650 ≤ (d:ℝ) := by
   rw [mul_assoc,power_mul]
-  have go {l e : ℕ} (h : t^e ≤ d) (room : l+40+160950 < e) :
-      4000*power t (l+40+160950) ≤ (d:ℝ) :=
-    (power_gain big room (by norm_num)).trans (Nat.cast_le.mpr h)
-  unfold powerLength
-  split_ifs with u v w
-  · exact go u (by decide)
-  · exact go v (by decide)
-  · exact go w (by decide)
-  · exact go rank (by decide)
+  have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 218898).trans_le rank
+  exact (power_gain big (by unfold powerLength; omega : powerLength t d+40+190650 < Nat.log t d)
+    (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
 
 theorem sample_headroom (t d : ℕ) :
-    powerLength t d+20+sampleGain t d < listOrder t d ∧ 46000 ≤ sampleGain t d := by
+    powerLength t d+20+sampleGain t d < listOrder t d ∧ 900 ≤ sampleGain t d := by
   unfold sampleGain listOrder
   have := powerLength_hi t d
   omega
 
-theorem sample_gain (big : 600001 ≤ t) (rank : t^231598 ≤ d) :
-    (power t 160950)^2 ≤ (d:ℝ)*power t (sampleGain t d-600) := by
-  have go {e g : ℕ} (h : t^e ≤ d) (room : 160950+160950 ≤ e+g) :
-      (power t 160950)^2 ≤ (d:ℝ)*power t g := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr h : power t e ≤ (d:ℝ))
-      (power_pos big _).le)
-    change (power t 160950)^2 ≤ power t e * power t g
-    rw [sq,power_mul,power_mul]
-    exact power_mono big room
-  unfold sampleGain powerLength
-  split_ifs with u v w
-  · exact go u (by decide)
-  · exact go v (by decide)
-  · exact go w (by decide)
-  · exact go rank (by decide)
+theorem sample_gain (big : 600001 ≤ t) (rank : t^218898 ≤ d) :
+    (power t (190650-spreadDegree t d))^2 ≤ (d:ℝ)*power t (sampleGain t d-600) := by
+  have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 218898).trans_le rank
+  have l : power t (Nat.log t d) ≤ (d:ℝ) := Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne')
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right l (power_pos big _).le)
+  rw [sq,power_mul,power_mul]
+  apply power_mono big
+  unfold sampleGain spreadDegree powerLength
+  omega
 
 theorem wide_fee (big : 600001 ≤ t) {j : ℕ} (ord : j ≤ momentOrder t d) :
-    j*t^(listOrder t d) ≤ t^231540 := by
+    j*t^(listOrder t d) ≤ t^218840 := by
   refine (Nat.mul_le_mul_right _ ord).trans ?_
   unfold momentOrder listOrder
   rw [← pow_add]

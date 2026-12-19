@@ -1,4 +1,4 @@
-/- Lean proofs for the group growth gap, 18 December 2026.
+/- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.TurnSpectrum
@@ -56,10 +56,10 @@ theorem turned_square {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
 
 theorem turn_cover {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
     (U : L → Rot E) (big : 600001 ≤ t) (h : ‖D‖ ≤ 1)
-    (size : ‖vec D‖^2*(power t 507)^68 ≤ finrank ℝ E)
+    (size : ‖vec D‖^2*(power t 507)^(turns t (finrank ℝ E)) ≤ finrank ℝ E)
     (test : ∀ x ∈ r, ∀ y ∈ r, ‖(op (U x)-op (U y))-(op (U x)-op (U y))*D‖ ≤
-      (↑(68:ℕ):ℝ)*(3/100000000)) :
-    ∃ k : ℕ, k*t^34240 ≤ finrank ℝ E ∧ price r U ((weak big).ρ 0) ≤ 2^((18+3)*(k*k)) := by
+      (↑((turns t (finrank ℝ E)):ℕ):ℝ)*(3/100000000)) :
+    ∃ k : ℕ, k*t^(turnRank t (finrank ℝ E)) ≤ finrank ℝ E ∧ price r U ((weak big).ρ 0) ≤ 2^((18+3)*(k*k)) := by
   obtain ⟨Q,qk,cut⟩ := turn_spectrum big h size
   refine ⟨_,qk,turned_square r ne U big ?_⟩
   intro x hx y hy
@@ -73,7 +73,8 @@ theorem turn_cover {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
   refine (norm_add_le _ _).trans ((add_le_add ((norm_mul_le _ _).trans
     ((mul_le_of_le_one_right (norm_nonneg _) Qᗮ.starProjection_norm_le).trans (test x hx y hy)))
     ((norm_mul_le _ _).trans (mul_le_mul g cut (norm_nonneg _) (by norm_num)))).trans ?_)
-  norm_num
+  have f : ((turns t (finrank ℝ E):ℕ):ℝ) ≤ 82 := by exact_mod_cast (turns_bound t (finrank ℝ E)).2
+  linarith only [f]
 
 end Sketch
 end BGT.Gap.Power.Rotations

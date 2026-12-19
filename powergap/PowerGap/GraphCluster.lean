@@ -30,7 +30,7 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
 set_option maxHeartbeats 650000 in
-theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 35310) (big : 600001 ≤ t) (rank : t^231598 ≤ finrank ℝ E)
+theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 35310) (big : 600001 ≤ t) (rank : t^218898 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L)
@@ -49,7 +49,7 @@ theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 35310) (big : 600001 ≤ t)
   obtain ⟨Y,y,w,us,m,e,z⟩ := kernel_rows n (rowLoss_pos _) (invPower_pos big (ℓ+4)).le
     point (fun U => blade (A U)) dir (fun _ _ => point_unit _) (fun _ _ => blade_unit _) margin
   have high (Z : Rot E) (hz : Z ∈ w) :
-      1-bias J (Y⁻¹*Z) ≤ invPower t 70620 := by
+      1-bias J (Y⁻¹*Z) ≤ invPower t ((ℓ+4+1087)+(ℓ+4+1087)) := by
     have eq : (A Y)⁻¹*A Z = Y⁻¹*Z := by unfold A; group
     obtain ⟨low,det⟩ := z Z hz
     rw [point,point,frame_pair,← eq] at low
@@ -58,7 +58,8 @@ theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 35310) (big : 600001 ≤ t)
     exact phase_filter (z := 0) (l := ℓ) (by omega) big p one bad (ctr _ (mem _ x _ (sub y)))
       (ctr _ (mem _ x _ (sub (us hz)))) (ph _ y) (ph _ (us hz)) (h _ y _ (us hz))
       m' (low.trans (le_abs_self _)) ((row_detect big finrank_pos).trans_le det)
-  obtain ⟨f,fw,good,bound,gap⟩ := scalar_part big rank p m high
+  obtain ⟨f,fw,good,bound,gap⟩ := scalar_part (X := Y) big rank p m
+    (fun Z hz => (high Z hz).trans (invPower_mono big (by omega)))
   refine ⟨f,fw.trans (us.trans sub),good,?_,gap⟩
   refine (c.trans (Nat.mul_le_mul_left _ (e.trans (Nat.mul_le_mul_left _ bound)))).trans_eq ?_
   rw [← mul_assoc,← mul_assoc,← pow_succ,← pow_succ,rowLoss,← pow_mul,

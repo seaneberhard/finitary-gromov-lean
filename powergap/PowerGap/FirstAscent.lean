@@ -43,32 +43,5 @@ theorem odds_threshold (big : 600001 ≤ t) {x : ℝ} {w ℓ s : ℕ}
   have b := (mul_le_mul_of_nonneg_right r (show 0 ≤ 1-x by linarith only [k])).trans gain
   linarith only [a,b,z,invPower_gain big (by omega : ℓ+2 < ℓ+3) (by norm_num : (2:ℝ) ≤ 600001)]
 
-theorem first_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (o : LargeOrbit (relatives S R) t q j b c)
-    (price : c.card ≤ 2^(2*(finrank ℝ E*t^230000))*b.card) {e ℓ : ℕ} (top : e ≤ 37332)
-    (hi : ∀ V ∈ b, invPower t e ≤ tau (op V))
-    (fit : ℓ+8 < 35310) (gain : e+e ≤ 1100+(ℓ+2)) :
-    HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
-  let := Ready.nontrivial p
-  have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le hi
-  rw [sq,invPower_mul] at y
-  have l : invPower t 201 ≤ (invPower t 100)^2/32 := by
-    rw [sq,invPower_mul,le_div_iff₀ (by norm_num : (0:ℝ) < 32),mul_comm]
-    exact invPower_gain big (by decide) (by norm_num)
-  have g : 4*resolution t (j+1) ≤ invPower t 100 :=
-    ((mul_le_mul_of_nonneg_right
-      ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
-      (dyadic_pos _ _).le).trans (resolution_cost big j)).trans (invPower_mono big (by decide))
-
-  have a : 40000*invPower t 70000 ≤ invPower t (e+e)*invPower t 201 := by
-    rw [invPower_mul]
-    exact invPower_gain big (by omega) (by norm_num)
-  have fee : (1100+42)*800 ≤ 1200*799 := by decide
-  obtain ⟨f,r,n,cost,_,z⟩ := score_path (n := rounds t 1100) p d o y
-    (invPower_gain big (by omega) (by norm_num)) (invPower_pos big 100) le_rfl g price
-    (fun _ x => restart_cost big p.rank x fee) (invPower_pos big _).le l a
-  exact new_start fit p d o r n cost (orbit_budget big p.rank le_rfl fee)
-    (odds_threshold big gain z)
-
 end Sketch
 end BGT.Gap.Power.Rotations

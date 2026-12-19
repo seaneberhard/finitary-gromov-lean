@@ -34,14 +34,14 @@ set_option exponentiation.threshold 1200000
 variable {U : Rot E} {m L : ℕ}
 
 omit [FiniteDimensional ℝ E] in
-theorem screen_budget (big : 600001 ≤ t) (rk : t^231598 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^160950) :
+theorem screen_budget (big : 600001 ≤ t) (rk : t^218898 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^190650) :
     let f := 4*dR Q*(dR E)⁻¹
     0 ≤ f ∧ (↑(t^(powerLength t (finrank ℝ E)):ℕ):ℝ)*f ≤ 1 ∧
       (power t 2)⁻¹ + 96*((↑(t^(powerLength t (finrank ℝ E)):ℕ):ℝ)*f) ≤ (power t 1)⁻¹ := by
   intro f
-  have b : power t 231598 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 160950 := by unfold power dR; exact_mod_cast q
+  have b : power t 218898 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 190650 := by unfold power dR; exact_mod_cast q
   have dp := (power_pos big _).trans_le b
   have rp := dR_nonneg Q
   have u : power t (powerLength t (finrank ℝ E))*f ≤ (power t 2)⁻¹ := by

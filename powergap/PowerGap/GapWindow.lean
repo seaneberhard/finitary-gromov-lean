@@ -31,17 +31,17 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 variable {b₀ r₀ z w : ℕ}
 
 theorem Design.filtered_window (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 518905+27220 ≤ 218879+218400+r)
-    (fit : l+2 ≤ 27220) (lo : 20 ≤ l)
+    {r z : ℕ} (fee : 515405+28420 ≤ 215379+214900+r)
+    (fit : l+2 ≤ 28420) (lo : 20 ≤ l)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q (z+t^r)) J)
-    (room : z+t^r ≤ t^108880) {W : Rot E}
+    (room : z+t^r ≤ t^113840) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge l)))*b.card ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
   have rank := Ready.gap_rank scale p fit none
-  have pay : 518905 ≤ e+gapCharge l+r := by unfold gapCharge; omega
+  have pay : 515405 ≤ e+gapCharge l+r := by unfold gapCharge; omega
   obtain ⟨H,u⟩ := seed.cut big scale
   obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.fixed_window p scale pay
     (by unfold gapCharge; omega) ((Nat.pow_le_pow_iff_right (by omega : 1 < t)).mp

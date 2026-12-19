@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{811}{2189}=2.370488807674\ldots
+\alpha_{\ast}=2+\frac{141}{359}=2.392757660167\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/218900>2+57/193$ in
+Lean proves $\alpha_{\ast}=1+300000/215400>2+811/2189$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,14 +82,14 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-Two changes drive the gain. In the second
-[tensor sample](powergap/PowerGap/FittedLists.lean) we first project
-one factor away from an exceptional subspace. This improves the
-variance estimate. The [rank bound](powergap/PowerGap/FittedCut.lean)
-then accounts for the discarded directions. When comparing nets of
-products we hold the resolution fixed and [refine only once](powergap/PowerGap/FixedWindow.lean).
-It suffices to record a [square block](powergap/PowerGap/FixedCover.lean)
-on a common subspace. This saves enough to use longer products.
+The key step is to control higher tensor powers.
+We [sum the variances](powergap/PowerGap/GramClose.lean) after
+projecting away a common exceptional space. The tensor order can now
+exceed the number of random vectors sampled in each slot.
+[Fourier averaging](powergap/PowerGap/DiscPowers.lean) then extends
+a short trace estimate to a bound on the sum of squares of many more
+traces. A [projected mean](powergap/PowerGap/RayPath.lean) keeps the
+exceptional directions from overwhelming the initial trace.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

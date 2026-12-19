@@ -50,32 +50,22 @@ theorem ad_diagonal (V : Rot E) (i j : ℕ) (p : i < j) :
 
 variable [Nontrivial E]
 
-theorem ad_entry (V : Rot E) (J : E →L[ℝ] E) (k : ℕ) :
-    realTr (op (V^k))^2 ≤ dR E^2*‖traces J V k‖ := by
-  have p : |tau (op (V^k))| ≤ ‖traces J V k‖ := by
-    rw [traces,← map_pow op]
-    exact Complex.abs_re_le_norm (ctau J (op (V^k)))
-  have q : |tau (op (V^k))| ≤ 1 := (tau_bound _).trans (norm_op _)
-  have a : tau (op (V^k))^2 ≤ ‖traces J V k‖ := by
-    rw [← sq_abs,sq]
-    exact (mul_le_of_le_one_left (abs_nonneg _) q).trans p
-  have e (U : Rot E) : realTr (op U) = dR E * tau (op U) := by
-    rw [tau_eq,mul_inv_cancel_left₀ dR_pos.ne']
-  rw [e,mul_pow]
-  exact mul_le_mul_of_nonneg_left a (sq_nonneg _)
+theorem ad_entry (V : Rot E) (k : ℕ) :
+    realTr (op (V^(k+1)))^2 = dR E^2*Disc.coeff V k^2 := by
+  rw [Disc.coeff,tau_eq,← mul_pow,mul_inv_cancel_left₀ dR_pos.ne']
 
-theorem ShortTail.column (h : ShortTail L J V) (n : ℕ) (l : n ≤ L) :
+theorem Disc.Light.column (h : Disc.Light L V) (n : ℕ) (l : n ≤ L) :
     ∑ i ∈ range n, adCorrelation V i n ≤ dR E^2*(1/100) := by
   have t := (sum_le_sum_of_subset_of_nonneg (range_mono l)
-    (fun _ _ _ => norm_nonneg _)).trans (show ∑ k ∈ range L, ‖traces J V (k+1)‖ ≤ _ from h)
+    (fun _ _ _ => sq_nonneg _)).trans (show ∑ k ∈ range L, Disc.coeff V k^2 ≤ _ from h)
   refine le_trans ?_ (mul_le_mul_of_nonneg_left t (sq_nonneg _))
-  rw [mul_sum,← sum_range_reflect (fun k => dR E^2*‖traces J V (k+1)‖) n]
+  rw [mul_sum,← sum_range_reflect (fun k => dR E^2*Disc.coeff V k^2) n]
   apply sum_le_sum
   intro i hi
   rw [ad_diagonal _ _ _ (mem_range.mp hi)]
-  exact ad_entry _ _ _
+  exact (ad_entry _ _).le
 
-theorem ShortTail.pairs (h : ShortTail L J V) (l : n ≤ L) :
+theorem Disc.Light.pairs (h : Disc.Light L V) (l : n ≤ L) :
     ∑ i ∈ range n, ∑ j ∈ range n, adCorrelation V i j ≤ 2*(n:ℝ)*dR E^2 := by
   induction n with
   | zero => simp

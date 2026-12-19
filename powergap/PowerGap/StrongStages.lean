@@ -17,7 +17,7 @@ set_option exponentiation.threshold 1200000
 variable {t i n k j : ℕ}
 
 def tower (t k : ℕ) := (2:ℝ)^(t^k)
-def scalarTrack (t i h : ℕ) := stepError (gap (t^109350) (tower t 109280) i) (tower t 109265) h
+def scalarTrack (t i h : ℕ) := stepError (gap (t^100900) (tower t 114240) i) (tower t 114225) h
 
 theorem tower_one (t k : ℕ) : 1 ≤ tower t k :=
   one_le_pow₀ (by norm_num)
@@ -37,12 +37,12 @@ theorem tower_big (big : 600001 ≤ t) (k : ℕ) (l : 2 ≤ k) : 80000 ≤ tower
   exact (le_mul_of_one_le_right (by norm_num) pos).trans (huge_ratio big k l)
 
 theorem stage_limit (big : 600001 ≤ t) (i : ℕ) :
-    (strong big).δ i*(tower t 109265)^24 ≤ (strong big).τ i := by
-  let z := tower t 109280
-  let B := tower t 109265
+    (strong big).δ i*(tower t 114225)^24 ≤ (strong big).τ i := by
+  let z := tower t 114240
+  let B := tower t 114225
   change gap _ z i*B^24 ≤ cut _ z i
   have zp : 0 < z := tower_pos _ _
-  have b : 3 ≤ B := le_trans (by norm_num) (tower_big big 109265 (by decide))
+  have b : 3 ≤ B := le_trans (by norm_num) (tower_big big 114225 (by decide))
   have fit : 3*B^24 ≤ z := (mul_le_mul_of_nonneg_right b
     (by positivity : 0 ≤ B^24)).trans
       ((pow_succ' B 24).symm.le.trans (tower_raise big (by decide) (by omega)))
@@ -57,26 +57,26 @@ theorem strong_dim (big : 600001 ≤ t) (dim : n ≤ t^300000) (k : ℕ) (l : 2 
     ((le_mul_of_one_le_left (by positivity) (by norm_num)).trans (huge_ratio big k l))
 
 theorem stage_δ (big : 600001 ≤ t) (i : ℕ) : 0 < (strong big).δ i := by
-  change 0 < gap _ (tower t 109280) i
-  have p := tower_pos t 109280
+  change 0 < gap _ (tower t 114240) i
+  have p := tower_pos t 114240
   unfold gap
   positivity
 
-def scalarStages (big : 600001 ≤ t) (dim : n ≤ t^300000) (hi : i*t^190650 < t^300000) :
-    Stages n (t^190650) ((strong big).τ i) :=
+def scalarStages (big : 600001 ≤ t) (dim : n ≤ t^300000) (hi : i*t^199100 < t^300000) :
+    Stages n (t^199100) ((strong big).τ i) :=
   scaleStages (strong big).rp (tower_one t 4) (strong_dim big dim 4 (by decide))
-    (le_trans (by norm_num) (tower_big big 109265 (by decide)))
+    (le_trans (by norm_num) (tower_big big 114225 (by decide)))
     (tower_raise big (by decide) (by omega)) (stage_δ big i).le (stage_limit big i)
     ((strong big).range _ hi).2.le
 
-theorem stage_rank (big : 600001 ≤ t) (dim : t^218899 ≤ n) : 3*t^190650 ≤ n := by
+theorem stage_rank (big : 600001 ≤ t) (dim : t^215399 ≤ n) : 3*t^199100 ≤ n := by
   have p : 0 < t := by omega
   exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans
-    ((pow_succ' t 190650).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans dim))
+    ((pow_succ' t 199100).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans dim))
 
-theorem stage_price (big : 600001 ≤ t) : 3*t^409340 ≤ t^409370 := by
+theorem stage_price (big : 600001 ≤ t) : 3*t^414290 ≤ t^414320 := by
   have p : 0 < t := by omega
   exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans
-    ((pow_succ' t 409340).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
+    ((pow_succ' t 414290).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
 
 end BGT.Gap.Power.Rotations

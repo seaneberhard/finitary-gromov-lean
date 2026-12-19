@@ -47,13 +47,13 @@ theorem branch_motion {V : Rot E} (v : ∀ x ∈ Q, V x = x) {δ a u : ℝ}
 
 variable {V : Rot E} {q : ℕ}
 
-theorem branch_estimate (a : Ready big i h s U J K)
-    (captures : Captures (relatives s U) _root_.id (t^190650)
-      (scalarTrack t i h*tower t 109190) (tower t 109070)⁻¹ Q)
+theorem branch_estimate (a : Ready big i h s U J K) (prep : Prepared b a)
+    (captures : Captures (relatives s U) _root_.id (t^199100)
+      (scalarTrack t i h*tower t 114150) (tower t 114030)⁻¹ Q)
     (v : Admissible Q J K V) (ord : Fintype.card I ≤ q) (size : q ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) (n : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε)
     (p : 0 ≤ ε) (r : ℕ)
-    (cost : (tower t 5)^r*ε ≤ scalarTrack t i h*tower t 109189) :
+    (cost : (tower t 5)^r*ε ≤ scalarTrack t i h*tower t 114149) :
     ‖firstOp Qᗮ.starProjection (T-rotateFirst b c V T)‖ ≤
       slotCost (Fintype.card (I × UnitIndex J K))*pathLoss t q r := by
   induction r generalizing T ε with
@@ -67,7 +67,7 @@ theorem branch_estimate (a : Ready big i h s U J K)
     have y := cost
     rw [pow_succ,mul_assoc] at y
     have le := le_mul_of_one_le_left ep (one_le_pow₀ (tower_one t 5) (n := r))
-    obtain ⟨X,W,e,m,f,z⟩ := pair_branch b c a (ord.trans size) captures n fix p (le.trans y)
+    obtain ⟨X,W,e,m,f,z⟩ := pair_branch b c a prep (ord.trans size) captures n fix p (le.trans y)
     have wn : ‖(3/2:ℝ) • W‖ ≤ 1 := by
       rw [norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 3/2)]
       linarith only [m]

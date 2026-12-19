@@ -32,9 +32,9 @@ variable {t i h e j : ℕ} {big : 600001 ≤ t} {law : Law E}
 
 theorem Design.pulse_cap (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^108880) :
-    SmallPacking ((relatives S R)^(3*(16^(t^83100+1)*(2*orbitLength t q j))))
-      (digitRank t e) (digitBase t e) (tower t 109140)⁻¹ := by
+    (step : j ≤ t^113840) :
+    SmallPacking ((relatives S R)^(3*(16^(t^86600+1)*(2*orbitLength t q j))))
+      (digitRank t e) (digitBase t e) (tower t 114100)⁻¹ := by
   intro F u f
   rw [← pow_mul] at u
   refine lt_of_le_of_lt (p.cap _ (pulse_limit big scale.lo scale.hi d.length step) F u ?_)
@@ -53,7 +53,7 @@ theorem Design.pulse_data (scale : BlockScale t (finrank ℝ E) e)
 
 theorem Design.pulse_pairs (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^108880)
+    (step : j ≤ t^113840)
     (u : U ∈ (relatives S R)^orbitLength t q j)
     (v : V ∈ (relatives S R)^orbitLength t q j)
     (low : fixedFine t < separation U V) (near : separation U V ≤ 2*fixedR t) :

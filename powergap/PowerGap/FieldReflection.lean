@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.FieldOrthogonal
+public import PowerGap.AdResidual
 
 /-! Reflections negating field lines are admissible. Reflecting in the line of a difference exchanges two orthogonal unit vectors. -/
 

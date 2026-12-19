@@ -30,7 +30,7 @@ variable {D a : Finset (Rot E)} [Nontrivial E]
 
 theorem OpeningWord.cell [DecidableEq (Rot E)] {b₀ : ℕ} (w : OpeningWord t b₀ J W) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (sl : ScalarList J K)
-    (highRank : 245879 ≤ e) (b : NoStart t e D J)
+    (sharp : 2*b₀+215400 ≤ e+34) (b : NoStart t e D J)
     (safe : ∀ X ∈ a, ∀ Y ∈ a, SafePair t D J (X⁻¹*Y))
     (ap : Apart a r) (hr : startRadius t ≤ r)
     (U : Rot E)
@@ -60,7 +60,7 @@ theorem OpeningWord.cell [DecidableEq (Rot E)] {b₀ : ℕ} (w : OpeningWord t b
   intro A sub thin
   have u : finrank ℝ E ≤ t^(openDim e) := by
     unfold openDim
-    rcases le_total 300000 (max 250000 (e+1)) with h|h
+    rcases le_total 300000 (max 230000 (e+1)) with h|h
     · rw [min_eq_left h]; exact scale.max
     rw [min_eq_right h]
     exact scale.upto.trans (Nat.pow_le_pow_right (by omega) (le_max_right _ _))

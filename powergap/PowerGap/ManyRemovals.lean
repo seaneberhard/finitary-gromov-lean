@@ -35,15 +35,16 @@ theorem first_scalar (M : E →L[ℝ] E) (a : ℝ) (T : E ⊗[ℝ] F) :
   ext x
   simp only [first_apply,map_smul,smul_apply]
 
-theorem repeat_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
+theorem repeat_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : StableSpread L (power t (spreadDegree t (finrank ℝ E))) (t^190650))
-    (captures : Captures (relatives s U) _root_.id (t^190650)
-      (scalarTrack t i h*tower t 109190) (tower t 109070)⁻¹ Q)
+    (spread : TwiceSpread L (power t (spreadDegree t (finrank ℝ E)))
+      (power t (halfDegree t (finrank ℝ E))) (t^199100))
+    (captures : Captures (relatives s U) _root_.id (t^199100)
+      (scalarTrack t i h*tower t 114150) (tower t 114030)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (q : ℕ) (cost : (tower t 5)^q*ε ≤ scalarTrack t i h*tower t 109189) :
+    (q : ℕ) (cost : (tower t 5)^q*ε ≤ scalarTrack t i h*tower t 114149) :
     ∃ H ∈ L, ‖H‖ ≤ 3 ∧ InPlace b c s U H ((tower t 5)^q*ε) ∧
-      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 3*(tower t 109070)⁻¹ + (2/3)^q := by
+      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 3*(tower t 114030)⁻¹ + (2/3)^q := by
   induction q generalizing T ε with
   | zero =>
     refine ⟨0,L.zero_mem,by simp,fun V _ => by simpa using p,?_⟩
@@ -56,10 +57,10 @@ theorem repeat_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ mom
     have bp : 1 ≤ B := tower_one _ _
     have pos : 0 < B := tower_pos _ _
     rw [pow_succ,mul_assoc] at cost
-    have dp := inv_nonneg.mpr (tower_pos t 109070).le
+    have dp := inv_nonneg.mpr (tower_pos t 114030).le
     have ep := mul_nonneg pos.le p
     have le : B*ε ≤ B^q*(B*ε) := le_mul_of_one_le_left ep (one_le_pow₀ bp)
-    obtain ⟨H,W,h,n,f,k,w,y⟩ := one_removal b c a ord stable kill spread captures
+    obtain ⟨H,W,h,n,f,k,w,y⟩ := one_removal b c a prep ord stable kill spread captures
       norm fix p (le.trans cost)
     have wn : ‖(3/2:ℝ) • W‖ ≤ 1 := by
       rw [norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 3/2)]
@@ -90,29 +91,30 @@ theorem repeat_removal (a : Ready big i h s U J K) (ord : Fintype.card I ≤ mom
       linarith only [z,y,dp,pow_nonneg (by norm_num : (0:ℝ) ≤ 2/3) q]
 
 theorem removal_total (big : 600001 ≤ t) :
-    (tower t 5)^(2*t^109070) ≤ tower t 109076 := by
+    (tower t 5)^(2*t^114030) ≤ tower t 114036 := by
   have pos : 1 ≤ t := by omega
   unfold tower
   rw [← pow_mul,mul_left_comm,← pow_add]
   exact pow_le_pow_right₀ (by norm_num) ((Nat.mul_le_mul_right _ (by omega : 2 ≤ t)).trans
-    (pow_succ' t (5+109070)).symm.le)
+    (pow_succ' t (5+114030)).symm.le)
 
-theorem removal_rem (t : ℕ) : (2/3:ℝ)^(2*t^109070) ≤ (tower t 109070)⁻¹ := by
+theorem removal_rem (t : ℕ) : (2/3:ℝ)^(2*t^114030) ≤ (tower t 114030)⁻¹ := by
   unfold tower
   rw [pow_mul,← inv_pow]
   exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
 
-theorem approximation (a : Ready big i h s U J K) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
+theorem approximation (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : StableSpread L (power t (spreadDegree t (finrank ℝ E))) (t^190650))
-    (captures : Captures (relatives s U) _root_.id (t^190650)
-      (scalarTrack t i h*tower t 109190) (tower t 109070)⁻¹ Q)
+    (spread : TwiceSpread L (power t (spreadDegree t (finrank ℝ E)))
+      (power t (halfDegree t (finrank ℝ E))) (t^199100))
+    (captures : Captures (relatives s U) _root_.id (t^199100)
+      (scalarTrack t i h*tower t 114150) (tower t 114030)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 109076 * ε ≤ scalarTrack t i h*tower t 109189) :
-    ∃ H ∈ L, ‖H‖ ≤ 3 ∧ InPlace b c s U H (tower t 109076*ε) ∧
-      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 4*(tower t 109070)⁻¹ := by
+    (cost : tower t 114036 * ε ≤ scalarTrack t i h*tower t 114149) :
+    ∃ H ∈ L, ‖H‖ ≤ 3 ∧ InPlace b c s U H (tower t 114036*ε) ∧
+      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 4*(tower t 114030)⁻¹ := by
   have f := mul_le_mul_of_nonneg_right (removal_total big) p
-  obtain ⟨H,m,n,u,w⟩ := repeat_removal b c a ord stable kill spread captures norm fix p _ (f.trans cost)
+  obtain ⟨H,m,n,u,w⟩ := repeat_removal b c a prep ord stable kill spread captures norm fix p _ (f.trans cost)
   exact ⟨H,m,n,fun V hV => (u V hV).trans f,by linarith only [w,removal_rem t]⟩
 
 end Sketch

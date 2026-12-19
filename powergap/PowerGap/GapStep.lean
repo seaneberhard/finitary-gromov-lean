@@ -31,18 +31,18 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (lo : 400 < b₀) (hi : b₀ ≤ 54442) (band : b₀ ≤ 27016 ∨ 190750+2*b₀+300 < e)
-    (fit : (gapIndex b₀-3)+8 < 35310) (long : 108592 ≤ w)
-    (fee : 518905+27220 ≤ 218879+218400+w) (room : z+t^w ≤ t^108880)
+    (lo : 400 < b₀) (hi : b₀ ≤ 56842) (band : 199110+b₀ ≤ e)
+    (fit : (gapIndex b₀-3)+8 < 35310) (long : 113552 ≤ w)
+    (fee : 515405+28420 ≤ 215379+214900+w) (room : z+t^w ≤ t^113840)
     (m : W ∈ (relatives s₀ R)^orbitLength t q z)
     (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) (pos : invPower t b₀ ≤ tau (op W)) :
     ∃ V ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
-      invPower t (b₀-1) ≤ tau (op V) ∧ ShortTail (t^(powerLength t (finrank ℝ E))) J V := by
+      invPower t (b₀-1) ≤ tau (op V) ∧ Disc.Light (t^(powerLength t (finrank ℝ E))) V := by
   apply d.gap_word scale p lo hi band long
   intro gap
   have a := gap_index_fits lo hi
   obtain ⟨j,_,step,f,c,o,price,tr⟩ := d.filtered_window scale p fee a.2.1 a.1 gap room m seed
-  exact d.gap_ascent scale p o step.le lo hi band fit gap price (fun V v => pos.trans (tr V v))
+  exact d.ray_gap_ascent scale p o step.le lo hi fit gap price (fun V v => pos.trans (tr V v))
 
 end Sketch
 end BGT.Gap.Power.Rotations

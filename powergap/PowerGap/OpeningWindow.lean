@@ -42,7 +42,7 @@ theorem Ready.opening_word (p : Ready big i h s₀ R J K)
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
   apply SafeFamily.opening (Ready.safe_relatives p q) big arc p.units
-    (Ready.common_family p (L := 2*orbitLength t q (t^68000)) le_rfl
+    (Ready.common_family p (L := 2*orbitLength t q (t^82000)) le_rfl
       (by unfold orbitLength; positivity)) none (opening_width big)
     (Ready.gap_initial scale p none)
   refine lt_of_lt_of_le ?_ p.bits
@@ -52,35 +52,35 @@ theorem Ready.opening_word (p : Ready big i h s₀ R J K)
 theorem Ready.balanced_start (p : Ready big i h s₀ R J K)
     (scale : BlockScale t (finrank ℝ E) e)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q 0, ∃ v, openIndex e+2 ≤ v ∧ 2*v+218900 ≤ e+34 ∧ OpeningWord t v J W := by
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q 0, ∃ v, openIndex e+2 ≤ v ∧ 2*v+215400 ≤ e+34 ∧ OpeningWord t v J W := by
   let := Ready.nontrivial p
   have high := Ready.gap_initial scale p none
   obtain ⟨U,hu,sharp,u⟩ := Ready.opening_word p scale none
-  have room := opening_wide big q (by omega : 0 ≤ t^68000)
+  have room := opening_wide big q (by omega : 0 ≤ t^82000)
   have mem (j : ℕ) (l : j ≤ testedLength t) : U^j ∈ (relatives s₀ R)^openingSpan t q := by
     have b := l.trans (tested_fit big q 0)
     exact pow_subset_pow_right (Ready.has_one p) (by omega) (pow_mem_pow hu)
   have idx := openIndex_range e
-  obtain ⟨k,km,v,cap,lo,g⟩ := weighted_word (by omega : 13502 ≤ openIndex e+2)
+  obtain ⟨k,km,v,cap,lo,g⟩ := weighted_word (by omega : 7002 ≤ openIndex e+2)
     big p.scale p.units none (arcThreshold_pos big e).le
     (arcThreshold_small big (le_trans (by decide) scale.lo)) mem
     (by unfold openingAngle openIndex openDim; omega : openIndex e+2 ≤ openingAngle e+2) (by unfold openingAngle; omega) sharp u.2
   exact ⟨U^k,pow_subset_pow_right (Ready.has_one p) (km.trans (tested_fit big q 0))
     (pow_mem_pow hu),v,lo,(by unfold openingAngle at cap; omega),g⟩
 
-theorem Design.opening_window {v : ℕ} (_vh : v ≤ 40565) (tight : 2*v+218900 ≤ e+34)
+theorem Design.opening_window {v : ℕ} (_vh : v ≤ 42315) (tight : 2*v+215400 ≤ e+34)
      (p : Ready big i h s₀ R J K)
     (d : Design law Q q t i h s₀ R J K)
     (scale : BlockScale t (finrank ℝ E) e)
     (_none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ j < t^68000, ∃ a c : Finset (Rot E),
+    ∃ j < t^82000, ∃ a c : Finset (Rot E),
       Net ((relatives s₀ R)^orbitLength t q j) (fixedR t) a ∧
       Net ((relatives s₀ R)^(32*orbitLength t q j)) (fixedFine t) c ∧
       c.card ≤ 2^(finrank ℝ E*t^(openPrice e v))*a.card := by
   obtain ⟨j,_,step,a,c,g,f,y⟩ := d.fixed_window p scale
-    (by have := openIndex_range e; unfold openPrice; omega : 518905 ≤ e+(openPrice e v)+68000)
+    (by have := openIndex_range e; unfold openPrice; omega : 515405 ≤ e+(openPrice e v)+82000)
     (by have := openIndex_range e; unfold openPrice; omega) (by decide) 0
-    (by simpa using Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 68000 ≤ 108880))
+    (by simpa using Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 82000 ≤ 113840))
   exact ⟨j,by simpa using step,a,c,g,f,y⟩
 
 end Sketch

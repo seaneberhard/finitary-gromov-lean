@@ -30,9 +30,9 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-def gapCharge (i : ℕ) := 218400-(i+i+i)
+def gapCharge (i : ℕ) := 214900-(i+i+i)
 
-theorem gap_motion (big : 600001 ≤ t) (j d : ℕ) (fit : l+2 ≤ 27220) :
+theorem gap_motion (big : 600001 ≤ t) (j d : ℕ) (fit : l+2 ≤ 28420) :
     power t (powerLength t d)*intermediate t j ≤ invPower t (l+2) := by
   have := powerLength_hi t d
   have a := (inter_step t j).le.trans (dyadic_small _ _)
@@ -42,9 +42,9 @@ theorem gap_motion (big : 600001 ≤ t) (j d : ℕ) (fit : l+2 ≤ 27220) :
     (dyadic_pos _ _).le).trans a
 
 theorem Ready.gap_rank (scale : BlockScale t (finrank ℝ E) e)
-    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 27220)
+    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 28420)
     (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J) :
-    218880+(l+l) ≤ e+1 := by
+    215380+(l+l) ≤ e+1 := by
   let := Ready.nontrivial p
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩

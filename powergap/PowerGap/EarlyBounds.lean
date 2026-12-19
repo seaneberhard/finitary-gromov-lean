@@ -33,32 +33,32 @@ set_option exponentiation.threshold 1200000
 variable {t e d f i L : ℕ} {big : 600001 ≤ t}
 
 structure ArcScale (t e d : ℕ) : Prop where
-  lo : 218897 ≤ e
+  lo : 215397 ≤ e
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   max : d ≤ t^300000
 
-def openingLength (t : ℕ) := t^81300
-def openingPowers (t : ℕ) := t^81301
-def openingTrace (t : ℕ) := invPower t 40565
+def openingLength (t : ℕ) := t^84900
+def openingPowers (t : ℕ) := t^84901
+def openingTrace (t : ℕ) := invPower t 42315
 
-def openDim (e : ℕ) := min 300000 (max 250000 (e+1))
-def openIndex (e : ℕ) := max 13500 ((openDim e + 540 - 218900)/3)
-def openPrice (e v : ℕ) := openIndex e + 218652 - 2*v
+def openDim (e : ℕ) := min 300000 (max 230000 (e+1))
+def openIndex (e : ℕ) := max 7000 ((openDim e + 600 - 215400)/3)
+def openPrice (e v : ℕ) := openIndex e + 215152 - 2*v
 def openGain (e v : ℕ) := 2*v + 5 - openIndex e
 def openStart (e : ℕ) := 2*openIndex e+16
 
-theorem openIndex_range (e : ℕ) : 13500 ≤ openIndex e ∧ openIndex e ≤ 27213 := by
+theorem openIndex_range (e : ℕ) : 7000 ≤ openIndex e ∧ openIndex e ≤ 28413 := by
   unfold openIndex openDim
   omega
 
-theorem openStart_range (e : ℕ) : openStart e ≤ 54442 ∧
-    (openStart e ≤ 27016 ∨ 190750+2*openStart e+300 < e) := by
+theorem openStart_range (e : ℕ) : openStart e ≤ 56842 ∧
+    (215397 ≤ e → 199110+openStart e ≤ e) := by
   unfold openStart openIndex openDim
   omega
 
 def startRadius (t : ℕ) := (tower t 39)⁻¹
-def openingLimit (t : ℕ) := invPower t 13502
+def openingLimit (t : ℕ) := invPower t 7002
 
 abbrev NoStart (t e : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E) :=
   Early D J (arcThreshold t e) (invPower t (openIndex e+2))
@@ -72,7 +72,7 @@ abbrev SafeFamily (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
 
 theorem two_openingLength (big : 600001 ≤ t) :
     2*openingLength t ≤ openingPowers t := by
-  rw [openingLength,openingPowers,pow_succ' t 81300]
+  rw [openingLength,openingPowers,pow_succ' t 84900]
   exact Nat.mul_le_mul_right _ (by omega)
 
 theorem openingLength_pos (big : 600001 ≤ t) : 0 < openingLength t :=

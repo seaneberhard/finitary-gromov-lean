@@ -54,7 +54,7 @@ theorem adAverage_square (V : Rot E) (L : ℕ) :
       ((L:ℝ)⁻¹)^2 * ∑ i ∈ range L, ∑ j ∈ range L, adCorrelation V i j := by
   rw [adAverage,realTr_scale_square,adSum_square]
 
-theorem ShortTail.trace_bound [Nontrivial E] (h : ShortTail L J V) (l : 0 < L) :
+theorem Disc.Light.trace_bound [Nontrivial E] (h : Disc.Light L V) (l : 0 < L) :
     realTr (adjoint (adAverage V L)*adAverage V L) ≤ 2 * dR E^2 / (L:ℝ) := by
   rw [adAverage_square]
   refine (mul_le_mul_of_nonneg_left (h.pairs le_rfl) (sq_nonneg _)).trans_eq ?_

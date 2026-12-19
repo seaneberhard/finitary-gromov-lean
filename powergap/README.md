@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{218900}=2+\frac{811}{2189}.
+\alpha_{\ast}=1+\frac{300000}{215400}=2+\frac{141}{359}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,17 +48,17 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=218900$, and $H=218900$.
+Put $q=10000$, $D=300000$, $E=215400$, and $H=215400$.
 Let $T_*=600001+2^{2^{360}}$, the lower bound in
 [DivisorScale](PowerGap/DivisorScale.lean). At each integer $t\ge T_*$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 [FixedScales](PowerGap/FixedScales.lean) uses the same length
-$2^{t^{218899}}$ at every step. At an enlarged parameter $u$ the
-number of centers is at most $2^{u^{518904}}$ in the smaller problem.
+$2^{t^{215399}}$ at every step. At an enlarged parameter $u$ the
+number of centers is at most $2^{u^{515404}}$ in the smaller problem.
 [LateSelection](PowerGap/LateSelection.lean) uses the original dimension
 bound $t^{300000}$ to limit how many splits can remain. This allows
 [LatePacking](PowerGap/LatePacking.lean) to lift the separated words
-even if the nominal horizon $2^{u^{218750}}$ exceeds the actual length.
+even if the nominal horizon $2^{u^{215250}}$ exceeds the actual length.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
 
@@ -100,19 +100,21 @@ The proof has six main steps.
    no cheap splitting. [StrongStages](PowerGap/StrongStages.lean) pays
    for the loss of dimension and accuracy. The scalar algebra may be
    real, complex or quaternionic.
-2. [SampleCost](PowerGap/SampleCost.lean) gives a first estimate
-   at low tensor orders. [LongPurity](PowerGap/LongPurity.lean)
-   applies it to reduced states. In the second estimate
-   [FittedPurity](PowerGap/FittedPurity.lean) projects the first
-   factor off a common exceptional space.
-   [FittedLists](PowerGap/FittedLists.lean) and [FittedCut](PowerGap/FittedCut.lean)
-   restore this space in the rank bound after estimating the variance.
-   [SamplingBands](PowerGap/SamplingBands.lean) chooses the list length
-   and moment order from the dimension of the selected block.
-   [WideFlat](PowerGap/WideFlat.lean) excludes flat harmonic tensors
-   up to this new order.
+2. [SampleCost](PowerGap/SampleCost.lean) starts the tensor estimate
+   at low orders. [TwiceReturn](PowerGap/TwiceReturn.lean) removes
+   concentrated directions twice. [GramRemoval](PowerGap/GramRemoval.lean)
+   controls projected reduced covariances by their pair contractions.
+   [GramVacant](PowerGap/GramVacant.lean) sums over all possible partners.
+   [GramClose](PowerGap/GramClose.lean) weights the resulting bounds by
+   the number of sampled slots. [GramFlat](PowerGap/GramFlat.lean)
+   excludes flat harmonic tensors through the order selected by
+   [SamplingBands](PowerGap/SamplingBands.lean).
 3. [AdaptiveStop](PowerGap/AdaptiveStop.lean) handles a large scalar trace
-   by iterating on its deficit. [GraphCluster](PowerGap/GraphCluster.lean)
+   by iterating on its deficit. [DiscRegular](PowerGap/DiscRegular.lean)
+   and [DiscAdvance](PowerGap/DiscAdvance.lean) control moments along
+   most radii of the unit disc. [DiscPowers](PowerGap/DiscPowers.lean)
+   combines this with a short initial estimate to bound the sum of
+   squared traces. [GraphCluster](PowerGap/GraphCluster.lean)
    uses the exterior product of a graph to handle nearly involutory
    relative rotations after aligning the phases.
 4. [OpeningSafe](PowerGap/OpeningSafe.lean) gives a stronger dimension
@@ -132,8 +134,10 @@ The proof has six main steps.
    [FixedCover](PowerGap/FixedCover.lean) then refines the longer net
    using a square block on a common subspace. [GapImages](PowerGap/GapImages.lean)
    bounds the dimension needed for the rank test in each conjugacy
-   cell. [GapAscent](PowerGap/GapAscent.lean) applies the conditional
-   mean step with this smaller cost.
+   cell. [StairLetters](PowerGap/StairLetters.lean) amplifies separation
+   in several steps. [RayPath](PowerGap/RayPath.lean) grows the squared
+   norm of the projected mean, and [RayConflict](PowerGap/RayConflict.lean)
+   uses the result to force the next word.
 6. [TwoAscents](PowerGap/TwoAscents.lean) passes a single word with
    improved trace and controlled higher moments to the next interval.
    Every count uses the original family again. The proof needs the length

@@ -30,16 +30,16 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 theorem Design.opening_fiber {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (_d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^68000)
+    (step : j ≤ t^82000)
     (sub : a ⊆ (relatives s₀ R)^orbitLength t q j) (sep : Apart a (fixedR t))
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J)
-    (start : OpeningWord t b₀ J W)
+    (start : OpeningWord t b₀ J W) (sharp : 2*b₀+215400 ≤ e+34)
     (orbit : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ fixedS t) :
     a.card ≤ 2^(finrank ℝ E*t^(openPrice e b₀)) := by
   let := Ready.nontrivial p
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
-  have v := start.cell big arc p.units (Ready.gap_initial scale p none) none
+  have v := start.cell big arc p.units sharp none
     (fun _ x _ z => Ready.safe_orbit p step (sub x) (sub z)) sep
     (fixed_floor big _ (by omega)) U
     (Ready.common_orbit p U (L := orbitLength t q j) (Nat.mul_le_mul_right _
@@ -52,10 +52,10 @@ theorem Design.opening_fiber {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) 
 
 theorem Design.opening_orbit {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^68000)
+    (step : j ≤ t^82000)
     (g : Net ((relatives s₀ R)^orbitLength t q j) (fixedR t) a)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J)
-    (start : OpeningWord t b₀ J W)
+    (start : OpeningWord t b₀ J W) (sharp : 2*b₀+215400 ≤ e+34)
     (net : Net (a.image (turn W)) (fixedS t) b) :
     a.card ≤ 2^(finrank ℝ E*t^(openPrice e b₀))*b.card := by
   classical
@@ -65,7 +65,7 @@ theorem Design.opening_orbit {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) 
   intro Z hz
   obtain ⟨U,_,rfl⟩ := mem_image.mp (net.subset hz)
   apply d.opening_fiber scale p step ((filter_subset _ _).trans g.subset)
-    (g.apart.restrict (filter_subset _ _)) none start (U := U)
+    (g.apart.restrict (filter_subset _ _)) none start sharp (U := U)
   intro V hv
   obtain ⟨v,u⟩ := mem_filter.mp hv
   have w := (hf (turn W V) (mem_image_of_mem _ v)).2

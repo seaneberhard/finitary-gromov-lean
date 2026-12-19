@@ -30,12 +30,12 @@ variable {t i h e j : ℕ} {big : 600001 ≤ t} {law : Law E}
 
 variable {w k : ℕ}
 
-theorem fixed_margin (big : 600001 ≤ t) (hi : i*t^190650 < t^300000) (st : h ≤ 2)
-    (error : q*scalarTrack t i h ≤ (tower t 109155)⁻¹) (step : j ≤ t^108880) :
+theorem fixed_margin (big : 600001 ≤ t) (hi : i*t^199100 < t^300000) (st : h ≤ 2)
+    (error : q*scalarTrack t i h ≤ (tower t 114115)⁻¹) (step : j ≤ t^113840) :
     scalarWidth t i h (orbitLength t q j) ≤ fixedR t := by
-  have r : tower t 109155 ≤ ((↑(2^(t^218750):ℕ):ℝ)^100) := by
+  have r : tower t 114115 ≤ ((↑(2^(t^215250):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 109155 ≤ 218750)).trans
+    exact (tower_mono big (by decide : 114115 ≤ 215250)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
   unfold scalarWidth
@@ -44,13 +44,13 @@ theorem fixed_margin (big : 600001 ≤ t) (hi : i*t^190650 < t^300000) (st : h �
     (by norm_num : (0:ℝ) ≤ 8)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
   exact (small_margin (tower_big big _ (by decide)) (tower_raise big (by decide)
     (by omega))).trans (((inv_le_inv₀ (tower_pos _ _) (tower_pos _ _)).mpr
-      (tower_mono big (by decide : 39 ≤ 109040))).trans (fixed_floor big _ (by omega)))
+      (tower_mono big (by decide : 39 ≤ 114000))).trans (fixed_floor big _ (by omega)))
 
 
 theorem Design.fixed_window (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : 518904+1 ≤ e+k+w)
-    (low : 54 ≤ k) (ww : w ≤ 108880)
-    (z : ℕ) (room : z+t^w ≤ t^108880) :
+    (scale : BlockScale t (finrank ℝ E) e) (fee : 515404+1 ≤ e+k+w)
+    (low : 54 ≤ k) (ww : w ≤ 113840)
+    (z : ℕ) (room : z+t^w ≤ t^113840) :
     ∃ j, z ≤ j ∧ j < z+t^w ∧ ∃ a c : Finset (Rot E),
       Net ((relatives S R)^orbitLength t q j) (fixedR t) a ∧
       Net ((relatives S R)^(32*orbitLength t q j)) (fixedFine t) c ∧
@@ -60,7 +60,7 @@ theorem Design.fixed_window (p : Ready big i h S R J K) (d : Design law Q q t i 
   choose f hf using u
   have ne : 1 ≤ (f z).card := card_pos.mpr
     ((hf z).nonempty ⟨1,one_mem_pow (Ready.has_one p)⟩)
-  have h : t^518904 ≤ finrank ℝ E*t^(k-1)*t^w := by
+  have h : t^515404 ≤ finrank ℝ E*t^(k-1)*t^w := by
     refine le_trans ?_ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ scale.lower))
     rw [← pow_add,← pow_add]
     exact Nat.pow_le_pow_right (by omega) (by omega)

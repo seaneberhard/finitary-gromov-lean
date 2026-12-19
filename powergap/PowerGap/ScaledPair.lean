@@ -22,17 +22,17 @@ variable {t d : ℕ} {β : ℝ}
 
 def dimensionFactor (t d : ℕ) : ℝ := (↑(t^300000:ℕ):ℝ)/d
 
-theorem factor_lower (big : 600001 ≤ t) (lo : t^218898 ≤ d) (hi : d ≤ t^300000) :
+theorem factor_lower (big : 600001 ≤ t) (lo : t^215398 ≤ d) (hi : d ≤ t^300000) :
     1 ≤ dimensionFactor t d := by
   have tp : 1 ≤ t := by omega
-  have p : 0 < (d:ℝ) := by exact_mod_cast (by positivity : 0 < t^218898).trans_le lo
+  have p : 0 < (d:ℝ) := by exact_mod_cast (by positivity : 0 < t^215398).trans_le lo
   exact (one_le_div p).mpr (Nat.cast_le.mpr hi)
 
-theorem scaled_pair_loss (big : 600001 ≤ t) (lo : t^218898 ≤ d) (hi : d ≤ t^300000)
+theorem scaled_pair_loss (big : 600001 ≤ t) (lo : t^215398 ≤ d) (hi : d ≤ t^300000)
     (flat : (d:ℝ)*β^2 ≤ 10) :
-    4*(√(↑(8*t^190650:ℕ):ℝ)*β) ≤ rootThreshold t*√(dimensionFactor t d)/2 := by
+    4*(√(↑(8*t^199100:ℕ):ℝ)*β) ≤ rootThreshold t*√(dimensionFactor t d)/2 := by
   have tp : 1 ≤ t := by omega
-  have p : 0 < (d:ℝ) := by exact_mod_cast (by positivity : 0 < t^218898).trans_le lo
+  have p : 0 < (d:ℝ) := by exact_mod_cast (by positivity : 0 < t^215398).trans_le lo
   have cp := zero_lt_one.trans_le (factor_lower big lo hi)
   have r := Real.sqrt_pos.mpr cp
   have scaled : (↑(t^300000:ℕ):ℝ)*(β/√(dimensionFactor t d))^2 ≤ 10 := by

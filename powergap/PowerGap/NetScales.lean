@@ -62,22 +62,22 @@ theorem last_room (big : 600001 ≤ t) (j : ℕ) :
   exact mul_le_mul_of_nonneg_right ((by norm_num : (2:ℝ) ≤ 80000).trans
     (tower_big big _ (by decide))) (dyadic_pos _ _).le
 
-theorem resolution_floor (big : 600001 ≤ t) (a : j ≤ t^108880) :
-    (tower t 108890)⁻¹ ≤ resolution t j := by
-  have p : 1 ≤ t^108880 := Nat.one_le_pow _ _ (by omega)
-  have k : 2*j+1 ≤ t^108881 := by
-    rw [pow_succ' t 108880]
-    exact le_trans (by omega : 2*j+1 ≤ 3*t^108880) (Nat.mul_le_mul_right _ (by omega))
+theorem resolution_floor (big : 600001 ≤ t) (a : j ≤ t^113840) :
+    (tower t 113850)⁻¹ ≤ resolution t j := by
+  have p : 1 ≤ t^113840 := Nat.one_le_pow _ _ (by omega)
+  have k : 2*j+1 ≤ t^113841 := by
+    rw [pow_succ' t 113840]
+    exact le_trans (by omega : 2*j+1 ≤ 3*t^113840) (Nat.mul_le_mul_right _ (by omega))
   exact (inv_le_inv₀ (tower_pos _ _) (pow_pos (tower_pos _ _) _)).mpr
     (tensor_power big k (by decide))
 
-theorem orbit_fit (big : 600001 ≤ t) (a : j ≤ t^108880) :
-    1+resolution t j/8 ≤ 2^(t^108900)*(resolution t j/8) := by
-  have m : 9*tower t 108890 ≤ tower t 108900 := by
-    have b := (by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 108890 (by decide))
+theorem orbit_fit (big : 600001 ≤ t) (a : j ≤ t^113840) :
+    1+resolution t j/8 ≤ 2^(t^113860)*(resolution t j/8) := by
+  have m : 9*tower t 113850 ≤ tower t 113860 := by
+    have b := (by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 113850 (by decide))
     exact (mul_le_mul_of_nonneg_right b (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
-  have w : (9:ℝ) ≤ tower t 108900 * resolution t j := by
+  have w : (9:ℝ) ≤ tower t 113860 * resolution t j := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_left (resolution_floor big a) (tower_pos _ _).le)
     rw [← div_eq_mul_inv,le_div_iff₀ (tower_pos _ _)]
     exact m

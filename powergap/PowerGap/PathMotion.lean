@@ -25,15 +25,15 @@ variable {A D E : Type} [Fintype D] [DecidableEq D]
   {t i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem path_step [Finite A] (a : Ready big i h s U J K)
-    (captures : Captures (relatives s U) id (t^190650)
-      (scalarTrack t i h*tower t 109190) (tower t 109070)⁻¹ Q)
+theorem path_step [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
+    (captures : Captures (relatives s U) id (t^199100)
+      (scalarTrack t i h*tower t 114150) (tower t 114030)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q+1 ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) : PathMove b s U V t i h (q+1) := by
   intro I F _ _ _ _ _ c ord r X n ε ep cost fix
   have size := ord.trans qmax
   apply (telescope_slots b c Q v.fix X).trans
-  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 108970 :=
+  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 113930 :=
     (le_mul_of_one_le_left (by positivity) (by norm_num)).trans (unit_count big (size.trans (moment_order_le big _)) J K)
   apply le_trans _ (path_spend big (size.trans (moment_order_le big _)) k q r)
   rw [← nsmul_eq_mul,← card_univ,← sum_const]
@@ -45,21 +45,21 @@ theorem path_step [Finite A] (a : Ready big i h s U J K)
     intro W hW
     rw [← focus_rotate,← map_sub,LinearIsometryEquiv.norm_map]
     exact fix W hW
-  apply (branch_estimate b (tails j D) a captures v under (by omega) prev
+  apply (branch_estimate b (tails j D) a prep captures v under (by omega) prev
     (by rwa [LinearIsometryEquiv.norm_map]) place ep r cost).trans
   refine mul_le_mul_of_nonneg_right ?_ (path_positive _ _ _).le
   rw [slotCost,slotCost,Fintype.card_prod,Fintype.card_prod]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left
     (Nat.cast_le.mpr (Nat.mul_le_mul_right _ d.le)) (by norm_num))
 
-theorem path_move [Finite A] (a : Ready big i h s U J K)
-    (captures : Captures (relatives s U) id (t^190650)
-      (scalarTrack t i h*tower t 109190) (tower t 109070)⁻¹ Q)
+theorem path_move [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
+    (captures : Captures (relatives s U) id (t^199100)
+      (scalarTrack t i h*tower t 114150) (tower t 114030)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q ≤ momentOrder t (finrank ℝ E)) :
     PathMove b s U V t i h q := by
   induction q with
   | zero => exact path_zero b v
-  | succ _ ih => exact path_step b a captures v qmax (ih (by omega))
+  | succ _ ih => exact path_step b a prep captures v qmax (ih (by omega))
 
 end Sketch
 end BGT.Gap.Power.Rotations

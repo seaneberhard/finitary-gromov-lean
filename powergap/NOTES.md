@@ -111,7 +111,7 @@ The proof uses the integer parameter in
 [ExactPacking](PowerGap/ExactPacking.lean) directly. For $T_*=600001+2^{2^{360}}$ and $t\ge T_*$ put
 
 $$
-n=t^{300000},\qquad m=t^{218900},\qquad h=t^{518900}.
+n=t^{300000},\qquad m=t^{215400},\qquad h=t^{515400}.
 $$
 
 Let $W$ be a finite set of orthogonal matrices in dimension at most $n$,
@@ -123,7 +123,7 @@ $1/1000$. The conclusion of `packing_exact` is $|W|<2^h$.
 See [RotationPacking](PowerGap/Rotations.lean).
 
 [DimensionTransfer](PowerGap/DimensionTransfer.lean) converts this to the
-common exponent $1+300000/218900$. The
+common exponent $1+300000/215400$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
 inequalities and the explicit coefficient.
 
@@ -151,11 +151,11 @@ group action.
 
 [LimitedPacking](PowerGap/LimitedPacking.lean) allows a separate
 bound on the number of centers. [FixedScales](PowerGap/FixedScales.lean)
-reduces the problem to ruling out $2^{u^{518900}}$ separated letters
-with at most $2^{u^{518904}}$ centers at word length $P=2^{t^{218899}}$
+reduces the problem to ruling out $2^{u^{515400}}$ separated letters
+with at most $2^{u^{515404}}$ centers at word length $P=2^{t^{215399}}$
 and radius $P^{-100}$. Here $t$ is the original parameter and $u$
 varies, but the actual dimension is at most $t^{300000}$ throughout.
-For $r=259450$ and $0\le i\le40551$,
+For $r=257700$ and $0\le i\le42301$,
 [PackingScale](PowerGap/PackingScale.lean) selects $u_i\ge t$ with
 
 $$
@@ -171,24 +171,24 @@ at $1/1000$ and the error is at most $1/4000$.
 [Picking representatives](PowerGap/PackingStep.lean) therefore
 retains the required separation for the next step. The inequality
 $u_{i+1}^{2r}\le4t^{2r+2i+2}\le u_i^{2r+4}$ gives the count.
-At the end $r+40551>300000$ and $P^{40551}\le2^{t^{218900}}$, so
+At the end $r+42301>300000$ and $P^{42301}\le2^{t^{215400}}$, so
 the separated words outnumber the original centers.
 
 The smaller problem permits a [late start](PowerGap/LateSelection.lean)
-in the selection argument. Set $N=u^{300000}$, $b=u^{190650}$,
-$J=N/b$, $z=2^{u^{109280}}$ and begin at depth
+in the selection argument. Set $N=u^{300000}$, $b=u^{199100}$,
+$J=N/b$, $z=2^{u^{114240}}$ and begin at depth
 $i_0=\lfloor(N-t^{300000})/b\rfloor$. Each step costs at least
 $b$ dimensions. Thus, at a depth $i$ reached by the argument,
 
 $$
-(J-i+2)u^{109280}\le t^{218631},\qquad
+(J-i+2)u^{114240}\le t^{215141},\qquad
 P\Delta_i\ge2,\qquad \Delta_i=3z^i/z^{J+2}.
 $$
 
 The first bound follows by [LateIndex](PowerGap/LateIndex.lean),
 using $(J-i+2)b\le t^{300000}+3b$ and $u\ge t$.
 [LateBudget](PowerGap/LateBudget.lean) converts it into the second.
-For the nominal horizon $Q=2^{u^{218750}}$, the expansion proof
+For the nominal horizon $Q=2^{u^{215250}}$, the expansion proof
 would give many words in relative letters of length $q$ separated
 by more than $4q\Delta_i+2Q^{-100}$. Diameter two forces $2q\le P$.
 [LateSlack](PowerGap/LateSlack.lean) allows lifting error
@@ -203,88 +203,103 @@ The [parameter section of the PDF](../paper/growth-gap.pdf)
 gives the full integer bounds. Here are the inequalities responsible
 for the exponent.
 
-**Projecting one tensor factor.** After [selection](PowerGap/Ready.lean)
-we have $u^{218898}\le d\le u^{300000}$. The first estimate
-works through tensor order $u^{15000}$. For the second,
-[SamplingBands](PowerGap/SamplingBands.lean) takes
+**Sampling outside the exceptional space.** The selected dimension
+satisfies $u^{215398}\le d\le u^{300000}$. The first estimate works
+through tensor order $u^{15000}$. For the second,
+[SamplingBands](PowerGap/SamplingBands.lean) sets
 
 $$
-\lambda=2\min(54470,\max(13500,\lfloor(e-190900)/2\rfloor)),\qquad
-m=u^{218820-\lambda}.
+\lambda=2\min\left(56950,\max\left(8000,\min\left(
+\left\lfloor\frac{5(e-199300)}{8}\right\rfloor,
+\left\lfloor\frac{e-184500}{2}\right\rfloor\right)\right)\right).
 $$
 
-The target order $j\le u^{\lambda+20}$ satisfies $jm\le u^{218840}$.
-[LongPurity](PowerGap/LongPurity.lean) and
-[FittedPurity](PowerGap/FittedPurity.lean) bound the squared
-Hilbert–Schmidt norm of a reduced state after projection off the
-exceptional space in the first factor. Multiplying by $d^2$ gives
-the bound
+Writing $l=\lambda+20$ and $m=215320-\lambda$, the order is at most
+$u^l$ with $u^m$ probes per slot. Here $l+m=215340$ and we can
+allow $l>m$. For a subset of slots, project both axes of the
+corresponding reduced covariance to the good coordinates.
+[GramRemoval](PowerGap/GramRemoval.lean) bounds its squared
+Hilbert–Schmidt norm using contractions with one distinguished
+slot. [GramVacant](PowerGap/GramVacant.lean) sums over the other
+slots. For a harmonic tensor, the contraction at the first slot
+can use the exceptional part of each pair matrix. This is what
+gives the square of the relative exceptional rank.
+
+[GramClose](PowerGap/GramClose.lean) combines all the orders.
+[GramParameters](PowerGap/GramParameters.lean) uses the inequalities
 
 $$
-42\cdot10^9 d+4000u^{2(190650-\ell)},\qquad \ell=\lambda/2+20.
+\begin{aligned}
+l&<14998+m, & 14999+l+530&<2m,\\
+14999+l+530&<m+e, & 2\cdot199100+530&<m+e.
+\end{aligned}
 $$
 
-The saving of $2\ell$ in the second exponent is essential. Put
-$g=218799-2\lambda$. The inequalities
-$g\ge900$ and $e+g-600\ge 2(190650-\ell)$ allow the variance
-estimate in [FittedCost](PowerGap/FittedCost.lean) through 336 slots
-with the remaining tail summed geometrically. Once the sample has
-been chosen, [FittedCut](PowerGap/FittedCut.lean) adds back the
-exceptional row and column spaces in the rank estimate.
+**From short to long trace estimates.** For $\kappa=\lfloor3\lambda/4\rfloor+10$
+the first $u^\kappa$ traces tolerate a linear loss in the relative
+exceptional rank since $\kappa+199100+40<e$. To reach $u^\lambda$
+traces, [DiscPowers](PowerGap/DiscPowers.lean) bounds a sum of squares.
+The moment calculation runs to degree $u^{\lambda+6}$. A finite phase
+average and the initial trace bound together pay for the exceptional
+set because $3(\lambda+6)+12\le4\kappa$.
 
 **Holding the resolution fixed.** In a window of $u^a$ possible steps
 the logarithms of the successive net growth ratios telescope.
 By [FixedWindow](PowerGap/FixedWindow.lean), if
-$518905\le e+k+a$ and $a\le108880$, some step costs at most
+$515405\le e+k+a$ and $a\le113840$, some step costs at most
 $d u^{k-1}$ bits at the fixed resolution. For the longer net at
 this one step, [FixedFee](PowerGap/FixedFee.lean) gives the
 additional cost bound
 
 $$
-u^{52}(16u^{2\cdot190650}+4d)\le d u^{k-1}
+u^{52}(16u^{2\cdot199100}+4d)\le d u^{k-1}
 $$
 
-when $k\ge54$ and $381354\le e+k$. This records one square block
+when $k\ge54$ and $398254\le e+k$. This records one square block
 and a vector cost. The two counts together fit in $d u^k$ bits.
 
 **Starting the trace iteration.** Put
-$h=\min(300000,\max(250000,e+1))$ and
-$i_0=\max(13500,\lfloor(h+540-218900)/3\rfloor)$.
+$h=\min(300000,\max(230000,e+1))$ and
+$i_0=\max(7000,\lfloor(h+600-215400)/3\rfloor)$.
 With the preliminary trace restriction in force,
-[OpeningSafe](PowerGap/OpeningSafe.lean) gives $e\ge245879$.
+[OpeningSafe](PowerGap/OpeningSafe.lean) gives $e\ge229379$.
 [OpeningFamily](PowerGap/OpeningFamily.lean) interpolates on
-tuples of eigenvalue ratios for powers through $u^{81301}$.
+tuples of eigenvalue ratios for powers through $u^{84901}$.
 [WeightedWord](PowerGap/WeightedWord.lean) selects a power $y$ by
 weighting the squared trace by the least return time to a large
-scalar trace, capped at $u^{81300}$. There is an integer $v$ with
+scalar trace, capped at $u^{84900}$. There is an integer $v$ with
 
 $$
-i_0+2\le v\le40565,\qquad 2v+218900\le e+34,\qquad
+i_0+2\le v\le42315,\qquad 2v+215400\le e+34,\qquad
 u^{-v}\le|\tau(y)|\le u^{1-v}.
 $$
 
 [BalancedTrace](PowerGap/BalancedTrace.lean) and
 [WeightedGcd](PowerGap/WeightedGcd.lean) give
-$\sum_{j=1}^{u^{2v}}|\tau(y^j)|^2\le u^{239}$.
+$\sum_{j=1}^{u^{2v}}|\tau(y^j)|^2\le u^{249}$.
 By [OpeningCuts](PowerGap/OpeningCuts.lean) the projected dimension
-inside a conjugacy cell is at most $d u^{h+241-2v}$.
-With $k=i_0+218652-2v$ we have $e+k+68000\ge518905$.
+inside a conjugacy cell is at most $d u^{h+251-2v}$.
+With $k=i_0+215152-2v$ we have $e+k+82000\ge515405$.
 The factor $u^{2v}$ needed to start from the squared trace is
 offset by the saving in $k$. In fact, with $w=2v-i_0+5$ the full
-cost satisfies $k+1+w+130=218788<218850$.
+cost satisfies $k+1+w+155=215313<215350$.
 [AdaptiveWord](PowerGap/AdaptiveWord.lean) returns positive trace
 at least $u^{-(2i_0+16)}$ with a controlled power sum.
 
 **Repeating the step.** For a current threshold $u^{-b}$ with
-$400<b\le2i_0+16\le54442$ set $i=\lfloor(b-6)/2\rfloor$.
+$400<b\le2i_0+16\le56842$ set $i=\lfloor(b-6)/2\rfloor$.
 Unless the trace improves directly,
-[GapRank](PowerGap/GapRank.lean) gives $218880+2i\le e+1$.
-Consequently $e+(218400-3i)+108879\ge518905$.
-The same window argument works with $k=218400-3i$.
+[GapRank](PowerGap/GapRank.lean) gives $215380+2i\le e+1$.
+Consequently $e+(214900-3i)+113839\ge515405$.
+The same window argument works with $k=214900-3i$.
 [GapImages](PowerGap/GapImages.lean) bounds the projected dimension
-by $d u^{191065}$ and the inner product test uses degree
-$d u^{218300-3i}$. [GapBudget](PowerGap/GapBudget.lean) pays for
-conditioning. For $b\le400$ the terminal argument uses an unfiltered
+by $d u^{214700-i}$ and the inner product test uses degree
+$d u^{214800-3i}$. [GapBudget](PowerGap/GapBudget.lean) pays for
+conditioning on the projected mean. The dimension bound gives
+$199200+b+4<e$, so the omitted proportion is at most $u^{-(b+4)}$.
+[RayPath](PowerGap/RayPath.lean) reaches squared norm at least $u^{-i}$
+from an initial value at least $u^{-(2b+1)}$.
+For $b\le400$ the terminal argument uses an unfiltered
 count. [TwoAscents](PowerGap/TwoAscents.lean) passes just one word
 from each interval to the next. The word lengths accumulate, but the
 cardinality losses are local to their intervals.

@@ -53,7 +53,7 @@ theorem local_commutator_step (s : ScalarList J K) (u : Commute J (op U)) (l : 2
     (r : StepMeets L ε (endGrid J V U) (startGrid J V U)) :
     SquaresBias L ε J V ⁅V,U⁆ := by
   have h := commutator_first s u (by decide : 1 ≤ 2) (p.early l)
-  refine ⟨h,?_,local_commutator_tail s u e p r⟩
+  refine ⟨h,?_,fun v => (local_commutator_tail s u e p r v).light⟩
   intro v
   have a := (norm_sub_norm_le _ _).trans h
   rw [Complex.norm_real,Real.norm_of_nonneg (sq_nonneg _)] at a

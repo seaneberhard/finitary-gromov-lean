@@ -32,13 +32,13 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (lo : 400 < b₀) (hi : b₀ ≤ 54442) (band : b₀ ≤ 27016 ∨ 190750+2*b₀+300 < e)
-    (long : 108592 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
+    (lo : 400 < b₀) (hi : b₀ ≤ 56842) (band : 199110+b₀ ≤ e)
+    (long : 113552 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
     ∃ W ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
-      invPower t (b₀-1) ≤ tau (op W) ∧ ShortTail (t^(powerLength t (finrank ℝ E))) J W := by
+      invPower t (b₀-1) ≤ tau (op W) ∧ Disc.Light (t^(powerLength t (finrank ℝ E))) W := by
   have el := scale.lo
   have cut : b₀-1 ≤ 64010 := by omega
-  have ok : t^(190660+(b₀-1)) ≤ finrank ℝ E :=
+  have ok : t^(199110+(b₀-1)) ≤ finrank ℝ E :=
     (Nat.pow_le_pow_right (by omega : 0 < t) (by omega)).trans scale.lower
   have sqr := d.can_square p cut ok
   have one := Ready.has_one p

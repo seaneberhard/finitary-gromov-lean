@@ -54,12 +54,12 @@ theorem coordinate_price (a : Finset I) (R : I → Rot E) (s : ScalarList J K) :
   rw [Complex.finrank_real_complex] at m
   exact m
 
-theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^(218890+u))
+theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^(215390+u))
     (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t u) :
-    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^218895*finrank ℝ E)) := by
+    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^215395*finrank ℝ E)) := by
   let V := fun x => U⁻¹*R x
   have h := coordinate_price a V s
-  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^218895)
+  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^215395)
     (fun x _ => deviation_norm s (V x)) (fun x hx => deviation_trace (u := u) big d s (e x hx))
   rw [pow_add]
   refine (joint_cost a (fun x => op (R x)) (fun x => ctau J (op (V x)))
@@ -73,16 +73,16 @@ theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 600001 ≤ t) (d : fin
   norm_num [widthAt]
 
 theorem scalar_price_loss (big : 600001 ≤ t) {d : ℕ} (dp : 0 < d) :
-    d*t^218896+(32+40*(t^218895*d)) < d*t^218899 := by
+    d*t^215396+(32+40*(t^215395*d)) < d*t^215399 := by
   have tp : 0 < t := by omega
-  have one : 1 ≤ d*t^218896 := Nat.mul_pos dp (pow_pos tp _)
-  have small : t^218895*d ≤ d*t^218896 := by
+  have one : 1 ≤ d*t^215396 := Nat.mul_pos dp (pow_pos tp _)
+  have small : t^215395*d ≤ d*t^215396 := by
     rw [mul_comm]
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide))
-  have a : 74*(d*t^218896) ≤ d*t^218897 := by
-    rw [mul_left_comm,pow_succ' t 218896]
+  have a : 74*(d*t^215396) ≤ d*t^215397 := by
+    rw [mul_left_comm,pow_succ' t 215396]
     exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
-  exact lt_of_lt_of_le (by omega : d*t^218896+(32+40*(t^218895*d)) < d*t^218897)
+  exact lt_of_lt_of_le (by omega : d*t^215396+(32+40*(t^215395*d)) < d*t^215397)
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide)))
 
 end Sketch

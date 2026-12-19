@@ -901,7 +901,6 @@ import all PowerGap.AdaptiveWord
 import all PowerGap.OpeningAscent
 import all PowerGap.WideShell
 import all PowerGap.WideWords
-import all PowerGap.TwoStage
 import all PowerGap.SieveLevels
 import all PowerGap.GapFilter
 import all PowerGap.GapRank
@@ -913,7 +912,6 @@ import all PowerGap.GapJoint
 import all PowerGap.GapWindow
 import all PowerGap.GapBudget
 import all PowerGap.GapConflict
-import all PowerGap.GapAscent
 import all PowerGap.GapLength
 import all PowerGap.GapWord
 import all PowerGap.GapStep
@@ -990,9 +988,6 @@ import all PowerGap.TwinVariance
 import all PowerGap.TwinCost
 import all PowerGap.TwinLists
 import all PowerGap.AdaptiveOrder
-import all PowerGap.WideInserts
-import all PowerGap.WideFlat
-import all PowerGap.WideReturn
 import all PowerGap.DivisorScale
 import all PowerGap.RemovalBudget
 import all PowerGap.SamplingBands
@@ -1014,7 +1009,6 @@ import all PowerGap.CoreSteps
 import all PowerGap.CoreTrace
 import all PowerGap.CoreWords
 import all PowerGap.EarlyDrop
-import all PowerGap.EarlyFit
 import all PowerGap.EarlyRepeat
 import all PowerGap.EntryBudget
 import all PowerGap.EvaluationWeights
@@ -1023,8 +1017,6 @@ import all PowerGap.FineColumns
 import all PowerGap.FitArithmetic
 import all PowerGap.FittedCost
 import all PowerGap.FittedCut
-import all PowerGap.FittedLists
-import all PowerGap.FittedPurity
 import all PowerGap.FittedScale
 import all PowerGap.FittedVariance
 import all PowerGap.FixedCover
@@ -1055,6 +1047,156 @@ import all PowerGap.SquareRefinement
 import all PowerGap.StableRadii
 import all PowerGap.TurnBands
 import all PowerGap.TwinPropagation
+import all PowerGap.DiscAbel
+import all PowerGap.DiscAdvance
+import all PowerGap.DiscArithmetic
+import all PowerGap.DiscAverage
+import all PowerGap.DiscBisect
+import all PowerGap.DiscBlocks
+import all PowerGap.DiscCharge
+import all PowerGap.DiscClean
+import all PowerGap.DiscComplex
+import all PowerGap.DiscCoordinates
+import all PowerGap.DiscCorrection
+import all PowerGap.DiscDebit
+import all PowerGap.DiscDifference
+import all PowerGap.DiscDominate
+import all PowerGap.DiscEnergy
+import all PowerGap.DiscFactors
+import all PowerGap.DiscGood
+import all PowerGap.DiscGram
+import all PowerGap.DiscGrid
+import all PowerGap.DiscHigh
+import all PowerGap.DiscInterval
+import all PowerGap.DiscLast
+import all PowerGap.DiscLeft
+import all PowerGap.DiscMaximal
+import all PowerGap.DiscOrders
+import all PowerGap.DiscPairs
+import all PowerGap.DiscParseval
+import all PowerGap.DiscPhases
+import all PowerGap.DiscPowers
+import all PowerGap.DiscRadial
+import all PowerGap.DiscRadius
+import all PowerGap.DiscRegular
+import all PowerGap.DiscRight
+import all PowerGap.DiscRows
+import all PowerGap.DiscScreen
+import all PowerGap.DiscShift
+import all PowerGap.DiscSignal
+import all PowerGap.DiscTravel
+import all PowerGap.DiscTriangle
+import all PowerGap.DiscUniform
+import all PowerGap.DiscVectors
+import all PowerGap.DiscWindow
+import all PowerGap.DiscWords
+import all PowerGap.GramAcross
+import all PowerGap.GramAggregate
+import all PowerGap.GramApprox
+import all PowerGap.GramAxes
+import all PowerGap.GramBessel
+import all PowerGap.GramBranch
+import all PowerGap.GramBulk
+import all PowerGap.GramCeiling
+import all PowerGap.GramClose
+import all PowerGap.GramColours
+import all PowerGap.GramControl
+import all PowerGap.GramCovariance
+import all PowerGap.GramCut
+import all PowerGap.GramCutoff
+import all PowerGap.GramDisplacement
+import all PowerGap.GramDistance
+import all PowerGap.GramDown
+import all PowerGap.GramDual
+import all PowerGap.GramDust
+import all PowerGap.GramEnergy
+import all PowerGap.GramEntries
+import all PowerGap.GramFee
+import all PowerGap.GramFlat
+import all PowerGap.GramFlow
+import all PowerGap.GramFrame
+import all PowerGap.GramFront
+import all PowerGap.GramGoodFit
+import all PowerGap.GramHarmonic
+import all PowerGap.GramHide
+import all PowerGap.GramIncluded
+import all PowerGap.GramIndexed
+import all PowerGap.GramLedger
+import all PowerGap.GramLine
+import all PowerGap.GramLinks
+import all PowerGap.GramList
+import all PowerGap.GramLists
+import all PowerGap.GramMain
+import all PowerGap.GramMarked
+import all PowerGap.GramMirror
+import all PowerGap.GramOne
+import all PowerGap.GramOperate
+import all PowerGap.GramOption
+import all PowerGap.GramOptionTrace
+import all PowerGap.GramOutput
+import all PowerGap.GramOverlap
+import all PowerGap.GramOwed
+import all PowerGap.GramParameters
+import all PowerGap.GramPeel
+import all PowerGap.GramRank
+import all PowerGap.GramRemoval
+import all PowerGap.GramRepeat
+import all PowerGap.GramRepeatFit
+import all PowerGap.GramRow
+import all PowerGap.GramRule
+import all PowerGap.GramSchedule
+import all PowerGap.GramShadow
+import all PowerGap.GramShorten
+import all PowerGap.GramSpace
+import all PowerGap.GramTail
+import all PowerGap.GramTarget
+import all PowerGap.GramTests
+import all PowerGap.GramThread
+import all PowerGap.GramTrace
+import all PowerGap.GramTrim
+import all PowerGap.GramTurn
+import all PowerGap.GramTwo
+import all PowerGap.GramUnmarked
+import all PowerGap.GramVacant
+import all PowerGap.GramVariance
+import all PowerGap.GramVector
+import all PowerGap.GramWeight
+import all PowerGap.GramWithin
+import all PowerGap.RayAscent
+import all PowerGap.RayBucket
+import all PowerGap.RayConflict
+import all PowerGap.RayErrors
+import all PowerGap.RayMass
+import all PowerGap.RayMiddle
+import all PowerGap.RayMoment
+import all PowerGap.RayOperator
+import all PowerGap.RayPath
+import all PowerGap.RayRounded
+import all PowerGap.RayScore
+import all PowerGap.RaySeed
+import all PowerGap.RayTrial
+import all PowerGap.ScreenedPiece
+import all PowerGap.StairAmplify
+import all PowerGap.StairLength
+import all PowerGap.StairLetters
+import all PowerGap.StairPacking
+import all PowerGap.StairShell
+import all PowerGap.TwiceFee
+import all PowerGap.TwiceFlat
+import all PowerGap.TwiceInserts
+import all PowerGap.TwiceReturn
+import all PowerGap.TwiceSmall
+import all PowerGap.TwiceSpread
+import all PowerGap.WalshCell
+import all PowerGap.WalshCost
+import all PowerGap.WalshFreeze
+import all PowerGap.WalshGram
+import all PowerGap.WalshMean
+import all PowerGap.WalshPad
+import all PowerGap.WalshPrice
+import all PowerGap.WalshProbe
+import all PowerGap.WalshSigns
+import all PowerGap.WalshTags
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -1487,14 +1629,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.assembly_motion
 #check BGT.Gap.Power.Rotations.Sketch.part_motion
 #print axioms BGT.Gap.Power.Rotations.Sketch.part_motion
-#check BGT.Gap.Power.Rotations.Sketch.moment_spend
-#print axioms BGT.Gap.Power.Rotations.Sketch.moment_spend
-#check BGT.Gap.Power.Rotations.Sketch.moment_exact
-#print axioms BGT.Gap.Power.Rotations.Sketch.moment_exact
-#check BGT.Gap.Power.Rotations.Sketch.uniform_step
-#print axioms BGT.Gap.Power.Rotations.Sketch.uniform_step
-#check BGT.Gap.Power.Rotations.Sketch.partial_invariance
-#print axioms BGT.Gap.Power.Rotations.Sketch.partial_invariance
 #check BGT.Gap.Power.Rotations.Sketch.productAt_fixed
 #print axioms BGT.Gap.Power.Rotations.Sketch.productAt_fixed
 #check BGT.Gap.Power.Rotations.Sketch.design_length
@@ -1653,10 +1787,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.near_scalar_price
 #check BGT.Gap.Power.Rotations.Sketch.ad_trace
 #print axioms BGT.Gap.Power.Rotations.Sketch.ad_trace
-#check BGT.Gap.Power.Rotations.Sketch.ShortTail.pairs
-#print axioms BGT.Gap.Power.Rotations.Sketch.ShortTail.pairs
-#check BGT.Gap.Power.Rotations.Sketch.ShortTail.trace_bound
-#print axioms BGT.Gap.Power.Rotations.Sketch.ShortTail.trace_bound
 #check BGT.Gap.Power.Rotations.Sketch.adAverage_bound
 #print axioms BGT.Gap.Power.Rotations.Sketch.adAverage_bound
 #check BGT.Gap.Power.Rotations.Sketch.BiasedWord.cut
@@ -3135,8 +3265,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.pack_cost
 #check BGT.Gap.Power.Rotations.Sketch.Sampling.all_scales
 #print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.all_scales
-#check BGT.Gap.Power.Rotations.Sketch.Sampling.coarse_letters
-#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.coarse_letters
 #check BGT.Gap.Power.Rotations.Sketch.Sampling.coarse_ceiling
 #print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.coarse_ceiling
 #check BGT.Gap.Power.Rotations.allowance_sum
@@ -4591,8 +4719,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.relatives_block
 #check BGT.Gap.Power.Rotations.Sketch.Sampling.regular_shell
 #print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.regular_shell
-#check BGT.Gap.Power.Rotations.Sketch.Sampling.block_amplify
-#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.block_amplify
 #check BGT.Gap.Power.Rotations.Sketch.arcThreshold_few_at
 #print axioms BGT.Gap.Power.Rotations.Sketch.arcThreshold_few_at
 #check BGT.Gap.Power.Rotations.Sketch.resonance_exponent_at
@@ -4639,14 +4765,8 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.gap_index_fits
 #check BGT.Gap.Power.Rotations.Sketch.gap_cost
 #print axioms BGT.Gap.Power.Rotations.Sketch.gap_cost
-#check BGT.Gap.Power.Rotations.Sketch.gap_rank_slack
-#print axioms BGT.Gap.Power.Rotations.Sketch.gap_rank_slack
-#check BGT.Gap.Power.Rotations.Sketch.gap_accuracy
-#print axioms BGT.Gap.Power.Rotations.Sketch.gap_accuracy
 #check BGT.Gap.Power.Rotations.Sketch.gap_conflict
 #print axioms BGT.Gap.Power.Rotations.Sketch.gap_conflict
-#check BGT.Gap.Power.Rotations.Sketch.Design.gap_ascent
-#print axioms BGT.Gap.Power.Rotations.Sketch.Design.gap_ascent
 #check BGT.Gap.Power.Rotations.Sketch.gap_poly
 #print axioms BGT.Gap.Power.Rotations.Sketch.gap_poly
 #check BGT.Gap.Power.Rotations.Sketch.gap_length
@@ -4859,18 +4979,8 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.twin_lists
 #check BGT.Gap.Power.Rotations.Sketch.moment_order_le
 #print axioms BGT.Gap.Power.Rotations.Sketch.moment_order_le
-#check BGT.Gap.Power.Rotations.Sketch.spread_cost
-#print axioms BGT.Gap.Power.Rotations.Sketch.spread_cost
-#check BGT.Gap.Power.Rotations.Sketch.sample_gain
-#print axioms BGT.Gap.Power.Rotations.Sketch.sample_gain
 #check BGT.Gap.Power.Rotations.Sketch.wide_fee
 #print axioms BGT.Gap.Power.Rotations.Sketch.wide_fee
-#check BGT.Gap.Power.Rotations.Sketch.assembly_wide
-#print axioms BGT.Gap.Power.Rotations.Sketch.assembly_wide
-#check BGT.Gap.Power.Rotations.Sketch.wide_flat
-#print axioms BGT.Gap.Power.Rotations.Sketch.wide_flat
-#check BGT.Gap.Power.Rotations.Sketch.wide_return
-#print axioms BGT.Gap.Power.Rotations.Sketch.wide_return
 #check BGT.Gap.Power.Rotations.Sketch.OpeningWord.cut
 #print axioms BGT.Gap.Power.Rotations.Sketch.OpeningWord.cut
 #check BGT.Gap.Power.Rotations.Sketch.OpeningWord.cell
@@ -4895,12 +5005,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.fine_band
 #check BGT.Gap.Power.Rotations.Sketch.fine_end
 #print axioms BGT.Gap.Power.Rotations.Sketch.fine_end
-#check BGT.Gap.Power.Rotations.Sketch.sample_gain
-#print axioms BGT.Gap.Power.Rotations.Sketch.sample_gain
-#check BGT.Gap.Power.Rotations.Sketch.sample_headroom
-#print axioms BGT.Gap.Power.Rotations.Sketch.sample_headroom
-#check BGT.Gap.Power.Rotations.Sketch.spread_cost
-#print axioms BGT.Gap.Power.Rotations.Sketch.spread_cost
 #check BGT.Gap.Power.Rotations.Sketch.opening_angle_bound
 #print axioms BGT.Gap.Power.Rotations.Sketch.opening_angle_bound
 #check BGT.Gap.Power.Rotations.Sketch.SafeFamily.opening
@@ -5105,26 +5209,12 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.removal_total
 #check BGT.Gap.Power.Rotations.Sketch.unit_count
 #print axioms BGT.Gap.Power.Rotations.Sketch.unit_count
-#check BGT.Gap.Power.Rotations.Sketch.unit_room
-#print axioms BGT.Gap.Power.Rotations.Sketch.unit_room
 #check BGT.Gap.Power.Rotations.Sketch.unit_wide
 #print axioms BGT.Gap.Power.Rotations.Sketch.unit_wide
-#check BGT.Gap.Power.Rotations.Sketch.moment_ready
-#print axioms BGT.Gap.Power.Rotations.Sketch.moment_ready
-#check BGT.Gap.Power.Rotations.Sketch.tensor_min
-#print axioms BGT.Gap.Power.Rotations.Sketch.tensor_min
-#check BGT.Gap.Power.Rotations.Sketch.tensor_pos
-#print axioms BGT.Gap.Power.Rotations.Sketch.tensor_pos
 #check BGT.Gap.Power.Rotations.Sketch.tensor_power
 #print axioms BGT.Gap.Power.Rotations.Sketch.tensor_power
-#check BGT.Gap.Power.Rotations.Sketch.UniformMove.six
-#print axioms BGT.Gap.Power.Rotations.Sketch.UniformMove.six
 #check BGT.Gap.Power.Rotations.Sketch.tail_card
 #print axioms BGT.Gap.Power.Rotations.Sketch.tail_card
-#check BGT.Gap.Power.Rotations.Sketch.uniform_move
-#print axioms BGT.Gap.Power.Rotations.Sketch.uniform_move
-#check BGT.Gap.Power.Rotations.Sketch.uniform_zero
-#print axioms BGT.Gap.Power.Rotations.Sketch.uniform_zero
 #check BGT.Gap.Power.Rotations.Sketch.design_fee
 #print axioms BGT.Gap.Power.Rotations.Sketch.design_fee
 #check BGT.Gap.Power.Rotations.Sketch.design_move
@@ -5523,12 +5613,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CoreAccess.words
 #check BGT.Gap.Power.Rotations.Sketch.early_drop
 #print axioms BGT.Gap.Power.Rotations.Sketch.early_drop
-#check BGT.Gap.Power.Rotations.Sketch.early_fit
-#print axioms BGT.Gap.Power.Rotations.Sketch.early_fit
-#check BGT.Gap.Power.Rotations.Sketch.early_headroom
-#print axioms BGT.Gap.Power.Rotations.Sketch.early_headroom
-#check BGT.Gap.Power.Rotations.Sketch.early_small
-#print axioms BGT.Gap.Power.Rotations.Sketch.early_small
 #check BGT.Gap.Power.Rotations.Sketch.early_linear
 #print axioms BGT.Gap.Power.Rotations.Sketch.early_linear
 #check BGT.Gap.Power.Rotations.Sketch.early_repeat
@@ -5563,12 +5647,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.fitted_cost
 #check BGT.Gap.Power.Rotations.Sketch.fitted_cut
 #print axioms BGT.Gap.Power.Rotations.Sketch.fitted_cut
-#check BGT.Gap.Power.Rotations.Sketch.fitted_lists
-#print axioms BGT.Gap.Power.Rotations.Sketch.fitted_lists
-#check BGT.Gap.Power.Rotations.Sketch.fitted_projection
-#print axioms BGT.Gap.Power.Rotations.Sketch.fitted_projection
-#check BGT.Gap.Power.Rotations.Sketch.fitted_purity
-#print axioms BGT.Gap.Power.Rotations.Sketch.fitted_purity
 #check BGT.Gap.Power.Rotations.Sketch.combined_fitted_scale
 #print axioms BGT.Gap.Power.Rotations.Sketch.combined_fitted_scale
 #check BGT.Gap.Power.Rotations.Sketch.fitted_rank
@@ -5765,6 +5843,946 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.PulseData.propagate
 #check BGT.Gap.Power.Rotations.Sketch.StrongEntry.column
 #print axioms BGT.Gap.Power.Rotations.Sketch.StrongEntry.column
+#check BGT.Gap.Power.Rotations.Sketch.focus_basis
+#print axioms BGT.Gap.Power.Rotations.Sketch.focus_basis
+#check BGT.Gap.Power.Rotations.Sketch.focus_pure
+#print axioms BGT.Gap.Power.Rotations.Sketch.focus_pure
+#check BGT.Gap.Power.Rotations.Sketch.first_pure
+#print axioms BGT.Gap.Power.Rotations.Sketch.first_pure
+#check BGT.Gap.Power.Rotations.Sketch.proj_slot_dist
+#print axioms BGT.Gap.Power.Rotations.Sketch.proj_slot_dist
+#check BGT.Gap.Power.Rotations.Sketch.proj_slot_loss
+#print axioms BGT.Gap.Power.Rotations.Sketch.proj_slot_loss
+#check BGT.Gap.Power.Rotations.Sketch.proj_slot_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.proj_slot_test
+#check BGT.Gap.Power.Rotations.Sketch.proj_slots
+#print axioms BGT.Gap.Power.Rotations.Sketch.proj_slots
+#check BGT.Gap.Power.Rotations.Sketch.square_loss
+#print axioms BGT.Gap.Power.Rotations.Sketch.square_loss
+#check BGT.Gap.Power.Rotations.Sketch.test_orders
+#print axioms BGT.Gap.Power.Rotations.Sketch.test_orders
+#check BGT.Gap.Power.Rotations.Sketch.ShortTail.light
+#print axioms BGT.Gap.Power.Rotations.Sketch.ShortTail.light
+#check BGT.Gap.Power.Rotations.Sketch.SquaresBias.lower
+#print axioms BGT.Gap.Power.Rotations.Sketch.SquaresBias.lower
+#check BGT.Gap.Power.Rotations.Sketch.SquaresBias.real
+#print axioms BGT.Gap.Power.Rotations.Sketch.SquaresBias.real
+#check BGT.Gap.Power.Rotations.Sketch.SquaresBias.upper
+#print axioms BGT.Gap.Power.Rotations.Sketch.SquaresBias.upper
+#check BGT.Gap.Power.Rotations.Sketch.commutator_first
+#print axioms BGT.Gap.Power.Rotations.Sketch.commutator_first
+#check BGT.Gap.Power.Rotations.Sketch.commutator_tail
+#print axioms BGT.Gap.Power.Rotations.Sketch.commutator_tail
+#check BGT.Gap.Power.Rotations.Sketch.real_le_bias
+#print axioms BGT.Gap.Power.Rotations.Sketch.real_le_bias
+#check BGT.Gap.Power.Rotations.Sketch.frame_large
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_large
+#check BGT.Gap.Power.Rotations.Sketch.frame_left
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_left
+#check BGT.Gap.Power.Rotations.Sketch.frame_pair
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_pair
+#check BGT.Gap.Power.Rotations.Sketch.frame_right
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_right
+#check BGT.Gap.Power.Rotations.Sketch.frame_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_small
+#check BGT.Gap.Power.Rotations.Sketch.frame_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_square
+#check BGT.Gap.Power.Rotations.Sketch.frame_sub
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_sub
+#check BGT.Gap.Power.Rotations.Sketch.frame_unit
+#print axioms BGT.Gap.Power.Rotations.Sketch.frame_unit
+#check BGT.Gap.Power.Rotations.Sketch.vec_scale
+#print axioms BGT.Gap.Power.Rotations.Sketch.vec_scale
+#check BGT.Gap.Power.Rotations.Sketch.vec_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.vec_square
+#check BGT.Gap.Power.Rotations.Sketch.vec_to_frame
+#print axioms BGT.Gap.Power.Rotations.Sketch.vec_to_frame
+#check BGT.Gap.Power.Rotations.Sketch.vec_trace
+#print axioms BGT.Gap.Power.Rotations.Sketch.vec_trace
+#check BGT.Gap.Power.Rotations.Sketch.small_singular
+#print axioms BGT.Gap.Power.Rotations.Sketch.small_singular
+#check BGT.Gap.Power.Rotations.Sketch.tail_op
+#print axioms BGT.Gap.Power.Rotations.Sketch.tail_op
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Light.column
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Light.column
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Light.pairs
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Light.pairs
+#check BGT.Gap.Power.Rotations.Sketch.ad_diag
+#print axioms BGT.Gap.Power.Rotations.Sketch.ad_diag
+#check BGT.Gap.Power.Rotations.Sketch.ad_diagonal
+#print axioms BGT.Gap.Power.Rotations.Sketch.ad_diagonal
+#check BGT.Gap.Power.Rotations.Sketch.ad_entry
+#print axioms BGT.Gap.Power.Rotations.Sketch.ad_entry
+#check BGT.Gap.Power.Rotations.Sketch.ad_flip
+#print axioms BGT.Gap.Power.Rotations.Sketch.ad_flip
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Light.trace_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Light.trace_bound
+#check BGT.Gap.Power.Rotations.Sketch.adAverage_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.adAverage_square
+#check BGT.Gap.Power.Rotations.Sketch.adSum_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.adSum_square
+#check BGT.Gap.Power.Rotations.Sketch.realTr_scale_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.realTr_scale_square
+#check BGT.Gap.Power.Rotations.Sketch.sample_floor
+#print axioms BGT.Gap.Power.Rotations.Sketch.sample_floor
+#check BGT.Gap.Power.Rotations.Sketch.prefix_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.prefix_cost
+#check BGT.Gap.Power.Rotations.Sketch.projected_level
+#print axioms BGT.Gap.Power.Rotations.Sketch.projected_level
+#check BGT.Gap.Power.Rotations.Sketch.Disc.abel
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.abel
+#check BGT.Gap.Power.Rotations.Sketch.Disc.poly_append
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.poly_append
+#check BGT.Gap.Power.Rotations.Sketch.Disc.poly_succ
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.poly_succ
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Round.advance
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Round.advance
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Round.head
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Round.head
+#check BGT.Gap.Power.Rotations.Sketch.Disc.advance_eq
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.advance_eq
+#check BGT.Gap.Power.Rotations.Sketch.Disc.debit_limit
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.debit_limit
+#check BGT.Gap.Power.Rotations.Sketch.Disc.debit_room
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.debit_room
+#check BGT.Gap.Power.Rotations.Sketch.Disc.total_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.total_energy
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Maximal.join
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Maximal.join
+#check BGT.Gap.Power.Rotations.Sketch.Disc.joined_left
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.joined_left
+#check BGT.Gap.Power.Rotations.Sketch.Disc.joined_right
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.joined_right
+#check BGT.Gap.Power.Rotations.Sketch.Disc.joined_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.joined_sum
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.block_norm
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.block_norm
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.rect_norm
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.rect_norm
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Charge.and
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Charge.and
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Charge.mono
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Charge.mono
+#check BGT.Gap.Power.Rotations.Sketch.Disc.four_charge
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.four_charge
+#check BGT.Gap.Power.Rotations.Sketch.Disc.row_charge
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.row_charge
+#check BGT.Gap.Power.Rotations.Sketch.Disc.sum_charge
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.sum_charge
+#check BGT.Gap.Power.Rotations.Sketch.Disc.clean_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.clean_cost
+#check BGT.Gap.Power.Rotations.Sketch.Disc.regular_clean
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.regular_clean
+#check BGT.Gap.Power.Rotations.Sketch.Disc.dominated.bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.dominated.bound
+#check BGT.Gap.Power.Rotations.Sketch.Disc.split_parts
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.split_parts
+#check BGT.Gap.Power.Rotations.Sketch.Disc.screened_grid
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.screened_grid
+#check BGT.Gap.Power.Rotations.Sketch.Disc.tested_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.tested_row
+#check BGT.Gap.Power.Rotations.Sketch.Disc.tested_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.tested_small
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.all_rows
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.all_rows
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.one_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.one_row
+#check BGT.Gap.Power.Rotations.Sketch.Disc.high_end
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.high_end
+#check BGT.Gap.Power.Rotations.Sketch.Disc.debit_nonneg
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.debit_nonneg
+#check BGT.Gap.Power.Rotations.Sketch.Disc.realPoly_sub
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.realPoly_sub
+#check BGT.Gap.Power.Rotations.Sketch.Disc.tol_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.tol_pos
+#check BGT.Gap.Power.Rotations.Sketch.Disc.unweighted
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.unweighted
+#check BGT.Gap.Power.Rotations.Sketch.Disc.weighted
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.weighted
+#check BGT.Gap.Power.Rotations.Sketch.Disc.entry_complex
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.entry_complex
+#check BGT.Gap.Power.Rotations.Sketch.Disc.regular_difference
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.regular_difference
+#check BGT.Gap.Power.Rotations.Sketch.Disc.residual_complex
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.residual_complex
+#check BGT.Gap.Power.Rotations.Sketch.Disc.commute_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.commute_row
+#check BGT.Gap.Power.Rotations.Sketch.Disc.ctau_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.ctau_row
+#check BGT.Gap.Power.Rotations.Sketch.Disc.left_dominate
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.left_dominate
+#check BGT.Gap.Power.Rotations.Sketch.Disc.right_dominate
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.right_dominate
+#check BGT.Gap.Power.Rotations.Sketch.Disc.power_eval
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.power_eval
+#check BGT.Gap.Power.Rotations.Sketch.Disc.signal_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.signal_energy
+#check BGT.Gap.Power.Rotations.Sketch.Disc.signal_light
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.signal_light
+#check BGT.Gap.Power.Rotations.Sketch.Disc.left_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.left_cost
+#check BGT.Gap.Power.Rotations.Sketch.Disc.right_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.right_cost
+#check BGT.Gap.Power.Rotations.Sketch.Disc.good_signal
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.good_signal
+#check BGT.Gap.Power.Rotations.Sketch.Disc.small_inside
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.small_inside
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.col
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.col
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.gram
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.gram
+#check BGT.Gap.Power.Rotations.Sketch.Disc.corr_flip
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.corr_flip
+#check BGT.Gap.Power.Rotations.Sketch.Disc.corr_move
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.corr_move
+#check BGT.Gap.Power.Rotations.Sketch.Disc.corr_upper
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.corr_upper
+#check BGT.Gap.Power.Rotations.Sketch.Disc.grid_add
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.grid_add
+#check BGT.Gap.Power.Rotations.Sketch.Disc.grid_of_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.grid_of_sum
+#check BGT.Gap.Power.Rotations.Sketch.Disc.grid_pair
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.grid_pair
+#check BGT.Gap.Power.Rotations.Sketch.Disc.grid_residual
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.grid_residual
+#check BGT.Gap.Power.Rotations.Sketch.Disc.grid_scale
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.grid_scale
+#check BGT.Gap.Power.Rotations.Sketch.Disc.grid_sub
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.grid_sub
+#check BGT.Gap.Power.Rotations.Sketch.Disc.grid_estimate
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.grid_estimate
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Fence.and
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Fence.and
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Fence.conjugate
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Fence.conjugate
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Fence.travel
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Fence.travel
+#check BGT.Gap.Power.Rotations.Sketch.Disc.round_fence
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.round_fence
+#check BGT.Gap.Power.Rotations.Sketch.Disc.large_tail
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.large_tail
+#check BGT.Gap.Power.Rotations.Sketch.Disc.last
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.last
+#check BGT.Gap.Power.Rotations.Sketch.Disc.left_bounds
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.left_bounds
+#check BGT.Gap.Power.Rotations.Sketch.Disc.outer_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.outer_bound
+#check BGT.Gap.Power.Rotations.Sketch.Disc.maximal_exists
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.maximal_exists
+#check BGT.Gap.Power.Rotations.Sketch.Disc.poly_charge
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.poly_charge
+#check BGT.Gap.Power.Rotations.Sketch.Disc.orders_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.orders_cost
+#check BGT.Gap.Power.Rotations.Sketch.Disc.pair_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.pair_bound
+#check BGT.Gap.Power.Rotations.Sketch.Disc.pairing
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.pairing
+#check BGT.Gap.Power.Rotations.Sketch.Disc.tested_eq
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.tested_eq
+#check BGT.Gap.Power.Rotations.Sketch.Disc.parseval
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.parseval
+#check BGT.Gap.Power.Rotations.Sketch.Disc.phase_monomial
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.phase_monomial
+#check BGT.Gap.Power.Rotations.Sketch.Disc.multiply_conj
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.multiply_conj
+#check BGT.Gap.Power.Rotations.Sketch.Disc.phase_norm
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.phase_norm
+#check BGT.Gap.Power.Rotations.Sketch.Disc.phase_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.phase_sum
+#check BGT.Gap.Power.Rotations.Sketch.Disc.primitive
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.primitive
+#check BGT.Gap.Power.Rotations.Sketch.Disc.unit_square
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.unit_square
+#check BGT.Gap.Power.Rotations.Sketch.Disc.window_powers
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.window_powers
+#check BGT.Gap.Power.Rotations.Sketch.Disc.within_tol
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.within_tol
+#check BGT.Gap.Power.Rotations.Sketch.Disc.OnRadius.conjugate
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.OnRadius.conjugate
+#check BGT.Gap.Power.Rotations.Sketch.Disc.radial_exists
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.radial_exists
+#check BGT.Gap.Power.Rotations.Sketch.Disc.realPoly_conj
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.realPoly_conj
+#check BGT.Gap.Power.Rotations.Sketch.Disc.radial_point
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.radial_point
+#check BGT.Gap.Power.Rotations.Sketch.Disc.radius_tail
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.radius_tail
+#check BGT.Gap.Power.Rotations.Sketch.Disc.regular_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.regular_cost
+#check BGT.Gap.Power.Rotations.Sketch.Disc.next_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.next_bound
+#check BGT.Gap.Power.Rotations.Sketch.Disc.right_bounds
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.right_bounds
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Round.full
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Round.full
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Round.next
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Round.next
+#check BGT.Gap.Power.Rotations.Sketch.Disc.endpoint
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.endpoint
+#check BGT.Gap.Power.Rotations.Sketch.Disc.row_zero
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.row_zero
+#check BGT.Gap.Power.Rotations.Sketch.Disc.certify
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.certify
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.low
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.low
+#check BGT.Gap.Power.Rotations.Sketch.Disc.place_forward
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.place_forward
+#check BGT.Gap.Power.Rotations.Sketch.Disc.place_norm
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.place_norm
+#check BGT.Gap.Power.Rotations.Sketch.Disc.shifted
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.shifted
+#check BGT.Gap.Power.Rotations.Sketch.Disc.coeff_dom
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.coeff_dom
+#check BGT.Gap.Power.Rotations.Sketch.Disc.coeff_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.coeff_le
+#check BGT.Gap.Power.Rotations.Sketch.Disc.signal_control
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.signal_control
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Both.conjugate
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Both.conjugate
+#check BGT.Gap.Power.Rotations.Sketch.Disc.improve
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.improve
+#check BGT.Gap.Power.Rotations.Sketch.Disc.travel
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.travel
+#check BGT.Gap.Power.Rotations.Sketch.Disc.weak_origin
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.weak_origin
+#check BGT.Gap.Power.Rotations.Sketch.Disc.diagonal
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.diagonal
+#check BGT.Gap.Power.Rotations.Sketch.Disc.grid_low
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.grid_low
+#check BGT.Gap.Power.Rotations.Sketch.Disc.triangle
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.triangle
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.uniform
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.uniform
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.packet_norm
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.packet_norm
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.packet_pair
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Tiny.packet_pair
+#check BGT.Gap.Power.Rotations.Sketch.Disc.packet_inner
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.packet_inner
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Window.estimate
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Window.estimate
+#check BGT.Gap.Power.Rotations.Sketch.Disc.tiny_of_step
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.tiny_of_step
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Certified.commutator
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Certified.commutator
+#check BGT.Gap.Power.Rotations.Sketch.Disc.Certified.mixed
+#print axioms BGT.Gap.Power.Rotations.Sketch.Disc.Certified.mixed
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.across
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.across
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cross_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cross_sum
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mirror_cross
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mirror_cross
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.values_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.values_pos
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_double
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_double
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_faces
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_faces
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_incident
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_incident
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.energy_sub
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.energy_sub
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.masked_estimate
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.masked_estimate
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.projected_large
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.projected_large
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Aligned.count
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Aligned.count
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Aligned.left
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Aligned.left
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Aligned.right
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Aligned.right
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.align
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.align
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.compress_bessel
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.compress_bessel
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.compress_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.compress_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.branch
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.branch
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.incident_omit_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.incident_omit_pos
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.bulk
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.bulk
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.face_dom
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.face_dom
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.absorb_exp
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.absorb_exp
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.aggregate_tail
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.aggregate_tail
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.floor_dust
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.floor_dust
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.close
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.close
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.block_entry
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.block_entry
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.block_flip
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.block_flip
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.both_blocks
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.both_blocks
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cancel_blocks
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cancel_blocks
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.on_block
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.on_block
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.gram_amgm
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.gram_amgm
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.gram_area
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.gram_area
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mass_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mass_le
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mass_scale
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mass_scale
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mass_scale_col
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mass_scale_col
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.scale_area
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.scale_area
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.reduced_shadow
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.reduced_shadow
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.reduced_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.reduced_small
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.turn_reduced
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.turn_reduced
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.area_layout
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.area_layout
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cut_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cut_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cut_nonneg
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cut_nonneg
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cut_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cut_small
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mask_abs
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mask_abs
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.table_area
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.table_area
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.discard_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.discard_rank
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.ranges
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ranges
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.space_size
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.space_size
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.reduced_motion
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.reduced_motion
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mass_distance
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mass_distance
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.pair_distance
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.pair_distance
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.delete_weight
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.delete_weight
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.down_const
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.down_const
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.down_weight
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.down_weight
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tail_mass
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tail_mass
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.test_coordinate
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.test_coordinate
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.dust_high
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.dust_high
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.dust_low
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.dust_low
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.dust_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.dust_pos
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_card
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_card
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_dust
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_dust
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.ap
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ap
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.area_equiv
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.area_equiv
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.area_flip
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.area_flip
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.energy_equiv
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.energy_equiv
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.ep
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ep
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mass_equiv
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mass_equiv
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mass_flip
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mass_flip
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mp
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mp
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.pair_area
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.pair_area
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.entries_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.entries_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.entries_focus
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.entries_focus
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.entries_sub
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.entries_sub
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.entries_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.entries_sum
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.masked_entry
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.masked_entry
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.clip_fee
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.clip_fee
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cut_neg
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cut_neg
+#check BGT.Gap.Power.Rotations.Sketch.gram_flat
+#print axioms BGT.Gap.Power.Rotations.Sketch.gram_flat
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.marked_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.marked_sum
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_dust_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_dust_le
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.carry
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.carry
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.frame_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.frame_bound
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.pair_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.pair_bound
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.front_layout
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.front_layout
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.front_update
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.front_update
+#check BGT.Gap.Power.Rotations.Sketch.good_fit
+#print axioms BGT.Gap.Power.Rotations.Sketch.good_fit
+#check BGT.Gap.Power.Rotations.Sketch.repeat_headroom
+#print axioms BGT.Gap.Power.Rotations.Sketch.repeat_headroom
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.basic_fee
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.basic_fee
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.harmonic_fee
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.harmonic_fee
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.rule_sharp
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.rule_sharp
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mask_peel
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mask_peel
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.move_table
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.move_table
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.peel_update
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.peel_update
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.remove_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.remove_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mask_option
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mask_option
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.split_option
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.split_option
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.option_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.option_sum
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.joint
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.joint
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.positive
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.positive
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.price
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.price
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.reduce
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.reduce
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.full_line
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.full_line
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_preserves
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_preserves
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.unit_line
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.unit_line
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.pay_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.pay_test
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.test_insertions
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.test_insertions
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.erase_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.erase_small
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.erase_val
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.erase_val
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.small_colours
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.small_colours
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.split_links
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.split_links
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tagged_lists
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tagged_lists
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weighted_purity
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weighted_purity
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.faces_insert
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.faces_insert
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mark_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mark_pos
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mark_zero
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mark_zero
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.surplus_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.surplus_pos
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.compress_area
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.compress_area
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mirrorL
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mirrorL
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mirrorR
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mirrorR
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mirror_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mirror_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.charge_nonneg
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.charge_nonneg
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.one_across
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.one_across
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.one_within
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.one_within
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.clip_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.clip_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.colour_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.colour_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.gate_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.gate_bound
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.parse_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.parse_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.synth_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.synth_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_motion
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_motion
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_turn
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_turn
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.option_trace
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.option_trace
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.option_update
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.option_update
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_harmonic
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_harmonic
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.output_mass
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.output_mass
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_purity
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.scalar_purity
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.split_walsh
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.split_walsh
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Ignores.skip
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Ignores.skip
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.term_cross
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.term_cross
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.term_local
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.term_local
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.three_updates
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.three_updates
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.two_rows
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.two_rows
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.down_owed
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.down_owed
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.outside_erase
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.outside_erase
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.owed_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.owed_pos
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.up_owed
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.up_owed
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.harmonic_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.harmonic_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.ledger
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ledger
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.move_layout
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.move_layout
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.clip_area
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.clip_area
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.clip_column
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.clip_column
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.clip_one
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.clip_one
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.removal
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.removal
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.duplicate
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.duplicate
+#check BGT.Gap.Power.Rotations.Sketch.repeat_fit
+#print axioms BGT.Gap.Power.Rotations.Sketch.repeat_fit
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.off_diagonal
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.off_diagonal
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.term_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.term_sum
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.absorb_row
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.absorb_row
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.rule
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.rule
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tested_at
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tested_at
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.ceiling_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ceiling_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.coeff
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.coeff
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cross_cost_list
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cross_cost_list
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.pair_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.pair_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.overlap
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.overlap
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.shadow_error
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.shadow_error
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.shadow_step
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.shadow_step
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cut_shorten
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cut_shorten
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mask_two
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mask_two
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.two_layout
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.two_layout
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.space
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.space
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.deep_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.deep_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.deep_ignores
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.deep_ignores
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.insert_coordinates
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.insert_coordinates
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.pad_target
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.pad_target
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.variance_target
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.variance_target
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tests
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tests
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cross_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cross_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mass_change
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mass_change
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.thread_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.thread_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.ignores_trace
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ignores_trace
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.term_self
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.term_self
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.trace_dual
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.trace_dual
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mask_first
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mask_first
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.trim_at
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.trim_at
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.trim_entry
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.trim_entry
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.trim_insertions
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.trim_insertions
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.turn_dot
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.turn_dot
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.turn_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.turn_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.turn_layout
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.turn_layout
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.turn_pair
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.turn_pair
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.faces_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.faces_pos
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.incident_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.incident_pos
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.total_across
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.total_across
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.total_within
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.total_within
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.center_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.center_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.ordinary
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ordinary
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.ordinary_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ordinary_small
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.cut_compress
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cut_compress
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.split_update
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.split_update
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.vacant_frame
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.vacant_frame
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tagged_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tagged_variance
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.vector_at
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.vector_at
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.vector_motion
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.vector_motion
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.vector_size
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.vector_size
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.vector_turn
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.vector_turn
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_add
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_add
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_le
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_mul
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_mul
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_omit
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_omit
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_pos
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_pos
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_sum
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_surplus
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weight_surplus
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.within
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.within
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.within_charge
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.within_charge
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.within_energy
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.within_energy
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.within_trace
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.within_trace
+#check BGT.Gap.Power.Rotations.Sketch.Design.ray_step
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.ray_step
+#check BGT.Gap.Power.Rotations.Sketch.ray_ascent
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_ascent
+#check BGT.Gap.Power.Rotations.Sketch.ray_bucket
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_bucket
+#check BGT.Gap.Power.Rotations.Sketch.Design.ray_gap_ascent
+#print axioms BGT.Gap.Power.Rotations.Sketch.Design.ray_gap_ascent
+#check BGT.Gap.Power.Rotations.Sketch.ray_cross_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_cross_bound
+#check BGT.Gap.Power.Rotations.Sketch.ray_error
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_error
+#check BGT.Gap.Power.Rotations.Sketch.ray_shift_error
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_shift_error
+#check BGT.Gap.Power.Rotations.Sketch.ray_bessel
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_bessel
+#check BGT.Gap.Power.Rotations.Sketch.ray_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_sum
+#check BGT.Gap.Power.Rotations.Sketch.ray_total
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_total
+#check BGT.Gap.Power.Rotations.Sketch.ray_unit
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_unit
+#check BGT.Gap.Power.Rotations.Sketch.ray_capacity
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_capacity
+#check BGT.Gap.Power.Rotations.Sketch.ray_design_error
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_design_error
+#check BGT.Gap.Power.Rotations.Sketch.ray_middle
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_middle
+#check BGT.Gap.Power.Rotations.Sketch.ray_ratio
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_ratio
+#check BGT.Gap.Power.Rotations.Sketch.ray_compare
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_compare
+#check BGT.Gap.Power.Rotations.Sketch.ray_flip_inner
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_flip_inner
+#check BGT.Gap.Power.Rotations.Sketch.ray_flip_test
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_flip_test
+#check BGT.Gap.Power.Rotations.Sketch.ray_square_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_square_sum
+#check BGT.Gap.Power.Rotations.Sketch.ray_frame_adjoint
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_frame_adjoint
+#check BGT.Gap.Power.Rotations.Sketch.ray_frame_cut
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_frame_cut
+#check BGT.Gap.Power.Rotations.Sketch.ray_input
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_input
+#check BGT.Gap.Power.Rotations.Sketch.ray_operator
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_operator
+#check BGT.Gap.Power.Rotations.Sketch.ray_finish
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_finish
+#check BGT.Gap.Power.Rotations.Sketch.ray_path
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_path
+#check BGT.Gap.Power.Rotations.Sketch.ray_start_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_start_cost
+#check BGT.Gap.Power.Rotations.Sketch.ray_flat
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_flat
+#check BGT.Gap.Power.Rotations.Sketch.ray_round
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_round
+#check BGT.Gap.Power.Rotations.Sketch.rayMean_image
+#print axioms BGT.Gap.Power.Rotations.Sketch.rayMean_image
+#check BGT.Gap.Power.Rotations.Sketch.rayMean_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.rayMean_small
+#check BGT.Gap.Power.Rotations.Sketch.ray_dot_split
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_dot_split
+#check BGT.Gap.Power.Rotations.Sketch.ray_frame_left
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_frame_left
+#check BGT.Gap.Power.Rotations.Sketch.ray_frame_right
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_frame_right
+#check BGT.Gap.Power.Rotations.Sketch.ray_project
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_project
+#check BGT.Gap.Power.Rotations.Sketch.ray_score_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_score_cost
+#check BGT.Gap.Power.Rotations.Sketch.ray_score_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_score_le
+#check BGT.Gap.Power.Rotations.Sketch.ray_score_split
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_score_split
+#check BGT.Gap.Power.Rotations.Sketch.ray_seed
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_seed
+#check BGT.Gap.Power.Rotations.Sketch.ray_slack
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_slack
+#check BGT.Gap.Power.Rotations.Sketch.ray_start
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_start
+#check BGT.Gap.Power.Rotations.Sketch.ray_cross
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_cross
+#check BGT.Gap.Power.Rotations.Sketch.ray_dot
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_dot
+#check BGT.Gap.Power.Rotations.Sketch.ray_mean_id
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_mean_id
+#check BGT.Gap.Power.Rotations.Sketch.ray_test_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.ray_test_mean
+#check BGT.Gap.Power.Rotations.Sketch.screened_cov
+#print axioms BGT.Gap.Power.Rotations.Sketch.screened_cov
+#check BGT.Gap.Power.Rotations.Sketch.screened_quad
+#print axioms BGT.Gap.Power.Rotations.Sketch.screened_quad
+#check BGT.Gap.Power.Rotations.Sketch.screened_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.screened_variance
+#check BGT.Gap.Power.Rotations.Sketch.Sampling.stair_amplify
+#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.stair_amplify
+#check BGT.Gap.Power.Rotations.Sketch.Sampling.stair_le
+#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.stair_le
+#check BGT.Gap.Power.Rotations.Sketch.Sampling.stair_length
+#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.stair_length
+#check BGT.Gap.Power.Rotations.Sketch.Sampling.stair_terminal
+#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.stair_terminal
+#check BGT.Gap.Power.Rotations.Sketch.Sampling.stair_letters
+#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.stair_letters
+#check BGT.Gap.Power.Rotations.Sketch.Sampling.short_amplify
+#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.short_amplify
+#check BGT.Gap.Power.Rotations.Sketch.Sampling.mixes_relax
+#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.mixes_relax
+#check BGT.Gap.Power.Rotations.Sketch.Sampling.stair_shell
+#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.stair_shell
+#check BGT.Gap.Power.Rotations.Sketch.twice_budget
+#print axioms BGT.Gap.Power.Rotations.Sketch.twice_budget
+#check BGT.Gap.Power.Rotations.Sketch.twice_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.twice_price
+#check BGT.Gap.Power.Rotations.Sketch.twice_room
+#print axioms BGT.Gap.Power.Rotations.Sketch.twice_room
+#check BGT.Gap.Power.Rotations.Sketch.TwiceSpread.final_projection
+#print axioms BGT.Gap.Power.Rotations.Sketch.TwiceSpread.final_projection
+#check BGT.Gap.Power.Rotations.Sketch.twice_restore
+#print axioms BGT.Gap.Power.Rotations.Sketch.twice_restore
+#check BGT.Gap.Power.Rotations.Sketch.assembly_twice
+#print axioms BGT.Gap.Power.Rotations.Sketch.assembly_twice
+#check BGT.Gap.Power.Rotations.Sketch.twice_return
+#print axioms BGT.Gap.Power.Rotations.Sketch.twice_return
+#check BGT.Gap.Power.Rotations.Sketch.TwiceSpread.initial
+#print axioms BGT.Gap.Power.Rotations.Sketch.TwiceSpread.initial
+#check BGT.Gap.Power.Rotations.Sketch.TwiceSpread.low_rank
+#print axioms BGT.Gap.Power.Rotations.Sketch.TwiceSpread.low_rank
+#check BGT.Gap.Power.Rotations.Sketch.TwiceSpread.pair
+#print axioms BGT.Gap.Power.Rotations.Sketch.TwiceSpread.pair
+#check BGT.Gap.Power.Rotations.Sketch.cut_inner
+#print axioms BGT.Gap.Power.Rotations.Sketch.cut_inner
+#check BGT.Gap.Power.Rotations.Sketch.walsh_cell
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_cell
+#check BGT.Gap.Power.Rotations.Sketch.walsh_card
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_card
+#check BGT.Gap.Power.Rotations.Sketch.walsh_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_cost
+#check BGT.Gap.Power.Rotations.Sketch.walsh_fee
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_fee
+#check BGT.Gap.Power.Rotations.Sketch.freeze_tagged
+#print axioms BGT.Gap.Power.Rotations.Sketch.freeze_tagged
+#check BGT.Gap.Power.Rotations.Sketch.tagged_probe_change
+#print axioms BGT.Gap.Power.Rotations.Sketch.tagged_probe_change
+#check BGT.Gap.Power.Rotations.Sketch.tagged_entry
+#print axioms BGT.Gap.Power.Rotations.Sketch.tagged_entry
+#check BGT.Gap.Power.Rotations.Sketch.tagged_gram
+#print axioms BGT.Gap.Power.Rotations.Sketch.tagged_gram
+#check BGT.Gap.Power.Rotations.Sketch.tagged_sign
+#print axioms BGT.Gap.Power.Rotations.Sketch.tagged_sign
+#check BGT.Gap.Power.Rotations.Sketch.mean_tagged
+#print axioms BGT.Gap.Power.Rotations.Sketch.mean_tagged
+#check BGT.Gap.Power.Rotations.Sketch.mean_tagged_weight
+#print axioms BGT.Gap.Power.Rotations.Sketch.mean_tagged_weight
+#check BGT.Gap.Power.Rotations.Sketch.tagged_cov
+#print axioms BGT.Gap.Power.Rotations.Sketch.tagged_cov
+#check BGT.Gap.Power.Rotations.Sketch.walsh_pad_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_pad_bound
+#check BGT.Gap.Power.Rotations.Sketch.walsh_pad_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_pad_mean
+#check BGT.Gap.Power.Rotations.Sketch.walsh_pad_total
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_pad_total
+#check BGT.Gap.Power.Rotations.Sketch.tagged_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.tagged_price
+#check BGT.Gap.Power.Rotations.Sketch.common_tag
+#print axioms BGT.Gap.Power.Rotations.Sketch.common_tag
+#check BGT.Gap.Power.Rotations.Sketch.good_probe_norm
+#print axioms BGT.Gap.Power.Rotations.Sketch.good_probe_norm
+#check BGT.Gap.Power.Rotations.Sketch.probe_split
+#print axioms BGT.Gap.Power.Rotations.Sketch.probe_split
+#check BGT.Gap.Power.Rotations.Sketch.walsh_abs
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_abs
+#check BGT.Gap.Power.Rotations.Sketch.walsh_bit
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_bit
+#check BGT.Gap.Power.Rotations.Sketch.walsh_mean
+#print axioms BGT.Gap.Power.Rotations.Sketch.walsh_mean
+#check BGT.Gap.Power.Rotations.Sketch.bits_fit
+#print axioms BGT.Gap.Power.Rotations.Sketch.bits_fit
+#check BGT.Gap.Power.Rotations.Sketch.bits_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.bits_small
+#check BGT.Gap.Power.Rotations.Sketch.some_tag
+#print axioms BGT.Gap.Power.Rotations.Sketch.some_tag
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -5789,5 +6807,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 2354 then throwError "Only {checked} theorems were audited"
+  if checked < 2792 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

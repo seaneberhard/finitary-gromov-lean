@@ -2,7 +2,8 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.RemovalBudget
-public import PowerGap.WideInserts
+public import PowerGap.SafeInserts
+public import PowerGap.AdaptiveOrder
 
 /-! Early removal gives additional control of the next insertion component. -/
 
@@ -31,26 +32,26 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 
 theorem early_drop (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^15000)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : StableSpread L (power t 7520) (t^190650))
-    (wide : StableSpread L l (t^190650)) (lp : 1 ≤ l)
-    (captures : Captures (relatives s U) _root_.id (t^190650)
-      (scalarTrack t i h*tower t 109190) (tower t 109070)⁻¹ Q)
+    (spread : StableSpread L (power t 7520) (t^199100))
+    (wide : StableSpread L l (t^199100)) (lp : 1 ≤ l)
+    (captures : Captures (relatives s U) _root_.id (t^199100)
+      (scalarTrack t i h*tower t 114150) (tower t 114030)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ scalarTrack t i h*tower t 109190) :
+    (cost : tower t 5*ε ≤ scalarTrack t i h*tower t 114150) :
     ∃ W, l * ‖L.starProjection W‖ ≤ 1/20 ∧ ‖W‖ ≤ 2/3 ∧
       InPlace b c s U W (tower t 5*ε/4) ∧
-      ‖firstOp Qᗮ.starProjection (T-L.starProjection T-W)‖ ≤ (tower t 109070)⁻¹ := by
+      ‖firstOp Qᗮ.starProjection (T-L.starProjection T-W)‖ ≤ (tower t 114030)⁻¹ := by
   let Z := Lᗮ.starProjection T
   have zn : ‖Z‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans norm
   have zf : InPlace b c s U Z ε := (stable.orth b c).project b c fix
   have sm := mul_le_mul_of_nonneg_right (removal_factor big a.dim) p
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ scalarTrack t i h*tower t 109190 := by
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ scalarTrack t i h*tower t 114150 := by
     have w := tower_pos t 5
     nlinarith only [sm,cost,p,mul_nonneg w.le p]
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^218898).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^215398).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z
@@ -62,7 +63,7 @@ theorem early_drop (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^15000
     wn,w,?_⟩
   have eq : T-L.starProjection T = Z := by unfold Z; rw [L.starProjection_orthogonal]; rfl
   rw [eq,show W = Z-firstOp P.starProjection Z from first_orth _ _,sub_sub_cancel]
-  have dp := inv_nonneg.mpr (tower_pos t 109070).le
+  have dp := inv_nonneg.mpr (tower_pos t 114030).le
   exact (first_capture captures rank.le (fun v hv => (pf v hv).trans ok) dp Z).trans
     (mul_le_of_le_one_right dp zn)
 

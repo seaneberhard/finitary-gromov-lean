@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.DiscEnergy
 public import PowerGap.CommutatorGrid
 
 /-! One commutator squares the bias up to a small complex error. Further conclusions hold if the first one or two traces start small. -/
@@ -31,10 +32,17 @@ def TwoTraces (J : E →L[ℝ] E) (V : Rot E) : Prop :=
 def ShortTail (L : ℕ) (J : E →L[ℝ] E) (V : Rot E) : Prop :=
   ∑ k ∈ range L, ‖traces J V (k+1)‖ ≤ 1/100
 
+theorem ShortTail.light (h : ShortTail L J V) : Disc.Light L V := by
+  refine (sum_le_sum ?_).trans (show ∑ k ∈ range L, ‖traces J V (k+1)‖ ≤ 1/100 from h)
+  intro k _
+  have g : |Disc.coeff V k| ≤ 1 := (tau_bound _).trans (norm_op _)
+  rw [← sq_abs,sq]
+  exact (mul_le_of_le_one_left (abs_nonneg _) g).trans (Disc.coeff_le V J k)
+
 structure SquaresBias (L : ℕ) (ε : ℝ) (J : E →L[ℝ] E) (V W : Rot E) : Prop where
   first : ‖ctau J (op W) - ((bias J V)^2:ℝ)‖ ≤ ε
   second : bias J V ≤ 1/100 → TwoTraces J W
-  tail : TwoTraces J V → ShortTail L J W
+  tail : TwoTraces J V → Disc.Light L W
 
 theorem SquaresBias.upper (p : SquaresBias L ε J V W) :
     bias J W ≤ (bias J V)^2 + ε := by
@@ -83,7 +91,7 @@ theorem commutator_step (s : ScalarList J K) (u : Commute J (op U)) (l : 2 ≤ L
     (r : Meets L ε (endGrid J V U) (startGrid J V U)) :
     SquaresBias L ε J V ⁅V,U⁆ := by
   have h := commutator_first s u (by omega : 1 ≤ L) p
-  refine ⟨h,?_,commutator_tail s u e p r⟩
+  refine ⟨h,?_,fun v => (commutator_tail s u e p r v).light⟩
   intro v
   have a := (norm_sub_norm_le _ _).trans h
   rw [Complex.norm_real,Real.norm_of_nonneg (sq_nonneg _)] at a

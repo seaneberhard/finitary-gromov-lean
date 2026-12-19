@@ -28,7 +28,7 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem phase_cell {I : Type} {s : Finset I} {d : ℕ} (big : 600001 ≤ t)
-    (rank : t^218898 ≤ d) (ne : s.Nonempty) (f : I → ℂ) (bd : ∀ i ∈ s, ‖f i‖ ≤ 1) :
+    (rank : t^215398 ≤ d) (ne : s.Nonempty) (f : I → ℂ) (bd : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ∃ u ⊆ s, u.Nonempty ∧ s.card ≤ rowLoss d*u.card ∧
       ∀ i ∈ u, ∀ j ∈ u, ‖f i-f j‖ ≤ ((2:ℝ)^(t^4))⁻¹ := by
   obtain ⟨u,sub,n,c,q⟩ := complex_cell ne f bd (t^4)
@@ -38,7 +38,7 @@ theorem phase_cell {I : Type} {s : Finset I} {d : ℕ} (big : 600001 ≤ t)
     (by decide : 0 < 2) (show (t^4+3)*2 ≤ 4*d by omega))),q⟩
 
 theorem scalar_part [Nontrivial E] (big : 600001 ≤ t)
-    (rank : t^218898 ≤ finrank ℝ E) (p : ScalarList J K) (ne : a.Nonempty)
+    (rank : t^215398 ≤ finrank ℝ E) (p : ScalarList J K) (ne : a.Nonempty)
     (high : ∀ Y ∈ a, 1-bias J (X⁻¹*Y) ≤ invPower t 204) :
     ∃ u ⊆ a, u.Nonempty ∧ a.card ≤ rowLoss (finrank ℝ E)*u.card ∧
       ∀ Y ∈ u, ∀ Z ∈ u, separation Y Z ≤ invPower t 100/2 := by

@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.RegroupSlot
+public import PowerGap.PairResolution
 
 /-! Projecting in any chosen slot acts dually on that coordinate of every product tensor. -/
 

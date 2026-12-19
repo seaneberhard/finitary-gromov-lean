@@ -19,12 +19,12 @@ set_option exponentiation.threshold 1200000
 variable {t : ℕ} {d r : ℝ}
 
 theorem test_orders (big : 600001 ≤ t) (d : ℕ) :
-    10*t^(powerLength t d) + 17 ≤ momentOrder t d := by
-  have p : 1 ≤ t^(powerLength t d) := Nat.one_le_pow _ _ (by omega)
-  have e : 27*t^(powerLength t d) ≤ t^(powerLength t d+1) := by
-    rw [pow_succ' t (powerLength t d)]
+    10*t^(powerLength t d+6) + 17 ≤ momentOrder t d := by
+  have p : 1 ≤ t^(powerLength t d+6) := Nat.one_le_pow _ _ (by omega)
+  have e : 27*t^(powerLength t d+6) ≤ t^(powerLength t d+6+1) := by
+    rw [pow_succ' t (powerLength t d+6)]
     exact Nat.mul_le_mul_right _ (by omega)
-  exact le_trans (by omega : 10*t^(powerLength t d) + 17 ≤ 27*t^(powerLength t d))
+  exact le_trans (by omega : 10*t^(powerLength t d+6) + 17 ≤ 27*t^(powerLength t d+6))
     (e.trans (Nat.pow_le_pow_right (by omega) (by omega)))
 
 theorem square_loss {l : ℝ} :

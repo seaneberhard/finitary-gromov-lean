@@ -29,8 +29,8 @@ variable {V W : Rot E} {ε : ℝ}
 set_option exponentiation.threshold 1200000
 variable {t i h q n : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)] {D : Finset (Rot E)}
 
-def BiasedWord (t L : ℕ) (J : E →L[ℝ] E) (W : Rot E) : Prop :=
-  invPower t 68610 ≤ tau (op W) ∧ ShortTail L J W
+def BiasedWord (t L : ℕ) (_J : E →L[ℝ] E) (W : Rot E) : Prop :=
+  invPower t 68610 ≤ tau (op W) ∧ Disc.Light L W
 
 end Sketch
 end BGT.Gap.Power.Rotations

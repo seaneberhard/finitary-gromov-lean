@@ -1,10 +1,11 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.DiscPowers
 public import PowerGap.ScreenRead
 public import PowerGap.ShieldedJoint
 
-/-! The deterministic loss is linear in the number of moments and in the relative exceptional rank. -/
+/-! The deterministic linear loss need only be paid on a shorter prefix. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -33,22 +34,31 @@ set_option exponentiation.threshold 1200000
 
 variable {U : Rot E} {m L : ℕ}
 
+theorem prefix_cost {d : ℕ} (big : 600001 ≤ t) (rank : t^215398 ≤ d) :
+    4000*power t (Disc.prefixDegree (powerLength t d)+40)*power t 199100 ≤ (d:ℝ) := by
+  rw [mul_assoc,power_mul]
+  have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 215398).trans_le rank
+  exact (power_gain big (by unfold Disc.prefixDegree powerLength; omega :
+      Disc.prefixDegree (powerLength t d)+40+199100 < Nat.log t d)
+    (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
+
 omit [FiniteDimensional ℝ E] in
-theorem screen_budget (big : 600001 ≤ t) (rk : t^218898 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^190650) :
+theorem screen_budget (big : 600001 ≤ t) (rk : t^215398 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^199100) :
     let f := 4*dR Q*(dR E)⁻¹
-    0 ≤ f ∧ (↑(t^(powerLength t (finrank ℝ E)):ℕ):ℝ)*f ≤ 1 ∧
-      (power t 2)⁻¹ + 96*((↑(t^(powerLength t (finrank ℝ E)):ℕ):ℝ)*f) ≤ (power t 1)⁻¹ := by
+    0 ≤ f ∧ (↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f ≤ 1 ∧
+      (power t 2)⁻¹ + 96*((↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f) ≤ (power t 1)⁻¹ := by
   intro f
-  have b : power t 218898 ≤ dR E := by unfold power dR; exact_mod_cast rk
-  have c : dR Q ≤ power t 190650 := by unfold power dR; exact_mod_cast q
+  have b : power t 215398 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have c : dR Q ≤ power t 199100 := by unfold power dR; exact_mod_cast q
   have dp := (power_pos big _).trans_le b
   have rp := dR_nonneg Q
-  have u : power t (powerLength t (finrank ℝ E))*f ≤ (power t 2)⁻¹ := by
+  have u : power t (Disc.prefixDegree (powerLength t (finrank ℝ E)))*f ≤ (power t 2)⁻¹ := by
     unfold f
     rw [← mul_assoc,← div_eq_mul_inv,← one_div,
       div_le_div_iff₀ dp (power_pos big _),one_mul,mul_left_comm _ (4:ℝ),mul_assoc]
-    apply le_trans _ (spread_cost big rk)
+    apply le_trans _ (prefix_cost big rk)
     refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left c (power_pos big _).le) (power_pos big _).le)
         (by norm_num : (0:ℝ) ≤ 4)).trans ?_
@@ -58,7 +68,7 @@ theorem screen_budget (big : 600001 ≤ t) (rk : t^218898 ≤ finrank ℝ E)
   have z : 97*(power t 2)⁻¹ ≤ (power t 1)⁻¹ := by
     rw [← div_eq_mul_inv,← one_div,div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul]
     exact power_gain big (by decide) (by norm_num)
-  change _ + 96*(power t (powerLength t (finrank ℝ E))*f) ≤ _
+  change _ + 96*(power t (Disc.prefixDegree (powerLength t (finrank ℝ E)))*f) ≤ _
   linarith only [u,z]
 
 end Sketch

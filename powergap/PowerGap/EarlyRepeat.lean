@@ -35,13 +35,13 @@ theorem early_linear (M : E →L[ℝ] E) (a : ℝ) (T : E ⊗[ℝ] F) :
 
 theorem early_repeat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^15000)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : StableSpread L (power t 7520) (t^190650))
-    (wide : StableSpread L l (t^190650)) (lp : 1 ≤ l)
-    (captures : Captures (relatives s U) _root_.id (t^190650)
-      (scalarTrack t i h*tower t 109190) (tower t 109070)⁻¹ Q)
+    (spread : StableSpread L (power t 7520) (t^199100))
+    (wide : StableSpread L l (t^199100)) (lp : 1 ≤ l)
+    (captures : Captures (relatives s U) _root_.id (t^199100)
+      (scalarTrack t i h*tower t 114150) (tower t 114030)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (small : l*(tower t 109070)⁻¹ ≤ 1/20)
-    (q : ℕ) (cost : (tower t 5)^q*ε ≤ scalarTrack t i h*tower t 109190) :
+    (small : l*(tower t 114030)⁻¹ ≤ 1/20)
+    (q : ℕ) (cost : (tower t 5)^q*ε ≤ scalarTrack t i h*tower t 114150) :
     l * ‖firstOp Qᗮ.starProjection T‖ ≤ l * ‖L.starProjection T‖ + 1 + l*(2/3)^q := by
   have p₀ := zero_le_one.trans lp
   induction q generalizing T ε with

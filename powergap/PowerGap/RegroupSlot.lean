@@ -1,7 +1,8 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.PairResolution
+public import PowerGap.SlotInsert
+public import PowerGap.ProductAction
 
 /-! An isometric regrouping that puts any chosen tensor slot first and preserves the rotation action. -/
 

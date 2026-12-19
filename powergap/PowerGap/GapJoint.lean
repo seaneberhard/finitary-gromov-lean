@@ -31,11 +31,11 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_fiber (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (_d : Design law Q q t i h s₀ R J K)
-    (_step : j ≤ t^108880) (inside : j ≤ n)
-    (fit : l+2 ≤ 27220) (lo : 20 ≤ l)
+    (_step : j ≤ t^113840) (inside : j ≤ n)
+    (fit : l+2 ≤ 28420) (lo : 20 ≤ l)
     (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (sub : a ⊆ (relatives s₀ R)^orbitLength t q j) (sep : Apart a (fixedR t))
-    (_tail : ShortTail (t^(powerLength t (finrank ℝ E))) J W) (main : SparseAd t e W H)
+    (_tail : Disc.Light (t^(powerLength t (finrank ℝ E))) W) (main : SparseAd t e W H)
     (orbit : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ fixedS t) :
     a.card ≤ 2^(finrank ℝ E*t^(gapCharge l)) := by
   let := Ready.nontrivial p
@@ -52,11 +52,11 @@ theorem Design.gap_fiber (scale : BlockScale t (finrank ℝ E) e)
 
 theorem Design.gap_orbit (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (_step : j ≤ t^108880) (inside : j ≤ n)
-    (fit : l+2 ≤ 27220) (lo : 20 ≤ l)
+    (_step : j ≤ t^113840) (inside : j ≤ n)
+    (fit : l+2 ≤ 28420) (lo : 20 ≤ l)
     (g : Net ((relatives s₀ R)^orbitLength t q j) (fixedR t) a)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
-    (_tail : ShortTail (t^(powerLength t (finrank ℝ E))) J W) (main : SparseAd t e W H)
+    (_tail : Disc.Light (t^(powerLength t (finrank ℝ E))) W) (main : SparseAd t e W H)
     (net : Net (a.image (turn W)) (fixedS t) b) :
     a.card ≤ 2^(finrank ℝ E*t^(gapCharge l))*b.card := by
   classical

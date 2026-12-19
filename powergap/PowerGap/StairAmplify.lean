@@ -29,7 +29,7 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
 omit [Finite I] in
 theorem stair_amplify {l x w d : ℕ} (big : 600001 ≤ t)
     (small : 20 ≤ d) (large : d ≤ 5900) (start : j*d+5*d ≤ x)
-    (stop : x ≤ j*d+5*d+9) (fit : x+d+10 ≤ w) (last : 11*d+10 ≤ w)
+    (stop : x ≤ j*d+5*d+39) (fit : x+d+10 ≤ w) (last : 11*d+80 ≤ w)
     (span : x ≤ t) (dp : 0 < l)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)
     (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t w))

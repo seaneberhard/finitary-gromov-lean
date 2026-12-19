@@ -27,18 +27,18 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 omit [Finite I] in
-theorem short_amplify {l x : ℕ} (big : 600001 ≤ t) (small : 200 ≤ x)
+theorem short_amplify {l x : ℕ} (big : 600001 ≤ t) (small : 800 ≤ x)
     (large : x ≤ 59000) (dp : 0 < l)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)
-    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t (x+x/10+10)))
+    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t (x+x/40+10)))
     (sub : s ⊆ S) (sep : Separated R s (invPower t x))
-    (many : 2^(l*t^(k+30)) < s.card) (j : ℕ) :
+    (many : 2^(l*t^(k+180)) < s.card) (j : ℕ) :
     ∃ f ⊆ D^(orbitLength t q j), Apart f (invPower t 100) ∧ 2^(l*t^k) < f.card := by
-  obtain ⟨f,sf,af,cf⟩ := stair_amplify (d := x/10) (j := 5) (k := k) big
+  obtain ⟨f,sf,af,cf⟩ := stair_amplify (d := x/40) (j := 35) (k := k) big
     (by omega) (by omega) (by omega) (by omega) le_rfl (by omega) (by omega)
     dp one sym diff short mix sub sep many
   exact ⟨f,sf.trans (pow_subset_pow_right one (orbit_poly big q j
-    (60001+5*30001) (by decide))),af,cf⟩
+    (60001+35*30001) (by decide))),af,cf⟩
 
 end Sampling
 

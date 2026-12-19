@@ -42,20 +42,20 @@ theorem common_trace [Nontrivial E] (h : a.Nonempty)
   rw [real_inner_comm,frame_inner,adj_op_inv,inv_one,map_one,one_mul,eq] at f
   exact pow_le_pow_left₀ p (hi.trans f) _
 
-theorem opening_fee {v : ℕ} (top : v ≤ 42315) (e : ℕ) :
+theorem opening_fee {v : ℕ} (top : v ≤ 44265) (e : ℕ) :
     (openGain e v+42)*800 ≤ (openGain e v+155)*799 := by have := openIndex_range e; unfold openGain; omega
 
-theorem opening_budget (big : 600001 ≤ t) {d v : ℕ} (base : t^215398 ≤ d)
-    (low : openIndex e+2 ≤ v) (top : v ≤ 42315) (small : n ≤ rounds t (openGain e v)) :
-    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^215350 := by
+theorem opening_budget (big : 600001 ≤ t) {d v : ℕ} (base : t^211498 ≤ d)
+    (low : openIndex e+2 ≤ v) (top : v ≤ 44265) (small : n ≤ rounds t (openGain e v)) :
+    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^211300 := by
   have dp := (pow_pos (by omega : 0 < t) _).trans_le base
   have := openIndex_range e
   exact charge_budget big dp (by unfold openPrice; omega)
     (by unfold openPrice openGain; omega) small (opening_fee top e)
 
-theorem opening_cost (big : 600001 ≤ t) {d v : ℕ} (base : t^215398 ≤ d)
-    (low : openIndex e+2 ≤ v) (top : v ≤ 42315) (small : n ≤ rounds t (openGain e v)) :
-    charges t (2*(d*t^(openPrice e v))) n+1 ≤ d*t^215350 := by
+theorem opening_cost (big : 600001 ≤ t) {d v : ℕ} (base : t^211498 ≤ d)
+    (low : openIndex e+2 ≤ v) (top : v ≤ 44265) (small : n ≤ rounds t (openGain e v)) :
+    charges t (2*(d*t^(openPrice e v))) n+1 ≤ d*t^211300 := by
   have p : 0 < d := (pow_pos (by omega : 0 < t) _).trans_le base
   exact (Nat.add_le_add_left (by omega : 1 ≤ 20*d) _).trans (opening_budget big base low top small)
 

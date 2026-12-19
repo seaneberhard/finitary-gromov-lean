@@ -24,7 +24,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 set_option exponentiation.threshold 1200000
 
-theorem opening_motion {v : ℕ} (top : v ≤ 42315) (big : 600001 ≤ t) (j e : ℕ) :
+theorem opening_motion {v : ℕ} (top : v ≤ 44265) (big : 600001 ≤ t) (j e : ℕ) :
     power t (2*v) * intermediate t j ≤ invPower t (openIndex e+2) := by
   have := openIndex_range e
   have a := (inter_step t j).le.trans (dyadic_small _ _)

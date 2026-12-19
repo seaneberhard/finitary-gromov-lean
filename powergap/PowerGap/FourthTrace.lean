@@ -25,15 +25,15 @@ variable {t M B I : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 1200000
 
 theorem fourth_trace (big : 600001 ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : t^(2*(2*B-I)+3) ≤ M) (ms : M ≤ t^84900)
+    (room : t^(2*(2*B-I)+3) ≤ M) (ms : M ≤ t^88860)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^84900 →
+    (step : ∀ k, 0 < k → k ≤ M^88860 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^84900*(M*M) → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^88860*(M*M) → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^84900 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^88860 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(2*v) < localOrder A M k ∧
       ∑ j ∈ range (t^(2*v)), W (k*(j+1))^2 ≤ (t:ℝ)^195 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
@@ -49,7 +49,7 @@ theorem fourth_trace (big : 600001 ≤ t) (lo : 0 < I) (ib : I ≤ B)
     exact score_lower big room entry
   have two : (2:ℝ) < (t:ℝ)^3 :=
     tp.trans_le (by simpa only [pow_one] using pow_le_pow_right₀ tp' (show (1:ℕ) ≤ 3 by decide))
-  have cap (i : ℕ) : quality A Z M i ≤ (t:ℝ)^84900 :=
+  have cap (i : ℕ) : quality A Z M i ≤ (t:ℝ)^88860 :=
     (quality_le _ _ _ _ (clip i).1 ((clip i).2.trans (unit i).2)).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,h,gain⟩ := local_maximum (by omega : 2 ≤ t) mp
     (one_lt_two.trans (two.trans_le init)) cap
@@ -78,7 +78,7 @@ theorem fourth_trace (big : 600001 ≤ t) (lo : 0 < I) (ib : I ≤ B)
   have b := score_room big vp (clip k).1 ((clip k).2.trans vhi) a
   refine ⟨k,kp,km,v,iv,vb,vlo,b,?_⟩
   have rm := local_bound A M k
-  have u := root_average big mp (ms.trans (Nat.pow_le_pow_right p (by decide : 84900 ≤ 85000)))
+  have u := root_average big mp (ms.trans (Nat.pow_le_pow_right p (by decide : 88860 ≤ 88960)))
     (by omega : t^(2*v) ≤ M) (step k kp km) (clip k).1 gain
   apply le_of_mul_le_mul_left _ (pow_pos tp₀ I)
   rw [mul_sum]

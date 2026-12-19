@@ -30,8 +30,8 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem terminal_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {w z b₀ : ℕ} (fee : 515405 ≤ 215397+213400+w)
-    (small : b₀ ≤ 400) (room : z+t^w ≤ t^113840)
+    {w z b₀ : ℕ} (fee : 511505 ≤ 211497+209500+w)
+    (small : b₀ ≤ 400) (room : z+t^w ≤ t^119040)
     {W : Rot E} (mem : W ∈ (relatives S R)^orbitLength t q z)
     (bias : invPower t b₀ ≤ tau (op W)) (tail : Disc.Light (t^(powerLength t (finrank ℝ E))) W) : False := by
   have start : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W :=
@@ -41,34 +41,34 @@ theorem terminal_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S 
 
 theorem successive_ascents {e : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {w : ℕ} (lo : 113839 ≤ w) (fee : 515405 ≤ 215397+213400+w)
-    (b₀ : ℕ) (top : b₀ ≤ 56842) (band : 199110+b₀ ≤ e)
-    (z : ℕ) (room : z+(2*b₀+1)*t^w ≤ t^113840)
+    {w : ℕ} (lo : 119039 ≤ w) (fee : 511505 ≤ 211497+209500+w)
+    (b₀ : ℕ) (top : b₀ ≤ 59622) (band : 208410+b₀ ≤ e) (high : b₀ ≤ openStart e)
+    (z : ℕ) (room : z+(2*b₀+1)*t^w ≤ t^119040)
     {W : Rot E} (mem : W ∈ (relatives S R)^orbitLength t q z)
     (bias : invPower t b₀ ≤ tau (op W)) (tail : Disc.Light (t^(powerLength t (finrank ℝ E))) W) : False := by
   induction b₀ generalizing W z with
   | zero =>
     exact terminal_ascent p d fee (by decide) (by simpa using room) mem bias tail
   | succ b₀ ih =>
-    have room' : (z+2*t^w)+(2*b₀+1)*t^w ≤ t^113840 := by
+    have room' : (z+2*t^w)+(2*b₀+1)*t^w ≤ t^119040 := by
       rw [show 2*(b₀+1)+1 = 2+(2*b₀+1) by omega,add_mul,← add_assoc] at room
       exact room
-    have spare : z+t^w ≤ t^113840 := by omega
+    have spare : z+t^w ≤ t^119040 := by omega
     by_cases last : b₀+1 ≤ 400
     · exact terminal_ascent p d fee last spare mem bias tail
     have start : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W := ⟨(invPower_mono big (top.trans (by decide))).trans bias,tail⟩
-    obtain ⟨V,v,m,k⟩ := d.gap_step scale p (by omega : 400 < b₀+1) top band
+    obtain ⟨V,v,m,k⟩ := d.gap_step scale p (by omega : 400 < b₀+1) top band high
       (by unfold gapIndex; omega) (by omega) (by omega) spare mem start bias
-    exact ih (by omega) (by omega) (z+2*t^w) room' v m k
+    exact ih (by omega) (by omega) (by omega) (z+2*t^w) room' v m k
 
 theorem two_ascents (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {w : ℕ} (lo : 113839 ≤ w) (hi : w < 113840) (fee : 515405 ≤ 215397+213400+w) : False := by
+    {w : ℕ} (lo : 119039 ≤ w) (hi : w < 119040) (fee : 511505 ≤ 211497+209500+w) : False := by
   obtain ⟨e,scale⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
   obtain ⟨W,m,bias,tail⟩ := d.after_opening scale p
   exact successive_ascents scale p d (by omega) fee (openStart e) (openStart_range e).1
-    ((openStart_range e).2 scale.lo) _
-    ((Nat.add_le_add_left (Nat.mul_le_mul_right _ (show 2*openStart e+1 ≤ 2*56842+1 by
+    ((openStart_range e).2 scale.lo) le_rfl _
+    ((Nat.add_le_add_left (Nat.mul_le_mul_right _ (show 2*openStart e+1 ≤ 2*59622+1 by
       have := openStart_range e; omega)) _).trans (opening_windows_fit big (by omega) hi))
     m bias tail
 

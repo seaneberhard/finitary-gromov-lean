@@ -30,9 +30,9 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 
 variable {r : ℕ}
 
-theorem windows_fit (big : 600001 ≤ t) (l : r < 113840) :
-    0+(2*68610+1)*t^r ≤ t^113840 := by
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show r+1 ≤ 113840 from l)
+theorem windows_fit (big : 600001 ≤ t) (l : r < 119040) :
+    0+(2*68610+1)*t^r ≤ t^119040 := by
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show r+1 ≤ 119040 from l)
   rw [pow_succ'] at k
   rw [zero_add]
   exact (Nat.mul_le_mul_right _ (by omega)).trans k

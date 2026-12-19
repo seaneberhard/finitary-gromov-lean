@@ -54,7 +54,7 @@ theorem SafePair.start_or_high (p : SafePair t D J V) (big : 600001 ≤ t)
   intro i ip hi
   have u := two_openingLength big
   have v : i ≤ openingPowers t := by omega
-  apply le_trans _ (invPower_mono big (show 7002 ≤ openIndex e+2 by have := openIndex_range e; omega))
+  apply le_trans _ (invPower_mono big (show 1002 ≤ openIndex e+2 by have := openIndex_range e; omega))
   apply b.low (p.first i v) (low i ip v)
   rw [← pow_mul]
   exact low _ (by omega) (by omega)

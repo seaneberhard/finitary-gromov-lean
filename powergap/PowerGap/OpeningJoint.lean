@@ -30,10 +30,10 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 theorem Design.opening_fiber {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (_d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^82000)
+    (step : j ≤ t^90000)
     (sub : a ⊆ (relatives s₀ R)^orbitLength t q j) (sep : Apart a (fixedR t))
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J)
-    (start : OpeningWord t b₀ J W) (sharp : 2*b₀+215400 ≤ e+34)
+    (start : OpeningWord t b₀ J W) (sharp : 2*b₀+211500 ≤ e+34)
     (orbit : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ fixedS t) :
     a.card ≤ 2^(finrank ℝ E*t^(openPrice e b₀)) := by
   let := Ready.nontrivial p
@@ -52,10 +52,10 @@ theorem Design.opening_fiber {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) 
 
 theorem Design.opening_orbit {b₀ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (step : j ≤ t^82000)
+    (step : j ≤ t^90000)
     (g : Net ((relatives s₀ R)^orbitLength t q j) (fixedR t) a)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J)
-    (start : OpeningWord t b₀ J W) (sharp : 2*b₀+215400 ≤ e+34)
+    (start : OpeningWord t b₀ J W) (sharp : 2*b₀+211500 ≤ e+34)
     (net : Net (a.image (turn W)) (fixedS t) b) :
     a.card ≤ 2^(finrank ℝ E*t^(openPrice e b₀))*b.card := by
   classical

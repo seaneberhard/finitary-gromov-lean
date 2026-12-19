@@ -31,8 +31,8 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_fiber (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (_d : Design law Q q t i h s₀ R J K)
-    (_step : j ≤ t^113840) (inside : j ≤ n)
-    (fit : l+2 ≤ 28420) (lo : 20 ≤ l)
+    (_step : j ≤ t^119040) (inside : j ≤ n)
+    (fit : l+2 ≤ 29810) (lo : 20 ≤ l) (sharp : 211500+3*l ≤ e+3300)
     (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (sub : a ⊆ (relatives s₀ R)^orbitLength t q j) (sep : Apart a (fixedR t))
     (_tail : Disc.Light (t^(powerLength t (finrank ℝ E))) W) (main : SparseAd t e W H)
@@ -41,7 +41,7 @@ theorem Design.gap_fiber (scale : BlockScale t (finrank ℝ E) e)
   let := Ready.nontrivial p
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
-  have v := main.gap_cell big arc p.units scale.hi b fit lo (Ready.gap_rank scale p fit b)
+  have v := main.gap_cell big arc p.units scale.hi b fit lo sharp
     (fun _ x _ z => Ready.gap_orbit p inside (sub x) (sub z)) sep
     (fixed_floor big _ (by omega)) U
     (Ready.common_orbit p U (L := orbitLength t q j) (Nat.mul_le_mul_right _
@@ -52,8 +52,8 @@ theorem Design.gap_fiber (scale : BlockScale t (finrank ℝ E) e)
 
 theorem Design.gap_orbit (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (_step : j ≤ t^113840) (inside : j ≤ n)
-    (fit : l+2 ≤ 28420) (lo : 20 ≤ l)
+    (_step : j ≤ t^119040) (inside : j ≤ n)
+    (fit : l+2 ≤ 29810) (lo : 20 ≤ l) (sharp : 211500+3*l ≤ e+3300)
     (g : Net ((relatives s₀ R)^orbitLength t q j) (fixedR t) a)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (_tail : Disc.Light (t^(powerLength t (finrank ℝ E))) W) (main : SparseAd t e W H)
@@ -65,7 +65,7 @@ theorem Design.gap_orbit (scale : BlockScale t (finrank ℝ E) e)
     (fun V hv => (hf _ (mem_image_of_mem _ hv)).1) _ ?_
   intro Z hz
   obtain ⟨U,_,rfl⟩ := mem_image.mp (net.subset hz)
-  apply d.gap_fiber scale p _step inside fit lo none ((filter_subset _ _).trans g.subset)
+  apply d.gap_fiber scale p _step inside fit lo sharp none ((filter_subset _ _).trans g.subset)
     (g.apart.restrict (filter_subset _ _)) _tail main (U := U)
   intro V hv
   obtain ⟨v,u⟩ := mem_filter.mp hv

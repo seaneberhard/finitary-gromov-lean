@@ -36,25 +36,25 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 
 theorem twin_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 15)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ scalarTrack t i h*tower t 114150) :
-    ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^199100 ∧
+    (cost : tower t 5*ε ≤ scalarTrack t i h*tower t 119350) :
+    ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^208400 ∧
       ‖firstOp Pᗮ.starProjection T‖ ≤ 2/3 + ‖(inserts b c J K).starProjection T‖ := by
   let L := inserts b c J K
   have stable : BlockStable b c s U L := inserts_stable b c a.left a.right
   have kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X := fun _ => inserts_orth b c
-  have Zord : Fintype.card I ≤ t^15000 :=
+  have Zord : Fintype.card I ≤ t^1800 :=
     ord.trans ((show 15 ≤ t by omega).trans (Nat.le_self_pow (by decide) _))
   let Z := Lᗮ.starProjection T
   have zn : ‖Z‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans norm
   have zf : InPlace b c s U Z ε := (stable.orth b c).project b c fix
   have sm := mul_le_mul_of_nonneg_right (removal_factor big a.dim) p
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ scalarTrack t i h*tower t 114150 := by
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ scalarTrack t i h*tower t 119350 := by
     have w := tower_pos t 5
     nlinarith only [sm,cost,p,mul_nonneg w.le p]
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^215398).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^211498).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z
@@ -69,9 +69,9 @@ theorem twin_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 15)
     refine (by norm_num : (120:ℝ)^2 ≤ 600001).trans ?_
     exact_mod_cast (show 600001 ≤ finrank ℝ E from
       big.trans ((Nat.le_self_pow (by decide) _).trans a.rank))
-  have pr : (120:ℝ) ≤ (power t 7520)^2 :=
+  have pr : (120:ℝ) ≤ (power t 920)^2 :=
     (by norm_num : (120:ℝ) ≤ 600001).trans
-      ((power_big big 7520 (by decide)).trans (le_self_pow₀ (power_one big _) (by decide)))
+      ((power_big big 920 (by decide)).trans (le_self_pow₀ (power_one big _) (by decide)))
   have spread := assembly_protected b c a.units pos (count.trans low) big a.rank (count.trans pr)
   have wn : ‖W‖ ≤ 2/3 := return_small b c a Zord stable kill spread rank.le
     (Lᗮ.orthogonalProjectionOnto T).prop zn rfl flat w (by linarith only [cost])
@@ -84,8 +84,8 @@ theorem twin_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 15)
 
 theorem twin_scale (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 15)
     (norm : 0 < ‖T‖) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ ‖T‖ * (scalarTrack t i h*tower t 114150)) :
-    ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^199100 ∧
+    (cost : tower t 5*ε ≤ ‖T‖ * (scalarTrack t i h*tower t 119350)) :
+    ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^208400 ∧
       ‖firstOp Pᗮ.starProjection T‖ ≤ 2/3 * ‖T‖ + ‖(inserts b c J K).starProjection T‖ := by
   have f : InPlace b c s U (‖T‖⁻¹ • T) (‖T‖⁻¹ * ε) := by
     intro V hV

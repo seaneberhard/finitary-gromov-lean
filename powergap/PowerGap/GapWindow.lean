@@ -31,26 +31,26 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 variable {b₀ r₀ z w : ℕ}
 
 theorem Design.filtered_window (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 515405+28420 ≤ 215379+214900+r)
-    (fit : l+2 ≤ 28420) (lo : 20 ≤ l)
+    {r z : ℕ} (fee : 511505+29810 ≤ 211479+211000+r)
+    (fit : l+2 ≤ 29810) (lo : 20 ≤ l) (sharp : 211500+3*l ≤ e+3300)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q (z+t^r)) J)
-    (room : z+t^r ≤ t^113840) {W : Rot E}
+    (room : z+t^r ≤ t^119040) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge l)))*b.card ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
   have rank := Ready.gap_rank scale p fit none
-  have pay : 515405 ≤ e+gapCharge l+r := by unfold gapCharge; omega
+  have pay : 511505 ≤ e+gapCharge l+r := by unfold gapCharge; omega
   obtain ⟨H,u⟩ := seed.cut big scale
-  obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.fixed_window p scale pay
+  obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.fixed_window p scale pay (by unfold gapCharge; omega)
     (by unfold gapCharge; omega) ((Nat.pow_le_pow_iff_right (by omega : 1 < t)).mp
       (le_trans (Nat.le_add_left _ _) room)) z room
   have r' := length_mono t q zj
   have step := jw.trans_le room
   obtain ⟨b,n⟩ := rot_net (a.image (turn W))
     (show 0 ≤ fixedS t from (dyadic_pos _ _).le)
-  have y := d.gap_orbit scale p step.le jw.le fit lo g none seed.2 u n
+  have y := d.gap_orbit scale p step.le jw.le fit lo sharp g none seed.2 u n
   have trace (V : Rot E) (hv : V ∈ b) : tau (op W) ≤ tau (op V) := by
     obtain ⟨U,_,rfl⟩ := mem_image.mp (n.subset hv)
     rw [trace_turn]

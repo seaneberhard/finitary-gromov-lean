@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{141}{359}=2.392757660167\ldots
+\alpha_{\ast}=2+\frac{59}{141}=2.418439716312\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/215400>2+811/2189$ in
+Lean proves $\alpha_{\ast}=1+300000/211500>2+141/359$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,14 +82,14 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The key step is to control higher tensor powers.
-We [sum the variances](powergap/PowerGap/GramClose.lean) after
-projecting away a common exceptional space. The tensor order can now
-exceed the number of random vectors sampled in each slot.
-[Fourier averaging](powergap/PowerGap/DiscPowers.lean) then extends
-a short trace estimate to a bound on the sum of squares of many more
-traces. A [projected mean](powergap/PowerGap/RayPath.lean) keeps the
-exceptional directions from overwhelming the initial trace.
+Two estimates in the [tensor argument](powergap/PowerGap/TierInduction.lean)
+give the improvement beyond $12/5$. For a tensor of order $j$, we
+control the variance by testing reduced covariances on subsets of
+about $j^{1/4}$ slots. Induction supplies these lower-order estimates.
+In the term where only a pair of slots remains, harmonicity lets us
+[restrict the first slot](powergap/PowerGap/SteadyMask.lean) to a
+small exceptional space. This gives an extra squared factor in
+the variance bound.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

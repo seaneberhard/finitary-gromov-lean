@@ -32,7 +32,7 @@ variable {b₀ r₀ z w : ℕ}
 theorem Design.ray_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (o : LargeOrbit (relatives s₀ R) t q j b c) (step : j ≤ n)
-    (lo : 400 < b₀) (top : b₀ ≤ 56842)
+    (lo : 400 < b₀) (top : b₀ ≤ 59622)
     (fit : (gapIndex b₀-3)+8 < 35310)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J)
     (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀))))*b.card)
@@ -42,9 +42,9 @@ theorem Design.ray_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
   have fit' := gap_index_fits lo top
   have rank := Ready.gap_rank scale p fit'.2.1 none
   have hv : power t e ≤ dR E := Nat.cast_le.mpr scale.lower
-  have sz : dR Q ≤ power t 199200 :=
+  have sz : dR Q ≤ power t 208500 :=
     Nat.cast_le.mpr (d.rank.trans (Nat.pow_le_pow_right (by omega) (by decide)))
-  have q : 199200+(b₀+4) < e := by unfold gapIndex at rank; omega
+  have q : 208500+(b₀+4) < e := by unfold gapIndex at rank; omega
   have rP : dR P ≤ 4*dR Q := by unfold dR; exact_mod_cast forbidden_rank J K Q
   have pp : exceptionalRatio P ≤ invPower t (b₀+4) := by
     refine le_trans ?_ (score_precision_at q big hv sz)

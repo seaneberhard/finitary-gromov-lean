@@ -23,9 +23,9 @@ theorem fitted_scale (big : 600001 ≤ t) (x : ℝ) :
     div_self (power_pos big 300520).ne',mul_one]
 
 theorem combined_fitted_scale (big : 600001 ≤ t) {x y : ℝ}
-    (rank : power t 215398 ≤ x) (fit : y*power t 520 ≤ x) :
-    (2*power t 199150 + 2*y)*power t 519 ≤ x := by
-  have a := (power_gain big (by decide : 199150+519 < 215398)
+    (rank : power t 211498 ≤ x) (fit : y*power t 520 ≤ x) :
+    (2*power t 208450 + 2*y)*power t 519 ≤ x := by
+  have a := (power_gain big (by decide : 208450+519 < 211498)
     (by norm_num : (4:ℝ) ≤ 600001)).trans rank
   rw [← power_mul] at a
   have b := power_gain big (by decide : 519 < 520)
@@ -43,7 +43,7 @@ variable {X L E : Type} [Finite L] [Fintype X] [NormedAddCommGroup E] [InnerProd
 
 theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 114150))
+    (fixed : moves (relatives s U) id v (scalarTrack t i h*tower t 119350))
     (near : ‖Y-raw v‖^2 ≤
       (power t 300520)⁻¹ * samplingScale (power t 300000) (finrank ℝ E)) :
     ‖vec (defect Y)‖^2 * power t 519 ≤ (finrank ℝ E:ℝ) := by
@@ -52,7 +52,7 @@ theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 
   have e : vec (defect Y) = vec (defect (raw v)) + d • (raw v-Y) := by
     simp only [defect,vec_sub,vec_smul,vec_mat,d,smul_sub]
     abel
-  have h : power t 215398 ≤ (finrank ℝ E : ℝ) := Nat.cast_le.mpr a.rank
+  have h : power t 211498 ≤ (finrank ℝ E : ℝ) := Nat.cast_le.mpr a.rank
   have b : ‖d • (raw v-Y)‖^2 * power t 520 ≤ d := by
     rw [norm_smul,Real.norm_of_nonneg dp,mul_pow,norm_sub_rev]
     exact (mul_le_mul_of_nonneg_right (scale_cancel ((power_pos big _).trans_le h) near)
@@ -63,7 +63,7 @@ theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 
     (power_pos big _).le).trans (combined_fitted_scale big h b)
 
 theorem fitted_rank (big : 600001 ≤ t) {p q : ℕ}
-    (rank : t^215398 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^199100) :
+    (rank : t^211498 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^208400) :
     (p+2*q)*t^508 ≤ d := by
   have a : p*t^509 ≤ d :=
     (Nat.mul_le_mul_left p (Nat.pow_le_pow_right (by omega : 0 < t)
@@ -71,7 +71,7 @@ theorem fitted_rank (big : 600001 ≤ t) {p q : ℕ}
   have b : q*t^509 ≤ d := by
     refine (Nat.mul_le_mul_right _ w).trans ?_
     rw [← pow_add]
-    exact (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 199100+509 ≤ 215398)).trans rank
+    exact (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 208400+509 ≤ 211498)).trans rank
   rw [pow_succ,← mul_assoc] at a b
   have u := (Nat.mul_le_mul_left (p*t^508) (show 3 ≤ t by omega)).trans a
   have v := (Nat.mul_le_mul_left (q*t^508) (show 3 ≤ t by omega)).trans b

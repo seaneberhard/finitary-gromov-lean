@@ -31,7 +31,7 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem Design.ascend_at (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {r₀ : ℕ} (low : 1 ≤ r₀) (top : r₀ ≤ 199200)
+    {r₀ : ℕ} (low : 1 ≤ r₀) (top : r₀ ≤ 208500)
     (prec : 64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t r₀)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card) (start : 10*invPower t r₀ ≤ meanScore a) :
@@ -55,11 +55,11 @@ theorem Design.ascend_at (p : Ready big i h S R J K) (d : Design law Q q t i h S
 
 theorem Design.accurate (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K) :
     64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t 2000 := by
-  have dim : power t 215200 ≤ dR E := by
-    refine (power_mono big (by decide : 215200 ≤ 215398)).trans ?_
+  have dim : power t 211300 ≤ dR E := by
+    refine (power_mono big (by decide : 211300 ≤ 211498)).trans ?_
     unfold power dR; exact_mod_cast p.rank
-  have rank : dR Q ≤ power t 199200 := by
-    refine le_trans ?_ (power_mono big (by decide : 199100 ≤ 199200))
+  have rank : dR Q ≤ power t 208500 := by
+    refine le_trans ?_ (power_mono big (by decide : 208400 ≤ 208500))
     unfold power dR; exact_mod_cast d.rank
   exact score_precision big dim rank
 

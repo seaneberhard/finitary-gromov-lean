@@ -1,12 +1,12 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.GramParameters
+public import PowerGap.TierRange
 public import PowerGap.SamplingScale
 public import PowerGap.WalshPad
 public import PowerGap.WalshTags
 
-/-! Transfer the generating-function estimate to the deterministic error and padding scales. -/
+/-! From weighted purity to the variance target. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -41,22 +41,6 @@ theorem variance_target (big : 600001 ≤ t) {d u : ℝ} (p : 0 < d)
       mul_assoc,inv_mul_cancel₀ (power_pos big _).ne',mul_one]
   rw [y,le_div_iff₀ (by norm_num),le_div_iff₀ p]
   linarith only [small,k]
-
-omit [DecidableEq I] in
-theorem pad_target (big : 600001 ≤ t) {D : Type} [Fintype D] [Nonempty D] {M : Type}
-    [Fintype M] [Nonempty M] (ord : Fintype.card I ≤ t^l) (rg : Range l m k)
-    (dim : t^k ≤ Fintype.card D) :
-    (Fintype.card I:ℝ)*(2 / Fintype.card (M × (WalshBits D → Bool))) ≤ 1/2 := by
-  have x := rg.order
-  have y := rg.dim
-  have a : 4*Fintype.card I ≤ Fintype.card (M × (WalshBits D → Bool)) := by
-    rw [Fintype.card_prod]
-    exact (Nat.mul_le_mul (by omega : 4 ≤ t) ord).trans ((pow_succ' t l).symm.le.trans
-      ((Nat.pow_le_pow_right (by omega) (by omega : l+1 ≤ k)).trans (dim.trans
-        ((bits_fit _).le.trans (Nat.le_mul_of_pos_left _ Fintype.card_pos)))))
-  rw [← mul_div_assoc,div_le_div_iff₀ (by positivity) (by norm_num)]
-  have g : (4:ℝ)*Fintype.card I ≤ Fintype.card (M × (WalshBits D → Bool)) := by exact_mod_cast a
-  linarith only [g]
 
 end CutGram
 

@@ -1,10 +1,12 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.TierMain
+public import PowerGap.TierTarget
+public import PowerGap.SteadyScalar
 public import PowerGap.GramIndexed
-public import PowerGap.GramTarget
 
-/-! Variance of the tagged list experiment for all orders in the new range. -/
+/-! Variance of the sampled covariance with a variable order of tests. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -35,15 +37,15 @@ variable [Nonempty D] {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F
   [FiniteDimensional ℝ F] (c : OrthonormalBasis (I → D) ℝ F)
   {v : (I → D) → E} {f : D → WalshBits D → Bool}
 
-theorem tagged_variance (a : Ready big n h l U J K)
-    (rg : Range L m k) (dim : t^k ≤ finrank ℝ E) (ord : Fintype.card I ≤ t^L)
-    (rank : finrank ℝ Q ≤ t^199100)
+theorem tier_variance (a : Ready big n h l U J K)
+    {u : ℕ} {ε : ℝ} (tier : Tier b a u ε) (rg : TierRange L m k u) (dim : t^k ≤ finrank ℝ E) (ord : Fintype.card I ≤ t^L)
+    (rank : finrank ℝ Q ≤ t^208400)
     (good : Aligned b q (forbidden J K Q))
-    (captures : Captures (relatives l U) _root_.id (t^199100)
-      (scalarTrack t n h*tower t 114150) (tower t 114030)⁻¹ Q)
-    (norm : ∑ x, ‖v x‖^2 ≤ 1)
+    (captures : Captures (relatives l U) _root_.id (t^208400)
+      (scalarTrack t n h*tower t 119350) (tower t 119230)⁻¹ Q)
+    (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives l U,
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ scalarTrack t n h*tower t 114149)
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ ε)
     (harm : ∀ j y, PairHarmonic J K (reframe (splitAt j D) b v y))
     (tag : GoodTag q f) :
     (univ.expect fun u : I → Table (Fin (t^m)) D =>
@@ -60,8 +62,9 @@ theorem tagged_variance (a : Ready big n h l U J K)
     rw [Fintype.card_option]
     have := Nat.one_le_pow L t tp
     omega
-  have y := weighted_purity a rg dim count rank good captures
-    ((scalar_energy b v).le.trans norm) (scalar_harmonic b v harm)
+  have y := tier_purity a tier rg dim count rank good captures
+    ((scalar_energy b v).le.trans norm) (gate_flat b v _ (by exact (pow_pos tp k).trans_le dim) flat)
+    (scalar_harmonic b v harm)
     (fun V hv => scalar_motion b v c V _ (fix V hv))
   exact variance_target big ((power_pos big _).trans_le (Nat.cast_le.mpr dim)) y
 

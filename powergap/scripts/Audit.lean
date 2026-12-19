@@ -1116,7 +1116,6 @@ import all PowerGap.GramFlat
 import all PowerGap.GramFlow
 import all PowerGap.GramFrame
 import all PowerGap.GramFront
-import all PowerGap.GramGoodFit
 import all PowerGap.GramHarmonic
 import all PowerGap.GramHide
 import all PowerGap.GramIncluded
@@ -1125,8 +1124,6 @@ import all PowerGap.GramLedger
 import all PowerGap.GramLine
 import all PowerGap.GramLinks
 import all PowerGap.GramList
-import all PowerGap.GramLists
-import all PowerGap.GramMain
 import all PowerGap.GramMarked
 import all PowerGap.GramMirror
 import all PowerGap.GramOne
@@ -1136,18 +1133,14 @@ import all PowerGap.GramOptionTrace
 import all PowerGap.GramOutput
 import all PowerGap.GramOverlap
 import all PowerGap.GramOwed
-import all PowerGap.GramParameters
 import all PowerGap.GramPeel
 import all PowerGap.GramRank
-import all PowerGap.GramRemoval
 import all PowerGap.GramRepeat
-import all PowerGap.GramRepeatFit
 import all PowerGap.GramRow
 import all PowerGap.GramRule
 import all PowerGap.GramSchedule
 import all PowerGap.GramShadow
 import all PowerGap.GramShorten
-import all PowerGap.GramSpace
 import all PowerGap.GramTail
 import all PowerGap.GramTarget
 import all PowerGap.GramTests
@@ -1158,7 +1151,6 @@ import all PowerGap.GramTurn
 import all PowerGap.GramTwo
 import all PowerGap.GramUnmarked
 import all PowerGap.GramVacant
-import all PowerGap.GramVariance
 import all PowerGap.GramVector
 import all PowerGap.GramWeight
 import all PowerGap.GramWithin
@@ -1197,6 +1189,30 @@ import all PowerGap.WalshPrice
 import all PowerGap.WalshProbe
 import all PowerGap.WalshSigns
 import all PowerGap.WalshTags
+import all PowerGap.SteadyClose
+import all PowerGap.SteadyFlow
+import all PowerGap.SteadyLedger
+import all PowerGap.SteadyMask
+import all PowerGap.SteadyScalar
+import all PowerGap.TierCost
+import all PowerGap.TierCutoff
+import all PowerGap.TierDrop
+import all PowerGap.TierFit
+import all PowerGap.TierGuard
+import all PowerGap.TierInduction
+import all PowerGap.TierLists
+import all PowerGap.TierMain
+import all PowerGap.TierRange
+import all PowerGap.TierRemoval
+import all PowerGap.TierRepeat
+import all PowerGap.TierReturn
+import all PowerGap.TierSchedule
+import all PowerGap.TierSpace
+import all PowerGap.TierStep
+import all PowerGap.TierTail
+import all PowerGap.TierTarget
+import all PowerGap.TierTests
+import all PowerGap.TierVariance
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -6209,10 +6225,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.face_dom
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.absorb_exp
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.absorb_exp
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.aggregate_tail
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.aggregate_tail
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.floor_dust
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.floor_dust
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.close
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.close
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.block_entry
@@ -6257,8 +6269,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.table_area
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.discard_rank
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.discard_rank
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.ranges
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ranges
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.space_size
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.space_size
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.reduced_motion
@@ -6319,8 +6329,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.clip_fee
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.cut_neg
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cut_neg
-#check BGT.Gap.Power.Rotations.Sketch.gram_flat
-#print axioms BGT.Gap.Power.Rotations.Sketch.gram_flat
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.marked_sum
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.marked_sum
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.weight_dust_le
@@ -6335,10 +6343,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.front_layout
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.front_update
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.front_update
-#check BGT.Gap.Power.Rotations.Sketch.good_fit
-#print axioms BGT.Gap.Power.Rotations.Sketch.good_fit
-#check BGT.Gap.Power.Rotations.Sketch.repeat_headroom
-#print axioms BGT.Gap.Power.Rotations.Sketch.repeat_headroom
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.basic_fee
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.basic_fee
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.harmonic_fee
@@ -6387,10 +6391,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.small_colours
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.split_links
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.split_links
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.tagged_lists
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tagged_lists
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.weighted_purity
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.weighted_purity
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.faces_insert
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.faces_insert
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.mark_pos
@@ -6459,10 +6459,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.owed_pos
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.up_owed
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.up_owed
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.harmonic_cost
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.harmonic_cost
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.ledger
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ledger
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.move_layout
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.move_layout
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.clip_area
@@ -6471,12 +6467,8 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.clip_column
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.clip_one
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.clip_one
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.removal
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.removal
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.duplicate
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.duplicate
-#check BGT.Gap.Power.Rotations.Sketch.repeat_fit
-#print axioms BGT.Gap.Power.Rotations.Sketch.repeat_fit
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.off_diagonal
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.off_diagonal
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.term_sum
@@ -6487,14 +6479,8 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.rule
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.tested_at
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tested_at
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.ceiling_cost
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.ceiling_cost
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.coeff
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.coeff
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.cross_cost_list
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cross_cost_list
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.pair_cost
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.pair_cost
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.overlap
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.overlap
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.shadow_error
@@ -6507,20 +6493,14 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mask_two
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.two_layout
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.two_layout
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.space
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.space
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.deep_energy
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.deep_energy
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.deep_ignores
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.deep_ignores
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.insert_coordinates
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.insert_coordinates
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.pad_target
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.pad_target
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.variance_target
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.variance_target
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.tests
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tests
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.cross_cost
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.cross_cost
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.mass_change
@@ -6569,8 +6549,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.split_update
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.vacant_frame
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.vacant_frame
-#check BGT.Gap.Power.Rotations.Sketch.CutGram.tagged_variance
-#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tagged_variance
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.vector_at
 #print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.vector_at
 #check BGT.Gap.Power.Rotations.Sketch.CutGram.vector_motion
@@ -6783,6 +6761,78 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.bits_small
 #check BGT.Gap.Power.Rotations.Sketch.some_tag
 #print axioms BGT.Gap.Power.Rotations.Sketch.some_tag
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.large_factor
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.large_factor
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.steady_close
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.steady_close
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.masked_incident
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.masked_incident
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.steady_sum
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.steady_sum
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.steady
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.Ledger.steady
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.mask_trace
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.mask_trace
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.masked_fee
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.masked_fee
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.substitute_fee
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.substitute_fee
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.gate_flat
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.gate_flat
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.gate_raw
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.gate_raw
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.empty_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.empty_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.nonempty_cost
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.nonempty_cost
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_ranges
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_ranges
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_room
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_room
+#check BGT.Gap.Power.Rotations.Sketch.tier_drop
+#print axioms BGT.Gap.Power.Rotations.Sketch.tier_drop
+#check BGT.Gap.Power.Rotations.Sketch.tier_fit
+#print axioms BGT.Gap.Power.Rotations.Sketch.tier_fit
+#check BGT.Gap.Power.Rotations.Sketch.tier_protected
+#print axioms BGT.Gap.Power.Rotations.Sketch.tier_protected
+#check BGT.Gap.Power.Rotations.Sketch.tier_flat
+#print axioms BGT.Gap.Power.Rotations.Sketch.tier_flat
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_lists
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_lists
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_purity
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_purity
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_ledger
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_ledger
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_pay
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_pay
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_removal
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_removal
+#check BGT.Gap.Power.Rotations.Sketch.tier_repeat
+#print axioms BGT.Gap.Power.Rotations.Sketch.tier_repeat
+#check BGT.Gap.Power.Rotations.Sketch.tier_return
+#print axioms BGT.Gap.Power.Rotations.Sketch.tier_return
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_ceiling
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_ceiling
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_cross
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_cross
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_harmonic
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_harmonic
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_pair
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_pair
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_space
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_space
+#check BGT.Gap.Power.Rotations.Sketch.tier_step
+#print axioms BGT.Gap.Power.Rotations.Sketch.tier_step
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_dust
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_dust
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_tail
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_tail
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_pad
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_pad
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_tests
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_tests
+#check BGT.Gap.Power.Rotations.Sketch.CutGram.tier_variance
+#print axioms BGT.Gap.Power.Rotations.Sketch.CutGram.tier_variance
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -6807,5 +6857,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 2792 then throwError "Only {checked} theorems were audited"
+  if checked < 2809 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

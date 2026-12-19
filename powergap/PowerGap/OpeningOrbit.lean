@@ -32,7 +32,7 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 theorem Design.opening_family (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ v, openIndex e+2 ≤ v ∧ v ≤ 42315 ∧ 2*v+215400 ≤ e+34 ∧ ∃ j < t^82000, ∃ b c : Finset (Rot E),
+    ∃ v, openIndex e+2 ≤ v ∧ v ≤ 44265 ∧ 2*v+211500 ≤ e+34 ∧ ∃ j < t^90000, ∃ b c : Finset (Rot E),
       b ⊆ (relatives s₀ R)^(3*orbitLength t q j) ∧
       Apart b (fixedS t) ∧ b.Nonempty ∧
       Net ((relatives s₀ R)^(32*orbitLength t q j)) (fixedFine t) c ∧

@@ -26,17 +26,17 @@ variable {I L E D M : Type} [Fintype I] [DecidableEq I] [Fintype M] [Fintype D]
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem walsh_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^113920)
-    {samples : ℕ} (ys : samples ≤ 300000) (fee : Fintype.card I*t^samples ≤ t^215340)
-    {z : Finset D} {f : D → WalshBits D → Bool} (tag : GoodTag z f) (extra : zᶜ.card ≤ t^215340)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^119120)
+    {samples : ℕ} (ys : samples ≤ 300000) (fee : Fintype.card I*t^samples ≤ t^211440)
+    {z : Finset D} {f : D → WalshBits D → Bool} (tag : GoodTag z f) (extra : zᶜ.card ≤ t^211440)
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 114150))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (scalarTrack t i h*tower t 119350))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy (taggedRows f u) v ≤ 4*Fintype.card (I → Fin (t^samples) × (WalshBits D → Bool))) :
-    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(scalarTrack t i h*tower t 114150) ≤ (tower t 113940)⁻¹ →
+    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(scalarTrack t i h*tower t 119350) ≤ (tower t 119140)⁻¹ →
     ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
     ∃ z ⊆ r, z.Nonempty ∧
-      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^215369)*price z U ((weak big).ρ 0) ∧
+      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^211469)*price z U ((weak big).ρ 0) ∧
       ∀ x ∈ z, ∀ y ∈ z,
         ‖(op (U x*W) - op (U y*W))*mat (sampled (taggedRows f u) v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
@@ -62,10 +62,10 @@ theorem walsh_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
   have act := test_shift test m hw
   rw [show W⁻¹*((U y)⁻¹*U x)*W = (U y*W)⁻¹*(U x*W) by
     rw [mul_inv_rev]; simp only [mul_assoc]] at act
-  have ep := mul_pos (turn_positive big i h) (tower_pos t 114150)
+  have ep := mul_pos (turn_positive big i h) (tower_pos t 119350)
   have p := padded_motion b (by positivity) act (fix y hy x hx) (walsh_cost big ds d) (walsh_cost big all d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 113930) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 119130) (by decide)
     bound (by positivity) (array_size big d ord)))
 
 end Sketch

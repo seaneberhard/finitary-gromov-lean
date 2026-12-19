@@ -2,7 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.TwiceInserts
-public import PowerGap.GramFlat
+public import PowerGap.TierInduction
 
 /-! A second output cut costs only the small projection of the previously flattened tensor. -/
 
@@ -31,19 +31,19 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 theorem twice_return (a : Ready big i h s U J K) (prep : Prepared b a)
     (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    {m : ℝ} (spread : TwiceSpread L l m (t^199100))
-    (rank : finrank ℝ P ≤ t^199100) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
+    {m : ℝ} (spread : TwiceSpread L l m (t^208400))
+    (rank : finrank ℝ P ≤ t^208400) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
     (fixed : InPlace b c s U W ε) (p : 0 ≤ ε)
-    (cost : 4*(1+8*(finrank ℝ E:ℝ)^4)*ε ≤ scalarTrack t i h*tower t 114149) :
+    (cost : 4*(1+8*(finrank ℝ E:ℝ)^4)*ε ≤ scalarTrack t i h*tower t 119349) :
     ‖W‖ ≤ 2/3 := by
   let B := 1+8*(finrank ℝ E:ℝ)^4
   let X := Lᗮ.starProjection W
   have xn : ‖X‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans
     (hw.symm ▸ (first_contract Pᗮ Z).trans norm)
   have xf : InPlace b c s U X ε := (stable.orth b c).project b c fixed
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ scalarTrack t i h*tower t 114150 := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 114149 ≤ 114150))
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ scalarTrack t i h*tower t 119350 := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 119349 ≤ 119350))
       ((stage_δ big i).le.trans (track_base big i h)))
     linarith only [cost,p,mul_nonneg (by positivity : 0 ≤ (finrank ℝ E:ℝ)^4) p]
   have room := capture_dim big a.rank
@@ -62,7 +62,7 @@ theorem twice_return (a : Ready big i h s U J K) (prep : Prepared b a)
   by_contra! high
   have g : 0 < ‖R‖ := by linarith
   have harm := kill _ (Lᗮ.smul_mem (‖R‖⁻¹) (show R ∈ Lᗮ from Lᗮ.starProjection_apply_mem Y))
-  obtain ⟨V,hV,bad⟩ := gram_flat b c a prep ord
+  obtain ⟨V,hV,bad⟩ := tier_flat b c a prep ord
     (by rw [norm_smul,norm_inv,Real.norm_of_nonneg g.le,inv_mul_cancel₀ g.ne'])
     (renorm_flat high fn) harm
   rw [map_smul,← smul_sub,norm_smul,norm_inv,Real.norm_of_nonneg g.le,

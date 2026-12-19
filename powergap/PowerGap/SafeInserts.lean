@@ -29,30 +29,30 @@ set_option exponentiation.threshold 1200000
 
 theorem assembly_protected {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
-    (big : 600001 ≤ t) (dim : t^215398 ≤ finrank ℝ E)
-    (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t 7520)^2) :
-    StableSpread (inserts b c J K) (power t 7520) (t^199100) := by
+    (big : 600001 ≤ t) (dim : t^211498 ≤ finrank ℝ E)
+    (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t 920)^2) :
+    StableSpread (inserts b c J K) (power t 920) (t^208400) := by
   refine ⟨assembly_energy_spread b c jk pos small (power_pos big _) size,?_⟩
   intro P rank H h
-  have sqr : (power t 7520)^2 = power t 15040 := by rw [sq,power_mul]
-  have u : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 199100 := by
+  have sqr : (power t 920)^2 = power t 1840 := by rw [sq,power_mul]
+  have u : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 208400 := by
     rw [sqr] at size
-    linarith only [size,power_mono big (by decide : 15040 ≤ 199100),
+    linarith only [size,power_mono big (by decide : 1840 ≤ 208400),
       Nat.cast_nonneg (α := ℝ) (Fintype.card (I × UnitIndex J K))]
-  have rp : (finrank ℝ P:ℝ) ≤ power t 199100 := Nat.cast_le.mpr rank
-  have room : 4000*power t 15040*power t 199100 ≤ (finrank ℝ E:ℝ) := by
+  have rp : (finrank ℝ P:ℝ) ≤ power t 208400 := Nat.cast_le.mpr rank
+  have room : 4000*power t 1840*power t 208400 ≤ (finrank ℝ E:ℝ) := by
     rw [mul_assoc,power_mul]
-    exact (power_gain big (by decide : 15040+199100 < 215398) (by norm_num)).trans
+    exact (power_gain big (by decide : 1840+208400 < 211498) (by norm_num)).trans
       (Nat.cast_le.mpr dim)
   have cap : (finrank ℝ E:ℝ)*‖firstOp P.starProjection H‖^2 ≤
-      (5*power t 199100)*(2*‖H‖^2) :=
+      (5*power t 208400)*(2*‖H‖^2) :=
     (insertion_rank b c jk pos small P H h).trans
       (mul_le_mul_of_nonneg_right (by linarith only [rp,u]) (by positivity))
   apply le_of_sq_le_sq _ (by positivity)
   rw [mul_pow,sqr]
   apply le_of_mul_le_mul_left _ (show (0:ℝ) < (finrank ℝ E:ℝ) by positivity)
   linarith only [mul_le_mul_of_nonneg_right room (sq_nonneg ‖H‖),
-    mul_le_mul_of_nonneg_left cap (power_pos big 15040).le]
+    mul_le_mul_of_nonneg_left cap (power_pos big 1840).le]
 
 end Sketch
 end BGT.Gap.Power.Rotations

@@ -34,20 +34,20 @@ theorem Design.precise (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (v : V ∈ (relatives s₀ R)^n) :
     ∃ U ∈ (relatives s₀ R)^(2*q),
-      ‖ctau J (op ⁅V,U⁆) - ((bias J V)^2:ℝ)‖ ≤ 2*invPower t (e-199103) := by
+      ‖ctau J (op ⁅V,U⁆) - ((bias J V)^2:ℝ)‖ ≤ 2*invPower t (e-208403) := by
   let := Ready.nontrivial p
   have j := scalar_skew (scalar_cases p.units).1
   have x : Commute J (op V) := word_central p.left v
   have z := commute_adj x j
   have hi : power t e ≤ dR E := Nat.cast_le.mpr scale.lower
-  have rk : dR Q ≤ power t 199100 :=
+  have rk : dR Q ≤ power t 208400 :=
     Nat.cast_le.mpr (d.rank.trans (Nat.pow_le_pow_right (by omega) (by decide)))
-  have allowance := rank_allowance (s := 398201-e) big hi rk (dR_nonneg Q) (by omega)
-  have lo : 215397 ≤ e := le_trans (by decide) scale.lo
+  have allowance := rank_allowance (s := 416801-e) big hi rk (dR_nonneg Q) (by omega)
+  have lo : 211497 ≤ e := le_trans (by decide) scale.lo
   have top := scale.hi
-  have ab := relaxed_errors (h := 0) (l := e-199103) big p.dim d.moments d.sym
+  have ab := relaxed_errors (h := 0) (l := e-208403) big p.dim d.moments d.sym
     p.units (norm_op V) (show ‖adjoint (op V)‖ ≤ 1 by rw [adj_op_inv]; exact norm_op _)
-    (by rw [pow_zero]; exact le_trans (by omega : 10*1+17 ≤ t) ((Nat.le_self_pow (by decide : 15000 ≠ 0) _).trans (moment_order_base big _)))
+    (by rw [pow_zero]; exact le_trans (by omega : 10*1+17 ≤ t) ((Nat.le_self_pow (by decide : 1800 ≠ 0) _).trans (moment_order_base big _)))
     hi allowance (by omega)
   obtain ⟨u,hu,err,_⟩ := one_atom_pair (fun _ => scaledErrors_nonneg big _ _)
     (fun _ => scaledErrors_nonneg big _ _) ab ab
@@ -60,14 +60,14 @@ theorem Design.adaptive_square (scale : BlockScale t (finrank ℝ E) e)
     (v : V ∈ (relatives s₀ R)^n) (high : 1/100 < bias J V) :
     ∃ W ∈ (relatives s₀ R)^(2*n+4*q),
       invPower t 100 ≤ tau (op W) ∧
-      bias J W ≤ (bias J V)^2 + 2*invPower t (e-199103) := by
+      bias J W ≤ (bias J V)^2 + 2*invPower t (e-208403) := by
   obtain ⟨U,u,h⟩ := d.precise scale p v
-  have sqr : SquaresBias 0 (2*invPower t (e-199103)) J V ⁅V,U⁆ :=
+  have sqr : SquaresBias 0 (2*invPower t (e-208403)) J V ⁅V,U⁆ :=
     ⟨h,fun l => False.elim (high.not_ge l),fun _ => by simp [Disc.Light]⟩
   refine ⟨_,word_commutator (relatives_inv _ _) v u,?_,sqr.upper⟩
-  have lo : 215397 ≤ e := le_trans (by decide) scale.lo
+  have lo : 211497 ≤ e := le_trans (by decide) scale.lo
   linarith only [sqr.real,pow_le_pow_left₀ (by norm_num) high.le 2,
-    invPower_tiny big (by decide : 1 ≤ 100),invPower_tiny big (by omega : 1 ≤ e-199103)]
+    invPower_tiny big (by decide : 1 ≤ 100),invPower_tiny big (by omega : 1 ≤ e-208403)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

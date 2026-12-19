@@ -26,17 +26,17 @@ variable {L : Type} [Finite L] [DecidableEq (Rot E)] {t i h q : ℕ} {big : 6000
   {s r : Finset L} {U : L → Rot E} {J K D : E →L[ℝ] E}
 theorem coarse_scalar_cut (a : Ready big i h s U J K)
     (symm : D.toLinearMap.IsSymmetric)
-    (fixed : Fixed (relatives s U) id D (scalarTrack t i h*tower t 114225)) :
-    ∃ (θ : ℝ) (P : Submodule ℝ E), |θ| ≤ ‖D‖ ∧ finrank ℝ P < 2*t^199100 ∧
+    (fixed : Fixed (relatives s U) id D (scalarTrack t i h*tower t 119425)) :
+    ∃ (θ : ℝ) (P : Submodule ℝ E), |θ| ≤ ‖D‖ ∧ finrank ℝ P < 2*t^208400 ∧
       ‖Pᗮ.starProjection * (D-θ • 1)‖ ≤ (tower t 4)⁻¹ := by
   let p := scalarStages big a.dim a.index
   obtain ⟨x,hx,hard,_⟩ := a.cells.uniform
-  have q : t^199100 ≤ finrank ℝ E := by have := pair_rank big a.rank; omega
+  have q : t^208400 ≤ finrank ℝ E := by have := pair_rank big a.rank; omega
   have f : (finrank ℝ E : ℝ)^2*(p.g⁻¹*(2*p.test h)) ≤
       (strong big).τ i-4*scalarTrack t i h :=
     le_sub_iff_add_le.mpr (p.fit h a.stage _ le_rfl)
-  have tiny : scalarTrack t i h * tower t 114225 ≤ 2*p.test h := by
-    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 114225 ≤ 114225))
+  have tiny : scalarTrack t i h * tower t 119425 ≤ 2*p.test h := by
+    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 119425 ≤ 119425))
       ((stage_δ big i).le.trans (track_base big i h))).trans ?_
     exact le_mul_of_one_le_left (p.ep _ a.stage) (by norm_num)
   have g (y) (hy : y ∈ s) : ‖D*op ((U x)⁻¹*U y)-op ((U x)⁻¹*U y)*D‖ ≤ 2*p.test h :=
@@ -46,26 +46,26 @@ theorem coarse_scalar_cut (a : Ready big i h s U J K)
 
 theorem turn_law (a : Ready big i h s U J K) :
     ∃ (law : Law E) (q : ℕ), law.Short (relatives s U) q ∧
-      (2*(q:ℝ)+1)*(scalarTrack t i h*tower t 114150) ≤ (tower t 113940)⁻¹ ∧
+      (2*(q:ℝ)+1)*(scalarTrack t i h*tower t 119350) ≤ (tower t 119140)⁻¹ ∧
       ∀ P : Submodule ℝ E, Fixed (relatives s U) id (law.mean (tilted P))
-        (scalarTrack t i h*tower t 114225) := by
+        (scalarTrack t i h*tower t 119425) := by
   have p := turn_positive big i h
-  let e := scalarTrack t i h*tower t 114200
+  let e := scalarTrack t i h*tower t 119400
   have ep : 0 < e := mul_pos p (tower_pos _ _)
   have sm : e ≤ 1 := (turn_tiny big a.index a.stage).trans (inv_le_one_of_one_le₀ (tower_one _ _))
   obtain ⟨j,lo,hi⟩ := turn_integer ep sm
-  obtain ⟨law,short,test⟩ := short_law (a := 0) (l := t^215190)
+  obtain ⟨law,short,test⟩ := short_law (a := 0) (l := t^211290)
     (relatives s U) ep p (turn_box big i h) lo le_rfl
   rw [pow_zero,inv_one,mul_one] at test
   refine ⟨law,_,short,turn_short_move big a.index a.stage (turn_length big a.dim i h hi).1,?_⟩
   intro P V hv
   refine (tilted_fix P test p.le ep.le V hv).trans ?_
   have z : scalarTrack t i h ≤ e := le_mul_of_one_le_right p.le (tower_one _ _)
-  have u : 8*e ≤ scalarTrack t i h*tower t 114225 := by
+  have u : 8*e ≤ scalarTrack t i h*tower t 119425 := by
     unfold e
     rw [mul_left_comm]
     apply mul_le_mul_of_nonneg_left _ p.le
-    have r := (by norm_num : (8:ℝ) ≤ 80000).trans (tower_big big 114200 (by decide))
+    have r := (by norm_num : (8:ℝ) ≤ 80000).trans (tower_big big 119400 (by decide))
     exact (mul_le_mul_of_nonneg_right r (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
   linarith only [z,u,mul_le_of_le_one_right p.le sm]

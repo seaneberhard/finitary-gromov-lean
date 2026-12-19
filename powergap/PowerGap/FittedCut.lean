@@ -28,10 +28,10 @@ variable {I D M₀ : Type} [Fintype I] [DecidableEq I] [Fintype D] [Fintype M₀
 
 set_option exponentiation.threshold 1200000
 
-theorem fitted_cut (a : Ready big i h s R J K) (rank : finrank ℝ Q ≤ t^199100)
+theorem fitted_cut (a : Ready big i h s R J K) (rank : finrank ℝ Q ≤ t^208400)
     (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s R) id v (scalarTrack t i h*tower t 114150))
+    (fixed : moves (relatives s R) id v (scalarTrack t i h*tower t 119350))
     (near : ‖sampled u (Qᗮ.starProjection ∘ v) - raw (Qᗮ.starProjection ∘ v)‖^2 ≤
       (power t 300520)⁻¹ * samplingScale (power t 300000) (finrank ℝ E)) :
     ∃ W : Submodule ℝ E, finrank ℝ W * t^508 ≤ finrank ℝ E ∧

@@ -49,14 +49,14 @@ theorem walsh_cost (big : 600001 ≤ t) (size : m ≤ t^300000 * (2*t^300000))
     (by positivity) (by positivity)) l (by norm_num) (by positivity)) (tower_pos _ _).le).trans ?_
   exact le_of_eq (by ring)
 
-theorem walsh_fee (big : 600001 ≤ t) (u : m ≤ t^215340) (v : a ≤ t^215340) :
-    (t^9+3)*((m+a)*d) ≤ d*t^215369 := by
+theorem walsh_fee (big : 600001 ≤ t) (u : m ≤ t^211440) (v : a ≤ t^211440) :
+    (t^9+3)*((m+a)*d) ≤ d*t^211469 := by
   have p : t^9+3 ≤ t^10 :=
     (Nat.add_le_add_left (by simpa only [pow_one] using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans
       (power_add (by omega) (by decide) (by decide))
   rw [← mul_assoc,mul_comm _ d]
   apply Nat.mul_le_mul_left
-  have k : m+a ≤ t^215341 :=
+  have k : m+a ≤ t^211441 :=
     (Nat.add_le_add u v).trans (power_add (by omega) (by decide) (by decide))
   refine (Nat.mul_le_mul p k).trans ?_
   rw [← pow_add]

@@ -27,18 +27,18 @@ variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001
 
 variable {a b c : Finset (Rot E)} {j k n e b₀ r ℓ : ℕ}
 
-theorem ray_start_cost (big : 600001 ≤ t) (fit : b₀+b₀+3 ≤ 199200) :
-    10^6 * invPower t 199200 ≤ invPower t (b₀+b₀+1) := by
+theorem ray_start_cost (big : 600001 ≤ t) (fit : b₀+b₀+3 ≤ 208500) :
+    10^6 * invPower t 208500 ≤ invPower t (b₀+b₀+1) := by
   rw [show (10:ℝ)^6 = 1000*1000 by norm_num,mul_assoc]
   exact (mul_le_mul_of_nonneg_left (invPower_gain big
-    (by omega : b₀+b₀+2 < 199200) (by norm_num)) (by norm_num : (0:ℝ) ≤ 1000)).trans
+    (by omega : b₀+b₀+2 < 208500) (by norm_num)) (by norm_num : (0:ℝ) ≤ 1000)).trans
       (invPower_gain big (by omega) (by norm_num))
 
 theorem ray_path (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (eq : P = forbidden J K Q) (o : LargeOrbit (relatives S R) t q j b c)
     (price : c.card ≤ 2^k*b.card) (lo : 3 ≤ ℓ)
     (small : exceptionalRatio P ≤ invPower t (b₀+4))
-    (fit : b₀+b₀+3 ≤ 199200) (seed : invPower t (b₀+b₀+1) ≤ rayScore P b) :
+    (fit : b₀+b₀+3 ≤ 208500) (seed : invPower t (b₀+b₀+1) ≤ rayScore P b) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k n*f.card ∧
       (invPower t ℓ ≤ rayScore P f ∨
        (1999/1000)^n*invPower t (b₀+b₀+1) ≤ rayScore P f) := by
@@ -65,7 +65,7 @@ theorem ray_finish (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
     (eq : P = forbidden J K Q) (o : LargeOrbit (relatives S R) t q j b c)
     (price : c.card ≤ 2^k*b.card) (lo : 3 ≤ ℓ)
     (small : exceptionalRatio P ≤ invPower t (b₀+4))
-    (fit : b₀+b₀+3 ≤ 199200) (hi : ∀ V ∈ b, invPower t b₀ ≤ tau (op V))
+    (fit : b₀+b₀+3 ≤ 208500) (hi : ∀ V ∈ b, invPower t b₀ ≤ tau (op V))
     (len : b₀+b₀+1 ≤ r+ℓ) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k (rounds t r)*f.card ∧
       invPower t ℓ ≤ meanScore f := by

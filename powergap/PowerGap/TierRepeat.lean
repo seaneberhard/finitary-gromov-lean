@@ -1,9 +1,10 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.TierDrop
 public import PowerGap.EarlyRepeat
 
-/-! Repeat the low-order contraction, keeping an approximant inside the insertion space. -/
+/-! Iterated removal with a prescribed previous order. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -26,15 +27,17 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {t i h : ℕ} {big : 600001 ≤ t} [Finite A] [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem repeat_fit (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^15000)
+theorem tier_repeat {B M : ℕ} {τ : ℝ} (a : Ready big i h s U J K)
+    (prev : Reject b s U J K M τ) (ord : Fintype.card I ≤ M)
+    (cap : τ ≤ scalarTrack t i h*tower t 119350)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : StableSpread L (power t 7520) (t^199100))
-    (captures : Captures (relatives s U) _root_.id (t^199100)
-      (scalarTrack t i h*tower t 114150) (tower t 114030)⁻¹ Q)
+    (spread : StableSpread L (power t B) (t^208400))
+    (captures : Captures (relatives s U) _root_.id (t^208400)
+      (scalarTrack t i h*tower t 119350) (tower t 119230)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (q : ℕ) (cost : (tower t 5)^q*ε ≤ scalarTrack t i h*tower t 114150) :
+    (q : ℕ) (cost : (tower t 5)^q*ε ≤ τ) :
     ∃ H ∈ L, ‖firstOp Qᗮ.starProjection (T-H)‖ ≤
-      3*(tower t 114030)⁻¹ + (2/3:ℝ)^q := by
+      3*(tower t 119230)⁻¹ + (2/3:ℝ)^q := by
   induction q generalizing T ε with
   | zero =>
     refine ⟨0, L.zero_mem, ?_⟩
@@ -48,7 +51,7 @@ theorem repeat_fit (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^15000
     rw [pow_succ,mul_assoc] at cost
     have ep := mul_nonneg pos.le p
     have le : B*ε ≤ B^q*(B*ε) := le_mul_of_one_le_left ep (one_le_pow₀ bp)
-    obtain ⟨W,_,k,w,y⟩ := early_drop b c a ord stable kill spread spread (power_one big _) captures
+    obtain ⟨W,_,k,w,y⟩ := tier_drop b c a prev ord cap stable kill spread spread (power_one big _) captures
       norm fix p (le.trans cost)
     have wn : ‖(3/2:ℝ) • W‖ ≤ 1 := by
       rw [norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 3/2)]

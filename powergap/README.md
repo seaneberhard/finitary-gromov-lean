@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{215400}=2+\frac{141}{359}.
+\alpha_{\ast}=1+\frac{300000}{211500}=2+\frac{59}{141}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,17 +48,17 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=215400$, and $H=215400$.
+Put $q=10000$, $D=300000$, $E=211500$, and $H=211500$.
 Let $T_*=600001+2^{2^{360}}$, the lower bound in
 [DivisorScale](PowerGap/DivisorScale.lean). At each integer $t\ge T_*$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 [FixedScales](PowerGap/FixedScales.lean) uses the same length
-$2^{t^{215399}}$ at every step. At an enlarged parameter $u$ the
-number of centers is at most $2^{u^{515404}}$ in the smaller problem.
+$2^{t^{211499}}$ at every step. At an enlarged parameter $u$ the
+number of centers is at most $2^{u^{511504}}$ in the smaller problem.
 [LateSelection](PowerGap/LateSelection.lean) uses the original dimension
 bound $t^{300000}$ to limit how many splits can remain. This allows
 [LatePacking](PowerGap/LatePacking.lean) to lift the separated words
-even if the nominal horizon $2^{u^{215250}}$ exceeds the actual length.
+even if the nominal horizon $2^{u^{211350}}$ exceeds the actual length.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
 
@@ -102,11 +102,12 @@ The proof has six main steps.
    real, complex or quaternionic.
 2. [SampleCost](PowerGap/SampleCost.lean) starts the tensor estimate
    at low orders. [TwiceReturn](PowerGap/TwiceReturn.lean) removes
-   concentrated directions twice. [GramRemoval](PowerGap/GramRemoval.lean)
-   controls projected reduced covariances by their pair contractions.
-   [GramVacant](PowerGap/GramVacant.lean) sums over all possible partners.
-   [GramClose](PowerGap/GramClose.lean) weights the resulting bounds by
-   the number of sampled slots. [GramFlat](PowerGap/GramFlat.lean)
+   concentrated directions twice. [TierRemoval](PowerGap/TierRemoval.lean)
+   bounds projected covariances by pair contractions.
+   [SteadyMask](PowerGap/SteadyMask.lean) and
+   [SteadyClose](PowerGap/SteadyClose.lean) improve the estimate when
+   the remainder is empty. [TierRange](PowerGap/TierRange.lean) checks
+   the resulting variance bound and [TierInduction](PowerGap/TierInduction.lean)
    excludes flat harmonic tensors through the order selected by
    [SamplingBands](PowerGap/SamplingBands.lean).
 3. [AdaptiveStop](PowerGap/AdaptiveStop.lean) handles a large scalar trace

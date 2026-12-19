@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.GramMain
+public import PowerGap.TierMain
 public import PowerGap.TwinRotate
 
 /-! Adjoin the output index as one more scalar variable. -/

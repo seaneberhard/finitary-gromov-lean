@@ -36,9 +36,9 @@ theorem ray_ratio (P : Submodule ℝ E) :
 omit [DecidableEq (Rot E)] in
 theorem ray_design_error [Nontrivial E] (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (P : Submodule ℝ E) :
-    dR E * (tower t 114000)⁻¹ ≤ exceptionalRatio P := by
+    dR E * (tower t 119200)⁻¹ ≤ exceptionalRatio P := by
   have p := dR_pos (E := E)
-  have v : dR E*dR E ≤ tower t 114000 := by
+  have v : dR E*dR E ≤ tower t 119200 := by
     refine le_trans ?_ (polynomial_le_tower (k := 600000) big (by decide) _ (by decide))
     have e := Nat.mul_le_mul dim dim
     rw [← pow_add] at e
@@ -51,10 +51,10 @@ theorem ray_design_error [Nontrivial E] (big : 600001 ≤ t) (dim : finrank ℝ 
 theorem ray_capacity (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K) :
     8*finrank ℝ Q + 8 ≤ finrank ℝ E := by
   have tp : 0 < t := by omega
-  have z := Nat.pow_le_pow_right tp (by decide : 199100+1 ≤ 215398)
+  have z := Nat.pow_le_pow_right tp (by decide : 208400+1 ≤ 211498)
   rw [pow_succ'] at z
-  have lo : 1 ≤ t^199100 := Nat.one_le_pow _ _ tp
-  have a := (Nat.mul_le_mul_right (t^199100) (show 16 ≤ t by omega)).trans (z.trans p.rank)
+  have lo : 1 ≤ t^208400 := Nat.one_le_pow _ _ tp
+  have a := (Nat.mul_le_mul_right (t^208400) (show 16 ≤ t by omega)).trans (z.trans p.rank)
   have r := d.rank
   omega
 

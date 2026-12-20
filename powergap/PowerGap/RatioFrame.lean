@@ -22,7 +22,7 @@ variable {T : Finset G} {a M t₀ : ℝ}
 
 variable {d j q z J e : ℕ}
 open Wave
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 structure Frame (W : Window P ι N) (L d : ℕ) (C δ : ℝ) where
   F : Source W L δ

@@ -25,15 +25,15 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable [Nontrivial E] {I F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] {H Q N t m k M : ℕ} {a ε θ u : ℝ} {D : Finset (Rot E)}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
-theorem Screen.card {i j l r : ℕ} (big : 600001 ≤ t)
+theorem Screen.card {i j l r : ℕ} (big : 6000001 ≤ t)
     (w : Screen (Labels E) Q H N m t ε a)
     (s : ScalarList J K) (b : Early D J ε θ) (en : 0 ≤ ε) (tiny : ε ≤ 1/100)
     (S : Finset I) (f : I → Rot E) (safe : EarlyFamily D J H Q S f) (thin : ThinFamily S f J)
     (v : I → F) (unit : ∀ i ∈ S, ‖v i‖ = 1)
-    (dim : finrank ℝ E ≤ t^300001) (size : finrank ℝ F ≤ finrank ℝ E*t^l)
-    (room : 2+r ≤ j) (cap : j ≤ l) (hi : l ≤ 300001) (angle : l < j+(i+i))
+    (dim : finrank ℝ E ≤ t^3000001) (size : finrank ℝ F ≤ finrank ℝ E*t^l)
+    (room : 2+r ≤ j) (cap : j ≤ l) (hi : l ≤ 3000001) (angle : l < j+(i+i))
     (deg : orderDegree N t Q m ≤ finrank ℝ E*t^r)
     (decay : a^N ≤ invPower t (i+1)^(finrank ℝ E*t^j))
     (pair : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → |⟪v x,v y⟫| ≤ invPower t (i+2) ∨

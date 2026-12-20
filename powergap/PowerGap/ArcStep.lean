@@ -20,18 +20,18 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {U V W X Y Z : Rot E} {x y z : E} {law : Law E} {t : ℕ}
   {a b c D : Finset (Rot E)} {M T : E →L[ℝ] E} {δ ε l u r v : ℝ}
 
-set_option exponentiation.threshold 1500000
-variable {i h q j k n : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+set_option exponentiation.threshold 25000000
+variable {i h q j k n : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E}
 
 theorem Design.arc_step (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (eq : P = forbidden J K Q)
     (o : ArcOrbit (relatives S R) t q j P b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card)
-    (start : 10^6*invPower t 190799 ≤ rayScore P a)
+    (start : 10^6*invPower t 1898799 ≤ rayScore P a)
     (small : 10^10*(rayScore P a+exceptionalRatio P)^2 ≤ rayScore P a) :
     ∃ f ⊆ a, f.Nonempty ∧ c.card ≤ 2^(2*k+t^4)*f.card ∧
-      (1999/1000)*rayScore P a ≤ rayScore P f := by
+      (15999/8000)*rayScore P a ≤ rayScore P f := by
   let := Ready.nontrivial p
   obtain ⟨U,hu,m⟩ := ray_middle p d eq (rayMean_small P ne) (rayMean_image P a)
   obtain ⟨g,into,cl⟩ := o.round big (Ready.has_one p) (relatives_inv _ _) hu sub ne

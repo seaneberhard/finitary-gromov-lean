@@ -23,12 +23,12 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n v : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 omit [FiniteDimensional ℝ E] in
-theorem opening_size (lo : 1002 ≤ v) (hi : v ≤ 54016) (big : 600001 ≤ t) (h : finrank ℝ E ≤ t^(openDim e)) :
+theorem opening_size (lo : 1002 ≤ v) (hi : v ≤ 550016) (big : 6000001 ≤ t) (h : finrank ℝ E ≤ t^(openDim e)) :
     2*dR E^2 / power t (2*v-316) ≤ (↑(finrank ℝ E*t^(openDim e+317-2*v):ℕ):ℝ)*(1/2)^2 := by
-  have low : 194149 ≤ openDim e := by unfold openDim; omega
+  have low : 1902149 ≤ openDim e := by unfold openDim; omega
   have r : dR E ≤ power t (openDim e) := Nat.cast_le.mpr h
   have w : 8*power t (openDim e) ≤ power t (openDim e+317-2*v)*power t (2*v-316) := by
     rw [power_mul]
@@ -40,7 +40,7 @@ theorem opening_size (lo : 1002 ≤ v) (hi : v ≤ 54016) (big : 600001 ≤ t) (
 
 variable [Nontrivial E]
 
-theorem OpeningWord.cut (w : OpeningWord t v J W) (big : 600001 ≤ t)
+theorem OpeningWord.cut (w : OpeningWord t v J W) (big : 6000001 ≤ t)
     (h : finrank ℝ E ≤ t^(openDim e)) :
     ∃ P : Submodule ℝ (E ⊗[ℝ] E), finrank ℝ P ≤ finrank ℝ E*t^(openDim e+317-2*v) ∧
       ‖adAverage W (balancedLength t v) * Pᗮ.starProjection‖ ≤ 1/2 :=

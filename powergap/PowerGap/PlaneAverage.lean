@@ -30,7 +30,7 @@ open TensorProduct
 open Submodule
 variable {P Q : Submodule ℝ E}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {n t : ℕ}
 
 variable {x y z : E} {r δ : ℝ}
@@ -42,12 +42,12 @@ variable {H : Submodule ℝ (E ⊗[ℝ] E)}
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
-variable {i h j : ℕ} {big : 600001 ≤ t}
+variable {i h j : ℕ} {big : 6000001 ≤ t}
 
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   (L : F →ₗᵢ[ℝ] E)
 
-theorem plane_loss (big : 600001 ≤ t) {d r : ℝ} (d₀ : power t 293598 ≤ d)
+theorem plane_loss (big : 6000001 ≤ t) {d r : ℝ} (d₀ : power t 293598 ≤ d)
     (r₀ : r ≤ power t 232900) :
     64*(r+1) ≤ d*(invPower t 6425/4) := by
   have g : 512*power t 232900*power t 6425 ≤ d := by
@@ -83,7 +83,7 @@ structure PlaneTest (law : Law E) (D : Finset (Rot E)) (Q : Submodule ℝ E)
     |law.mean (fun U => tau (B*spun Z U)) - tau B * tau Z| ≤ 64*(dR Q+1)*(dR E)⁻¹
 
 omit [Finite I] in
-theorem PlaneTest.part (big : 600001 ≤ t) (d : PlaneTest law (relatives s₀ R) Q t q)
+theorem PlaneTest.part (big : 6000001 ≤ t) (d : PlaneTest law (relatives s₀ R) Q t q)
     (dim : t^293598 ≤ finrank ℝ F) (v : invPower t 6425 ≤ tau (op V)) :
     3*invPower t 6425/4 ≤ law.mean (fun U => partTrace L (turn V U⁻¹)) := by
   let := d.nontrivial

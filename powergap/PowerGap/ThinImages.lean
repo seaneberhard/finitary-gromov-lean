@@ -31,13 +31,13 @@ variable {I F : Type} {S : Finset I} {R : I → Rot E}
 
 variable {D : Finset (Rot E)} {Q m q : ℕ} {a : ℝ}
 
-set_option exponentiation.threshold 1500000
-variable {t e d f i L : ℕ} {big : 600001 ≤ t}
+set_option exponentiation.threshold 25000000
+variable {t e d f i L : ℕ} {big : 6000001 ≤ t}
 variable [Nontrivial E]
 
 open TensorProduct Submodule
 
-theorem SafeFamily.fixed_count {b₀ : ℕ} (_vl : openIndex e + 2 ≤ b₀) (vh : b₀ ≤ 54016) (p : SafeFamily t D J S R) (big : 600001 ≤ t)
+theorem SafeFamily.fixed_count {b₀ : ℕ} (_vl : openIndex e + 2 ≤ b₀) (vh : b₀ ≤ 550016) (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : NoStart t e D J) (thin : ThinFamily S R J)
     {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)} {P : Submodule ℝ (E ⊗[ℝ] E)}
@@ -47,8 +47,8 @@ theorem SafeFamily.fixed_count {b₀ : ℕ} (_vl : openIndex e + 2 ≤ b₀) (vh
   obtain ⟨Q,r,v,unit,h⟩ := fixed_images (v := fun i => point (R i)) cut
     (fun _ _ => point_unit _) (gap_tiny big (openIndex e)) moved
   have r₁ := openIndex_range e
-  have r₂ : 194149 ≤ openDim e ∧ openDim e ≤ 300001 := by unfold openDim; omega
-  have r₃ : openDim e+849-191999 ≤ 3*openIndex e+2 := by unfold openIndex; omega
+  have r₂ : 1902149 ≤ openDim e ∧ openDim e ≤ 3000001 := by unfold openDim; omega
+  have r₃ : openDim e+849-1899999 ≤ 3*openIndex e+2 := by unfold openIndex; omega
   generalize hj : openPrice e b₀-10 = j₀
   unfold openPrice at hj
   refine p.cheap_count (i := openIndex e) big scale s b thin (by omega)

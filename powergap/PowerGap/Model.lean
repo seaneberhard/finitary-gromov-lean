@@ -18,7 +18,7 @@ open Matrix BGT.Spectral BGT.Walks
 
 variable {G : Type} [Group G] [DecidableEq G] {S : Finset G} {L k m : ℕ}
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 /-- A projection of the finite permutation window, together with a
 vector which realizes its displacement cocycle on all short words. -/

@@ -17,13 +17,13 @@ namespace Sketch
 
 open ContinuousLinearMap TensorProduct Submodule
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
   {V W : Rot E} {P : Submodule ℝ E} {δ : ℝ}
 
-theorem moved_refined (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem moved_refined (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (near : ‖D*mat Y‖ ≤ (tower t 4)⁻¹) :
     ‖D*((finrank ℝ E:ℝ) • mat Y)‖ ≤ 1/100000 := by
   rw [mul_smul_comm,norm_smul,Real.norm_of_nonneg (by positivity)]
@@ -31,13 +31,13 @@ theorem moved_refined (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
   rw [← div_eq_mul_inv,div_le_div_iff₀ (tower_pos _ _) (by norm_num),one_mul]
   have h := strong_dim big dim 3 (by decide)
   have b : (100000:ℝ) ≤ tower t 3 := by
-    have aux : 100000 ≤ t^300001 := (show 100000 ≤ t by omega).trans
+    have aux : 100000 ≤ t^3000001 := (show 100000 ≤ t by omega).trans
       (Nat.le_self_pow (by decide) t)
     simpa using strong_dim big aux 3 (by decide)
   exact (mul_le_mul h b (by norm_num) (tower_pos _ _).le).trans
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
-theorem seen_complement (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem seen_complement (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ 1/100000)
     (near : ‖(op V-op W)*mat Y‖ ≤ (tower t 4)⁻¹) :
     ‖(op V-op W)*Pᗮ.starProjection‖ ≤ 3/100000 := by

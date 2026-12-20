@@ -1,0 +1,63 @@
+/- Lean proofs for the group growth gap, 20 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.StepRise
+
+/-! Separation by signed products with a uniform law on one compression fibre. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+namespace Sampling
+open ContinuousLinearMap InnerProductSpace Submodule TensorProduct
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {U W X Y Z : Rot E}
+  {B M A C J K : E →L[ℝ] E} {law μ ν : Law E} {r a b c δ θ ε z : ℝ}
+  {P Q : Submodule ℝ E} {x y : E} {q n m t : ℕ}
+  [DecidableEq (Rot E)] {H S : Finset (Rot E)}
+
+set_option exponentiation.threshold 25000000
+
+variable [FiniteDimensional ℝ E]
+
+omit [DecidableEq (Rot E)] in
+theorem spread_rise {x H y d : ℕ} {ρ : ℝ} {D : Finset (Rot E)} (big : 6000001 ≤ t) (small : 3*d+12 ≤ x)
+    (large : d ≤ 184000) (heq : H = 2*d+10) (yeq : x = y+d)
+    (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
+    (mixer : ∀ X ∈ D, ∀ r, ‖vector X‖^2+4*(tower t 3)⁻¹ ≤ r → StepMix law r X)
+    (fit : x+d+10 ≤ 3000001) :
+    FeasibleOn law D q (coarseBlock t q) ρ (invPower t y) := by
+  have tp : 0 < t := by omega
+  have u := pow_le_pow_left₀ (invPower_pos big _).le low 2
+  have v := pow_le_pow_left₀ ((invPower_pos big _).le.trans low) high.le 2
+  rw [sq (invPower _ _),invPower_mul] at u v
+  have mv (z : ℕ) (p : H ≤ z) : (↑(t^H:ℕ):ℝ)*invPower t z = invPower t (z-H) := by
+    have a := scale_move big H (z-H)
+    rwa [Nat.add_sub_of_le p] at a
+  have v' := v.trans (invPower_mono big (by omega : x+d+10 ≤ y+y))
+  refine ⟨invPower t (x+d+10),t^H,?_,v',by positivity,?_,?_,?_,
+    Nat.mul_le_mul_right _ (Nat.pow_le_pow_right tp (by omega))⟩
+  · intro X hx size
+    apply mixer X hx
+    have tiny : (tower t 3)⁻¹ ≤ invPower t (y+y) := by
+      exact inv_anti₀ (power_pos big _) (polynomial_le_tower big (by omega) _ (by decide))
+    have gain := invPower_gain big (by omega : x+d+10 < y+y) (by norm_num : (8:ℝ) ≤ 6000001)
+    linarith only [v,size,tiny,gain]
+  · rw [mul_assoc,mv _ (by omega)]
+    exact (million_shift big (by omega : 0+2 ≤ x+d+10-H)).trans (by simp [invPower,power])
+  · rw [mul_assoc,sq (invPower _ _),invPower_mul,mv _ (by omega)]
+    exact (million_shift big (by omega : x+x+2 ≤ (x+d+10+(x+d+10))-H)).trans u
+  rw [sq (invPower _ _),invPower_mul]
+  have a := mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (t^H))
+  rw [mv _ (by omega)] at a
+  exact (million_shift big (by omega : x+x-H+2 ≤ y+y)).trans a
+
+
+end Sampling
+
+end Sketch
+end BGT.Gap.Power.Rotations

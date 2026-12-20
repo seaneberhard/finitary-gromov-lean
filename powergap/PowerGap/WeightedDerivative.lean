@@ -21,15 +21,15 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m n : ℕ} {C D : ℝ} {f g : Rot E → E →L[ℝ] E}
 
 variable {t : ℕ} {V : Rot E} {u v : Rot E → ℝ} {F G : Rot E → E →L[ℝ] E}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable [FiniteDimensional ℝ E] {Q : Submodule ℝ E}
   {J K H X Y Z B : E →L[ℝ] E} {k : ℕ} {law : Law E}
 
 variable {ε η : ℝ}
 
-theorem Tangent.alt (h : Tangent Q J K H) (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (k : ℕ) :
+theorem Tangent.alt (h : Tangent Q J K H) (big : 6000001 ≤ t)
+    (dim : finrank ℝ E ≤ t^3000001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (k : ℕ) :
     MatrixWord (h.cayley (stride t)) t (5*k+4) (fun U => altWord X (Sketch.spun Z U) k)
       (fun U => insertions X (Sketch.spun Z U) H k) := by
   induction k with
@@ -59,28 +59,28 @@ theorem weight_const {a : ℝ} (ha : |a| ≤ 1) :
 
 variable [Nontrivial E]
 
-theorem Tangent.trace (h : Tangent Q J K H) (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem Tangent.trace (h : Tangent Q J K H) (big : 6000001 ≤ t)
+    (dim : finrank ℝ E ≤ t^3000001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (k : ℕ) :
     RealWord (h.cayley (stride t)) t (5*k+4)
       (fun U => tau (B*altWord X (Sketch.spun Z U) k))
       (fun U => tau (B*insertions X (Sketch.spun Z U) H k)) :=
   (MatrixWord.fixed_mul b (h.alt big dim x z k)).tr
 
-theorem Tangent.weight (h : Tangent Q J K H) (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem Tangent.weight (h : Tangent Q J K H) (big : 6000001 ≤ t)
+    (dim : finrank ℝ E ≤ t^3000001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (l : Thin H ε) (k : ℕ) :
     Weight (h.cayley (stride t)) t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*altWord X (Sketch.spun Z U) k)) :=
   ⟨_,h.trace big dim x z b k,fun U => l.insert x (spun_small z U) b k⟩
 
-theorem Tangent.weighted (h : Tangent Q J K H) (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (a : MomentLaw law t Q J K)
+theorem Tangent.weighted (h : Tangent Q J K H) (big : 6000001 ≤ t)
+    (dim : finrank ℝ E ≤ t^3000001) (a : MomentLaw law t Q J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (l : Thin B ε) (k : ℕ)
     (w : Weight (h.cayley (stride t)) t m D u) (ord : m + (5*k+4) + 1 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => u U * tau (B*insertions X (Sketch.spun Z U) H k))| ≤
-      (tower t 118170)⁻¹ + D*ε := by
+      (tower t 1164770)⁻¹ + D*ε := by
   obtain ⟨v,p,c⟩ := w
   have r := (p.mul (h.trace big dim x z b k) big).mean big a
     (h.admissible _) ord

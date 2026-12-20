@@ -12,7 +12,7 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {t u v r i j l h d p : ℕ}
 

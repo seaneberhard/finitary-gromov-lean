@@ -14,7 +14,7 @@ open scoped Pointwise
 
 open BGT.Walks
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 variable {G : Type} [Group G] [DecidableEq G] {S : Finset G}
   {L w W k z n : ℕ}

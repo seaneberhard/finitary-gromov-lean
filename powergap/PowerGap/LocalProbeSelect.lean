@@ -20,12 +20,12 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   [DecidableEq (Rot E)] {C K : Finset (Rot E)}
 
 open scoped commutatorElement
-set_option exponentiation.threshold 20000
+set_option exponentiation.threshold 25000000
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
 variable {t i k b : ℕ}
 
-theorem probe_error_price (big : 600001 ≤ n) (d : a ≤ n) (low : j ≤ n)
+theorem probe_error_price (big : 6000001 ≤ n) (d : a ≤ n) (low : j ≤ n)
     (hi : k+4 ≤ 990) :
     (2*invPower n 990+invPower n 1000+2*j*invPower n (k+4))*√a ≤ invPower n k := by
   have e : (n:ℝ) = power n 1 := by simp [power]
@@ -43,12 +43,12 @@ theorem probe_error_price (big : 600001 ≤ n) (d : a ≤ n) (low : j ≤ n)
   refine le_trans (mul_le_mul_of_nonneg_left ?_ (power_pos big 1).le)
     (power_inv_bound big (by omega : 1+k ≤ k+1))
   have z := mul_le_mul_of_nonneg_right a₁ (invPower_pos big (k+4)).le
-  linarith only [z,invPower_gain big (by omega : k+1 < 990) (by norm_num : (6:ℝ) ≤ 600001),
-      invPower_gain big (by omega : k+1 < 1000) (by norm_num : (3:ℝ) ≤ 600001),
-      power_inv_gain big (by omega : 1+(k+1) < k+4) (by norm_num : (6:ℝ) ≤ 600001)]
+  linarith only [z,invPower_gain big (by omega : k+1 < 990) (by norm_num : (6:ℝ) ≤ 6000001),
+      invPower_gain big (by omega : k+1 < 1000) (by norm_num : (3:ℝ) ≤ 6000001),
+      power_inv_gain big (by omega : 1+(k+1) < k+4) (by norm_num : (6:ℝ) ≤ 6000001)]
 
 theorem probe_cost_scale [Nontrivial E]
-    (big : 600001 ≤ n) (dim : finrank ℝ E ≤ n) (low : j ≤ n)
+    (big : 6000001 ≤ n) (dim : finrank ℝ E ≤ n) (low : j ≤ n)
     (gain : (3/4:ℝ)^j ≤ invPower n 2020) (hi : k+4 ≤ 990) :
     ProbeCost E ((n^6130)^j) j (invPower n (k+4)) (invPower n k) := by
   intro D one

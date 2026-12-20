@@ -25,9 +25,9 @@ open scoped commutatorElement
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
-theorem local_meta_bound [Nontrivial E] (big : 600001 ≤ n) (dim : finrank ℝ E ≤ n)
+theorem local_meta_bound [Nontrivial E] (big : 6000001 ≤ n) (dim : finrank ℝ E ≤ n)
     (low : j ≤ n) (gain : (3/4:ℝ)^j ≤ invPower n 2020)
     (sm : η ≤ invPower n 2591) (size : n^643 ≤ 2^j) :
     MetaCost E ((n^6130)^j) η (invPower n 120)
@@ -42,7 +42,7 @@ theorem local_meta_bound [Nontrivial E] (big : 600001 ≤ n) (dim : finrank ℝ 
   exact (Nat.pow_le_pow_right (by omega : 0 < n) (by decide : 120+3 ≤ 643)).trans size
 
 omit [DecidableEq (Rot E)] in
-theorem local_last_bound (big : 600001 ≤ n) (dim : finrank ℝ E ≤ n)
+theorem local_last_bound (big : 6000001 ≤ n) (dim : finrank ℝ E ≤ n)
     (size : n^643 ≤ 2^j) :
     AbelCost E (invPower n 116) (invPower n 5) (2^(j*finrank ℝ E)) :=
   abel_cost_bound big dim (invPower_mono big (by decide))

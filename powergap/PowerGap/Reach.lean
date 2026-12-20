@@ -16,7 +16,7 @@ open Matrix BGT.Walks
 variable {ι G : Type} [Fintype ι] [DecidableEq ι] [Group G] [DecidableEq G]
   {P : Law G} {L w : ℕ}
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 theorem room_wave (big : 4 ≤ L) (le : w ≤ L) :
     w*L^5018 + L^5016 ≤ L^5020 := by

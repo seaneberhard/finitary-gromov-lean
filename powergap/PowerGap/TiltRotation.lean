@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 6000001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -48,7 +48,7 @@ theorem tilted_observable (ν : Law F) (V : Rot F) (A : Rot E) (W : Rot F → �
     ν.tilt W (Rotations.shift V f) = A (ν.tilt W f) := by
   simp only [Law.tilt,Law.mean,Rotations.shift,comm,map_smul,map_sum]
 
-theorem slack_delta (big : 600001 ≤ t) (k : ℕ) : 2*(weak big).δ k ≤ slack big k 100 := by
+theorem slack_delta (big : 6000001 ≤ t) (k : ℕ) : 2*(weak big).δ k ≤ slack big k 100 := by
   rw [slack,mul_comm]
   exact mul_le_mul_of_nonneg_left
     (le_trans (by norm_num) (tower_big big 100 (by decide))) (weak_delta big k).le

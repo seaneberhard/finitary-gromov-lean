@@ -16,12 +16,12 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace TensorProduct Submodule ContinuousLinearMap
-set_option exponentiation.threshold 3600000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-  {t k : ℕ} {big : 600001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
+  {t k : ℕ} {big : 6000001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
   {ε : ℝ} {f : F → F} {V U : Rot F} {x y z g : F}
 
-theorem sample_rank_budget (big : 600001 ≤ t) :
+theorem sample_rank_budget (big : 6000001 ≤ t) :
     invPower t 306425 ≤ power t 293588*(invPower t 300005)^2 := by
   rw [invPower_pow,invPower,invPower,← one_div,← div_eq_mul_inv,
     div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul,power_mul]
@@ -39,7 +39,7 @@ theorem small_perturbation (b : ‖mat (N-M)*Qᗮ.starProjection‖ ≤ ε) (v :
   unfold dyad
   linarith only [(abs_le.mp a).1]
 
-theorem sample_lower (big : 600001 ≤ t) {y : ℝ} (hy : 1 ≤ y)
+theorem sample_lower (big : 6000001 ≤ t) {y : ℝ} (hy : 1 ≤ y)
     (h : ‖N-M‖^2 ≤ y^2*invPower t 306425)
     (l : ∀ z ∈ Tᗮ, y*invPower t 300004*‖z‖^2 ≤ ⟪M,dyad z⟫) :
     ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ t^293588 ∧

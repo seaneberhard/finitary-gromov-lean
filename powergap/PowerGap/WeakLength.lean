@@ -15,12 +15,12 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 2800000
-variable {t k m j q : ℕ} {big : 600001 ≤ t}
+set_option exponentiation.threshold 25000000
+variable {t k m j q : ℕ} {big : 6000001 ≤ t}
 
 def weakFee (t m : ℕ) := t^19515*m^2+t^2400000+1
 
-theorem weak_fee (big : 600001 ≤ t) (dim : m ≤ t^300000) :
+theorem weak_fee (big : 6000001 ≤ t) (dim : m ≤ t^300000) :
     2*(weakFee t m:ℝ)*tower t 90 ≤ tower t 100 := by
   have tp : 1 ≤ t := by omega
   have one : 1 ≤ t^2400000 := one_le_pow₀ tp
@@ -47,7 +47,7 @@ theorem weak_fee (big : 600001 ≤ t) (dim : m ≤ t^300000) :
     _ ≤ A*A^4 := mul_le_mul_of_nonneg_right h (by positivity)
     _ ≤ _ := (pow_succ' _ _).symm.le.trans (tower_raise big (by decide) (by omega))
 
-theorem weak_error (big : 600001 ≤ t) (k : ℕ) (dim : m ≤ t^300000)
+theorem weak_error (big : 6000001 ≤ t) (k : ℕ) (dim : m ≤ t^300000)
     (step : (j:ℝ)*slack big k 100 ≤ 2) :
     (↑(j*weakFee t m:ℕ):ℝ)*(weak big).δ k ≤ (tower t 90)⁻¹ := by
   rw [← one_div,le_div_iff₀ (tower_pos _ _)]
@@ -59,7 +59,7 @@ theorem weak_error (big : 600001 ≤ t) (k : ℕ) (dim : m ≤ t^300000)
       mul_le_mul_of_nonneg_right step (mul_nonneg (by positivity) (tower_pos _ _).le)
     _ ≤ _ := by rw [← mul_assoc,one_mul]; exact weak_fee big dim
 
-theorem weak_allowed (big : 600001 ≤ t) (k : ℕ)
+theorem weak_allowed (big : 6000001 ≤ t) (k : ℕ)
     (e : (q:ℝ)*(weak big).δ k ≤ (tower t 90)⁻¹) : Allowed big k q := by
   have p := weak_delta big k
   have bound : (q:ℝ) ≤ tower t 19515 := by

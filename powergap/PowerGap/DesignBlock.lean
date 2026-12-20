@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {A E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {J K : E →L[ℝ] E} {Q : Submodule ℝ E} {V : Rot E} {law : Law E}
-  {t i h : ℕ} {big : 600001 ≤ t}
+  {t i h : ℕ} {big : 6000001 ≤ t}
 
 variable [DecidableEq (Rot E)] {s : Finset A} {U : A → Rot E} {q : ℕ}
 
@@ -40,7 +40,7 @@ variable [FiniteDimensional ℝ E] [Finite A]
 theorem atom_word (a : Ready big i h s U J K) (d : Design law Q q t i h s U J K)
     {x : Mark E} (m : x ∈ law.atoms) :
     x.2 ∈ (relatives s U)^(2*q) := by
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^383994)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3799994)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨y,hy⟩ := ne
   have one : 1 ∈ relatives s U :=
@@ -54,7 +54,7 @@ theorem atom_central (a : Ready big i h s U J K) (d : Design law Q q t i h s U J
   ⟨word_central a.left (atom_word a d m),word_central a.right (atom_word a d m)⟩
 
 def DesignBlock (t : ℕ) : Prop :=
-  ∃ (big : 600001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)
+  ∃ (big : 6000001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)
     (_ : InnerProductSpace ℝ E) (_ : FiniteDimensional ℝ E)
     (_ : DecidableEq (Rot E)) (i h : ℕ) (s : Finset I)
     (B : I → Rot E) (J K : E →L[ℝ] E), Ready big i h s B J K ∧

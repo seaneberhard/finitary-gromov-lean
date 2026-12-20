@@ -23,29 +23,29 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {P Q : Submodule ℝ E} {Y W : E ⊗[ℝ] E} {M J K : E →L[ℝ] E} {r : ℕ} {δ ε : ℝ}
   {I : Type} {s : Finset I} {U : I → Rot E} {τ : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
-variable {t i h : ℕ} {big : 600001 ≤ t} {H : Submodule ℝ (E ⊗[ℝ] E)}
+variable {t i h : ℕ} {big : 6000001 ≤ t} {H : Submodule ℝ (E ⊗[ℝ] E)}
   [Finite I] [DecidableEq (Rot E)]
 
 theorem Ready.pair_rows (a : Ready big i h s U J K)
     (fixed : Fixed (relatives s U) (fun V => congrIsometry V V)
-      H.starProjection (blockTrack t i h*tower t 118410))
-    (dim : finrank ℝ H ≤ t^114000) {G : Submodule ℝ (E ⊗[ℝ] E)}
-    (inc : G ≤ H) (cols : finrank ℝ G ≤ t^57000) :
+      H.starProjection (blockTrack t i h*tower t 1165010))
+    (dim : finrank ℝ H ≤ t^1140000) {G : Submodule ℝ (E ⊗[ℝ] E)}
+    (inc : G ≤ H) (cols : finrank ℝ G ≤ t^570000) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
       ∀ Y ∈ G, ‖Y‖ = 1 → PairHarmonic J K Y → 1/16 ≤ ‖firstOp Q.starProjection Y‖ := by
   have p := (block_δ big i).le.trans (block_base big i h)
-  have ep := mul_nonneg p (tower_pos t 118410).le
-  have ee := mul_nonneg p (tower_pos t 118425).le
+  have ep := mul_nonneg p (tower_pos t 1165010).le
+  have ee := mul_nonneg p (tower_pos t 1165025).le
   have m := mass_record big dim cols
   have hom : ∀ z ∈ s, Fixed s (fun x => congrIsometry ((U z)⁻¹*U x) ((U z)⁻¹*U x))
-      H.starProjection (blockTrack t i h*tower t 118410) :=
+      H.starProjection (blockTrack t i h*tower t 1165010) :=
     fun z hz x hx => fixed _ (mem_image.mpr ⟨(z,x),mem_product.mpr ⟨hz,hx⟩,rfl⟩)
   obtain ⟨u,V,hard,act⟩ := ScalarCells.pair_rectangle a.cells hom inc (mass_fit big i h) m
   have cap : ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures u V (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 118425) (tower t 118240)⁻¹ Q := by
-    apply CaptureBudget.common (m := 2^(t^118250)) (g := (tower t 118260)⁻¹)
+      Captures u V (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 1165025) (tower t 1164840)⁻¹ Q := by
+    apply CaptureBudget.common (m := 2^(t^1164850)) (g := (tower t 1164860)⁻¹)
       (τ := (outer big).τ i-4*blockTrack t i h)
     refine ⟨hard,capture_dim big a.rank,ee,inv_pos.mpr (tower_pos _ _),?_,
       inv_nonneg.mpr (tower_pos _ _).le,?_,?_⟩
@@ -61,21 +61,21 @@ theorem Ready.pair_rows (a : Ready big i h s U J K)
         (mass_record big dim (k := 1) (one_le_pow₀ (by omega : 1 ≤ t)))) ⟨Y,inc hy⟩ yn.le
   have md := mass_dim big a.rank
   have pos : 0 < finrank ℝ E := (pow_pos (by omega : 0 < t) _).trans_le a.rank
-  have ok : blockTrack t i h*tower t 118425 ≤ (outer big).τ i-4*blockTrack t i h := by
+  have ok : blockTrack t i h*tower t 1165025 ≤ (outer big).τ i-4*blockTrack t i h := by
     refine le_trans ?_ (mass_capture big a.dim a.stage)
     rw [inv_inv]
-    have z := le_mul_of_one_le_left ee (tower_one t 118250)
-    have w := le_mul_of_one_le_left (ee.trans z) (tower_one t 118260)
+    have z := le_mul_of_one_le_left ee (tower_one t 1164850)
+    have w := le_mul_of_one_le_left (ee.trans z) (tower_one t 1164860)
     exact (z.trans w).trans (le_mul_of_one_le_left (ee.trans (z.trans w))
       (one_le_pow₀ (by exact_mod_cast pos)))
   have b := mass_peel big a.dim i h
   obtain ⟨P,rk,mv,fl,_⟩ := peel_move yn.le hard pos (by omega) (act Y hy yn) (b.trans ok)
-  have f : Fixed u V P.starProjection (blockTrack t i h*tower t 118425) :=
+  have f : Fixed u V P.starProjection (blockTrack t i h*tower t 1165025) :=
     fun x hx => (mv x hx).trans b
   have tiny : threshold t ≤ 1/2 :=
     inv_le_of_inv_le₀ (by norm_num) (by
       rw [one_div,inv_inv]
-      exact_mod_cast (show 2 ≤ t^91450 from (by omega : 2 ≤ t).trans
+      exact_mod_cast (show 2 ≤ t^890000 from (by omega : 2 ≤ t).trans
         (le_self_pow₀ (by omega) (by decide))))
   obtain ⟨w,x,y,z,k⟩ := fit
   refine weight_transfer yn (RankError.first_weight (a.units.scaled w x y z) k yn (kill w x y z)

@@ -17,7 +17,7 @@ namespace Sketch
 
 open ContinuousLinearMap TensorProduct Submodule
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
@@ -58,8 +58,8 @@ theorem compression_projected
 
 theorem compression_triangle
     (rec : ‖compression P V-compression P W‖ ≤ ((2:ℝ)^18)⁻¹)
-    (left : ‖Pᗮ.starProjection*(op V-op W)‖ ≤ 6/100000)
-    (right : ‖(op V-op W)*Pᗮ.starProjection‖ ≤ 3/100000) :
+    (left : ‖Pᗮ.starProjection*(op V-op W)‖ ≤ 12/100000)
+    (right : ‖(op V-op W)*Pᗮ.starProjection‖ ≤ 6/100000) :
     ‖op V-op W‖ ≤ 3/10000 := by
   let D := op V-op W
   have eq : D = P.starProjection*D*P.starProjection +
@@ -67,7 +67,7 @@ theorem compression_triangle
     rw [show Pᗮ.starProjection = 1-P.starProjection from P.starProjection_orthogonal,
       sub_mul,one_mul,sub_mul,mul_sub D 1 _,mul_one]
     abel
-  have g : ‖Pᗮ.starProjection*D*P.starProjection‖ ≤ 6/100000 :=
+  have g : ‖Pᗮ.starProjection*D*P.starProjection‖ ≤ 12/100000 :=
     (norm_mul_le _ _).trans ((mul_le_of_le_one_right (norm_nonneg _)
       P.starProjection_norm_le).trans left)
   change ‖D‖ ≤ _

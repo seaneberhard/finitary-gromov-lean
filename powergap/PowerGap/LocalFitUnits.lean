@@ -23,9 +23,9 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
-set_option exponentiation.threshold 4000000
+set_option exponentiation.threshold 25000000
 variable {v u d B L R A : ℕ}
 
 def wordEps (A : ℕ) : ℝ := ((2:ℝ)^A)⁻¹

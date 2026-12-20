@@ -22,10 +22,10 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 variable {b₀ r₀ z w : ℕ}
@@ -33,9 +33,9 @@ variable {b₀ r₀ z w : ℕ}
 theorem Design.arc_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (o : ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c) (step : j ≤ n)
-    (lo : 400 < b₀) (top : b₀ ≤ 72582)
-    (sharp : 191999+3*gapIndex b₀ ≤ max 195029 (e+900))
-    (fit : (gapIndex b₀-3)+8 < 36310)
+    (lo : 400 < b₀) (top : b₀ ≤ 733916)
+    (sharp : 1899999+3*gapIndex b₀ ≤ max 1903029 (e+900))
+    (fit : (gapIndex b₀-3)+8 < 366977)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J)
     (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀))))*b.card)
     (hi : ∀ V ∈ b, invPower t b₀ ≤ tau (op V)) : False := by

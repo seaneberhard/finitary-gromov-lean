@@ -15,7 +15,7 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule ContinuousLinearMap InnerProductSpace TensorProduct
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {J K A B : E →L[ℝ] E} {x y z : E} {P Q T : Submodule ℝ E}
@@ -23,8 +23,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 variable {t i h d r m : ℕ}
 
-theorem stable_square (big : 600001 ≤ t) (dim : t^191996 ≤ d) (rank : r ≤ 4*t^(splitSize t d)) :
-    r^2 ≤ d*t^191939 := by
+theorem stable_square (big : 6000001 ≤ t) (dim : t^1899996 ≤ d) (rank : r ≤ 4*t^(splitSize t d)) :
+    r^2 ≤ d*t^1899939 := by
   have tp : 0 < t := by omega
   have pos := (pow_pos tp _).trans_le dim
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) dim
@@ -38,9 +38,9 @@ theorem stable_square (big : 600001 ≤ t) (dim : t^191996 ≤ d) (rank : r ≤ 
   unfold splitSize Rotations.splitAt
   split <;> omega
 
-theorem stable_charge (big : 600001 ≤ t) (samples : m ≤ t^191939)
-    (size : r^2 ≤ d*t^191939) :
-    (t^10+3)*r^2+(t^9+3)*(m*d) ≤ d*t^191968 := by
+theorem stable_charge (big : 6000001 ≤ t) (samples : m ≤ t^1899939)
+    (size : r^2 ≤ d*t^1899939) :
+    (t^10+3)*r^2+(t^9+3)*(m*d) ≤ d*t^1899968 := by
   have tp : 0 < t := by omega
   have p : t^10+3 ≤ t^11 :=
     (Nat.add_le_add_left (by simpa only [pow_one] using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans

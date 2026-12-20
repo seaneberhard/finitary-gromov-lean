@@ -30,8 +30,8 @@ open TensorProduct
 open Submodule
 variable {P Q : Submodule ℝ E}
 
-set_option exponentiation.threshold 1500000
-variable {t i h : ℕ} {big : 600001 ≤ t}
+set_option exponentiation.threshold 25000000
+variable {t i h : ℕ} {big : 6000001 ≤ t}
 
 def deviation (J : E →L[ℝ] E) (V : Rot E) := op V - scaleMatrix J (ctau J (op V))
 
@@ -48,12 +48,12 @@ theorem deviation_norm (s : ScalarList J K) (V : Rot E) :
   have a := (scale_bound (scalar_cases s).1 _).trans (ctau_small s (norm_op V))
   exact (norm_sub_le _ _).trans ((add_le_add (norm_op V) a).trans_eq (by norm_num))
 
-theorem rank_room {u : ℕ} (big : 600001 ≤ t) :
-    power t (191989+u) * (2*invPower t u) ≤ power t 191994 * (1/100000)^2 := by
-  rw [mul_left_comm,show power t (191989+u) * invPower t u = power t 191989 by
+theorem rank_room {u : ℕ} (big : 6000001 ≤ t) :
+    power t (1899989+u) * (2*invPower t u) ≤ power t 1899994 * (1/100000)^2 := by
+  rw [mul_left_comm,show power t (1899989+u) * invPower t u = power t 1899989 by
     rw [invPower,← div_eq_mul_inv,div_eq_iff (power_pos big _).ne',power_mul]]
-  have a := power_gain big (by decide : 191989 < 191990) (by norm_num : (200000:ℝ) ≤ 600001)
-  have b := power_gain big (by decide : 191990 < 191994) (by norm_num : (100000:ℝ) ≤ 600001)
+  have a := power_gain big (by decide : 1899989 < 1899990) (by norm_num : (200000:ℝ) ≤ 6000001)
+  have b := power_gain big (by decide : 1899990 < 1899994) (by norm_num : (100000:ℝ) ≤ 6000001)
   linarith only [a,b]
 
 variable [Nontrivial E]
@@ -64,12 +64,12 @@ theorem deviation_square (s : ScalarList J K) (V : Rot E) :
     frame_square,ctau_conj_mul (scalar_cases s).1,map_smul,smul_eq_mul,tau_one,bias]
   ring
 
-theorem deviation_trace {u : ℕ} (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^(191989+u))
+theorem deviation_trace {u : ℕ} (big : 6000001 ≤ t) (d : finrank ℝ E ≤ t^(1899989+u))
     (s : ScalarList J K) (v : 1-bias J V ≤ invPower t u) :
     realTr (adjoint (deviation J V)*deviation J V) ≤
-      power t 191994 * (1/100000)^2 := by
+      power t 1899994 * (1/100000)^2 := by
   rw [← vec_square,vec_scale,deviation_square s]
-  have a : dR E ≤ power t (191989+u) := by unfold dR power; exact_mod_cast d
+  have a : dR E ≤ power t (1899989+u) := by unfold dR power; exact_mod_cast d
   have b : 1-bias J V ^2 ≤ 2*invPower t u := by
     linarith only [v,sq_nonneg (1-bias J V)]
   exact (mul_le_mul_of_nonneg_left b (dR_nonneg E)).trans

@@ -36,7 +36,7 @@ def nearby (P : ∀ i, Rot E → Rot (F' i)) (b : Finset J)
 
 theorem Actions.nearby (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (one : 1 ∈ C) (sym : C⁻¹ = C)
-    (big : 600001 ≤ t) (len : p ≤ 2^(t^7)) (pos : 1 ≤ p)
+    (big : 6000001 ≤ t) (len : p ≤ 2^(t^7)) (pos : 1 ≤ p)
     (fine : k+t^7 ≤ 2^(t^2)) (u : U ∈ C)
     (w : W ∈ (localLevel (motionTest P b) (fun i => 16^i) C (t^2))^p) :
     ⁅U,W⁆ ∈ nearby P b C (2^(t^8)) ((2:ℝ)^k)⁻¹ := by

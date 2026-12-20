@@ -23,16 +23,16 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 50000000
 variable {t i b : ℕ}
-set_option exponentiation.threshold 4000000
+set_option exponentiation.threshold 50000000
 variable {v u d B L R A : ℕ}
 
-theorem local_wage (big : 600001 ≤ t) (lo : t^1200000 ≤ u) (base : u ≤ v^2) :
-    4*cardRate t^108003 ≤ v ∧
-    4*cardRate t^108003*t^16 ≤ u := by
+theorem local_wage (big : 6000001 ≤ t) (lo : t^12000000 ≤ u) (base : u ≤ v^2) :
+    4*cardRate t^1100003 ≤ v ∧
+    4*cardRate t^1100003*t^16 ≤ u := by
   have pp : 0 < t := by omega
-  have a : 4*cardRate t^108003 ≤ t^540016 := by
+  have a : 4*cardRate t^1100003 ≤ t^5500016 := by
     unfold cardRate
     rw [← pow_mul]
     exact (Nat.mul_le_mul_right _ (by omega : 4 ≤ t)).trans_eq (by rw [← pow_succ'])
@@ -41,22 +41,22 @@ theorem local_wage (big : 600001 ≤ t) (lo : t^1200000 ≤ u) (base : u ≤ v^2
     rw [← pow_mul] at h
     by_contra! e
     exact (Nat.pow_lt_pow_left e (by decide : (2:ℕ) ≠ 0)).not_ge
-      (h.trans ((Nat.pow_le_pow_right pp (by decide : 540016*2 ≤ 1200000)).trans
+      (h.trans ((Nat.pow_le_pow_right pp (by decide : 5500016*2 ≤ 12000000)).trans
         (lo.trans base)))
   refine (Nat.mul_le_mul_right _ a).trans ?_
   rw [← pow_add]
-  exact (Nat.pow_le_pow_right pp (by decide : 540016+16 ≤ 1200000)).trans lo
+  exact (Nat.pow_le_pow_right pp (by decide : 5500016+16 ≤ 12000000)).trans lo
 
 theorem local_endpoint (vg : 16 ≤ v) (base : u ≤ v^2) (b : 0 < B) :
-    (u^300001)^3 < (v/2)^4000000*B := by
+    (u^3000001)^3 < (v/2)^40000000*B := by
   have z : v ≤ (v/2)^2 := by
     have a : v ≤ 3*(v/2) := by omega
     exact a.trans (by rw [sq];exact Nat.mul_le_mul_right _ (by omega))
-  have t := Nat.pow_le_pow_left (base.trans (Nat.pow_le_pow_left z 2)) (300001*3)
+  have t := Nat.pow_le_pow_left (base.trans (Nat.pow_le_pow_left z 2)) (3000001*3)
   rw [← pow_mul,← pow_mul] at t
   rw [← pow_mul]
   exact lt_of_le_of_lt t ((Nat.pow_lt_pow_right (by omega : 1 < v/2)
-    (by decide : 2*2*(300001*3) < 4000000)).trans_le (Nat.le_mul_of_pos_right _ b))
+    (by decide : 2*2*(3000001*3) < 40000000)).trans_le (Nat.le_mul_of_pos_right _ b))
 
 end Sketch
 end BGT.Gap.Power.Rotations

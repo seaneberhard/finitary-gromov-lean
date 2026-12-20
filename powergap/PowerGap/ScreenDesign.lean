@@ -30,16 +30,16 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E]
-  {A₀ : Type} [Finite A₀] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001 ≤ t}
+  {A₀ : Type} [Finite A₀] [DecidableEq (Rot E)] {i h q : ℕ} {big : 6000001 ≤ t}
   {s : Finset A₀} {T : A₀ → Rot E}
 
 theorem Design.shielded (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
-    {τ : ℕ} (cut : τ ≤ 73500) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    {τ : ℕ} (cut : τ ≤ 735000) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (cx : Commute J X) (cz : Commute J Z) :
     ∃ U ∈ (relatives s T)^(2*q), Commute J (op U) ∧
       Meets 1 (2*(power t τ)⁻¹) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) ∧

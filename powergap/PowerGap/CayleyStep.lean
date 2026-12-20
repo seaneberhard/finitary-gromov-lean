@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {A E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {J K : E →L[ℝ] E} {Q : Submodule ℝ E} {V : Rot E} {law : Law E}
-  {t i h : ℕ} {big : 600001 ≤ t}
+  {t i h : ℕ} {big : 6000001 ≤ t}
 
 open ContinuousLinearMap
 variable [FiniteDimensional ℝ E] {H D : E →L[ℝ] E} {s : ℝ}

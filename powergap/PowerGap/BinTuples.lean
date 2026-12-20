@@ -28,8 +28,8 @@ def TestsAt (M : ℕ) (p : Fin (8*N) → Fin (width t) → B) : Prop :=
       ∃ U : Finset (Fin (8*N)), 4*N ≤ U.card ∧
         ∀ v ∈ U, (∀ i, p v i ∉ s) ∧ ∀ j, ∃ i, p v i ∈ l j
 
-theorem bin_tuples [Nonempty B] (big : 600001 ≤ t)
-    (cap : Fintype.card (Fin M × Bool) ≤ t^108462)
+theorem bin_tuples [Nonempty B] (big : 6000001 ≤ t)
+    (cap : Fintype.card (Fin M × Bool) ≤ t^1100462)
     (size : Fintype.card (Finset B × (B → Stamp M)) ≤ 2^N) :
     ∃ p : Fin (8*N) → Fin (width t) → B, TestsAt M p := by
   let C := Finset B × (B → Stamp M)

@@ -30,7 +30,7 @@ open TensorProduct
 open Submodule
 variable {P Q : Submodule ℝ E}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {n t : ℕ}
 
 variable {x y z : E} {r δ : ℝ}

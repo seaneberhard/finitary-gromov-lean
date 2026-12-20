@@ -73,7 +73,7 @@ namespace Compression
 
 variable {S : Finset G} {L k : ℕ}
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 theorem return_cost {x : ℝ} (big : 64 ≤ x) :
     2 * (2*x^5021*(x^22)⁻¹) * (x^5000)⁻¹ < 1 := by

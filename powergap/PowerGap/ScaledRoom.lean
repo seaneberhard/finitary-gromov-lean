@@ -15,7 +15,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 /-- Pay separately for the probes and the columns left over. Both charges
 contain the actual dimension, so it cancels before we use an upper bound. -/

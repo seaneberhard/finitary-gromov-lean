@@ -16,7 +16,7 @@ open Matrix BGT.Spectral BGT.Walks
 variable {ι G : Type} [Fintype ι] [DecidableEq ι] [Group G] [DecidableEq G]
   {P : Law G} {N L d : ℕ} {A δ : ℝ}
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 theorem tail_cost {x y : ℝ} (big : 4 ≤ x) (le : y ≤ x) :
     2*(2*x^512)^2*(2*(x^18)⁻¹*y) + 2*x^504*(2*(2*x^504)) ≤

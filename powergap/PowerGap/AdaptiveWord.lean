@@ -23,21 +23,21 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 45100000
+set_option exponentiation.threshold 451000000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 theorem Design.adaptive_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (start : ¬NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^117810),
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^1164410),
       invPower t (openStart e) ≤ tau (op W) ∧ Disc.Light (t^(powerLength t (finrank ℝ E))) W := by
   have bound := openStart_range e
   have idx := openIndex_range e
   have el := scale.lo
-  have cut : openStart e ≤ 73500 := by omega
+  have cut : openStart e ≤ 735000 := by omega
   have ok : t^(((splitSize t (finrank ℝ E))+10)+openStart e) ≤ finrank ℝ E :=
     (Nat.pow_le_pow_right (by omega : 0 < t) (by rw [scale.split_eq]; omega)).trans scale.lower
   have sqr := d.can_square p cut ok
@@ -50,7 +50,7 @@ theorem Design.adaptive_word (scale : BlockScale t (finrank ℝ E) e)
     push Not at bad
     obtain ⟨V,v,u,hv⟩ := bad
     obtain ⟨W,w,con⟩ := sqr _ v
-    have l : 2*openingSpan t q+4*q ≤ t^45000001*openingSpan t q :=
+    have l : 2*openingSpan t q+4*q ≤ t^450000001*openingSpan t q :=
       le_trans (by omega : 2*openingSpan t q+4*q ≤ 6*openingSpan t q)
         (Nat.mul_le_mul_right _ (le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide) _)))
     exact ⟨W,pow_subset_pow_right one (l.trans (span_room big q)) w,
@@ -63,9 +63,9 @@ theorem Design.adaptive_word (scale : BlockScale t (finrank ℝ E) e)
   obtain ⟨W,a,f,tail⟩ := d.can_mix p cut ok _ _ u w small (r.second small)
   have l := length_twice (length_twice c)
   have lim : 2^(arcSteps t+2)*(2*openingSpan t q+4*q+4*q) ≤
-      t^45000001*openingSpan t q := by
-    rw [pow_add,mul_assoc,show 45000001=45000000+1 by decide,pow_succ t 45000000,
-      mul_assoc (t^45000000)]
+      t^450000001*openingSpan t q := by
+    rw [pow_add,mul_assoc,show 450000001=450000000+1 by decide,pow_succ t 450000000,
+      mul_assoc (t^450000000)]
     apply Nat.mul_le_mul (arc_steps_length big)
     refine le_trans ?_ (Nat.mul_le_mul_right _ (show 128 ≤ t by omega))
     omega

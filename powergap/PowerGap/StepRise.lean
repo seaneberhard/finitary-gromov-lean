@@ -22,17 +22,17 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t i h k : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1500000
+variable {t i h k : ℕ} {big : 6000001 ≤ t}
+set_option exponentiation.threshold 25000000
 
 variable [Finite I]
 
-theorem step_rise {x H y d : ℕ} (big : 600001 ≤ t) (small : 3*d+11 ≤ x)
-    (large : d ≤ 18100) (heq : H = 2*d+10) (yeq : x = y+d)
+theorem step_rise {x H y d : ℕ} (big : 6000001 ≤ t) (small : 3*d+11 ≤ x)
+    (large : d ≤ 184000) (heq : H = 2*d+10) (yeq : x = y+d)
     (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (p : Ready big i h S R J K) (lawful : Design law Q q t i h S R J K)
     (frozen : ∀ X ∈ D, ∀ v ∈ forbidden J K Q, ‖X v-v‖ ≤ (tower t 9)⁻¹*‖v‖)
-    (fit : x+d+10 ≤ 300001) :
+    (fit : x+d+10 ≤ 3000001) :
     FeasibleOn law D q (coarseBlock t q) ρ (invPower t y) := by
   have tp : 0 < t := by omega
   have u := pow_le_pow_left₀ (invPower_pos big _).le low 2
@@ -53,8 +53,8 @@ theorem step_rise {x H y d : ℕ} (big : 600001 ≤ t) (small : 3*d+11 ≤ x)
     refine le_trans ?_ (invPower_mono big fit)
     rw [invPower,← div_eq_mul_inv,← one_div,
       div_le_div_iff₀ (tower_pos _ _) (power_pos big _),one_mul]
-    refine le_trans ?_ (polynomial_le_tower (k := 600002) big (by decide) _ (by decide))
-    have e := Nat.mul_le_mul p.dim (le_refl (t^300001))
+    refine le_trans ?_ (polynomial_le_tower (k := 6000002) big (by decide) _ (by decide))
+    have e := Nat.mul_le_mul p.dim (le_refl (t^3000001))
     rw [← pow_add] at e
     unfold dR power
     exact_mod_cast e

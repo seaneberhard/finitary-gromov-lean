@@ -29,7 +29,7 @@ variable {J : Type} {F' : J → Type}
   {H : Subgroup (Rot E)} {P : ∀ i, Rot E → Rot (F' i)} {b c : Finset J} {i : J}
 variable {S T : Finset (Rot E)} {M N : ℕ}
 variable {t : ℕ} [Nontrivial E]
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 omit [Nontrivial E] [FiniteDimensional ℝ E] in
 theorem CentralGap.words (gap : CentralGap C l δ η) (one : 1 ∈ C)
@@ -38,8 +38,8 @@ theorem CentralGap.words (gap : CentralGap C l δ η) (one : 1 ∈ C)
   exact fun _ x a _ y => gap _ (h x) a _ (h y)
 
 theorem cluster_transfer (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
-    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 600001 ≤ t) (lo : t^4 ≤ n)
-    (hi : n ≤ (2^t)^1200000) (dim : finrank ℝ E ≤ n)
+    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^4 ≤ n)
+    (hi : n ≤ (2^t)^12000000) (dim : finrank ℝ E ≤ n)
     (sm : η ≤ ((2:ℝ)^(t^8))⁻¹) (fine : k+t^7 ≤ 2^(t^2))
     (gap : CentralGap C l (invPower n 5) η)
     (time : (m+m)*(2^(t^8)+2^(t^8)) ≤ l)

@@ -30,11 +30,11 @@ theorem split_saving (dim : d ≤ n) (room : 2*n*w ≤ r*h) :
   rw [mul_comm r d]
   exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ dim)
 
-set_option exponentiation.threshold 6000000
+set_option exponentiation.threshold 25000000
 
 variable {t m k : ℕ}
 
-theorem linear_cost (big : 600001 ≤ t) (count : m ≤ t^254700) (rank : t^293598 ≤ k) :
+theorem linear_cost (big : 6000001 ≤ t) (count : m ≤ t^254700) (rank : t^293598 ≤ k) :
     (t^19525+3)*(m*k)+t^567857 ≤ k*t^274260 := by
   have tp : 0 < t := by omega
   have a : t^19525+3 ≤ t^19526 := by
@@ -54,7 +54,7 @@ theorem linear_cost (big : 600001 ≤ t) (count : m ≤ t^254700) (rank : t^2935
   exact (Nat.add_le_add w x).trans ((two_mul _).symm.le.trans
     (Nat.mul_le_mul_right _ (by omega)))
 
-theorem linear_fit (big : 600001 ≤ t) (w k : ℕ) :
+theorem linear_fit (big : 6000001 ≤ t) (w k : ℕ) :
     k*t^274260 ≤ splitPrice (t^300000) (t^593599) (t^280668) w k := by
   refine le_trans ?_ (le_max_right _ _)
   rw [Nat.le_div_iff_mul_le (by positivity)]

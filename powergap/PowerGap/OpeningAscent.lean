@@ -23,10 +23,10 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
@@ -35,7 +35,7 @@ theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
   intro none
   let := Ready.nontrivial p
   obtain ⟨v,low,top,tight,j,step,b,c,o,card,y⟩ := d.arc_opening scale p none
-  have room : finrank ℝ E*t^191799 ≤ finrank ℝ E*t^191809 :=
+  have room : finrank ℝ E*t^1899799 ≤ finrank ℝ E*t^1899809 :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by decide))
   have hv : power t e ≤ dR E := Nat.cast_le.mpr scale.lower
   have sz : dR Q ≤ power t (Rotations.splitAt e) := by
@@ -53,20 +53,20 @@ theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
   have h := arc_restart (ℓ := openIndex e-3) (by omega) p d o r n cost
     ((opening_budget big p.rank low top le_rfl).trans room)
     (by rwa [Nat.sub_add_cancel (by omega : 3 ≤ openIndex e)])
-  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^109502) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
+  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^1101502) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
 
 theorem Design.after_opening (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K)
     (d : Design law Q q t i h s₀ R J K) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^117810),
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^1164410),
       invPower t (openStart e) ≤ tau (op W) ∧ Disc.Light (t^(powerLength t (finrank ℝ E))) W := by
   exact d.adaptive_word scale p (d.arc_not_early scale p)
 
-theorem opening_windows_fit (big : 600001 ≤ t) {w : ℕ} (lo : 117810 ≤ w) (hi : w < 118050) :
-    t^117810+(2*72582+1)*t^w ≤ t^118050 := by
+theorem opening_windows_fit (big : 6000001 ≤ t) {w : ℕ} (lo : 1164410 ≤ w) (hi : w < 1164650) :
+    t^1164410+(2*733916+1)*t^w ≤ t^1164650 := by
   have a := Nat.pow_le_pow_right (by omega : 0 < t) lo
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 118050 from hi)
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 1164650 from hi)
   rw [pow_succ'] at k
-  refine le_trans ?_ ((Nat.mul_le_mul_right _ (by omega : 150000 ≤ t)).trans k)
+  refine le_trans ?_ ((Nat.mul_le_mul_right _ (by omega : 1500000 ≤ t)).trans k)
   omega
 
 

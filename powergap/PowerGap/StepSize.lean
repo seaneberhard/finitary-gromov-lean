@@ -12,7 +12,7 @@ namespace BGT.Gap.Power
 open Finset Filter Real
 open scoped Pointwise
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 variable {m n k J L : ℕ}
 

@@ -18,10 +18,10 @@ namespace CutGram
 variable {I : Type} [Fintype I] [DecidableEq I] {i : I} {S B : Finset I}
   {β ε u v : ℝ} {H : ℕ} {f g : Finset I → ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t d j k l m a : ℕ}
 
-theorem coeff (big : 600001 ≤ t) {c : ℝ} (h : c ≤ 600001)
+theorem coeff (big : 6000001 ≤ t) {c : ℝ} (h : c ≤ 6000001)
     (w : l < m) : c*power t l ≤ power t m := by
   refine (mul_le_mul_of_nonneg_right (h.trans (power_big big 1 le_rfl)) (power_pos big _).le).trans ?_
   rw [power_mul]

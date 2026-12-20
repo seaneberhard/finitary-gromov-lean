@@ -11,7 +11,7 @@ open Finset Filter Real
 open scoped Pointwise
 
 variable {R m k e L j r : ℕ} {H α : ℝ}
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 theorem two_high : log 2 ≤ 1 := by
   linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2)]

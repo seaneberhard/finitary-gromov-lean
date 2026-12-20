@@ -21,14 +21,14 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1200000
+variable {t : ℕ} {big : 6000001 ≤ t}
+set_option exponentiation.threshold 25000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 omit [Finite I] in
-theorem stair_ramp {l x w : ℕ} (big : 600001 ≤ t)
-    (small : 800 ≤ x) (large : x ≤ 59000) (fit : x+(x+75)/76+10 ≤ w)
+theorem stair_ramp {l x w : ℕ} (big : 6000001 ≤ t)
+    (small : 800 ≤ x) (large : x ≤ 590000) (fit : x+(x+75)/76+10 ≤ w)
     (span : x ≤ t) (dp : 0 < l)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)
     (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t w))
@@ -42,7 +42,7 @@ theorem stair_ramp {l x w : ℕ} (big : 600001 ≤ t)
   have lm : 2*q+1 ≤ m := block_short big q
   obtain ⟨a,sa,fa,ca⟩ := amplify (invPower_pos big y) (invPower_pos big x)
     (scale_span big (by omega) span) one sym (by omega : 1 ≤ m) diff short
-    (fun _ lo hi => stair_shell big (by omega) (by omega : d ≤ 5900) rfl eq fit lo hi mix q) sub sep
+    (fun _ lo hi => stair_shell big (by omega) (by omega : d ≤ 59000) rfl eq fit lo hi mix q) sub sep
     ((pack_cost big dp (by omega : k+5*35+5 ≤ k+5*36)).trans_lt many)
   let A := D^(m+m)
   have ha : 1 ∈ A := one_mem_pow one

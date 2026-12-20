@@ -3,7 +3,7 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{9}{16}.
+0<\alpha\le 2+\frac{11}{19}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -23,10 +23,10 @@ uses a second positive coefficient throughout that same range, chosen in
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 10,540 theorems across 1,462 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 10,677 theorems across 1,480 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The [audit](powergap/scripts/Audit.lean) includes 3,699 individual type and
+The [audit](powergap/scripts/Audit.lean) includes 3,970 individual type and
 axiom reports. A separate pass covers all theorem declarations in the
 local PowerGap proof modules. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
@@ -36,6 +36,12 @@ linter warnings. The fresh replay applies to PowerGap and its imports.
 It checks the formal proof. The accompanying PDF is a mathematical
 exposition, with a section relating its estimates to the exact Lean
 parameters.
+
+The first build of this snapshot stopped when a Lean compiler process
+for `StairRamp` exited with code 137. We ran the complete release
+command again against the same sources and existing build cache.
+That run completed both projects and the fresh PowerGap kernel replay.
+The proof input digest below was checked before and after.
 
 ## Reproduce the milestone
 
@@ -72,9 +78,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-4d163c8a9397ece11be2cf5b91299f9cd0e3704c8f79c409a455482fde8f29a9  -
-5ac0054adbb691acb8419615a72e544058749044f8947fa041b9a81945de67de  paper/growth-gap.pdf
-4340159190291072a4add7fab66e57fece5d9b0d6f8dd3df22c1101d60571656  paper/growth-gap.tex
+3bd04f27ab71dcb2a48bab9de651edbec121fc67f10fd352b355036461479ab9  -
+034c3129ca9897a87dd500d990a1944dc6d86d231b60c786d9488e1703b79c97  paper/growth-gap.pdf
+e1f3c57fccbe139630c7825965d46bb1845d3601ded4eac5cb6ab6f66c7e8f36  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -83,7 +89,7 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-The [preceding milestone](https://github.com/seaneberhard/finitary-gromov-lean/commit/11cb4c39822830d177decc6546dc29354d8480a8)
-proved the common bound through $2+7/13$. Its
-[verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/11cb4c39822830d177decc6546dc29354d8480a8/VERIFICATION.md)
+The [preceding milestone](https://github.com/seaneberhard/finitary-gromov-lean/commit/980b18b2f734c18903435c057c2942da9cd15e9f)
+proved the common bound through $2+9/16$. Its
+[verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/980b18b2f734c18903435c057c2942da9cd15e9f/VERIFICATION.md)
 includes the proof input and manuscript hashes.

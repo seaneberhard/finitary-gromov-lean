@@ -22,10 +22,10 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 open scoped commutatorElement
@@ -44,7 +44,7 @@ theorem Design.precise (scale : BlockScale t (finrank ℝ E) e)
     rw [← scale.split_eq]
     exact Nat.cast_le.mpr d.rank
   have allowance := rank_allowance (s := (2*(Rotations.splitAt e)+1)-e) big hi rk (dR_nonneg Q) (by omega)
-  have lo : 191995 ≤ e := le_trans (by decide) scale.lo
+  have lo : 1899995 ≤ e := le_trans (by decide) scale.lo
   have top := scale.hi
   have hr := scale.remaining
   rw [scale.split_eq] at hr
@@ -68,7 +68,7 @@ theorem Design.adaptive_square (scale : BlockScale t (finrank ℝ E) e)
   have sqr : SquaresBias 0 (2*invPower t (e-((Rotations.splitAt e)+3))) J V ⁅V,U⁆ :=
     ⟨h,fun l => False.elim (high.not_ge l),fun _ => by simp [Disc.Light]⟩
   refine ⟨_,word_commutator (relatives_inv _ _) v u,?_,sqr.upper⟩
-  have lo : 191995 ≤ e := le_trans (by decide) scale.lo
+  have lo : 1899995 ≤ e := le_trans (by decide) scale.lo
   linarith only [sqr.real,pow_le_pow_left₀ (by norm_num) high.le 2,
     invPower_tiny big (by decide : 1 ≤ 100),invPower_tiny big (by unfold Rotations.splitAt; split <;> omega : 1 ≤ e-((Rotations.splitAt e)+3))]
 

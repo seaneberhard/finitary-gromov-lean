@@ -16,16 +16,16 @@ namespace Sketch
 
 
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {Q T u m t : ℕ}
 def ShorterPacking (Q T₀ : ℕ) :=
-  ∀ v ≥ Q, v < T₀ → ∀ x ≥ v, ∀ m : ℕ, 0 < m → m*Q^300001 ≤ v^300001 →
-    CoveredProducts (2^(v^191998)) m (2^(m*x^191999)) (x^492004)
+  ∀ v ≥ Q, v < T₀ → ∀ x ≥ v, ∀ m : ℕ, 0 < m → m*Q^3000001 ≤ v^3000001 →
+    CoveredProducts (2^(v^1899998)) m (2^(m*x^1899999)) (x^4900004)
 
 
 def RecursiveStep (Q : ℕ) :=
-  ∀ T ≥ Q, ShorterPacking Q T → ∀ u ≥ T, ∀ m : ℕ, 0 < m → m*Q^300001 ≤ T^300001 →
-    CoveredProducts (2^(T^191998)) m (2^(m*u^191999)) (u^492004)
+  ∀ T ≥ Q, ShorterPacking Q T → ∀ u ≥ T, ∀ m : ℕ, 0 < m → m*Q^3000001 ≤ T^3000001 →
+    CoveredProducts (2^(T^1899998)) m (2^(m*u^1899999)) (u^4900004)
 
 theorem RecursiveStep.below (step : RecursiveStep Q) (T : ℕ) : ShorterPacking Q T := by
   induction T using Nat.strong_induction_on with
@@ -34,28 +34,28 @@ theorem RecursiveStep.below (step : RecursiveStep Q) (T : ℕ) : ShorterPacking 
     exact step v vq (ih v vt)
 
 theorem RecursiveStep.apply (step : RecursiveStep Q) (large : Q ≤ T)
-    (le : T ≤ u) (mp : 0 < m) (space : m*Q^300001 ≤ T^300001) :
-    CoveredProducts (2^(T^191998)) m (2^(m*u^191999)) (u^492004) :=
+    (le : T ≤ u) (mp : 0 < m) (space : m*Q^3000001 ≤ T^3000001) :
+    CoveredProducts (2^(T^1899998)) m (2^(m*u^1899999)) (u^4900004) :=
   step T large (step.below T) u le m mp space
 
-theorem RecursiveStep.wide (step : RecursiveStep Q) (pos : 0 < Q) (large : Q^300001 ≤ t) (le : t ≤ u) :
-    CoveredProducts (2^(t^191998)) (t^300000) (2^(u^492000)) (u^492004) := by
-  have a := (Nat.le_self_pow (by decide : (300001:ℕ) ≠ 0) Q).trans large
+theorem RecursiveStep.wide (step : RecursiveStep Q) (pos : 0 < Q) (large : Q^3000001 ≤ t) (le : t ≤ u) :
+    CoveredProducts (2^(t^1899998)) (t^3000000) (2^(u^4900000)) (u^4900004) := by
+  have a := (Nat.le_self_pow (by decide : (3000001:ℕ) ≠ 0) Q).trans large
   intro F _ _ _ _ W B dim card sep cover
   have tp : 0 < t := by omega
-  have sz : t^300000 ≤ u^300001 := (Nat.pow_le_pow_left le _).trans
+  have sz : t^3000000 ≤ u^3000001 := (Nat.pow_le_pow_left le _).trans
     (Nat.pow_le_pow_right (by omega) (by decide))
-  have r := step.apply a le (by positivity : 0 < t^300000)
-    ((Nat.mul_le_mul_left (t^300000) large).trans_eq (pow_succ t 300000).symm) W B dim card sep cover
+  have r := step.apply a le (by positivity : 0 < t^3000000)
+    ((Nat.mul_le_mul_left (t^3000000) large).trans_eq (pow_succ t 3000000).symm) W B dim card sep cover
   apply r.trans_le
   apply Nat.pow_le_pow_right (by decide)
-  exact (Nat.mul_le_mul_right _ sz).trans_eq (pow_add u 300001 191999).symm
+  exact (Nat.mul_le_mul_right _ sz).trans_eq (pow_add u 3000001 1899999).symm
 
-theorem RecursiveStep.rotation (step : RecursiveStep Q) (big : 600003 ≤ Q)
-    (large : Q^300001 ≤ t) :
-    RotationPacking (2^(t^192000)) (t^300000) (2^(t^492000)) := by
-  have a := (Nat.le_self_pow (by decide : (300001:ℕ) ≠ 0) Q).trans large
-  apply fixed_upgrade (r := 246000) (j := 54001) (l := 137996) (by omega) (by decide)
+theorem RecursiveStep.rotation (step : RecursiveStep Q) (big : 6000003 ≤ Q)
+    (large : Q^3000001 ≤ t) :
+    RotationPacking (2^(t^1900000)) (t^3000000) (2^(t^4900000)) := by
+  have a := (Nat.le_self_pow (by decide : (3000001:ℕ) ≠ 0) Q).trans large
+  apply fixed_upgrade (r := 2450000) (j := 550001) (l := 1349996) (by omega) (by decide)
     (by omega) (by omega) (by decide) (by decide)
   intro i _ u y F _ _ _ _ W B dim size sep _ cover
   exact step.wide (by omega) large y.lower W B dim size sep cover

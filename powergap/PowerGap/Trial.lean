@@ -16,7 +16,7 @@ open scoped Pointwise
 
 open BGT.Walks
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 def budget (L w : ℕ) := L^5021 + w*L
 

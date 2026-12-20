@@ -16,7 +16,7 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule TensorProduct
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {A B : E →L[ℝ] E} {r s ε δ : ℝ}
@@ -28,7 +28,7 @@ variable [FiniteDimensional ℝ E]
   {X Y Z : E ⊗[ℝ] E} {T : Submodule ℝ (E ⊗[ℝ] E)}
   {law : Law E} {t : ℕ}
 
-variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E} {i h : ℕ} {big : 600001 ≤ t}
+variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E} {i h : ℕ} {big : 6000001 ≤ t}
 
 def asTensor : (E →L[ℝ] E) →ₗ[ℝ] E ⊗[ℝ] E where
   toFun := vec

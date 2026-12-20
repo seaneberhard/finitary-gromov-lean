@@ -17,13 +17,13 @@ namespace Sketch
 
 open ContinuousLinearMap TensorProduct Submodule
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
   {V W : Rot E} {P : Submodule ℝ E} {δ : ℝ}
 
-theorem compressed_recovery {A : Rot E} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem compressed_recovery {A : Rot E} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ 1/100000)
     (rec : ‖compression P (A⁻¹*V)-compression P (A⁻¹*W)‖ ≤ ((2:ℝ)^18)⁻¹)
     (v : ‖(op V-op A)*mat Y‖ ≤ (tower t 4)⁻¹)
@@ -38,12 +38,12 @@ theorem compressed_recovery {A : Rot E} (big : 600001 ≤ t) (dim : finrank ℝ 
   have r : ‖(op (A⁻¹*V)-op (A⁻¹*W))*Pᗮ.starProjection‖ ≤ 3/100000 := by
     rw [map_mul,map_mul,← mul_sub,mul_assoc,op_left]
     exact seen_complement big dim cut ne
-  have u := compression_triangle rec z r
+  have u := compression_triangle rec (z.trans (by norm_num)) (r.trans (by norm_num))
   rw [map_mul,map_mul,← mul_sub,op_left] at u
   exact u.trans_eq (by change (3:ℝ)/10000 = widthAt (t^300000) 3 0; norm_num [widthAt])
 
 theorem small_anchored_square {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
-    (U : L → Rot E) (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+    (U : L → Rot E) (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ 1/100000)
     (near : ∀ x ∈ r, ∀ y ∈ r,
       ‖(op (U x) - op (U y))*mat Y‖ ≤ (tower t 4)⁻¹) :

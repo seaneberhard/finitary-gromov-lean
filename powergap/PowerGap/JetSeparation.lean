@@ -16,7 +16,7 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule TensorProduct
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {A B : E →L[ℝ] E} {r s ε δ : ℝ}

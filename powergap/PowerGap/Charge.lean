@@ -14,7 +14,7 @@ open scoped Pointwise
 
 variable {x a c u n : ℝ} {k m w : ℕ}
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 theorem charge (big : 64 ≤ x) (dim : c ≤ x^k) (vol : u ≤ x^k)
     (count : 0 ≤ n) (nc : n ≤ 2*x) (small : (k:ℝ) ≤ x) :

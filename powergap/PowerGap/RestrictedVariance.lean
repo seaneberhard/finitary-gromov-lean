@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 6000001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -48,7 +48,7 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
   {D : Type} [Fintype D] [Nonempty D] [DecidableEq D]
 
 
-theorem residual_variance (big : 600001 ≤ t) {j : ℕ} (up : j ≤ 4950)
+theorem residual_variance (big : 6000001 ≤ t) {j : ℕ} (up : j ≤ 4950)
     (d : a ≤ 4*invPower t j) (e : b ≤ invPower t 8500*a) :
     3*(invPower t 293589)^2+invPower t 293589/2*b ≤ invPower t (302001+j) := by
   have h := mul_le_mul_of_nonneg_left
@@ -58,7 +58,7 @@ theorem residual_variance (big : 600001 ≤ t) {j : ℕ} (up : j ≤ 4950)
     invPower_mul] at h
   rw [invPower_pow]
   linarith only [h,invPower_mono big (by omega : 293589+(8500+j) ≤ 293589*2),
-    invPower_gain big (by omega : 302001+j < 293589+(8500+j)) (by norm_num : (5:ℝ) ≤ 600001)]
+    invPower_gain big (by omega : 302001+j < 293589+(8500+j)) (by norm_num : (5:ℝ) ≤ 6000001)]
 
 theorem energy_by_rank {j : ℕ} (p : 0 < b)
     (d : a ≤ b*invPower t j) :

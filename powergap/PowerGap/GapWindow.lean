@@ -23,25 +23,25 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 variable {b₀ r₀ z w : ℕ}
 
 theorem Ready.arc_generic_count (arc : ArcScale t e (finrank ℝ E))
-    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 36290) (lo : 20 ≤ l)
+    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 366957) (lo : 20 ≤ l)
     (jw : j ≤ n) (dim : ((Rotations.splitAt e)+25)+(l+2)+(l+2) < e)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (z' : W ∈ (relatives s₀ R)^orbitLength t q j)
     (pos : 0 < L) (len : L ≤ finrank ℝ E)
     (cut : ‖adAverage W L*Hᗮ.starProjection‖ ≤ 1/2)
-    (rk : finrank ℝ H ≤ finrank ℝ E*t^(191299-l))
+    (rk : finrank ℝ H ≤ finrank ℝ E*t^(1899299-l))
     (g : Mesh J ((relatives s₀ R)^orbitLength t q j) a)
     (v : Mesh J (a.image (turn W)) b) :
-    a.card ≤ 2^(finrank ℝ E*t^((191399-(l+l+l))+4+1))*b.card := by
+    a.card ≤ 2^(finrank ℝ E*t^((1899399-(l+l+l))+4+1))*b.card := by
   let := Ready.nontrivial p
   refine Ready.mesh_count p arc jw none dim (by omega) pos len z' g v ?_
   intro B F safe thin moved
@@ -49,8 +49,8 @@ theorem Ready.arc_generic_count (arc : ArcScale t e (finrank ℝ E))
     (by omega) (by omega) cut rk moved
 
 theorem Ready.arc_gap_count (scale : BlockScale t (finrank ℝ E) e)
-    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 36290) (lo : 20 ≤ l)
-    (sharp : 191999+3*l ≤ max 195029 (e+900)) (jw : j ≤ n)
+    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 366957) (lo : 20 ≤ l)
+    (sharp : 1899999+3*l ≤ max 1903029 (e+900)) (jw : j ≤ n)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (z' : W ∈ (relatives s₀ R)^orbitLength t q j) (u : SparseAd t e W H)
     (light : Disc.Light (t^(powerLength t (finrank ℝ E))) W)
@@ -61,9 +61,9 @@ theorem Ready.arc_gap_count (scale : BlockScale t (finrank ℝ E) e)
   have rank := Ready.gap_rank scale p fit none
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
-  by_cases high : 279000 ≤ e
+  by_cases high : 2771800 ≤ e
   · have top := scale.hi
-    have len : powerLength t (finrank ℝ E) = 117400 := by
+    have len : powerLength t (finrank ℝ E) = 1164000 := by
       rw [powerLength,scale.log_eq]
       omega
     rw [len] at light
@@ -74,17 +74,17 @@ theorem Ready.arc_gap_count (scale : BlockScale t (finrank ℝ E) e)
       jw none z' light g v
   have len : t^(powerLength t (finrank ℝ E)) ≤ finrank ℝ E :=
     (Nat.pow_le_pow_right (by omega) ((powerLength_hi _ _).trans
-      ((by decide : 117400 ≤ 191995).trans scale.lo))).trans scale.lower
+      ((by decide : 1164000 ≤ 1899995).trans scale.lo))).trans scale.lower
   refine le_trans (Ready.arc_generic_count arc p fit lo jw (by unfold Rotations.splitAt; split <;> omega) none z'
     (pow_pos (by omega) _) len u.2.2 (orbit_projected_rank big arc (by omega) fit sharp u) g v) ?_
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _
     (Nat.pow_le_pow_right (by omega) (by unfold gapCharge; omega))))
 
 theorem Design.arc_gap_window (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 492005 ≤ 188900+191499+r)
-    (fit : l+2 ≤ 36290) (lo : 20 ≤ l) (sharp : 191999+3*l ≤ max 195029 (e+900))
+    {r z : ℕ} (fee : 4900005 ≤ 1896900+1899499+r)
+    (fit : l+2 ≤ 366957) (lo : 20 ≤ l) (sharp : 1899999+3*l ≤ max 1903029 (e+900))
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q (z+t^r)) J)
-    (room : z+t^r ≤ t^118050) {W : Rot E}
+    (room : z+t^r ≤ t^1164650) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge l)))*b.card ∧
@@ -92,7 +92,7 @@ theorem Design.arc_gap_window (scale : BlockScale t (finrank ℝ E) e) (p : Read
   let := Ready.nontrivial p
   have rank := Ready.gap_rank scale p fit none
   have lower := scale.lo
-  have pay : 492005 ≤ e+gapCharge l+r := by unfold gapCharge; omega
+  have pay : 4900005 ≤ e+gapCharge l+r := by unfold gapCharge; omega
   obtain ⟨H,u⟩ := seed.cut big scale
   obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.arc_window p scale pay
     (by unfold gapCharge; omega) z room none

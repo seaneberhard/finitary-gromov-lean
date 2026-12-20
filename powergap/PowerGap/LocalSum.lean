@@ -23,10 +23,10 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
 
-theorem final_cost (big : 600001 ≤ t) (large : 600001 ≤ n) (hi : n ≤ (2^t)^1200000)
+theorem final_cost (big : 6000001 ≤ t) (large : 6000001 ≤ n) (hi : n ≤ (2^t)^12000000)
     (sm : η ≤ ((2:ℝ)^(t^8))⁻¹) :
     η ≤ invPower n (4*120+31) ∧ n^(120+3) ≤ 2^(t^4) := by
   constructor
@@ -40,7 +40,7 @@ theorem final_cost (big : 600001 ≤ t) (large : 600001 ≤ n) (hi : n ≤ (2^t)
     (Nat.pow_le_pow_right (by decide) (Nat.pow_le_pow_right (by omega : 0 < t)
       (by decide : 3 ≤ 4)))
 
-theorem final_sum (big : 600001 ≤ t) (d m : ℕ) :
+theorem final_sum (big : 6000001 ≤ t) (d m : ℕ) :
     (m*2^(t^4*d))^(t^4)*2^(t^15*d) ≤ m^(t^4)*2^(t^16*d) := by
   rw [mul_pow,mul_assoc,← pow_mul,← pow_add (2:ℕ)]
   apply Nat.mul_le_mul_left

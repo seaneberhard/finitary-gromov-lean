@@ -1,0 +1,52 @@
+/- Lean proofs for the group growth gap, 20 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.SpreadAmplify
+
+/-! A second mark on products separates near coincidences without assuming invariance. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+namespace Sampling
+open ContinuousLinearMap InnerProductSpace Submodule TensorProduct
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {U W X Y Z : Rot E}
+  {B M A C J K : E →L[ℝ] E} {law μ ν : Law E} {r a b c δ θ ε z : ℝ}
+  {P Q : Submodule ℝ E} {x y : E} {q n m t : ℕ}
+  [DecidableEq (Rot E)] {H S : Finset (Rot E)}
+
+set_option exponentiation.threshold 25000000
+
+
+variable [FiniteDimensional ℝ E] {I : Type} [Finite I] {s : Finset I} {R : I → Rot E}
+  {i h : ℕ} {big : 6000001 ≤ t}
+theorem spread_letters (p : Ready big i h s R J K) (d : Design law Q q t i h s R J K)
+    (j : ℕ) :
+    ∃ f ⊆ (relatives s R)^(orbitLength t q j), Apart f (invPower t 100) ∧
+      2^(finrank ℝ E*t^1899809) < f.card := by
+  let := Ready.nontrivial p
+  obtain ⟨e,sc⟩ := locate_block big
+    ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
+  let x := max 1200 ((e-1899995)/2+10)
+  have l := sc.lo
+  have h := sc.hi
+  have low : 1200 ≤ x := by unfold x; omega
+  have high : x ≤ 550301 := by unfold x; omega
+  have u : 2*(invPower t x)^2 ≤ invPower t (e+1-1899989) := by
+    rw [sq,invPower_mul]
+    exact invPower_gain big (by unfold x; omega) (by norm_num)
+  obtain ⟨u,ss,large,far⟩ := Ready.scaled_packing (u := e+1-1899989)
+    (sc.upto.trans (Nat.pow_le_pow_right (by omega) (by omega))) p (invPower_pos big _) u
+  exact spread_amplify p d low (by omega) rfl rfl
+    (all_scales p d sc.lower (by rw [sc.split_eq]; unfold x Rotations.splitAt; split <;> omega)) ss far large j
+
+
+end Sampling
+
+end Sketch
+end BGT.Gap.Power.Rotations

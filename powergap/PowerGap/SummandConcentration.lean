@@ -29,11 +29,11 @@ variable {N : Rot P} {c : Finset (Finset (Spectrum.Axis P))}
 variable [DecidableEq (Rot E)] [Nontrivial E]
   {t ℓ : ℕ} {A₀ L : Finset (Rot E)}
 
-set_option exponentiation.threshold 4000000
+set_option exponentiation.threshold 25000000
 
 theorem PlaneBounds.concentration
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ d τ)
-    (fit : ℓ+8 < 36310) (big : 600001 ≤ t) (rank : t^191996 ≤ finrank ℝ E)
+    (fit : ℓ+8 < 366977) (big : 6000001 ≤ t) (rank : t^1899996 ≤ finrank ℝ E)
     (one : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
     (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t ℓ J L)
     (sub : A₀ ⊆ D) (ne : A₀.Nonempty) (hi : invPower t (ℓ+3) ≤ meanScore A₀)

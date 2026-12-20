@@ -25,14 +25,14 @@ open scoped commutatorElement
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
 variable {t : ℕ}
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {I : Type} {s b : Finset I} {R : I → Rot E} {N M : ℕ}
 variable {D T : Finset (Rot E)}
 variable {f : ℕ → Rot E → Prop} {a₀ : ℕ → ℕ}
 
 variable [Finite I] [Nontrivial E]
 
-theorem local_budget (big : 600001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^1200000)
+theorem local_budget (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^12000000)
     (dim : finrank ℝ E ≤ n) (sm : η ≤ ((2:ℝ)^(t^8))⁻¹)
     (gap : CentralGap C (2^(t^8)) (invPower n 116) η)
     (sh : OrbitDecay C f (2^(t^7)) (t^2)) (unit : ∀ k ≤ t^2, f k 1)
@@ -43,7 +43,7 @@ theorem local_budget (big : 600001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^120
       ∃ b, Shrink v b N ∧ Tight b (fun i => ⁅(R i₀)⁻¹*R i,W⁆) (invPower n 120))
     (sep : ∀ i ∈ s, ∀ k ∈ s, i ≠ k → invPower n 5 < ud (R i) (R k)) :
     s.card ≤ N^(t^4)*2^(t^15*finrank ℝ E) := by
-  have large : 600001 ≤ n := big.trans ((Nat.le_self_pow (by decide : (4:ℕ) ≠ 0) t).trans lo)
+  have large : 6000001 ≤ n := big.trans ((Nat.le_self_pow (by decide : (4:ℕ) ≠ 0) t).trans lo)
   have gain := local_cost_gain big large hi
   have pr := probe_cost_scale (E := E) large dim lo gain (by decide : 116+4 ≤ 990)
   have a := local_probe_size big hi

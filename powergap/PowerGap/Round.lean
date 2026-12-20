@@ -12,7 +12,7 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {n n' p p' h h' m t : ℕ}
 
@@ -62,13 +62,13 @@ theorem price_power {a b j k : ℕ} (tp : 0 < t) (jp : 0 < j) (room : a*j ≤ b*
 
 def OneParameter : Prop :=
   ∃ T : ℕ, ∀ t : ℕ, T ≤ t →
-    RotationPacking (2^(t^192000)) (t^300000) (2^(t^492000))
+    RotationPacking (2^(t^1900000)) (t^3000000) (2^(t^4900000))
 
 theorem OneParameter.saving (H : OneParameter) : RotationSaving := by
   obtain ⟨T,pack⟩ := H
-  let N := T+600001
-  refine ⟨N^300000,fun n m h hi hor size => ?_⟩
-  obtain ⟨t,nt,up,lo⟩ := round_up (D := 300000) (N := N) (by decide)
+  let N := T+6000001
+  refine ⟨N^3000000,fun n m h hi hor size => ?_⟩
+  obtain ⟨t,nt,up,lo⟩ := round_up (D := 3000000) (N := N) (by decide)
     (by unfold N; omega) hi
   have tp : 0 < t := by unfold N at nt; omega
   have tt : T ≤ t := by unfold N at nt; omega

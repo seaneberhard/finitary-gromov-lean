@@ -29,34 +29,34 @@ variable {J : Type} {F' : J → Type}
   {H : Subgroup (Rot E)} {P : ∀ i, Rot E → Rot (F' i)} {b c : Finset J} {i : J}
 variable {S T : Finset (Rot E)} {M N : ℕ}
 variable {t : ℕ} [Nontrivial E]
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable [∀ i, FiniteDimensional ℝ (F' i)] [DecidableEq J]
   {v D R z B : ℕ}
 variable {u : ℕ}
-set_option exponentiation.threshold 4000000
+set_option exponentiation.threshold 25000000
 
 theorem all_small_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
-    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 600001 ≤ t) (lo : t^1200000 ≤ u) (hi : u ≤ 2^t)
-    (dim : finrank ℝ E ≤ u^300001)
-    (gap : CentralGap C (2^(u^117300)) (invPower (u^300001) 5) (wordEps (u^117300)))
-    (pay : FineCells (C^(2^(u^117300))) (wordEps (101*u^117100)) (invPower (u^300001) 5) (2^B))
-    (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^300001) 5)) (many : 2^B ≤ S.card)
+    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^12000000 ≤ u) (hi : u ≤ 2^t)
+    (dim : finrank ℝ E ≤ u^3000001)
+    (gap : CentralGap C (2^(u^1163900)) (invPower (u^3000001) 5) (wordEps (u^1163900)))
+    (pay : FineCells (C^(2^(u^1163900))) (wordEps (101*u^1163700)) (invPower (u^3000001) 5) (2^B))
+    (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^3000001) 5)) (many : 2^B ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
-    {boundDim : ℕ} (allow : boundDim ≤ v^300001)
-    (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^191999)) (x^(300001+191999+4)))
+    {boundDim : ℕ} (allow : boundDim ≤ v^3000001)
+    (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^1899999)) (x^(3000001+1899999+4)))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
-    (blocks : c.card ≤ u^300001)
-    (base : u ≤ v^2) (pp : 0 < p) (cost : p ≤ 2^(u^117100)) (rich : u*u^300001 ≤ B) :
-    ∃ T ⊆ C^(2^(u^117300)), UDSeparated T (invPower (u^300001) 5) ∧
-      (∀ i ∈ c, Shadow P i T (1/2000) (2^(boundDim*(2*v^191999)))) ∧ 2^B ≤ T.card^u := by
+    (blocks : c.card ≤ u^3000001)
+    (base : u ≤ v^2) (pp : 0 < p) (cost : p ≤ 2^(u^1163700)) (rich : u*u^3000001 ≤ B) :
+    ∃ T ⊆ C^(2^(u^1163900)), UDSeparated T (invPower (u^3000001) 5) ∧
+      (∀ i ∈ c, Shadow P i T (1/2000) (2^(boundDim*(2*v^1899999)))) ∧ 2^B ≤ T.card^u := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo
-  have vg : 990001 ≤ v := by
+  have vg : 9900001 ≤ v := by
     by_contra! e
     have a := (Nat.pow_le_pow_left big 3).trans ((Nat.pow_le_pow_right tp
-      (by decide : 3 ≤ 1200000)).trans (lo.trans base))
+      (by decide : 3 ≤ 12000000)).trans (lo.trans base))
     have h := a.trans (Nat.pow_le_pow_left e.le 2)
-    exact (by decide : ¬ (600001:ℕ)^3 ≤ 990001^2) h
+    exact (by decide : ¬ (6000001:ℕ)^3 ≤ 9900001^2) h
   obtain ⟨a,b,d,f,h,j,g⟩ := local_inputs big lo hi
   obtain ⟨x,y,q⟩ := local_windows big d b blocks cost f
   obtain ⟨z,r⟩ := local_wage big lo base
@@ -64,8 +64,8 @@ theorem all_small_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
   have v₀ : 16 ≤ v := by omega
   have en := local_endpoint v₀ base (lt_of_lt_of_le (by positivity) rich)
   obtain ⟨sl,sm,pr⟩ := wordEps_fit g pp cost
-  have w := (Nat.mul_le_mul_right (u^300001) r).trans rich
-  rw [mul_assoc (4*cardRate t^108003)] at w
+  have w := (Nat.mul_le_mul_right (u^3000001) r).trans rich
+  rw [mul_assoc (4*cardRate t^1100003)] at w
   obtain ⟨T,e₁,e₂,e₃,e₄⟩ := all_chunks act sub one sym big a b dim (wordEps_mono j) h
     gap pay inside sep many norm (wordEps_pos _).le (wordEps_pos _).le (wordEps_dbl g bx)
     (by positivity) x en y q sl sm allow ind dims pr (by decide) (by decide) (by omega) v₀ z w

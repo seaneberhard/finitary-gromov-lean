@@ -15,16 +15,16 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 2800000
-variable {t k m j q : ℕ} {big : 600001 ≤ t}
+set_option exponentiation.threshold 25000000
+variable {t k m j q : ℕ} {big : 6000001 ≤ t}
 
 def temp (t : ℕ) := power t 900000
 
-theorem temp_pos (big : 600001 ≤ t) : 0 < temp t := power_pos big _
+theorem temp_pos (big : 6000001 ≤ t) : 0 < temp t := power_pos big _
 
-theorem temp_one (big : 600001 ≤ t) : 1 ≤ temp t := power_one big _
+theorem temp_one (big : 6000001 ≤ t) : 1 ≤ temp t := power_one big _
 
-theorem temp_le (big : 600001 ≤ t) (j : ℕ) (l : 3 ≤ j) :
+theorem temp_le (big : 6000001 ≤ t) (j : ℕ) (l : 3 ≤ j) :
     temp t ≤ tower t j := polynomial_le_tower big (by decide) _ l
 
 theorem temp_dim (dim : m ≤ t^300000) :
@@ -37,7 +37,7 @@ theorem exp_half_bound : exp (1/2) ≤ 2 := by
   exact (Real.exp_bound_div_one_sub_of_interval (by norm_num : (0:ℝ) ≤ 1/2)
     (by norm_num)).trans (by norm_num)
 
-theorem temp_fee (big : 600001 ≤ t) : exp (4*temp t^2) ≤ tower t 2400000 := by
+theorem temp_fee (big : 6000001 ≤ t) : exp (4*temp t^2) ≤ tower t 2400000 := by
   have f : 8*temp t^2 ≤ power t 2400000 := by
     rw [temp,sq,power_mul]
     exact power_gain big (by decide) (by norm_num)
@@ -45,7 +45,7 @@ theorem temp_fee (big : 600001 ≤ t) : exp (4*temp t^2) ≤ tower t 2400000 := 
   rw [power,Real.exp_nat_mul]
   exact pow_le_pow_left₀ (Real.exp_pos _).le exp_half_bound _
 
-theorem temp_dust (big : 600001 ≤ t) (k : ℕ) :
+theorem temp_dust (big : 6000001 ≤ t) (k : ℕ) :
     dust big k*exp (2*temp t^2) ≤ slack big k 100*exp (-(2*temp t^2)) := by
   rw [dust,mul_assoc]
   apply mul_le_mul_of_nonneg_left _ (slack_pos _ _ _).le
@@ -54,7 +54,7 @@ theorem temp_dust (big : 600001 ≤ t) (k : ℕ) :
   convert temp_fee big using 2
   ring
 
-theorem temp_change (big : 600001 ≤ t) (k : ℕ) :
+theorem temp_change (big : 6000001 ≤ t) (k : ℕ) :
     3*temp t^2*(weak big).δ k ≤ slack big k 100/2 := by
   have g : 6*temp t^2 ≤ tower t 100 := by
     have h : 6 ≤ tower t 90 := (by norm_num : (6:ℝ) ≤ 80000).trans (tower_big big _ (by decide))

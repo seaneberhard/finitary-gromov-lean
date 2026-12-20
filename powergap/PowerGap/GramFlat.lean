@@ -16,7 +16,7 @@ namespace Sketch
 
 open TensorProduct
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {I D E F L : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -24,7 +24,7 @@ variable {I D E F L : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq
   (b : OrthonormalBasis D ℝ E) (c : OrthonormalBasis (I → D) ℝ F)
   {J K : E →L[ℝ] E} {v : (I → D) → E} {T : E ⊗[ℝ] F} {ε : ℝ}
 
-variable {t i h : ℕ} {big : 600001 ≤ t}
+variable {t i h : ℕ} {big : 6000001 ≤ t}
   [Finite L] [DecidableEq (Rot E)] {s : Finset L} {U : L → Rot E}
 
 open CutGram
@@ -32,8 +32,8 @@ open CutGram
 def Prepared (b : OrthonormalBasis D ℝ E) (_a : Ready big i h s U J K) : Prop :=
   ∃ (Q : Submodule ℝ E) (q : Finset D), finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
     Aligned b q (forbidden J K Q) ∧ Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 118360) (tower t 118240)⁻¹ Q ∧
-      Fixed (relatives s U) _root_.id (forbidden J K Q).starProjection (blockTrack t i h*tower t 118375)
+      (blockTrack t i h*tower t 1164960) (tower t 1164840)⁻¹ Q ∧
+      Fixed (relatives s U) _root_.id (forbidden J K Q).starProjection (blockTrack t i h*tower t 1164975)
 
 end Sketch
 end BGT.Gap.Power.Rotations

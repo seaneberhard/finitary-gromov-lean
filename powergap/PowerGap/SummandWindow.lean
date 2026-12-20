@@ -24,10 +24,10 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {i h q t e : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {i h q t e : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a₀ b₀ Z : Finset (Rot E)}
 
-set_option exponentiation.threshold 4000000
+set_option exponentiation.threshold 25000000
 
 theorem Ready.high_gap (p : Ready big i h s₀ R J K)
     (prior : PackingPrior t (finrank ℝ E))
@@ -35,10 +35,10 @@ theorem Ready.high_gap (p : Ready big i h s₀ R J K)
     (span : Rotations.splitAt e+2*l+220 ≤ e)
     (jw : j ≤ n) (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (y : W ∈ (relatives s₀ R)^orbitLength t q j)
-    (light : Disc.Light (t^117400) W)
+    (light : Disc.Light (t^1164000) W)
     (mesh : Mesh J ((relatives s₀ R)^orbitLength t q j) a₀)
     (msh : Mesh J (a₀.image (turn W)) b₀) :
-    a₀.card ≤ 2^(finrank ℝ E*t^(191499-(l+l+l)))*b₀.card := by
+    a₀.card ≤ 2^(finrank ℝ E*t^(1899499-(l+l+l)))*b₀.card := by
   let := Ready.nontrivial p
   obtain ⟨Q₀,T₀,base,le,t₀,dim,ind⟩ := prior
   let A := (relatives s₀ R)^orbitLength t q j

@@ -21,14 +21,14 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1200000
+variable {t : ℕ} {big : 6000001 ≤ t}
+set_option exponentiation.threshold 25000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 omit [Finite I] in
-theorem short_amplify {l x : ℕ} (big : 600001 ≤ t) (small : 800 ≤ x)
-    (large : x ≤ 59000) (dp : 0 < l)
+theorem short_amplify {l x : ℕ} (big : 6000001 ≤ t) (small : 800 ≤ x)
+    (large : x ≤ 590000) (dp : 0 < l)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)
     (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law (invPower t (x+x/40+10)))
     (sub : s ⊆ S) (sep : Separated R s (invPower t x))
@@ -38,7 +38,7 @@ theorem short_amplify {l x : ℕ} (big : 600001 ≤ t) (small : 800 ≤ x)
     (by omega) (by omega) (by omega) (by omega) le_rfl (by omega) (by omega)
     dp one sym diff short mix sub sep many
   exact ⟨f,sf.trans (pow_subset_pow_right one (orbit_poly big q j
-    (74201+35*37101) (by decide))),af,cf⟩
+    (742001+35*371001) (by decide))),af,cf⟩
 
 end Sampling
 

@@ -25,13 +25,13 @@ variable {P : Submodule ℝ E} {τ ρ g : ℝ}
 
 variable {t i k b : ℕ}
 
-theorem abel_cost_bound {η : ℝ} (big : 600001 ≤ n) (d : finrank ℝ E ≤ n)
+theorem abel_cost_bound {η : ℝ} (big : 6000001 ≤ n) (d : finrank ℝ E ≤ n)
     (le : η ≤ invPower n (4*k+31)) (size : n^(k+3) ≤ 2^l) :
     AbelCost E η (invPower n k) (2^(l*finrank ℝ E)) := by
   intro I inst s R ne c
   have p := invPower_pos big (2*k+20)
   have small : invPower n (2*k+20) < 1 := (invPower_tiny big (by omega)).trans_lt (by norm_num)
-  have q := invPower_gain big (by omega : k+1 < k+2) (by norm_num : (4:ℝ) ≤ 600001)
+  have q := invPower_gain big (by omega : k+1 < k+2) (by norm_num : (4:ℝ) ≤ 6000001)
   have h := c.price_aux p.le small (invPower_pos big (4*k+30)).le
     (invPower_pos big (2*k+6)) (invPower_pos big (k+2)) (local_size big size) q
     (local_price_fit big k) (local_price_room big k) d le_rfl

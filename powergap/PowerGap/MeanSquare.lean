@@ -28,7 +28,7 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 omit [FiniteDimensional ℝ E] in
 theorem square_trick {f g : Rot E → ℝ} {c : ℝ} (v : ∀ U, |f U| ≤ ε)
@@ -54,14 +54,14 @@ theorem trace_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (hδ : δ ≤ d�
 
 variable [Nontrivial E]
 
-theorem stride_dimension (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001) :
-    (tower t 118170)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
+theorem stride_dimension (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001) :
+    (tower t 1164770)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
   rw [← sq,inv_pow]
   apply inv_anti₀ (pow_pos dR_pos _)
   exact (pow_le_pow_left₀ (dR_nonneg E) (strong_dim big dim 4 (by decide)) 2).trans
     (tower_raise big (by decide) (by omega))
 
-theorem trace_residual_square (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem trace_residual_square (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     law.mean (fun U => (loopSum (units4 J K) B X (spun Z U) k)^2) ≤

@@ -16,9 +16,9 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace TensorProduct Submodule ContinuousLinearMap
-set_option exponentiation.threshold 3600000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-  {t k : ℕ} {big : 600001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
+  {t k : ℕ} {big : 6000001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
   {ε : ℝ} {f : F → F} {V U : Rot F} {x y z g : F}
 
 variable {Y : Finset (Rot F)} {D : F →L[ℝ] F}
@@ -27,15 +27,15 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
   {I : Type} [Fintype I] [Nonempty I] [DecidableEq I] (b : OrthonormalBasis I ℝ X)
   {P : F ⊗[ℝ] X}
 
-theorem unrecorded_norm (big : 600001 ≤ t) {r : ℝ}
-    (b : invPower t 300005*r^2 ≤ (invPower t 789997)^2) : r ≤ 1/600001 := by
+theorem unrecorded_norm (big : 6000001 ≤ t) {r : ℝ}
+    (b : invPower t 300005*r^2 ≤ (invPower t 789997)^2) : r ≤ 1/6000001 := by
   refine (le_of_sq_le_sq ?_ (invPower_pos big 1).le).trans (invPower_tiny big (by decide))
   apply le_of_mul_le_mul_left _ (invPower_pos big 300005)
   refine b.trans ?_
   rw [invPower_pow,invPower_pow,invPower_mul]
   exact invPower_mono big (by decide)
 
-theorem recorded_control (big : 600001 ≤ t)
+theorem recorded_control (big : 6000001 ≤ t)
     (r : ‖D*W.starProjection‖ ≤ invPower t 2000000)
     (l : ∀ z ∈ Wᗮ, invPower t 300005*‖z‖^2 ≤ ⟪N,dyad z⟫)
     (m : ∀ z : F, ‖z‖ = 1 →

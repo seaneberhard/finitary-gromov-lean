@@ -13,9 +13,9 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-theorem rank_lines {t d : ℕ} (h : 191996 ≤ Nat.log t d) :
+theorem rank_lines {t d : ℕ} (h : 1899996 ≤ Nat.log t d) :
     splitSize t d + 2047 ≤ Nat.log t d ∧
-    3 * splitSize t d ≤ Nat.log t d + 379498 := by
+    3 * splitSize t d ≤ Nat.log t d + 3795498 := by
   unfold splitSize Rotations.splitAt
   generalize Nat.log t d = e at h ⊢
   split <;> omega

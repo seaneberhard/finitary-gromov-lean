@@ -15,14 +15,14 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule ContinuousLinearMap InnerProductSpace TensorProduct
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {J K A B : E →L[ℝ] E} {x y z : E} {P Q T : Submodule ℝ E}
   {U V : Rot E} {δ ε τ : ℝ}
 
 variable {L : Type} {s r : Finset L} {F : L → Rot E} {D : Finset (Rot E)}
-  [DecidableEq (Rot E)] {q : ℕ} {W : Rot E} {t i h : ℕ} {big : 600001 ≤ t}
+  [DecidableEq (Rot E)] {q : ℕ} {W : Rot E} {t i h : ℕ} {big : 6000001 ≤ t}
 variable [Finite L] {l : ℕ} {ρ : ℝ}
 
 theorem freeze_relative (ne : r.Nonempty) (inc : r ⊆ s)
@@ -46,9 +46,9 @@ theorem freeze_relative (ne : r.Nonempty) (inc : r ⊆ s)
   change ‖(F a*W) ((F a*W).symm ((F y*W) v))-(F a*W) v‖ ≤ _
   rwa [LinearIsometryEquiv.apply_symm_apply]
 
-theorem freeze_precision (big : 600001 ≤ t) :
-    ((2:ℝ)^(t^10))⁻¹+2*(tower t 118150)⁻¹ ≤ (tower t 9)⁻¹ := by
-  have a := tower_mono big (by decide : 10 ≤ 118150)
+theorem freeze_precision (big : 6000001 ≤ t) :
+    ((2:ℝ)^(t^10))⁻¹+2*(tower t 1164750)⁻¹ ≤ (tower t 9)⁻¹ := by
+  have a := tower_mono big (by decide : 10 ≤ 1164750)
   have p := tower_pos t 10
   have b := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 9 (by decide))
   change (tower t 10)⁻¹+_ ≤ _

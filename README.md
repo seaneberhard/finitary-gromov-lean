@@ -3,14 +3,14 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{9}{16}=2.5625
+\alpha_{\ast}=2+\frac{11}{19}=2.578947368\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/192000>2+7/13$ in
-[ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The decimal above is exact.
+Lean proves $\alpha_{\ast}=1+3000000/1900000>2+9/16$ in
+[ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The fraction is exact.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
 
@@ -81,7 +81,9 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The current proof counts the conjugates of a short word by
+To improve the exponent, [a second sampling step](powergap/PowerGap/SpreadJump.lean)
+uses short signed products to separate rotations that are close together.
+The proof counts the conjugates of a short word by
 restricting the conjugating rotations to smaller subspaces.
 The [inductive bound](powergap/PowerGap/LocalPrior.lean) charges
 each restriction in proportion to the dimension of its subspace.

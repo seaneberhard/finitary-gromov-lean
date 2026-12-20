@@ -18,11 +18,11 @@ namespace Sketch
 
 open TensorProduct
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {I L E D M : Type} [Fintype I] [DecidableEq I] [Fintype M] [Fintype D]
   [Finite L] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {s : Finset L} {U : L → Rot E} {t i h : ℕ} {big : 600001 ≤ t}
+  {s : Finset L} {U : L → Rot E} {t i h : ℕ} {big : 6000001 ≤ t}
 
 omit [DecidableEq I] in
 theorem freeze_right [Nonempty D] (ne : s.Nonempty) (U : L → Rot E) (W : Rot E)

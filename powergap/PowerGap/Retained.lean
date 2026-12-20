@@ -19,7 +19,7 @@ open Matrix BGT.Spectral BGT.Walks BGT.Gap.Power.Wave
 variable {ι G : Type} [Fintype ι] [DecidableEq ι] [Group G] [DecidableEq G]
   {P : Law G} {N L m k : ℕ}
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 theorem trace_rank {W : Window P ι N} (F : Source W L (((L:ℝ)^5000)⁻¹))
     (big : 64 ≤ L) (e : L = 2^m) (cost : 8*(k+1)*m ≤ L) (kp : 0 < k) (small : k ≤ L)

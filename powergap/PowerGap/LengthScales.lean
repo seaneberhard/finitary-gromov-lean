@@ -15,7 +15,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {t q i j h k n N l : ℕ}
 
 def orbitLength (t q j : ℕ) := 2^(5*j+t^20200)*(q+1)
@@ -29,7 +29,7 @@ theorem orbit_succ (t q j : ℕ) :
 theorem orbit_floor (t q j : ℕ) : 2^(t^20200)*(q+1) ≤ orbitLength t q j :=
   Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
-theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 600001^2) :
+theorem orbit_poly (big : 6000001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 6000001^2) :
     t^k*(q+1) ≤ orbitLength t q j := by
   have room := p.trans (Nat.pow_le_pow_left big 2)
   refine (Nat.mul_le_mul_right _ ?_).trans (orbit_floor t q j)
@@ -38,29 +38,29 @@ theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 600001^
   exact Nat.pow_le_pow_right (by decide) ((Nat.mul_le_mul_left _ room).trans
     ((pow_succ' t 2).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
 
-theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^118050) :
-    orbitLength t q j ≤ 2^(t^118210)*(q+1) := by
+theorem orbit_upper (big : 6000001 ≤ t) (q : ℕ) (step : j ≤ t^1164650) :
+    orbitLength t q j ≤ 2^(t^1164810)*(q+1) := by
   have p : 0 < t := by omega
-  have u : 5*j ≤ t^118051 := by
-    rw [pow_succ' t 118050]
+  have u : 5*j ≤ t^1164651 := by
+    rw [pow_succ' t 1164650]
     exact Nat.mul_le_mul (by omega) step
   refine Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)
   exact (Nat.add_le_add_right u _).trans (power_add (by omega) (by decide) (by decide))
 
-theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^191963)) (step : j ≤ t^118050) :
-    2*orbitLength t q j ≤ 2^(t^191975) := by
-  have p : 1 ≤ (2:ℕ)^(t^191963) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^191963) := by omega
+theorem orbit_limit (big : 6000001 ≤ t) (len : q ≤ 2^(t^1899963)) (step : j ≤ t^1164650) :
+    2*orbitLength t q j ≤ 2^(t^1899975) := by
+  have p : 1 ≤ (2:ℕ)^(t^1899963) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^1899963) := by omega
   refine (Nat.mul_le_mul_left 2 (orbit_upper big q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 118210 < 191964)
-    (by decide : 191963 < 191964)
-  have f : t^191964 + 2 ≤ t^191975 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 1164810 < 1899964)
+    (by decide : 1899963 < 1899964)
+  have f : t^1899964 + 2 ≤ t^1899975 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 191964 < 191975) (by decide : 1 < 191975)
+      (by decide : 1899964 < 1899975) (by decide : 1 < 1899975)
   omega
 
 end Sketch

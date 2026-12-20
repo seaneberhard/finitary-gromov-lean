@@ -20,24 +20,24 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {r : ℝ}
 
-variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
+variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 variable [Nontrivial E]
 
-theorem phase_near (big : 600001 ≤ t) (p : ScalarList J K) (U : Rot E)
+theorem phase_near (big : 6000001 ≤ t) (p : ScalarList J K) (U : Rot E)
     (near : 1-bias J U ≤ invPower t 204) :
     ‖frame (deviation J U)‖ ≤ invPower t 101 := by
   apply le_of_sq_le_sq _ (invPower_pos big _).le
   rw [deviation_square p,sq (invPower t 101),invPower_mul]
-  have slack := invPower_gain big (by decide : 101+101 < 204) (by norm_num : (2:ℝ) ≤ 600001)
+  have slack := invPower_gain big (by decide : 101+101 < 204) (by norm_num : (2:ℝ) ≤ 6000001)
   nlinarith only [near,slack,sq_nonneg (1-bias J U)]
 
-theorem phase_diameter (big : 600001 ≤ t) (p : ScalarList J K)
+theorem phase_diameter (big : 6000001 ≤ t) (p : ScalarList J K)
     (x : 1-bias J U ≤ invPower t 204) (y : 1-bias J V ≤ invPower t 204)
     (gap : ‖rotTrace J U-rotTrace J V‖ ≤ ((2:ℝ)^(t^4))⁻¹) :
     separation U V ≤ invPower t 100/2 := by
@@ -54,7 +54,7 @@ theorem phase_diameter (big : 600001 ≤ t) (p : ScalarList J K)
   have r := (norm_sub_le_norm_sub_add_norm_sub (frame (op U)) (frame (m U)) (frame (op V))).trans
     (add_le_add a ((norm_sub_le_norm_sub_add_norm_sub _ (frame (m V)) _).trans
       (add_le_add (c.trans q) ((norm_sub_rev _ _).le.trans b))))
-  have gain := invPower_gain big (by decide : 100 < 101) (by norm_num : (6:ℝ) ≤ 600001)
+  have gain := invPower_gain big (by decide : 100 < 101) (by norm_num : (6:ℝ) ≤ 6000001)
   exact r.trans (by linarith only [gain])
 
 end Sketch

@@ -61,7 +61,7 @@ theorem average_cut (lp : 0 < l) (hl : l ≤ N) (rp : 0 < r) (hd : 2 ≤ d)
     rw [fac,← mulVec_mulVec]
     exact O.valid_triangle P.dominated_self hl _
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 theorem ratio_comm (u : Overlap S r P) (ctrl : (r:ℝ)^2*32 ≤ L) (big : 4 ≤ L)
     (room : 2*L^512 ≤ N) (s : G) (hs : s ∈ P.dom) :

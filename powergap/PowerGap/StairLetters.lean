@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.StepAmplify
+public import PowerGap.SpreadLetters
 public import PowerGap.CoarseLetters
 
 /-! Successive short signed products give an alphabet at the required separation. -/
@@ -22,31 +22,16 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1500000
+variable {t : ℕ} {big : 6000001 ≤ t}
+set_option exponentiation.threshold 25000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 theorem stair_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^191809) < f.card := by
-  let := Ready.nontrivial p
-  obtain ⟨e,sc⟩ := locate_block big
-    ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
-  let x := max 1200 ((e-191995)/2+10)
-  have l := sc.lo
-  have h := sc.hi
-  have low : 1200 ≤ x := by unfold x; omega
-  have high : x ≤ 54301 := by unfold x; omega
-  have u : 2*(invPower t x)^2 ≤ invPower t (e+1-191989) := by
-    rw [sq,invPower_mul]
-    exact invPower_gain big (by unfold x; omega) (by norm_num)
-  obtain ⟨s,ss,large,far⟩ := Ready.scaled_packing (u := e+1-191989)
-    (sc.upto.trans (Nat.pow_le_pow_right (by omega) (by omega))) p (invPower_pos big _) u
-  exact step_amplify p d low (by omega) rfl
-    (all_scales p d sc.lower (by rw [sc.split_eq]; unfold x Rotations.splitAt; split <;> omega)) ss far large j
-
+      2^(finrank ℝ E*t^1899809) < f.card := by
+  exact spread_letters p d j
 end Sampling
 end Sketch
 end BGT.Gap.Power.Rotations

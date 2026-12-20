@@ -15,7 +15,7 @@ namespace Fractional
 
 open Rotations
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 variable {D E H T N M : ℕ} {u : ℝ}
 

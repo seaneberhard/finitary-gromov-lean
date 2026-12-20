@@ -23,8 +23,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1200000
+variable {t : ℕ} {big : 6000001 ≤ t}
+set_option exponentiation.threshold 25000000
 
 theorem choose_steps (hp : 0 < ρ) (ep : 0 < ε) (small : 2000000*ε ≤ 1) (near : ρ < ε) :
     ∃ n : ℕ, 0 < n ∧ 1000000*(n:ℝ)*ρ^2 ≤ 1 ∧ 1000000*ε^2 ≤ n*ρ^2 := by
@@ -42,30 +42,30 @@ theorem choose_steps (hp : 0 < ρ) (ep : 0 < ε) (small : 2000000*ε ≤ 1) (nea
   unfold n
   linarith only [a,c,ep]
 
-theorem scale_small (big : 600001 ≤ t) : 2000000*invPower t 100 ≤ 1 := by
-  have a := invPower_gain big (by decide : 1 < 100) (by norm_num : (4:ℝ) ≤ 600001)
+theorem scale_small (big : 6000001 ≤ t) : 2000000*invPower t 100 ≤ 1 := by
+  have a := invPower_gain big (by decide : 1 < 100) (by norm_num : (4:ℝ) ≤ 6000001)
   linarith only [a,invPower_tiny big (by decide : 1 ≤ 1)]
 
-theorem steps_fit (big : 600001 ≤ t) (low : invPower t 37100 ≤ ρ)
+theorem steps_fit (big : 6000001 ≤ t) (low : invPower t 371000 ≤ ρ)
     (small : 1000000*(n:ℝ)*ρ^2 ≤ 1) :
-    n*(4*1+1) ≤ t^74201 := by
+    n*(4*1+1) ≤ t^742001 := by
   have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
-  rw [sq,invPower_mul,show 37100+37100 = 74200 by decide] at a
-  have b : (n:ℝ)*invPower t 74200 ≤ 1 := by
+  rw [sq,invPower_mul,show 371000+371000 = 742000 by decide] at a
+  have b : (n:ℝ)*invPower t 742000 ≤ 1 := by
     linarith only [mul_le_mul_of_nonneg_left a (Nat.cast_nonneg (α := ℝ) n),
       small,mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (sq_nonneg ρ)]
   rw [invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),one_mul] at b
-  have d : n ≤ t^74200 := by unfold power at b; exact_mod_cast b
-  rw [show 74201 = 74200+1 by decide,pow_succ]
+  have d : n ≤ t^742000 := by unfold power at b; exact_mod_cast b
+  rw [show 742001 = 742000+1 by decide,pow_succ]
   exact Nat.mul_le_mul d (by omega)
 
-theorem scale_span {a b : ℕ} (big : 600001 ≤ t) (ha : 1 ≤ a) (hb : b ≤ t) :
+theorem scale_span {a b : ℕ} (big : 6000001 ≤ t) (ha : 1 ≤ a) (hb : b ≤ t) :
     invPower t a ≤ 2^(t^2)*invPower t b := by
   have b' : t^b ≤ (2:ℕ)^(t^2) := by
     refine (Nat.pow_le_pow_left (Nat.lt_two_pow_self (n := t)).le b).trans ?_
     rw [← pow_mul,sq]
     exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ hb)
-  refine (invPower_tiny big ha).trans ((by norm_num : (1:ℝ)/600001 ≤ 1).trans ?_)
+  refine (invPower_tiny big ha).trans ((by norm_num : (1:ℝ)/6000001 ≤ 1).trans ?_)
   rw [invPower,← div_eq_mul_inv,one_le_div (power_pos big _)]
   unfold power
   exact_mod_cast b'

@@ -12,7 +12,7 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {I F E : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] {s u : Finset I}

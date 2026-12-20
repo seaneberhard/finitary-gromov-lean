@@ -12,7 +12,7 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {t m k b a : ℕ}
 
@@ -25,7 +25,7 @@ theorem power_add (tp : 2 ≤ t) (ha : a < k) (hb : b < k) :
       (Nat.pow_le_pow_right p (by omega))
     _ ≤ t^(j+1) := by rw [← two_mul,pow_succ']; exact Nat.mul_le_mul_right _ tp
 
-theorem fixed_cost (big : 600001 ≤ t) (len : m ≤ t^254700) (rank : t^293598 ≤ k) :
+theorem fixed_cost (big : 6000001 ≤ t) (len : m ≤ t^254700) (rank : t^293598 ≤ k) :
     (t^19525+3)*(m*k)+t^567857 ≤ k*t^274260 :=
   linear_cost big len rank
 
@@ -55,7 +55,7 @@ theorem word_moves [DecidableEq (E ≃ₗᵢ[ℝ] E)] {δ : ℝ} (v : E)
     rw [← map_sub,Y.norm_map,Nat.cast_succ,add_mul,one_mul,add_comm]
     exact add_le_add (ih hy) e
 
-variable [Finite I] [FiniteDimensional ℝ E] {i : ℕ} {big : 600001 ≤ t}
+variable [Finite I] [FiniteDimensional ℝ E] {i : ℕ} {big : 6000001 ≤ t}
 
 def NoSplitAfter (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E))
     (r w : ℕ) (ρ τ : ℝ) : Prop :=

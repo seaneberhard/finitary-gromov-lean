@@ -21,14 +21,14 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1200000
+variable {t : ℕ} {big : 6000001 ≤ t}
+set_option exponentiation.threshold 25000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 omit [Finite I] in
-theorem stair_amplify {l x w d : ℕ} (big : 600001 ≤ t)
-    (small : 20 ≤ d) (large : d ≤ 5900) (start : j*d+5*d ≤ x)
+theorem stair_amplify {l x w d : ℕ} (big : 6000001 ≤ t)
+    (small : 20 ≤ d) (large : d ≤ 59000) (start : j*d+5*d ≤ x)
     (stop : x ≤ j*d+5*d+39) (fit : x+d+10 ≤ w) (last : 11*d+80 ≤ w)
     (span : x ≤ t) (dp : 0 < l)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)

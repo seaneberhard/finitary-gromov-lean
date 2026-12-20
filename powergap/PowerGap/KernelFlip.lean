@@ -21,7 +21,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 theorem kernel_flip (s : ScalarList J K) (p : P = forbidden J K Q) (x : E) :
     ∃ V : Rot E, Admissible Q J K V ∧ x - V⁻¹ x = (2:ℝ) • Pᗮ.starProjection x := by

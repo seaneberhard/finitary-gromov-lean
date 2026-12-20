@@ -17,7 +17,7 @@ variable {G F : Type} [Group G] [Group F] [DecidableEq G] [DecidableEq F]
 
 open Fractional
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 def Through (S : Finset G) (D : ℕ) (α budget : ℝ) : Prop :=
   ∃ (K : Type) (_ : Group K) (_ : DecidableEq K) (q : G →* K)

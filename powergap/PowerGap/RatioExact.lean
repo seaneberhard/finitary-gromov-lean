@@ -11,10 +11,10 @@ namespace BGT.Gap.Power.Ratio
 open Finset Filter Real
 open scoped Pointwise
 
-set_option exponentiation.threshold 1500000 in
+set_option exponentiation.threshold 25000000 in
 theorem relative_series :
     ∃ c > 0, ∀ᶠ R : ℝ in atTop, Uniform endpoint c R :=
-  relative_of_rotation (A := 300000) (B := 192000) (h := 192000) (T := startParam)
+  relative_of_rotation (A := 3000000) (B := 1900000) (h := 1900000) (T := startParam)
     (by decide) (by decide) (by decide) (by decide) startParam_large
     packing_exact (by norm_num)
 

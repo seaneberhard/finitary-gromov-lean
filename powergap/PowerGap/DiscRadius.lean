@@ -19,7 +19,7 @@ namespace Disc
 open scoped ComplexConjugate
 variable {N K n m i j h d : ℕ} {z w : ℂ} {s ρ ε η : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t L M : ℕ}
 
 theorem radial_point (p : 0 < M) :

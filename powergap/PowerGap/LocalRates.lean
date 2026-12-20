@@ -24,7 +24,7 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
 
 variable {v u D R J : ℕ}

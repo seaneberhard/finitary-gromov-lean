@@ -22,7 +22,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable {t r i j l h d : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 def FixedScales (t r d l j : ℕ) : Prop :=
   ∀ i, i < j → ∀ u, AtScale t r i u →
     LimitedPacking (2^(t^(l+j+1))) (t^d) (2^(u^(2*r))) (u^(2*r+4))

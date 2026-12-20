@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 6000001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -65,7 +65,7 @@ theorem Selected.approx (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1
   have q := probe_add h.smooth.cont h.smooth.bound Y H
   rw [show X+(Y+H) = D by unfold H; abel] at p
   linarith only [m,low,tiny,p,q,invPower_mono big (by decide : 12922 ≤ 12923),
-    invPower_gain big (by decide : 12921 < 12922) (by norm_num : (10:ℝ) ≤ 600001)]
+    invPower_gain big (by decide : 12921 < 12922) (by norm_num : (10:ℝ) ≤ 6000001)]
 
 theorem Selected.symm (h : Selected big k u B ν x M T) (w : ‖vec D‖ ≤ 1)
     (e : RankError (D-s • 1) (2*t^280668) (invPower t 300000)) :

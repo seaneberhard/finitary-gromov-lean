@@ -18,7 +18,7 @@ namespace Sketch
 
 variable {n h r w i j p q : ℕ} {D z δ : ℝ} {a : Schedule n h r w}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 def Roomy (a : Schedule n h r w) : Prop :=
   ∀ i, (i+1)*r < n → 3*a.δ i+8*a.τ i ≤ 3*a.δ (i+1)

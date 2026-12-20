@@ -12,7 +12,7 @@ open scoped Pointwise
 
 open Rotations Module BGT.Walks
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 variable {L m k z p n J b : ℕ}
 

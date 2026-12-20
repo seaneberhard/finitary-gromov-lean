@@ -23,11 +23,11 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
-variable {i h e d j N L : ℕ} {big : 600001 ≤ t}
+variable {i h e d j N L : ℕ} {big : 6000001 ≤ t}
 
-theorem arc_fee (big : 600001 ≤ t) (lo : t^e ≤ d) (fit : ((Rotations.splitAt e)+25)+j+j < e) :
+theorem arc_fee (big : 6000001 ≤ t) (lo : t^e ≤ d) (fit : ((Rotations.splitAt e)+25)+j+j < e) :
     320*(↑(t^((Rotations.splitAt e)+25):ℕ):ℝ) ≤ (d:ℝ)*(invPower t j)^2 := by
   rw [sq,invPower_mul,invPower,← div_eq_mul_inv,le_div_iff₀ (power_pos big _)]
   change 320*power t ((Rotations.splitAt e)+25) * power t (j+j) ≤ (d:ℝ)
@@ -35,7 +35,7 @@ theorem arc_fee (big : 600001 ≤ t) (lo : t^e ≤ d) (fit : ((Rotations.splitAt
   exact (power_gain big (by omega : ((Rotations.splitAt e)+25)+(j+j) < e) (by norm_num)).trans
     (Nat.cast_le.mpr lo)
 
-theorem arc_fit (big : 600001 ≤ t) (hi : d ≤ t^300001) (lo : t^e ≤ d)
+theorem arc_fit (big : 6000001 ≤ t) (hi : d ≤ t^3000001) (lo : t^e ≤ d)
     (fit : ((Rotations.splitAt e)+25)+j+j < e) :
     8*(((t^((Rotations.splitAt e)+25)+t^((Rotations.splitAt e)+25):ℕ)):ℝ) + 2*(d:ℝ)*(3*(tower t 50)⁻¹)^2 ≤
       (d:ℝ)*(invPower t j)^2 := by
@@ -51,7 +51,7 @@ theorem arc_fit (big : 600001 ≤ t) (hi : d ≤ t^300001) (lo : t^e ≤ d)
 
 variable [DecidableEq (Rot E)]
 
-theorem ArcScale.control (big : 600001 ≤ t) (g : ArcScale t e (finrank ℝ E))
+theorem ArcScale.control (big : 6000001 ≤ t) (g : ArcScale t e (finrank ℝ E))
     (s : ScalarList J K) (a : CoreAccess D J (coreH t) (coreM t) C)
     (b : Early D J (arcThreshold t e) θ) (fit : ((Rotations.splitAt e)+25)+j+j < e) :
     ArcControl E C J K (t^((Rotations.splitAt e)+25)) (tower t 50)⁻¹ (tower t 40)⁻¹ (invPower t j) :=

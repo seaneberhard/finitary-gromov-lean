@@ -23,11 +23,11 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n v : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable [Nontrivial E]
 
-theorem OpeningWord.ad_mass (w : OpeningWord t v J W) (big : 600001 ≤ t) :
+theorem OpeningWord.ad_mass (w : OpeningWord t v J W) (big : 6000001 ≤ t) :
     realTr (adjoint (adAverage W (balancedLength t v))*adAverage W (balancedLength t v)) ≤
       2*dR E^2 / power t (2*v-316) := by
   have i := w.lo

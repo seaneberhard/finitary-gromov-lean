@@ -23,19 +23,19 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
 
-theorem local_power_size (big : 600001 ≤ t) (dim : n ≤ (2^t)^1200000) (small : k ≤ 6130) :
+theorem local_power_size (big : 6000001 ≤ t) (dim : n ≤ (2^t)^12000000) (small : k ≤ 6130) :
     n^k ≤ 2^(t^3) := by
   refine (Nat.pow_le_pow_left dim k).trans ?_
   rw [← pow_mul,← pow_mul]
   apply Nat.pow_le_pow_right (by decide)
   rw [show t^3 = t*t^2 by ring]
-  exact Nat.mul_le_mul_left _ ((Nat.mul_le_mul_left 1200000 small).trans
-    (le_trans (by decide : 1200000*6130 ≤ 600001^2) (Nat.pow_le_pow_left big 2)))
+  exact Nat.mul_le_mul_left _ ((Nat.mul_le_mul_left 12000000 small).trans
+    (le_trans (by decide : 12000000*6130 ≤ 6000001^2) (Nat.pow_le_pow_left big 2)))
 
-theorem local_cost_gain (big : 600001 ≤ t) (large : 600001 ≤ n) (dim : n ≤ (2^t)^1200000) :
+theorem local_cost_gain (big : 6000001 ≤ t) (large : 6000001 ≤ n) (dim : n ≤ (2^t)^12000000) :
     (3/4:ℝ)^(t^4) ≤ invPower n 2020 := by
   have s : 3*t^3 ≤ t^4 := (Nat.mul_le_mul_right (t^3) (by omega : 3 ≤ t)).trans_eq
     (by ring)
@@ -46,7 +46,7 @@ theorem local_cost_gain (big : 600001 ≤ t) (large : 600001 ≤ n) (dim : n ≤
   unfold power
   exact_mod_cast local_power_size big dim (by decide : 2020 ≤ 6130)
 
-theorem local_probe_size (big : 600001 ≤ t) (dim : n ≤ (2^t)^1200000) :
+theorem local_probe_size (big : 6000001 ≤ t) (dim : n ≤ (2^t)^12000000) :
     (n^6130)^(t^4) ≤ 2^(t^7) := by
   refine (Nat.pow_le_pow_left (local_power_size big dim le_rfl) (t^4)).trans_eq ?_
   rw [← pow_mul,← pow_add]

@@ -22,7 +22,7 @@ variable {T : Finset G} {a M t₀ : ℝ}
 
 variable {d j q z J e : ℕ}
 open Wave
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 namespace Frame
 variable (V : Frame W L d C δ)

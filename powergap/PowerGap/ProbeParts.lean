@@ -16,10 +16,10 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule ContinuousLinearMap
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   {Y Z D X : F →L[ℝ] F} {Q T : Submodule ℝ F}
-  {t k r : ℕ} {big : 600001 ≤ t} {s ε : ℝ}
+  {t k r : ℕ} {big : 6000001 ≤ t} {s ε : ℝ}
   {I : Type} {u : Finset I} {B : I → Rot F}
 
 theorem vec_neg (X : F →L[ℝ] F) : vec (-X) = -vec X := by

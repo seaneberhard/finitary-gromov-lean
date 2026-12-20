@@ -22,25 +22,25 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 variable {L : Submodule ℝ (E ⊗[ℝ] F)} {H Z : E ⊗[ℝ] F} {l : ℝ} {r : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   (b : OrthonormalBasis D ℝ E) (c : OrthonormalBasis (I → D) ℝ F)
-  {t i h : ℕ} {big : 600001 ≤ t} [Finite A] [DecidableEq (Rot E)]
+  {t i h : ℕ} {big : 6000001 ≤ t} [Finite A] [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem pair_branch (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 118360) (tower t 118240)⁻¹ Q)
+      (blockTrack t i h*tower t 1164960) (tower t 1164840)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 118359) :
+    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 1164959) :
     ∃ (X : Pieces I D J K) (W : E ⊗[ℝ] F),
-      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X-W)‖ ≤ (tower t 118240)⁻¹ ∧
+      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X-W)‖ ≤ (tower t 1164840)⁻¹ ∧
       ‖W‖ ≤ 2/3 ∧ InPlace b c s U W (tower t 5*ε/4) ∧
       ∀ q, ‖X q‖ ≤ 6 ∧ ∀ V ∈ relatives s U,
         ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*ε := by
   have small := (unit_wide big ord J K).trans (twice_room big a.rank)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^191996).trans_le a.rank
+  have pos := (by positivity : 0 < t^1899996).trans_le a.rank
   have sp := assembly_twice b c a.units pos small big a.rank (unit_wide big ord J K)
   obtain ⟨H,W,⟨X,rfl⟩,bound,move,smallW,fixedW,error⟩ := one_removal b c a prep ord
     (inserts_stable b c a.left a.right) (fun _ => inserts_orth b c) sp captures norm fix p cost

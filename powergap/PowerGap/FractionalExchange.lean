@@ -12,7 +12,7 @@ open scoped Pointwise
 
 namespace Fractional
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 variable {M i : ℕ} {R u x : ℝ}
 

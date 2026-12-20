@@ -23,13 +23,13 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 50000000
 variable {t i b : ℕ}
-set_option exponentiation.threshold 4000000
+set_option exponentiation.threshold 50000000
 variable {v u d B L R A : ℕ}
 
-theorem local_word_price (big : 600001 ≤ t) (high : t^12 ≤ A) :
-    wordRate t^108003 ≤ 2^A := by
+theorem local_word_price (big : 6000001 ≤ t) (high : t^12 ≤ A) :
+    wordRate t^1100003 ≤ 2^A := by
   unfold wordRate
   rw [← pow_succ',← pow_mul]
   apply Nat.pow_le_pow_right (by decide)
@@ -38,12 +38,12 @@ theorem local_word_price (big : 600001 ≤ t) (high : t^12 ≤ A) :
     have p := Nat.one_le_pow 8 t (by omega)
     rw [← pow_succ,show 8+1 = (9:ℕ) by rfl] at b
     omega
-  refine (Nat.mul_le_mul a (by omega : 108003 ≤ t)).trans ?_
+  refine (Nat.mul_le_mul a (by omega : 1100003 ≤ t)).trans ?_
   rw [← pow_succ]
   exact (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 9+1 ≤ 12)).trans high
 
-theorem local_word_count (big : 600001 ≤ t) (high : t^12 ≤ A)
-    (small : n ≤ (2^t)^1200000) :
+theorem local_word_count (big : 6000001 ≤ t) (high : t^12 ≤ A)
+    (small : n ≤ (2^t)^12000000) :
     2*n ≤ 2^A := by
   have a := local_power_size big small (by decide : 1 ≤ 6130)
   rw [pow_one] at a
@@ -52,14 +52,14 @@ theorem local_word_count (big : 600001 ≤ t) (high : t^12 ≤ A)
   apply Nat.pow_le_pow_right (by decide)
   exact (Nat.pow_lt_pow_right (by omega : 1 < t) (by decide : 3 < 12)).trans_le high
 
-theorem local_windows (big : 600001 ≤ t) (high : t^12 ≤ A)
-    (small : n ≤ (2^t)^1200000) (d : m ≤ n) (cost : p ≤ 2^A) (cap : 12000000*A ≤ L) :
-    (2^(3*A))^4000000 ≤ 2^L ∧ wordRate t^108003*p*m ≤ 2^(3*A) ∧
-      2*wordRate t^108003 ≤ 2^(3*A) := by
+theorem local_windows (big : 6000001 ≤ t) (high : t^12 ≤ A)
+    (small : n ≤ (2^t)^12000000) (d : m ≤ n) (cost : p ≤ 2^A) (cap : 120000000*A ≤ L) :
+    (2^(3*A))^40000000 ≤ 2^L ∧ wordRate t^1100003*p*m ≤ 2^(3*A) ∧
+      2*wordRate t^1100003 ≤ 2^(3*A) := by
   have a := local_word_price big high
   have g := local_word_count big high small
   constructor
-  · rw [← pow_mul,show 3*A*4000000 = 12000000*A by ring]
+  · rw [← pow_mul,show 3*A*40000000 = 120000000*A by ring]
     exact Nat.pow_le_pow_right (by decide) cap
   constructor
   · refine (Nat.mul_le_mul (Nat.mul_le_mul a cost) (show m ≤ 2^A by omega)).trans_eq ?_

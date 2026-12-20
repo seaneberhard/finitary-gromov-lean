@@ -17,13 +17,13 @@ namespace Sketch
 
 open ContinuousLinearMap TensorProduct Submodule
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
   {V W : Rot E} {P : Submodule ℝ E} {δ : ℝ}
 
-theorem moved_fine (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem moved_fine (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (near : ‖D*mat Y‖ ≤ (tower t 4)⁻¹) :
     ‖D*((finrank ℝ E:ℝ) • mat Y)‖ ≤ 1/100000000 := by
   rw [mul_smul_comm,norm_smul,Real.norm_of_nonneg (by positivity)]
@@ -31,13 +31,13 @@ theorem moved_fine (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
   rw [← div_eq_mul_inv,div_le_div_iff₀ (tower_pos _ _) (by norm_num),one_mul]
   have h := strong_dim big dim 3 (by decide)
   have b : (100000000:ℝ) ≤ tower t 3 := by
-    have aux : 100000000 ≤ t^300001 := ((by decide : 100000000 ≤ (600001:ℕ)^2).trans
+    have aux : 100000000 ≤ t^3000001 := ((by decide : 100000000 ≤ (6000001:ℕ)^2).trans
       (Nat.pow_le_pow_left big 2)).trans (Nat.pow_le_pow_right (by omega) (by decide))
     simpa using strong_dim big aux 3 (by decide)
   exact (mul_le_mul h b (by norm_num) (tower_pos _ _).le).trans
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
-theorem seen_fine (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem seen_fine (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ 1/100000000)
     (near : ‖(op V-op W)*mat Y‖ ≤ (tower t 4)⁻¹) :
     ‖(op V-op W)*Pᗮ.starProjection‖ ≤ 3/100000000 := by
@@ -58,16 +58,16 @@ theorem seen_fine (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
   rw [eq]
   exact (norm_add_le _ _).trans ((add_le_add c f).trans_eq (by norm_num))
 
-theorem turn_fine (big : 600001 ≤ t) {j : ℕ} (lo : 2 ≤ j) :
+theorem turn_fine (big : 6000001 ≤ t) {j : ℕ} (lo : 2 ≤ j) :
     (power t j)⁻¹ ≤ 1/100000000 := by
   rw [← one_div]
-  have n : 100000000 ≤ t^j := ((by decide : 100000000 ≤ (600001:ℕ)^2).trans
+  have n : 100000000 ≤ t^j := ((by decide : 100000000 ≤ (6000001:ℕ)^2).trans
     (Nat.pow_le_pow_left big 2)).trans (Nat.pow_le_pow_right (by omega) lo)
   refine one_div_le_one_div_of_le (by norm_num) ?_
   unfold power
   exact_mod_cast n
 
-theorem cell_difference (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem cell_difference (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ (power t 4)⁻¹)
     {A : Rot E} (near : ‖(op (V*A)-op (W*A))*mat Y‖ ≤ (tower t 4)⁻¹) :
     ‖(op V-op W)-(op V-op W)*tilted P A‖ ≤ 3/100000000 := by

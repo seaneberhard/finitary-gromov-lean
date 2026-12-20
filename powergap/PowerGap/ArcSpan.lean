@@ -22,17 +22,17 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
-variable {i h e d j N L : ℕ} {big : 600001 ≤ t}
+variable {i h e d j N L : ℕ} {big : 6000001 ≤ t}
 
-def arcReach (t L : ℕ) := L*(t^300006)
+def arcReach (t L : ℕ) := L*(t^3000006)
 
-theorem arc_slack (big : 600001 ≤ t) :
-    t^300006 * (coreM t * coreH t) ≤ arcLength t := by
-  have v := polynomial_le_tower big (by decide : 300006 ≤ 10000000) 4 (by decide)
+theorem arc_slack (big : 6000001 ≤ t) :
+    t^3000006 * (coreM t * coreH t) ≤ arcLength t := by
+  have v := polynomial_le_tower big (by decide : 3000006 ≤ 10000000) 4 (by decide)
   unfold tower at v
-  have z : t^300006 ≤ 2^(t^4) := by exact_mod_cast v
+  have z : t^3000006 ≤ 2^(t^4) := by exact_mod_cast v
   refine (Nat.mul_le_mul_right _ z).trans ?_
   rw [coreM,coreH,arcLength,← pow_add,← pow_add]
   apply Nat.pow_le_pow_right (by decide)
@@ -53,9 +53,9 @@ theorem Ready.arc_access (p : Ready big i h S R J K) (q : ℕ) (step : j ≤ n) 
   refine pow_subset_pow_right (Ready.has_one p) ?_ f
   unfold arcReach gapSpan
   have f₁ : k*u ≤ coreM t*(2*coreH t) := Nat.mul_le_mul hk (by simpa using hu)
-  have f₂ : t^300006*(k*u) ≤ 2*arcLength t := by
+  have f₂ : t^3000006*(k*u) ≤ 2*arcLength t := by
     refine (Nat.mul_le_mul_left _ f₁).trans ?_
-    rw [mul_left_comm (coreM t),mul_left_comm (t^300006)]
+    rw [mul_left_comm (coreM t),mul_left_comm (t^3000006)]
     exact Nat.mul_le_mul_left _ (arc_slack big)
   rw [mul_assoc,mul_assoc]
   exact Nat.mul_le_mul ((length_mono t q step).trans (Nat.le_mul_of_pos_left _ (by decide)))

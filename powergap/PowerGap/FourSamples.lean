@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 6000001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -49,7 +49,7 @@ variable {U₀ W₀ : Submodule ℝ F} {Y : Finset (Rot F)} {j : ℕ}
 
 variable [Nontrivial F]
 omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] [Nontrivial F] [FiniteDimensional ℝ F] in
-theorem recovery_rank (big : 600001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
+theorem recovery_rank (big : 6000001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
     (a : (finrank ℝ H:ℝ) ≤ dR F*invPower t 6600) :
     finrank ℝ H ≤ t^293589 := by
   have v : dR F ≤ power t 300000 := Nat.cast_le.mpr dim

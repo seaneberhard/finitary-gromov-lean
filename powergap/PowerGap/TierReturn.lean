@@ -20,10 +20,10 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 variable {L : Submodule ℝ (E ⊗[ℝ] F)} {H Z : E ⊗[ℝ] F} {l : ℝ} {r : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   (b : OrthonormalBasis D ℝ E) (c : OrthonormalBasis (I → D) ℝ F)
-  {t i h : ℕ} {big : 600001 ≤ t} [Finite A] [DecidableEq (Rot E)]
+  {t i h : ℕ} {big : 6000001 ≤ t} [Finite A] [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 def Reject (b : OrthonormalBasis D ℝ E) (s : Finset A) (U : A → Rot E)
@@ -35,7 +35,7 @@ def Reject (b : OrthonormalBasis D ℝ E) (s : Finset A) (U : A → Rot E)
         ∃ V ∈ relatives s U, τ < 2*‖T-rotateFirst b c V T‖
 
 omit [Finite A] in
-theorem tier_return {B M : ℕ} {τ : ℝ} (big : 600001 ≤ t)
+theorem tier_return {B M : ℕ} {τ : ℝ} (big : 6000001 ≤ t)
     (prev : Reject b s U J K M τ) (ord : Fintype.card I ≤ M)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
     (spread : StableSpread L (power t B) (t^(splitSize t (finrank ℝ E))))

@@ -17,11 +17,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 6000001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -36,7 +36,7 @@ variable [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 open ContinuousLinearMap
 variable {D X Y : F →L[ℝ] F} {f₁ f₂ : F → F}
 
-theorem transverse_skew_small [Nontrivial F] (big : 600001 ≤ t)
+theorem transverse_skew_small [Nontrivial F] (big : 6000001 ≤ t)
     (dim : finrank ℝ F ≤ t^300000) (ν : Law F) (p : ‖x‖ ≤ 1) (M : F ⊗[ℝ] F)
     (sk : adjoint X = -X) (b : ‖X‖ ≤ invPower t 137000) :
     probeSq (transverse ν (temp t) x M) X ≤ invPower t 119998 := by
@@ -48,7 +48,7 @@ theorem transverse_skew_small [Nontrivial F] (big : 600001 ≤ t)
   exact (add_le_add (skew_room big d j) (clip_room big (dR_nonneg F) d)).trans
     ((two_mul _).symm.le.trans (invPower_gain big (by decide) (by norm_num)))
 
-theorem transverse_scalar_small [Nontrivial F] (big : 600001 ≤ t)
+theorem transverse_scalar_small [Nontrivial F] (big : 6000001 ≤ t)
     (ν : Law F) (p : ‖x‖ ≤ 1) (M : F ⊗[ℝ] F) (b : |s| ≤ invPower t 137000) :
     probeSq (transverse ν (temp t) x M) (s • 1) ≤ invPower t 119998 := by
   rw [probe_smul,mul_comm,← sq_abs]
@@ -57,14 +57,14 @@ theorem transverse_scalar_small [Nontrivial F] (big : 600001 ≤ t)
   rw [invPower_pow]
   exact invPower_gain big (by decide) (by norm_num)
 
-theorem transverse_sum_small [Nontrivial F] (big : 600001 ≤ t)
+theorem transverse_sum_small [Nontrivial F] (big : 6000001 ≤ t)
     (dim : finrank ℝ F ≤ t^300000) (ν : Law F) (p : ‖x‖ ≤ 1) (M : F ⊗[ℝ] F)
     (sk : adjoint X = -X) (b : ‖X‖ ≤ invPower t 137000) (a : |s| ≤ invPower t 137000) :
     probeSq (transverse ν (temp t) x M) (s • 1 + X) ≤ invPower t 119997 := by
   refine (probe_add (transverse_cont ν (temp_pos big) p M)
     (transverse_le ν _ p M) _ _).trans ?_
   linarith only [transverse_skew_small big dim ν p M sk b,transverse_scalar_small big ν p M a,
-    invPower_gain big (by decide : 119997 < 119998) (by norm_num : (4:ℝ) ≤ 600001)]
+    invPower_gain big (by decide : 119997 < 119998) (by norm_num : (4:ℝ) ≤ 6000001)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

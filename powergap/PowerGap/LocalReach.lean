@@ -23,10 +23,10 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
 
-theorem local_span (big : 600001 ≤ t) :
+theorem local_span (big : 6000001 ≤ t) :
     16^(t^2)+2 ≤ 2^(t^7) := by
   have u := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 1 ≤ 5)
   rw [pow_one] at u
@@ -41,7 +41,7 @@ theorem local_span (big : 600001 ≤ t) :
   change 16^(t^2) * 2 ≤ 2^(t^7) at h
   omega
 
-theorem local_reach (big : 600001 ≤ t) (x : r ≤ 2^(t^7)) (y : p ≤ 2^(t^7)) :
+theorem local_reach (big : 6000001 ≤ t) (x : r ≤ 2^(t^7)) (y : p ≤ 2^(t^7)) :
     8*r+2 ≤ 2^(t^8) ∧ 25*(r*(p*p))+8*r ≤ 2^(t^8) := by
   have u : 4*t^7 ≤ t^8 :=
     (Nat.mul_le_mul_right (t^7) (show 4 ≤ t by omega)).trans_eq (by ring)

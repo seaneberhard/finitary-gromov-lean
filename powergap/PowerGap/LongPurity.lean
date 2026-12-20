@@ -39,17 +39,17 @@ theorem long_arithmetic {x y z u r h d : ℝ}
   nlinarith only [dp,mul_le_mul_of_nonneg_left k (sq_nonneg d),mul_le_mul_of_nonneg_left s dp,
     mul_le_mul_of_nonneg_left m (sq_nonneg r)]
 
-variable {t i h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
+variable {t i h : ℕ} {big : 6000001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 theorem long_purity (a : Ready big i h l U J K) (ord : s.card ≤ 335)
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
     (harm : ∀ j y, PairHarmonic J K (reframe (splitAt j D) b v y))
     (c : OrthonormalBasis (Twin s → D) ℝ F) {ε : ℝ} (p : 0 ≤ ε)
     (move : InPlace b c l U (pack c (twinRows b s v)) ε)
-    (cost : (finrank ℝ E:ℝ) * (tower t 5 * ε) ≤ blockTrack t i h*tower t 118360) :
+    (cost : (finrank ℝ E:ℝ) * (tower t 5 * ε) ≤ blockTrack t i h*tower t 1164960) :
     (finrank ℝ E:ℝ)^2 * purity (splitSet s D) v ≤
       (30*10^9)*(finrank ℝ E:ℝ) + 1800*(power t (splitSize t (finrank ℝ E)))^2 := by
   let T := pack c (twinRows b s v)
@@ -58,15 +58,15 @@ theorem long_purity (a : Ready big i h l U J K) (ord : s.card ≤ 335)
     simp only [Fintype.card_prod,UnitIndex,Fintype.card_fin]
     have m := Nat.mul_le_mul n (pair_dim J K)
     exact_mod_cast (show 2*(Fintype.card (Twin s) * finrank ℝ (pairSpace J K)) ≤ 6000 by omega)
-  have d : (600001:ℝ) ≤ (finrank ℝ E:ℝ) := by
-    exact_mod_cast (show 600001 ≤ finrank ℝ E from
+  have d : (6000001:ℝ) ≤ (finrank ℝ E:ℝ) := by
+    exact_mod_cast (show 6000001 ≤ finrank ℝ E from
       big.trans ((Nat.le_self_pow (by decide) _).trans a.rank))
   have pos : 0 < finrank ℝ E := by exact_mod_cast (show (0:ℝ) < (finrank ℝ E:ℝ) by linarith)
   have sm : (6000:ℝ) ≤ √(finrank ℝ E:ℝ) := by
     apply Real.le_sqrt_of_sq_le
-    refine (by norm_num : (6000:ℝ)^2 ≤ 600001^2).trans ?_
+    refine (by norm_num : (6000:ℝ)^2 ≤ 6000001^2).trans ?_
     exact_mod_cast (Nat.pow_le_pow_left big 2).trans
-      ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 2 ≤ 191996)).trans a.rank)
+      ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 2 ≤ 1899996)).trans a.rank)
   rw [← twin_norm b s v c]
   by_cases small : (finrank ℝ E:ℝ) * ‖T‖ ≤ 1
   · have q := pow_le_pow_left₀ (by positivity) small 2
@@ -77,7 +77,7 @@ theorem long_purity (a : Ready big i h l U J K) (ord : s.card ≤ 335)
     by_contra! q
     exact small ((mul_nonpos_of_nonneg_of_nonpos dp.le q).trans zero_le_one)
   have tp := tower_pos t 5
-  have g : tower t 5 * ε ≤ ‖T‖*(blockTrack t i h*tower t 118360) := by
+  have g : tower t 5 * ε ≤ ‖T‖*(blockTrack t i h*tower t 1164960) := by
     apply le_of_mul_le_mul_left _ dp
     rw [← mul_assoc _ ‖T‖]
     exact cost.trans (le_mul_of_one_le_left ((by positivity : 0 ≤ (finrank ℝ E:ℝ) *

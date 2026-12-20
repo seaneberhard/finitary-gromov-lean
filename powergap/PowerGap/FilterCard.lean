@@ -15,14 +15,14 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {t d e n j i k m l r M L H a : ℕ}
 
-theorem filter_price (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
-    (size : e ≤ d*t^l) (deg : M ≤ d*t^m) (room : 2+m ≤ j) (cap : j ≤ l) (hi : l ≤ 300001) :
+theorem filter_price (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^3000001)
+    (size : e ≤ d*t^l) (deg : M ≤ d*t^m) (room : 2+m ≤ j) (cap : j ≤ l) (hi : l ≤ 3000001) :
     2*filterRank d e (d*t^j) M ≤ 2^(d*t^(j+4)) := by
   have tp : 0 < t := by omega
-  have a := angular_rectangle_cost big (by decide : 0 ≤ 600002) (cap.trans hi) dim dp
+  have a := angular_rectangle_cost big (by decide : 0 ≤ 6000002) (cap.trans hi) dim dp
     (size.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp hi)))
   have w : 2 ≤ 4*t^0 := by simp
   rw [filterRank,← Nat.mul_assoc]
@@ -39,9 +39,9 @@ variable {I E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {P : Finset ℕ} {Q h : ℕ}
 
-theorem filter_card (big : 600001 ≤ t) (dp : 0 < finrank ℝ E)
-    (dim : finrank ℝ E ≤ t^300001) (size : finrank ℝ F ≤ finrank ℝ E*t^l)
-    (room : 2+m ≤ j) (cap : j ≤ l) (hi : l ≤ 300001) (angle : l < j+(i+i))
+theorem filter_card (big : 6000001 ≤ t) (dp : 0 < finrank ℝ E)
+    (dim : finrank ℝ E ≤ t^3000001) (size : finrank ℝ F ≤ finrank ℝ E*t^l)
+    (room : 2+m ≤ j) (cap : j ≤ l) (hi : l ≤ 3000001) (angle : l < j+(i+i))
     (S : Finset I) (f : I → Rot E) (v : I → F) (unit : ∀ i ∈ S, ‖v i‖ = 1)
     (pos : ∀ j ∈ P, 0 < j) (top : ∀ j ∈ P, j ≤ Q) (lim : h ≤ finrank ℝ E)
     (deg : Q*finrank ℝ E*h*P.card ≤ finrank ℝ E*t^m)

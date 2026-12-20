@@ -29,19 +29,19 @@ variable {J : Type} {F' : J → Type}
   {H : Subgroup (Rot E)} {P : ∀ i, Rot E → Rot (F' i)} {b c : Finset J} {i : J}
 variable {S T : Finset (Rot E)} {M N : ℕ}
 variable {t : ℕ} [Nontrivial E]
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {v w B : ℕ}
 
 omit [Nontrivial E] in
-theorem chunk_window (one : 1 ∈ C) (big : 600001 ≤ t) (lo : t^4 ≤ n)
-    (hi : n ≤ (2^t)^1200000) (dim : finrank ℝ E ≤ n) (vg : 16 ≤ v) (wp : 0 < w)
+theorem chunk_window (one : 1 ∈ C) (big : 6000001 ≤ t) (lo : t^4 ≤ n)
+    (hi : n ≤ (2^t)^12000000) (dim : finrank ℝ E ≤ n) (vg : 16 ≤ v) (wp : 0 < w)
     (endpt : n^3 < (v/2)^r*B) (len : w^r ≤ l)
     (pay : FineCells (C^l) ε (invPower n 5) (2^B))
     (sub : S ⊆ C) (sep : UDSeparated S (invPower n 5)) (many : 2^B ≤ S.card) :
     ∃ m A b, m*w ≤ l ∧ B ≤ b ∧ A ⊆ C^m ∧ UDSeparated A (invPower n 5) ∧
       2^b ≤ A.card ∧ ∀ T ⊆ C^(m*w), UDSeparated T ε → T.card ≤ 2^(v*b) := by
-  have large : 600001 ≤ n := big.trans ((Nat.le_self_pow (by decide : (4:ℕ) ≠ 0) t).trans lo)
+  have large : 6000001 ≤ n := big.trans ((Nat.le_self_pow (by decide : (4:ℕ) ≠ 0) t).trans lo)
   by_contra! bad
   have go (j : ℕ) (h : j ≤ r) :
       ∃ A ⊆ C^(w^j), UDSeparated A (invPower n 5) ∧ 2^((v/2)^j*B) ≤ A.card := by

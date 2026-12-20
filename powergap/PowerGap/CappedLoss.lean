@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 6000001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -30,13 +30,13 @@ def cappedLoss (t : ℕ) (g y : F) :=
   power t 12880 * (1-‖y‖^2) + ‖radial (invPower t 6440) (offAxis g y)‖^2
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-theorem capped_pos (big : 600001 ≤ t) (g : F) (w : ‖y‖ ≤ 1) :
+theorem capped_pos (big : 6000001 ≤ t) (g : F) (w : ‖y‖ ≤ 1) :
     0 ≤ cappedLoss t g y :=
   add_nonneg (mul_nonneg (power_pos big _).le
     (sub_nonneg.mpr (pow_le_one₀ (norm_nonneg _) w))) (sq_nonneg _)
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-theorem radial_recover (big : 600001 ≤ t) (g : F) (h : ‖radial (invPower t 6440) g‖^2 < 1) :
+theorem radial_recover (big : 6000001 ≤ t) (g : F) (h : ‖radial (invPower t 6440) g‖^2 < 1) :
     ‖g‖^2 ≤ invPower t 12880 := by
   have p := invPower_pos big 6440
   have a : ‖g‖ ≤ invPower t 6440 := by
@@ -47,14 +47,14 @@ theorem radial_recover (big : 600001 ≤ t) (g : F) (h : ‖radial (invPower t 6
   rw [sq,invPower_mul]
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-theorem capped_hit (big : 600001 ≤ t) (dim : t^293598 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
+theorem capped_hit (big : 6000001 ≤ t) (dim : t^293598 ≤ finrank ℝ F) (hx : ‖x‖ = 1)
     (eq : y = bary ν x) (low : cappedLoss t g y ≤ invPower t 1) :
     ∃ i ∈ ν.atoms, ∃ a : ℝ, ‖i.2 x-a • g‖ ≤ testBias t/16 ∧
       |a| * capHeight t < testBias t/16 := by
   obtain ⟨i,h,e⟩ := bary_hit ν hx
   rw [← eq] at e
   have w : ‖y‖ ≤ 1 := eq ▸ bary_le _ hx.le
-  have u := low.trans_lt ((invPower_tiny big (by decide : 1 ≤ 1)).trans_lt (by norm_num : (1:ℝ)/600001 < 1))
+  have u := low.trans_lt ((invPower_tiny big (by decide : 1 ≤ 1)).trans_lt (by norm_num : (1:ℝ)/6000001 < 1))
   have p := power_pos big 12880
   have q := mul_nonneg p.le (sub_nonneg.mpr (pow_le_one₀ (norm_nonneg _) w (n := 2)))
   have z := invPower_mono big (by decide : 12880 ≤ 12880)
@@ -67,7 +67,7 @@ theorem capped_hit (big : 600001 ≤ t) (dim : t^293598 ≤ finrank ℝ F) (hx :
 
 variable [Nontrivial F]
 
-theorem capped_integrable (big : 600001 ≤ t) (hf : Continuous f) (w : ∀ g, ‖f g‖ ≤ 1) :
+theorem capped_integrable (big : 6000001 ≤ t) (hf : Continuous f) (w : ∀ g, ‖f g‖ ≤ 1) :
     Integrable (fun g => cappedLoss t g (f g)) (stdGaussian F) := by
   have a : Continuous (fun g => cappedLoss t g (f g)) := by
     have e := (radial_cont (invPower_pos big 6440)).comp (offAxis_cont hf)

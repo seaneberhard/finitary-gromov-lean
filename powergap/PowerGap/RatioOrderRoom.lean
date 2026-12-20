@@ -12,7 +12,7 @@ open Finset Filter Real
 open scoped Pointwise
 
 variable {R m k e L j r : ℕ} {H α : ℝ}
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 theorem ten_bound {R L : ℕ} (large : 100 ≤ L) (fit : L^10 ≤ R) :
     L ≤ witness R ∧ witness R ^ 10 ≤ R := by

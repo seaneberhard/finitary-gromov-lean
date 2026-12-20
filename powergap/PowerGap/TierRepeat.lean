@@ -21,23 +21,23 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 variable {L : Submodule ℝ (E ⊗[ℝ] F)} {H Z : E ⊗[ℝ] F} {l : ℝ} {r : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   (b : OrthonormalBasis D ℝ E) (c : OrthonormalBasis (I → D) ℝ F)
-  {t i h : ℕ} {big : 600001 ≤ t} [Finite A] [DecidableEq (Rot E)]
+  {t i h : ℕ} {big : 6000001 ≤ t} [Finite A] [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem tier_repeat {B M : ℕ} {τ : ℝ} (a : Ready big i h s U J K)
     (prev : Reject b s U J K M τ) (ord : Fintype.card I ≤ M)
-    (cap : τ ≤ blockTrack t i h*tower t 118360)
+    (cap : τ ≤ blockTrack t i h*tower t 1164960)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
     (spread : StableSpread L (power t B) (t^(splitSize t (finrank ℝ E))))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 118360) (tower t 118240)⁻¹ Q)
+      (blockTrack t i h*tower t 1164960) (tower t 1164840)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
     (q : ℕ) (cost : (tower t 5)^q*ε ≤ τ) :
     ∃ H ∈ L, ‖firstOp Qᗮ.starProjection (T-H)‖ ≤
-      3*(tower t 118240)⁻¹ + (2/3:ℝ)^q := by
+      3*(tower t 1164840)⁻¹ + (2/3:ℝ)^q := by
   induction q generalizing T ε with
   | zero =>
     refine ⟨0, L.zero_mem, ?_⟩

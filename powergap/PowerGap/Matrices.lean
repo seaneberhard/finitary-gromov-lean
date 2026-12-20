@@ -14,7 +14,7 @@ open scoped Pointwise
 
 open Matrix BGT.Spectral BGT.Walks Module
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [DecidableEq (E →L[ℝ] E)]

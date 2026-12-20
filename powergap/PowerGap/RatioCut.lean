@@ -21,7 +21,7 @@ variable {T : Finset G} {a M t₀ : ℝ}
 variable {d j q : ℕ} {η : ℝ}
 variable (O : Orbit P ι N A δ)
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 theorem residual_cost {b c : ℝ} (ap : 0 ≤ A) (ac : A ≤ c)
     (big : 4 ≤ c) (ctrl : b^2*128 ≤ c) :

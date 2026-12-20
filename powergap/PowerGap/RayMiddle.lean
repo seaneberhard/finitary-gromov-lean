@@ -20,9 +20,9 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {P Q : Submodule ℝ E} {J K B C : E →L[ℝ] E}
   {U V : Rot E} {x y z : E} {law : Law E} {t : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
-variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001 ≤ t}
+variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 6000001 ≤ t}
     {S : Finset A} {R : A → Rot E}
 
 def exceptionalRatio (P : Submodule ℝ E) := (dR P + 1)*(dR E)⁻¹
@@ -34,12 +34,12 @@ theorem ray_ratio (P : Submodule ℝ E) :
     (inv_nonneg.mpr (dR_nonneg E)))
 
 omit [DecidableEq (Rot E)] in
-theorem ray_design_error [Nontrivial E] (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem ray_design_error [Nontrivial E] (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (P : Submodule ℝ E) :
-    dR E * (tower t 118210)⁻¹ ≤ exceptionalRatio P := by
+    dR E * (tower t 1164810)⁻¹ ≤ exceptionalRatio P := by
   have p := dR_pos (E := E)
-  have v : dR E*dR E ≤ tower t 118210 := by
-    refine le_trans ?_ (polynomial_le_tower (k := 600002) big (by decide) _ (by decide))
+  have v : dR E*dR E ≤ tower t 1164810 := by
+    refine le_trans ?_ (polynomial_le_tower (k := 6000002) big (by decide) _ (by decide))
     have e := Nat.mul_le_mul dim dim
     rw [← pow_add] at e
     unfold dR

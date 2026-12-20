@@ -20,7 +20,7 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {P Q : Submodule ℝ E} {Y W : E ⊗[ℝ] E} {M J K : E →L[ℝ] E} {r : ℕ} {δ ε : ℝ}
   {I : Type} {s : Finset I} {U : I → Rot E} {τ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {B L : Type} [Fintype B] [Fintype L]
   {b : OrthonormalBasis L ℝ (E ⊗[ℝ] E)} {a : L → ℝ} {z : B → (E ⊗[ℝ] E)}

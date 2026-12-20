@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ContinuousLinearMap InnerProductSpace
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
-variable {q t j m k n : ℕ} {big : 600001 ≤ t} {L : F →ₗᵢ[ℝ] E}
+variable {q t j m k n : ℕ} {big : 6000001 ≤ t} {L : F →ₗᵢ[ℝ] E}
   {D a b c d e : Finset (Rot E)} {U V W H Y Z : Rot E} {x y : F} {r η ε : ℝ}
 
 variable {I : Type} [Fintype I] {M : Finset I}
@@ -73,13 +73,13 @@ theorem basis_pick [Nontrivial F] (p : 0 < ε) (c : OrthonormalBasis I ℝ F)
   exact (sum_le_sum (s := a) (fun V _ =>
     basis_test_le L (c i) (c.orthonormal.norm_eq_one i) V)).trans_eq (by simp)
 
-theorem basis_price (big : 600001 ≤ t) {m n : ℕ}
+theorem basis_price (big : 6000001 ≤ t) {m n : ℕ}
     (a : (m:ℝ)*(3*testBias t/8-testBias t/3) ≤ n) : m ≤ testFactor t*n := by
   have h : (m:ℝ)*(testBias t/24) ≤ n := by linarith only [a]
   rw [testBias,invPower,← mul_div_assoc,← div_eq_mul_inv,div_le_iff₀ (by norm_num : (0:ℝ) < 24),
     div_le_iff₀ (power_pos big _)] at h
   have w : 24*power t 6425 ≤ tower t 280730 :=
-    (power_gain big (by decide : 6425 < 6426) (by norm_num : (24:ℝ) ≤ 600001)).trans
+    (power_gain big (by decide : 6425 < 6426) (by norm_num : (24:ℝ) ≤ 6000001)).trans
       (polynomial_le_tower big (by decide) _ (by decide))
   have b : (m:ℝ) ≤ tower t 280730*n := by
     linarith only [h,mul_le_mul_of_nonneg_right w (Nat.cast_nonneg n)]
@@ -87,7 +87,7 @@ theorem basis_price (big : 600001 ≤ t) {m n : ℕ}
   unfold testFactor
   exact_mod_cast b
 
-theorem basis_success [Nontrivial F] (big : 600001 ≤ t) (c : OrthonormalBasis I ℝ F)
+theorem basis_success [Nontrivial F] (big : 6000001 ≤ t) (c : OrthonormalBasis I ℝ F)
     (small : (M.card:ℝ) ≤ dR F*(testBias t/16)) (ne : a.Nonempty)
     (high : ∀ V ∈ a, testBias t/2 ≤ partTrace L V) :
     ∃ i ∉ M, ∃ b ⊆ a, a.card ≤ testFactor t*b.card ∧ ∀ V ∈ b, Kept t L (c i) V := by

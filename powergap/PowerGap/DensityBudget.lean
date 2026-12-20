@@ -33,7 +33,7 @@ theorem Dense.from_rank (cost : h ≤ n*j) (a : 2^(d*j) ≤ s) :
       Nat.mul_le_mul (Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.sub_le _ _)) _) cost
     _ = _ := by ring
 
-theorem Dense.linear_bits (big : 600001 ≤ t) (a : Dense (t^n) (t^h) r d s)
+theorem Dense.linear_bits (big : 6000001 ≤ t) (a : Dense (t^n) (t^h) r d s)
     (le : n+i < h) :
     2^(2*(d*t^i)) ≤ s := by
   rw [mul_left_comm]

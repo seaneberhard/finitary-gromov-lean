@@ -23,7 +23,7 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
 
 theorem local_packet (len : p ≤ 2^(t^7)) (fine : k+t^7 ≤ 2^(t^2)) :
@@ -35,7 +35,7 @@ theorem local_packet (len : p ≤ 2^(t^7)) (fine : k+t^7 ≤ 2^(t^2)) :
     _ = 2^(k+t^7+1) := by rw [pow_succ,pow_add]; ring
     _ ≤ _ := Nat.pow_le_pow_right (by decide) (Nat.add_le_add_right fine 1))
 
-theorem local_bracket_length (big : 600001 ≤ t) (x : p ≤ 2^(t^7)) (y : 1 ≤ p) :
+theorem local_bracket_length (big : 6000001 ≤ t) (x : p ≤ 2^(t^7)) (y : 1 ≤ p) :
     4*(16^(t^2)*p) ≤ 2^(t^8) := by
   have a := local_span big
   have b := (local_reach big (show 16^(t^2) ≤ 2^(t^7) by omega) x).2

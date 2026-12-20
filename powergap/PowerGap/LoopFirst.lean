@@ -28,15 +28,15 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable [Nontrivial E]
 
-theorem loop_unweighted (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem loop_unweighted (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E * (tower t 118170)⁻¹ := by
+      8*dR E * (tower t 1164770)⁻¹ := by
   apply expect_double b law (fun i j U =>
     localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))
   intro i j
@@ -52,7 +52,7 @@ theorem first_cost {d r δ : ℝ} (hd : 0 < d) (hδ : δ ≤ d⁻¹*d⁻¹) (k :
   ring_nf
   gcongr <;> norm_num
 
-theorem trace_residual_mean (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem trace_residual_mean (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k)| ≤

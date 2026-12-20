@@ -23,13 +23,13 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
 
 variable {u v : ℕ}
 
 theorem log_lower_slope (high : 64 ≤ k) :
-    1200000*(k+1)+1 ≤ 2^k := by
+    12000000*(k+1)+1 ≤ 2^k := by
   induction k,high using Nat.le_induction with
   | base => decide
   | succ m h ih =>
@@ -37,7 +37,7 @@ theorem log_lower_slope (high : 64 ≤ k) :
     omega
 
 theorem local_log_small (high : 2^64 ≤ t) :
-    t^1200000 ≤ 2^(t-1) := by
+    t^12000000 ≤ 2^(t-1) := by
   have a := Nat.le_log_of_pow_le (by decide : 1 < 2) high
   have p := log_lower_slope a
   have w := Nat.pow_log_le_self 2 (show t ≠ 0 by omega)
@@ -46,7 +46,7 @@ theorem local_log_small (high : 2^64 ≤ t) :
   exact Nat.pow_le_pow_right (by decide) (by omega)
 
 theorem choose_local_log (high : 2^k ≤ u) (large : 2^64 ≤ k) :
-    ∃ t : ℕ, 600001 ≤ t ∧ t^1200000 ≤ u ∧ u ≤ 2^t := by
+    ∃ t : ℕ, 6000001 ≤ t ∧ t^12000000 ≤ u ∧ u ≤ 2^t := by
   have a := Nat.le_log_of_pow_le (by decide : 1 < 2) high
   have e := local_log_small (show 2^64 ≤ Nat.log 2 u+1 by omega)
   rw [Nat.add_sub_cancel] at e

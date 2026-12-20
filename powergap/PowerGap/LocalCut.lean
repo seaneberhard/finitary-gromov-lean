@@ -41,9 +41,9 @@ theorem NoSplitAfter.median (h : NoSplitAfter s A r w ρ τ)
       ‖Pᗮ.starProjection * (D - c • 1)‖ ≤ (finrank ℝ E : ℝ) * g :=
   (h.block sub keep base a p).median rp room symm fixed gp (le_sub_iff_add_le.mpr fit)
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
-variable {t i : ℕ} {big : 600001 ≤ t}
+variable {t i : ℕ} {big : 6000001 ≤ t}
 
 theorem Weak.stable (h : Weak big i s A) :
     NoSplitAfter s A (t^280668) (t^567860) ((weak big).ρ i) ((weak big).τ i) :=

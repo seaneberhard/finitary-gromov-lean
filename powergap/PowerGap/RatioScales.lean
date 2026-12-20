@@ -19,7 +19,7 @@ variable {G F : Type} [Group G] [Group F] [DecidableEq G] [DecidableEq F]
 
 open Fractional
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 /-- The two fixed constants can be increased to suit the compression argument. -/
 def price (M : ℕ) (α C : ℝ) := coefficient M α / C^α

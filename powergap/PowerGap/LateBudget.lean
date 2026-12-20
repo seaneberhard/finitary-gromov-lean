@@ -17,7 +17,7 @@ namespace Sketch
 
 variable {t u r i j l k a b m e d p : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 theorem geometric_floor (cost : (m-k+2)*a ≤ b) (le : k ≤ m) :
     2 ≤ (↑(2^b:ℕ):ℝ)*(3*((2:ℝ)^a)^k / ((2:ℝ)^a)^(m+2)) := by

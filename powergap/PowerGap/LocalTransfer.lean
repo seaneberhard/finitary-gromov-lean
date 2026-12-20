@@ -30,10 +30,10 @@ variable {J : Type} {F' : J → Type}
   {H : Subgroup (Rot E)} {P : ∀ i, Rot E → Rot (F' i)} {b c : Finset J} {i : J}
 variable {I : Type} [Finite I] {s : Finset I} {R : I → Rot E}
 variable {t : ℕ} [Nontrivial E]
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 theorem Actions.transfer (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
-    (big : 600001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^1200000)
+    (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^12000000)
     (dim : finrank ℝ E ≤ n) (sm : η ≤ ((2:ℝ)^(t^8))⁻¹) (fine : k+t^7 ≤ 2^(t^2))
     (gap : CentralGap C (2^(t^8)+2^(t^8)) (invPower n 5) η)
     (first : ∀ X ∈ C, Motion P b X (1/4))
@@ -41,7 +41,7 @@ theorem Actions.transfer (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (sep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → invPower n 5 < ud (R i) (R j)) :
     ∃ T ⊆ Sketch.nearby P b C (2^(t^8)) ((2:ℝ)^k)⁻¹, UDSeparated T (invPower n 5) ∧
       s.card ≤ T.card^(t^4)*2^(t^16*finrank ℝ E) := by
-  have large : 600001 ≤ n := big.trans ((Nat.le_self_pow (by decide : (4:ℕ) ≠ 0) t).trans lo)
+  have large : 6000001 ≤ n := big.trans ((Nat.le_self_pow (by decide : (4:ℕ) ≠ 0) t).trans lo)
   have one : 1 ∈ C := eq ▸ rel_one (R := R) ne
   have sym : C⁻¹ = C := eq ▸ relatives_inv s R
   let D := Sketch.nearby P b C (2^(t^8)) ((2:ℝ)^k)⁻¹

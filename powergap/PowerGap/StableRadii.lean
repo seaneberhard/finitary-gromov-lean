@@ -13,7 +13,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 
@@ -22,7 +22,7 @@ def fixedR (t : ℕ) := resolution t (t^32)
 def fixedS (t : ℕ) := intermediate t (t^32)
 def fixedFine (t : ℕ) := resolution t (t^32+1)
 
-theorem fixed_floor (big : 600001 ≤ t) (j : ℕ) (a : j ≤ t^32+1) :
+theorem fixed_floor (big : 6000001 ≤ t) (j : ℕ) (a : j ≤ t^32+1) :
     (tower t 39)⁻¹ ≤ resolution t j := by
   have p : 1 ≤ t^32 := one_le_pow₀ (by omega)
   have k : 2*j+1 ≤ t^33 := by
@@ -38,12 +38,12 @@ theorem fixed_upper (t : ℕ) : fixedR t ≤ (tower t 36)⁻¹ := by
   rw [← pow_mul,show 36 = 4+32 by decide,pow_add]
   exact pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul_left _ (by omega))
 
-theorem fixed_width (big : 600001 ≤ t) :
-    (tower t 118060)⁻¹ ≤ fixedFine t :=
-  (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 39 ≤ 118060))).trans
+theorem fixed_width (big : 6000001 ≤ t) :
+    (tower t 1164660)⁻¹ ≤ fixedFine t :=
+  (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 39 ≤ 1164660))).trans
     (fixed_floor big _ le_rfl)
 
-theorem fixed_columns (big : 600001 ≤ t) (p : 0 ≤ x) (dim : x ≤ power t 300001) :
+theorem fixed_columns (big : 6000001 ≤ t) (p : 0 ≤ x) (dim : x ≤ power t 3000001) :
     √x*(2*fixedR t) ≤ (tower t 25)⁻¹ ∧
       4*x*(tower t 4)⁻¹ ≤ 1 ∧ √x*fixedR t ≤ (tower t 4)⁻¹ := by
   obtain ⟨a,b⟩ := dimension_small big p dim
@@ -57,7 +57,7 @@ theorem fixed_columns (big : 600001 ≤ t) (p : 0 ≤ x) (dim : x ≤ power t 30
   exact mul_le_mul_of_nonneg_left (le_mul_of_one_le_left (dyadic_pos _ _).le
     (by norm_num : (1:ℝ) ≤ 2)) (sqrt_nonneg _)
 
-theorem fixed_pairs (big : 600001 ≤ t) (b : y ≤ (tower t 25)⁻¹) :
+theorem fixed_pairs (big : 6000001 ≤ t) (b : y ≤ (tower t 25)⁻¹) :
     y ≤ 1/4 ∧ (tower t 12)^5*y ≤ ((tower t 4)⁻¹)^4 := by
   refine ⟨b.trans ?_,(mul_le_mul_of_nonneg_left b (pow_nonneg (tower_pos _ _).le _)).trans ?_⟩
   · rw [← one_div]
@@ -65,7 +65,7 @@ theorem fixed_pairs (big : 600001 ≤ t) (b : y ≤ (tower t 25)⁻¹) :
   exact tower_margin big (tower_raise big (by decide : 12 < 13) (by omega)) (by decide)
     (by decide) (by omega)
 
-theorem fixed_record (big : 600001 ≤ t) (p : 0 ≤ x) (dim : x ≤ power t 300001) :
+theorem fixed_record (big : 6000001 ≤ t) (p : 0 ≤ x) (dim : x ≤ power t 3000001) :
     1+(tower t 51)⁻¹ ≤ 2^(t^52)*(tower t 51)⁻¹ ∧
       4*x*(tower t 51)⁻¹ ≤ fixedFine t := by
   constructor

@@ -15,7 +15,7 @@ open scoped Pointwise
 
 open Matrix BGT.Spectral BGT.Walks
 
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 variable {G : Type} [Group G] [DecidableEq G] {S T : Finset G}
   {w z n L k i j : ℕ}

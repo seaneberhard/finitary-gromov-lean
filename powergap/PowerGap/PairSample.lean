@@ -17,10 +17,10 @@ namespace Sketch
 
 open TensorProduct
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {X I D E : Type} [Fintype X] [Fintype I] [DecidableEq I]
   [Fintype D] [DecidableEq D] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] {t i h : ℕ} {big : 600001 ≤ t}
+  [FiniteDimensional ℝ E] {t i h : ℕ} {big : 6000001 ≤ t}
   {L : Type} [Finite L] [DecidableEq (Rot E)] {s : Finset L} {U : L → Rot E}
   {J K : E →L[ℝ] E}
 

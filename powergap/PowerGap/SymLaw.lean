@@ -88,7 +88,7 @@ theorem mean_difference (ν : Law E) (f g : Rot E → ℝ) {δ : ℝ}
     exact mul_le_mul_of_nonneg_left (h _) (ν.pos _ hi)
   rw [← sum_mul,ν.total,one_mul]
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 theorem MomentLaw.sym {t : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
     (a : MomentLaw ν t Q J K) : MomentLaw (symLaw ν) t Q J K := by

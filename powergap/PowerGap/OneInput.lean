@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 6000001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -43,7 +43,7 @@ variable {A : Type} [Finite A] {u s₀ : Finset A} {B : A → Rot F} {Q T : Subm
 def kept (ν : Law F) (t : ℕ) (x : F) (M : F ⊗[ℝ] F) (T : Submodule ℝ F) :=
   projected Tᗮ (boosted t (transverse ν (temp t) x M))
 
-structure Selected (big : 600001 ≤ t) (k : ℕ) (u : Finset A) (B : A → Rot F)
+structure Selected (big : 6000001 ≤ t) (k : ℕ) (u : Finset A) (B : A → Rot F)
     (ν : Law F) (x : F) (M : F ⊗[ℝ] F) (T : Submodule ℝ F) : Prop where
   family : WeakFamily big k u B
   law : WeakLaw big k (relatives u B) ν
@@ -70,7 +70,7 @@ theorem WeakFamily.select [Nontrivial F] (a : WeakFamily big k u B)
   exact no ⟨_,_,_,a,law,p,h,m,h.smooth_boost law p.le fix,l⟩
 
 def SingleObstruction (t : ℕ) : Prop :=
-  ∃ (big : 600001 ≤ t) (A F : Type) (_ : Finite A) (_ : NormedAddCommGroup F)
+  ∃ (big : 6000001 ≤ t) (A F : Type) (_ : Finite A) (_ : NormedAddCommGroup F)
     (_ : InnerProductSpace ℝ F) (_ : FiniteDimensional ℝ F) (_ : Nontrivial F)
     (_ : MeasurableSpace F) (_ : BorelSpace F) (_ : DecidableEq (Rot F))
     (k : ℕ) (u : Finset A) (B : A → Rot F) (ν : Law F) (x : F) (M : F ⊗[ℝ] F)

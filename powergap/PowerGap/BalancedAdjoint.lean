@@ -24,7 +24,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {U V W : Rot E} {J K : E →L[ℝ] E} {t e v j n k m L : ℕ}
 variable [Nontrivial E]
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 theorem ad_column (h : ∑ j ∈ range L, tau (op (V^(j+1)))^2 ≤ (t:ℝ)^315)
     (le : n ≤ L) : ∑ i ∈ range n, adCorrelation V i n ≤ dR E^2*(t:ℝ)^315 := by
@@ -49,7 +49,7 @@ theorem ad_pairs (h : ∑ j ∈ range L, tau (op (V^(j+1)))^2 ≤ (t:ℝ)^315)
     simp only [sum_range_succ (fun j => adCorrelation V _ j) n,sum_add_distrib,Nat.cast_succ]
     linarith only [a,b,ih (by omega)]
 
-theorem ad_mass (big : 600001 ≤ t) (vp : 316 ≤ 2*v)
+theorem ad_mass (big : 6000001 ≤ t) (vp : 316 ≤ 2*v)
     (h : ∑ j ∈ range (t^(2*v)), tau (op (V^(j+1)))^2 ≤ (t:ℝ)^315) :
     realTr (adjoint (adAverage V (t^(2*v)))*adAverage V (t^(2*v))) ≤
       2*dR E^2 / (t:ℝ)^(2*v-316) := by

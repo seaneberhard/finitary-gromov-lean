@@ -15,27 +15,27 @@ namespace Sketch
 
 namespace Summand
 
-set_option exponentiation.threshold 4000000
+set_option exponentiation.threshold 25000000
 variable {t e i l d q k a b c r j u h : ℕ} {x y z : ℝ}
 
 
 theorem Parameters.trace (s : Parameters t e i d a) :
-    (d:ℝ)*(power t 117400*(2*(tower t 117600)⁻¹)+power t 117400*(2*(tower t 117600)⁻¹)) +
+    (d:ℝ)*(power t 1164000*(2*(tower t 1164200)⁻¹)+power t 1164000*(2*(tower t 1164200)⁻¹)) +
       (160:ℝ)*power t a ≤ power t (a+1) := by
   have b := s.big
-  have h : (d:ℝ) ≤ power t 300001 := Nat.cast_le.mpr s.hi
-  have u : 4*(d:ℝ)*power t 117400*(tower t 117600)⁻¹ ≤ 1 := by
+  have h : (d:ℝ) ≤ power t 3000001 := Nat.cast_le.mpr s.hi
+  have u : 4*(d:ℝ)*power t 1164000*(tower t 1164200)⁻¹ ≤ 1 := by
     rw [← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),one_mul,mul_assoc]
     have x := mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_right h (power_pos b 117400).le) (by norm_num : (0:ℝ) ≤ 4)
+      (mul_le_mul_of_nonneg_right h (power_pos b 1164000).le) (by norm_num : (0:ℝ) ≤ 4)
     rw [power_mul] at x
-    exact x.trans ((power_gain b (by decide : 300001+117400 < 417402) (by norm_num)).trans
-      (polynomial_le_tower b (by decide) _ (by decide)))
+    exact x.trans ((power_gain b (by decide : 3000001+1164000 < 4164002) (by norm_num)).trans
+      (scaled_polynomial_le_tower b (by decide) _ (by decide)))
   linarith only [u,power_one b a,power_gain b (by omega : a < a+1)
-    (by norm_num : (161:ℝ) ≤ 600001)]
+    (by norm_num : (161:ℝ) ≤ 6000001)]
 
 theorem Parameters.trim (s : Parameters t e i d a) :
-    power t 117400 * power t (a+1)^2 ≤ (d:ℝ)^2 := by
+    power t 1164000 * power t (a+1)^2 ≤ (d:ℝ)^2 := by
   refine le_trans ?_ (pow_le_pow_left₀ (power_pos s.big e).le
     (show power t e ≤ d from Nat.cast_le.mpr s.low) 2)
   rw [power_pow,power_pow,power_mul]
@@ -43,23 +43,23 @@ theorem Parameters.trim (s : Parameters t e i d a) :
   exact power_mono s.big (by omega)
 
 theorem Parameters.cost (s : Parameters t e i d a) :
-    16*power t 117400^2*invPower t 1100000 ≤ 1 := by
+    16*power t 1164000^2*invPower t 11000000 ≤ 1 := by
   rw [power_pow,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos s.big _),one_mul]
   exact power_gain s.big (by decide) (by norm_num)
 
 theorem Parameters.range (s : Parameters t e i d a) :
-    (d:ℝ)*invPower t 1500005 ≤ invPower t 1100000 :=
+    (d:ℝ)*invPower t 15000005 ≤ invPower t 11000000 :=
   (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr s.hi) (invPower_pos s.big _).le).trans
     (power_inv_bound s.big (by decide))
 
 theorem Parameters.fit (s : Parameters t e i d a) :
-    (d:ℝ)^2 * ((invPower t 1500005)⁻¹ * (9*(tower t 117600)⁻¹)) ≤
-      (tower t 117590)⁻¹ := by
+    (d:ℝ)^2 * ((invPower t 15000005)⁻¹ * (9*(tower t 1164200)⁻¹)) ≤
+      (tower t 1164190)⁻¹ := by
   have b := s.big
   rw [invPower,inv_inv,← mul_assoc,← mul_assoc,mul_comm _ (9:ℝ)]
-  have h : (d:ℝ) ≤ power t 300001 := Nat.cast_le.mpr s.hi
+  have h : (d:ℝ) ≤ power t 3000001 := Nat.cast_le.mpr s.hi
   have u := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _) h 2)
-    (power_pos b 1500005).le
+    (power_pos b 15000005).le
   rw [power_pow,power_mul] at u
   exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left u (by norm_num : (0:ℝ) ≤ 9))
     (inv_nonneg.mpr (tower_pos _ _).le)).trans

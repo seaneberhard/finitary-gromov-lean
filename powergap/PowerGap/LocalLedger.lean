@@ -23,10 +23,10 @@ open scoped commutatorElement
 omit [FiniteDimensional ℝ E]
 variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
 
-theorem local_charge (big : 600001 ≤ t) (d : ℕ) :
+theorem local_charge (big : 6000001 ≤ t) (d : ℕ) :
     (((2^(t^4*d))^(t^4) * 2^(t^4*d))^(t^4))^(t^2)*2^(t^4*d) ≤
     (2:ℕ)^(t^15*d) := by
   rw [← pow_mul,← pow_mul,← pow_add (2:ℕ),← pow_mul,← pow_add (2:ℕ)]
@@ -46,7 +46,7 @@ theorem local_step (i : ℕ) : 4*(16^i+2) ≤ 16^(i+1) := by
   rw [pow_succ]
   omega
 
-theorem local_ceil (big : 600001 ≤ t) (e : i ≤ t^2) : 16^i+2 ≤ 2^(t^7) :=
+theorem local_ceil (big : 6000001 ≤ t) (e : i ≤ t^2) : 16^i+2 ≤ 2^(t^7) :=
   (Nat.add_le_add_right (Nat.pow_le_pow_right (by decide : 0 < 16) e) 2).trans (local_span big)
 
 end Sketch

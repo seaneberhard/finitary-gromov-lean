@@ -16,11 +16,11 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t d j m a b : ℕ}
 
-theorem pad_cost (big : 600001 ≤ t) (small : m ≤ t^300001) (dim : d ≤ t^300001) :
+theorem pad_cost (big : 6000001 ≤ t) (small : m ≤ t^3000001) (dim : d ≤ t^3000001) :
     (m:ℝ)*(d*(tower t 9)⁻¹) ≤ (tower t 6)⁻¹ := by
   rw [← mul_assoc,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),
     one_mul]
@@ -31,7 +31,7 @@ theorem pad_cost (big : 600001 ≤ t) (small : m ≤ t^300001) (dim : d ≤ t^30
   rw [← sq,← pow_succ]
   exact tower_raise big (by decide) (by omega)
 
-theorem pad_fit (big : 600001 ≤ t) (ord : j ≤ t^300001) :
+theorem pad_fit (big : 6000001 ≤ t) (ord : j ≤ t^3000001) :
     (j:ℝ)*(tower t 6)⁻¹ ≤ 1/2 := by
   rw [← div_eq_mul_inv,div_le_div_iff₀ (tower_pos _ _) (by norm_num),one_mul]
   refine (mul_le_mul (strong_dim big ord 4 (by decide))
@@ -40,7 +40,7 @@ theorem pad_fit (big : 600001 ≤ t) (ord : j ≤ t^300001) :
   rw [← sq]
   exact tower_raise big (by decide) (by omega)
 
-theorem pad_test (big : 600001 ≤ t) (lower : 6 ≤ a) (upper : a < b)
+theorem pad_test (big : 6000001 ≤ t) (lower : 6 ≤ a) (upper : a < b)
     {x y : ℝ} (eqv : x ≤ (tower t b)⁻¹) (p : 0 ≤ y) (size : y ≤ tower t a) :
     x*y ≤ (tower t 6)⁻¹ := by
   refine (mul_le_mul eqv size p (inv_nonneg.mpr (tower_pos _ _).le)).trans ?_
@@ -49,7 +49,7 @@ theorem pad_test (big : 600001 ≤ t) (lower : 6 ≤ a) (upper : a < b)
   rw [← sq]
   exact tower_raise big upper (by omega)
 
-theorem pad_total (big : 600001 ≤ t) (ord : j ≤ t^300001)
+theorem pad_total (big : 6000001 ≤ t) (ord : j ≤ t^3000001)
     {x : ℝ} (test : x ≤ (tower t 6)⁻¹) :
     5*x+16*j*(tower t 6)⁻¹ ≤ (tower t 4)⁻¹ := by
   let w := tower t 4

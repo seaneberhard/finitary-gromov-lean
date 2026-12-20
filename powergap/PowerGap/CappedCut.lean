@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 25000000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 6000001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -88,7 +88,7 @@ theorem WeakFamily.boost_inputs [Nontrivial F] (a : WeakFamily big k u B)
     (transverse_le ν _ q M) (d i hi)⟩
 
 omit [DecidableEq (Rot F)] in
-theorem boost_projected (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
+theorem boost_projected (big : 6000001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
     (T : Submodule ℝ F) :
     meanSq (projected T (boosted t f)) ≤ power t 12880*meanSq (projected T f) := by
   have d := (meanSq_int (projected_cont T c) (projected_le T b)).const_mul (power t 12880)
@@ -101,7 +101,7 @@ theorem boost_projected (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f
     (boost_scale big _) 2).trans_eq (by rw [sq,power_mul])
 
 omit [DecidableEq (Rot F)] in
-theorem capped_total [Nontrivial F] (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) :
+theorem capped_total [Nontrivial F] (big : 6000001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) :
     (∫ g, cappedLoss t g (f g) ∂stdGaussian F) =
       power t 12880*(1-meanSq f)+meanSq (boosted t (fun g => offAxis g (f g))) := by
   have m := meanSq_int c b
@@ -127,7 +127,7 @@ theorem MedianCut.smooth_boost [Nontrivial F] (law : WeakLaw big k P ν)
     linarith only [slack_grows big k (by decide : 103 < 104) l,
       slack_mono big k (by decide : 102 ≤ 103),slack_pos big k 102]
 
-theorem capped_negligible (big : 600001 ≤ t) {j : ℕ} (u : 12880+3 ≤ j) :
+theorem capped_negligible (big : 6000001 ≤ t) {j : ℕ} (u : 12880+3 ≤ j) :
     power t 12880*invPower t j ≤ invPower t 3 := by
   rw [invPower,invPower,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul,power_mul]

@@ -14,7 +14,7 @@ open scoped Pointwise
 
 open Rotations
 
-set_option exponentiation.threshold 120000
+set_option exponentiation.threshold 25000000
 
 /-- A sufficient rotation estimate. This definition makes no claim that it
 holds. The horizon is 2^m, the precision is its inverse hundredth power,

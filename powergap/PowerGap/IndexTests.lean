@@ -87,10 +87,10 @@ theorem tests_small (s : Finset B) (a : A → Finset B) (pos : 0 < k)
   exact (Nat.mul_le_mul_left 8 (card_union_le (visit k s) (univ.biUnion bad))).trans
     (by dsimp [d] at u v; omega)
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
-theorem sampling_rate {t n x m : ℕ} (big : 600001 ≤ t) (large : n ≤ 32*x)
-    (cap : m ≤ t^108462) :
+theorem sampling_rate {t n x m : ℕ} (big : 6000001 ≤ t) (large : n ≤ 32*x)
+    (cap : m ≤ t^1100462) :
     16*m*(n-x)^(32*t^4) ≤ n^(32*t^4) := by
   have tp : 0 < t := by omega
   have a : 32*(n-x) ≤ 31*n := by omega
@@ -107,7 +107,7 @@ theorem sampling_rate {t n x m : ℕ} (big : 600001 ≤ t) (large : n ≤ 32*x)
     rw [← pow_mul]
     apply Nat.pow_le_pow_right (by decide)
     rw [pow_succ' t 3]
-    exact Nat.mul_le_mul_left _ ((by omega : 108462+1 ≤ t).trans (Nat.le_self_pow (by decide) t))
+    exact Nat.mul_le_mul_left _ ((by omega : 1100462+1 ≤ t).trans (Nat.le_self_pow (by decide) t))
   refine (Nat.mul_le_mul_right _ c).trans ?_
   rw [pow_mul,pow_mul,← mul_pow]
   exact Nat.pow_le_pow_left b _

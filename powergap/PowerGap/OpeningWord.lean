@@ -31,8 +31,8 @@ variable {I F : Type} [Finite I] {S : Finset I} {R : I → Rot E}
 
 variable {D : Finset (Rot E)} {Q m q : ℕ} {a : ℝ}
 
-set_option exponentiation.threshold 1200000
-variable {t e d f i L : ℕ} {big : 600001 ≤ t}
+set_option exponentiation.threshold 25000000
+variable {t e d f i L : ℕ} {big : 6000001 ≤ t}
 def RawOpening (t : ℕ) (J : E →L[ℝ] E) (W : Rot E) : Prop :=
   openingTrace t ≤ |tau (op W)| ∧
   ∀ i, 0 < i → i ≤ openingLength t → bias J (W^i) ≤ openingLimit t
@@ -42,7 +42,7 @@ theorem SafePair.first (p : SafePair t D J V)
     (q : ℕ) (hq : q ≤ openingPowers t) : V^q ∈ D :=
   p.powers q (hq.trans (Nat.le_mul_of_pos_right _ (Nat.mul_pos (by decide) (arcLength_pos t))))
 
-theorem SafePair.start_or_high (p : SafePair t D J V) (big : 600001 ≤ t)
+theorem SafePair.start_or_high (p : SafePair t D J V) (big : 6000001 ≤ t)
     (b : NoStart t e D J) (tr : openingTrace t ≤ |tau (op V)|) :
     RawOpening t J V ∨ ∃ q ∈ Icc 1 (openingPowers t), 1/100 < bias J (V^q) := by
   by_cases high : ∃ q ∈ Icc 1 (openingPowers t), 1/100 < bias J (V^q)

@@ -30,7 +30,7 @@ open TensorProduct
 open Submodule
 variable {P Q : Submodule ℝ E}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {n t : ℕ}
 
 variable {x y z : E} {r δ : ℝ}
@@ -42,7 +42,7 @@ variable {H : Submodule ℝ (E ⊗[ℝ] E)}
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
-variable {i h j : ℕ} {big : 600001 ≤ t}
+variable {i h j : ℕ} {big : 6000001 ≤ t}
 
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   (L : F →ₗᵢ[ℝ] E)
@@ -84,7 +84,7 @@ theorem many_means {D : Type} {s : Finset D} {f : D → Rot E → ℝ}
 variable [DecidableEq (Rot E)]
 
 omit [Finite I] in
-theorem PlaneTest.many_parts (big : 600001 ≤ t) (d : PlaneTest law (relatives s₀ R) Q t q)
+theorem PlaneTest.many_parts (big : 6000001 ≤ t) (d : PlaneTest law (relatives s₀ R) Q t q)
     (dim : t^293598 ≤ finrank ℝ F) (v : ∀ V ∈ a, invPower t 6425 ≤ tau (op V)) :
     ∃ U ∈ (relatives s₀ R)^(2*q), ∃ b ⊆ a, (a.card:ℝ)*(invPower t 6425/4) ≤ b.card ∧
       ∀ V ∈ b, invPower t 6425/2 ≤ partTrace L (turn V U⁻¹) := by

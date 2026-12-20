@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{192000}=2+\frac{9}{16}.
+\alpha_{\ast}=1+\frac{3000000}{1900000}=2+\frac{11}{19}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,18 +48,18 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=192000$, and $H=192000$.
-Put $Q=600001+2^{2^{360}}$ and $T_*=Q^{300001}$. The definitions
+Put $q=10000$, $D=3000000$, $E=1900000$, and $H=1900000$.
+Put $Q=6000001+2^{2^{3800}}$ and $T_*=Q^{3000001}$. The definitions
 are in [DivisorScale](PowerGap/DivisorScale.lean) and
 [ExactPacking](PowerGap/ExactPacking.lean). At each integer $t\ge T_*$
 the rotation theorem has dimension bound $t^D$, word horizon $2^{t^H}$
 and packing bound $2^{t^{D+E}}$.
 
 [LocalPrior](PowerGap/LocalPrior.lean) organizes a strong induction
-on $T\ge Q$. For a dimension bound $m\ge 1$ with $mQ^{300001}\le T^{300001}$ the
-smaller problem uses a word horizon $P=2^{T^{191998}}$ and allows
+on $T\ge Q$. For a dimension bound $m\ge 1$ with $mQ^{3000001}\le T^{3000001}$ the
+smaller problem uses a word horizon $P=2^{T^{1899998}}$ and allows
 arbitrary centers. For any $u\ge T$ its initial and final counts
-in bits are $m u^{191999}$ and $u^{492004}$. This includes $m=t^{300000}$
+in bits are $m u^{1899999}$ and $u^{4900004}$. This includes $m=t^{3000000}$
 at $T=t$. The [change of scale](NOTES.md#comparing-product-lengths)
 gives the required estimate with the separated centers supplied by
 the group action.

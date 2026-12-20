@@ -17,7 +17,7 @@ namespace Sketch
 
 variable {n h r w i j p q : ℕ} {D z δ : ℝ} {a : Schedule n h r w}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 theorem late_packing {c m b : ℕ} (pp : 0 < p) (fit : m + b*r ≤ n) (mp : 0 < m)
     (fine : a.ρ b ≤ 1/2000) (room : Roomy a)

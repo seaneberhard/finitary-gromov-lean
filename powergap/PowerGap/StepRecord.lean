@@ -24,8 +24,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t i h k : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1500000
+variable {t i h k : ℕ} {big : 6000001 ≤ t}
+set_option exponentiation.threshold 25000000
 
 omit [DecidableEq (Rot E)] in
 theorem step_partition (g : I → ℕ) (large : (s.image g).card*N < s.card) :
@@ -42,26 +42,26 @@ theorem step_partition (g : I → ℕ) (large : (s.image g).card*N < s.card) :
 variable [Finite I]
 
 theorem step_record (p : Ready big i h S R J K) (sub : s ⊆ S)
-    (many : 2^(finrank ℝ E*t^191995) < s.card)
+    (many : 2^(finrank ℝ E*t^1899995) < s.card)
     (rank : finrank ℝ P ≤ 4*t^(splitSize t (finrank ℝ E)))
-    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 118375)) :
-    ∃ a ⊆ s, 2^(finrank ℝ E*t^191994) < a.card ∧
+    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 1164975)) :
+    ∃ a ⊆ s, 2^(finrank ℝ E*t^1899994) < a.card ∧
       ∀ X ∈ relatives a R, ∀ v ∈ P, ‖X v-v‖ ≤ (tower t 9)⁻¹*‖v‖ := by
   obtain ⟨x,hx⟩ := card_pos.mp ((Nat.zero_le _).trans_lt many)
   let F := fun a => (R x)⁻¹*R a
-  have f : Fixed s F P.starProjection (tower t 118150)⁻¹ := by
+  have f : Fixed s F P.starProjection (tower t 1164750)⁻¹ := by
     intro a ha
     have y := stable (F a) (mem_image.mpr ⟨(x,a),mem_product.mpr ⟨sub hx,sub ha⟩,rfl⟩)
-    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 118375 ≤ 118410))
+    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 1164975 ≤ 1165010))
       (turn_positive big i h).le).trans (turn_tiny big p.index p.stage))
-  have v := stable_charge big (Nat.zero_le (t^191939)) (stable_square big p.rank rank)
+  have v := stable_charge big (Nat.zero_le (t^1899939)) (stable_square big p.rank rank)
   rw [zero_mul,mul_zero,add_zero] at v
   obtain ⟨g,b,l⟩ := record f (inv_pos.mpr (tower_pos _ _)).le (freeze_precision big) v
-  have u : finrank ℝ E*t^191968+finrank ℝ E*t^191994 ≤ finrank ℝ E*t^191995 := by
+  have u : finrank ℝ E*t^1899968+finrank ℝ E*t^1899994 ≤ finrank ℝ E*t^1899995 := by
     rw [← mul_add]
     exact Nat.mul_le_mul_left _ (power_add (by omega) (by decide) (by decide))
   obtain ⟨a,inc,large,same⟩ := step_partition g
-    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^191994)) b).trans_lt (by
+    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^1899994)) b).trans_lt (by
       rw [← pow_add]
       exact (Nat.pow_le_pow_right (by decide) u).trans_lt many))
   refine ⟨a,inc,large,?_⟩

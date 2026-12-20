@@ -26,7 +26,7 @@ variable [FiniteDimensional ℝ E] {X Y M N T A J K H S Z : E →L[ℝ] E}
 open scoped commutatorElement
 variable {V W : Rot E} {ε : ℝ}
 
-set_option exponentiation.threshold 1600000
+set_option exponentiation.threshold 25000000
 variable {t n d : ℕ}
 
 abbrev Blade (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :=

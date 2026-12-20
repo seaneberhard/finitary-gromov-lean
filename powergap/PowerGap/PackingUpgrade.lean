@@ -12,7 +12,7 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 theorem power_precision {t h : ℕ} (big : 4 ≤ t) :
     ((↑(2^(t^h) : ℕ):ℝ)^100)⁻¹ ≤ 1/4000 := by

@@ -23,10 +23,10 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1200000
+variable {t : ℕ} {big : 6000001 ≤ t}
+set_option exponentiation.threshold 25000000
 
-theorem shell_factor (big : 600001 ≤ t) {k : ℕ} (p : 1 ≤ k) :
+theorem shell_factor (big : 6000001 ≤ t) {k : ℕ} (p : 1 ≤ k) :
     multiplicity (2^k) ≤ 2^(k*t^2) := by
   have e (j : ℕ) : 3*(100000000*2^k)^j ≤ 2^(2+(27+k)*j) := by
     rw [pow_add, pow_mul, pow_add]
@@ -35,7 +35,7 @@ theorem shell_factor (big : 600001 ≤ t) {k : ℕ} (p : 1 ≤ k) :
   have a := Nat.mul_le_mul_left k (Nat.pow_le_pow_left big 2)
   exact le_trans (by norm_num; omega) a
 
-theorem full_cost (big : 600001 ≤ t) {k : ℕ} (p : 1 ≤ k) :
+theorem full_cost (big : 6000001 ≤ t) {k : ℕ} (p : 1 ≤ k) :
     2^k * multiplicity (2^k)^(t^2) ≤ 2^(k*t^5) := by
   refine (Nat.mul_le_mul_left (2^k) (Nat.pow_le_pow_left (shell_factor big p) (t^2))).trans ?_
   rw [← pow_mul,← pow_add]
@@ -48,7 +48,7 @@ theorem full_cost (big : 600001 ≤ t) {k : ℕ} (p : 1 ≤ k) :
   change k*t^4*2 ≤ k*t^5 at b
   omega
 
-theorem pack_cost (big : 600001 ≤ t) {d j k : ℕ} (d₀ : 0 < d) (l : j+5 ≤ k) :
+theorem pack_cost (big : 6000001 ≤ t) {d j k : ℕ} (d₀ : 0 < d) (l : j+5 ≤ k) :
     2^(d*t^j) * multiplicity (2^(d*t^j))^(t^2) ≤ 2^(d*t^k) := by
   have tp : 0 < t := by omega
   refine (full_cost big (by positivity : 0 < d*t^j)).trans (Nat.pow_le_pow_right (by decide) ?_)

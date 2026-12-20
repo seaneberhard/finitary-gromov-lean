@@ -19,7 +19,7 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 private theorem prod_restrict (S : Finset ℕ) (m a : ℕ) :
     (∏ p ∈ S, if p < m then 2^a else (1:ℕ)) ≤ 2^(a*m) := by
@@ -42,14 +42,14 @@ theorem divisor_power {q : ℕ} (hq : q ≠ 0) :
   rw [← pow_add] at u
   exact u
 
-theorem divisor_price {t q r : ℕ} (big : 600001 ≤ t)
+theorem divisor_price {t q r : ℕ} (big : 6000001 ≤ t)
     (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^63800) :
     r*q.divisors.card ≤ t^5000*q := by
   have c : (2:ℕ)^117760 ≤ t^6200 := calc
     _ ≤ (2:ℕ)^(19*6200) := Nat.pow_le_pow_right (by decide) (by decide : 117760 ≤ 19*6200)
     _ ≤ _ := by
       rw [pow_mul]
-      exact Nat.pow_le_pow_left (le_trans (by decide : (2:ℕ)^19 ≤ 600001) big) _
+      exact Nat.pow_le_pow_left (le_trans (by decide : (2:ℕ)^19 ≤ 6000001) big) _
   apply le_of_pow_le_pow_left₀ (by decide : (14:ℕ) ≠ 0) (Nat.zero_le _)
   rw [mul_pow,mul_pow]
   calc

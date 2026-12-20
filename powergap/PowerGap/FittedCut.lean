@@ -22,18 +22,18 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 open TensorProduct Submodule
 variable {I D M₀ : Type} [Fintype I] [DecidableEq I] [Fintype D] [Fintype M₀]
-  {t i h : ℕ} {big : 600001 ≤ t} {A₀ : Type} [Finite A₀] [DecidableEq (Rot E)]
+  {t i h : ℕ} {big : 6000001 ≤ t} {A₀ : Type} [Finite A₀] [DecidableEq (Rot E)]
   {s : Finset A₀} {R : A₀ → Rot E} {Q : Submodule ℝ E}
   {v : (I → D) → E} {u : I → Table M₀ D}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 theorem fitted_cut (a : Ready big i h s R J K) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s R) id v (blockTrack t i h*tower t 118360))
+    (fixed : moves (relatives s R) id v (blockTrack t i h*tower t 1164960))
     (near : ‖sampled u (Qᗮ.starProjection ∘ v) - raw (Qᗮ.starProjection ∘ v)‖^2 ≤
-      (power t 300521)⁻¹ * samplingScale (power t 300001) (finrank ℝ E)) :
+      (power t 3000521)⁻¹ * samplingScale (power t 3000001) (finrank ℝ E)) :
     ∃ W : Submodule ℝ E, finrank ℝ W * t^508 ≤ finrank ℝ E ∧
       ‖defect (sampled u v) * Wᗮ.starProjection‖ ≤ (power t 4)⁻¹ := by
   have y := sampled_fitted (Y := adjustedSample Q u v) a norm flat fixed

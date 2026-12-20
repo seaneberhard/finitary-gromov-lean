@@ -18,7 +18,7 @@ namespace Sketch
 
 variable {t u r i j l k a b m e d p : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 def lateIndex (n m r : ℕ) := (n-m)/r
 

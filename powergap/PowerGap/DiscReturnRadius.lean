@@ -42,8 +42,8 @@ theorem return_radius (p : 0 < K) (d : K ≤ m) (x : (h+1)*m < N)
   exact (mul_le_mul (pow_le_pow_right₀ s (by decide : 2 ≤ 3))
     (pow_le_pow_of_le_one u v (by omega : m ≤ N)) (by positivity) (by positivity)).trans t
 
-set_option exponentiation.threshold 1200000
-theorem return_scale {t : ℕ} (big : 600001 ≤ t) (high : m+8 ≤ t) (b : ℕ) (l : 0 < b) :
+set_option exponentiation.threshold 25000000
+theorem return_scale {t : ℕ} (big : 6000001 ≤ t) (high : m+8 ≤ t) (b : ℕ) (l : 0 < b) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ ≤ 1 ∧ 1/2 ≤ ρ^(t^m) ∧ (↑(t^(m+6):ℕ):ℝ)^2*ρ^(t^(m+6)) ≤ tol ∧
       Quiet (t^(m+6)) (t^(m+3)) (t^2) ρ (45*(↑(t^(m+6):ℕ):ℝ)/b) := by
   have p : 0 < t := by omega

@@ -18,7 +18,7 @@ namespace CutGram
 variable {I : Type} [Fintype I] [DecidableEq I] {i : I} {S B : Finset I}
   {β ε u v : ℝ} {H : ℕ} {f g : Finset I → ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 variable {t d j k l m a : ℕ}
 
 theorem absorb_exp (p : 0 ≤ β) (k : ℕ) (cost : (j:ℝ)*β ≤ k) :

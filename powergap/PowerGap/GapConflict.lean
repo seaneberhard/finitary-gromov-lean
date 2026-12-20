@@ -22,15 +22,15 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem gap_conflict (big : 600001 ≤ t) (rank : 191979+(l+l) ≤ e+1) (sharp : 191999+3*l ≤ max 195029 (e+900))
+theorem gap_conflict (big : 6000001 ≤ t) (rank : 1899979+(l+l) ≤ e+1) (sharp : 1899999+3*l ≤ max 1903029 (e+900))
     (one : 1 ∈ D) (step : j ≤ n) (level : 20 ≤ l)
     (none : GapAt t e l (D^gapSpan t q n) J)
     (good : HigherStart t (l-3) J (D^(6*orbitLength t q j))) : False := by

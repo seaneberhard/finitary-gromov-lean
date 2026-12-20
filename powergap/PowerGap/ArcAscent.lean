@@ -22,7 +22,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {σ : ℝ}
 variable {a b c : Finset (Rot E)}
@@ -40,10 +40,10 @@ theorem arc_ascent [Nontrivial E] {G K : ℕ} (h : a.Nonempty) (far : Apart a σ
     (into : ∀ x ∈ a ×ˢ a, g x ∈ c) (k : 0 < K)
     (budget : c.card^2 ≤ G*(a ×ˢ a).card) (pay : 10*G/K ≤ 10*ε) :
     ∃ b ⊆ a, b.Nonempty ∧ c.card ≤ K*b.card ∧
-      (1999/1000)*rayScore P a ≤ rayScore P b := by
+      (15999/8000)*rayScore P a ≤ rayScore P b := by
   have trial := ray_cross_bound h P small ((le_add_of_nonneg_right (sq_nonneg _)).trans mix)
   have cell := arc_bucket far fine small ((le_add_of_nonneg_left (sq_nonneg _)).trans mix) cl
-  let y := (2-1/2000)*rayScore P a
+  let y := (2-1/15000)*rayScore P a
   have yp : 0 ≤ y := by unfold y;linarith only [ep,start]
   have m : y + 10*G/K < 𝔼 x ∈ a ×ˢ a, rayTest P a U x := by
     unfold y

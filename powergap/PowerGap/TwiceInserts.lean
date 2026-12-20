@@ -26,17 +26,17 @@ variable {I D E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
 
 variable {j k : I} {P : Submodule ℝ E} {M N : E ⊗[ℝ] E}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 theorem assembly_twice {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
-    (big : 600001 ≤ t) (dim : t^191996 ≤ finrank ℝ E)
+    (big : 6000001 ≤ t) (dim : t^1899996 ≤ finrank ℝ E)
     (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t (spreadDegree t (finrank ℝ E)))^2) :
     TwiceSpread (inserts b c J K) (power t (spreadDegree t (finrank ℝ E)))
       (power t (halfDegree t (finrank ℝ E))) (t^(splitSize t (finrank ℝ E))) := by
   have room := twice_price big dim
   let m := power t (halfDegree t (finrank ℝ E))
-  have p : 100 ≤ m := (by norm_num : (100:ℝ) ≤ 600001).trans
+  have p : 100 ≤ m := (by norm_num : (100:ℝ) ≤ 6000001).trans
     (power_big big _ (by unfold halfDegree; omega))
   have q : power t (spreadDegree t (finrank ℝ E)) ≤ m^2 := by
     unfold m

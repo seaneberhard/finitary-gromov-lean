@@ -21,7 +21,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable {law : Law E} {s : ℝ} {V : Rot E} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {t : ℕ}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 def expect (law : Law E) : (Rot E → ℝ) →ₗ[ℝ] ℝ where
   toFun := law.mean
@@ -47,7 +47,7 @@ def changeBy (V : Rot E) : (Rot E → ℝ) →ₗ[ℝ] (Rot E → ℝ) where
 
 theorem MomentLaw.poly (u : MomentLaw law t Q J K) (v : Admissible Q J K V)
     (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f) :
-    |expect law (changeBy V f) - expect law f| ≤ C*(tower t 118210)⁻¹ := by
+    |expect law (changeBy V f) - expect law f| ≤ C*(tower t 1164810)⁻¹ := by
   rw [abs_sub_comm]
   apply p (expect law - (expect law).comp (changeBy V)) _ (inv_nonneg.mpr (tower_pos _ _).le)
   intro I _ a x y l r
@@ -65,29 +65,29 @@ theorem Jet.average (b : Jet V s D f g) (law : Law E) (h : 0 ≤ s) :
 
 theorem mean_shift (u : MomentLaw law t Q J K) (v : Admissible Q J K V)
     (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f) (b : Jet V s D f g) (h : 0 ≤ s) :
-    s * |law.mean g| ≤ C*(tower t 118210)⁻¹ + s^2*D :=
+    s * |law.mean g| ≤ C*(tower t 1164810)⁻¹ + s^2*D :=
   (b.average law h).trans (add_le_add (u.poly v ord p) le_rfl)
 
-def stride (t : ℕ) := (tower t 118190)⁻¹
+def stride (t : ℕ) := (tower t 1164790)⁻¹
 
 theorem stride_pos (t : ℕ) : 0 < stride t := inv_pos.mpr (tower_pos _ _)
 
 theorem stride_le (t : ℕ) : stride t ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
 
-theorem stride_budget (big : 600001 ≤ t) (c : C ≤ tower t 118160) (d : D ≤ tower t 118160) :
-    C*(tower t 118210)⁻¹ + stride t ^2*D ≤ stride t * (tower t 118170)⁻¹ := by
-  have h : (tower t 118210)⁻¹ ≤ stride t ^2 := by
+theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 1164760) (d : D ≤ tower t 1164760) :
+    C*(tower t 1164810)⁻¹ + stride t ^2*D ≤ stride t * (tower t 1164770)⁻¹ := by
+  have h : (tower t 1164810)⁻¹ ≤ stride t ^2 := by
     rw [stride,inv_pow]
-    apply inv_anti₀ (pow_pos (tower_pos t 118190) 2)
+    apply inv_anti₀ (pow_pos (tower_pos t 1164790) 2)
     exact tower_raise big (by decide) (by omega)
-  have e : 2 * tower t 118160 * tower t 118170 ≤ tower t 118190 := by
-    have l : 2 ≤ tower t 118170 :=
+  have e : 2 * tower t 1164760 * tower t 1164770 ≤ tower t 1164790 := by
+    have l : 2 ≤ tower t 1164770 :=
       (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
-    refine le_trans ?_ (tower_raise (k := 118170) (j := 118190) (m := 3) big (by decide) (by omega))
+    refine le_trans ?_ (tower_raise (k := 1164770) (j := 1164790) (m := 3) big (by decide) (by omega))
     rw [pow_succ,sq]
-    exact mul_le_mul_of_nonneg_right (mul_le_mul l (tower_mono big (a := 118160) (b := 118170) (by decide))
+    exact mul_le_mul_of_nonneg_right (mul_le_mul l (tower_mono big (a := 1164760) (b := 1164770) (by decide))
       (tower_pos _ _).le (tower_pos _ _).le) (tower_pos _ _).le
-  have a : 2 * tower t 118160 * stride t ≤ (tower t 118170)⁻¹ := by
+  have a : 2 * tower t 1164760 * stride t ≤ (tower t 1164770)⁻¹ := by
     rw [stride,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
     exact e
   refine (add_le_add (mul_le_mul c h (inv_nonneg.mpr (tower_pos _ _).le) (tower_pos _ _).le)
@@ -95,10 +95,10 @@ theorem stride_budget (big : 600001 ≤ t) (c : C ≤ tower t 118160) (d : D ≤
   refine le_trans ?_ (mul_le_mul_of_nonneg_left a (stride_pos _).le)
   exact le_of_eq (by ring)
 
-theorem integral_derivative (big : 600001 ≤ t) (u : MomentLaw law t Q J K)
+theorem integral_derivative (big : 6000001 ≤ t) (u : MomentLaw law t Q J K)
     (v : Admissible Q J K V) (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f)
-    (b : Jet V (stride t) D f g) (c : C ≤ tower t 118160) (d : D ≤ tower t 118160) :
-    |law.mean g| ≤ (tower t 118170)⁻¹ :=
+    (b : Jet V (stride t) D f g) (c : C ≤ tower t 1164760) (d : D ≤ tower t 1164760) :
+    |law.mean g| ≤ (tower t 1164770)⁻¹ :=
   le_of_mul_le_mul_left ((mean_shift u v ord p b (stride_pos _).le).trans
     (stride_budget big c d)) (stride_pos _)
 

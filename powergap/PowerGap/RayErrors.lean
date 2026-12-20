@@ -19,7 +19,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {P Q : Submodule ℝ E} {J K B C : E →L[ℝ] E}
   {U V : Rot E} {x y z : E} {law : Law E} {t : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {a b c : Finset (Rot E)} {D M T : E →L[ℝ] E} {X Y Z : Rot E}
   {δ ε l u r v : ℝ}
@@ -27,7 +27,7 @@ variable {a b c : Finset (Rot E)} {D M T : E →L[ℝ] E} {X Y Z : Rot E}
 theorem ray_error {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {X Y : H} {m p : ℝ} (mp : 0 ≤ m) (pp : 0 ≤ p)
     (small : 10^10*(m+p)^2 ≤ m) (z : ‖X‖^2 ≤ 4*m*(m+p)) (f : ‖Y‖^2 ≤ m+p) :
-    2*⟪X,Y⟫ ≤ m/10000 := by
+    2*⟪X,Y⟫ ≤ m/20000 := by
   refine (mul_le_mul_of_nonneg_left (real_inner_le_norm X Y) (by norm_num : (0:ℝ) ≤ 2)).trans ?_
   apply le_of_sq_le_sq _ (by positivity)
   rw [mul_pow,mul_pow]
@@ -38,7 +38,7 @@ theorem ray_cross_bound (h : a.Nonempty) (P : Submodule ℝ E)
     (small : 10^10*(rayScore P a+exceptionalRatio P)^2 ≤ rayScore P a)
     (mix : ‖frame (rayMean P a*op U*adjoint (rayMean P a))‖^2 ≤
       4*rayScore P a*(rayScore P a+exceptionalRatio P)) :
-    (2-1/10000)*rayScore P a ≤ 𝔼 p ∈ a ×ˢ a, rayTest P a U p := by
+    (2-1/20000)*rayScore P a ≤ 𝔼 p ∈ a ×ˢ a, rayTest P a U p := by
   have f := (ray_frame_right ((adjoint.norm_map _).le.trans (small_rotMean h))
     (rotMean a*op U))
   rw [frame_right] at f
@@ -53,7 +53,7 @@ theorem ray_shift_error (h : b.Nonempty) (P : Submodule ℝ E) (Z : Rot E)
     (mix : ‖frame (P.starProjection*op U*adjoint (rayMean P a))‖^2 ≤
       4*rayScore P a*(rayScore P a+exceptionalRatio P)) :
     2*⟪frame (rotMean b*P.starProjection),frame (shifted (rayMean P a) U Z)⟫ ≤
-      rayScore P a/10000 := by
+      rayScore P a/20000 := by
   let N := rayMean P a
   have eq : ‖frame (shifted N U Z*P.starProjection)‖^2 =
       ‖frame (P.starProjection*op U*adjoint N)‖^2 := by

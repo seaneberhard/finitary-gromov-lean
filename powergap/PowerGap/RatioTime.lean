@@ -13,7 +13,7 @@ open Finset Filter Real
 open scoped Pointwise
 
 variable {R m k e L j r : ℕ} {H α : ℝ}
-set_option exponentiation.threshold 50000
+set_option exponentiation.threshold 25000000
 
 namespace Parameters
 variable (h : Parameters R m k e L j H)

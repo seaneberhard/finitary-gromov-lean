@@ -20,24 +20,24 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
 
-variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
+variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 variable {r : ℕ}
 
-theorem windows_fit (big : 600001 ≤ t) (l : r < 118050) :
-    0+(2*72590+1)*t^r ≤ t^118050 := by
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show r+1 ≤ 118050 from l)
+theorem windows_fit (big : 6000001 ≤ t) (l : r < 1164650) :
+    0+(2*733924+1)*t^r ≤ t^1164650 := by
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show r+1 ≤ 1164650 from l)
   rw [pow_succ'] at k
   rw [zero_add]
   exact (Nat.mul_le_mul_right _ (by omega)).trans k
 
-theorem restart_length (big : 600001 ≤ t) (q : ℕ) (lower : 4 ≤ r) {z : ℕ}
+theorem restart_length (big : 6000001 ≤ t) (q : ℕ) (lower : 4 ≤ r) {z : ℕ}
     (early : j < z+t^r) :
     t^21186001*orbitLength t q j ≤ orbitLength t q (z+2*t^r) := by
   have u := polynomial_le_tower big (by decide : 10000000 ≤ 10000000) 3 (by decide)

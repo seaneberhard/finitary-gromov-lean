@@ -20,8 +20,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {U V W X Y Z : Rot E} {x y z : E} {law : Law E} {t : ℕ}
   {a b c D : Finset (Rot E)} {M T : E →L[ℝ] E} {δ ε l u r v : ℝ}
 
-set_option exponentiation.threshold 1500000
-variable {i h q j k n : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+set_option exponentiation.threshold 25000000
+variable {i h q j k n : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E}
 
 omit [DecidableEq (Rot E)] in
@@ -42,7 +42,7 @@ theorem arc_seed [Nontrivial E] (P : Submodule ℝ E) (h : a.Nonempty)
   constructor <;> linarith only [abs_le.mp j,abs_le.mp f]
 
 omit [DecidableEq (Rot E)] in
-theorem arc_start [Nontrivial E] {b : ℕ} (big : 600001 ≤ t)
+theorem arc_start [Nontrivial E] {b : ℕ} (big : 6000001 ≤ t)
     (h : a.Nonempty) (s : invPower t b ≤ |tau (rotMean a)|)
     (small : exceptionalRatio P ≤ invPower t (b+4)) :
     invPower t (b+b+1) ≤ rayScore P a := by
@@ -62,10 +62,10 @@ theorem arc_path (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (eq : P = forbidden J K Q) (o : ArcOrbit (relatives S R) t q j P b c)
     (price : c.card ≤ 2^k*b.card) (lo : 3 ≤ ℓ)
     (small : exceptionalRatio P ≤ invPower t (b₀+4))
-    (fit : b₀+b₀+3 ≤ 190799) (seed : invPower t (b₀+b₀+1) ≤ rayScore P b) :
+    (fit : b₀+b₀+3 ≤ 1898799) (seed : invPower t (b₀+b₀+1) ≤ rayScore P b) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k n*f.card ∧
       (invPower t ℓ ≤ rayScore P f ∨
-       (1999/1000)^n*invPower t (b₀+b₀+1) ≤ rayScore P f) := by
+       (15999/8000)^n*invPower t (b₀+b₀+1) ≤ rayScore P f) := by
   induction n with
   | zero =>
     exact ⟨b,Subset.rfl,o.nonempty (Ready.has_one p),price,.inr (by simpa using seed)⟩
@@ -78,7 +78,7 @@ theorem arc_path (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
       exact ⟨a,r,ne,z.trans (Nat.mul_le_mul_right _ y),.inl hit⟩
     have f := g.resolve_left hit
     have start := (le_mul_of_one_le_left (invPower_pos big _).le
-      (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 1999/1000) (n := w))).trans f
+      (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 15999/8000) (n := w))).trans f
     obtain ⟨g,q,v,card,score⟩ := Design.arc_step p d eq o r ne z
       ((ray_start_cost big fit).trans start) (ray_slack big lo small start (lt_of_not_ge hit))
     refine ⟨g,q.trans r,v,card,.inr ?_⟩
@@ -89,7 +89,7 @@ theorem arc_finish (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
     (eq : P = forbidden J K Q) (o : ArcOrbit (relatives S R) t q j P b c)
     (price : c.card ≤ 2^k*b.card) (lo : 3 ≤ ℓ)
     (small : exceptionalRatio P ≤ invPower t (b₀+4))
-    (fit : b₀+b₀+3 ≤ 190799) (hi : invPower t b₀ ≤ |tau (rotMean b)|)
+    (fit : b₀+b₀+3 ≤ 1898799) (hi : invPower t b₀ ≤ |tau (rotMean b)|)
     (len : b₀+b₀+1 ≤ r+ℓ) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k (rounds t r)*f.card ∧
       invPower t ℓ ≤ meanScore f := by

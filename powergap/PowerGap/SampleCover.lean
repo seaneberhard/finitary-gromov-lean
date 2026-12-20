@@ -17,7 +17,7 @@ namespace Sketch
 
 open ContinuousLinearMap TensorProduct Submodule
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
@@ -32,7 +32,7 @@ theorem columns_projected
   exact (opNorm_comp_le _ _).trans ((mul_le_of_le_one_right (norm_nonneg _)
     P.orthogonalProjectionOnto_norm_le).trans recorded)
 
-theorem moved_scaled (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem moved_scaled (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (near : ‖D*mat Y‖ ≤ (tower t 4)⁻¹) :
     ‖D*((finrank ℝ E:ℝ) • mat Y)‖ ≤ 1/10000 := by
   rw [mul_smul_comm,norm_smul,Real.norm_of_nonneg (by positivity)]
@@ -43,7 +43,7 @@ theorem moved_scaled (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
   exact (mul_le_mul h b (by norm_num) (tower_pos _ _).le).trans
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
-theorem recovered (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem recovered (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ 1/100000)
     (recorded : ‖columns P V-columns P W‖ ≤ ((2:ℝ)^18)⁻¹)
     (near : ‖(op V-op W)*mat Y‖ ≤ (tower t 4)⁻¹) :

@@ -44,7 +44,7 @@ theorem CenterCover.limit (g : CenterCover W p B)
   obtain ⟨x,_,rfl⟩ := mem_image.mp h
   exact mem x
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 def ManyScales (t r d l : ℕ) : Prop :=
   ∀ u : ℕ, t ≤ u → LimitedPacking (2^(u^l)) (u^d) (2^(u^(2*r))) (u^(2*r+4))

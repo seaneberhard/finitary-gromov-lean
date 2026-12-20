@@ -14,7 +14,7 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 120000
+set_option exponentiation.threshold 25000000
 
 variable {n h r w p : ℕ} (a : Schedule n h r w)
 

@@ -23,27 +23,27 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1200000
+variable {t : ℕ} {big : 6000001 ≤ t}
+set_option exponentiation.threshold 25000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-theorem million_shift {a b : ℕ} (big : 600001 ≤ t) (l : a+2 ≤ b) :
+theorem million_shift {a b : ℕ} (big : 6000001 ≤ t) (l : a+2 ≤ b) :
     1000000*invPower t b ≤ invPower t a := by
-  have u := invPower_gain big (show a+1 < b by omega) (by norm_num : (1000:ℝ) ≤ 600001)
-  have v := invPower_gain big (show a < a+1 by omega) (by norm_num : (1000:ℝ) ≤ 600001)
+  have u := invPower_gain big (show a+1 < b by omega) (by norm_num : (1000:ℝ) ≤ 6000001)
+  have v := invPower_gain big (show a < a+1 by omega) (by norm_num : (1000:ℝ) ≤ 6000001)
   linarith only [u,v]
 
-theorem scale_move (big : 600001 ≤ t) (a b : ℕ) :
+theorem scale_move (big : 6000001 ≤ t) (a b : ℕ) :
     power t a * invPower t (a+b) = invPower t b := by
   rw [invPower,← power_mul,mul_inv,← mul_assoc,mul_inv_cancel₀ (power_pos big _).ne',one_mul]
 
 omit [DecidableEq (Rot E)] in
-theorem wide_shell {x h y : ℕ} (big : 600001 ≤ t) (small : 200 ≤ x)
-    (large : x ≤ 45000) (heq : h = (x+x)/3) (yeq : y = h+20)
+theorem wide_shell {x h y : ℕ} (big : 6000001 ≤ t) (small : 200 ≤ x)
+    (large : x ≤ 450000) (heq : h = (x+x)/3) (yeq : y = h+20)
     (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (mix : Mixes law (invPower t (y+y))) (q : ℕ) :
-    Feasible law q (t^37100*(4*q+1)) ρ (invPower t y) := by
+    Feasible law q (t^371000*(4*q+1)) ρ (invPower t y) := by
   have tp : 0 < t := by omega
   have u := pow_le_pow_left₀ (invPower_pos big _).le low 2
   have v := pow_le_pow_left₀ ((invPower_pos big _).le.trans low) high.le 2

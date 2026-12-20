@@ -21,7 +21,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 25000000
 
 variable {σ : ℝ}
 variable {a b c : Finset (Rot E)}
@@ -36,7 +36,7 @@ theorem arc_bucket [Nontrivial E] (far : Apart a σ) (fine : 2*δ ≤ σ)
     (bucket a g Z).image Prod.fst ⊆ a ∧
     ((bucket a g Z).image Prod.fst).card = (bucket a g Z).card ∧
     ((bucket a g Z).Nonempty → (𝔼 x ∈ bucket a g Z, rayTest P a U x) ≤
-      rayScore P ((bucket a g Z).image Prod.fst) + rayScore P a/10000 + 4*ε) := by
+      rayScore P ((bucket a g Z).image Prod.fst) + rayScore P a/20000 + 4*ε) := by
   have sub : bucket a g Z ⊆ a ×ˢ a := filter_subset _ _
   have z : ∀ x ∈ bucket a g Z, separation (x.1*U*x.2⁻¹) Z ≤ δ := by
     intro x e

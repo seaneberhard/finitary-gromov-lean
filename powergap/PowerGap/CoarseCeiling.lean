@@ -33,7 +33,7 @@ theorem coarse_ceiling (p : Ready big i h S R J K) (d : Design law Q q t i h S R
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (ep : 0 < ε) (coarse : ε ≤ invPower t 100)
     (fine : 2*fixedFine t ≤ fixedS t) (gap : 4*fixedFine t ≤ ε)
-    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^194809) :
+    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^191809) :
     ε^2/32 < 1-meanScore a := by
   let := Ready.nontrivial p
   by_contra! high

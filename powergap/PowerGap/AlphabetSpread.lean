@@ -35,12 +35,12 @@ theorem close_bias [Nontrivial E] (J : E →L[ℝ] E) (X Y : Rot E)
   rw [separation,norm_sub_sq_real,point_unit,point_unit,point,point,frame_pair] at y
   linarith only [y,real_le_bias J (X⁻¹*Y)]
 
-theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ E ≤ t^(194989+u)) (p : Ready big i h S R J K) (l : 0 < ε)
+theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ E ≤ t^(191989+u)) (p : Ready big i h S R J K) (l : 0 < ε)
     (v : 2*ε^2 ≤ invPower t u) :
-    ∃ s ⊆ S, 2^(finrank ℝ E*t^194995) < s.card ∧
+    ∃ s ⊆ S, 2^(finrank ℝ E*t^191995) < s.card ∧
       ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε < separation (R x) (R y) := by
   let := Ready.nontrivial p
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^389994)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^383994)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   obtain ⟨s,sub,ap,net⟩ := net_exists S (fun x => point (R x)) l.le
   refine ⟨s,sub,?_,ap⟩
@@ -56,10 +56,10 @@ theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ 
   exact (Nat.pow_lt_pow_right (by decide : 1 < 2) (scalar_price_loss big finrank_pos)).not_ge r
 
 theorem Ready.letter_packing [DecidableEq (Rot E)] (p : Ready big i h S R J K) (l : 0 < ε)
-    (v : 2*ε^2 ≤ invPower t 105012) :
-    ∃ s ⊆ S, 2^(finrank ℝ E*t^194995) < s.card ∧
+    (v : 2*ε^2 ≤ invPower t 108012) :
+    ∃ s ⊆ S, 2^(finrank ℝ E*t^191995) < s.card ∧
       ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε < separation (R x) (R y) :=
-  Ready.scaled_packing (u := 105012) p.dim p l v
+  Ready.scaled_packing (u := 108012) p.dim p l v
 
 end Sketch
 end BGT.Gap.Power.Rotations

@@ -30,7 +30,7 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem gap_conflict (big : 600001 ≤ t) (rank : 194979+(l+l) ≤ e+1) (sharp : 194999+3*l ≤ max 198029 (e+900))
+theorem gap_conflict (big : 600001 ≤ t) (rank : 191979+(l+l) ≤ e+1) (sharp : 191999+3*l ≤ max 195029 (e+900))
     (one : 1 ∈ D) (step : j ≤ n) (level : 20 ≤ l)
     (none : GapAt t e l (D^gapSpan t q n) J)
     (good : HigherStart t (l-3) J (D^(6*orbitLength t q j))) : False := by

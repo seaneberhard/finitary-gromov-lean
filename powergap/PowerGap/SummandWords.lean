@@ -58,8 +58,8 @@ theorem orbit (one : 1 ∈ D) (sym : D⁻¹ = D) (w : W ∈ D)
 
 omit [Nontrivial E] [FiniteDimensional ℝ E] in
 theorem conjugates (big : 600001 ≤ t) (one : 1 ∈ D) (sym : D⁻¹ = D)
-    (x : j ≤ 2^(t^122660)) (u : U ∈ D^j) (w : W ∈ D^4) :
-    U⁻¹*W*U ∈ D^(2^(t^122680)) := by
+    (x : j ≤ 2^(t^117660)) (u : U ∈ D^j) (w : W ∈ D^4) :
+    U⁻¹*W*U ∈ D^(2^(t^117680)) := by
   refine pow_subset_pow_right one (grow big x) ?_
   rw [pow_add,pow_add]
   exact mul_mem_mul (mul_mem_mul (word_inv sym u) w) u
@@ -67,8 +67,8 @@ theorem conjugates (big : 600001 ≤ t) (one : 1 ∈ D) (sym : D⁻¹ = D)
 omit [Nontrivial E] [FiniteDimensional ℝ E] in
 theorem access (big : 600001 ≤ t) (one : 1 ∈ T)
     (left : ∀ j, ∀ V ∈ T^j, Commute J (op V)) :
-    CoreAccess (T^horizon t) J (2^(t^122700)) (2^(t^122660))
-      ((T^(2^(t^120000)))^(2^(t^122680))) := by
+    CoreAccess (T^horizon t) J (2^(t^117700)) (2^(t^117660))
+      ((T^(2^(t^117300)))^(2^(t^117680))) := by
   intro j hj U u
   rw [← pow_mul,← pow_mul,← mul_assoc] at u
   refine ⟨left _ _ u,?_⟩

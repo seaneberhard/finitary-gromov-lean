@@ -28,7 +28,7 @@ set_option exponentiation.threshold 1500000
 variable [Finite I]
 
 theorem step_rise {x H y d : ℕ} (big : 600001 ≤ t) (small : 3*d+11 ≤ x)
-    (large : d ≤ 17500) (heq : H = 2*d+10) (yeq : x = y+d)
+    (large : d ≤ 18100) (heq : H = 2*d+10) (yeq : x = y+d)
     (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (p : Ready big i h S R J K) (lawful : Design law Q q t i h S R J K)
     (frozen : ∀ X ∈ D, ∀ v ∈ forbidden J K Q, ‖X v-v‖ ≤ (tower t 9)⁻¹*‖v‖)

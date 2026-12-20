@@ -3,15 +3,14 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{7}{13}=2.538461538461\ldots
+\alpha_{\ast}=2+\frac{9}{16}=2.5625
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/195000>2+797/1603$ in
-[ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
-the endpoint. The decimal is for orientation.
+Lean proves $\alpha_{\ast}=1+300000/192000>2+7/13$ in
+[ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The decimal above is exact.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
 
@@ -82,13 +81,12 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The step past $5/2$ comes from counting the conjugates of a short
-word. When the dimension is large, we restrict the conjugating
-rotations to a collection of small subspaces and
-[apply the rotation estimate again](powergap/PowerGap/LocalPrior.lean)
-at a strictly smaller parameter. The
-[simultaneous count](powergap/PowerGap/LocalChunkAll.lean)
-charges all these restrictions to one set of products.
+The current proof counts the conjugates of a short word by
+restricting the conjugating rotations to smaller subspaces.
+The [inductive bound](powergap/PowerGap/LocalPrior.lean) charges
+each restriction in proportion to the dimension of its subspace.
+The [simultaneous count](powergap/PowerGap/LocalChunkAll.lean)
+controls the total cost using one set of products.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

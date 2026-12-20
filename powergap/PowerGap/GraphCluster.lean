@@ -30,7 +30,7 @@ variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
 set_option maxHeartbeats 650000 in
-theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 35310) (big : 600001 ≤ t) (rank : t^194996 ≤ finrank ℝ E)
+theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 36310) (big : 600001 ≤ t) (rank : t^191996 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L)
@@ -40,7 +40,7 @@ theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 35310) (big : 600001 ≤ t)
   obtain ⟨X,x,u,sub,n,c,dir,ph,h⟩ := anchored_phase fit big rank p ne hi one mem bad
   let A := fun Y => X⁻¹*Y
   have cheap := (row_afford big rank (blade_dim (E := E))).trans
-    (invPower_mono big (by omega : ℓ+4 ≤ 36000))
+    (invPower_mono big (by omega : ℓ+4 ≤ 37100))
   have small := invPower_gain big (by omega : (ℓ+3) < (ℓ+4)) (by norm_num : (8:ℝ) ≤ 600001)
   have margin : invPower t (ℓ+4)+2*(rowLoss (finrank ℝ E):ℝ)⁻¹*finrank ℝ (Blade E) ≤
       ‖frame (rotMean a)‖^2/4 := by

@@ -38,23 +38,23 @@ theorem opening_poly (big : 600001 ≤ t) {k : ℕ} (h : k ≤ 600001^2) :
   simpa only [orbitLength,mul_zero,zero_add,mul_one] using orbit_poly big 0 0 k h
 
 theorem span_room (big : 600001 ≤ t) (q : ℕ) :
-    t^45000001*openingSpan t q ≤ orbitLength t q (t^122810) := by
+    t^45000001*openingSpan t q ≤ orbitLength t q (t^117810) := by
   have p : 0 < t := by omega
-  have poly := opening_poly big (by decide : 45105364 ≤ (600001:ℕ)^2)
-  have room : t^20200+1+(5*t^106502+t^20200)+(1+t^122761) ≤ 5*t^122810+t^20200 := by
-    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 122761)
-    have b := Nat.pow_le_pow_right p (by decide : 106502 ≤ 122761)
-    have c : 8*t^122761 ≤ t^122810 :=
+  have poly := opening_poly big (by decide : 45108364 ≤ (600001:ℕ)^2)
+  have room : t^20200+1+(5*t^109502+t^20200)+(1+t^117761) ≤ 5*t^117810+t^20200 := by
+    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 117761)
+    have b := Nat.pow_le_pow_right p (by decide : 109502 ≤ 117761)
+    have c : 8*t^117761 ≤ t^117810 :=
       (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
-      ((pow_succ' t 122761).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
-    have r : 1 ≤ t^122761 := Nat.one_le_pow _ _ p
+      ((pow_succ' t 117761).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
+    have r : 1 ≤ t^117761 := Nat.one_le_pow _ _ p
     omega
   rw [openingSpan,orbitLength,orbitLength,openingPowers,arcLength]
   calc
-    _ = ((t^45105364*2)*2^(5*t^106502+t^20200)*(2*2^(t^122761)))*(q+1) := by
-        rw [show 45105364 = 45000001+105363 by decide,pow_add t]
+    _ = ((t^45108364*2)*2^(5*t^109502+t^20200)*(2*2^(t^117761)))*(q+1) := by
+        rw [show 45108364 = 45000001+108363 by decide,pow_add t]
         ac_rfl
-    _ ≤ ((2^(t^20200)*2)*2^(5*t^106502+t^20200)*(2*2^(t^122761)))*(q+1) :=
+    _ ≤ ((2^(t^20200)*2)*2^(5*t^109502+t^20200)*(2*2^(t^117761)))*(q+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
           (Nat.mul_le_mul_right _ poly)))
     _ ≤ _ := by

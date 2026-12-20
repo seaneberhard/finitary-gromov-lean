@@ -34,25 +34,25 @@ theorem one_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fin
     (spread : TwiceSpread L (power t (spreadDegree t (finrank ℝ E)))
       (power t (halfDegree t (finrank ℝ E))) (t^(splitSize t (finrank ℝ E))))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 123360) (tower t 123240)⁻¹ Q)
+      (blockTrack t i h*tower t 118360) (tower t 118240)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 123359) :
+    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 118359) :
     ∃ H W, H ∈ L ∧ ‖H‖ ≤ 1 ∧ InPlace b c s U H ε ∧ ‖W‖ ≤ 2/3 ∧
       InPlace b c s U W (tower t 5*ε/4) ∧
-      ‖firstOp Qᗮ.starProjection (T-H-W)‖ ≤ (tower t 123240)⁻¹ := by
+      ‖firstOp Qᗮ.starProjection (T-H-W)‖ ≤ (tower t 118240)⁻¹ := by
   let Z := Lᗮ.starProjection T
   have zn : ‖Z‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans norm
   have zf : InPlace b c s U Z ε := (stable.orth b c).project b c fix
   have sm := mul_le_mul_of_nonneg_right (removal_factor big a.dim) p
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 123360 := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 123359 ≤ 123360))
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 118360 := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 118359 ≤ 118360))
       ((block_δ big i).le.trans (block_base big i h)))
     have w := tower_pos t 5
     nlinarith only [sm,cost,p,mul_nonneg w.le p]
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^194996).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^191996).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z
@@ -67,7 +67,7 @@ theorem one_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fin
     (L.norm_starProjection_apply_le T).trans norm,stable.project b c fix,wn,w,?_⟩
   have eq : T-L.starProjection T = Z := by unfold Z; rw [L.starProjection_orthogonal]; rfl
   rw [eq,show W = Z-firstOp P.starProjection Z from first_orth _ _,sub_sub_cancel]
-  have dp := inv_nonneg.mpr (tower_pos t 123240).le
+  have dp := inv_nonneg.mpr (tower_pos t 118240).le
   exact (first_capture captures rank.le (fun v hv => (pf v hv).trans ok) dp Z).trans
     (mul_le_of_le_one_right dp zn)
 

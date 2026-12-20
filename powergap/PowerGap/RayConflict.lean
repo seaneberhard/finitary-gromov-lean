@@ -33,9 +33,9 @@ variable {b₀ r₀ z w : ℕ}
 theorem Design.arc_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (o : ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c) (step : j ≤ n)
-    (lo : 400 < b₀) (top : b₀ ≤ 70582)
-    (sharp : 194999+3*gapIndex b₀ ≤ max 198029 (e+900))
-    (fit : (gapIndex b₀-3)+8 < 35310)
+    (lo : 400 < b₀) (top : b₀ ≤ 72582)
+    (sharp : 191999+3*gapIndex b₀ ≤ max 195029 (e+900))
+    (fit : (gapIndex b₀-3)+8 < 36310)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J)
     (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀))))*b.card)
     (hi : ∀ V ∈ b, invPower t b₀ ≤ tau (op V)) : False := by

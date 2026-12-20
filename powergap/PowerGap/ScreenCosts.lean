@@ -43,20 +43,20 @@ theorem arc_sparse (big : 600001 ≤ t) (high : 4 ≤ k) :
   rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),one_mul]
   exact e.trans (power_mono big (by omega))
 
-theorem screen_price (big : 600001 ≤ t) (q : Q ≤ t^105461) (np : 0 < N) :
+theorem screen_price (big : 600001 ≤ t) (q : Q ≤ t^108461) (np : 0 < N) :
     weight N * ((↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32))) ≤ tower t 3 := by
-  have g : (↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32)) ≤ power t 105480 := by
+  have g : (↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32)) ≤ power t 108480 := by
     unfold power
-    have h : t^12 * (width t * (128*Q*32)) ≤ t^105480 := by
+    have h : t^12 * (width t * (128*Q*32)) ≤ t^108480 := by
       refine (Nat.mul_le_mul_left _ (Nat.mul_le_mul (width_le big)
         (Nat.mul_le_mul (Nat.mul_le_mul (by omega : 128 ≤ t) q) (by omega : 32 ≤ t)))).trans ?_
-      rw [← pow_succ' t 105461,← pow_succ,← pow_add,← pow_add]
+      rw [← pow_succ' t 108461,← pow_succ,← pow_add,← pow_add]
     exact_mod_cast h
   exact (mul_le_mul (weight_le np) g (by positivity) (by norm_num)).trans
-    ((power_gain big (by decide : 105480 < 105481) (by norm_num)).trans
+    ((power_gain big (by decide : 108480 < 108481) (by norm_num)).trans
       (polynomial_le_tower big (by decide) 3 (by decide)))
 
-theorem screen_room (big : 600001 ≤ t) (q : Q ≤ t^105461) (np : 0 < N)
+theorem screen_room (big : 600001 ≤ t) (q : Q ≤ t^108461) (np : 0 < N)
     (long : 3 < l) (span : l < j) :
     weight N * ((↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*(32/(tower t j))))) ≤
       (tower t l)⁻¹ := by

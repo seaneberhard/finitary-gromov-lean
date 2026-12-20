@@ -24,13 +24,13 @@ variable {t e i l d q k a b c r j u h : ℕ} {x y z : ℝ}
 
 structure Parameters (t e i d a : ℕ) : Prop where
   big : 600001 ≤ t
-  lo : 285900 ≤ e
+  lo : 279000 ≤ e
   low : t^e ≤ d
   high : d ≤ t^(e+1)
   hi : d ≤ t^300001
   start : 20 ≤ i
-  stop : i ≤ 35290
-  span : a+61201 ≤ e
+  stop : i ≤ 36290
+  span : a+58701 ≤ e
 
 theorem step (big : 600001 ≤ t) (le : k < j) (num : i ≤ 600001) :
     i*t^k ≤ t^j := by

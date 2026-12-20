@@ -32,19 +32,19 @@ variable {L : Finset (Rot E)}
 set_option maxHeartbeats 900000 in
 theorem PlaneBounds.total
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^300001) 5) (wordEps (t^120000)))
+      (invPower (t^300001) 5) (wordEps (t^117300)))
     (pay : SummandBudget t e i (finrank ℝ E) r l q ε σ ω ξ χ g w)
     (big : 2^k ≤ t) (size : 2^64 ≤ k) (large : 600003 ≤ Q₀)
     (low : Q₀ ≤ T₀) (high : T₀ ≤ t)
     (le : t^e*Q₀^300001 ≤ T₀^300001) (ind : ShorterPacking Q₀ T₀)
-    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^(2^(t^120000)) ⊆ D)
+    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^(2^(t^117300)) ⊆ D)
     (has : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
     (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t (i-3) J L)
-    (y : W ∈ D) (light : Disc.Light (t^122400) W)
+    (y : W ∈ D) (light : Disc.Light (t^117400) W)
     (a : Apart a₀ 1) (sub : ∀ U ∈ a₀, ∀ Y ∈ a₀, U⁻¹*Y ∈ T)
     (msh : Mesh J (a₀.image (turn W)) b₀)
     (turns : ∀ U ∈ a₀, ∀ V ∈ a₀, (turn W U)⁻¹*turn W V ∈ C) :
-    a₀.card ≤ 2^(t^(416000-i))*(2^((l+3)*2)*b₀.card) := by
+    a₀.card ≤ 2^(t^(e+117400-i))*(2^((l+3)*2)*b₀.card) := by
   classical
   have dp : 0 < finrank ℝ E := finrank_pos
   have h := pay.many

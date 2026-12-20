@@ -22,9 +22,9 @@ variable {t e i l d q k a b c r j u h : ℕ} {x y z : ℝ}
 
 theorem Parameters.cut (s : Parameters t e i d a) :
     (d:ℝ)*invPower t 300005 ≤ 1/4 ∧
-    cutError d (invPower t 300005) (tower t 122640)⁻¹ ≤ (tower t 122600)⁻¹ ∧
-    (tower t 122640)⁻¹*(invPower t 300005)⁻¹*(invPower t 300005)⁻¹ ≤
-      (tower t 122600)⁻¹ := by
+    cutError d (invPower t 300005) (tower t 117640)⁻¹ ≤ (tower t 117600)⁻¹ ∧
+    (tower t 117640)⁻¹*(invPower t 300005)⁻¹*(invPower t 300005)⁻¹ ≤
+      (tower t 117600)⁻¹ := by
   have b := s.big
   have h : (d:ℝ) ≤ power t 300001 := Nat.cast_le.mpr s.hi
   refine ⟨?_,?_,?_⟩
@@ -39,7 +39,7 @@ theorem Parameters.cut (s : Parameters t e i d a) :
       (inv_nonneg.mpr (tower_pos _ _).le)).trans
         (pay b (by decide) (by norm_num) (by decide) (by decide))
   rw [invPower,inv_inv,mul_assoc,power_mul,mul_comm]
-  exact tower_fraction b (by decide : 3 < 122640) (by decide)
+  exact tower_fraction b (by decide : 3 < 117640) (by decide)
     (polynomial_le_tower b (by decide) _ (by decide))
 
 theorem Parameters.fraction (s : Parameters t e i d a) :
@@ -56,23 +56,23 @@ theorem Parameters.large (s : Parameters t e i d a) (le : x ≤ 1/2) (nn : 0 ≤
   linarith only [z,s.fraction.2]
 
 theorem Parameters.basic (s : Parameters t e i d a) :
-    8*(((t^a+t^a:ℕ)):ℝ)+2*(d:ℝ)*(3*(tower t 122670)⁻¹)^2 ≤ (d:ℝ)*1^2 ∧
-    8*((160*t^a:ℕ):ℝ)+2*(d:ℝ)*((tower t 122560)⁻¹+(tower t 122560)⁻¹+
+    8*(((t^a+t^a:ℕ)):ℝ)+2*(d:ℝ)*(3*(tower t 117670)⁻¹)^2 ≤ (d:ℝ)*1^2 ∧
+    8*((160*t^a:ℕ):ℝ)+2*(d:ℝ)*((tower t 117560)⁻¹+(tower t 117560)⁻¹+
       (invPower (t^300001) 5+invPower (t^300001) 5))^2 ≤ (d:ℝ) := by
   have b := s.big
-  have u := (tower_pos t 122670).le
-  have v := (tower_pos t 122560).le
+  have u := (tower_pos t 117670).le
+  have v := (tower_pos t 117560).le
   have z := invPower_pos b 1500005
   constructor
   · rw [Nat.cast_add,one_pow,mul_one]
-    have y := s.large (by linarith only [unit b (by decide : 2 ≤ 122670)] :
-      3*(tower t 122670)⁻¹ ≤ 1/2) (by positivity)
+    have y := s.large (by linarith only [unit b (by decide : 2 ≤ 117670)] :
+      3*(tower t 117670)⁻¹ ≤ 1/2) (by positivity)
     unfold power at y
     linarith only [y,Nat.cast_nonneg (α := ℝ) (t^a)]
   rw [gap_eq,Nat.cast_mul,Nat.cast_ofNat]
   have h := invPower_tiny b (by decide : 1 ≤ 1500005)
   rw [← mul_assoc,show (8:ℝ)*160 = 1280 by norm_num]
-  exact s.large (by linarith only [h,unit b (by decide : 2 ≤ 122560)]) (by positivity)
+  exact s.large (by linarith only [h,unit b (by decide : 2 ≤ 117560)]) (by positivity)
 
 end Summand
 

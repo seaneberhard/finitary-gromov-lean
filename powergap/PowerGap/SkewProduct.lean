@@ -62,7 +62,7 @@ theorem skew_rule (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     ∃ g : Rot E → ℝ, (∀ U, |g U| ≤ (k+1:ℝ)*(k+2)*16*(dR E)⁻¹ *
         |tau (B*crossGen (b i) (b j)*altWord X (spun Z U) k)|) ∧
       |law.mean (fun U => g U + loopSum (units4 J K) B X (spun Z U) k *
-        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 123170)⁻¹ := by
+        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 118170)⁻¹ := by
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)
   have r := cross_thin (b.orthonormal.1 i) (b.orthonormal.1 j)
   have h := p.tangent s (cross_skew _ _) c

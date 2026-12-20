@@ -8861,6 +8861,8 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Summand.diff
 #check BGT.Gap.Power.Rotations.Sketch.Summand.orbit
 #print axioms BGT.Gap.Power.Rotations.Sketch.Summand.orbit
+#check BGT.Gap.Power.Rotations.dense_linear
+#print axioms BGT.Gap.Power.Rotations.dense_linear
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -8885,5 +8887,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 3698 then throwError "Only {checked} theorems were audited"
+  if checked < 3699 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

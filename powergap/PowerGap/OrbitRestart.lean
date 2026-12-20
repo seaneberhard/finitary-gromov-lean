@@ -28,9 +28,9 @@ variable [DecidableEq (Rot E)]
 variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 35310) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 36310) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^194809)
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^191809)
     (hi : invPower t (ℓ+3) ≤ meanScore a) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p

@@ -33,7 +33,7 @@ theorem large_factor {p : ℕ} (hp : 256^2 ≤ p) :
 set_option exponentiation.threshold 1500000
 
 theorem large_product {q t : ℕ} (big : 600001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^210924) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
+    (bound : q ≤ t^216924) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
     (h : ∀ p ∈ s, 256^2 ≤ p) : ∏ p ∈ s, rootFactor p ≤ (t:ℝ)^84 := by
   apply le_of_pow_le_pow_left₀ (by decide : (2700:ℕ) ≠ 0) (by positivity)
   rw [← prod_pow,← pow_mul]
@@ -44,10 +44,10 @@ theorem large_product {q t : ℕ} (big : 600001 ≤ t) (qp : 0 < q)
     (Finset.prod_dvd_prod_of_subset _ _ _ sub).trans (Nat.prod_primeFactors_dvd q)
   rw [← Nat.cast_prod]
   exact_mod_cast (Nat.le_of_dvd qp d).trans (bound.trans
-    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 210924 ≤ 84*2700)))
+    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 216924 ≤ 84*2700)))
 
 theorem root_price {q t : ℕ} (big : 600001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^210924) :
+    (bound : q ≤ t^216924) :
     ∑ a ∈ q.divisors, (√(a:ℝ))⁻¹ ≤ (t:ℝ)^192 := by
   let s := q.primeFactors
   have a := below_256 (s := s.filter (· < 256^2))

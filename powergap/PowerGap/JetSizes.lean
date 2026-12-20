@@ -21,10 +21,10 @@ set_option exponentiation.threshold 1500000
 variable {t i j h q k e : ℕ} {r x y d : ℝ}
 
 def digitRank (t e : ℕ) : ℕ := t^(2*e-10)
-def digitBase (t e : ℕ) : ℕ := 2^(t^((495000-2*e)+21))
+def digitBase (t e : ℕ) : ℕ := 2^(t^((492000-2*e)+21))
 
-theorem digit_overflow (big : 600001 ≤ t) (u : 194995 ≤ e) (v : e ≤ 300001) :
-    2^(t^495004) < digitBase t e ^ digitRank t e := by
+theorem digit_overflow (big : 600001 ≤ t) (u : 191995 ≤ e) (v : e ≤ 300001) :
+    2^(t^492004) < digitBase t e ^ digitRank t e := by
   rw [digitBase,digitRank,← pow_mul,← pow_add]
   exact Nat.pow_lt_pow_right (by decide)
     (Nat.pow_lt_pow_right (by omega : 1 < t) (by omega))
@@ -36,10 +36,10 @@ theorem radix_product (big : 600001 ≤ t) {a b c : ℕ} (p : a < c) (q : b < c)
   exact pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (power_add (by omega) p q)
 
 theorem digit_count (big : 600001 ≤ t) (v : e ≤ 300001) :
-    (↑(digitRank t e * digitBase t e):ℝ) ≤ tower t ((495000-2*e)+22) := by
+    (↑(digitRank t e * digitBase t e):ℝ) ≤ tower t ((492000-2*e)+22) := by
   rw [digitRank,digitBase,Nat.cast_mul,Nat.cast_pow (2:ℕ),Nat.cast_ofNat]
   exact (mul_le_mul_of_nonneg_right (polynomial_le_tower big (by omega) 3 (by decide))
-    (by positivity)).trans (radix_product big (by omega) (by omega : ((495000-2*e)+21) < ((495000-2*e)+22)))
+    (by positivity)).trans (radix_product big (by omega) (by omega : ((492000-2*e)+21) < ((492000-2*e)+22)))
 
 theorem digit_dimensions (big : 600001 ≤ t) {d k : ℕ}
     (scale : BlockScale t d e) (rk : k ≤ t^(splitSize t d)) :
@@ -60,7 +60,7 @@ theorem digit_dimensions (big : 600001 ≤ t) {d k : ℕ}
   exact Nat.pow_le_pow_right tp (by omega)
 
 theorem digit_precision (big : 600001 ≤ t) (p : 0 ≤ d) (dim : d ≤ power t 300001) :
-    d^8 * (tower t 123210)⁻¹ ≤ ((tower t 5)⁻¹)^2 := by
+    d^8 * (tower t 118210)⁻¹ ≤ ((tower t 5)⁻¹)^2 := by
   have v : d ≤ tower t 4 := dim.trans (polynomial_le_tower big (by decide) 4 (by decide))
   rw [← div_eq_mul_inv,inv_pow,← one_div,div_le_div_iff₀ (tower_pos _ _)
     (pow_pos (tower_pos _ _) _),one_mul]

@@ -47,19 +47,19 @@ theorem chunk_loop (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (len : m*wordRate t^z*p ≤ q) (slack : (p:ℝ)*((2:ℝ)^k)⁻¹ ≤ ρ)
     (small : ((2:ℝ)^k)⁻¹ ≤ 1/2000)
     {boundDim : ℕ} (allow : boundDim ≤ v^D)
-    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(u^R)) (u^(R+4)))
+    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(boundDim*u^R)) (u^(D+R+4)))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (prec : δ ≤ ((p:ℝ)^100)⁻¹)
-    (pr : 0 < R) (start : 2*D < R+z) (first : 2*R+1 ≤ v) (vg : 16 ≤ v)
+    (pr : 0 < R) (start : D < R+z) (first : 2*R+1 ≤ v) (vg : 16 ≤ v)
     (wage : 4*cardRate t^z ≤ v) (rich : 4*cardRate t^z*(t^16*n) ≤ B)
     (a : ℕ) (limit : a ≤ z) :
     ∃ T ⊆ C^(m*wordRate t^a), UDSeparated T (invPower n 5) ∧
-      (∀ i ∈ c, Shadow P i T (1/2000) (2^shadowBits v R (z-a))) ∧
+      (∀ i ∈ c, Shadow P i T (1/2000) (2^shadowBits boundDim v R (z-a))) ∧
       2^B ≤ T.card^(cardRate t^a) := by
   induction a with
   | zero =>
     rw [pow_zero,mul_one,Nat.sub_zero,pow_zero]
-    exact ⟨S,inside,sep,fun _ h => chunk_volume ((dims _ h).trans allow) (shadow_start vg start),
+    exact ⟨S,inside,sep,fun _ h => chunk_volume (dims _ h) (shadow_start vg start allow),
       by simpa using many⟩
   | succ a ih =>
     obtain ⟨A,d,e,f,g⟩ := ih (by omega)
@@ -86,10 +86,10 @@ theorem chunk_loop (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     have wc : 4*cardRate t^a ≤ 4*cardRate t^z :=
       Nat.mul_le_mul_left _ (Nat.pow_le_pow_right cp (by omega))
     refine ⟨T,w,y,fun i h => ?_,next_payment (by omega : 2 ≤ t) g s
-      (mark_charge (by omega) (wc.trans wage) (shadow_margin vg u₀) h)
+      (mark_charge (by omega) (wc.trans wage) (shadow_margin vg u₀ allow) h)
       ((Nat.mul_le_mul wc (Nat.mul_le_mul_left _ dim)).trans rich)⟩
     obtain ⟨V,hv,b⟩ := a₁ i h
-    exact ⟨V,hv.trans (Nat.pow_le_pow_right (by decide) (shadow_done u₀)),b⟩
+    exact ⟨V,hv.trans (Nat.pow_le_pow_right (by decide) (shadow_done boundDim u₀)),b⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations

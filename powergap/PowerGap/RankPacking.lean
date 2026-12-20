@@ -39,19 +39,19 @@ def CoveredProducts (p n H c : ℕ) : Prop :=
     W.card < H
 
 
-theorem rank_packing {c m : ℕ} (pp : 0 < p) (fit : m ≤ n)
+theorem rank_packing {c m H : ℕ} (hp : 0 < H) (inc : m*h ≤ n*H) (pp : 0 < p) (fit : m ≤ n)
     (base : 1 < u) (slope : RankSteps g) (minimum : ∀ e, l ≤ u^(g e))
     (weight : 2*n*w ≤ l*h)
     (slots : j*r ≤ n) (fine : ∀ i, a.ρ i ≤ 1/2000) (room : Roomy a)
-    (floor : ∀ d ≤ m, h ≤ 16*d^2 →
+    (floor : ∀ d ≤ m, H ≤ 16*d^2 →
       ∃ z, z + blockDepth u g d ≤ j ∧ ∀ i, z ≤ i → i < j → 2 ≤ (p:ℝ)*a.δ i)
     (expand : RankExpansion a l u j g q c m) :
-    CoveredProducts p m (2^h) c := by
+    CoveredProducts p m (2^H) c := by
   classical
   intro F _ _ _ _ A B dim size sep cover
   by_contra! many
   let W := fun x : A => (x:F ≃ₗᵢ[ℝ] F)
-  have many' (b : ℕ) : 2^h ≤ price univ W (a.ρ b) := by
+  have many' (b : ℕ) : 2^H ≤ price univ W (a.ρ b) := by
     apply many.trans
     rw [← Fintype.card_coe A,← card_univ]
     apply card_le_cost
@@ -61,7 +61,8 @@ theorem rank_packing {c m : ℕ} (pp : 0 < p) (fit : m ≤ n)
     ((many' 0).trans (price_upper _ _ (a.large 0 (by simpa using a.np))))
   obtain ⟨z,start,le⟩ := floor _ dim count
   obtain ⟨i,E,e₁,e₂,e₃,s,U,L,R,bi,_,pos,space,hi,tracks,high,rank,mass,stop⟩ :=
-    rank_selection (tighter a room) base slope minimum weight slots (dim.trans fit) start (many' z)
+    rank_selection (tighter a room) base slope minimum weight slots (dim.trans fit) start
+      ((one_lt_pow₀ (by decide : (1:ℕ) < 2) hp.ne').trans_le (many' z)) (dense_linear dim inc (many' z))
   have inj := LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective
   obtain ⟨k,_,t,sub,big,apart⟩ := expand i s U pos space (inj.trans dim) hi rank high mass stop
   have large : 1 < t.card := (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))).trans_lt big

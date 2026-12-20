@@ -24,9 +24,9 @@ set_option exponentiation.threshold 1500000
 variable {i h q j k n : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E}
 
-theorem arc_restart {ℓ : ℕ} (fit : ℓ+8 < 35310) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+theorem arc_restart {ℓ : ℕ} (fit : ℓ+8 < 36310) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : ArcOrbit (relatives S R) t q j P b c) (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^194809)
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^191809)
     (hi : invPower t (ℓ+3) ≤ meanScore a) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p

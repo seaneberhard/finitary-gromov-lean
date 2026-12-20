@@ -35,24 +35,24 @@ set_option exponentiation.threshold 1500000
 
 variable {U : Rot E} {m L : ℕ}
 
-theorem prefix_cost {d : ℕ} (big : 600001 ≤ t) (rank : t^194996 ≤ d) :
+theorem prefix_cost {d : ℕ} (big : 600001 ≤ t) (rank : t^191996 ≤ d) :
     4000*power t (Disc.prefixDegree (powerLength t d)+40)*power t (splitSize t d) ≤ (d:ℝ) := by
   rw [mul_assoc,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 194996).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 191996).trans_le rank
   obtain ⟨r₁,r₂⟩ := rank_lines h
   exact (power_gain big (by unfold Disc.prefixDegree powerLength; omega :
       Disc.prefixDegree (powerLength t d)+40+(splitSize t d) < Nat.log t d)
     (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
 
 omit [FiniteDimensional ℝ E] in
-theorem screen_budget (big : 600001 ≤ t) (rk : t^194996 ≤ finrank ℝ E)
+theorem screen_budget (big : 600001 ≤ t) (rk : t^191996 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))) :
     let f := 4*dR Q*(dR E)⁻¹
     0 ≤ f ∧ (↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f ≤ 1 ∧
       (power t 2)⁻¹ + 96*((↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f) ≤ (power t 1)⁻¹ := by
   intro f
-  have b : power t 194996 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have b : power t 191996 ≤ dR E := by unfold power dR; exact_mod_cast rk
   have c : dR Q ≤ power t (splitSize t (finrank ℝ E)) := by unfold power dR; exact_mod_cast q
   have dp := (power_pos big _).trans_le b
   have rp := dR_nonneg Q

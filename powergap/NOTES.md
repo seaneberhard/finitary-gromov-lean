@@ -111,7 +111,7 @@ The proof uses the integer parameter in
 [ExactPacking](PowerGap/ExactPacking.lean) directly. For $T_*=(600001+2^{2^{360}})^{300001}$ and $t\ge T_*$ put
 
 $$
-n=t^{300000},\qquad m=t^{195000},\qquad h=t^{495000}.
+n=t^{300000},\qquad m=t^{192000},\qquad h=t^{492000}.
 $$
 
 Let $W$ be a finite set of orthogonal matrices in dimension at most $n$,
@@ -123,7 +123,7 @@ $1/1000$. The conclusion of `packing_exact` is $|W|<2^h$.
 See [RotationPacking](PowerGap/Rotations.lean).
 
 [DimensionTransfer](PowerGap/DimensionTransfer.lean) converts this to the
-common exponent $1+300000/195000$. The
+common exponent $1+300000/192000$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
 inequalities and the explicit coefficient.
 
@@ -149,18 +149,19 @@ group action.
 
 ## Comparing product lengths
 
-For $Q=600001+2^{2^{360}}$ and $T\ge Q$ set $P=2^{T^{194998}}$.
+For $Q=600001+2^{2^{360}}$ and $T\ge Q$ set $P=2^{T^{191998}}$.
 In [LocalPrior](PowerGap/LocalPrior.lean) the induction step has
 the following form. Assume the same estimate at **every** parameter
-$v$ with $Q\le v<T$. Take $u\ge T$ and a dimension bound $m$
+$v$ with $Q\le v<T$. Take $u\ge T$ and a dimension bound $m\ge 1$
 satisfying $mQ^{300001}\le T^{300001}$. If a $1/2000$-separated
 alphabet has all symmetric products through length $P$ covered
-at operator radius $P^{-100}$ by at most $2^{u^{495004}}$ balls,
-then its cardinality is less than $2^{u^{495000}}$. There is
+at operator radius $P^{-100}$ by at most $2^{u^{492004}}$ balls,
+then its cardinality is less than $2^{m u^{191999}}$. There is
 no separation assumption on these centers.
 
-For $t\ge T_*$ take $T=t$ and $m=t^{300000}$. Set $r=247500$,
-$j=52501$. Given the separated centers in the outer theorem,
+For $t\ge T_*$ take $T=t$ and $m=t^{300000}$. Set $r=246000$,
+$j=54001$. Since $m u^{191999}\le u^{492000}$, the same conclusion
+holds with the larger exponent $u^{2r}$. Given the separated centers in the outer theorem,
 apply the induction result at successive cardinality scales
 $u_i$ with $t^{r+i}\le u_i^r\le 2t^{r+i}$, starting at $u_0=t$.
 If the alphabet has at least $2^{u_i^{2r}}$ letters, its words
@@ -168,7 +169,7 @@ of length at most $P$ must occupy more than $2^{u_i^{2r+4}}$
 centers, since the outer radius is smaller. Choose one actual
 word near each occupied center. The new letters are separated
 by more than $1/2000$ and their number suffices for scale $i+1$.
-At the end $r+j>300000$ and $P^j\le2^{t^{195000}}$, a
+At the end $r+j>300000$ and $P^j\le2^{t^{192000}}$, a
 contradiction. See [PackingScale](PowerGap/PackingScale.lean)
 and [FixedScales](PowerGap/FixedScales.lean).
 
@@ -178,36 +179,41 @@ a further split varies with $e=\lfloor\log_u d\rfloor$.
 [RankLength](PowerGap/RankLength.lean) and
 [RankUpgrade](PowerGap/RankUpgrade.lean) account for all the
 remaining precision changes using the actual starting dimension.
-The two outer exponents $300000,195000$ become $300001,194999$
+The two outer exponents $300000,192000$ become $300001,191999$
 inside the induction. Their sum stays fixed.
 
 ## Counting with the current trace bound
 
 In a nonterminal trace interval the logarithmic cost of passing
 from a mesh of conjugators to a mesh of conjugates is bounded by
-$d u^{194499-3i}$ bits. Here $d$ is the selected dimension and
+$d u^{191499-3i}$ bits. Here $d$ is the selected dimension and
 $i$ is determined by the trace threshold in [GapBudget](PowerGap/GapBudget.lean).
 [GapWindow](PowerGap/GapWindow.lean) proves this in two ranges.
 
-* For $e<285900$, averaging powers of conjugation gives a subspace
-  of dimension at most $d u^{194299-i}$ for a projected rank test.
-* For $e\ge285900$, the same estimate on the traces locates many
+* For $e<279000$, averaging powers of conjugation gives a subspace
+  of dimension at most $d u^{191299-i}$ for a projected rank test.
+* For $e\ge279000$, the same estimate on the traces locates many
   small spectral summands. A conjugacy cell gives actual rotations
   on a common large space preserving the selected summands. The
   induction on $T$ can now be used at a smaller dimension.
 
 Here is why the second argument works. The summands have dimensions
-from $u^{e-122250}$ to $2u^{e-122250}$. Use the least integer $v$
-with $2u^{e-122250} Q^{300001}\le v^{300001}$. We have $Q\le v<T$
+from $u^{e-117250}$ to $2u^{e-117250}$. Use the least integer $v$
+with $2u^{e-117250} Q^{300001}\le v^{300001}$. We have $Q\le v<T$
 since $u^e\le d\le m$. [LocalRootCompare](PowerGap/LocalRootCompare.lean)
 gives
 
 $$
-v^{194998}\le u^{116000},\qquad v^{495000}\le u^{293400}.
+v^{191998}\le u^{117100},\qquad v^{191999}\le u^{117100}.
 $$
 
 The first bound controls product length and the second controls
-the price of one summand. To apply these bounds simultaneously,
+the price per dimension on a summand. With $m'=2u^{e-117250}$,
+the cost at the final scale is at most $2m'v^{191999}$ bits per
+summand. There are at most $u^{117500-i}$ summands, so even after
+multiplying by $u$ the cost is below $u^{e+117400-i}$. The dependence on
+$e$ matches that of the available budget $d u^{191499-3i}$.
+To apply the induction bounds simultaneously,
 [LocalTransfer](PowerGap/LocalTransfer.lean) uses a list of short
 commutator tests to refine a coarse cluster on a chosen summand.
 [LocalMarkAppend](PowerGap/LocalMarkAppend.lean) and

@@ -27,29 +27,29 @@ set_option exponentiation.threshold 1200000
 variable {t i b : ℕ}
 variable {u v Q T e x y : ℕ}
 
-theorem root_compare (up : 0 < u) (top : v^300001 ≤ u^177752)
-    (line : 177752*x ≤ 300001*y) : v^x ≤ u^y := by
+theorem root_compare (up : 0 < u) (top : v^300001 ≤ u^182752)
+    (line : 182752*x ≤ 300001*y) : v^x ≤ u^y := by
   by_contra! e
   have z := Nat.pow_lt_pow_left e (by decide : (300001:ℕ) ≠ 0)
   rw [← pow_mul,← pow_mul,mul_comm x,mul_comm y,pow_mul v] at z
   exact z.not_ge ((Nat.pow_le_pow_left top x).trans
     ((pow_mul _ _ _).symm.trans_le (Nat.pow_le_pow_right up line)))
 
-theorem root_prices (up : 0 < u) (top : v^300001 ≤ u^177752) :
-    v^495000 ≤ u^293400 ∧ v^194998 ≤ u^116000 :=
+theorem root_prices (up : 0 < u) (top : v^300001 ≤ u^182752) :
+    v^191999 ≤ u^117100 ∧ v^191998 ≤ u^117100 :=
   ⟨root_compare up top (by decide),root_compare up top (by decide)⟩
 
-theorem root_final (high : 600001 ≤ u) (top : v^495000 ≤ u^293400)
-    (num : m ≤ u^(122500-i)) (cap : i ≤ 36000) :
-    (2*v^495000*m + u^300004)*u < u^(416000-i) := by
+theorem root_final (high : 600001 ≤ u) (top : v^191999 ≤ u^117100)
+    (num : m ≤ u^(117500-i)) (cap : i ≤ 37000) (large : 279000 ≤ e) :
+    (2*u^(e-117250)*(2*v^191999)*m + u^300004)*u < u^(e+117400-i) := by
   have up : 1 < u := by omega
-  have x := Nat.mul_le_mul top num
-  rw [← pow_add,show 293400+(122500-i) = 415900-i by omega] at x
-  have y := Nat.pow_le_pow_right up.le (by omega : 300004 ≤ 415900-i)
-  have h : 2*v^495000*m + u^300004 ≤ u^(415901-i) := by
-    have a := Nat.mul_le_mul_right (u^(415900-i)) (by omega : 3 ≤ u)
-    rw [← pow_succ',show 415900-i+1 = 415901-i by omega] at a
-    rw [mul_assoc]
+  have x := Nat.mul_le_mul_left (u^(e-117250)) (Nat.mul_le_mul top num)
+  rw [← pow_add,← pow_add,show e-117250+(117100+(117500-i)) = e+117350-i by omega] at x
+  have y := Nat.pow_le_pow_right up.le (by omega : 300004 ≤ e+117350-i)
+  have h : 2*u^(e-117250)*(2*v^191999)*m + u^300004 ≤ u^(e+117351-i) := by
+    have a := Nat.mul_le_mul_right (u^(e+117350-i)) (by omega : 5 ≤ u)
+    rw [← pow_succ',show e+117350-i+1 = e+117351-i by omega] at a
+    rw [show 2*u^(e-117250)*(2*v^191999)*m = 4*(u^(e-117250)*(v^191999*m)) by ring]
     omega
   refine (Nat.mul_le_mul_right u h).trans_lt ?_
   rw [← pow_succ]

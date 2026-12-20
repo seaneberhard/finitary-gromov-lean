@@ -48,13 +48,13 @@ theorem fixed_fit (big : 600001 ≤ t) :
   linarith only [d,w]
 
 theorem fixed_rank_bound {d : ℕ} (big : 600001 ≤ t) (scale : BlockScale t d e) :
-    t^40*(8*t^(2*e+2-powerLength t d)) ≤ d*t^192999 := by
+    t^40*(8*t^(2*e+2-powerLength t d)) ≤ d*t^189999 := by
   have g := projected_band big scale.hi scale.lower
   rw [Nat.mul_left_comm,← pow_add]
   exact (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
     ((pow_succ' _ _).symm.le.trans (le_trans (Nat.pow_le_pow_right (by omega) (by omega :
-      40+(2*e+2-powerLength t (d))+1 ≤ e+192999))
-      ((pow_add t e 192999).le.trans (Nat.mul_le_mul_right _ scale.lower))))
+      40+(2*e+2-powerLength t (d))+1 ≤ e+189999))
+      ((pow_add t e 189999).le.trans (Nat.mul_le_mul_right _ scale.lower))))
 
 omit [DecidableEq (Rot E)] in
 theorem orbit_bound {r δ : ℝ} {l L : ℕ} [Nontrivial E]
@@ -76,7 +76,7 @@ omit [DecidableEq (Rot E)] in
 theorem SparseAd.fixed_cell [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t e W H)
     (scale : BlockScale t (finrank ℝ E) e)
     (h : Apart a (fixedR t)) (U : Rot E) (v : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ fixedS t) :
-    a.card ≤ 2^(finrank ℝ E*t^192999) := by
+    a.card ≤ 2^(finrank ℝ E*t^189999) := by
   exact (orbit_bound w.2.2 (pow_pos (by omega : 0 < t) _) (show 0 < fixedR t from dyadic_pos _ _) (fixed_fit big)
     (inter_room big (t^32) (finrank ℝ E)) h U v).trans
     (Nat.pow_le_pow_right (by decide) ((Nat.mul_le_mul_left _ w.2.1).trans (fixed_rank_bound big scale)))
@@ -84,7 +84,7 @@ theorem SparseAd.fixed_cell [Nontrivial E] (big : 600001 ≤ t) (w : SparseAd t 
 theorem SparseAd.fixed_orbit [Nontrivial E] (big : 600001 ≤ t)
     (scale : BlockScale t (finrank ℝ E) e) (apart : Apart a (fixedR t)) (main : SparseAd t e W H)
     (net : Net (a.image (turn W)) (fixedS t) b) :
-    a.card ≤ 2^(finrank ℝ E*t^192999)*b.card := by
+    a.card ≤ 2^(finrank ℝ E*t^189999)*b.card := by
   classical
   obtain ⟨f,hf⟩ := net.assign
   refine card_le_mul_card_image_of_maps_to (f := fun V => f (turn W V))

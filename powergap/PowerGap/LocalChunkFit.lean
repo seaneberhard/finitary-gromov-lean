@@ -38,17 +38,17 @@ set_option exponentiation.threshold 4000000
 theorem all_small_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 600001 ≤ t) (lo : t^1200000 ≤ u) (hi : u ≤ 2^t)
     (dim : finrank ℝ E ≤ u^300001)
-    (gap : CentralGap C (2^(u^120000)) (invPower (u^300001) 5) (wordEps (u^120000)))
-    (pay : FineCells (C^(2^(u^120000))) (wordEps (101*u^116000)) (invPower (u^300001) 5) (2^B))
+    (gap : CentralGap C (2^(u^117300)) (invPower (u^300001) 5) (wordEps (u^117300)))
+    (pay : FineCells (C^(2^(u^117300))) (wordEps (101*u^117100)) (invPower (u^300001) 5) (2^B))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^300001) 5)) (many : 2^B ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
     {boundDim : ℕ} (allow : boundDim ≤ v^300001)
-    (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(x^495000)) (x^(495000+4)))
+    (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^191999)) (x^(300001+191999+4)))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (blocks : c.card ≤ u^300001)
-    (base : u ≤ v^2) (pp : 0 < p) (cost : p ≤ 2^(u^116000)) (rich : u*u^300001 ≤ B) :
-    ∃ T ⊆ C^(2^(u^120000)), UDSeparated T (invPower (u^300001) 5) ∧
-      (∀ i ∈ c, Shadow P i T (1/2000) (2^(2*v^495000))) ∧ 2^B ≤ T.card^u := by
+    (base : u ≤ v^2) (pp : 0 < p) (cost : p ≤ 2^(u^117100)) (rich : u*u^300001 ≤ B) :
+    ∃ T ⊆ C^(2^(u^117300)), UDSeparated T (invPower (u^300001) 5) ∧
+      (∀ i ∈ c, Shadow P i T (1/2000) (2^(boundDim*(2*v^191999)))) ∧ 2^B ≤ T.card^u := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo
   have vg : 990001 ≤ v := by
@@ -65,7 +65,7 @@ theorem all_small_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
   have en := local_endpoint v₀ base (lt_of_lt_of_le (by positivity) rich)
   obtain ⟨sl,sm,pr⟩ := wordEps_fit g pp cost
   have w := (Nat.mul_le_mul_right (u^300001) r).trans rich
-  rw [mul_assoc (4*cardRate t^105003)] at w
+  rw [mul_assoc (4*cardRate t^108003)] at w
   obtain ⟨T,e₁,e₂,e₃,e₄⟩ := all_chunks act sub one sym big a b dim (wordEps_mono j) h
     gap pay inside sep many norm (wordEps_pos _).le (wordEps_pos _).le (wordEps_dbl g bx)
     (by positivity) x en y q sl sm allow ind dims pr (by decide) (by decide) (by omega) v₀ z w

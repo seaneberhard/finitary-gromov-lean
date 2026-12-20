@@ -35,26 +35,26 @@ variable [DecidableEq (Rot P)] [Nontrivial P] {Q₀ T₀ e i : ℕ}
 set_option maxHeartbeats 600000 in
 theorem PlaneBounds.no_cluster
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^300001) 5) (wordEps (t^120000)))
-    (f : Spectrum.Selection (angleValues N) g (t^(e-122250)) c)
+      (invPower (t^300001) 5) (wordEps (t^117300)))
+    (f : Spectrum.Selection (angleValues N) g (t^(e-117250)) c)
     (sub : ∀ X ∈ B₀, X ∈ subspaceGroup (axesIn N c))
-    (lift : ∀ X ∈ (addInverses B₀)^(2^(t^120000)),
+    (lift : ∀ X ∈ (addInverses B₀)^(2^(t^117300)),
       ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ)
     (big : 2^k ≤ t) (size : 2^64 ≤ k) (large : 600003 ≤ Q₀)
-    (low : Q₀ ≤ T₀) (high : T₀ ≤ t) (e₀ : 285900 ≤ e) (i₀ : i ≤ 36000)
+    (low : Q₀ ≤ T₀) (high : T₀ ≤ t) (e₀ : 279000 ≤ e) (i₀ : i ≤ 37000)
     (le : t^e*Q₀^300001 ≤ T₀^300001) (dim : finrank ℝ E ≤ t^300001)
-    (precision : wordEps (t^120000) ≤ wordEps (101*t^116000))
-    (price : (l+3)*2 ≤ t^(416000-i))
+    (precision : wordEps (t^117300) ≤ wordEps (101*t^117100))
+    (price : (l+3)*2 ≤ t^(e+117400-i))
     (sep : UDSeparated B₀ (invPower (t^300001) 5))
     (ind : ShorterPacking Q₀ T₀)
-    (blocks : c.card ≤ t^(122500-i))
-    (fit : 2*σ+1/1000 ≤ 1/2) (ok : wordEps (t^120000) ≤ invPower (t^300001) 5)
-    (test : 4*(dR E*invPower t (ℓ+3)) ≤ (c.card:ℝ)*(t^(e-122250):ℕ))
+    (blocks : c.card ≤ t^(117500-i))
+    (fit : 2*σ+1/1000 ≤ 1/2) (ok : wordEps (t^117300) ≤ invPower (t^300001) 5)
+    (test : 4*(dR E*invPower t (ℓ+3)) ≤ (c.card:ℝ)*(t^(e-117250):ℕ))
     (cheap : 20*finrank ℝ E+(l+3)*2 ≤ t^300004)
-    (room : ℓ+8 < 35310) (rank : t^194996 ≤ finrank ℝ E)
+    (room : ℓ+8 < 36310) (rank : t^191996 ≤ finrank ℝ E)
     (one : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
     (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t ℓ J L) :
-    B₀.card < 2^(t^(416000-i)) := by
+    B₀.card < 2^(t^(e+117400-i)) := by
   by_contra! many
   obtain ⟨A,a,y,v,z,n⟩ := p.induct (actions_inside (axesIn N c)) sub lift big size large low
     high e₀ i₀ le dim precision price sep many (c := univ)

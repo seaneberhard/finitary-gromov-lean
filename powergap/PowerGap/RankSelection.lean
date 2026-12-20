@@ -21,12 +21,26 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {W : I → (F ≃ₗᵢ[ℝ] F)} {s₀ s : Finset I} {U : I → (E ≃ₗᵢ[ℝ] E)}
   (a : Schedule n h r w)
 
+theorem dense_linear {m H d z : ℕ} (dim : d ≤ m) (inc : m*h ≤ n*H)
+    (count : 2^H ≤ z) : Dense n h l d z := by
+  refine le_trans ?_ (Nat.pow_le_pow_left count _)
+  rw [← pow_mul]
+  apply Nat.pow_le_pow_right (by decide)
+  unfold allowance
+  calc
+    _ ≤ (n*m+n*m)*h := Nat.mul_le_mul_right _ (Nat.add_le_add
+      (Nat.mul_le_mul_left _ dim) (Nat.mul_le_mul_left _ ((Nat.sub_le _ _).trans dim)))
+    _ = 2*n*(m*h) := by ring
+    _ ≤ 2*n*(n*H) := Nat.mul_le_mul_left _ inc
+    _ = H*(2*n^2) := by ring
+
 theorem rank_selection [FiniteDimensional ℝ F] {z : ℕ}
     (base : 1 < u) (slope : RankSteps g) (minimum : ∀ e, l ≤ u^(g e))
     (weight : 2*n*w ≤ l*h)
     (slots : j*r ≤ n) (dim : finrank ℝ F ≤ n)
     (first : z + blockDepth u g (finrank ℝ F) ≤ j)
-    (many : 2^h ≤ price s₀ W (a.ρ z)) :
+    (many : 1 < price s₀ W (a.ρ z))
+    (seed : Dense n h l (finrank ℝ F) (price s₀ W (a.ρ z))) :
   ∃ (i : ℕ) (E : Type) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E)
     (_ : FiniteDimensional ℝ E) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E))
     (L R : E →ₗᵢ[ℝ] F), z ≤ i ∧ s ⊆ s₀ ∧ 0 < finrank ℝ E ∧ finrank ℝ E ≤ n ∧ i < j ∧
@@ -35,19 +49,16 @@ theorem rank_selection [FiniteDimensional ℝ F] {z : ℕ}
   classical
   have rp := a.rp
   have np := a.np
-  have hp := a.hp
   have z0 : z*r < n := (Nat.mul_lt_mul_of_pos_right
     (by have := depth_positive base g (finrank ℝ F); omega : z < j) rp).trans_le slots
   have start : RankReached a l u j g W s₀ z := by
     have pos : 0 < finrank ℝ F := by
-      have bound := many.trans (price_upper s₀ W (a.large z z0))
-      have le := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp bound
+      have bound := many.trans_le (price_upper s₀ W (a.large z z0))
       by_contra! d
-      rw [show finrank ℝ F = 0 by omega] at le
-      simp at le
-      omega
+      rw [show finrank ℝ F = 0 by omega] at bound
+      simp at bound
     refine ⟨F,inferInstance,inferInstance,inferInstance,s₀,W,LinearIsometry.id,LinearIsometry.id,Subset.rfl,pos,
-      dim,first,?_,dense_start dim many⟩
+      dim,first,?_,seed⟩
     intro x _ v
     change ‖W x v - W x v‖ ≤ _
     rw [sub_self,norm_zero]

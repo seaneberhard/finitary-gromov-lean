@@ -22,14 +22,14 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
 variable [DecidableEq (Rot F)]
 
 theorem rank_stop (dim : finrank ℝ F ≤ t^300001) (idx : i < stageCount t)
-    (bits : t^495000 ≤ 32*t^300001*finrank ℝ F)
-    (dens : Dense (t^300001) (t^495000) (t^192949)
+    (bits : t^492000 ≤ 32*t^300001*finrank ℝ F)
+    (dens : Dense (t^300001) (t^492000) (t^189949)
       (finrank ℝ F) (price s A ((outer big).ρ i)))
-    (stop : ¬ RankSplit (outer big) (t^192949) t blockRank i s A) (ctrl : Pressure big i s A 2) :
+    (stop : ¬ RankSplit (outer big) (t^189949) t blockRank i s A) (ctrl : Pressure big i s A 2) :
     SecondBlock big i (blockRank (Nat.log t (finrank ℝ F))) ((outer big).ρ i) s A := by
   have p : 0 < t := by omega
-  have hi : i*t^228491 < t^300001 := by
-    refine (Nat.mul_lt_mul_of_pos_right idx (by positivity : 0 < t^228491)).trans_eq ?_
+  have hi : i*t^226491 < t^300001 := by
+    refine (Nat.mul_lt_mul_of_pos_right idx (by positivity : 0 < t^226491)).trans_eq ?_
     unfold stageCount
     rw [← pow_add]
   have width := outer_width big hi

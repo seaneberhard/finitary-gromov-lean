@@ -48,13 +48,13 @@ theorem all_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (products : wordRate t^z*p*c.card ≤ w) (reach : 2*wordRate t^z ≤ w)
     (slack : (p:ℝ)*((2:ℝ)^k)⁻¹ ≤ ρ) (small : ((2:ℝ)^k)⁻¹ ≤ 1/2000)
     {boundDim : ℕ} (allow : boundDim ≤ v^D)
-    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(u^R)) (u^(R+4)))
+    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(boundDim*u^R)) (u^(D+R+4)))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (prec : δ ≤ ((p:ℝ)^100)⁻¹)
-    (pr : 0 < R) (start : 2*D < R+z) (first : 2*R+1 ≤ v) (vg : 16 ≤ v)
+    (pr : 0 < R) (start : D < R+z) (first : 2*R+1 ≤ v) (vg : 16 ≤ v)
     (wage : 4*cardRate t^z ≤ v) (rich : 4*cardRate t^z*(t^16*n) ≤ B) :
     ∃ T ⊆ C^l, UDSeparated T (invPower n 5) ∧
-      (∀ i ∈ c, Shadow P i T (1/2000) (2^(2*v^R))) ∧
+      (∀ i ∈ c, Shadow P i T (1/2000) (2^(boundDim*(2*v^R)))) ∧
       2^B ≤ T.card^(cardRate t^z) := by
   obtain ⟨m,A,b,ml,g,a,e,y,h⟩ := chunk_window one big lo hi dim vg wp endpt len pay
     inside sep many

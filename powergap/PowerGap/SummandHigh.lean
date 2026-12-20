@@ -37,17 +37,16 @@ set_option maxHeartbeats 1000000 in
 theorem Parameters.count (s : Parameters t e i (finrank ℝ E) b)
     (base : Rotations.splitAt e+20 ≤ b)
     (span : Rotations.splitAt e+2*i+220 ≤ e)
-    (sharp : 194999+3*i ≤ max 198029 (e+900))
     (big : 2^k ≤ t) (size : 2^64 ≤ k) (large : 600003 ≤ Q₀)
     (low : Q₀ ≤ T₀) (high : T₀ ≤ t)
     (le : t^e*Q₀^300001 ≤ T₀^300001) (ind : ShorterPacking Q₀ T₀)
     (one : 1 ∈ A₀) (sym : A₀⁻¹ = A₀) (left : ∀ j, ∀ V ∈ (A₀^2)^j, Commute J (op V))
     (sc : ScalarList J K) (z : GapAt t e i ((A₀^2)^horizon t) J)
-    (y : W ∈ A₀) (light : Disc.Light (t^122400) W)
+    (y : W ∈ A₀) (light : Disc.Light (t^117400) W)
     (mesh : Mesh J A₀ a₀) (msh : Mesh J (a₀.image (turn W)) b₀) :
-    a₀.card ≤ 2^(finrank ℝ E*t^(194499-(i+i+i)))*b₀.card := by
+    a₀.card ≤ 2^(finrank ℝ E*t^(191499-(i+i+i)))*b₀.card := by
   let T := A₀^2
-  let F := T^(2^(t^120000))
+  let F := T^(2^(t^117300))
   have u : 1 ∈ T := one_mem_pow one
   have v : T⁻¹ = T := by unfold T; rw [← inv_pow,sym]
   have f : T ⊆ F := inclusion u (pow_pos (by decide) _)
@@ -67,7 +66,7 @@ theorem Parameters.count (s : Parameters t e i (finrank ℝ E) b)
     (fun _ m _ n => diff sym (mesh.subset m) (mesh.subset n)) msh
     (fun _ m _ n => orbit w x (h y) (h (mesh.subset m)) (h (mesh.subset n)) (six s.big))
   rw [← mul_assoc,← pow_add] at total
-  exact total.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (s.charge sharp)))
+  exact total.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) s.charge))
 
 end Summand
 

@@ -28,22 +28,22 @@ theorem startParam_large : 600001 ≤ startParam :=
   divisorBase_start.trans (Nat.le_self_pow (by decide : 300001 ≠ 0) _)
 
 theorem packing_exact (t : ℕ) (ht : startParam ≤ t) :
-    RotationPacking (2^(t^195000)) (t^300000) (2^(t^(300000+195000))) :=
+    RotationPacking (2^(t^192000)) (t^300000) (2^(t^(300000+192000))) :=
   recursive_pack.rotation divisorBase_three ht
 
 /-- The recursive estimate admits arbitrary centers and a larger cardinality scale. -/
 theorem covered_products_exact {t u : ℕ} (ht : startParam ≤ t) (tu : t ≤ u) :
-    CoveredProducts (2^(t^194998)) (t^300000) (2^(u^495000)) (u^495004) :=
-  fun {_} _ _ _ _ W B => recursive_pack.wide ht tu W B
+    CoveredProducts (2^(t^191998)) (t^300000) (2^(u^492000)) (u^492004) :=
+  fun {_} _ _ _ _ W B => recursive_pack.wide (lt_of_lt_of_le (by decide) divisorBase_three) ht tu W B
 
 /-- The rational endpoint. -/
-def endpoint : ℝ := 1 + (300000:ℝ)/195000
+def endpoint : ℝ := 1 + (300000:ℝ)/192000
 
 theorem endpoint_gt : 2 < endpoint := by norm_num [endpoint]
 
-theorem endpoint_eq : endpoint = 2 + 7/13 := by norm_num [endpoint]
+theorem endpoint_eq : endpoint = 2 + 9/16 := by norm_num [endpoint]
 
-theorem endpoint_improves : 2 + 797/1603 < endpoint := by norm_num [endpoint]
+theorem endpoint_improves : 2 + 7/13 < endpoint := by norm_num [endpoint]
 
 theorem level_start_exists : ∃ x : ℕ, x = startParam^300000 := ⟨_,rfl⟩
 
@@ -76,7 +76,7 @@ theorem commonCoefficient_small : commonCoefficient < 1/2 :=
 universe u
 
 theorem endpoint_certificate : Certificate.{u} endpoint commonCoefficient := by
-  have h := Fractional.levels (E := 195000) (D := 300000) (H := 195000)
+  have h := Fractional.levels (E := 192000) (D := 300000) (H := 192000)
     (T := startParam) (N := initialDim) (by decide) (by decide) (by decide) (by decide)
     startParam_large (level_start_eq.symm.le.trans (Nat.le_add_left levelStart 2000000000)) initialDim_large packing_exact
   exact h.certificate initialLevel_large (by positivity) (by norm_num)

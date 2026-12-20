@@ -29,7 +29,7 @@ set_option exponentiation.threshold 4000000
 variable {v u d B L R A : ℕ}
 
 theorem local_word_price (big : 600001 ≤ t) (high : t^12 ≤ A) :
-    wordRate t^105003 ≤ 2^A := by
+    wordRate t^108003 ≤ 2^A := by
   unfold wordRate
   rw [← pow_succ',← pow_mul]
   apply Nat.pow_le_pow_right (by decide)
@@ -38,7 +38,7 @@ theorem local_word_price (big : 600001 ≤ t) (high : t^12 ≤ A) :
     have p := Nat.one_le_pow 8 t (by omega)
     rw [← pow_succ,show 8+1 = (9:ℕ) by rfl] at b
     omega
-  refine (Nat.mul_le_mul a (by omega : 105003 ≤ t)).trans ?_
+  refine (Nat.mul_le_mul a (by omega : 108003 ≤ t)).trans ?_
   rw [← pow_succ]
   exact (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 9+1 ≤ 12)).trans high
 
@@ -54,8 +54,8 @@ theorem local_word_count (big : 600001 ≤ t) (high : t^12 ≤ A)
 
 theorem local_windows (big : 600001 ≤ t) (high : t^12 ≤ A)
     (small : n ≤ (2^t)^1200000) (d : m ≤ n) (cost : p ≤ 2^A) (cap : 12000000*A ≤ L) :
-    (2^(3*A))^4000000 ≤ 2^L ∧ wordRate t^105003*p*m ≤ 2^(3*A) ∧
-      2*wordRate t^105003 ≤ 2^(3*A) := by
+    (2^(3*A))^4000000 ≤ 2^L ∧ wordRate t^108003*p*m ≤ 2^(3*A) ∧
+      2*wordRate t^108003 ≤ 2^(3*A) := by
   have a := local_word_price big high
   have g := local_word_count big high small
   constructor

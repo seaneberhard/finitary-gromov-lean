@@ -32,21 +32,21 @@ set_option exponentiation.threshold 4000000
 
 theorem PlaneBounds.induct
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^300001) 5) (wordEps (t^120000)))
+      (invPower (t^300001) 5) (wordEps (t^117300)))
     (act : Actions H₀ R) (sub : ∀ X ∈ C₀, X ∈ H₀)
-    (lift : ∀ X ∈ (addInverses C₀)^(2^(t^120000)),
+    (lift : ∀ X ∈ (addInverses C₀)^(2^(t^117300)),
       ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ)
     (big : 2^k ≤ t) (size : 2^64 ≤ k) (large : 600003 ≤ Q₀)
-    (low : Q₀ ≤ T₀) (hi : T₀ ≤ t) (e₀ : 285900 ≤ e) (i₀ : i ≤ 36000)
+    (low : Q₀ ≤ T₀) (hi : T₀ ≤ t) (e₀ : 279000 ≤ e) (i₀ : i ≤ 37000)
     (le : t^e*Q₀^300001 ≤ T₀^300001) (dim : finrank ℝ E ≤ t^300001)
-    (precision : wordEps (t^120000) ≤ wordEps (101*t^116000))
-    (price : (l+3)*2 ≤ t^(416000-i))
+    (precision : wordEps (t^117300) ≤ wordEps (101*t^117100))
+    (price : (l+3)*2 ≤ t^(e+117400-i))
     (sep : UDSeparated C₀ (invPower (t^300001) 5))
-    (many : 2^(t^(416000-i)) ≤ C₀.card)
+    (many : 2^(t^(e+117400-i)) ≤ C₀.card)
     (norm : ∀ j ∈ c, ∀ U ∈ H₀, ∀ V ∈ H₀, ud (R j U) (R j V) ≤ ud U V)
     (ind : ShorterPacking Q₀ T₀)
-    (dims : ∀ j ∈ c, finrank ℝ (F' j) ≤ 2*t^(e-122250))
-    (blocks : c.card ≤ t^(122500-i)) :
+    (dims : ∀ j ∈ c, finrank ℝ (F' j) ≤ 2*t^(e-117250))
+    (blocks : c.card ≤ t^(117500-i)) :
     ∃ A : Finset (Rot P), (∀ X ∈ A, X ∈ H₀) ∧
       (∀ X ∈ A, ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ) ∧
       UDSeparated A (invPower (t^300001) 5) ∧

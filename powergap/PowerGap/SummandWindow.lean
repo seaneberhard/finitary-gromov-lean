@@ -33,13 +33,12 @@ theorem Ready.high_gap (p : Ready big i h s₀ R J K)
     (prior : PackingPrior t (finrank ℝ E))
     (s : Summand.Parameters t e l (finrank ℝ E) (Rotations.splitAt e+25))
     (span : Rotations.splitAt e+2*l+220 ≤ e)
-    (sharp : 194999+3*l ≤ max 198029 (e+900))
     (jw : j ≤ n) (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (y : W ∈ (relatives s₀ R)^orbitLength t q j)
-    (light : Disc.Light (t^122400) W)
+    (light : Disc.Light (t^117400) W)
     (mesh : Mesh J ((relatives s₀ R)^orbitLength t q j) a₀)
     (msh : Mesh J (a₀.image (turn W)) b₀) :
-    a₀.card ≤ 2^(finrank ℝ E*t^(194499-(l+l+l)))*b₀.card := by
+    a₀.card ≤ 2^(finrank ℝ E*t^(191499-(l+l+l)))*b₀.card := by
   let := Ready.nontrivial p
   obtain ⟨Q₀,T₀,base,le,t₀,dim,ind⟩ := prior
   let A := (relatives s₀ R)^orbitLength t q j
@@ -58,7 +57,7 @@ theorem Ready.high_gap (p : Ready big i h s₀ R J K)
     have z : 1 ≤ openingPowers t := by have := openingPowers_two big;omega
     exact (Summand.horizon_le big).trans ((Nat.le_mul_of_pos_left _ (by decide : 0 < 2)).trans
       (Nat.le_mul_of_pos_left _ z))
-  exact s.count (by omega) span sharp (divisorBase_log.trans p.scale) primeCutoff_large
+  exact s.count (by omega) span (divisorBase_log.trans p.scale) primeCutoff_large
     (divisorBase_three.trans base) le t₀ ((Nat.mul_le_mul_right _ s.low).trans dim) ind
     u v left p.units (none.subset w) y light mesh msh
 

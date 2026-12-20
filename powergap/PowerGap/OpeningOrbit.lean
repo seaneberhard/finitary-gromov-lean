@@ -31,7 +31,7 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_mesh_fit (lo : 202396 ≤ e) :
+theorem opening_mesh_fit (lo : 201296 ≤ e) :
     (Rotations.splitAt e+25)+(openIndex e+2)+(openIndex e+2) < e := by
   unfold Rotations.splitAt openIndex openDim
   split <;> omega
@@ -39,7 +39,7 @@ theorem opening_mesh_fit (lo : 202396 ≤ e) :
 theorem Design.arc_opening (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ v, openIndex e+2 ≤ v ∧ v ≤ 48815 ∧ 2*v+202400 ≤ e+34 ∧ ∃ j < t^99100, ∃ b c : Finset (Rot E),
+    ∃ v, openIndex e+2 ≤ v ∧ v ≤ 49365 ∧ 2*v+201300 ≤ e+34 ∧ ∃ j < t^100200, ∃ b c : Finset (Rot E),
       ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(openPrice e v)))*b.card ∧
       invPower t v ≤ |tau (rotMean b)| := by
@@ -49,13 +49,13 @@ theorem Design.arc_opening (scale : BlockScale t (finrank ℝ E) e)
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
   have idx := openIndex_range e
   have top := start.hi
-  have room : 0+t^99100 ≤ t^131174 := by
-    simpa using Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 99100 ≤ 131174)
+  have room : 0+t^100200 ≤ t^132600 := by
+    simpa using Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 100200 ≤ 132600)
   obtain ⟨j,_,step,a,c,g,f,hi⟩ := d.arc_window p scale
-    (by unfold openPrice; omega : 502405 ≤ e+(openPrice e v)+99100)
+    (by unfold openPrice; omega : 501305 ≤ e+(openPrice e v)+100200)
     (by unfold openPrice; omega) 0 room (by simpa [gapSpan,openingSpan] using none :
-      NoStart t e ((relatives s₀ R)^gapSpan t q (0+t^99100)) J)
-  have l : j < t^99100 := by simpa using step
+      NoStart t e ((relatives s₀ R)^gapSpan t q (0+t^100200)) J)
+  have l : j < t^100200 := by simpa using step
   obtain ⟨b,n⟩ := mesh_exists p.units (a.image (turn W))
   have z : W ∈ (relatives s₀ R)^orbitLength t q j :=
     pow_subset_pow_right (Ready.has_one p) (length_mono t q (Nat.zero_le j)) w
@@ -67,7 +67,7 @@ theorem Design.arc_opening (scale : BlockScale t (finrank ℝ E) e)
     · intro B F safe thin moved
       have u : finrank ℝ E ≤ t^(openDim e) := by
         unfold openDim
-        rcases le_total 300000 (max 204550 (e+1)) with h|h
+        rcases le_total 300000 (max 203450 (e+1)) with h|h
         · rw [min_eq_left h]; exact arc.max
         rw [min_eq_right h]
         exact arc.upto.trans (Nat.pow_le_pow_right (by omega) (le_max_right _ _))

@@ -35,7 +35,7 @@ variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E]
 
-theorem sample_floor {n : ℕ} (big : 600001 ≤ t) (rk : t^202397 ≤ n) :
+theorem sample_floor {n : ℕ} (big : 600001 ≤ t) (rk : t^201297 ≤ n) :
     power t (2*powerLength t n+40) ≤ (n:ℝ) := by
   have nh := Nat.le_log_of_pow_le (by omega : 1 < t) rk
   have ne : n ≠ 0 := ((pow_pos (by omega : 0 < t) _).trans_le rk).ne'
@@ -44,8 +44,8 @@ theorem sample_floor {n : ℕ} (big : 600001 ≤ t) (rk : t^202397 ≤ n) :
   omega
 
 theorem shielded_joint (big : 600001 ≤ t) {τ : ℕ}
-    (cut : τ ≤ 67010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^202397 ≤ finrank ℝ E)
+    (cut : τ ≤ 68010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^201297 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     {P : E →L[ℝ] E} (p : Shield Q (units4 J K) P ε)
@@ -64,7 +64,7 @@ theorem shielded_joint (big : 600001 ≤ t) {τ : ℕ}
   have low := rank_discount (s := 2*n+20) (j := 0) (r := 0) big ord (power_pos big _).le le_rfl (by omega)
   have l : 10*t^0+17 ≤ momentOrder t (finrank ℝ E) := by
     rw [pow_zero]
-    exact le_trans (by omega : 10*1+17 ≤ t) ((Nat.le_self_pow (by decide : 340 ≠ 0) _).trans (moment_order_base big _))
+    exact le_trans (by omega : 10*1+17 ≤ t) ((Nat.le_self_pow (by decide : 65 ≠ 0) _).trans (moment_order_base big _))
   have first := relaxed_errors (l := τ) big dim a rev s x z l d f (by omega)
   have all := joined_scaled (l := 2) big dim a rev s p x z (test_orders big (finrank ℝ E)) ord fit low (by unfold n; omega)
   obtain ⟨u,hu,k,m⟩ := one_atom_pair (fun _ => scaledErrors_nonneg big _ _)

@@ -29,12 +29,12 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_fee {v : ℕ} (top : v ≤ 48815) (e : ℕ) :
-    (openGain e v+42)*800 ≤ (openGain e v+165)*799 := by have := openIndex_range e; unfold openGain; omega
+theorem opening_fee {v : ℕ} (top : v ≤ 49365) (e : ℕ) :
+    (openGain e v+42)*800 ≤ (openGain e v+167)*799 := by have := openIndex_range e; unfold openGain; omega
 
-theorem opening_budget (big : 600001 ≤ t) {d v : ℕ} (base : t^202397 ≤ d)
-    (low : openIndex e+2 ≤ v) (top : v ≤ 48815) (small : n ≤ rounds t (openGain e v)) :
-    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^202200 := by
+theorem opening_budget (big : 600001 ≤ t) {d v : ℕ} (base : t^201297 ≤ d)
+    (low : openIndex e+2 ≤ v) (top : v ≤ 49365) (small : n ≤ rounds t (openGain e v)) :
+    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^201100 := by
   have dp := (pow_pos (by omega : 0 < t) _).trans_le base
   have := openIndex_range e
   exact charge_budget big dp (by unfold openPrice; omega)

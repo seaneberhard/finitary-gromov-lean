@@ -21,14 +21,14 @@ variable {t e d : ℕ}
 
 /-- An integer exponent locating the dimension to within a factor of t. -/
 structure BlockScale (t d e : ℕ) : Prop where
-  lo : 202396 ≤ e
+  lo : 201296 ≤ e
   hi : e ≤ 300000
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   log_eq : Nat.log t d = e
 
 theorem locate_block (big : 600001 ≤ t)
-    (small : t^202396 ≤ d) (large : d ≤ t^300000) :
+    (small : t^201296 ≤ d) (large : d ≤ t^300000) :
     ∃ e, BlockScale t d e := by
   have h : 1 < t := by omega
   have p : 0 < d := lt_of_lt_of_le (pow_pos (by omega : 0 < t) _) small
@@ -39,16 +39,16 @@ theorem locate_block (big : 600001 ≤ t)
 theorem BlockScale.split_eq (s : BlockScale t d e) : splitSize t d = Rotations.splitAt e := by
   rw [splitSize,s.log_eq]
 
-theorem BlockScale.remaining (s : BlockScale t d e) : splitSize t d + 3096 ≤ e := by
+theorem BlockScale.remaining (s : BlockScale t d e) : splitSize t d + 2046 ≤ e := by
   have h := s.lo
   rw [s.split_eq]
   unfold Rotations.splitAt
   split <;> omega
 
-theorem scale_sum (a : 202396 ≤ e) (b : e ≤ 300000) :
+theorem scale_sum (a : 201296 ≤ e) (b : e ≤ 300000) :
     (300041-e)+(2*e+2-70200)+1 = e+229844 := by omega
 
-theorem scale_power (big : 600001 ≤ t) (a : 202396 ≤ e) (b : e ≤ 300000) :
+theorem scale_power (big : 600001 ≤ t) (a : 201296 ≤ e) (b : e ≤ 300000) :
     t^(300041-e)*(8*t^(2*e+2-70200)) ≤ t^(e+229844) := by
   rw [Nat.mul_left_comm,← pow_add,← scale_sum a b,pow_succ']
   exact Nat.mul_le_mul_right _ (by omega)

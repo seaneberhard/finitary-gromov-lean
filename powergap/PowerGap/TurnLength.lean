@@ -22,34 +22,34 @@ theorem turn_positive (big : 600001 ≤ t) (i h : ℕ) : 0 < blockTrack t i h :=
   (block_δ big i).trans_le (block_base big i h)
 
 theorem turn_box (big : 600001 ≤ t) (i h : ℕ) :
-    2+blockTrack t i h ≤ tower t 202190*blockTrack t i h := by
+    2+blockTrack t i h ≤ tower t 201090*blockTrack t i h := by
   have p := turn_positive big i h
   have v := stage_total big
-  have e : (tower t 131574)^(stageCount t+2) ≤ tower t 202190 := by
+  have e : (tower t 133000)^(stageCount t+2) ≤ tower t 201090 := by
     rw [tower,tower,← pow_mul]
     exact pow_le_pow_right₀ (by norm_num) ((Nat.mul_le_mul_left _ v).trans
       ((pow_add _ _ _).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
-  have k : 3 ≤ tower t 202190*blockTrack t i h := by
+  have k : 3 ≤ tower t 201090*blockTrack t i h := by
     refine le_trans ?_ (mul_le_mul e (block_base big i h) (block_δ big i).le (tower_pos _ _).le)
-    change 3 ≤ (tower t 131574)^(stageCount t+2) * gap _ (tower t 131574) i
+    change 3 ≤ (tower t 133000)^(stageCount t+2) * gap _ (tower t 133000) i
     unfold gap
     rw [mul_div_cancel₀ _ (pow_ne_zero _ (tower_pos _ _).ne')]
     exact le_mul_of_one_le_right (by norm_num) (one_le_pow₀ (tower_one _ _))
-  have w := mul_le_mul_of_nonneg_right (tower_big big 202190 (by decide)) p.le
+  have w := mul_le_mul_of_nonneg_right (tower_big big 201090 (by decide)) p.le
   linarith only [k,w]
 
 theorem turn_fee (big : 600001 ≤ t) (dim : n ≤ t^300000) :
-    2*(↑(t^202190*n^2+0+1:ℕ):ℝ) * tower t 131514 ≤ tower t 131534 := by
-  let B := tower t 131514
+    2*(↑(t^201090*n^2+0+1:ℕ):ℝ) * tower t 132940 ≤ tower t 132960 := by
+  let B := tower t 132940
   have p : 1 ≤ B := tower_one _ _
   have g : 4 ≤ B := le_trans (by norm_num) (tower_big big _ (by decide))
-  have l : (↑(t^202190:ℕ):ℝ) ≤ B :=
-    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 202190 ≤ 300000)) _ (by decide)
+  have l : (↑(t^201090:ℕ):ℝ) ≤ B :=
+    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 201090 ≤ 300000)) _ (by decide)
   have n' : (n:ℝ) ≤ B := strong_dim big dim _ (by decide)
   rw [add_zero,Nat.cast_add,Nat.cast_one,Nat.cast_mul,Nat.cast_pow n]
   have k := (mul_le_mul l (pow_le_pow_left₀ (by positivity) n' 2)
     (by positivity) (zero_le_one.trans p)).trans_eq (pow_succ' _ 2).symm
-  change (↑(t^202190:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
+  change (↑(t^201090:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
   calc
     _ ≤ B^4*B := by
       apply mul_le_mul_of_nonneg_right _ (tower_pos _ _).le
@@ -69,21 +69,21 @@ theorem turn_integer (p : 0 < ε) (sm : ε ≤ 1) :
   exact ⟨k,by linarith⟩
 
 theorem turn_length (big : 600001 ≤ t) (dim : n ≤ t^300000) (i h : ℕ)
-    (step : (q:ℝ)*(blockTrack t i h*tower t 131534) ≤ 2) :
-    let L := t^202190*n^2+0+1
-    (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 131514)⁻¹ ∧ q*L ≤ 2^(t^202190) := by
+    (step : (q:ℝ)*(blockTrack t i h*tower t 132960) ≤ 2) :
+    let L := t^201090*n^2+0+1
+    (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 132940)⁻¹ ∧ q*L ≤ 2^(t^201090) := by
   intro L
   have p := turn_positive big i h
-  have width : (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 131514)⁻¹ := by
+  have width : (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 132940)⁻¹ := by
     rw [← one_div,le_div_iff₀ (tower_pos _ _)]
-    apply le_of_mul_le_mul_right _ (tower_pos t 131534)
+    apply le_of_mul_le_mul_right _ (tower_pos t 132960)
     calc
-      _ = (q*(blockTrack t i h*tower t 131534))*(L*tower t 131514) := by rw [Nat.cast_mul]; ring
-      _ ≤ 2*(L*tower t 131514) :=
+      _ = (q*(blockTrack t i h*tower t 132960))*(L*tower t 132940) := by rw [Nat.cast_mul]; ring
+      _ ≤ 2*(L*tower t 132940) :=
         mul_le_mul_of_nonneg_right step (mul_nonneg (by positivity) (tower_pos _ _).le)
       _ ≤ _ := by rw [← mul_assoc,one_mul]; exact turn_fee big dim
   refine ⟨width,?_⟩
-  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 202190 := by
+  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 201090 := by
     apply le_of_mul_le_mul_right _ p
     exact width.trans ((inv_le_one_of_one_le₀ (tower_one _ _)).trans
       ((by linarith : 1 ≤ 2+blockTrack t i h).trans (turn_box big i h)))

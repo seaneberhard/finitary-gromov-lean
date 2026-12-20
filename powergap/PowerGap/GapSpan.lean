@@ -67,7 +67,7 @@ theorem Ready.gap_orbit (p : Ready big i h s₀ R J K) (step : j ≤ n)
 theorem gap_wide_twelve (big : 600001 ≤ t) (q : ℕ) (step : j ≤ n) :
     12*orbitLength t q j ≤ gapSpan t q n := by
   have a : 6 ≤ openingPowers t :=
-    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 97961 ≠ 0) _)
+    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 99061 ≠ 0) _)
   have b := a.trans (Nat.le_mul_of_pos_right _
     (Nat.mul_pos (by decide : 0 < 2) (arcLength_pos t)))
   rw [show 12*orbitLength t q j = 2*orbitLength t q j*6 by ring]

@@ -40,7 +40,7 @@ theorem polynomial_le_tower (big : 600001 ≤ t) (l : k ≤ 10000000) (j : ℕ) 
   unfold tower
   exact_mod_cast b
 
-theorem pair_rank (big : 600001 ≤ t) (dim : t^202397 ≤ d) :
+theorem pair_rank (big : 600001 ≤ t) (dim : t^201297 ≤ d) :
     4*(8*t^(splitSize t d)) ≤ d := by
   rw [← mul_assoc]
   exact (Nat.mul_le_mul_right _ (by omega : 4*8 ≤ t)).trans
@@ -64,10 +64,10 @@ theorem pair_tail (big : 600001 ≤ t) (dim : d ≤ t^300000) :
   linarith only [hm,mul_le_mul_of_nonneg_right r (by positivity : 0 ≤ (↑(t^91450:ℕ):ℝ))]
 
 theorem pair_stability (big : 600001 ≤ t) (dim : d ≤ t^300000) (i h : ℕ) :
-    (↑(d*d:ℕ):ℝ)^2 * (((tower t 3)⁻¹)⁻¹*(blockTrack t i h*tower t 131484)) ≤
-      blockTrack t i h*tower t 131534 := by
+    (↑(d*d:ℕ):ℝ)^2 * (((tower t 3)⁻¹)⁻¹*(blockTrack t i h*tower t 132910)) ≤
+      blockTrack t i h*tower t 132960 := by
   have e := (block_δ big i).le.trans (block_base big i h)
-  let M := tower t 131484
+  let M := tower t 132910
   have m : 0 < M := tower_pos _ _
   have a : (↑(d*d:ℕ):ℝ) ≤ M := by
     have x := Nat.mul_le_mul dim dim
@@ -75,7 +75,7 @@ theorem pair_stability (big : 600001 ≤ t) (dim : d ≤ t^300000) (i h : ℕ) :
     exact le_trans (Nat.cast_le.mpr x) (polynomial_le_tower big (by decide) _ (by decide))
   have b : tower t 3 ≤ M := by
     simpa only [pow_one] using
-      (tower_raise big (by decide : 3 < 131484) (by omega : 1 ≤ t))
+      (tower_raise big (by decide : 3 < 132910) (by omega : 1 ≤ t))
   rw [inv_inv]
   calc
     _ ≤ M^2*(M*(blockTrack t i h*M)) :=

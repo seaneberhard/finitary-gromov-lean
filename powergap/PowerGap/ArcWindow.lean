@@ -31,8 +31,8 @@ variable [Finite I] [DecidableEq (Rot E)]
 
 theorem Design.arc_window (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : 502405 ≤ e+k+m)
-    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^131174)
+    (scale : BlockScale t (finrank ℝ E) e) (fee : 501305 ≤ e+k+m)
+    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^132600)
     (b : Early ((relatives S R)^gapSpan t q (z+t^m)) J (arcThreshold t e) θ) :
     ∃ j, z ≤ j ∧ j < z+t^m ∧ ∃ a c : Finset (Rot E),
       Mesh J ((relatives S R)^orbitLength t q j) a ∧
@@ -42,7 +42,7 @@ theorem Design.arc_window (p : Ready big i h S R J K)
   choose f hf using fun j => mesh_exists p.units ((relatives S R)^orbitLength t q j)
   have ne : 1 ≤ (f z).card := card_pos.mpr
     ((hf z).nonempty ⟨1,one_mem_pow (Ready.has_one p)⟩)
-  have h : t^502404 ≤ finrank ℝ E*t^(k-1)*t^m := by
+  have h : t^501304 ≤ finrank ℝ E*t^(k-1)*t^m := by
     refine le_trans ?_ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ scale.lower))
     rw [← pow_add,← pow_add]
     exact Nat.pow_le_pow_right (by omega) (by omega)

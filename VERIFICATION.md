@@ -3,7 +3,7 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{122}{253}.
+0<\alpha\le 2+\frac{329}{671}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -72,9 +72,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-99ad40ddf6cb572e5245f4619b903c8c48eade2d1d7e9ed274e05d2117d37383  -
-a2885e941afe64eec7acfd8a064085e7afe63220d1fa811cadf5bff31add8c82  paper/growth-gap.pdf
-bdaf53267a5c22de4e76d7e91354ed0245923f36b15418a2318d63df8793ed79  paper/growth-gap.tex
+a0bc439ac8eff95983d1a8a61dece3fd7710bce5984ceda9c5106657e6d410d2  -
+1b6c6c84a7bcb064703eaa87ffc25d6f7445f3add7999fde04582392e306191f  paper/growth-gap.pdf
+822c786c0fdb8aacf13e12ee2f77c8bbece38c890073a751c23f0c3e0ee2ef5e  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -83,7 +83,7 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-The [preceding milestone](https://github.com/seaneberhard/finitary-gromov-lean/commit/05b301f36cd4dc5f34f1394431866dc2a402cf94)
-proved the common bound through $2+39/86$. Its
-[verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/05b301f36cd4dc5f34f1394431866dc2a402cf94/VERIFICATION.md)
+The [preceding milestone](https://github.com/seaneberhard/finitary-gromov-lean/commit/7576eaaafe7ffbd6f7ed4765dcc99d341c122b77)
+proved the common bound through $2+122/253$. Its
+[verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/7576eaaafe7ffbd6f7ed4765dcc99d341c122b77/VERIFICATION.md)
 includes the proof input and manuscript hashes.

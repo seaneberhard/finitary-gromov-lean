@@ -29,7 +29,7 @@ set_option exponentiation.threshold 1200000
 
 theorem assembly_protected {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
-    (big : 600001 ≤ t) (dim : t^202397 ≤ finrank ℝ E)
+    (big : 600001 ≤ t) (dim : t^201297 ≤ finrank ℝ E)
     (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t 920)^2) :
     StableSpread (inserts b c J K) (power t 920) (t^(splitSize t (finrank ℝ E))) := by
   refine ⟨assembly_energy_spread b c jk pos small (power_pos big _) size,?_⟩
@@ -42,7 +42,7 @@ theorem assembly_protected {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank �
   have rp : (finrank ℝ P:ℝ) ≤ power t (splitSize t (finrank ℝ E)) := Nat.cast_le.mpr rank
   have room : 4000*power t 1840*power t (splitSize t (finrank ℝ E)) ≤ (finrank ℝ E:ℝ) := by
     rw [mul_assoc,power_mul]
-    exact (power_gain big (by omega : 1840+(splitSize t (finrank ℝ E)) < (splitSize t (finrank ℝ E))+3097) (by norm_num)).trans
+    exact (power_gain big (by omega : 1840+(splitSize t (finrank ℝ E)) < (splitSize t (finrank ℝ E))+2047) (by norm_num)).trans
       (Nat.cast_le.mpr (split_power big dim le_rfl))
   have cap : (finrank ℝ E:ℝ)*‖firstOp P.starProjection H‖^2 ≤
       (5*power t (splitSize t (finrank ℝ E)))*(2*‖H‖^2) :=

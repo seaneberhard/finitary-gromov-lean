@@ -49,11 +49,11 @@ variable {V : Rot E} {q : ℕ}
 
 theorem branch_estimate (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 131484) (tower t 131364)⁻¹ Q)
+      (blockTrack t i h*tower t 132910) (tower t 132790)⁻¹ Q)
     (v : Admissible Q J K V) (ord : Fintype.card I ≤ q) (size : q ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) (n : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε)
     (p : 0 ≤ ε) (r : ℕ)
-    (cost : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 131483) :
+    (cost : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 132909) :
     ‖firstOp Qᗮ.starProjection (T-rotateFirst b c V T)‖ ≤
       slotCost (Fintype.card (I × UnitIndex J K))*pathLoss t q r := by
   induction r generalizing T ε with

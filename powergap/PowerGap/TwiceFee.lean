@@ -20,21 +20,21 @@ variable {t d : ℕ}
 
 def halfDegree (t d : ℕ) := powerLength t d / 4 + 20
 
-theorem twice_price (big : 600001 ≤ t) (rank : t^202397 ≤ d) :
+theorem twice_price (big : 600001 ≤ t) (rank : t^201297 ≤ d) :
     4000*(power t (halfDegree t d))^2*power t (splitSize t d) ≤ (d:ℝ) := by
   rw [mul_assoc,sq,power_mul,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 202397).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 201297).trans_le rank
   refine (power_gain big ?_ (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
   unfold halfDegree powerLength splitSize Rotations.splitAt
   split <;> omega
 
-theorem twice_room (big : 600001 ≤ t) (rank : t^202397 ≤ d) :
+theorem twice_room (big : 600001 ≤ t) (rank : t^201297 ≤ d) :
     (power t (spreadDegree t d))^2 ≤ √(d:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [spread_degree_sq,sq,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 202397).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 201297).trans_le rank
   refine (power_mono big ?_).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
   unfold powerLength
   omega

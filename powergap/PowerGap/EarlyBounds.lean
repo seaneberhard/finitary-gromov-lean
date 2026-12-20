@@ -33,27 +33,27 @@ set_option exponentiation.threshold 1200000
 variable {t e d f i L : ℕ} {big : 600001 ≤ t}
 
 structure ArcScale (t e d : ℕ) : Prop where
-  lo : 202396 ≤ e
+  lo : 201296 ≤ e
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   max : d ≤ t^300000
 
-def openingLength (t : ℕ) := t^97960
-def openingPowers (t : ℕ) := t^97961
-def openingTrace (t : ℕ) := invPower t 48815
+def openingLength (t : ℕ) := t^99060
+def openingPowers (t : ℕ) := t^99061
+def openingTrace (t : ℕ) := invPower t 49365
 
-def openDim (e : ℕ) := min 300000 (max 204550 (e+1))
-def openIndex (e : ℕ) := max 1000 ((openDim e + 850 - 202400)/3)
-def openPrice (e v : ℕ) := openIndex e + 202000 - 2*v
+def openDim (e : ℕ) := min 300000 (max 203450 (e+1))
+def openIndex (e : ℕ) := max 1000 ((openDim e + 850 - 201300)/3)
+def openPrice (e v : ℕ) := openIndex e + 200900 - 2*v
 def openGain (e v : ℕ) := 2*v + 5 - openIndex e
 def openStart (e : ℕ) := 2*openIndex e+16
 
-theorem openIndex_range (e : ℕ) : 1000 ≤ openIndex e ∧ openIndex e ≤ 32816 := by
+theorem openIndex_range (e : ℕ) : 1000 ≤ openIndex e ∧ openIndex e ≤ 33183 := by
   unfold openIndex openDim
   omega
 
-theorem openStart_range (e : ℕ) : openStart e ≤ 65688 ∧
-    (202396 ≤ e → ((Rotations.splitAt e)+10)+openStart e ≤ e) := by
+theorem openStart_range (e : ℕ) : openStart e ≤ 66422 ∧
+    (201296 ≤ e → ((Rotations.splitAt e)+10)+openStart e ≤ e) := by
   unfold openStart openIndex openDim Rotations.splitAt
   split <;> omega
 
@@ -72,7 +72,7 @@ abbrev SafeFamily (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
 
 theorem two_openingLength (big : 600001 ≤ t) :
     2*openingLength t ≤ openingPowers t := by
-  rw [openingLength,openingPowers,pow_succ' t 97960]
+  rw [openingLength,openingPowers,pow_succ' t 99060]
   exact Nat.mul_le_mul_right _ (by omega)
 
 theorem openingLength_pos (big : 600001 ≤ t) : 0 < openingLength t :=

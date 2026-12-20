@@ -13,23 +13,23 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {t d r : ℕ}
 
-theorem fitted_scale (big : 2400001 ≤ t) (x : ℝ) :
-    (x * power t 1200000 * (power t 1200520)⁻¹) * power t 520 = x := by
+theorem fitted_scale (big : 600001 ≤ t) (x : ℝ) :
+    (x * power t 300001 * (power t 300521)⁻¹) * power t 520 = x := by
   rw [mul_assoc x,← div_eq_mul_inv, mul_assoc,div_mul_eq_mul_div,power_mul,
-    div_self (power_pos big 1200520).ne',mul_one]
+    div_self (power_pos big 300521).ne',mul_one]
 
-theorem combined_fitted_scale (big : 2400001 ≤ t) {x y : ℝ} {u : ℕ}
+theorem combined_fitted_scale (big : 600001 ≤ t) {x y : ℝ} {u : ℕ}
     (rank : power t (u+570) ≤ x) (fit : y*power t 520 ≤ x) :
     (2*power t (u+50) + 2*y)*power t 519 ≤ x := by
   have a := (power_gain big (by omega : (u+50)+519 < (u+570))
-    (by norm_num : (4:ℝ) ≤ 2400001)).trans rank
+    (by norm_num : (4:ℝ) ≤ 600001)).trans rank
   rw [← power_mul] at a
   have b := power_gain big (by decide : 519 < 520)
-    (by norm_num : (4:ℝ) ≤ 2400001)
+    (by norm_num : (4:ℝ) ≤ 600001)
   by_cases h : 0 ≤ y
   · linarith only [a,fit,mul_le_mul_of_nonneg_left b h]
   linarith only [a,mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge h) (power_pos big 519).le,
@@ -38,14 +38,14 @@ theorem combined_fitted_scale (big : 2400001 ≤ t) {x y : ℝ} {u : ℕ}
 open ContinuousLinearMap TensorProduct
 variable {X L E : Type} [Finite L] [Fintype X] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [DecidableEq (Rot E)] {s : Finset L} {U : L → Rot E}
-  {J K : E →L[ℝ] E} {i h : ℕ} {big : 2400001 ≤ t}
+  {J K : E →L[ℝ] E} {i h : ℕ} {big : 600001 ≤ t}
   {v : X → E} {Y : E ⊗[ℝ] E}
 
 theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 533450))
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 123360))
     (near : ‖Y-raw v‖^2 ≤
-      (power t 1200520)⁻¹ * samplingScale (power t 1200000) (finrank ℝ E)) :
+      (power t 300521)⁻¹ * samplingScale (power t 300001) (finrank ℝ E)) :
     ‖vec (defect Y)‖^2 * power t 519 ≤ (finrank ℝ E:ℝ) := by
   let d : ℝ := finrank ℝ E
   have dp : 0 ≤ d := Nat.cast_nonneg _
@@ -63,8 +63,8 @@ theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 
     (mul_le_mul_of_nonneg_left (defect_fit a norm flat fixed) (by norm_num : (0:ℝ) ≤ 2)) _))
     (power_pos big _).le).trans (combined_fitted_scale big h b)
 
-theorem fitted_rank (big : 2400001 ≤ t) {p q : ℕ}
-    (rank : t^801497 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^(splitSize t d)) :
+theorem fitted_rank (big : 600001 ≤ t) {p q : ℕ}
+    (rank : t^194996 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^(splitSize t d)) :
     (p+2*q)*t^508 ≤ d := by
   have a : p*t^509 ≤ d :=
     (Nat.mul_le_mul_left p (Nat.pow_le_pow_right (by omega : 0 < t)

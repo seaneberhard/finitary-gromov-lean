@@ -16,9 +16,9 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace TensorProduct Submodule ContinuousLinearMap
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 3600000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-  {t k : ℕ} {big : 2400001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
+  {t k : ℕ} {big : 600001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
   {ε : ℝ} {f : F → F} {V U : Rot F} {x y z g : F}
 
 variable {Y : Finset (Rot F)} {D : F →L[ℝ] F}
@@ -33,7 +33,7 @@ theorem recorded_adjoint (r : ‖D*W.starProjection‖ ≤ ε) (a : ‖z‖ = 1)
   rw [adjoint.norm_map,a,mul_one,transpose_mul,proj_adj] at p
   exact p.trans r
 
-theorem residual_pairing (big : 2400001 ≤ t) (a : ‖z‖ = 1)
+theorem residual_pairing (big : 600001 ≤ t) (a : ‖z‖ = 1)
     (r : ‖D*W.starProjection‖ ≤ invPower t 2000000)
     (m : ‖D y‖ ≤ invPower t 789998) (u : ‖y‖ ≤ 1) :
     ⟪dyad y,dyad (Wᗮ.starProjection (adjoint D z))⟫ ≤ (invPower t 789997)^2 := by
@@ -45,7 +45,7 @@ theorem residual_pairing (big : 2400001 ≤ t) (a : ‖z‖ = 1)
   have h := (abs_real_inner_le_norm y (W.starProjection (adjoint D z))).trans
     ((mul_le_of_le_one_left (norm_nonneg _) u).trans (recorded_adjoint r a))
   linarith only [e.trans m,h,invPower_mono big (by decide : 789998 ≤ 2000000),
-    invPower_gain big (by decide : 789997 < 789998) (by norm_num : (2:ℝ) ≤ 2400001)]
+    invPower_gain big (by decide : 789997 < 789998) (by norm_num : (2:ℝ) ≤ 600001)]
 
 theorem SmoothField.record_test (h : SmoothField big k Y f) (v : k*t^280668 < t^300000)
     (p : ‖P‖ ≤ power t 300000) (q : LinearMap.range (mat P).toLinearMap ≤ W)

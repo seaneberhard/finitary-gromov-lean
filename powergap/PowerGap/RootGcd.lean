@@ -19,7 +19,7 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {M q t r L : ℕ} {a b : ℝ}
 
@@ -30,8 +30,8 @@ theorem root_multiples {p : ℕ} (h : 0 < p) (L : ℕ) :
   rw [inv_mul_eq_div,le_div_iff₀ (by positivity),mul_assoc,← sq,Real.sq_sqrt g.le]
   exact_mod_cast Nat.div_mul_le_self L p
 
-theorem root_gcd (big : 2400001 ≤ t) (qp : 0 < q) (bound : q ≤ t^797920) (L : ℕ) :
-    ∑ j ∈ range L, √(q.gcd (j+1):ℝ) ≤ (t:ℝ)^442*L := by
+theorem root_gcd (big : 600001 ≤ t) (qp : 0 < q) (bound : q ≤ t^210924) (L : ℕ) :
+    ∑ j ∈ range L, √(q.gcd (j+1):ℝ) ≤ (t:ℝ)^192*L := by
   calc
     _ ≤ ∑ j ∈ range L, ∑ r ∈ q.divisors, if r ∣ j+1 then √(r:ℝ) else 0 := by
       refine sum_le_sum (fun j _ => ?_)

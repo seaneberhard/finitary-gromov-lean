@@ -15,7 +15,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {t : ℕ}
 
 theorem few_large {I : Type} [Fintype I] [Nonempty I] {m : I → ℝ}
@@ -32,7 +32,7 @@ theorem few_large {I : Type} [Fintype I] [Nonempty I] {m : I → ℝ}
   exact (sum_le_sum (fun j hj => (mem_filter.mp hj).2.le)).trans
     (sum_le_sum_of_subset_of_nonneg (subset_univ _) fun i _ _ => n _)
 
-theorem few_budget (big : 2400001 ≤ t) {m d : ℕ}
+theorem few_budget (big : 600001 ≤ t) {m d : ℕ}
     (r : m ≤ 2*t^280668) (dim : t^293598 ≤ d) :
     (m:ℝ)*(8/(d:ℝ)) ≤ 1/16*invPower t 12922 := by
   have rp : 0 < (d:ℝ) := lt_of_lt_of_le (power_pos big 293598) (Nat.cast_le.mpr dim)
@@ -49,7 +49,7 @@ theorem few_budget (big : 2400001 ≤ t) {m d : ℕ}
     256*(power t 280668*power t 12922) by ring,power_mul]
   exact power_gain big (by decide) (by norm_num)
 
-theorem few_removed (big : 2400001 ≤ t) :
+theorem few_removed (big : 600001 ≤ t) :
     2*invPower t 12922 + 2*((tower t 10)⁻¹)^2 ≤ invPower t 12920 := by
   have p := tower_pos t 10
   have v := inv_pos.mpr p
@@ -57,7 +57,7 @@ theorem few_removed (big : 2400001 ≤ t) :
     refine (sq_le v.le ((inv_le_one₀ p).mpr (tower_one _ _))).trans ?_
     exact (inv_le_inv₀ p (power_pos big _)).mpr (polynomial_le_tower big (by decide) _ (by decide))
   linarith only [g,invPower_gain big (by decide : 12920 < 12922)
-    (by norm_num : (4:ℝ) ≤ 2400001)]
+    (by norm_num : (4:ℝ) ≤ 600001)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

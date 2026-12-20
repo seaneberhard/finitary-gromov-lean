@@ -15,12 +15,12 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
 variable {t i : ℕ} {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {s : Finset I} {U : I → (E ≃ₗᵢ[ℝ] E)}
 
-structure Weak (big : 2400001 ≤ t) (i : ℕ) (s : Finset I)
+structure Weak (big : 600001 ≤ t) (i : ℕ) (s : Finset I)
     (U : I → (E ≃ₗᵢ[ℝ] E)) : Prop where
   rank : t^293598 ≤ finrank ℝ E
   room : finrank ℝ E + i*t^280668 ≤ t^300000
@@ -28,7 +28,7 @@ structure Weak (big : 2400001 ≤ t) (i : ℕ) (s : Finset I)
   bits : 2^(2*(finrank ℝ E*t^293598)) ≤ price s U ((weak big).ρ i)
   stop : ¬ Splits (weak big) i s U
 
-theorem select_weak (big : 2400001 ≤ t)
+theorem select_weak (big : 600001 ≤ t)
     (dim : finrank ℝ E ≤ t^300000) (p : 0 < finrank ℝ E)
     (many : 2^(finrank ℝ E*t^293599) ≤ price s U ((weak big).ρ 0)) :
     ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)

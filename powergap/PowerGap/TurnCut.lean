@@ -17,13 +17,13 @@ namespace Sketch
 
 open ContinuousLinearMap TensorProduct Submodule
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
   {V W : Rot E} {P : Submodule ℝ E} {δ : ℝ}
 
-theorem tilt_discard {m : ℕ} (big : 2400001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
+theorem tilt_discard {m : ℕ} (big : 600001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
     (small : ‖vec D‖^2 * power t (m+8) ≤ (finrank ℝ E : ℝ)) :
     ∃ P : Submodule ℝ E, finrank ℝ P * t^m ≤ finrank ℝ E ∧
       ‖D*Pᗮ.starProjection‖ ≤ (power t 4)⁻¹ := by

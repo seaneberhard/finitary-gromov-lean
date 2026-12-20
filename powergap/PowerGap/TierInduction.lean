@@ -15,7 +15,7 @@ namespace Sketch
 
 open TensorProduct
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {I D E F L : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,16 +23,16 @@ variable {I D E F L : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq
   (b : OrthonormalBasis D ℝ E) (c : OrthonormalBasis (I → D) ℝ F)
   {J K : E →L[ℝ] E} {v : (I → D) → E} {T : E ⊗[ℝ] F} {ε : ℝ}
 
-variable {t i h : ℕ} {big : 2400001 ≤ t}
+variable {t i h : ℕ} {big : 600001 ≤ t}
   [Finite L] [DecidableEq (Rot E)] {s : Finset L} {U : L → Rot E}
 
 open CutGram
 
 theorem tier_induction (a : Ready big i h s U J K) (prep : Prepared b a)
     {N : ℕ} (ok : N ≤ powerLength t (finrank ℝ E)+20) (p : 0 ≤ ε)
-    (cost : (tower t 270000)^N*ε ≤ blockTrack t i h*tower t 533450) :
+    (cost : (tower t 70000)^N*ε ≤ blockTrack t i h*tower t 123360) :
     Reject b s U J K (t^N) ε := by
-  have w := tower_one t 270000
+  have w := tower_one t 70000
   have tp : 0 < t := by omega
   induction N using Nat.strong_induction_on generalizing ε with
   | ind N ih =>
@@ -42,11 +42,11 @@ theorem tier_induction (a : Ready big i h s U J K) (prep : Prepared b a)
         (Nat.pow_le_pow_right tp (by omega))) norm flat harm
       exact ⟨V,hV,lt_of_le_of_lt ((le_mul_of_one_le_left p (one_le_pow₀ w)).trans cost) z⟩
     have small : N/2+1 < N := by omega
-    have cap : (tower t 270000)^(N/2+1)*(tower t 270000*ε) ≤ blockTrack t i h*tower t 533450 := by
+    have cap : (tower t 70000)^(N/2+1)*(tower t 70000*ε) ≤ blockTrack t i h*tower t 123360 := by
       rw [← mul_assoc,← pow_succ]
       exact (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ w small) p).trans cost
     have v := mul_nonneg (zero_le_one.trans w) p
-    have prev : Reject b s U J K (t^(N/2+1)) (tower t 270000*ε) :=
+    have prev : Reject b s U J K (t^(N/2+1)) (tower t 70000*ε) :=
       ih _ small (small.le.trans ok) v cap
     have lim := powerLength_hi t (finrank ℝ E)
     have tier : Tier b a (N/2) ε :=
@@ -59,14 +59,14 @@ theorem tier_flat (a : Ready big i h s U J K) (prep : Prepared b a)
     (norm : ‖T‖ = 1) (flat : (finrank ℝ E : ℝ)*‖marginal T‖ ≤ 10)
     (harm : FirstHarmonic b c J K T) :
     ∃ V ∈ relatives s U,
-      blockTrack t i h*tower t 533449 < 2*‖T-rotateFirst b c V T‖ := by
+      blockTrack t i h*tower t 123359 < 2*‖T-rotateFirst b c V T‖ := by
   have m := powerLength_hi t (finrank ℝ E)
   have p := (block_δ big i).le.trans (block_base big i h)
-  have cost : (tower t 270000)^(powerLength t (finrank ℝ E)+20)*
-      (blockTrack t i h*tower t 533449) ≤ blockTrack t i h*tower t 533450 := by
+  have cost : (tower t 70000)^(powerLength t (finrank ℝ E)+20)*
+      (blockTrack t i h*tower t 123359) ≤ blockTrack t i h*tower t 123360 := by
     rw [mul_left_comm]
     refine mul_le_mul_of_nonneg_left ?_ p
-    have cap : (tower t 270000)^(powerLength t (finrank ℝ E)+20) ≤ tower t 533449 :=
+    have cap : (tower t 70000)^(powerLength t (finrank ℝ E)+20) ≤ tower t 123359 :=
       tower_raise big (by decide) (by omega)
     exact (mul_le_mul_of_nonneg_right cap (tower_pos t _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))

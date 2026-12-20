@@ -17,11 +17,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 2400001 ≤ t}
+variable {t k q : ℕ} {big : 600001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -48,13 +48,13 @@ variable [Nontrivial F]
 open ContinuousLinearMap
 variable {D X Y : F →L[ℝ] F}
 
-theorem dim_discount (big : 2400001 ≤ t) {d : ℝ} (a : power t 293598 ≤ d) :
+theorem dim_discount (big : 600001 ≤ t) {d : ℝ} (a : power t 293598 ≤ d) :
     4/d ≤ invPower t 25836 := by
   rw [invPower,← one_div,div_le_div_iff₀ ((power_pos big _).trans_le a)
     (power_pos big _),one_mul]
   exact (power_gain big (by decide) (by norm_num)).trans a
 
-theorem absorb_second (big : 2400001 ≤ t) {z c y : ℝ} (zp : 0 ≤ z) (yp : 0 ≤ y)
+theorem absorb_second (big : 600001 ≤ t) {z c y : ℝ} (zp : 0 ≤ z) (yp : 0 ≤ y)
     (m : c ≤ 10*invPower t 25836)
     (b : z ≤ 2*invPower t 8501*y+(2*((invPower t 8501)^3)⁻¹*3)*(c*z)) :
     z ≤ invPower t 8500*y := by
@@ -64,10 +64,10 @@ theorem absorb_second (big : 2400001 ≤ t) {z c y : ℝ} (zp : 0 ≤ z) (yp : 0
   have d : 2*power t (8501*3)*3*c ≤ 1/2 := by
     have x := mul_le_mul_of_nonneg_left m (by positivity : 0 ≤ 2*power t (8501*3)*3)
     have y := (power_inv_gain big (by decide : 8501*3+0 < 25836)
-      (by norm_num : (120:ℝ) ≤ 2400001)).trans (invPower_one big _)
+      (by norm_num : (120:ℝ) ≤ 600001)).trans (invPower_one big _)
     linarith only [x,y]
   linarith only [mul_le_mul_of_nonneg_right d zp,b,mul_le_mul_of_nonneg_right (invPower_gain big (by decide : 8500 < 8501)
-    (by norm_num : (4:ℝ) ≤ 2400001)) yp]
+    (by norm_num : (4:ℝ) ≤ 600001)) yp]
 
 theorem Selected.degree_two (s : Selected big k u B ν x M T) (e : OrthonormalBasis I ℝ F) :
     arraySq (dyadArray e (kept ν t x M T)) ≤ invPower t 8500*meanSq (kept ν t x M T) := by

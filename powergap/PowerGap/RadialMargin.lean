@@ -16,13 +16,13 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 2400001 ≤ t}
+variable {t k q : ℕ} {big : 600001 ≤ t}
 
-theorem height_margin (big : 2400001 ≤ t) (dim : t^293598 ≤ finrank ℝ F) :
+theorem height_margin (big : 600001 ≤ t) (dim : t^293598 ≤ finrank ℝ F) :
     (√(dR F))⁻¹*capHeight t < testBias t/16 := by
   have l : power t 146799 ≤ √(dR F) := by
     apply Real.le_sqrt_of_sq_le
@@ -33,17 +33,17 @@ theorem height_margin (big : 2400001 ≤ t) (dim : t^293598 ≤ finrank ℝ F) :
     lt_div_iff₀ (by norm_num : (0:ℝ) < 16),lt_div_iff₀ (power_pos big _),mul_right_comm,
     power_mul,mul_comm]
   refine lt_of_lt_of_le ?_ ((power_gain big (by decide : 140370+6425 < 146799)
-    (by norm_num : (17:ℝ) ≤ 2400001)).trans l)
+    (by norm_num : (17:ℝ) ≤ 600001)).trans l)
   exact mul_lt_mul_of_pos_right (by norm_num) (power_pos big _)
 
-theorem energy_margin (big : 2400001 ≤ t) : invPower t 12880 ≤ (testBias t/32)^2 := by
+theorem energy_margin (big : 600001 ≤ t) : invPower t 12880 ≤ (testBias t/32)^2 := by
   rw [testBias,div_pow,sq (invPower t 6425),invPower,invPower,← mul_inv,power_mul,
     le_div_iff₀ (by norm_num : (0:ℝ) < 32^2),mul_comm,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul]
   exact power_gain big (by decide) (by norm_num)
 
 omit [InnerProductSpace ℝ F] in
-theorem energy_length (big : 2400001 ≤ t) {x : F} (e : ‖x‖^2 ≤ invPower t 12880) :
+theorem energy_length (big : 600001 ≤ t) {x : F} (e : ‖x‖^2 ≤ invPower t 12880) :
     ‖x‖ ≤ testBias t/32 :=
   le_of_sq_le_sq (e.trans (energy_margin big))
     (div_nonneg (test_bias_pos big).le (by norm_num))
@@ -54,7 +54,7 @@ theorem offAxis_small [FiniteDimensional ℝ F] [Nontrivial F] (g y : F) :
     ‖offAxis g y‖ ≤ ‖y‖ :=
   away_bound (radial_small (Real.sqrt_pos.mpr dR_pos) _) _
 
-theorem offAxis_hit (big : 2400001 ≤ t) (dim : t^293598 ≤ finrank ℝ F)
+theorem offAxis_hit (big : 600001 ≤ t) (dim : t^293598 ≤ finrank ℝ F)
     (e : ‖x-y‖^2 ≤ invPower t 12880) (z : ‖offAxis g y‖^2 ≤ invPower t 12880) (w : ‖y‖ ≤ 1) :
     ∃ a : ℝ, ‖x-a • g‖ ≤ testBias t/16 ∧ |a| * capHeight t < testBias t/16 := by
   let r := √(dR F)

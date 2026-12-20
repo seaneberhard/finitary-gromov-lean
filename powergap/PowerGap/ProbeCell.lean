@@ -17,11 +17,11 @@ namespace Sketch
 
 open TensorProduct
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {I L E D M : Type} [Fintype I] [DecidableEq I] [Fintype M] [Fintype D]
   [Finite L] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {s : Finset L} {U : L → Rot E} {t i h : ℕ} {big : 2400001 ≤ t}
+  {s : Finset L} {U : L → Rot E} {t i h : ℕ} {big : 600001 ≤ t}
 
 omit [DecidableEq I] in
 theorem freeze [Nonempty D] (ne : s.Nonempty) (U : L → Rot E)
@@ -44,18 +44,18 @@ theorem freeze [Nonempty D] (ne : s.Nonempty) (U : L → Rot E)
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^533220)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^123130)
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 533450))
-    (u : I → Table (Fin (t^267570)) D)
-    (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^267570))) :
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 123360))
+    (u : I → Table (Fin (t^67570)) D)
+    (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^67570))) :
     ∃ r ⊆ s, r.Nonempty ∧
-      price s U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^801469)*price r U ((weak big).ρ 0) ∧
+      price s U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^194968)*price r U ((weak big).ρ 0) ∧
       ∀ x ∈ r, ∀ y ∈ r,
         ‖(op (U x) - op (U y))*mat (sampled u v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
-  have : NeZero (t^267570) := ⟨by positivity⟩
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^1602996)).trans_le
+  have : NeZero (t^67570) := ⟨by positivity⟩
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^389994)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨r,sub,n,keep,fix⟩ := freeze ne U b u (t^9) ((weak big).ρ 0)
   refine ⟨r,sub,n,keep.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)),
@@ -64,17 +64,17 @@ theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
     exact probe_cost big ord
   have m : (U y)⁻¹*U x ∈ relatives s U :=
     mem_image.mpr ⟨(y,x),mem_product.mpr ⟨sub hy,sub hx⟩,rfl⟩
-  have d : Fintype.card D ≤ t^1200000 := (Module.finrank_eq_card_basis b.toBasis).ge.trans a.dim
+  have d : Fintype.card D ≤ t^300001 := (Module.finrank_eq_card_basis b.toBasis).ge.trans a.dim
   rw [← op_left (U y)⁻¹,← mul_assoc,mul_sub,← map_mul,← map_mul,inv_mul_cancel,map_one,sub_mul,
     one_mul]
-  have jo : Fintype.card I ≤ t^1200000 := ord.trans (Nat.pow_le_pow_right tp (by decide))
-  have sz : Fintype.card (Fin (t^267570)) ≤ t^1200000 := by
+  have jo : Fintype.card I ≤ t^300001 := ord.trans (Nat.pow_le_pow_right tp (by decide))
+  have sz : Fintype.card (Fin (t^67570)) ≤ t^300001 := by
     rw [Fintype.card_fin]
     exact Nat.pow_le_pow_right tp (by decide)
   have p := padded_motion b (mul_nonneg ((block_δ big i).le.trans (block_base big i h))
     (tower_pos _ _).le) (test _ m) (fix y hy x hx) (pad_cost big d d) (pad_cost big sz d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 533230) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 123140) (by decide)
     (test_small big a.index a.stage) (by positivity) (array_size big d ord)))
 
 end Sketch

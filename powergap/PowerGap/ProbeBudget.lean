@@ -16,7 +16,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 3600000
 variable {t a b i j k l : ℕ} {x y c d : ℝ}
 
 theorem power_pow (t i j : ℕ) : (power t i)^j = power t (i*j) := by
@@ -25,22 +25,22 @@ theorem power_pow (t i j : ℕ) : (power t i)^j = power t (i*j) := by
 theorem invPower_pow (t i j : ℕ) : (invPower t i)^j = invPower t (i*j) := by
   rw [invPower,invPower,inv_pow,power_pow]
 
-theorem power_inv_bound (big : 2400001 ≤ t) (le : i+k ≤ j) :
+theorem power_inv_bound (big : 600001 ≤ t) (le : i+k ≤ j) :
     power t i*invPower t j ≤ invPower t k := by
   rw [invPower,invPower,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul,power_mul]
   exact power_mono big le
 
-theorem power_inv_gain (big : 2400001 ≤ t) (le : i+k < j) (b : c ≤ 2400001) :
+theorem power_inv_gain (big : 600001 ≤ t) (le : i+k < j) (b : c ≤ 600001) :
     c*power t i*invPower t j ≤ invPower t k := by
   rw [invPower,invPower,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul,mul_assoc,power_mul]
   exact power_gain big le b
 
-theorem invPower_one (big : 2400001 ≤ t) (i : ℕ) : invPower t i ≤ 1 :=
+theorem invPower_one (big : 600001 ≤ t) (i : ℕ) : invPower t i ≤ 1 :=
   (inv_le_one₀ (power_pos big i)).mpr (power_one big _)
 
-theorem skew_scale (big : 2400001 ≤ t) (p : 0 ≤ x) (u : x ≤ invPower t 137000) :
+theorem skew_scale (big : 600001 ≤ t) (p : 0 ≤ x) (u : x ≤ invPower t 137000) :
     (power t 60000*x)^2 ≤ invPower t 154000 := by
   have n := power_pos big 60000
   refine (pow_le_pow_left₀ (mul_nonneg n.le p)
@@ -48,7 +48,7 @@ theorem skew_scale (big : 2400001 ≤ t) (p : 0 ≤ x) (u : x ≤ invPower t 137
       (power_inv_bound big (by decide : 60000+77000 ≤ 137000))) 2).trans ?_
   rw [invPower_pow]
 
-theorem skew_room (big : 2400001 ≤ t) (dim : d ≤ power t 300000)
+theorem skew_room (big : 600001 ≤ t) (dim : d ≤ power t 300000)
     (test : (power t 60000)^2*x ≤ 1280+18*(invPower t 154000)^2*d) :
     x ≤ invPower t 119999 := by
   have m : (invPower t 154000)^2*d ≤ 1 := by
@@ -61,11 +61,11 @@ theorem skew_room (big : 2400001 ≤ t) (dim : d ≤ power t 300000)
   exact ((le_div_iff₀ (power_pos big _)).mpr a).trans
     ((div_eq_mul_inv _ _).le.trans (invPower_gain big (by decide) (by norm_num)))
 
-theorem clip_room (big : 2400001 ≤ t) (p : 0 ≤ d) (dim : d ≤ power t 300000) :
+theorem clip_room (big : 600001 ≤ t) (p : 0 ≤ d) (dim : d ≤ power t 300000) :
     d*(d+2)/temp t^2 ≤ invPower t 119999 := by
   have z : d+2 ≤ power t 300001 := by
     linarith only [dim,power_one big 300000,power_gain big
-      (by decide : 300000 < 300001) (by norm_num : (3:ℝ) ≤ 2400001)]
+      (by decide : 300000 < 300001) (by norm_num : (3:ℝ) ≤ 600001)]
   rw [temp,power_pow,div_eq_mul_inv]
   refine (mul_le_mul_of_nonneg_right (mul_le_mul dim z (by positivity) (power_pos big _).le)
     (invPower_pos big _).le).trans ?_

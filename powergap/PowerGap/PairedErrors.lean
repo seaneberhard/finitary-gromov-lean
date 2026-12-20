@@ -29,7 +29,7 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {U : Rot E} {m L : ℕ}
 
@@ -39,14 +39,14 @@ def bothErrors (L : ℕ) (R : Fin 4 → E →L[ℝ] E) (X Z : E →L[ℝ] E) (U 
 def scaledErrors (t h s : ℕ) (R : Fin 4 → E →L[ℝ] E) (X Z : E →L[ℝ] E) (U : Rot E) :=
   ((power t s)^2*power t h)*bothErrors (t^h) R X Z U
 
-theorem scaledErrors_nonneg (big : 2400001 ≤ t) (h s : ℕ) :
+theorem scaledErrors_nonneg (big : 600001 ≤ t) (h s : ℕ) :
     0 ≤ scaledErrors t h s R X Z U :=
   mul_nonneg (mul_nonneg (sq_nonneg _) (power_pos big _).le)
     (add_nonneg (sumErrors_nonneg _ _ _ _ _) (sumErrors_nonneg _ _ _ _ _))
 
 variable [Nontrivial E]
 
-theorem scaledErrors_mean {i h l u : ℕ} (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
+theorem scaledErrors_mean {i h l u : ℕ} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ momentOrder t (finrank ℝ E))
     (hi : power t i ≤ dR E) (fit : (power t u)^2 ≤ dR E)

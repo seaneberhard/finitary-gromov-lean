@@ -19,7 +19,7 @@ open ProbabilityTheory MeasureTheory InnerProductSpace TensorProduct
 variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   {f g : Ω → ℝ} {a b : ℝ}
   {t : ℕ}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 
 theorem joint_choice (p : 0 < a) (q : 0 < b) (m : Integrable f μ) (n : Integrable g μ)
     (u : ∀ x, 0 ≤ f x) (v : ∀ x, 0 ≤ g x)
@@ -36,7 +36,7 @@ theorem joint_choice (p : 0 < a) (q : 0 < b) (m : Integrable f μ) (n : Integrab
   exact ⟨x,(div_le_iff₀ p).mp ((le_add_of_nonneg_right (div_nonneg (v x) q.le)).trans l),
     (div_le_iff₀ q).mp ((le_add_of_nonneg_left (div_nonneg (u x) p.le)).trans l)⟩
 
-theorem variance_budget (big : 2400001 ≤ t) (v : a ≤ invPower t 8503) :
+theorem variance_budget (big : 600001 ≤ t) (v : a ≤ invPower t 8503) :
     3*(invPower t 293589)^2+(invPower t 293589/2)*a ≤ invPower t 302091 := by
   have p := invPower_pos big 293589
   have h := mul_le_mul_of_nonneg_left v p.le
@@ -44,9 +44,9 @@ theorem variance_budget (big : 2400001 ≤ t) (v : a ≤ invPower t 8503) :
   rw [invPower_pow]
   have m := invPower_mono big (by decide : 293589+8503 ≤ 293589*2)
   linarith only [h,m,invPower_gain big (by decide : 302091 < 293589+8503)
-    (by norm_num : (4:ℝ) ≤ 2400001),invPower_pos big (293589+8503)]
+    (by norm_num : (4:ℝ) ≤ 600001),invPower_pos big (293589+8503)]
 
-theorem matrix_size_budget (big : 2400001 ≤ t) (p : a^2 ≤ 3*power t 593589) :
+theorem matrix_size_budget (big : 600001 ≤ t) (p : a^2 ≤ 3*power t 593589) :
     a ≤ power t 300000 := by
   refine le_of_sq_le_sq (p.trans ?_) (power_pos big _).le
   rw [power_pow]

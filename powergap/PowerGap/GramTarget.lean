@@ -21,23 +21,23 @@ namespace CutGram
 variable {I : Type} [Fintype I] [DecidableEq I] {i : I} {S B : Finset I}
   {β ε u v : ℝ} {H : ℕ} {f g : Finset I → ℝ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 variable {t d j k l m a : ℕ}
 
-theorem variance_target (big : 2400001 ≤ t) {d u : ℝ} (p : 0 < d)
+theorem variance_target (big : 600001 ≤ t) {d u : ℝ} (p : 0 < d)
     (small : d*u ≤ 10000000*(power t 530)⁻¹) :
-    u ≤ (power t 1200520)⁻¹ * samplingScale (power t 1200000) d / 2 := by
+    u ≤ (power t 300521)⁻¹ * samplingScale (power t 300001) d / 2 := by
   have w : (20000000:ℝ) ≤ power t 10 := by
     have z := mul_le_mul (power_big big 1 le_rfl) (power_big big 9 (by decide))
       (by norm_num) (power_pos big _).le
     rw [power_mul] at z
-    exact (by norm_num : (20000000:ℝ) ≤ 2400001*2400001).trans z
+    exact (by norm_num : (20000000:ℝ) ≤ 600001*600001).trans z
   have k : 2*(10000000*(power t 530)⁻¹) ≤ (power t 520)⁻¹ := by
     rw [← mul_assoc,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (power_pos big _) (power_pos big _),
       one_mul,← power_mul t 10 520]
     exact mul_le_mul_of_nonneg_right (by linarith only [w]) (power_pos big _).le
-  have y : (power t 1200520)⁻¹ * samplingScale (power t 1200000) d = (power t 520)⁻¹ / d := by
-    rw [samplingScale,← mul_div_assoc,← power_mul t 520 1200000,mul_inv,
+  have y : (power t 300521)⁻¹ * samplingScale (power t 300001) d = (power t 520)⁻¹ / d := by
+    rw [samplingScale,← mul_div_assoc,← power_mul t 520 300001,mul_inv,
       mul_assoc,inv_mul_cancel₀ (power_pos big _).ne',mul_one]
   rw [y,le_div_iff₀ (by norm_num),le_div_iff₀ p]
   linarith only [small,k]

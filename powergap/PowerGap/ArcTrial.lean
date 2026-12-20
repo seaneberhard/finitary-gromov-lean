@@ -22,9 +22,9 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
-variable {i h e d j N L : ℕ} {big : 2400001 ≤ t}
+variable {i h e d j N L : ℕ} {big : 600001 ≤ t}
 
 variable {a₀ b₀ c₀ : Finset (Rot E)}
 variable [Finite I]

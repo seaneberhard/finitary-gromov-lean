@@ -26,16 +26,16 @@ variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {J K : E →L[ℝ] E} {i : I}
 
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
-variable {t n h : ℕ} {big : 2400001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
+variable {t n h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
 
 variable {m k L : ℕ} {T : (I → D) → ℝ}
 
 omit [DecidableEq (Rot E)] in
-theorem discard_rank (big : 2400001 ≤ t) {d p w : ℕ}
-    (rank : t^801497 ≤ d) (cost : p*t^511 ≤ d) (r : w ≤ 4*t^(splitSize t d)) :
+theorem discard_rank (big : 600001 ≤ t) {d p w : ℕ}
+    (rank : t^194996 ≤ d) (cost : p*t^511 ≤ d) (r : w ≤ 4*t^(splitSize t d)) :
     (p+2*w)*t^508 ≤ d := by
   have a : p*t^509 ≤ d :=
     (Nat.mul_le_mul_left p (Nat.pow_le_pow_right (by omega : 0 < t)

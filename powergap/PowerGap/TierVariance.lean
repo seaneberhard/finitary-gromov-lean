@@ -26,9 +26,9 @@ variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {J K : E →L[ℝ] E} {i : I}
 
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
-variable {t n h : ℕ} {big : 2400001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
+variable {t n h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
 
 variable {m k L : ℕ} {T : (I → D) → ℝ}
@@ -42,7 +42,7 @@ theorem tier_variance (a : Ready big n h l U J K)
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 533450) (tower t 533330)⁻¹ Q)
+      (blockTrack t n h*tower t 123360) (tower t 123240)⁻¹ Q)
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives l U,
       2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ ε)
@@ -51,7 +51,7 @@ theorem tier_variance (a : Ready big n h l U J K)
     (univ.expect fun u : I → Table (Fin (t^m)) D =>
       ‖sampled (taggedRows f u) ((forbidden J K Q)ᗮ.starProjection ∘ v) -
         raw ((forbidden J K Q)ᗮ.starProjection ∘ v)‖^2) ≤
-        (power t 1200520)⁻¹ * samplingScale (power t 1200000) (finrank ℝ E) / 2 := by
+        (power t 300521)⁻¹ * samplingScale (power t 300001) (finrank ℝ E) / 2 := by
   have tp : 0 < t := by omega
   have : NeZero (t^m) := ⟨by positivity⟩
   have w := screened_variance (Fin (t^m)) tag ((forbidden J K Q)ᗮ.starProjection ∘ v)

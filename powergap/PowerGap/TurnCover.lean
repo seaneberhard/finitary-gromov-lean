@@ -18,13 +18,13 @@ namespace Sketch
 
 open ContinuousLinearMap TensorProduct Submodule
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
   {V W : Rot E} {P : Submodule ℝ E} {δ : ℝ}
 
-theorem turned_recovery {A : Rot E} (big : 2400001 ≤ t)
+theorem turned_recovery {A : Rot E} (big : 600001 ≤ t)
     (rec : ‖compression P (A⁻¹*V)-compression P (A⁻¹*W)‖ ≤ ((2:ℝ)^18)⁻¹)
     (v : ‖(op V-op A)*Pᗮ.starProjection‖ ≤ 3/100000)
     (w : ‖(op W-op A)*Pᗮ.starProjection‖ ≤ 3/100000)
@@ -43,7 +43,7 @@ theorem turned_recovery {A : Rot E} (big : 2400001 ≤ t)
   exact u.trans_eq (by change (3:ℝ)/10000 = widthAt (t^300000) 3 0; norm_num [widthAt])
 
 theorem turned_square {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
-    (U : L → Rot E) (big : 2400001 ≤ t)
+    (U : L → Rot E) (big : 600001 ≤ t)
     (near : ∀ x ∈ r, ∀ y ∈ r,
       ‖(op (U x) - op (U y))*Pᗮ.starProjection‖ ≤ 3/100000) :
     price r U ((weak big).ρ 0) ≤ 2^((18+3)*(finrank ℝ P*finrank ℝ P)) := by
@@ -55,7 +55,7 @@ theorem turned_square {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
     (near _ hx _ ha) (near _ hy _ ha) (near _ hx _ hy)
 
 theorem turn_cover {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
-    (U : L → Rot E) (big : 2400001 ≤ t) (h : ‖D‖ ≤ 1)
+    (U : L → Rot E) (big : 600001 ≤ t) (h : ‖D‖ ≤ 1)
     (size : ‖vec D‖^2*(power t 507)^(turns t (finrank ℝ E)) ≤ finrank ℝ E)
     (test : ∀ x ∈ r, ∀ y ∈ r, ‖(op (U x)-op (U y))-(op (U x)-op (U y))*D‖ ≤
       (↑((turns t (finrank ℝ E)):ℕ):ℝ)*(3/100000000)) :
@@ -73,7 +73,7 @@ theorem turn_cover {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
   refine (norm_add_le _ _).trans ((add_le_add ((norm_mul_le _ _).trans
     ((mul_le_of_le_one_right (norm_nonneg _) Qᗮ.starProjection_norm_le).trans (test x hx y hy)))
     ((norm_mul_le _ _).trans (mul_le_mul g cut (norm_nonneg _) (by norm_num)))).trans ?_)
-  have f : ((turns t (finrank ℝ E):ℕ):ℝ) ≤ 400 := by exact_mod_cast (turns_bound t (finrank ℝ E)).2
+  have f : ((turns t (finrank ℝ E):ℕ):ℝ) ≤ 110 := by exact_mod_cast (turns_bound t (finrank ℝ E)).2
   linarith only [f]
 
 end Sketch

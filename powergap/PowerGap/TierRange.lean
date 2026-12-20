@@ -19,21 +19,21 @@ namespace Sketch
 namespace CutGram
 
 variable {I : Type} [Fintype I] [DecidableEq I] {β : ℝ}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 variable {t d j k l m a u : ℕ}
 
 structure TierRange (l m k u a : ℕ) : Prop where
-  grade : 798900 ≤ a
-  dim : 801497 ≤ k
-  order : l ≤ 533220
-  samples : m ≤ 1200000
+  grade : 192949 ≤ a
+  dim : 194996 ≤ k
+  order : l ≤ 123130
+  samples : m ≤ 300001
   cutoff : l < (u-1)+m
   two : l+1500 < m+m
   one : l+1500 < m+k
   basic : l+l+1500 < m+k
   empty : a+a+(a+a)+530 < m+k+(k+k)
 
-theorem tier_ledger (big : 2400001 ≤ t) (rg : TierRange l m k u a)
+theorem tier_ledger (big : 600001 ≤ t) (rg : TierRange l m k u a)
     (dim : t^k ≤ d) (count : j ≤ 2*t^l) :
     Ledger (t^u) (2/power t m) d j 0 (power t 1500)⁻¹ := by
   have p : 0 < t := by omega
@@ -48,17 +48,17 @@ theorem tier_ledger (big : 2400001 ≤ t) (rg : TierRange l m k u a)
     have z := mul_le_mul (power_big big 1 le_rfl) (power_big big 1499 (by decide))
       (by norm_num) (power_pos big _).le
     rw [power_mul] at z
-    exact (by norm_num : (1000000:ℝ) ≤ 2400001*2400001).trans z
+    exact (by norm_num : (1000000:ℝ) ≤ 600001*600001).trans z
   exact one_div_le_one_div_of_le (by norm_num) b
 
-theorem tier_pay (big : 2400001 ≤ t) {r : ℕ} (ex : r ≤ 4*t^a)
+theorem tier_pay (big : 600001 ≤ t) {r : ℕ} (ex : r ≤ 4*t^a)
     (rg : TierRange l m k u a) (dim : t^k ≤ d) (count : j ≤ 2*t^l) :
     (2/power t m)*(r+j:ℝ)^2*(d:ℝ)⁻¹*
       (10*(r:ℝ)*(d:ℝ)⁻¹)^2 ≤ (power t 530)⁻¹ := by
   have p : 0 < t := by omega
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
   have v := count.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right p
-    (rg.order.trans (by have := rg.grade; omega : 533220 ≤ a))))
+    (rg.order.trans (by have := rg.grade; omega : 123130 ≤ a))))
   have x : (r:ℝ)+j ≤ 8*power t a := by
     unfold power
     exact_mod_cast (by omega : r+j ≤ 8*t^a)

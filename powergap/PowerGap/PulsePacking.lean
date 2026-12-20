@@ -26,15 +26,15 @@ variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
  {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
 
-set_option exponentiation.threshold 4800000
-variable {t i h e j : ℕ} {big : 2400001 ≤ t} {law : Law E}
+set_option exponentiation.threshold 1500000
+variable {t i h e j : ℕ} {big : 600001 ≤ t} {law : Law E}
   {a b : Finset (Rot E)} [Finite I] [DecidableEq (Rot E)]
 
 theorem Design.pulse_cap (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^533140) :
-    SmallPacking ((relatives S R)^(3*(16^(t^398700+1)*(2*orbitLength t q j))))
-      (digitRank t e) (digitBase t e) (tower t 533400)⁻¹ := by
+    (step : j ≤ t^123050) :
+    SmallPacking ((relatives S R)^(3*(16^(t^105202+1)*(2*orbitLength t q j))))
+      (digitRank t e) (digitBase t e) (tower t 123310)⁻¹ := by
   intro F u f
   rw [← pow_mul] at u
   refine lt_of_le_of_lt (p.cap _ (pulse_limit big scale.lo scale.hi d.length step) F u ?_)
@@ -53,13 +53,13 @@ theorem Design.pulse_data (scale : BlockScale t (finrank ℝ E) e)
 
 theorem Design.pulse_pairs (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^533140)
+    (step : j ≤ t^123050)
     (u : U ∈ (relatives S R)^orbitLength t q j)
     (v : V ∈ (relatives S R)^orbitLength t q j)
     (low : fixedFine t < separation U V) (near : separation U V ≤ 2*fixedR t) :
     GoodColumns J K Q (offset (U⁻¹*V)) ((tower t 4)⁻¹ * ‖offset (U⁻¹*V)‖) := by
   let := Ready.nontrivial p
-  have ed : dR E ≤ power t 1200000 := Nat.cast_le.mpr p.dim
+  have ed : dR E ≤ power t 300001 := Nat.cast_le.mpr p.dim
   have rr := fixed_columns big (dR_nonneg E) ed
   have x : ‖offset (U⁻¹*V)‖ = ‖op U-op V‖ := by rw [relative_norm,norm_sub_rev]
   have w := (fixed_width big).trans (low.le.trans (separation_le _ _))

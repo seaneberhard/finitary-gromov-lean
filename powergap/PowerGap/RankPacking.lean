@@ -16,11 +16,11 @@ namespace Sketch
 
 variable {n h r w l i j p q u : ℕ} {g : ℕ → ℕ} {a : Schedule n h r w}
 
-def RankExpansion (a : Schedule n h r w) (l u j : ℕ) (g : ℕ → ℕ) (p c : ℕ) : Prop :=
+def RankExpansion (a : Schedule n h r w) (l u j : ℕ) (g : ℕ → ℕ) (p c m : ℕ) : Prop :=
   ∀ {I E : Type} [Finite I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [DecidableEq (E ≃ₗᵢ[ℝ] E)]
     (i : ℕ) (s : Finset I) (U : I → (E ≃ₗᵢ[ℝ] E)),
-    0 < finrank ℝ E → finrank ℝ E ≤ n → i < j → h ≤ 32*n*finrank ℝ E →
+    0 < finrank ℝ E → finrank ℝ E ≤ n → finrank ℝ E ≤ m → i < j → h ≤ 32*n*finrank ℝ E →
     Dense n h l (finrank ℝ E) (price s U (a.ρ i)) →
     2^(h^2) ≤ (price s U (a.ρ i))^(64*n^2) →
     ¬ RankSplit a l u g i s U →
@@ -45,7 +45,7 @@ theorem rank_packing {c m : ℕ} (pp : 0 < p) (fit : m ≤ n)
     (slots : j*r ≤ n) (fine : ∀ i, a.ρ i ≤ 1/2000) (room : Roomy a)
     (floor : ∀ d ≤ m, h ≤ 16*d^2 →
       ∃ z, z + blockDepth u g d ≤ j ∧ ∀ i, z ≤ i → i < j → 2 ≤ (p:ℝ)*a.δ i)
-    (expand : RankExpansion a l u j g q c) :
+    (expand : RankExpansion a l u j g q c m) :
     CoveredProducts p m (2^h) c := by
   classical
   intro F _ _ _ _ A B dim size sep cover
@@ -62,7 +62,8 @@ theorem rank_packing {c m : ℕ} (pp : 0 < p) (fit : m ≤ n)
   obtain ⟨z,start,le⟩ := floor _ dim count
   obtain ⟨i,E,e₁,e₂,e₃,s,U,L,R,bi,_,pos,space,hi,tracks,high,rank,mass,stop⟩ :=
     rank_selection (tighter a room) base slope minimum weight slots (dim.trans fit) start (many' z)
-  obtain ⟨k,_,t,sub,big,apart⟩ := expand i s U pos space hi rank high mass stop
+  have inj := LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective
+  obtain ⟨k,_,t,sub,big,apart⟩ := expand i s U pos space (inj.trans dim) hi rank high mass stop
   have large : 1 < t.card := (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))).trans_lt big
   obtain ⟨X,hx,Y,hy,ne,_⟩ := exists_ne_map_eq_of_card_lt_of_maps_to
     (f := fun _ => (0:ℕ)) (s := t) (t := {0}) (by simpa using large) (fun _ _ => mem_singleton_self _)

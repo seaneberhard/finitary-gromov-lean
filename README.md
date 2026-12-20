@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{797}{1603}=2.497192763568\ldots
+\alpha_{\ast}=2+\frac{7}{13}=2.538461538461\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+1200000/801500>2+661/1339$ in
+Lean proves $\alpha_{\ast}=1+300000/195000>2+797/1603$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,11 +82,13 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The proof keeps more precise track of the dimensions of successive
-blocks. The [split threshold](powergap/PowerGap/RankSchedule.lean) and
-[tensor order](powergap/PowerGap/SamplingBands.lean) both vary with the
-current dimension. The [length calculation](powergap/PowerGap/RankLength.lean)
-bounds the cost of all remaining splits using the starting dimension.
+The step past $5/2$ comes from counting the conjugates of a short
+word. When the dimension is large, we restrict the conjugating
+rotations to a collection of small subspaces and
+[apply the rotation estimate again](powergap/PowerGap/LocalPrior.lean)
+at a strictly smaller parameter. The
+[simultaneous count](powergap/PowerGap/LocalChunkAll.lean)
+charges all these restrictions to one set of products.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

@@ -15,32 +15,32 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
-variable {t k m j q : ℕ} {big : 2400001 ≤ t}
+set_option exponentiation.threshold 2800000
+variable {t k m j q : ℕ} {big : 600001 ≤ t}
 
-def slack (big : 2400001 ≤ t) (k h : ℕ) := (weak big).δ k * tower t h
+def slack (big : 600001 ≤ t) (k h : ℕ) := (weak big).δ k * tower t h
 
-theorem weak_delta (big : 2400001 ≤ t) (k : ℕ) : 0 < (weak big).δ k := by
+theorem weak_delta (big : 600001 ≤ t) (k : ℕ) : 0 < (weak big).δ k := by
   change 0 < gap _ (tower t 180) k
   have p := tower_pos t 180
   unfold gap
   positivity
 
-theorem slack_pos (big : 2400001 ≤ t) (k h : ℕ) : 0 < slack big k h :=
+theorem slack_pos (big : 600001 ≤ t) (k h : ℕ) : 0 < slack big k h :=
   mul_pos (weak_delta _ _) (tower_pos _ _)
 
-theorem slack_mono (big : 2400001 ≤ t) (k : ℕ) {i j : ℕ} (lt : i ≤ j) :
+theorem slack_mono (big : 600001 ≤ t) (k : ℕ) {i j : ℕ} (lt : i ≤ j) :
     slack big k i ≤ slack big k j :=
   mul_le_mul_of_nonneg_left (tower_mono big lt) (weak_delta big k).le
 
-theorem slack_grows (big : 2400001 ≤ t) (k : ℕ) {i j : ℕ} (lt : i < j)
+theorem slack_grows (big : 600001 ≤ t) (k : ℕ) {i j : ℕ} (lt : i < j)
     {c : ℝ} (p : c ≤ tower t i) : c * slack big k i ≤ slack big k j := by
   rw [slack,slack,mul_left_comm]
   apply mul_le_mul_of_nonneg_left _ (weak_delta _ _).le
   exact (mul_le_mul_of_nonneg_right p (tower_pos _ _).le).trans
     ((sq _).symm.le.trans (tower_raise big lt (by omega)))
 
-theorem slack_bound (big : 2400001 ≤ t) (k : ℕ) {i : ℕ} (lt : i < 180) :
+theorem slack_bound (big : 600001 ≤ t) (k : ℕ) {i : ℕ} (lt : i < 180) :
     slack big k i ≤ (weak big).τ k := by
   let z := tower t 180
   have zp : 0 < z := tower_pos _ _
@@ -55,7 +55,7 @@ theorem slack_bound (big : 2400001 ≤ t) (k : ℕ) {i : ℕ} (lt : i < 180) :
   rw [div_mul_eq_mul_div,div_le_one zp]
   exact a
 
-theorem weak_box (big : 2400001 ≤ t) (k : ℕ) :
+theorem weak_box (big : 600001 ≤ t) (k : ℕ) :
     2+(weak big).δ k ≤ tower t 19515*(weak big).δ k := by
   have p := weak_delta big k
   have v : t^19332+2 ≤ t^19333 := by
@@ -72,7 +72,7 @@ theorem weak_box (big : 2400001 ≤ t) (k : ℕ) :
   have w := mul_le_mul_of_nonneg_right (tower_big big 19515 (by decide)) p.le
   linarith only [z,w]
 
-theorem weak_tiny (big : 2400001 ≤ t) (k : ℕ) (v : k*t^280668 < t^300000)
+theorem weak_tiny (big : 600001 ≤ t) (k : ℕ) (v : k*t^280668 < t^300000)
     {i : ℕ} (lt : i < 180) : slack big k i ≤ 1 :=
   (slack_bound big k lt).trans ((weak big).range _ v).2.le
 

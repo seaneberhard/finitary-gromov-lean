@@ -16,24 +16,31 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 variable {t d e n j i k m l r M L H a : ℕ}
 
-theorem coordinate_price_bound (big : 2400001 ≤ t) (dim : d ≤ t^1200000) :
+theorem coordinate_price_bound (big : 600001 ≤ t) (dim : d ≤ t^300001) :
     d^2+1 ≤ 2^(t^2) := by
-  have a : d^2 ≤ t^2400000 :=
-    (Nat.pow_le_pow_left dim 2).trans_eq (pow_mul t 1200000 2).symm
-  have p : 0 < t^2400000 := pow_pos (by omega) _
+  have a : d^2 ≤ t^600002 :=
+    (Nat.pow_le_pow_left dim 2).trans_eq (pow_mul t 300001 2).symm
+  have p : 0 < t^600002 := pow_pos (by omega) _
   calc
-    _ ≤ 2*t^2400000 := by omega
-    _ ≤ t*t^2400000 := Nat.mul_le_mul_right _ (by omega)
-    _ = t^2400001 := (pow_succ' _ _).symm
-    _ ≤ (2^t)^2400001 := Nat.pow_le_pow_left Nat.lt_two_pow_self.le _
+    _ ≤ 2*t^600002 := by omega
+    _ ≤ t*t^600002 := Nat.mul_le_mul_right _ (by omega)
+    _ = t^600003 := (pow_succ' _ _).symm
+    _ ≤ (2^(t-2))^600003 := by
+      apply Nat.pow_le_pow_left
+      rw [show t-2=t-3+1 by omega,pow_succ']
+      have := Nat.lt_two_pow_self (n := t-3)
+      omega
     _ ≤ 2^(t^2) := by
       rw [← pow_mul,sq]
-      exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left t big)
+      apply Nat.pow_le_pow_right (by decide)
+      refine (Nat.mul_le_mul_left (t-2) (show 600003 ≤ t+2 by omega)).trans ?_
+      have ht : t-2+2=t := by omega
+      nlinarith
 
-theorem sieve_price_bound (big : 2400001 ≤ t) (dim : d ≤ t^1200000)
+theorem sieve_price_bound (big : 600001 ≤ t) (dim : d ≤ t^300001)
     (deg : M ≤ d*t^m) (room : 2+m ≤ j) :
     (d^2+1)^M ≤ 2^(d*t^j) := by
   refine (Nat.pow_le_pow_left (coordinate_price_bound big dim) _).trans ?_
@@ -43,7 +50,7 @@ theorem sieve_price_bound (big : 2400001 ≤ t) (dim : d ≤ t^1200000)
   rw [mul_left_comm,← pow_add]
   exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) room)
 
-theorem filter_discount (big : 2400001 ≤ t) {N : ℕ} (cost : N ≤ 2^k) (i : ℕ) :
+theorem filter_discount (big : 600001 ≤ t) {N : ℕ} (cost : N ≤ 2^k) (i : ℕ) :
     (N:ℝ)*invPower t (i+1)^(2*k) ≤ invPower t i^(2*k) := by
   have h : N ≤ (t^1)^(2*k) := by
     rw [pow_mul]
@@ -55,7 +62,7 @@ theorem filter_discount (big : 2400001 ≤ t) {N : ℕ} (cost : N ≤ 2^k) (i : 
   rw [← mul_pow,← invPower_mul,mul_left_comm,show invPower t 1 = (power t 1)⁻¹ from rfl,
     mul_inv_cancel₀ (power_pos big _).ne',mul_one]
 
-theorem filter_small (big : 2400001 ≤ t) (dp : 0 < d) (dim : d ≤ t^1200000)
+theorem filter_small (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
     (size : e ≤ d*t^l) (deg : M ≤ d*t^m) (room : 2+m ≤ j) (cap : j ≤ l)
     (angle : l < j+(i+i)) :
     2*(filterRank d e (d*t^j) M:ℝ)*(invPower t (i+1)^(d*t^j))^2 ≤ 1 := by

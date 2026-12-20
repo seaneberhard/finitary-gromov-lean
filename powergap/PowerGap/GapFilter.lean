@@ -22,16 +22,16 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {δ ε : ℝ} {L l k t e j m n i a z : ℕ}
   {I : Type} {S : Finset I} {R : I → Rot E} {D : Finset (Rot E)}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
 abbrev GapAt (t e i : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E) :=
   Early D J (arcThreshold t e) (invPower t (i+2))
 
-theorem gap_room (big : 2400001 ≤ t) (i : ℕ) :
+theorem gap_room (big : 600001 ≤ t) (i : ℕ) :
     invPower t (i+2)+8*invPower t (i+2) ≤ invPower t (i+1) := by
-  linarith only [invPower_gain big (by omega : i+1 < i+2) (by norm_num : (9:ℝ) ≤ 2400001)]
+  linarith only [invPower_gain big (by omega : i+1 < i+2) (by norm_num : (9:ℝ) ≤ 600001)]
 
-theorem gap_tiny (big : 2400001 ≤ t) (i : ℕ) : 2*invPower t (i+2) < 1 := by
+theorem gap_tiny (big : 600001 ≤ t) (i : ℕ) : 2*invPower t (i+2) < 1 := by
   linarith only [invPower_tiny big (by omega : 1 ≤ i+2)]
 
 end Sketch

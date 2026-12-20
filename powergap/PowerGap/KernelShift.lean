@@ -22,15 +22,15 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
-theorem shift_entry (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
+theorem shift_entry (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nz : ‖z‖ ≤ 1) (v : Admissible Q J K V) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ (V⁻¹ x),z⟫^2)| ≤
-      (tower t 533300)⁻¹ := by
+      (tower t 123210)⁻¹ := by
   have fit : Fintype.card (Fin 2) ≤ momentOrder t (finrank ℝ E) := by
     rw [Fintype.card_fin]
-    exact (by decide : 2 ≤ 2400001).trans (big.trans
+    exact (by decide : 2 ≤ 600001).trans (big.trans
       ((Nat.le_self_pow (by decide : 65 ≠ 0) _).trans (moment_order_base big _)))
   have d := h V v fit (fun _ => z) (fun _ => x) (fun _ => nz) (fun _ => nx)
   have q (U : Rot E) : ⟪(V*U) z,x⟫ = ⟪U⁻¹ (V⁻¹ x),z⟫ := by
@@ -40,10 +40,10 @@ theorem shift_entry (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
   simp only [prod_const,card_univ,Fintype.card_fin,q] at d
   simpa only [m] using d
 
-theorem shift_kernel (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
+theorem shift_kernel (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nb : ‖B‖ ≤ 1) (v : Admissible Q J K V) :
     law.mean (fun U => ‖B (U⁻¹ (V⁻¹ x))‖^2) - law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      dR E * (tower t 533300)⁻¹ := by
+      dR E * (tower t 123210)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]

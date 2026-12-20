@@ -26,11 +26,11 @@ variable [FiniteDimensional ℝ E] {X Y M N T A J K H S Z : E →L[ℝ] E}
 open scoped commutatorElement
 variable {V W : Rot E} {ε : ℝ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1600000
 variable {t n d : ℕ}
 
 variable [DecidableEq (Rot E)] {D : Finset (Rot E)}
-  {i h q : ℕ} {big : 2400001 ≤ t} {I : Type} [Finite I]
+  {i h q : ℕ} {big : 600001 ≤ t} {I : Type} [Finite I]
   {s₀ : Finset I} {R : I → Rot E} {law : Law E} {Q : Submodule ℝ E}
 
 def StartAt (t b : ℕ) (J : E →L[ℝ] E) (D : Finset (Rot E)) : Prop :=
@@ -59,7 +59,7 @@ theorem near_or_low (one : 1 ∈ D) (bad : ¬ StartAt t b J D)
   rw [sq]
   simpa using mul_mem_mul v one
 
-theorem phase_bad [Nontrivial E] (big : 2400001 ≤ t) (p : ScalarList J K) (one : 1 ∈ D)
+theorem phase_bad [Nontrivial E] (big : 600001 ≤ t) (p : ScalarList J K) (one : 1 ∈ D)
     (bad : ¬ StartAt t b J D) (v : V ∈ D) (hi : invPower t b ≤ |tau (op V)|) :
     PhaseClose J V (invPower t (b+100)) := by
   have r := near_or_low one bad v hi
@@ -67,7 +67,7 @@ theorem phase_bad [Nontrivial E] (big : 2400001 ≤ t) (p : ScalarList J K) (one
   rw [sq,invPower_mul]
   exact r.imp_right And.right
 
-theorem phase_filter [Nontrivial E] {z l : ℕ} (fit : (z+1)*4+(l+4) < (l+4+100)) (big : 2400001 ≤ t) (p : ScalarList J K) (one : 1 ∈ D)
+theorem phase_filter [Nontrivial E] {z l : ℕ} (fit : (z+1)*4+(l+4) < (l+4+100)) (big : 600001 ≤ t) (p : ScalarList J K) (one : 1 ∈ D)
     (bad : ¬ StartAt t (l+4) J D) (c : Commute J (op U)) (d : Commute J (op V))
     (u : PhaseClose J U (invPower t (l+4+100))) (v : PhaseClose J V (invPower t (l+4+100)))
     (e : ‖rotTrace J (V*V)-rotTrace J (U*U)‖ ≤ invPower t (l+4+100))

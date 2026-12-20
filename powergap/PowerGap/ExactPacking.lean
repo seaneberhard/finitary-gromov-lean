@@ -16,33 +16,40 @@ open Rotations Rotations.Sketch
 theorem exclude_ready (t : ℕ) : ¬ ReadyBlock t := fun b =>
   no_design t (design_block b)
 
-set_option exponentiation.threshold 4800000 in
-theorem packing_exact (t : ℕ) (ht : divisorBase ≤ t) :
-    RotationPacking (2^(t^801500)) (t^1200000) (2^(t^(1200000+801500))) :=
-  rank_upgrade (divisorBase_start.trans ht) fun u tu =>
-    no_ready (divisorBase_start.trans (ht.trans tu)) (ht.trans tu) (exclude_ready u)
+set_option exponentiation.threshold 1600000
 
-/-- The one-step estimate admits arbitrary centers. Both the ambient dimension and the
-word length are controlled by the original scale, even when the cardinality scale grows. -/
-theorem covered_products_exact {t u : ℕ} (ht : divisorBase ≤ t) (tu : t ≤ u) :
-    CoveredProducts (2^(t^801499)) (t^1200000) (2^(u^2001500)) (u^2001504) :=
-  rank_scale (divisorBase_start.trans ht) tu
-    (no_ready (divisorBase_start.trans (ht.trans tu)) (ht.trans tu) (exclude_ready u))
+theorem recursive_pack : RecursiveStep divisorBase :=
+  pack_ready le_rfl (fun u _ => exclude_ready u)
+
+/-- Lower starting parameter for the final dimension reduction. -/
+def startParam : ℕ := divisorBase^300001
+
+theorem startParam_large : 600001 ≤ startParam :=
+  divisorBase_start.trans (Nat.le_self_pow (by decide : 300001 ≠ 0) _)
+
+theorem packing_exact (t : ℕ) (ht : startParam ≤ t) :
+    RotationPacking (2^(t^195000)) (t^300000) (2^(t^(300000+195000))) :=
+  recursive_pack.rotation divisorBase_three ht
+
+/-- The recursive estimate admits arbitrary centers and a larger cardinality scale. -/
+theorem covered_products_exact {t u : ℕ} (ht : startParam ≤ t) (tu : t ≤ u) :
+    CoveredProducts (2^(t^194998)) (t^300000) (2^(u^495000)) (u^495004) :=
+  fun {_} _ _ _ _ W B => recursive_pack.wide ht tu W B
 
 /-- The rational endpoint. -/
-def endpoint : ℝ := 1 + (1200000:ℝ)/801500
+def endpoint : ℝ := 1 + (300000:ℝ)/195000
 
 theorem endpoint_gt : 2 < endpoint := by norm_num [endpoint]
 
-theorem endpoint_eq : endpoint = 2 + 797/1603 := by norm_num [endpoint]
+theorem endpoint_eq : endpoint = 2 + 7/13 := by norm_num [endpoint]
 
-theorem endpoint_improves : 2 + 661/1339 < endpoint := by norm_num [endpoint]
+theorem endpoint_improves : 2 + 797/1603 < endpoint := by norm_num [endpoint]
 
-theorem level_start_exists : ∃ x : ℕ, x = divisorBase^1200000 := ⟨_,rfl⟩
+theorem level_start_exists : ∃ x : ℕ, x = startParam^300000 := ⟨_,rfl⟩
 
 def levelStart : ℕ := Classical.choose level_start_exists
 
-theorem level_start_eq : levelStart = divisorBase^1200000 :=
+theorem level_start_eq : levelStart = startParam^300000 :=
   Classical.choose_spec level_start_exists
 
 /-- A dimension multiplier ensuring the least rounding parameter is large enough. -/
@@ -69,9 +76,9 @@ theorem commonCoefficient_small : commonCoefficient < 1/2 :=
 universe u
 
 theorem endpoint_certificate : Certificate.{u} endpoint commonCoefficient := by
-  have h := Fractional.levels (E := 801500) (D := 1200000) (H := 801500)
-    (T := divisorBase) (N := initialDim) (by decide) (by decide) (by decide) (by decide)
-    divisorBase_start (level_start_eq.symm.le.trans (Nat.le_add_left levelStart 2000000000)) initialDim_large packing_exact
+  have h := Fractional.levels (E := 195000) (D := 300000) (H := 195000)
+    (T := startParam) (N := initialDim) (by decide) (by decide) (by decide) (by decide)
+    startParam_large (level_start_eq.symm.le.trans (Nat.le_add_left levelStart 2000000000)) initialDim_large packing_exact
   exact h.certificate initialLevel_large (by positivity) (by norm_num)
 
 end BGT.Gap.Power

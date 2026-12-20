@@ -34,7 +34,7 @@ theorem slots_apply (s : Finset I) (K : (I → D) → (I → D) → E →L[ℝ] 
     (f : Rows (I → D) E) (x : I → D) :
     onSlots s K f x = ∑ z, K (exchange s z x) z (f (exchange s x z)) := rfl
 
-set_option maxHeartbeats 2400000 in
+set_option maxHeartbeats 600002 in
 theorem slots_mul (h : Disjoint s t) :
     onSlots s K * onSlots t L = onSlots (s ∪ t) (combineSlots t K L) := by
   ext f x

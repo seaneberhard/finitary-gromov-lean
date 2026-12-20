@@ -21,7 +21,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m n : ℕ} {C D : ℝ} {f g : Rot E → E →L[ℝ] E}
 
 variable {t : ℕ} {V : Rot E} {u v : Rot E → ℝ} {F G : Rot E → E →L[ℝ] E}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable [FiniteDimensional ℝ E] {Q : Submodule ℝ E}
   {J K H X Y Z B : E →L[ℝ] E} {k : ℕ} {law : Law E}
@@ -64,8 +64,8 @@ theorem spun_deriv (h : Tangent Q J K H) (U : Rot E) :
   rw [transpose_mul,h.skew,mul_neg,mul_neg,mul_zero,add_zero,spun,sub_eq_add_neg]
   simp only [mul_assoc]
 
-theorem Tangent.spun (h : Tangent Q J K H) (big : 2400001 ≤ t)
-    (dim : finrank ℝ E ≤ t^1200000) (z : ‖Z‖ ≤ 1) :
+theorem Tangent.spun (h : Tangent Q J K H) (big : 600001 ≤ t)
+    (dim : finrank ℝ E ≤ t^300001) (z : ‖Z‖ ≤ 1) :
     MatrixWord (h.cayley (stride t)) t 4 (Sketch.spun Z)
       (fun U => H*Sketch.spun Z U - Sketch.spun Z U*H) := by
   have c := (((h.matrix t).mul (MatrixWord.fixed z) big dim).mul (h.matrix t).adj big dim)

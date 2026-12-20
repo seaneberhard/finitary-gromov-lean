@@ -15,10 +15,10 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 variable {t : ℕ} {d r : ℝ}
 
-theorem test_orders (big : 2400001 ≤ t) (d : ℕ) :
+theorem test_orders (big : 600001 ≤ t) (d : ℕ) :
     10*t^(powerLength t d+6) + 17 ≤ momentOrder t d := by
   have p : 1 ≤ t^(powerLength t d+6) := Nat.one_le_pow _ _ (by omega)
   have e : 27*t^(powerLength t d+6) ≤ t^(powerLength t d+6+1) := by
@@ -32,7 +32,7 @@ theorem square_loss {l : ℝ} :
       16384*l^4*(r+1)*d⁻¹ := by
   exact le_of_eq (by ring)
 
-theorem moment_sample_cost (big : 2400001 ≤ t)
+theorem moment_sample_cost (big : 600001 ≤ t)
     {i s h : ℕ} {d r : ℝ} (hi : power t i ≤ d) (lo : r ≤ power t 0)
     (room : h*4+s*2 < i) :
     ((power t s)^2*power t h) * (2*(2*(4*(power t h*(1024*power t h^2*(r+1)*d⁻¹))))) ≤
@@ -45,14 +45,14 @@ theorem moment_sample_cost (big : 2400001 ≤ t)
   have sp := power_pos big s
   have a : (power t h)^4 = power t (h*4) := by simp only [power,Nat.cast_pow,pow_mul]
   have b : (power t s)^2 = power t (s*2) := by simp only [power,Nat.cast_pow,pow_mul]
-  have w := power_gain big room (by norm_num : (65536:ℝ) ≤ 2400001)
+  have w := power_gain big room (by norm_num : (65536:ℝ) ≤ 600001)
   rw [← power_mul,← a,← b] at w
   apply le_of_mul_le_mul_right _ p
   simp only [mul_assoc,inv_mul_cancel₀ p.ne',mul_one]
   linarith only [w,hi,mul_le_mul_of_nonneg_left u
     (show 0 ≤ 32768*(power t h)^4*(power t s)^2 by positivity)]
 
-theorem read_price (big : 2400001 ≤ t) {u : ℝ} {s L : ℕ}
+theorem read_price (big : 600001 ≤ t) {u : ℝ} {s L : ℕ}
     (h : ((power t s)^2*(L:ℝ))*u ≤ 1) :
     u*(L:ℝ) ≤ ((power t s)⁻¹)^2 := by
   rw [inv_pow,← one_div,le_div_iff₀ (pow_pos (power_pos big _) 2)]

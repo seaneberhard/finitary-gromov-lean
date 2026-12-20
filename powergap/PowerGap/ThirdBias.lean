@@ -26,8 +26,8 @@ variable [FiniteDimensional ℝ E] {X Y M N T A J K H S Z : E →L[ℝ] E}
 open scoped commutatorElement
 variable {V W : Rot E} {ε : ℝ}
 
-set_option exponentiation.threshold 4800000
-variable {t i h q n : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)] {D : Finset (Rot E)}
+set_option exponentiation.threshold 1200000
+variable {t i h q n : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)] {D : Finset (Rot E)}
 
 variable {U₀ : Rot E}
 
@@ -49,12 +49,12 @@ theorem real_product (v : bias J V ≤ 1/100) (a : SquaresBias L ε J V U)
   linarith only [p]
 
 omit [DecidableEq (Rot E)] in
-theorem real_third (big : 2400001 ≤ t) {i j k : ℕ}
+theorem real_third (big : 600001 ≤ t) {i j k : ℕ}
     (v : invPower t i ≤ tau (op V)) (b : bias J V ≤ 1/100)
     (a : SquaresBias L (2*invPower t k) J V U)
     (e : ‖ctau J (op W) - ctau J (op U) * ctau J (op V)‖ ≤ 2*invPower t k)
     (p : i+i+i < j) (z : j ≤ k) : invPower t j ≤ tau (op W) := by
-  have l := invPower_gain big p (by norm_num : (5:ℝ) ≤ 2400001)
+  have l := invPower_gain big p (by norm_num : (5:ℝ) ≤ 600001)
   rw [← invPower_mul,← invPower_mul,← sq] at l
   have q := mul_le_mul (pow_le_pow_left₀ (invPower_pos big _).le (v.trans (real_le_bias J _)) 2)
     v (invPower_pos big _).le (sq_nonneg _)

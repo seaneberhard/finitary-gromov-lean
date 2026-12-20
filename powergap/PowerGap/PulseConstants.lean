@@ -13,24 +13,24 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 
 
-theorem tower_up (big : 2400001 ≤ t) (a : ℕ) (v : 2 ≤ a) (h : x ≤ 80000) :
+theorem tower_up (big : 600001 ≤ t) (a : ℕ) (v : 2 ≤ a) (h : x ≤ 80000) :
     x ≤ tower t a := h.trans (tower_big big a v)
 
-theorem tower_times (big : 2400001 ≤ t) {a b c : ℕ} (x₀ : x ≤ tower t a)
+theorem tower_times (big : 600001 ≤ t) {a b c : ℕ} (x₀ : x ≤ tower t a)
     (y₀ : y ≤ tower t b) (u : a < c) (v : b < c) (z : 0 ≤ y) :
     x*y ≤ tower t c :=
   (mul_le_mul x₀ y₀ z (tower_pos _ _).le).trans (radix_product big u v)
 
-theorem tower_steps (big : 2400001 ≤ t) {a c : ℕ} (h : x ≤ tower t a)
+theorem tower_steps (big : 600001 ≤ t) {a c : ℕ} (h : x ≤ tower t a)
     (u : a < c) (n : k ≤ t) (z : 0 ≤ x) : x^k ≤ tower t c :=
   (pow_le_pow_left₀ z h _).trans (tower_raise big u n)
 
-theorem pulse_fourth (big : 2400001 ≤ t) (dim : d ≤ t^1200000) :
+theorem pulse_fourth (big : 600001 ≤ t) (dim : d ≤ t^300001) :
     16*(d:ℝ)^2 < (tower t 12)^5 := by
   have a : 32*(d:ℝ)^2 ≤ tower t 12 :=
     tower_times big (tower_up big 3 (by decide) (by norm_num))
@@ -39,7 +39,7 @@ theorem pulse_fourth (big : 2400001 ≤ t) (dim : d ≤ t^1200000) :
   refine lt_of_lt_of_le ?_ (le_self_pow₀ (tower_one t 12) (by decide : 5 ≠ 0))
   linarith only [a,tower_pos t 12]
 
-theorem pulse_large (big : 2400001 ≤ t) (dim : d ≤ t^1200000) :
+theorem pulse_large (big : 600001 ≤ t) (dim : d ≤ t^300001) :
     (d:ℝ)*(52*((d:ℝ)^2+1)^4+2) < (tower t 12)^2 := by
   have h := strong_dim big dim 3 (by decide)
   have a : (d:ℝ)^2+1 ≤ tower t 5 := by

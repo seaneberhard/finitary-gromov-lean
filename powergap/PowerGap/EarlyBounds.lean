@@ -29,31 +29,31 @@ variable {I F : Type} [Finite I] {S : Finset I} {R : I → Rot E}
 
 variable {D : Finset (Rot E)} {Q m q : ℕ} {a : ℝ}
 
-set_option exponentiation.threshold 4800000
-variable {t e d f i L : ℕ} {big : 2400001 ≤ t}
+set_option exponentiation.threshold 1500000
+variable {t e d f i L : ℕ} {big : 600001 ≤ t}
 
 structure ArcScale (t e d : ℕ) : Prop where
-  lo : 801496 ≤ e
+  lo : 194995 ≤ e
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
-  max : d ≤ t^1200000
+  max : d ≤ t^300001
 
-def openingLength (t : ℕ) := t^398860
-def openingPowers (t : ℕ) := t^398861
-def openingTrace (t : ℕ) := invPower t 199265
+def openingLength (t : ℕ) := t^105362
+def openingPowers (t : ℕ) := t^105363
+def openingTrace (t : ℕ) := invPower t 52516
 
-def openDim (e : ℕ) := min 1200000 (max 803650 (e+1))
-def openIndex (e : ℕ) := max 1000 ((openDim e + 1300 - 801500)/3)
-def openPrice (e v : ℕ) := openIndex e + 800690 - 2*v
+def openDim (e : ℕ) := min 300001 (max 197149 (e+1))
+def openIndex (e : ℕ) := max 1000 ((openDim e + 849 - 194999)/3)
+def openPrice (e v : ℕ) := openIndex e + 194599 - 2*v
 def openGain (e v : ℕ) := 2*v + 5 - openIndex e
 def openStart (e : ℕ) := 2*openIndex e+16
 
-theorem openIndex_range (e : ℕ) : 1000 ≤ openIndex e ∧ openIndex e ≤ 133266 := by
+theorem openIndex_range (e : ℕ) : 1000 ≤ openIndex e ∧ openIndex e ≤ 35283 := by
   unfold openIndex openDim
   omega
 
-theorem openStart_range (e : ℕ) : openStart e ≤ 266548 ∧
-    (801496 ≤ e → ((Rotations.splitAt e)+10)+openStart e ≤ e) := by
+theorem openStart_range (e : ℕ) : openStart e ≤ 70582 ∧
+    (194995 ≤ e → ((Rotations.splitAt e)+10)+openStart e ≤ e) := by
   unfold openStart openIndex openDim Rotations.splitAt
   split <;> omega
 
@@ -70,19 +70,19 @@ abbrev SafeFamily (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
     (S : Finset I) (R : I → Rot E) :=
   EarlyFamily D J (arcLength t) (openingPowers t) S R
 
-theorem two_openingLength (big : 2400001 ≤ t) :
+theorem two_openingLength (big : 600001 ≤ t) :
     2*openingLength t ≤ openingPowers t := by
-  rw [openingLength,openingPowers,pow_succ' t 398860]
+  rw [openingLength,openingPowers,pow_succ' t 105362]
   exact Nat.mul_le_mul_right _ (by omega)
 
-theorem openingLength_pos (big : 2400001 ≤ t) : 0 < openingLength t :=
+theorem openingLength_pos (big : 600001 ≤ t) : 0 < openingLength t :=
   pow_pos (by omega) _
 
-theorem openingPowers_two (big : 2400001 ≤ t) : 2 ≤ openingPowers t := by
+theorem openingPowers_two (big : 600001 ≤ t) : 2 ≤ openingPowers t := by
   have := openingLength_pos big
   exact (show 2 ≤ 2*openingLength t by omega).trans (two_openingLength big)
 
-theorem ArcScale.large (scale : ArcScale t e d) (big : 2400001 ≤ t) : 1024 ≤ d := by
+theorem ArcScale.large (scale : ArcScale t e d) (big : 600001 ≤ t) : 1024 ≤ d := by
   have a := scale.lo
   exact (le_trans (by omega : 1024 ≤ t) (Nat.le_self_pow (by omega : e ≠ 0) _)).trans scale.lower
 

@@ -24,16 +24,16 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
-variable {i h e d j N L : ℕ} {big : 2400001 ≤ t}
+variable {i h e d j N L : ℕ} {big : 600001 ≤ t}
 
 variable {a₀ b₀ c₀ : Finset (Rot E)}
 variable [Finite I] [DecidableEq (Rot E)]
 
 def ArcRound (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (X Y : Rot E) :=
   separation X Y ≤ invPower t 200 ∧
-    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 800300
+    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 193799
 
 def ArcNet (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (c₀ : Finset (Rot E)) :=
   ∀ X ∈ D^(32*L), ∃ Y ∈ c₀, ArcRound D t L P X Y
@@ -61,7 +61,7 @@ theorem Design.arc_net (p : Ready big i h S R J K) (a : Design law Q q t i h S R
   rw [← pow_add] at l
   refine arc_twist big one sym (hc hy) hx l le_rfl ?_
   have t₀ : q+1 ≤ orbitLength t q j := by simpa using orbit_poly big q j 0 (by decide)
-  have d : 5 ≤ t^1200001 := le_trans (by omega : 5 ≤ t) (Nat.le_self_pow (by decide) _)
+  have d : 5 ≤ t^300002 := le_trans (by omega : 5 ≤ t) (Nat.le_self_pow (by decide) _)
   exact le_trans (by omega : _ ≤ orbitLength t q j * 5) (Nat.mul_le_mul_left _ d)
 
 end Sketch

@@ -13,10 +13,10 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 variable {t e d j : ℕ}
 
-theorem common_cost (e : ℕ) (big : 2400001 ≤ t) :
+theorem common_cost (e : ℕ) (big : 600001 ≤ t) :
     (t^50+3)*2 + (t^40+3)*((160*t^((Rotations.splitAt e)+25))*(160*t^((Rotations.splitAt e)+25))) ≤ t^(2*(Rotations.splitAt e)+200) := by
   have tp : 0 < t := by omega
   have h (n : ℕ) : t^n+3 ≤ t^(n+1) := by
@@ -32,7 +32,7 @@ theorem common_cost (e : ℕ) (big : 2400001 ≤ t) :
   simp only [← pow_add]
   exact power_add (by omega) (by omega) (by omega)
 
-theorem common_total (big : 2400001 ≤ t) (lo : t^e ≤ d) (room : (2*(Rotations.splitAt e)+200) ≤ e+(j+4)) :
+theorem common_total (big : 600001 ≤ t) (lo : t^e ≤ d) (room : (2*(Rotations.splitAt e)+200) ≤ e+(j+4)) :
     2^(d*t^(j+4))*2^((t^50+3)*2+(t^40+3)*((160*t^((Rotations.splitAt e)+25))*(160*t^((Rotations.splitAt e)+25)))) ≤
       2^(d*t^(j+5)) := by
   rw [← pow_add]
@@ -43,7 +43,7 @@ theorem common_total (big : 2400001 ≤ t) (lo : t^e ≤ d) (room : (2*(Rotation
   exact (Nat.add_le_add le_rfl h).trans ((two_mul _).symm.le.trans
     (Nat.mul_le_mul_right _ (by omega : 2 ≤ t)))
 
-theorem core_lengths (big : 2400001 ≤ t) {a b : ℕ} (lt : 62 ≤ b) :
+theorem core_lengths (big : 600001 ≤ t) {a b : ℕ} (lt : 62 ≤ b) :
     coreM t * (1*(2*coreH t)) ≤ (a+1)*(2*(2^(t^b))) := by
   have h : coreM t * coreH t ≤ 2^(t^b) := by
     rw [coreM,coreH,← pow_add]

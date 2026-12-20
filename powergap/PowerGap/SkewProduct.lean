@@ -28,7 +28,7 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {U : Rot E} {m L : ℕ}
 
@@ -55,14 +55,14 @@ theorem collect_double (law : Law E) (f : Rot E → ℝ)
   simp only [fullDiff,mul_left_comm (f _) (-8*(dR E)⁻¹)] at p ⊢
   exact p
 
-theorem skew_rule (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
+theorem skew_rule (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1)
     (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) (i j : I) :
     ∃ g : Rot E → ℝ, (∀ U, |g U| ≤ (k+1:ℝ)*(k+2)*16*(dR E)⁻¹ *
         |tau (B*crossGen (b i) (b j)*altWord X (spun Z U) k)|) ∧
       |law.mean (fun U => g U + loopSum (units4 J K) B X (spun Z U) k *
-        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 533260)⁻¹ := by
+        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 123170)⁻¹ := by
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)
   have r := cross_thin (b.orthonormal.1 i) (b.orthonormal.1 j)
   have h := p.tangent s (cross_skew _ _) c

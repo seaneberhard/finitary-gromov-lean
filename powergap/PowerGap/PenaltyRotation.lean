@@ -17,11 +17,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 2400001 ≤ t}
+variable {t k q : ℕ} {big : 600001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -38,7 +38,7 @@ variable [FiniteDimensional ℝ F]
 variable [MeasurableSpace F] [BorelSpace F] {I : Type} [Fintype I] [Nonempty I]
   {e : OrthonormalBasis I ℝ F}
 
-theorem slow_penalty (big : 2400001 ≤ t) (k : ℕ) :
+theorem slow_penalty (big : 600001 ≤ t) (k : ℕ) :
     68*slack big k 100 + 4*temp t*(temp t*(68*slack big k 100)) ≤ slack big k 101 := by
   have a : 340*temp t^2 ≤ tower t 100 := by
     have h : 340 ≤ tower t 90 := le_trans (by norm_num) (tower_big big _ (by decide))

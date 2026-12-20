@@ -13,12 +13,12 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 
 
-theorem tower_margin (big : 2400001 ≤ t) {a b c : ℕ} (x₀ : x ≤ tower t a)
+theorem tower_margin (big : 600001 ≤ t) {a b c : ℕ} (x₀ : x ≤ tower t a)
     (u : a < c) (v : b+1 < c) (q : k ≤ t) :
     x * (tower t c)⁻¹ ≤ ((tower t b)⁻¹)^k := by
   rw [← div_eq_mul_inv,inv_pow,← one_div,div_le_div_iff₀ (tower_pos _ _)
@@ -26,19 +26,19 @@ theorem tower_margin (big : 2400001 ≤ t) {a b c : ℕ} (x₀ : x ≤ tower t a
   exact tower_times big x₀ (tower_raise big (by omega : b < b+1) q) u v
     (pow_nonneg (tower_pos _ _).le _)
 
-theorem pulse_digits (big : 2400001 ≤ t) (a : 801496 ≤ e) (v : e ≤ 1200000) :
-    (4*((digitRank t e * digitBase t e:ℕ):ℝ)^2)^2 * (tower t 398700)⁻¹ ≤ 1 := by
+theorem pulse_digits (big : 600001 ≤ t) (a : 194995 ≤ e) (v : e ≤ 300001) :
+    (4*((digitRank t e * digitBase t e:ℕ):ℝ)^2)^2 * (tower t 105202)⁻¹ ≤ 1 := by
   rw [← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),one_mul]
-  have u := tower_steps big (digit_count big v) (by omega : (2001500-2*e)+22 < 398690)
+  have u := tower_steps big (digit_count big v) (by omega : (495000-2*e)+22 < 105192)
     (by omega : 2 ≤ t) (Nat.cast_nonneg _)
   have y := tower_times big (tower_up big 3 (by decide) (by norm_num : (4:ℝ) ≤ 80000)) u
-    (by decide : 3 < 398691) (by decide) (sq_nonneg _)
+    (by decide : 3 < 105193) (by decide) (sq_nonneg _)
   exact tower_steps big y (by decide) (by omega) (by positivity)
 
-theorem pulse_parameters (big : 2400001 ≤ t) (dim : d ≤ t^1200000) :
-    2*(tower t 533400)⁻¹ ≤ ((tower t 533150)⁻¹)^6 ∧
-    8*(d:ℝ)^6*(tower t 533300)⁻¹ ≤ ((tower t 533150)⁻¹)^6 ∧
-    (d:ℝ)^8*(tower t 533300)⁻¹ ≤ ((tower t 533150)⁻¹)^3 := by
+theorem pulse_parameters (big : 600001 ≤ t) (dim : d ≤ t^300001) :
+    2*(tower t 123310)⁻¹ ≤ ((tower t 123060)⁻¹)^6 ∧
+    8*(d:ℝ)^6*(tower t 123210)⁻¹ ≤ ((tower t 123060)⁻¹)^6 ∧
+    (d:ℝ)^8*(tower t 123210)⁻¹ ≤ ((tower t 123060)⁻¹)^3 := by
   have g := strong_dim big dim 3 (by decide)
   have u := tower_times big (tower_up big 3 (by decide) (by norm_num : (8:ℝ) ≤ 80000))
     (tower_steps big g (by decide : 3 < 4) (by omega : 6 ≤ t) (by positivity))

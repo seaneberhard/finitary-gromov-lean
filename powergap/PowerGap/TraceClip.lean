@@ -59,9 +59,9 @@ theorem clip_floor (tp : 0 < (t:ℝ)) (le : I ≤ B) (p : 0 ≤ x)
   rw [inv_pow,← pow_mul,mul_comm B,← div_eq_mul_inv,div_le_iff₀ (by positivity),
     show (t:ℝ)^(2*B) = (t:ℝ)^((2*B-I)+I) by congr 1; omega,pow_add,← mul_assoc,inv_mul_cancel₀ (by positivity),one_mul]
 
-theorem root_tail (big : 2400001 ≤ t) {v : ℕ} (vp : 0 < v)
+theorem root_tail (big : 600001 ≤ t) {v : ℕ} (vp : 0 < v)
     (pos : 0 ≤ x) (hi : x ≤ ((t:ℝ)^(v-1))⁻¹) :
-    ((t^(2*v):ℕ):ℝ)*((t:ℝ)^443*x^2) ≤ (t:ℝ)^445 := by
+    ((t^(2*v):ℕ):ℝ)*((t:ℝ)^193*x^2) ≤ (t:ℝ)^195 := by
   have tp : (1:ℝ) ≤ t := by exact_mod_cast (by omega : 1 ≤ t)
   rw [Nat.cast_pow]
   refine le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left

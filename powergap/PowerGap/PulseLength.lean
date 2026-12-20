@@ -13,7 +13,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 
@@ -21,24 +21,24 @@ variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 variable {h : ℕ}
 
 def pulseLength (t e q j : ℕ) :=
-  3*(16^(t^398700+1)*(2*orbitLength t q j)) * (digitRank t e*digitBase t e)
+  3*(16^(t^105202+1)*(2*orbitLength t q j)) * (digitRank t e*digitBase t e)
 
-theorem pulse_factor (big : 2400001 ≤ t) : 16^(t^398700+1) ≤ 2^(t^398701) := by
+theorem pulse_factor (big : 600001 ≤ t) : 16^(t^105202+1) ≤ 2^(t^105203) := by
   rw [show (16:ℕ)=2^4 by decide,← pow_mul]
-  have v := pow_pos (by omega : 0 < t) 398700
-  rw [pow_succ' t 398700]
+  have v := pow_pos (by omega : 0 < t) 105202
+  rw [pow_succ' t 105202]
   apply Nat.pow_le_pow_right (by decide)
-  exact le_trans (by omega : 4*(t^398700+1) ≤ 8*t^398700) (Nat.mul_le_mul_right _ (by omega))
+  exact le_trans (by omega : 4*(t^105202+1) ≤ 8*t^105202) (Nat.mul_le_mul_right _ (by omega))
 
-theorem pulse_upper (big : 2400001 ≤ t) (a₀ : 801496 ≤ e) (b₀ : e ≤ 1200000) (q : ℕ)
-    (step : j ≤ t^533140) :
-    pulseLength t e q j ≤ 2^(t^533400)*(q+1) := by
-  have a : 6*(digitRank t e*digitBase t e) ≤ 2^(t^398701) := by
+theorem pulse_upper (big : 600001 ≤ t) (a₀ : 194995 ≤ e) (b₀ : e ≤ 300001) (q : ℕ)
+    (step : j ≤ t^123050) :
+    pulseLength t e q j ≤ 2^(t^123310)*(q+1) := by
+  have a : 6*(digitRank t e*digitBase t e) ≤ 2^(t^105203) := by
     have v := tower_times big (tower_up big 3 (by decide) (by norm_num : (6:ℝ) ≤ 80000))
-      (digit_count big b₀) (by decide : 3 < 398701) (by omega) (Nat.cast_nonneg _)
+      (digit_count big b₀) (by decide : 3 < 105203) (by omega) (Nat.cast_nonneg _)
     unfold tower at v
     exact_mod_cast v
-  have f : 16^(t^398700+1)*(6*(digitRank t e*digitBase t e)) ≤ 2^(t^398702) := by
+  have f : 16^(t^105202+1)*(6*(digitRank t e*digitBase t e)) ≤ 2^(t^105204) := by
     apply (Nat.mul_le_mul (pulse_factor big) a).trans
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (power_add (by omega) (by decide) (by decide))
@@ -49,34 +49,34 @@ theorem pulse_upper (big : 2400001 ≤ t) (a₀ : 801496 ≤ e) (b₀ : e ≤ 12
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide)
     (power_add (by omega) (by decide) (by decide)))
 
-theorem pulse_limit (big : 2400001 ≤ t) (a₀ : 801496 ≤ e) (b₀ : e ≤ 1200000) (len : q ≤ 2^(t^801305)) (step : j ≤ t^533140) :
-    2*pulseLength t e q j ≤ 2^(t^801350) := by
-  have p : 1 ≤ (2:ℕ)^(t^801305) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^801305) := by omega
+theorem pulse_limit (big : 600001 ≤ t) (a₀ : 194995 ≤ e) (b₀ : e ≤ 300001) (len : q ≤ 2^(t^194963)) (step : j ≤ t^123050) :
+    2*pulseLength t e q j ≤ 2^(t^194975) := by
+  have p : 1 ≤ (2:ℕ)^(t^194963) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^194963) := by omega
   refine (Nat.mul_le_mul_left 2 (pulse_upper big a₀ b₀ q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 533400 < 801306)
-    (by decide : 801305 < 801306)
-  have f : t^801306 + 2 ≤ t^801350 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 123310 < 194964)
+    (by decide : 194963 < 194964)
+  have f : t^194964 + 2 ≤ t^194975 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 801306 < 801350) (by decide : 1 < 801350)
+      (by decide : 194964 < 194975) (by decide : 1 < 194975)
   omega
 
-theorem pulse_width (big : 2400001 ≤ t) (a₀ : 801496 ≤ e) (b₀ : e ≤ 1200000) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 533415)⁻¹) (step : j ≤ t^533140) :
-    adjustedWidth t i h (pulseLength t e q j) ≤ (tower t 533400)⁻¹ := by
-  have r : tower t 533415 ≤ ((↑(2^(t^801350):ℕ):ℝ)^100) := by
+theorem pulse_width (big : 600001 ≤ t) (a₀ : 194995 ≤ e) (b₀ : e ≤ 300001) (hi : i < stageCount t) (st : h ≤ 2)
+    (error : q*blockTrack t i h ≤ (tower t 123325)⁻¹) (step : j ≤ t^123050) :
+    adjustedWidth t i h (pulseLength t e q j) ≤ (tower t 123310)⁻¹ := by
+  have r : tower t 123325 ≤ ((↑(2^(t^194975):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 533415 ≤ 801350)).trans
+    exact (tower_mono big (by decide : 123325 ≤ 194975)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
-  have k : (↑(pulseLength t e q j):ℝ) ≤ tower t 533400*((q:ℝ)+1) := by
+  have k : (↑(pulseLength t e q j):ℝ) ≤ tower t 123310*((q:ℝ)+1) := by
     unfold tower
     exact_mod_cast pulse_upper big a₀ b₀ q step
-  have g : pulseLength t e q j * blockTrack t i h ≤ tower t 533400 * (2*(tower t 533415)⁻¹) := by
+  have g : pulseLength t e q j * blockTrack t i h ≤ tower t 123310 * (2*(tower t 123325)⁻¹) := by
     refine (mul_le_mul_of_nonneg_right k (track_positive big _ _).le).trans ?_
     rw [mul_assoc,add_mul,one_mul,two_mul]
     exact mul_le_mul_of_nonneg_left (add_le_add error (track_margin big hi st)) (tower_pos _ _).le

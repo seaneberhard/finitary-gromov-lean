@@ -18,7 +18,7 @@ namespace Sketch
 
 open ContinuousLinearMap TensorProduct Submodule
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
@@ -38,7 +38,7 @@ theorem tilt_gram_symm (D : E →L[ℝ] E) :
   change ⟪adjoint D (D x),y⟫ = ⟪x,adjoint D (D y)⟫
   rw [adjoint_inner_left,adjoint_inner_right]
 
-theorem turn_spectrum (big : 2400001 ≤ t) (h : ‖D‖ ≤ 1)
+theorem turn_spectrum (big : 600001 ≤ t) (h : ‖D‖ ≤ 1)
     (size : ‖vec D‖^2*(power t 507)^(turns t (finrank ℝ E)) ≤ finrank ℝ E) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q * t^(turnRank t (finrank ℝ E)) ≤ finrank ℝ E ∧
       ‖D * Qᗮ.starProjection‖ ≤ 1/100000000 := by

@@ -28,7 +28,7 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 theorem scalar_skew (s : J = 0 ∨ Imaginary J) : adjoint J = -J := by
   rcases s with rfl|s
@@ -76,12 +76,12 @@ theorem loop_zero (s : ScalarList J K) (p : adjoint Y = Y) (B X : E →L[ℝ] E)
       zero_mul,sub_self]
   simp
 
-theorem symmetric_average (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
+theorem symmetric_average (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (z : ‖Z‖ ≤ 1)
     (p : adjoint Z = Z) (b : ‖B‖ ≤ 1) :
     |law.mean (fun U => tau (B*spun Z U)) - tau B * tau Z| ≤ 64*(dR Q+1)*(dR E)⁻¹ := by
   have h : 5*0+4 ≤ momentOrder t (finrank ℝ E) :=
-    (by decide : 5*0+4 ≤ 2400001).trans (big.trans ((Nat.le_self_pow (by decide : 65 ≠ 0) _).trans (moment_order_base big _)))
+    (by decide : 5*0+4 ≤ 600001).trans (big.trans ((Nat.le_self_pow (by decide : 65 ≠ 0) _).trans (moment_order_base big _)))
   have v := trace_residual_mean big dim a s b z b h
   simp_rw [loop_zero s (spun_symm p _),spun_tau] at v
   rw [expect_sub,Law.mean_const,mul_comm (tau Z)] at v

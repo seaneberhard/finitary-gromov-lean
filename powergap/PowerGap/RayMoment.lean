@@ -20,19 +20,19 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {P Q : Submodule ℝ E} {J K B C : E →L[ℝ] E}
   {U V : Rot E} {x y z : E} {law : Law E} {t : ℕ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 theorem ray_flip_inner (W : Rot E) (x z : E) :
     ⟪W z,x⟫ = ⟪W⁻¹ x,z⟫ := by
   change ⟪op W z,x⟫ = ⟪op W⁻¹ x,z⟫
   rw [← adjoint_inner_right (op W),adj_op_inv,real_inner_comm]
 
-theorem ray_flip_test (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
+theorem ray_flip_test (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (nx : ‖x‖ = 1) (ny : ‖y‖ = 1) (nz : ‖z‖ ≤ 1)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ y,z⟫^2)| ≤
-      (tower t 533300)⁻¹ := by
+      (tower t 123210)⁻¹ := by
   let V := negateOn (fieldLine J K (x-y))
   have v := field_sign s (field_sub fx fy)
   have flip : V⁻¹ x = y := by
@@ -40,7 +40,7 @@ theorem ray_flip_test (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
     exact field_swap s (nx.trans ny.symm) orth
   have fit : Fintype.card (Fin 2) ≤ momentOrder t (finrank ℝ E) := by
     rw [Fintype.card_fin]
-    exact (by decide : 2 ≤ 2400001).trans (big.trans
+    exact (by decide : 2 ≤ 600001).trans (big.trans
       ((Nat.le_self_pow (by decide : 65 ≠ 0) _).trans (moment_order_base big _)))
   have d := h V v fit (fun _ => z) (fun _ => x) (fun _ => nz) (fun _ => nx.le)
   have q (U : Rot E) : ⟪(V*U) z,x⟫ = ⟪U⁻¹ y,z⟫ := by
@@ -56,12 +56,12 @@ theorem ray_square_sum {I : Type} [Fintype I] (b : OrthonormalBasis I ℝ E) (B 
   exact sum_congr rfl fun i _ => by
     rw [adjoint_inner_right,sq,real_inner_comm (b i) (B x)]
 
-theorem ray_compare (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
+theorem ray_compare (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (nx : ‖x‖ = 1) (ny : ‖y‖ = 1) (nb : ‖B‖ ≤ 1)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) - law.mean (fun U => ‖B (U⁻¹ y)‖^2) ≤
-      dR E * (tower t 533300)⁻¹ := by
+      dR E * (tower t 123210)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]

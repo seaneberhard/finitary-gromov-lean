@@ -21,33 +21,33 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
-variable {i h e d j N L : ℕ} {big : 2400001 ≤ t}
+variable {i h e d j N L : ℕ} {big : 600001 ≤ t}
 
-theorem arc_design_small (big : 2400001 ≤ t) (hi : d ≤ t^1200000) :
-    (d:ℝ) * (tower t 533300)⁻¹ ≤ invPower t 2000000 := by
+theorem arc_design_small (big : 600001 ≤ t) (hi : d ≤ t^300001) :
+    (d:ℝ) * (tower t 123210)⁻¹ ≤ invPower t 1000000 := by
   rw [invPower,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (power_pos big _),one_mul]
-  have q : (d:ℝ) ≤ power t 1200000 := Nat.cast_le.mpr hi
+  have q : (d:ℝ) ≤ power t 300001 := Nat.cast_le.mpr hi
   refine (mul_le_mul_of_nonneg_right q (power_pos big _).le).trans ?_
   rw [power_mul]
   exact polynomial_le_tower big (by decide) _ (by decide)
 
-theorem arc_precision (big : 2400001 ≤ t) (hi : d ≤ t^1200000) :
-    (d:ℝ)*(tower t 533300)⁻¹ ≤ 1/32 ∧
-      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 533300)⁻¹) ≤ (invPower t 800300)^2 := by
+theorem arc_precision (big : 600001 ≤ t) (hi : d ≤ t^300001) :
+    (d:ℝ)*(tower t 123210)⁻¹ ≤ 1/32 ∧
+      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 123210)⁻¹) ≤ (invPower t 193799)^2 := by
   have h := arc_design_small big hi
-  have p : ((tower t 40)⁻¹)^2 ≤ invPower t 2000000 := by
+  have p : ((tower t 40)⁻¹)^2 ≤ invPower t 1000000 := by
     rw [inv_pow,invPower]
     exact (inv_le_inv₀ (pow_pos (tower_pos _ _) _) (power_pos big _)).mpr
       ((polynomial_le_tower big (by decide) _ (by decide)).trans
         (le_self_pow₀ (tower_one _ _) (by decide)))
   refine ⟨h.trans ((invPower_tiny big (by decide)).trans (by norm_num)),?_⟩
-  rw [sq (invPower t 800300),invPower_mul]
-  linarith only [h,p,invPower_gain big (by decide : 800300+800300 < 2000000)
-    (by norm_num : (32:ℝ) ≤ 2400001)]
+  rw [sq (invPower t 193799),invPower_mul]
+  linarith only [h,p,invPower_gain big (by decide : 193799+193799 < 1000000)
+    (by norm_num : (32:ℝ) ≤ 600001)]
 
-theorem arc_price (big : 2400001 ≤ t) (lo : 54 ≤ j) {d : ℕ} (dp : 0 < d) :
+theorem arc_price (big : 600001 ≤ t) (lo : 54 ≤ j) {d : ℕ} (dp : 0 < d) :
     (t^50+3)*2 ≤ d*t^(j-1) := by
   have tp : 0 < t := by omega
   have b := Nat.mul_le_mul_right (t^50) (show 8 ≤ t by omega)

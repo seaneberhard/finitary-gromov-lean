@@ -17,13 +17,13 @@ namespace Sketch
 
 open ContinuousLinearMap TensorProduct Submodule
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
   {V W : Rot E} {P : Submodule ℝ E} {δ : ℝ}
 
-theorem compressed_recovery {A : Rot E} (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
+theorem compressed_recovery {A : Rot E} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ 1/100000)
     (rec : ‖compression P (A⁻¹*V)-compression P (A⁻¹*W)‖ ≤ ((2:ℝ)^18)⁻¹)
     (v : ‖(op V-op A)*mat Y‖ ≤ (tower t 4)⁻¹)
@@ -43,7 +43,7 @@ theorem compressed_recovery {A : Rot E} (big : 2400001 ≤ t) (dim : finrank ℝ
   exact u.trans_eq (by change (3:ℝ)/10000 = widthAt (t^300000) 3 0; norm_num [widthAt])
 
 theorem small_anchored_square {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
-    (U : L → Rot E) (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
+    (U : L → Rot E) (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ 1/100000)
     (near : ∀ x ∈ r, ∀ y ∈ r,
       ‖(op (U x) - op (U y))*mat Y‖ ≤ (tower t 4)⁻¹) :

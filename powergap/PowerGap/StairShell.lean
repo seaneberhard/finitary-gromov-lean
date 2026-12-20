@@ -21,13 +21,13 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 2400001 ≤ t}
-set_option exponentiation.threshold 4800000
+variable {t : ℕ} {big : 600001 ≤ t}
+set_option exponentiation.threshold 1200000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 omit [DecidableEq (Rot E)] in
-theorem mixes_relax {a w : ℕ} (big : 2400001 ≤ t)
+theorem mixes_relax {a w : ℕ} (big : 600001 ≤ t)
     (mix : Mixes law (invPower t w)) (fit : a ≤ w) : Mixes law (invPower t a) := by
   intro B M b m s
   exact (mix _ _ b m s).trans (add_le_add le_rfl
@@ -35,7 +35,7 @@ theorem mixes_relax {a w : ℕ} (big : 2400001 ≤ t)
       (invPower_mono big fit) 2) (by norm_num)))
 
 omit [DecidableEq (Rot E)] in
-theorem stair_shell {x h y w d : ℕ} (big : 2400001 ≤ t) (small : 3*d+10 ≤ x)
+theorem stair_shell {x h y w d : ℕ} (big : 600001 ≤ t) (small : 3*d+10 ≤ x)
     (large : d ≤ 5900) (heq : h = 2*d+10) (yeq : x = y+d)
     (fit : x+d+10 ≤ w) (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (mix : Mixes law (invPower t w)) (q : ℕ) :

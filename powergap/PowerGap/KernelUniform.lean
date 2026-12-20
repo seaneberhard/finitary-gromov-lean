@@ -22,7 +22,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 omit [FiniteDimensional ℝ E] in
 theorem kernel_twist (U V X W : Rot E) (A : E →L[ℝ] E) :
@@ -36,12 +36,12 @@ theorem kernel_twist (U V X W : Rot E) (A : E →L[ℝ] E) :
 variable [Nontrivial E] [DecidableEq (Rot E)] {ρ : ℝ}
 
 theorem ArcControl.uniform (g : ArcControl E C J K r η δ ρ)
-    (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
+    (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
     (p : P = forbidden J K Q) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
-    (fee : dR E*(tower t 533300)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 123210)⁻¹ ≤ 1/32)
     (near : NearOn (U⁻¹*V) 1 (r+r) (3*η))
     (inside : ∀ i ∈ law.atoms, (X*i.2)⁻¹*(U⁻¹*V)*(X*i.2) ∈ C)
-    (c : 0 ≤ ε) (a : 16*(δ^2 + dR E*(tower t 533300)⁻¹) ≤ ε^2) :
+    (c : 0 ≤ ε) (a : 16*(δ^2 + dR E*(tower t 123210)⁻¹) ≤ ε^2) :
     ‖(op V-op U)*op X*Pᗮ.starProjection‖ ≤ ε := by
   obtain ⟨A,f,cost,small⟩ := g.stable
   refine kernel_restrict big h g.scalar p dim f cost fee ?_ ?_ c a

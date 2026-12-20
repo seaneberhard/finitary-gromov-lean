@@ -37,7 +37,7 @@ theorem scaled_mean (law : Law E) (B M : E →L[ℝ] E) :
       (1/4:ℝ)*((1/4:ℝ)*law.mean (fun U => tau (B*spun M U))) := by
   simp only [spun,smul_mul_assoc,mul_smul_comm,map_smul,smul_eq_mul,law.factor]
 
-variable {t i h q : ℕ} {big : 2400001 ≤ t} {Q : Submodule ℝ E}
+variable {t i h q : ℕ} {big : 600001 ≤ t} {Q : Submodule ℝ E}
   {A : Type} [Finite A] [DecidableEq (Rot E)] {s : Finset A} {R : A → Rot E}
   {J K : E →L[ℝ] E}
 

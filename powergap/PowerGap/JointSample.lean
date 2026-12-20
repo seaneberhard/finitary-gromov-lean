@@ -28,7 +28,7 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
 variable {U : Rot E} {m L : ℕ}
 
@@ -57,7 +57,7 @@ theorem GoodTrace.partial (v : GoodTrace L ε R X Z U) (n : m ≤ L) (i : Fin 4)
     ∑ j ∈ range k, |coordinateError R X Z U m i j| ≤ ε*2^m :=
   (sum_le_sum_of_subset_of_nonneg (range_mono p) (fun _ _ _ => abs_nonneg _)).trans (v m n i)
 
-theorem read_errors {h l : ℕ} (big : 2400001 ≤ t) (b : scaledErrors t h l R X Z U ≤ 1) :
+theorem read_errors {h l : ℕ} (big : 600001 ≤ t) (b : scaledErrors t h l R X Z U ≤ 1) :
     GoodTrace (t^h) (power t l)⁻¹ R X Z U ∧ GoodTrace (t^h) (power t l)⁻¹ R Z X U⁻¹ := by
   have e := inv_nonneg.mpr (power_pos big l).le
   have v := read_price (s := l) (L := t^h) (u := bothErrors (t^h) R X Z U) big b
@@ -69,7 +69,7 @@ theorem read_errors {h l : ℕ} (big : 2400001 ≤ t) (b : scaledErrors t h l R 
 
 variable [Nontrivial E]
 
-variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 2400001 ≤ t}
+variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600001 ≤ t}
     {s : Finset A} {T : A → Rot E}
 
 theorem Design.linear (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)

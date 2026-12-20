@@ -35,8 +35,8 @@ def insertLinear (X Y B : E →L[ℝ] E) (k : ℕ) : (E →L[ℝ] E) →ₗ[ℝ]
 
 variable [Nontrivial E]
 
-theorem joined_trace (h : ∀ i j, Tangent Q J K (H i j)) (big : 2400001 ≤ t)
-    (dim : finrank ℝ E ≤ t^1200000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem joined_trace (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ t)
+    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (k : ℕ) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*altWord X (spun Z U) k)) := by

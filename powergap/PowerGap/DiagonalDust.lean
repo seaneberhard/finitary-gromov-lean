@@ -22,13 +22,13 @@ variable {I W D E : Type} [Fintype I] [DecidableEq I] [Fintype W] [DecidableEq W
   [FiniteDimensional ℝ E] {b : OrthonormalBasis D ℝ E} {Q : Submodule ℝ E}
   {q : Finset D} {J K : E →L[ℝ] E} {i : I}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {t d u : ℕ}
 
-theorem diagonal_dust (lo : 3 ≤ u) (hi : u ≤ 266650) (big : 2400001 ≤ t)
-    (dim : d ≤ t^1200000) :
-    2*((d:ℝ)^2*(tower t 266700)⁻¹) ≤ ((2:ℝ)^(t^u))⁻¹ := by
+theorem diagonal_dust (lo : 3 ≤ u) (hi : u ≤ 61250) (big : 600001 ≤ t)
+    (dim : d ≤ t^300001) :
+    2*((d:ℝ)^2*(tower t 61300)⁻¹) ≤ ((2:ℝ)^(t^u))⁻¹ := by
   have m : 2 ≤ tower t u := (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by omega))
   have h := tower_pos t u
   change _ ≤ (tower t u)⁻¹

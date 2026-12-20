@@ -17,7 +17,7 @@ namespace Sketch
 
 open TensorProduct
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {I D E F L : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -41,20 +41,20 @@ theorem regroup_moves (s : Finset (Rot E))
   apply le_of_sq_le_sq _ (norm_nonneg _)
   exact ((slice_displacement j b d v V).trans (displacement b c v V).symm).le
 
-variable {t i h : ℕ} {big : 2400001 ≤ t}
+variable {t i h : ℕ} {big : 600001 ≤ t}
   [Finite L] [DecidableEq (Rot E)] {s : Finset L} {U : L → Rot E}
 
 theorem no_flat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^65)
     (norm : ‖T‖ = 1) (flat : (finrank ℝ E : ℝ)*‖marginal T‖ ≤ 10)
     (harm : FirstHarmonic b c J K T) :
     ∃ V ∈ relatives s U,
-      blockTrack t i h*tower t 533450 < 2*‖T-rotateFirst b c V T‖ := by
+      blockTrack t i h*tower t 123360 < 2*‖T-rotateFirst b c V T‖ := by
   by_contra! fixed
   let v := fun x => mat T (c x)
   have p : pack c v = T := rebuild c _
   have m : ∑ x, ‖v x‖^2 = 1 := by rw [← pack_norm c,p,norm,one_pow]
   have f (V) (hV : V ∈ relatives s U) :
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 533450 := by
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 123360 := by
     rw [p]
     exact fixed V hV
   rw [← p,pack_cov] at flat

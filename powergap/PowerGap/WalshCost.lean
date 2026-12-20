@@ -23,25 +23,25 @@ variable {q : Finset D} {f : D → L → Bool} [Nonempty M] [DecidableEq M]
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {t a m d : ℕ}
 
 theorem walsh_card (M D : Type) [Fintype M] [Fintype D] [Nonempty D]
-    (dim : Fintype.card D ≤ t^1200000) (bound : Fintype.card M ≤ t^1200000) :
-    Fintype.card (M × (WalshBits D → Bool)) ≤ t^1200000 * (2*t^1200000) := by
+    (dim : Fintype.card D ≤ t^300001) (bound : Fintype.card M ≤ t^300001) :
+    Fintype.card (M × (WalshBits D → Bool)) ≤ t^300001 * (2*t^300001) := by
   rw [Fintype.card_prod]
   exact Nat.mul_le_mul bound ((bits_small D).trans (Nat.mul_le_mul_left _ dim))
 
-theorem walsh_cost (big : 2400001 ≤ t) (size : m ≤ t^1200000 * (2*t^1200000))
-    (dim : d ≤ t^1200000) :
+theorem walsh_cost (big : 600001 ≤ t) (size : m ≤ t^300001 * (2*t^300001))
+    (dim : d ≤ t^300001) :
     (m:ℝ)*(d*(2*(tower t 9)⁻¹)) ≤ (tower t 6)⁻¹ := by
   rw [← mul_assoc,← mul_assoc,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
-  have x := strong_dim big (le_refl (t^1200000)) 6 (by decide)
+  have x := strong_dim big (le_refl (t^300001)) 6 (by decide)
   have y := strong_dim big dim 6 (by decide)
   have l : 2 ≤ tower t 6 := (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big 6 (by decide))
-  have u : (m:ℝ) ≤ (↑(t^1200000 : ℕ):ℝ) * (2*↑(t^1200000 : ℕ)) := by exact_mod_cast size
+  have u : (m:ℝ) ≤ (↑(t^300001 : ℕ):ℝ) * (2*↑(t^300001 : ℕ)) := by exact_mod_cast size
   refine le_trans ?_ (tower_raise big (by decide : 6 < 9) (by omega : 6 ≤ t))
   have v := u.trans (mul_le_mul x (mul_le_mul l x (by positivity) (tower_pos _ _).le)
     (by positivity) (tower_pos _ _).le)

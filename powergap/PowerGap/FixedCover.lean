@@ -25,20 +25,20 @@ variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
  {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
 
-set_option exponentiation.threshold 4800000
-variable {t i h e j : ℕ} {big : 2400001 ≤ t} {law : Law E}
+set_option exponentiation.threshold 1500000
+variable {t i h e j : ℕ} {big : 600001 ≤ t} {law : Law E}
   {a b : Finset (Rot E)} [Finite I] [DecidableEq (Rot E)]
 
 def squareFee (t w d : ℕ) := t^52*((4*w)^2+4*d)
 
 theorem Design.fine_compare (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^533140)
+    (step : j ≤ t^123050)
     (coarse : Net ((relatives S R)^orbitLength t q j) (fixedR t) a)
     (fine : Net ((relatives S R)^orbitLength t q j) (fixedFine t) b) :
     b.card ≤ 2^(squareFee t (finrank ℝ Q) (finrank ℝ E))*a.card := by
   let := Ready.nontrivial p
-  have ed : dR E ≤ power t 1200000 := Nat.cast_le.mpr p.dim
+  have ed : dR E ≤ power t 300001 := Nat.cast_le.mpr p.dim
   obtain ⟨_,sm,rad⟩ := fixed_columns big (dR_nonneg E) ed
   obtain ⟨fit,low⟩ := fixed_record big (dR_nonneg E) ed
   obtain ⟨f,h⟩ := coarse.assign

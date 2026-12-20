@@ -30,7 +30,7 @@ theorem blade_copies (size : r ≤ 2^(2*d)) :
   congr 1
   ring
 
-theorem blade_angle (big : 2400001 ≤ t) (size : r ≤ 2^(2*d)) :
+theorem blade_angle (big : 600001 ≤ t) (size : r ≤ 2^(2*d)) :
     (r:ℝ)^(256*t^j)*invPower t (i+16)^(2*(d*t^j)) ≤ invPower t i^(2*(d*t^j)) := by
   have a : (r:ℝ)^(256*t^j) ≤ power t 16^(2*(d*t^j)) := by
     have b : 2^(512*(d*t^j)) ≤ (t^16)^(2*(d*t^j)) := by
@@ -44,17 +44,17 @@ theorem blade_angle (big : 2400001 ≤ t) (size : r ≤ 2^(2*d)) :
   rw [← mul_pow,← invPower_mul,mul_left_comm,show invPower t 16 = (power t 16)⁻¹ from rfl,
     mul_inv_cancel₀ (power_pos big _).ne',mul_one]
 
-theorem wedge_small (big : 2400001 ≤ t) (dp : 0 < d) (size : n ≤ d*t^1200000)
-    (rank : r ≤ 2^(2*d)) (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 1200001) :
+theorem wedge_small (big : 600001 ≤ t) (dp : 0 < d) (size : n ≤ d*t^300001)
+    (rank : r ≤ 2^(2*d)) (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 300002) :
     2*(((n+d*t^j-1).choose (d*t^j)*r^(256*t^j):ℕ):ℝ) *
       invPower t (i+16)^(2*(d*t^j)) ≤ 1 := by
   have tp : 0 < t := by omega
   have cheap : 8*((n+d*t^j-1:ℕ):ℝ)*invPower t i^2 ≤ ((d*t^j:ℕ):ℝ) := by
     rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _)]
     have a : 8*(n+d*t^j-1) ≤ (d*t^j)*t^(i+i) := by
-      rw [mul_assoc,← pow_add,room,pow_succ' t 1200000,mul_left_comm]
-      refine le_trans (b := 16*(d*t^1200000)) ?_ ?_
-      · have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp (show j ≤ 1200000 by omega))
+      rw [mul_assoc,← pow_add,room,pow_succ' t 300001,mul_left_comm]
+      refine le_trans (b := 16*(d*t^300001)) ?_ ?_
+      · have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp (show j ≤ 300001 by omega))
         omega
       · exact Nat.mul_le_mul_right _ (by omega)
     unfold power
@@ -67,11 +67,11 @@ theorem wedge_small (big : 2400001 ≤ t) (dp : 0 < d) (size : n ≤ d*t^1200000
   exact mul_le_mul (mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg _))
     (blade_angle big rank) (by positivity) (by positivity)
 
-theorem wedge_cost (big : 2400001 ≤ t) (dp : 0 < d) (dim : d ≤ t^1200000)
-    (size : n ≤ d*t^1200000) (rank : r ≤ 2^(2*d)) (hj : j ≤ 1200000) :
+theorem wedge_cost (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
+    (size : n ≤ d*t^300001) (rank : r ≤ 2^(2*d)) (hj : j ≤ 300001) :
     2*((n+d*t^j-1).choose (d*t^j)*r^(256*t^j)) ≤ 2^(d*t^(j+4)) := by
   rw [← Nat.mul_assoc]
-  have c := angular_rectangle_cost big (by decide : 0 ≤ 2400000) hj dim dp size
+  have c := angular_rectangle_cost big (by decide : 0 ≤ 600002) hj dim dp size
   have w : 2 ≤ 4*t^0 := by simp
   refine (Nat.mul_le_mul ((Nat.mul_le_mul_right _ w).trans c) (blade_copies rank)).trans ?_
   rw [← pow_add,mul_left_comm 512,← mul_add]
@@ -82,7 +82,7 @@ theorem wedge_cost (big : 2400001 ≤ t) (dp : 0 < d) (dim : d ≤ t^1200000)
   have b := Nat.mul_le_mul_right (t^(j+3)) (by omega : 513 ≤ t)
   omega
 
-theorem blade_gain (big : 2400001 ≤ t) (j d : ℕ) (enough : 2*(i+16) ≤ 256*z) :
+theorem blade_gain (big : 600001 ≤ t) (j d : ℕ) (enough : 2*(i+16) ≤ 256*z) :
     (invPower t z^d)^(256*t^j) ≤ invPower t (i+16)^(2*(d*t^j)) := by
   have p (a b : ℕ) : invPower t a ^ b = invPower t (a*b) := by
     rw [invPower,invPower,inv_pow,power,power,pow_mul]

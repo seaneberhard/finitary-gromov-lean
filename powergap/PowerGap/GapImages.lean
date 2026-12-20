@@ -26,35 +26,35 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {δ ε : ℝ} {L l k t e j m n i a z : ℕ}
   {I : Type} {S : Finset I} {R : I → Rot E} {D : Finset (Rot E)}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
-theorem orbit_projected_rank (big : 2400001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
-    (top : e ≤ 1200000) (fit : i+2 ≤ 133273) (rank : 801500+3*i ≤ max 804980 (e+1350)) (h : SparseAd t e W H) :
-    finrank ℝ H ≤ finrank ℝ E*t^(800410-i) := by
+theorem orbit_projected_rank (big : 600001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
+    (top : e < 285900) (fit : i+2 ≤ 35290) (rank : 194999+3*i ≤ max 198029 (e+900)) (h : SparseAd t e W H) :
+    finrank ℝ H ≤ finrank ℝ E*t^(194299-i) := by
   have room := projected_level big top scale.lower fit rank
   refine h.2.1.trans ?_
   calc
     _ ≤ t*t^(2*e+2-(powerLength t (finrank ℝ E))) := Nat.mul_le_mul_right _ (by omega)
     _ = t^(2*e+2-(powerLength t (finrank ℝ E))+1) := (pow_succ' t _).symm
-    _ ≤ t^(e+(800410-i)) := Nat.pow_le_pow_right (by omega) (by omega)
+    _ ≤ t^(e+(194299-i)) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ _ := by rw [pow_add]; exact Nat.mul_le_mul_right _ scale.lower
 
 variable [Nontrivial E]
 
-theorem SafeFamily.projected (p : SafeFamily t D J S R) (big : 2400001 ≤ t)
+theorem SafeFamily.projected (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
-    (fit : i+2 ≤ 133273) (lo : 360022 ≤ j) (hi : j ≤ 800510)
-    (pos : 1 ≤ i) (angle : max j (800410-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
-    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(800410-i))
+    (fit : i+2 ≤ 35290) (lo : 82522 ≤ j) (hi : j ≤ 194399)
+    (pos : 1 ≤ i) (angle : max j (194299-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
+    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(194299-i))
     (moved : ∀ x ∈ S, ‖Y (point (R x))-point (R x)‖ ≤ invPower t (i+2)) :
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   obtain ⟨Q,r,v,unit,u⟩ := fixed_images (v := fun x => point (R x)) cut
     (fun _ _ => point_unit _) (gap_tiny big i) moved
   refine p.cheap_count big scale s b thin pos (by omega) (by omega) (by omega)
     (r.trans (rank.trans
-      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (800410-i))))))
-    (le_max_left j (800410-i)) (by omega)
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (194299-i))))))
+    (le_max_left j (194299-i)) (by omega)
     angle v unit ?_
   intro x hx y hy
   have a := u x hx y hy

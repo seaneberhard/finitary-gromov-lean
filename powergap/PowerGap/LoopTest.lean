@@ -21,7 +21,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m n : ℕ} {C D : ℝ} {f g : Rot E → E →L[ℝ] E}
 
 variable {t : ℕ} {V : Rot E} {u v : Rot E → ℝ} {F G : Rot E → E →L[ℝ] E}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable [FiniteDimensional ℝ E] {Q : Submodule ℝ E}
   {J K H X Y Z B : E →L[ℝ] E} {k : ℕ} {law : Law E}
@@ -62,8 +62,8 @@ theorem loopSum_bound (r : ∀ i, ‖R i‖ ≤ 1) (b : ‖B‖ ≤ 1)
 
 variable [Nontrivial E]
 
-theorem Tangent.loop_term (h : Tangent Q J K H) (big : 2400001 ≤ t)
-    (dim : finrank ℝ E ≤ t^1200000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem Tangent.loop_term (h : Tangent Q J K H) (big : 600001 ≤ t)
+    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (s : ‖S‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε) (i j : ℕ) :
     Weight (h.cayley (stride t)) t (5*(i+j)+10) ((i+j+2:ℝ)*(4*ε))
       (fun U => loopTerm S B X (Sketch.spun Z U) i j) := by
@@ -77,8 +77,8 @@ theorem Tangent.loop_term (h : Tangent Q J K H) (big : 2400001 ≤ t)
     (fun U => trace_small c (pow_small (mul_small x (spun_small z U)) j))
   exact (p.sub q big).weaken (by omega) (le_of_eq (by ring))
 
-theorem Tangent.loop_weight (h : Tangent Q J K H) (big : 2400001 ≤ t)
-    (dim : finrank ℝ E ≤ t^1200000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem Tangent.loop_weight (h : Tangent Q J K H) (big : 600001 ≤ t)
+    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε) (small : k+1 ≤ momentOrder t (finrank ℝ E)) :
     Weight (h.cayley (stride t)) t (5*k+12) ((k+1:ℝ)*(k+2)*16*ε)
       (fun U => loopSum R B X (Sketch.spun Z U) k) := by
@@ -98,14 +98,14 @@ theorem Tangent.loop_weight (h : Tangent Q J K H) (big : 2400001 ≤ t)
   exact w.weaken le_rfl (le_of_eq (by simp only [card_range,card_univ,Fintype.card_fin,
     Nat.cast_add,Nat.cast_one,Nat.cast_ofNat]; ring))
 
-theorem Tangent.loop_average (h : Tangent Q J K H) (big : 2400001 ≤ t)
-    (dim : finrank ℝ E ≤ t^1200000) (a : MomentLaw law t Q J K)
+theorem Tangent.loop_average (h : Tangent Q J K H) (big : 600001 ≤ t)
+    (dim : finrank ℝ E ≤ t^300001) (a : MomentLaw law t Q J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε)
     (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum R B X (Sketch.spun Z U) k *
       tau (B*S*insertions X (Sketch.spun Z U) H k))| ≤
-        (tower t 533260)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
+        (tower t 123170)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
   h.weighted big dim a x z (mul_small b s) w k
     (h.loop_weight big dim x z b r e l (by omega)) (by omega)
 

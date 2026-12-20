@@ -21,7 +21,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m n : ℕ} {C D : ℝ} {f g : Rot E → E →L[ℝ] E}
 
 variable {t : ℕ} {V : Rot E} {u v : Rot E → ℝ} {F G : Rot E → E →L[ℝ] E}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable [FiniteDimensional ℝ E] {Q : Submodule ℝ E}
   {J K H X Y Z B : E →L[ℝ] E} {k : ℕ} {law : Law E}
@@ -30,7 +30,7 @@ variable {ε η : ℝ}
 
 section
 omit [FiniteDimensional ℝ E]
-theorem Weight.mul (p : Weight V t m C u) (q : Weight V t n D v) (big : 2400001 ≤ t)
+theorem Weight.mul (p : Weight V t m C u) (q : Weight V t n D v) (big : 600001 ≤ t)
     (a : ∀ U, |u U| ≤ 1) (b : ∀ U, |v U| ≤ 1) :
     Weight V t (m+n+1) (C+D) (fun U => u U*v U) := by
   obtain ⟨w,h,c⟩ := p
@@ -41,7 +41,7 @@ theorem Weight.mul (p : Weight V t m C u) (q : Weight V t n D v) (big : 2400001 
   rw [abs_mul]
   exact (mul_le_of_le_one_left (abs_nonneg _) (a _)).trans (d _)
 
-theorem Weight.sub (p : Weight V t m C u) (q : Weight V t m D v) (big : 2400001 ≤ t) :
+theorem Weight.sub (p : Weight V t m C u) (q : Weight V t m D v) (big : 600001 ≤ t) :
     Weight V t (m+1) (C+D) (fun U => u U-v U) := by
   obtain ⟨w,h,c⟩ := p
   obtain ⟨z,k,d⟩ := q
@@ -57,8 +57,8 @@ end
 
 variable [Nontrivial E]
 
-theorem Tangent.power_right (h : Tangent Q J K H) (big : 2400001 ≤ t)
-    (dim : finrank ℝ E ≤ t^1200000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem Tangent.power_right (h : Tangent Q J K H) (big : 600001 ≤ t)
+    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (e : 0 ≤ ε) (l : Thin H ε) (k : ℕ) :
     Weight (h.cayley (stride t)) t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*(X*Sketch.spun Z U)^k)) := by
@@ -77,8 +77,8 @@ theorem tau_reverse_succ (B X Y : E →L[ℝ] E) (k : ℕ) :
   rw [pow_succ,← mul_assoc,← mul_assoc,tau_comm _ X,alt_reverse]
   simp only [mul_assoc]
 
-theorem Tangent.power_left (h : Tangent Q J K H) (big : 2400001 ≤ t)
-    (dim : finrank ℝ E ≤ t^1200000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem Tangent.power_left (h : Tangent Q J K H) (big : 600001 ≤ t)
+    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (e : 0 ≤ ε) (l : Thin H ε) (k : ℕ) :
     Weight (h.cayley (stride t)) t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*(Sketch.spun Z U*X)^k)) := by

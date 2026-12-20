@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 2400001 ≤ t}
+variable {t k q : ℕ} {big : 600001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -67,7 +67,7 @@ theorem Selected.mixed_op (h : Selected big k u B ν x M T) :
     fun V hv => (d V hv).trans (mixed_cut_error big k dim)
   exact r.not_ge ((h.mixed_cell a w m p).trans (by
     linarith only [invPower_gain big (by decide : 12919 < 12920)
-      (by norm_num : (1:ℝ) ≤ 2400001)]))
+      (by norm_num : (1:ℝ) ≤ 600001)]))
 
 end Sketch
 end BGT.Gap.Power.Rotations

@@ -30,38 +30,38 @@ variable {I F : Type} [Finite I] {S : Finset I} {R : I → Rot E}
 
 variable {D : Finset (Rot E)} {Q m q : ℕ} {a : ℝ}
 
-set_option exponentiation.threshold 4800000
-variable {t e d f i L : ℕ} {big : 2400001 ≤ t}
+set_option exponentiation.threshold 1500000
+variable {t e d f i L : ℕ} {big : 600001 ≤ t}
 variable [Nontrivial E]
 
 open TensorProduct BGT.Gap.Power.Rotations.Sketch.Spectrum
 
-def openingAngle (e : ℕ) := min 199263 ((e+30-801500)/2)
+def openingAngle (e : ℕ) := min 52514 ((e+30-194999)/2)
 
 theorem opening_angle_bound (e : ℕ) :
-    min (e+1) 1200000 < 801482+(openingAngle e+openingAngle e) := by
+    min (e+1) 300001 < 194981+(openingAngle e+openingAngle e) := by
   unfold openingAngle
-  have u := Nat.min_le_right (e+1) 1200000
-  have l := Nat.min_le_left (e+1) 1200000
-  rcases le_total 199263 ((e+30-801500)/2) with h|h
+  have u := Nat.min_le_right (e+1) 300001
+  have l := Nat.min_le_left (e+1) 300001
+  rcases le_total 52514 ((e+30-194999)/2) with h|h
   · rw [min_eq_left h]
     exact lt_of_le_of_lt u (by decide)
   · rw [min_eq_right h]
     exact lt_of_le_of_lt l (by omega)
 
-theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big : 2400001 ≤ t)
+theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (guard : Common t D J S R) (b : NoStart t e D J) (le : startRadius t ≤ δ)
-    (high : 803479 ≤ e) (many : 2^(finrank ℝ E*t^801487) < price S R δ) :
+    (high : 196978 ≤ e) (many : 2^(finrank ℝ E*t^194986) < price S R δ) :
     ∃ V ∈ relatives S R, invPower t (openingAngle e+2) ≤ |tau (op V)| ∧ RawOpening t J V := by
   by_contra! bad
   apply many.not_ge
-  apply guard.thin (j := 801482) big scale s b le (by unfold Rotations.splitAt; split <;> omega)
+  apply guard.thin (j := 194981) big scale s b le (by unfold Rotations.splitAt; split <;> omega)
   intro T sub thin
-  have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^(min (e+1) 1200000) := by
+  have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^(min (e+1) 300001) := by
     rw [finrank_tensorProduct]
     apply Nat.mul_le_mul_left
-    rcases le_total (e+1) 1200000 with h|h
+    rcases le_total (e+1) 300001 with h|h
     · rw [min_eq_left h]
       exact scale.upto
     · rw [min_eq_right h]
@@ -69,21 +69,21 @@ theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (lt_of_lt_of_le
     (by decide : 0 < 2) (openingPowers_two big))
-    (show openingPowers t ≤ t^398959 from Nat.pow_le_pow_right (by omega) (by decide))
-    (by decide : 3 ≤ 360000) (by decide)
-    (show 4 ≤ (e-((Rotations.splitAt e)+10))/2 by have l := scale.lo; unfold Rotations.splitAt; split <;> omega) (by decide : 3 < 532850)
-    (by decide : 532850 < 532851)
+    (show openingPowers t ≤ t^105461 from Nat.pow_le_pow_right (by omega) (by decide))
+    (by decide : 3 ≤ 82500) (by decide)
+    (show 4 ≤ (e-((Rotations.splitAt e)+10))/2 by have l := scale.lo; unfold Rotations.splitAt; split <;> omega) (by decide : 3 < 122760)
+    (by decide : 122760 < 122761)
   have safe : SafeFamily t D J T R := fun x hx y hy => p x (sub hx) y (sub hy)
-  have deg := degree_price big (show openingPowers t ≤ t^398861 from le_rfl) (finrank ℝ E) 360000
-  have decay : (tower t 532850)⁻¹^(finrank ℝ E*t^360000) ≤
-      invPower t (openingAngle e+1)^(finrank ℝ E*t^801482) := by
-    refine le_trans ?_ (resonance_decay_at (a := 360000) big (scale.large big) (by decide) (by unfold openingAngle; omega))
+  have deg := degree_price big (show openingPowers t ≤ t^105363 from le_rfl) (finrank ℝ E) 82500
+  have decay : (tower t 122760)⁻¹^(finrank ℝ E*t^82500) ≤
+      invPower t (openingAngle e+1)^(finrank ℝ E*t^194981) := by
+    refine le_trans ?_ (resonance_decay_at (a := 82500) big (scale.large big) (by decide) (by unfold openingAngle; omega))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
-  refine w.card (i := openingAngle e) (j := 801482) big s b (arcThreshold_pos big e).le
+  refine w.card (i := openingAngle e) (j := 194981) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) T R safe thin (fun x => point (R x))
     (fun x _ => point_unit _) scale.max size
-    (by decide : 2+(360000+398861+19) ≤ 801482) (by omega) (by omega)
+    (by decide : 2+(82500+105363+19) ≤ 194981) (by omega) (by omega)
     (opening_angle_bound e)
     deg decay ?_
   intro x hx y hy ne
@@ -93,7 +93,7 @@ theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big
   have present : (R x)⁻¹ * R y ∈ relatives S R :=
     mem_image.mpr ⟨(x,y),mem_product.mpr ⟨sub hx,sub hy⟩,rfl⟩
   have large : openingTrace t ≤ |tau (op ((R x)⁻¹*R y))| :=
-    (invPower_mono big (by unfold openingAngle; omega : openingAngle e+2 ≤ 199265)).trans
+    (invPower_mono big (by unfold openingAngle; omega : openingAngle e+2 ≤ 52516)).trans
       (not_le.mp low).le
   exact Or.inr ((SafePair.start_or_high (p x (sub hx) y (sub hy)) big b large).resolve_left
     (bad _ present (not_le.mp low).le))

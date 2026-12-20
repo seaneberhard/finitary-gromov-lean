@@ -16,9 +16,9 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace TensorProduct Submodule ContinuousLinearMap
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 3600000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-  {t k : ℕ} {big : 2400001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
+  {t k : ℕ} {big : 600001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
   {ε : ℝ} {f : F → F} {V U : Rot F} {x y z g : F}
 
 variable {Y : Finset (Rot F)} {D : F →L[ℝ] F}
@@ -29,7 +29,7 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
 
 variable {A : Type} [Finite A] {u : Finset A} {B : A → Rot F} {ρ : ℝ}
 
-theorem control_budget (big : 2400001 ≤ t) {d m : ℕ}
+theorem control_budget (big : 600001 ≤ t) {d m : ℕ}
     (_a : d ≤ t^300000) (p : m ≤ t^293590) :
     (t^4+3)*(m*d) ≤ d*t^293595 := by
   have g : 3 ≤ t^4 := by exact le_trans (by omega : 3 ≤ t) (Nat.le_self_pow (by decide) t)
@@ -45,7 +45,7 @@ theorem relative_record (r : ‖Rotations.columns W U-Rotations.columns W V‖ �
   rw [← neg_sub (op U) (op V),neg_mul,norm_neg]
   exact columns_projected r
 
-theorem controlled_price [DecidableEq (Rot F)] (big : 2400001 ≤ t)
+theorem controlled_price [DecidableEq (Rot F)] (big : 600001 ≤ t)
     (a : finrank ℝ F ≤ t^300000) (p : finrank ℝ W ≤ t^293590) (z : 1/10000 ≤ ρ)
     (u₀ : ∀ V ∈ relatives u B, ‖(op V-1)*W.starProjection‖ ≤ (tower t 4)⁻¹ →
       ‖op V-1‖ ≤ 1/10000) :

@@ -49,8 +49,8 @@ theorem Captures.dual (a : Captures s U r ε δ Q) (rank : finrank ℝ P ≤ r)
     _ ≤ ‖P.starProjection y‖ * ‖x‖ := real_inner_le_norm _ _
     _ ≤ _ := (mul_le_mul_of_nonneg_right v (norm_nonneg _)).trans_eq (mul_right_comm _ _ _)
 
-set_option exponentiation.threshold 4800000
-variable {t i h : ℕ} {big : 2400001 ≤ t} [Finite I] [DecidableEq (Rot E)]
+set_option exponentiation.threshold 1500000
+variable {t i h : ℕ} {big : 600001 ≤ t} [Finite I] [DecidableEq (Rot E)]
   {J K : E →L[ℝ] E}
 
 theorem rigid_rel (a : Ready big i h s U J K) :
@@ -62,9 +62,9 @@ theorem rigid_rel (a : Ready big i h s U J K) :
 
 theorem common (a : Ready big i h s U J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures (relatives s U) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 533450)
-        (tower t 533330)⁻¹ Q := by
-  apply CaptureBudget.common (m := 2^(t^533340)) (g := (tower t 533350)⁻¹)
+      Captures (relatives s U) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 123360)
+        (tower t 123240)⁻¹ Q := by
+  apply CaptureBudget.common (m := 2^(t^123250)) (g := (tower t 123260)⁻¹)
     (τ := (outer big).τ i-4*blockTrack t i h)
   have p := (block_δ big i).le.trans (block_base big i h)
   refine ⟨rigid_rel a,capture_dim big a.rank,mul_nonneg p (tower_pos _ _).le,

@@ -22,16 +22,16 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 def gapSpan (t q n : ℕ) :=
   2 * orbitLength t q n * (openingPowers t * (2*arcLength t))
 
-theorem gap_wide (big : 2400001 ≤ t) (q : ℕ) (step : j ≤ n) :
+theorem gap_wide (big : 600001 ≤ t) (q : ℕ) (step : j ≤ n) :
     2*orbitLength t q j ≤ gapSpan t q n := by
   refine (Nat.mul_le_mul_left 2 (length_mono t q step)).trans (Nat.le_mul_of_pos_right _ ?_)
   exact Nat.mul_pos (by unfold openingPowers; exact pow_pos (by omega) _)
@@ -64,16 +64,16 @@ theorem Ready.gap_orbit (p : Ready big i h s₀ R J K) (step : j ≤ n)
   rw [← two_mul]
   exact Nat.mul_le_mul_left _ (length_mono t q step)
 
-theorem gap_wide_twelve (big : 2400001 ≤ t) (q : ℕ) (step : j ≤ n) :
+theorem gap_wide_twelve (big : 600001 ≤ t) (q : ℕ) (step : j ≤ n) :
     12*orbitLength t q j ≤ gapSpan t q n := by
   have a : 6 ≤ openingPowers t :=
-    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 398861 ≠ 0) _)
+    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 105363 ≠ 0) _)
   have b := a.trans (Nat.le_mul_of_pos_right _
     (Nat.mul_pos (by decide : 0 < 2) (arcLength_pos t)))
   rw [show 12*orbitLength t q j = 2*orbitLength t q j*6 by ring]
   exact Nat.mul_le_mul (Nat.mul_le_mul_left _ (length_mono t q step)) b
 
-theorem gap_base (big : 2400001 ≤ t) (q : ℕ) : q+1 ≤ gapSpan t q n := by
+theorem gap_base (big : 600001 ≤ t) (q : ℕ) : q+1 ≤ gapSpan t q n := by
   have x : q+1 ≤ orbitLength t q 0 := by simpa using orbit_poly big q 0 0 (by decide)
   have r := gap_wide_twelve big q (Nat.zero_le n)
   omega

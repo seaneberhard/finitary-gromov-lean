@@ -25,9 +25,9 @@ variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {J K : E →L[ℝ] E} {i : I}
 
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
-variable {t n h : ℕ} {big : 2400001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
+variable {t n h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
 
 def Tested (b : OrthonormalBasis D ℝ E) (J K : E →L[ℝ] E) (q : Finset D)

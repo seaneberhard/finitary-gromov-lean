@@ -20,12 +20,12 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 variable {t d e h i j k l m n Q N : ℕ}
 
 theorem build_screen {B : Type} [Fintype B] (bd : Fintype.card B = d*2)
-    (big : 2400001 ≤ t) (dp : 0 < d) (dim : d ≤ t^1200000)
-    (qp : 0 < Q) (q : Q ≤ t^398959) (lower : 3 ≤ h) (upper : h ≤ 800000)
+    (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
+    (qp : 0 < Q) (q : Q ≤ t^105461) (lower : 3 ≤ h) (upper : h ≤ 200000)
     (high : 4 ≤ k) (long : 3 < l) (span : l < j) :
     Nonempty (Screen B Q (2^(t^j)) (d*t^h) (t^12) t (invPower t k) (tower t l)⁻¹) := by
   have tp : 0 < t := by omega

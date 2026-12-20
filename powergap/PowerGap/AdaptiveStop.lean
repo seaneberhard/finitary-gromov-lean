@@ -22,10 +22,10 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 theorem Design.adaptive_advance (scale : BlockScale t (finrank ℝ E) e)
@@ -68,7 +68,7 @@ theorem Design.adaptive_stop (scale : BlockScale t (finrank ℝ E) e)
   have y := (invPower_pos big _).trans_le (a.trans (real_le_bias J _))
   have dim := scale.hi
   have l := (enough_arc big).trans (mul_le_mul_of_nonneg_left
-    (invPower_mono big (by unfold Rotations.splitAt; split <;> omega : e-((Rotations.splitAt e)+10) ≤ 600000)) (by positivity))
+    (invPower_mono big (by unfold Rotations.splitAt; split <;> omega : e-((Rotations.splitAt e)+10) ≤ 150000)) (by positivity))
   linarith only [l,y]
 
 end Sketch

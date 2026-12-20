@@ -18,17 +18,17 @@ namespace Sketch
 namespace CutGram
 
 variable {I : Type} [Fintype I] [DecidableEq I] {β : ℝ}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 variable {t d j k l m a u : ℕ}
 
 variable {N : ℕ}
 
-theorem tier_ranges (big : 2400001 ≤ t) (y : t^801497 ≤ d)
+theorem tier_ranges (big : 600001 ≤ t) (y : t^194996 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     TierRange N (listOrder t d) (Nat.log t d) (N/2) (splitSize t d) := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
   have a := powerLength_hi t d
-  have b : 3 * powerLength t d ≤ max 10200 (4 * Nat.log t d - 3198800) := by
+  have b : 3 * powerLength t d ≤ max 10200 (4 * Nat.log t d - 774396) := by
     unfold powerLength
     omega
   unfold listOrder
@@ -39,7 +39,7 @@ theorem tier_ranges (big : 2400001 ≤ t) (y : t^801497 ≤ d)
   generalize Nat.log t d = e at h s₁ s₂ b ⊢
   constructor <;> omega
 
-theorem tier_room (big : 2400001 ≤ t) (y : t^801497 ≤ d)
+theorem tier_room (big : 600001 ≤ t) (y : t^194996 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     t^((splitSize t d)+N/2+50) ≤ d := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y

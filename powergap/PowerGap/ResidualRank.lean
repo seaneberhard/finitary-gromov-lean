@@ -15,10 +15,10 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {t k q j : ℕ} {a b d l e x : ℝ}
 
-theorem subspace_margin (big : 2400001 ≤ t) (p : 0 < d) (dim : d ≤ power t 300000)
+theorem subspace_margin (big : 600001 ≤ t) (p : 0 < d) (dim : d ≤ power t 300000)
     (h : invPower t 3 < a) :
     2*(invPower t 5/d) ≤ a/d-2*(tower t 4)⁻¹ := by
   have v : (tower t 4)⁻¹ ≤ invPower t 5/d := by
@@ -27,11 +27,11 @@ theorem subspace_margin (big : 2400001 ≤ t) (p : 0 < d) (dim : d ≤ power t 3
     rw [← power_mul, mul_inv, ← div_eq_mul_inv]
     exact div_le_div_of_nonneg_left (invPower_pos big _).le p dim
   have m := div_le_div_of_nonneg_right ((invPower_gain big (by decide : 3 < 5)
-    (by norm_num : (4:ℝ) ≤ 2400001)).trans h.le) p.le
+    (by norm_num : (4:ℝ) ≤ 600001)).trans h.le) p.le
   rw [mul_div_assoc] at m
   linarith only [v,m]
 
-theorem subspace_floor (big : 2400001 ≤ t) (up : j ≤ 4950)
+theorem subspace_floor (big : 600001 ≤ t) (up : j ≤ 4950)
     (low : power t 293598 ≤ d) (dim : d ≤ power t 300000) :
     ∃ k : ℕ, (k:ℝ) ≤ d*invPower t (j+1650) ∧
       invPower t (302000+j) ≤ (k:ℝ)*(invPower t 5/d)^2 := by
@@ -55,7 +55,7 @@ theorem subspace_floor (big : 2400001 ≤ t) (up : j ≤ 4950)
   rw [le_div_iff₀ (sq_pos_of_pos p)]
   linarith only [w]
 
-theorem subspace_eigen (big : 2400001 ≤ t) (p : 0 < d) (dim : d ≤ power t 300000)
+theorem subspace_eigen (big : 600001 ≤ t) (p : 0 < d) (dim : d ≤ power t 300000)
     (q : 0 ≤ l) (h : 2*(invPower t 5/d)*l ≤ b+invPower t 5/d*l) :
     invPower t 300005*l ≤ b := by
   have v : invPower t 300005 ≤ invPower t 5/d := by

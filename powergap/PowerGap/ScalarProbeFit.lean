@@ -16,20 +16,20 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule ContinuousLinearMap
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   {Y Z D X : F →L[ℝ] F} {Q T : Submodule ℝ F}
-  {t k r : ℕ} {big : 2400001 ≤ t} {s ε : ℝ}
+  {t k r : ℕ} {big : 600001 ≤ t} {s ε : ℝ}
   {I : Type} {u : Finset I} {B : I → Rot F}
 
-theorem probe_room (big : 2400001 ≤ t) {d : ℕ} (dim : t^293598 ≤ d) :
+theorem probe_room (big : 600001 ≤ t) {d : ℕ} (dim : t^293598 ≤ d) :
     4*(2*t^280668) ≤ d := by
   have p : 0 < t := by omega
   rw [← mul_assoc]
   exact (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
     ((pow_succ' t 280668).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans dim))
 
-theorem probe_vec_tiny (big : 2400001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
+theorem probe_vec_tiny (big : 600001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
     (p : ‖X‖ ≤ invPower t 300000) : ‖vec X‖ ≤ 1 := by
   have d : (finrank ℝ F:ℝ) ≤ power t 300000 := Nat.cast_le.mpr dim
   apply le_of_sq_le_sq _ zero_le_one
@@ -39,7 +39,7 @@ theorem probe_vec_tiny (big : 2400001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
   rw [invPower_pow]
   exact (power_inv_bound big (by decide : 300000+0 ≤ 300000*2)).trans (invPower_one big _)
 
-theorem probe_vec_cut (big : 2400001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
+theorem probe_vec_cut (big : 600001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
     (p : ‖vec D‖ ≤ 1) (e : ‖D-X-Y‖ ≤ invPower t 300000) :
     ‖vec (Y+X)‖ ≤ 2 := by
   have u := probe_vec_tiny big dim e
@@ -49,7 +49,7 @@ theorem probe_vec_cut (big : 2400001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
   rw [h]
   exact (norm_sub_le _ _).trans (by linarith only [p,u])
 
-theorem scalar_small_hs (big : 2400001 ≤ t) (rank : t^293598 ≤ finrank ℝ F)
+theorem scalar_small_hs (big : 600001 ≤ t) (rank : t^293598 ≤ finrank ℝ F)
     (m : ‖vec (s • (1:F →L[ℝ] F))‖ ≤ 6) : |s| ≤ invPower t 146797 := by
   have d : power t 293598 ≤ (finrank ℝ F:ℝ) := Nat.cast_le.mpr rank
   have p := (power_pos big _).trans_le d
@@ -60,7 +60,7 @@ theorem scalar_small_hs (big : 2400001 ≤ t) (rank : t^293598 ≤ finrank ℝ F
   rw [invPower_pow,invPower,mul_comm,← div_eq_mul_inv,le_div_iff₀ (power_pos big _)]
   exact (power_gain big (by decide) (by norm_num)).trans d
 
-theorem probe_scalar_hs (big : 2400001 ≤ t) (rank : t^293598 ≤ finrank ℝ F)
+theorem probe_scalar_hs (big : 600001 ≤ t) (rank : t^293598 ≤ finrank ℝ F)
     (dim : finrank ℝ F ≤ t^300000) (b : ‖vec X‖ ≤ 1)
     (e : RankError (X-s • 1) (2*t^280668) (invPower t 300000)) :
     ‖vec (s • (1:F →L[ℝ] F))‖ ≤ 6 ∧ |s| ≤ invPower t 146797 := by

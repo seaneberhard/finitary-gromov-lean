@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ContinuousLinearMap InnerProductSpace
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
-variable {q t j m k n : ℕ} {big : 2400001 ≤ t} {L : F →ₗᵢ[ℝ] E}
+variable {q t j m k n : ℕ} {big : 600001 ≤ t} {L : F →ₗᵢ[ℝ] E}
   {D a b c d e : Finset (Rot E)} {U V W H Y Z : Rot E} {x y : F} {r η ε : ℝ}
 
 variable [DecidableEq (Rot E)] {a' d' : Finset (Rot E)} {v : Fin m → F}
@@ -56,7 +56,7 @@ theorem step_card {G m a b c d K : ℕ} (p : 0 < G) (before : G^m*c ≤ K*a)
     _ = _ := by ring
 
 omit [FiniteDimensional ℝ F] in
-theorem Surviving.advance [Nontrivial E] (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
+theorem Surviving.advance [Nontrivial E] (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (h : Surviving t j D L a c b d H v) (room : m < testCount t) (r : ‖x‖ = 1)
     (u : U ∈ D^testLength t) (e : ∀ i, ‖U (L (v i))-L (v i)‖ ≤ testError t)
     (sub : a' ⊆ b) (k : b.card ≤ testFactor t*a'.card) (hold : ∀ V ∈ a', Kept t L x V)

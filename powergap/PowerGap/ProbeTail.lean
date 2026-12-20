@@ -17,11 +17,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 2400001 ≤ t}
+variable {t k q : ℕ} {big : 600001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -39,19 +39,19 @@ variable {D X Y : F →L[ℝ] F} {f₁ f₂ : F → F}
 open Submodule
 variable {Q T : Submodule ℝ F}
 
-theorem exponential_pad (big : 2400001 ≤ t) : power t 300000 * exp 8 ≤ exp (2*power t 2) := by
+theorem exponential_pad (big : 600001 ≤ t) : power t 300000 * exp 8 ≤ exp (2*power t 2) := by
   have a : (t:ℝ) ≤ exp t := by linarith only [Real.add_one_le_exp (t:ℝ)]
   unfold power
   rw [Nat.cast_pow,Nat.cast_pow]
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _) a _)
     (exp_pos _).le).trans ?_
   rw [← exp_nat_mul,← exp_add,exp_le_exp]
-  have m : (2400001:ℝ) ≤ t := by exact_mod_cast big
+  have m : (600001:ℝ) ≤ t := by exact_mod_cast big
   norm_num only [Nat.cast_ofNat]
   nlinarith only [m,mul_le_mul_of_nonneg_right m (Nat.cast_nonneg t)]
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-theorem probe_tail (big : 2400001 ≤ t) (g z : F) (l : power t 2 ≤ |⟪z,g⟫|) :
+theorem probe_tail (big : 600001 ≤ t) (g z : F) (l : power t 2 ≤ |⟪z,g⟫|) :
     ⟪z,g⟫^2 ≤ invPower t 300000*peak 4 z g := by
   rw [invPower,le_inv_mul_iff₀ (power_pos big _)]
   let u := |⟪z,g⟫|
@@ -74,7 +74,7 @@ theorem probe_tail (big : 2400001 ≤ t) (g z : F) (l : power t 2 ≤ |⟪z,g⟫
       exact le_add_of_nonneg_left (exp_pos _).le
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-theorem tail_product (big : 2400001 ≤ t) (g z : F) (ap : 0 ≤ a) (al : a ≤ 1) :
+theorem tail_product (big : 600001 ≤ t) (g z : F) (ap : 0 ≤ a) (al : a ≤ 1) :
     a*⟪z,g⟫^2 ≤ power t 4*a + invPower t 300000*peak 4 z g := by
   rcases le_total |⟪z,g⟫| (power t 2) with lo|hi
   · have h := pow_le_pow_left₀ (abs_nonneg _) lo 2
@@ -86,7 +86,7 @@ theorem tail_product (big : 2400001 ≤ t) (g z : F) (ap : 0 ≤ a) (al : a ≤ 
       (le_add_of_nonneg_left (mul_nonneg (power_pos big _).le ap)))
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-theorem row_tail (big : 2400001 ≤ t) (g y : F) (ap : 0 ≤ a) (al : a ≤ 1) :
+theorem row_tail (big : 600001 ≤ t) (g y : F) (ap : 0 ≤ a) (al : a ≤ 1) :
     a*⟪y,g⟫^2 ≤ ‖y‖^2*(power t 4*a + invPower t 300000*peak 4 (‖y‖⁻¹ • y) g) := by
   have v := mul_le_mul_of_nonneg_left (tail_product big g (‖y‖⁻¹ • y) ap al) (sq_nonneg ‖y‖)
   refine le_trans (le_of_eq ?_) v
@@ -103,7 +103,7 @@ theorem row_integrable (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (y : F) :
   (int_add ((meanSq_int c b).const_mul (power t 4))
     ((peak_integrable 4 (‖y‖⁻¹ • y)).const_mul (invPower t 300000))).const_mul _
 
-theorem row_mean (big : 2400001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (y : F) :
+theorem row_mean (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (y : F) :
     (∫ g, rowCharge t f y g ∂stdGaussian F) ≤
       ‖y‖^2*(power t 4*meanSq f + invPower t 300000*2) := by
   have n : ‖‖y‖⁻¹ • y‖ ≤ 1 := by
@@ -117,7 +117,7 @@ theorem row_mean (big : 2400001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ 
   exact mul_le_mul_of_nonneg_left (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left (peak_mean _ n) (invPower_pos big _).le)) (sq_nonneg _)
 
-theorem probe_tail_estimate (big : 2400001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
+theorem probe_tail_estimate (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
     (X : F →L[ℝ] F) :
     probeSq f X ≤ ‖vec X‖^2*(power t 4*meanSq f + invPower t 300000*2) := by
   let e := stdOrthonormalBasis ℝ F
@@ -138,7 +138,7 @@ theorem probe_tail_estimate (big : 2400001 ≤ t) (c : Continuous f) (b : ∀ g,
   unfold y
   rw [← vec_norm,vec_adjoint]
 
-theorem probe_tight {i j : ℕ} (big : 2400001 ≤ t) (room : 4+(i+1) ≤ j) (top : i+1 ≤ 300000)
+theorem probe_tight {i j : ℕ} (big : 600001 ≤ t) (room : 4+(i+1) ≤ j) (top : i+1 ≤ 300000)
     (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (e : meanSq f ≤ invPower t j)
     (m : ‖vec X‖ ≤ 8) :
     probeSq f X ≤ invPower t i := by
@@ -150,7 +150,7 @@ theorem probe_tight {i j : ℕ} (big : 2400001 ≤ t) (room : 4+(i+1) ≤ j) (to
     ((mul_le_mul_of_nonneg_left a (sq_nonneg _)).trans
     ((mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) m 2) (by positivity)).trans ?_))
   linarith only [invPower_gain big (by omega : i < i+1)
-    (by norm_num : (192:ℝ) ≤ 2400001)]
+    (by norm_num : (192:ℝ) ≤ 600001)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

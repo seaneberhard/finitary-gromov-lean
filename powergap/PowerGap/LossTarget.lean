@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 2400001 ≤ t}
+variable {t k q : ℕ} {big : 600001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -45,7 +45,7 @@ theorem FitsBasis.disperses (r : t^293598 ≤ finrank ℝ F) (h : WeakLaw big k 
   exact (capped_reach r (b.orthonormal.norm_eq_one i) h f hf c m).disperses
 
 def MeanObstruction (t : ℕ) : Prop :=
-  ∃ (big : 2400001 ≤ t) (I F : Type) (_ : Finite I) (_ : NormedAddCommGroup F)
+  ∃ (big : 600001 ≤ t) (I F : Type) (_ : Finite I) (_ : NormedAddCommGroup F)
     (_ : InnerProductSpace ℝ F) (_ : FiniteDimensional ℝ F) (_ : Nontrivial F)
     (_ : MeasurableSpace F) (_ : BorelSpace F) (_ : DecidableEq (Rot F))
     (k : ℕ) (u : Finset I) (B : I → Rot F) (ν : Law F),

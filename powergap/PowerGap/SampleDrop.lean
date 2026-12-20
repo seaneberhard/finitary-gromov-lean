@@ -17,7 +17,7 @@ namespace Sketch
 
 open TensorProduct ContinuousLinearMap Submodule
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
 variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E}
@@ -44,7 +44,7 @@ theorem defect_symm (u : I → Table M A) (v : (I → A) → E) :
     ⟪x,y-(finrank ℝ E : ℝ) • mat (sampled u v) y⟫
   rw [inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,q]
 
-theorem discarded (big : 2400001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
+theorem discarded (big : 600001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
     (small : ‖vec D‖^2 * power t 516 ≤ (finrank ℝ E : ℝ)) :
     ∃ P : Submodule ℝ E, finrank ℝ P * t^488 ≤ finrank ℝ E ∧
       ‖D*Pᗮ.starProjection‖ ≤ 1/100000 := by
@@ -62,7 +62,7 @@ theorem discarded (big : 2400001 ≤ t) (symm : D.toLinearMap.IsSymmetric)
   · have m : power t 488 * (100000:ℝ)^2 ≤ power t 516 := by
       rw [mul_comm]
       refine (mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (by norm_num)
-        ((by norm_num : (100000:ℝ) ≤ 2400001).trans (power_big big 1 le_rfl)) 2))
+        ((by norm_num : (100000:ℝ) ≤ 600001).trans (power_big big 1 le_rfl)) 2))
         (power_pos big _).le).trans ?_
       rw [sq,power_mul,power_mul]
       exact power_mono big (by decide)

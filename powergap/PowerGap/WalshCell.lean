@@ -18,28 +18,28 @@ namespace Sketch
 
 open TensorProduct
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {I L E D M : Type} [Fintype I] [DecidableEq I] [Fintype M] [Fintype D]
   [Finite L] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {s : Finset L} {U : L → Rot E} {t i h : ℕ} {big : 2400001 ≤ t}
+  {s : Finset L} {U : L → Rot E} {t i h : ℕ} {big : 600001 ≤ t}
 
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem walsh_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^533220)
-    {samples : ℕ} (ys : samples ≤ 1200000) (fee : Fintype.card I*t^samples ≤ t^801440)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^123130)
+    {samples : ℕ} (ys : samples ≤ 300001) (fee : Fintype.card I*t^samples ≤ t^194939)
     {z : Finset D} {f : D → WalshBits D → Bool} (tag : GoodTag z f) {R : Submodule ℝ E}
-    (bad : ∀ x ∉ z, b x ∈ R) (rankR : (finrank ℝ R)^2 ≤ finrank ℝ E*t^801440)
-    (stable : Fixed (relatives s U) id R.starProjection (blockTrack t i h*tower t 533465))
+    (bad : ∀ x ∉ z, b x ∈ R) (rankR : (finrank ℝ R)^2 ≤ finrank ℝ E*t^194939)
+    (stable : Fixed (relatives s U) id R.starProjection (blockTrack t i h*tower t 123375))
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 533450))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 123360))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy (taggedRows f u) v ≤ 4*Fintype.card (I → Fin (t^samples) × (WalshBits D → Bool))) :
-    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 533465) ≤ (tower t 533240)⁻¹ →
+    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 123375) ≤ (tower t 123150)⁻¹ →
     ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
     ∃ z ⊆ r, z.Nonempty ∧
-      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^801469)*price z U ((weak big).ρ 0) ∧
+      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^194968)*price z U ((weak big).ρ 0) ∧
       ∀ x ∈ z, ∀ y ∈ z,
         ‖(op (U x*W) - op (U y*W))*mat (sampled (taggedRows f u) v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
@@ -52,26 +52,26 @@ theorem walsh_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
     exact stable_charge big fee rankR
   have m : (U y)⁻¹*U x ∈ relatives s U :=
     mem_image.mpr ⟨(y,x),mem_product.mpr ⟨inc (sub hy),inc (sub hx)⟩,rfl⟩
-  have d : Fintype.card D ≤ t^1200000 := (Module.finrank_eq_card_basis b.toBasis).ge.trans a.dim
+  have d : Fintype.card D ≤ t^300001 := (Module.finrank_eq_card_basis b.toBasis).ge.trans a.dim
   rw [← op_left (U y*W)⁻¹,← mul_assoc,mul_sub,← map_mul,← map_mul,inv_mul_cancel,map_one,sub_mul,
     one_mul]
-  have jo : Fintype.card I ≤ t^1200000 := ord.trans (Nat.pow_le_pow_right tp (by decide))
-  have sz : Fintype.card (Fin (t^samples)) ≤ t^1200000 := by
+  have jo : Fintype.card I ≤ t^300001 := ord.trans (Nat.pow_le_pow_right tp (by decide))
+  have sz : Fintype.card (Fin (t^samples)) ≤ t^300001 := by
     rw [Fintype.card_fin]
     exact Nat.pow_le_pow_right tp ys
   have all := walsh_card _ _ d sz
-  have ds : Fintype.card D ≤ t^1200000 * (2*t^1200000) :=
+  have ds : Fintype.card D ≤ t^300001 * (2*t^300001) :=
     d.trans (Nat.le_mul_of_pos_right _ (by positivity))
   have act := test_shift test m hw
   rw [show W⁻¹*((U y)⁻¹*U x)*W = (U y*W)⁻¹*(U x*W) by
     rw [mul_inv_rev]; simp only [mul_assoc]] at act
-  have ep := mul_pos (turn_positive big i h) (tower_pos t 533450)
+  have ep := mul_pos (turn_positive big i h) (tower_pos t 123360)
   have p := padded_motion b (by positivity) act (fix y hy x hx) (walsh_cost big ds d) (walsh_cost big all d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
   have bd := (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-    (tower_mono big (by decide : 533450 ≤ 533465)) (turn_positive big i h).le)
+    (tower_mono big (by decide : 123360 ≤ 123375)) (turn_positive big i h).le)
     (by positivity : (0:ℝ) ≤ 2*(q:ℝ)+1)).trans bound
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 533230) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 123140) (by decide)
     bd (by positivity) (array_size big d ord)))
 
 end Sketch

@@ -23,29 +23,29 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {P Q : Submodule ℝ E} {Y W : E ⊗[ℝ] E} {M J K : E →L[ℝ] E} {r : ℕ} {δ ε : ℝ}
   {I : Type} {s : Finset I} {U : I → Rot E} {τ : ℝ}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
-variable {t i h : ℕ} {big : 2400001 ≤ t} {H : Submodule ℝ (E ⊗[ℝ] E)}
+variable {t i h : ℕ} {big : 600001 ≤ t} {H : Submodule ℝ (E ⊗[ℝ] E)}
   [Finite I] [DecidableEq (Rot E)]
 
 theorem Ready.pair_rows (a : Ready big i h s U J K)
     (fixed : Fixed (relatives s U) (fun V => congrIsometry V V)
-      H.starProjection (blockTrack t i h*tower t 533500))
-    (dim : finrank ℝ H ≤ t^432000) {G : Submodule ℝ (E ⊗[ℝ] E)}
-    (inc : G ≤ H) (cols : finrank ℝ G ≤ t^216000) :
+      H.starProjection (blockTrack t i h*tower t 123410))
+    (dim : finrank ℝ H ≤ t^108000) {G : Submodule ℝ (E ⊗[ℝ] E)}
+    (inc : G ≤ H) (cols : finrank ℝ G ≤ t^54000) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
       ∀ Y ∈ G, ‖Y‖ = 1 → PairHarmonic J K Y → 1/16 ≤ ‖firstOp Q.starProjection Y‖ := by
   have p := (block_δ big i).le.trans (block_base big i h)
-  have ep := mul_nonneg p (tower_pos t 533500).le
-  have ee := mul_nonneg p (tower_pos t 533515).le
+  have ep := mul_nonneg p (tower_pos t 123410).le
+  have ee := mul_nonneg p (tower_pos t 123425).le
   have m := mass_record big dim cols
   have hom : ∀ z ∈ s, Fixed s (fun x => congrIsometry ((U z)⁻¹*U x) ((U z)⁻¹*U x))
-      H.starProjection (blockTrack t i h*tower t 533500) :=
+      H.starProjection (blockTrack t i h*tower t 123410) :=
     fun z hz x hx => fixed _ (mem_image.mpr ⟨(z,x),mem_product.mpr ⟨hz,hx⟩,rfl⟩)
   obtain ⟨u,V,hard,act⟩ := ScalarCells.pair_rectangle a.cells hom inc (mass_fit big i h) m
   have cap : ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures u V (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 533515) (tower t 533330)⁻¹ Q := by
-    apply CaptureBudget.common (m := 2^(t^533340)) (g := (tower t 533350)⁻¹)
+      Captures u V (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 123425) (tower t 123240)⁻¹ Q := by
+    apply CaptureBudget.common (m := 2^(t^123250)) (g := (tower t 123260)⁻¹)
       (τ := (outer big).τ i-4*blockTrack t i h)
     refine ⟨hard,capture_dim big a.rank,ee,inv_pos.mpr (tower_pos _ _),?_,
       inv_nonneg.mpr (tower_pos _ _).le,?_,?_⟩
@@ -61,16 +61,16 @@ theorem Ready.pair_rows (a : Ready big i h s U J K)
         (mass_record big dim (k := 1) (one_le_pow₀ (by omega : 1 ≤ t)))) ⟨Y,inc hy⟩ yn.le
   have md := mass_dim big a.rank
   have pos : 0 < finrank ℝ E := (pow_pos (by omega : 0 < t) _).trans_le a.rank
-  have ok : blockTrack t i h*tower t 533515 ≤ (outer big).τ i-4*blockTrack t i h := by
+  have ok : blockTrack t i h*tower t 123425 ≤ (outer big).τ i-4*blockTrack t i h := by
     refine le_trans ?_ (mass_capture big a.dim a.stage)
     rw [inv_inv]
-    have z := le_mul_of_one_le_left ee (tower_one t 533340)
-    have w := le_mul_of_one_le_left (ee.trans z) (tower_one t 533350)
+    have z := le_mul_of_one_le_left ee (tower_one t 123250)
+    have w := le_mul_of_one_le_left (ee.trans z) (tower_one t 123260)
     exact (z.trans w).trans (le_mul_of_one_le_left (ee.trans (z.trans w))
       (one_le_pow₀ (by exact_mod_cast pos)))
   have b := mass_peel big a.dim i h
   obtain ⟨P,rk,mv,fl,_⟩ := peel_move yn.le hard pos (by omega) (act Y hy yn) (b.trans ok)
-  have f : Fixed u V P.starProjection (blockTrack t i h*tower t 533515) :=
+  have f : Fixed u V P.starProjection (blockTrack t i h*tower t 123425) :=
     fun x hx => (mv x hx).trans b
   have tiny : threshold t ≤ 1/2 :=
     inv_le_of_inv_le₀ (by norm_num) (by

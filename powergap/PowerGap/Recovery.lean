@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 2400001 ≤ t}
+variable {t k q : ℕ} {big : 600001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -54,7 +54,7 @@ def Recovers (t : ℕ) (Y : Finset (Rot F)) (H U₀ : Submodule ℝ F) (j : ℕ)
       ‖Hᗮ.starProjection (Wᗮ.starProjection (adjoint (op V-1) z))‖ ≤ invPower t j
 
 omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] in
-theorem recover_zero (big : 2400001 ≤ t) (T : Submodule ℝ F) (Y : Finset (Rot F)) (j : ℕ) :
+theorem recover_zero (big : 600001 ≤ t) (T : Submodule ℝ F) (Y : Finset (Rot F)) (j : ℕ) :
     Recovers t Y Tᗮ T j := by
   intro W w V _ _ z _
   have h := orthogonal_le w (Wᗮ.starProjection_apply_mem (adjoint (op V-1) z))
@@ -62,7 +62,7 @@ theorem recover_zero (big : 2400001 ≤ t) (T : Submodule ℝ F) (Y : Finset (Ro
   exact (invPower_pos big _).le
 
 omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] in
-theorem Recovers.final (big : 2400001 ≤ t) (r : Recovers t Y H U₀ 120000)
+theorem Recovers.final (big : 600001 ≤ t) (r : Recovers t Y H U₀ 120000)
     (u : V ∈ Y) (q : ‖(op V-1)*(U₀ ⊔ H : Submodule ℝ F).starProjection‖ ≤ (tower t 4)⁻¹) :
     ‖op V-1‖ ≤ 1/10000 := by
   let W := U₀ ⊔ H

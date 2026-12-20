@@ -21,9 +21,9 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {P Q : Submodule ℝ E} {X Y M Z : E →L[ℝ] E} {δ ρ ε θ : ℝ}
   {V : Rot E} {A : Finset (Rot E)} {law : Law E}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
-variable {L : Type} [Finite L] [DecidableEq (Rot E)] {t i h q : ℕ} {big : 2400001 ≤ t}
+variable {L : Type} [Finite L] [DecidableEq (Rot E)] {t i h q : ℕ} {big : 600001 ≤ t}
   {s r : Finset L} {U : L → Rot E} {J K D : E →L[ℝ] E}
 
 theorem tilt_allowance {k d w f : ℝ} (dp : 0 ≤ d) (fp : 0 < f)
@@ -42,17 +42,17 @@ theorem tilt_price (a : Ready big i h s U J K) (rank : finrank ℝ Q < 2*t^(spli
     rw [← mul_assoc,mul_assoc,power_mul]
     rw [show (4:ℝ)*2=8 by norm_num]
     exact turns_fee big a.rank
-  have t0 : 2*power t (turnError t (finrank ℝ E)) ≤ power t 1200000 :=
+  have t0 : 2*power t (turnError t (finrank ℝ E)) ≤ power t 300001 :=
     power_gain big (by have := turns_bound t (finrank ℝ E); unfold turnError; omega) (by norm_num)
   exact t0.trans (strong_dim big le_rfl 4 (by decide))
 
 theorem auxiliary_drops (a : Ready big i h s U J K) (one : 1 ∈ relatives s U)
     (rk : finrank ℝ P * t^508 ≤ finrank ℝ E) :
-    ∃ q : ℕ, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 533465) ≤ (tower t 533240)⁻¹ ∧
+    ∃ q : ℕ, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 123375) ≤ (tower t 123150)⁻¹ ∧
       Drops P ((relatives s U)^q) (power t 507) (turns t (finrank ℝ E)) := by
   obtain ⟨law,q,short,len,fix⟩ := turn_law a
   obtain ⟨θ,Q,p,r,c⟩ := coarse_scalar_cut a (tilted_symmetric law P) (fix P)
-  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 801497 ≤ (finrank ℝ E:ℝ))
+  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 194996 ≤ (finrank ℝ E:ℝ))
   refine ⟨q,len,drop_projection d (power_one big _) one short p c ?_ ?_ (tilt_price a r)⟩
   · rw [mul_comm 4,mul_assoc]
     have k : (finrank ℝ P:ℝ)*power t 508 ≤ finrank ℝ E := by unfold power; exact_mod_cast rk

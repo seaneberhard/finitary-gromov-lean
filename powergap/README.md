@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{1200000}{801500}=2+\frac{797}{1603}.
+\alpha_{\ast}=1+\frac{300000}{195000}=2+\frac{7}{13}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,21 +48,21 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=1200000$, $E=801500$, and $H=801500$.
-Let $T_*=2400001+2^{2^{1440}}$, the lower bound in
-[DivisorScale](PowerGap/DivisorScale.lean). At each integer $t\ge T_*$, the rotation theorem has dimension
-bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
-[FixedScales](PowerGap/FixedScales.lean) uses the same length
-$2^{t^{801499}}$ at every step. At an enlarged parameter $u$ the
-number of centers is at most $2^{u^{2001504}}$ in the smaller problem.
-They may be arbitrary by `covered_products_exact` in
-[ExactPacking](PowerGap/ExactPacking.lean).
-[RankUpgrade](PowerGap/RankUpgrade.lean) uses the original dimension
-bound $t^{1200000}$ to limit how many splits can remain. This allows
-[LatePacking](PowerGap/LatePacking.lean) to lift the separated words
-even if the nominal horizon $2^{u^{801350}}$ exceeds the actual length.
-[Details of the reduction](NOTES.md#comparing-product-lengths) explain
-how the original word length pays for every step.
+Put $q=10000$, $D=300000$, $E=195000$, and $H=195000$.
+Put $Q=600001+2^{2^{360}}$ and $T_*=Q^{300001}$. The definitions
+are in [DivisorScale](PowerGap/DivisorScale.lean) and
+[ExactPacking](PowerGap/ExactPacking.lean). At each integer $t\ge T_*$
+the rotation theorem has dimension bound $t^D$, word horizon $2^{t^H}$
+and packing bound $2^{t^{D+E}}$.
+
+[LocalPrior](PowerGap/LocalPrior.lean) organizes a strong induction
+on $T\ge Q$. In dimension $m$ with $mQ^{300001}\le T^{300001}$ the
+smaller problem uses a word horizon $P=2^{T^{194998}}$ and allows
+arbitrary centers. For any $u\ge T$ its initial and final counts
+in bits are $u^{495000}$ and $u^{495004}$. This includes $m=t^{300000}$
+at $T=t$. The [change of scale](NOTES.md#comparing-product-lengths)
+gives the required estimate with the separated centers supplied by
+the group action.
 
 Set
 
@@ -145,9 +145,16 @@ The proof has six main steps.
    and [ArcNet](PowerGap/ArcNet.lean) records one extra scalar.
    The last interval uses the square block in
    [FixedCover](PowerGap/FixedCover.lean).
-   [GapImages](PowerGap/GapImages.lean)
-   bounds the dimension needed for the rank test in each conjugacy
-   cell. [StairLetters](PowerGap/StairLetters.lean) amplifies separation
+   Below the cutoff, [GapImages](PowerGap/GapImages.lean)
+   bounds the dimension needed for the rank test in each conjugacy cell.
+   Above it, [PlaneCommon](PowerGap/PlaneCommon.lean) gives one large
+   space on which the conjugators nearly commute with the chosen word.
+   [SummandChunks](PowerGap/SummandChunks.lean) and
+   [SummandCorrection](PowerGap/SummandCorrection.lean) produce
+   genuine rotations on smaller summands. The simultaneous count in
+   [LocalChunkAll](PowerGap/LocalChunkAll.lean) and the induction
+   hypothesis yield [SummandHigh](PowerGap/SummandHigh.lean).
+   [StairLetters](PowerGap/StairLetters.lean) amplifies separation
    in several steps. [ArcPath](PowerGap/ArcPath.lean) grows the squared
    norm of the projected mean, and [RayConflict](PowerGap/RayConflict.lean)
    uses the result to force the next word.

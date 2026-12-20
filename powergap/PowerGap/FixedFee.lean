@@ -13,12 +13,12 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1200000
 
 variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 
 
-theorem square_fee (big : 2400001 ≤ t) (rk : w ≤ t^(splitSize t d)) (rank : t^e ≤ d)
+theorem square_fee (big : 600001 ≤ t) (rk : w ≤ t^(splitSize t d)) (rank : t^e ≤ d)
     (room : 2*(splitSize t d)+54 ≤ e+k) (low : 54 ≤ k) :
     squareFee t w d ≤ d*t^(k-1) := by
   have tp : 0 < t := by omega
@@ -34,7 +34,7 @@ theorem square_fee (big : 2400001 ≤ t) (rk : w ≤ t^(splitSize t d)) (rank : 
   exact (show 16*(t^52*w^2)+4*(d*t^52) ≤ 20*(d*t^(k-2)) by omega).trans
     (Nat.mul_le_mul_right _ (by omega))
 
-theorem square_step (big : 2400001 ≤ t) (rk : w ≤ t^(splitSize t d)) (rank : t^e ≤ d)
+theorem square_step (big : 600001 ≤ t) (rk : w ≤ t^(splitSize t d)) (rank : t^e ≤ d)
     (room : 2*(splitSize t d)+54 ≤ e+k) (low : 54 ≤ k) :
     2^(squareFee t w d) * 2^(d*t^(k-1)) ≤ 2^(d*t^k) := by
   rw [← pow_add]

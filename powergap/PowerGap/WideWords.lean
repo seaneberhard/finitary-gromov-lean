@@ -23,29 +23,29 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 2400001 ≤ t}
-set_option exponentiation.threshold 4800000
+variable {t : ℕ} {big : 600001 ≤ t}
+set_option exponentiation.threshold 1200000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-def coarseBlock (t q : ℕ) := t^144000*(4*q+1)
+def coarseBlock (t q : ℕ) := t^36000*(4*q+1)
 
-theorem block_short (big : 2400001 ≤ t) (q : ℕ) : 2*q+1 ≤ coarseBlock t q := by
+theorem block_short (big : 600001 ≤ t) (q : ℕ) : 2*q+1 ≤ coarseBlock t q := by
   unfold coarseBlock
   have tp : 0 < t := by omega
   exact (show 2*q+1 ≤ 4*q+1 by omega).trans (Nat.le_mul_of_pos_left _ (pow_pos tp _))
 
-theorem block_length (big : 2400001 ≤ t) (q j : ℕ) :
-    (coarseBlock t q+coarseBlock t q)*t^288001 ≤ orbitLength t q j := by
-  refine le_trans ?_ (orbit_poly big q j 432002 (by decide))
-  rw [show 432002=144000+288001+1 by decide,pow_succ t (144000+288001),pow_add t 144000 288001]
+theorem block_length (big : 600001 ≤ t) (q j : ℕ) :
+    (coarseBlock t q+coarseBlock t q)*t^72001 ≤ orbitLength t q j := by
+  refine le_trans ?_ (orbit_poly big q j 108002 (by decide))
+  rw [show 108002=36000+72001+1 by decide,pow_succ t (36000+72001),pow_add t 36000 72001]
   have b : (4*q+1)+(4*q+1) ≤ t*(q+1) := by
     have f := Nat.mul_le_mul_right (q+1) (by omega : 8 ≤ t)
     omega
   unfold coarseBlock
   calc
-    _ = (t^144000*t^288001)*((4*q+1)+(4*q+1)) := by ring
-    _ ≤ _ := by rw [mul_assoc (t^144000*t^288001) t]; exact Nat.mul_le_mul_left _ b
+    _ = (t^36000*t^72001)*((4*q+1)+(4*q+1)) := by ring
+    _ ≤ _ := by rw [mul_assoc (t^36000*t^72001) t]; exact Nat.mul_le_mul_left _ b
 
 omit [FiniteDimensional ℝ E] in
 theorem relatives_block {a : Finset (Rot E)} (sym : D⁻¹ = D) (sub : a ⊆ D^m) :
@@ -59,9 +59,9 @@ theorem relatives_block {a : Finset (Rot E)} (sym : D⁻¹ = D) (sub : a ⊆ D^m
   exact mul_mem_mul u (sub y)
 
 omit [DecidableEq (Rot E)] in
-theorem regular_shell {u : ℕ} (big : 2400001 ≤ t) (small : u ≤ 144000) (low : invPower t u ≤ ρ)
+theorem regular_shell {u : ℕ} (big : 600001 ≤ t) (small : u ≤ 36000) (low : invPower t u ≤ ρ)
     (high : ρ < invPower t 100) (mix : Mixes law (invPower t (u+u))) :
-    Feasible law 1 (t^288001) ρ (invPower t 100) := by
+    Feasible law 1 (t^72001) ρ (invPower t 100) := by
   have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
   rw [sq (invPower _ _),invPower_mul] at a
   have w : Mixes law (ρ^2) := by

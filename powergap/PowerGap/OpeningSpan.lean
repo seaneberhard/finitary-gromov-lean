@@ -22,39 +22,39 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 180400000
+set_option exponentiation.threshold 45100000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem span_base (big : 2400001 ≤ t) (q : ℕ) : q+1 ≤ openingSpan t q := by
+theorem span_base (big : 600001 ≤ t) (q : ℕ) : q+1 ≤ openingSpan t q := by
   have x : q+1 ≤ orbitLength t q 0 := by simpa using orbit_poly big q 0 0 (by decide)
   have r := opening_wide_twelve big q (Nat.zero_le _)
   omega
 
-theorem opening_poly (big : 2400001 ≤ t) {k : ℕ} (h : k ≤ 2400001^2) :
+theorem opening_poly (big : 600001 ≤ t) {k : ℕ} (h : k ≤ 600001^2) :
     t^k ≤ (2:ℕ)^(t^20200) := by
   simpa only [orbitLength,mul_zero,zero_add,mul_one] using orbit_poly big 0 0 k h
 
-theorem span_room (big : 2400001 ≤ t) (q : ℕ) :
-    t^180000001*openingSpan t q ≤ orbitLength t q (t^532900) := by
+theorem span_room (big : 600001 ≤ t) (q : ℕ) :
+    t^45000001*openingSpan t q ≤ orbitLength t q (t^122810) := by
   have p : 0 < t := by omega
-  have poly := opening_poly big (by decide : 180398862 ≤ (2400001:ℕ)^2)
-  have room : t^20200+1+(5*t^400000+t^20200)+(1+t^532851) ≤ 5*t^532900+t^20200 := by
-    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 532851)
-    have b := Nat.pow_le_pow_right p (by decide : 400000 ≤ 532851)
-    have c : 8*t^532851 ≤ t^532900 :=
+  have poly := opening_poly big (by decide : 45105364 ≤ (600001:ℕ)^2)
+  have room : t^20200+1+(5*t^106502+t^20200)+(1+t^122761) ≤ 5*t^122810+t^20200 := by
+    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 122761)
+    have b := Nat.pow_le_pow_right p (by decide : 106502 ≤ 122761)
+    have c : 8*t^122761 ≤ t^122810 :=
       (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
-      ((pow_succ' t 532851).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
-    have r : 1 ≤ t^532851 := Nat.one_le_pow _ _ p
+      ((pow_succ' t 122761).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
+    have r : 1 ≤ t^122761 := Nat.one_le_pow _ _ p
     omega
   rw [openingSpan,orbitLength,orbitLength,openingPowers,arcLength]
   calc
-    _ = ((t^180398862*2)*2^(5*t^400000+t^20200)*(2*2^(t^532851)))*(q+1) := by
-        rw [show 180398862 = 180000001+398861 by decide,pow_add t]
+    _ = ((t^45105364*2)*2^(5*t^106502+t^20200)*(2*2^(t^122761)))*(q+1) := by
+        rw [show 45105364 = 45000001+105363 by decide,pow_add t]
         ac_rfl
-    _ ≤ ((2^(t^20200)*2)*2^(5*t^400000+t^20200)*(2*2^(t^532851)))*(q+1) :=
+    _ ≤ ((2^(t^20200)*2)*2^(5*t^106502+t^20200)*(2*2^(t^122761)))*(q+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
           (Nat.mul_le_mul_right _ poly)))
     _ ≤ _ := by

@@ -28,13 +28,13 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E] {c : ℝ}
 
-theorem sharp_loop_square (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
+theorem sharp_loop_square (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 1 ≤ c) (fit : c^2 ≤ dR E) :
@@ -49,13 +49,13 @@ theorem sharp_loop_square (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^12000
   have g := (le_self_pow₀ cp (by decide : 2 ≠ 0)).trans fit
   exact u.trans (collected_budget dR_pos (dR_nonneg _) q (collected_stride big dim q g) k)
 
-theorem rank_discount {i j s : ℕ} {d r : ℝ} (big : 2400001 ≤ t)
+theorem rank_discount {i j s : ℕ} {d r : ℝ} (big : 600001 ≤ t)
     (dim : power t i ≤ d) (rk : r ≤ power t j) (rp : 0 ≤ r) (room : j+j+s < i) :
     squareRank r d ≤ (power t s)⁻¹ := by
   have p := (power_pos big _).trans_le dim
   have h : r+1 ≤ 2*power t j := by linarith only [rk,power_one big j]
   rw [squareRank,← div_eq_mul_inv,← one_div,div_le_div_iff₀ p (power_pos big _),one_mul]
-  have u := power_gain big room (by norm_num : (16:ℝ) ≤ 2400001)
+  have u := power_gain big room (by norm_num : (16:ℝ) ≤ 600001)
   rw [← power_mul,← power_mul] at u
   refine le_trans ?_ (u.trans dim)
   refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left

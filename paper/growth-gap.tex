@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,mathtools,microtype,xcolor,booktabs}
 \definecolor{ink}{RGB}{11,67,92}
 \usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdftitle={Growth above log-squared via tensor sampling}}
+\hypersetup{pdftitle={Growth via tensor sampling and local centralizers}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -81,6 +81,7 @@
 \newcommand{\q}{q}
 \newcommand{\ball}{B}
 \newcommand{\id}{I}
+\newcommand{\OO}{\mathrm O}
 \newcommand{\logtwo}{\log_2}
 \newcommand{\word}{\mathcal W}
 \newcommand{\budget}{\mathcal D}
@@ -91,7 +92,7 @@
 \newcommand{\checkref}[1]{\par\smallskip{\raggedright\noindent\textit{Lean.}\enspace #1\par}}
 \newtheorem{definition}[theorem]{Definition}
 
-\title[Growth via tensor sampling]{Growth above log-squared via tensor sampling}
+\title[Growth via tensor sampling]{Growth via tensor sampling and local centralizers}
 \newcommand{\ra}{\mathfrak a}
 \date{20 December 2026}
 \begin{document}
@@ -101,7 +102,7 @@ be the ball in the undirected word metric. If $G$ is not virtually
 nilpotent, we prove
 \[
     \log\frac{|B_A(R)|}{|B_A(r)|}
-       > c\bigl(\log(R/r)\bigr)^{2+797/1603}
+       > c\bigl(\log(R/r)\bigr)^{2+7/13}
        \qquad (r\ge1,\ R\ge 2r)
 \]
 with an absolute constant $c>0$. For a nonabelian finite simple group
@@ -109,12 +110,11 @@ the bound holds for $2r<R\le\diam(G,A)$. We also give an absolute
 growth bound starting at radius one, with an explicit coefficient.
 These statements follow from short subnormal series under a small
 growth hypothesis.
-We compress translations to rotations and adapt the minimum size
-of a split to the current dimension. This bounds the accumulated
-loss of precision by a power of the initial dimension. We use
-tensor sampling to estimate traces of powers and then increase
-the trace by conditioning on rounded products.
-A Lean certificate accompanies the proof.
+We bound a family of orthogonal maps by its restrictions to
+many small summands. A short list of words tests commutation.
+It lets us pass from coarse to fine control on selected summands
+and apply the rotation estimate at strictly smaller parameters.
+We pay for the restrictions using a single family of products.
 \end{abstract}
 \maketitle
 \section{Growth and a packing estimate}\label{intro}
@@ -134,7 +134,7 @@ in $K\cap\ball(u)$.
 Put
 \[
        q=10000,\qquad
-       \alpha_*=1+\frac{1200000}{801500}=2+\frac{797}{1603}=2.497192763\ldots .
+       \alpha_*=1+\frac{300000}{195000}=2+\frac{7}{13}=2.538461538\ldots .
 \]
 \begin{theorem}\label{cert}
 There is an absolute $c>0$ such that for every $0<\alpha\le\alpha_*$,
@@ -153,9 +153,9 @@ and $R\le\diam(G,A)$. In particular
 \end{theorem}
 
 The same $c$ works for all the groups, radii and exponents above.
-For an explicit choice put $T_*=2400001+2^{2^{1440}}$ and
+For an explicit choice put $T_*=(600001+2^{2^{360}})^{300001}$ and
 \begin{equation}\label{constant}
-  N=2\cdot10^9+T_*^{1200000},\qquad
+  N=2\cdot10^9+T_*^{300000},\qquad
   M=4N^2,\qquad c=\frac{M}{100(10^{10}M)^{\alpha_*}}.
 \end{equation}
 The proof in this text gives existence of $c$ by asymptotic estimates.
@@ -169,6 +169,8 @@ The short-series method comes from the work of Sean Eberhard and
 Freddie Manners. We use Gupta's local permutation windows, triangular
 walks, derived-series construction, and cyclic extension theorem.
 The Lean sources and further credits are in \cite{lean}.
+The induction on the size of a rotation problem is set out
+in Section~\ref{reprice} and used in Section~\ref{chunkuse}.
 
 \subsection{Relative growth}
 
@@ -236,7 +238,7 @@ $\rho$ between distinct members.
 \begin{theorem}[Rotation estimate]\label{rotation}
 For a sufficiently large integer $t$ put
 \[
-       n=t^{1200000},\qquad m=t^{801500},\qquad h=t^{2001500}.
+       n=t^{300000},\qquad m=t^{195000},\qquad h=t^{495000}.
 \]
 Let $A\subset O(d)$ be finite and $1/2000$-separated in operator norm,
 with $1\le d\le n$. Suppose $A^{[2^m]}$ is covered by at most $2^{n^2}$
@@ -246,7 +248,7 @@ separated at $1/1000$. Then $|A|<2^h$.
 
 In dimension zero there is only one rotation, so the conclusion is immediate.
 The elementary volume argument costs $O(n^2)$ bits. This theorem
-reduces it to $n^{2-797/2400}$ bits at $m=n^{1603/2400}$.
+reduces it to $n^{2-7/20}$ bits at $m=n^{13/20}$.
 
 The word length, precision and separation of the centers are essential to this argument.
 Sections~\ref{local}--\ref{exchange} explain how the rotations arise.
@@ -301,7 +303,7 @@ estimate holds with
 for integers $t\ge T$, increasing $T$ to at least $2D+1$ if necessary.
 Take $N=2\cdot10^9+T^D$, $M=4N^2$, and $K=q^{D/E}$. We claim
 $\Pack(M,K)$. Theorem~\ref{rotation} uses
-$(D,E,H)=(1200000,801500,801500)$. The Lean proof takes $T=T_*$ as in Section~\ref{intro}.
+$(D,E,H)=(300000,195000,195000)$. The Lean proof takes $T=T_*$ as in Section~\ref{intro}.
 
 Fix $i$ and put $k=k_{i+1}$. Since
 $k_i\le K^i\le2k_i$ and $K\le q^2$,
@@ -860,24 +862,35 @@ of Theorem~\ref{transfer}.
 
 Put
 \[
- D=1200000,\qquad r=1000750,\qquad j=199251,\qquad H=801500.
+ D=300000,\qquad r=247500,\qquad j=52501,\qquad H=195000.
 \]
-Let $T$ be the original integer in Theorem~\ref{rotation}. It
-suffices to prove the following assertion for every sufficiently
-large $T$. Keep the actual dimension at most $T^D$. For any integer
-$t$ with $T\le t\le T^{(r+j+1)/r}$ write
+We use two slightly different dimension exponents. The outer
+one is $D$, as in Theorem~\ref{rotation}. The one used for induction
+is $D_0=300001$. Put $G_0=194999$, so $D_0+G_0=2r=495000$.
+For all sufficiently large integers $Q$ we prove the following.
+
+\begin{proposition}\label{recursive}
+For every integer $T\ge Q$, every integer $u\ge T$ and
+every dimension $N$ satisfying
 \[
-        P=2^{T^{H-1}},\qquad n=t^D.
+            N Q^{D_0}\le T^{D_0},
+        \qquad P=2^{T^{G_0-1}},
 \]
-If the symmetric words of length at most $P$ on a $1/2000$-separated
-family are covered at radius $P^{-100}$ by at most $2^{t^{2r+4}}$
-centers, then the family has fewer than $2^{t^{2r}}$ members.
-The smaller number of centers will be used at each step in the count of
-conjugates. It is important to keep the same dimension bound and
-length $P$ as $t$ varies.
+let $A\subseteq\OO(N)$ be a finite $1/2000$-separated set in
+operator norm. If its symmetric words of length at most $P$
+are covered at radius $P^{-100}$ by at most $2^{u^{2r+4}}$
+balls with arbitrary centers, then $|A|<2^{u^{2r}}$.
+\end{proposition}
+
+The margin $Q^{D_0}$ allows a reduction to a smaller integer
+than $T$ even when the dimension is much smaller than $u^{D_0}$.
+It is available in the outer estimate since $T\ge Q^{D_0}$
+and $N\le T^D$ imply $N Q^{D_0}\le T^{D_0}$.
 
 \begin{proof}[Reduction]
-Suppose $A$ contradicts the original claim at $T$. Its words
+Take $Q$ for which Proposition~\ref{recursive} holds and
+suppose $A$ contradicts Theorem~\ref{rotation} at $T\ge Q^{D_0}$.
+Write $P=2^{T^{G_0-1}}$. Its words
 of length at most $P_*=2^{T^H}$ are covered by a family $\mathcal B$
 of at most $2^{T^{2D}}$ centers at radius $P_*^{-100}$, with
 mutual distances above $1/1000$. For $0\le i\le j$ choose $t_i\ge T$
@@ -908,22 +921,35 @@ of actual words, so the approximation errors never accumulate.
 \checkref{\file{LimitedPacking}, \file{PackingStep}, \file{PackingScale},\hfil\break
 \file{FixedScales}, \file{LatePacking}, \file{RankUpgrade}.}
 
-We prove the assertion of Section~\ref{reprice}. Suppose it fails
-along a sequence $T\to\infty$. Denote the offending family by $A$
-and its dimension by $N\le T^D\le n$. Decimal exponents below
-are exact rational numbers. Round step counts up and maximum
-allowed lengths down as necessary. Write $E_u=\exp(n^u)$ and
+\subsection{A minimal counterexample}\label{minimal}
+
+Suppose Proposition~\ref{recursive} fails for arbitrarily large
+$Q$. For each such $Q$ take a failure with $T$ minimal. Thus we may
+use the proposition with the \emph{same} $Q$ at every integer
+$v\in[Q,T)$ and every cardinality parameter $x\ge v$. This is the
+only induction hypothesis on rotation estimates we shall use.
+In the failure at $T$ denote the offending family by $A$, its
+dimension by $N$, and put $n=u^{D_0}$. In particular $N\le n$.
+We argue along this sequence as $Q\to\infty$. All implied constants
+are uniform along it. We shall use other letters, in particular
+$t$, to denote word lengths. For clarity, in intermediate calculations
+a local variable may also be named $u$.
+
+Decimal exponents below are exact rational numbers. Round step counts
+up and maximum allowed lengths down as necessary. Write
+$E_z=\exp(n^z)$ and
 \[
-        \Lambda=\min\{n^{.66786167},T^{801498}\}.
+        \Lambda=\min\{n^{.64978},T^{194998}/4\}.
 \]
-We have $n^{.55}\le\Lambda$ by the upper bound on $t$, and
-$\exp(2\Lambda)\le P$. For large $n$,
+Since $N\le T^{D_0}$ and $u^{495000}\ll\log |A|\ll N^2$
+by volume, $n^{.53}\le\Lambda$ for all sufficiently large $Q$.
+Also $\exp(2\Lambda)\le P$. We have
 \[
-     \log |A|\ge t^{2001500}\log2\ge n^{1.66791660},\qquad
-                    t^{2001504}\log2\le n^{1.66792020}.
+     \log |A|\ge u^{495000}\log2\ge n^{1.64999440},\qquad
+                    u^{495004}\log2\le n^{1.65001500}.
 \]
 Consequently any packing of $A^{[P]}$ at operator separation greater
-than $2P^{-100}$ has log size at most $n^{1.66792020}$.
+than $2P^{-100}$ has log size at most $n^{1.65001500}$.
 
 Use $\cN_\rho$ for the minimum number of sets of diameter at most
 $\rho$ covering a given family, and $N_\rho$ for the largest size of
@@ -938,11 +964,10 @@ We select a block starting in dimension $N$, with orthogonal
 matrices indexed by a finite set of labels and a fixed positive
 initial operator diameter $\rho_0=1/2500$. Put
 \[
- a_*=\frac{798900}{1200000},\qquad
- a(v)=\max\{a_*,\min(v-2600/1200000,.666645+\tfrac13(v-.66791667)_+)\},
+ a_*=.645,\qquad a(v)=a_*+\tfrac13(v-.65)_+,
 \]
 \[
- p=1.33355,\quad f=.66786167,\quad s=.44462 .
+ p=1.29455,\quad f=.64978,\quad s=.411 .
 \]
 At dimension $d$ require both children of a split to have
 dimension at least $n^{\ra}$, where $\ra=a(\log_n d)$.
@@ -959,7 +984,7 @@ original labels and orthogonals $B_x$ on that block. For some
 $\rho\ge\rho_0/2$ their logarithmic operator covering number $H$
 at diameter $\rho$ satisfies
 \[
-     d\ge n^{.66791517},\qquad H\ge \tfrac14 d n^{.66791660}.
+     d\ge n^{.64999400},\qquad H\ge \tfrac14 d n^{.64999440}.
 \]
 The selected exponent is $\ra=a(\log_n d)$.
 Write $a_x$ for the original
@@ -993,11 +1018,11 @@ $H_1+H_2\ge H-n^p$ since the product of the covers at the next
 diameter still meets the previous diameter requirement after the
 polar errors. Write $r'=n^{a_*}$. At current dimension $d$ maintain
 \[
- H\ge P(d)=c\big(d+(d-r')_+\big)n^{.66791660},
+ H\ge P(d)=c\big(d+(d-r')_+\big)n^{.64999440},
 \]
 with $c=1/2$. Since $d_1,d_2\ge r'$,
 \[
- P(d)-P(d_1)-P(d_2)=c r' n^{.66791660}>n^p.
+ P(d)-P(d_1)-P(d_2)=c r' n^{.64999440}>n^p.
 \]
 Hence one child still satisfies the bound. Recalculate the minimum
 split dimension at that child and repeat until the projection
@@ -1013,14 +1038,15 @@ is nondecreasing, the total logarithmic cost is
 \[
    O\big((1+n^{v-a(v)})n^s\log n\big)=o(\Lambda).
 \]
-Here $s<.55$. Volume comparison in the initial matrix space gives
-$\log|A|\ll N^2$, so $v\ge .83395$. Over $.83395\le v\le1$,
-$a(v)=.666645+(v-.66791667)/3$. Checking the endpoints gives
-$v-a(v)+s<.66738$ and
+Here $s<.53$ and $v\le1$. For $v$ in the range under consideration
+we have $v\ge .82499$, since $\log|A|\ll N^2$ by volume. Hence
+$v-a(v)+s\le.64934$ and
 \[
- v-a(v)+s\le \tfrac{267}{400}v-.00007,\qquad
- n^{267v/400}=N^{267/400}\le T^{801498}.
+ v-a(v)+s\le .64999v-.0006,\qquad
+ n^{.64999 v}=N^{.64999}\le T^{194997.65}.
 \]
+Indeed on this range $v-a(v)$ has slope $2/3$ and the inequalities
+hold at $v=1$.
 This is the point of charging the depth to the starting dimension.
 It also justifies the stated diameter bound and \eqref{landing}
 during the selection.
@@ -1108,7 +1134,7 @@ it, so the first member is its projection. In particular all the members
 are matrices in the full space.
 Fixation refers to conjugation, in unnormalized Hilbert--Schmidt norm.
 
-Put $\eta_l=\Delta E_{.444596}^{\,l}$. Start with the real list
+Put $\eta_l=\Delta E_{.41033}^{\,l}$. Start with the real list
 on the strong block itself and its supplied family of letters.
 We use at most two steps, from $l=1$ to $l=2$ and from $l=2$ to $l=4$.
 At each stage write $B_x$ for the original strong labels and $C_x$
@@ -1118,9 +1144,9 @@ isometries $P_0,Q_0$ into the strong block with
                  \|B_xP_0-Q_0C_x\|\le\eta_l .
 \end{equation}
 All $C_x$ commute exactly with all members of the current list.
-We lose at most $n^{1.33350}$ in log cover at the original diameter
+We lose at most $n^{1.29450}$ in log cover at the original diameter
 and delete fewer than $n^{\ra}$ dimensions at each step. Thus
-$d=\dim E\ge n^{.66791492}$. All restrictions use the cover of the
+$d=\dim E\ge n^{.64999300}$. All restrictions use the cover of the
 \emph{original} labels. At each stage allow one further such
 restriction and rebase at any retained $b$, using letters
 $U_x=C_b^*C_x$. Their relative action satisfies
@@ -1132,7 +1158,7 @@ its extension by zero via $P_0$ is preserved to $\tau$ by $B_b^*B_x$.
 Indeed apply the last estimate also to the inverses and use
 the triangle inequality. Consequently the projection has rank or
 corank less than $n^{\ra}$, since the total log loss is at most
-$3n^{1.33350}$.
+$3n^{1.29450}$.
 
 At the final stage choose a fixed base $b$ and write $D$ for
 the relative letters $U_x$, including $I$, and $\W$ for the real
@@ -1145,21 +1171,21 @@ $L=L_0P_0:E\to\R^N$ with
 This follows by \eqref{landing} and \eqref{newtrack}. The same
 holds for inverse letters. The logarithm of the operator covering
 number of $D$ at some fixed positive diameter is at least
-$d n^{.66791517}$. Indeed the starting price on the strong block of dimension $d_0$
-is at least $\tfrac14 d_0 n^{.66791660}$, and $d_0=d+O(n^\ra)$.
+$d n^{.64999400}$. Indeed the starting price on the strong block of dimension $d_0$
+is at least $\tfrac14 d_0 n^{.64999440}$, and $d_0=d+O(n^\ra)$.
 Put $e=\log_n d$. For the rest of the argument we may increase
 $\ra$ to the following common bound on the rank exponent,
 \[
-  \ra=a(e)+.0000025 .
+  \ra=a(e)+.00001 .
 \]
 Indeed $a(v)$ is $1$-Lipschitz, and the relative change in
-dimension is $o(1)$ since $a(v)<v-.002$ for $v\ge .66791492$
+dimension is $o(1)$ since $a(v)<v-.0049$ for $v\ge .64999300$
 in the selected range. Throughout,
-$\ra<e$ and $2\ra<e+.66789167$.
+$\ra<e$ and $2\ra<e+.64990000$.
 
 For the covering comparison record only the corner of $B_x$
 from $(P_0 E)^\perp$ to $(Q_0 E)^\perp$ at diameter $\rho/4$.
-This costs $O(n^{2\ra})=o(d n^{.66791517})$ in log cover.
+This costs $O(n^{2\ra})=o(d n^{.64999400})$ in log cover.
 The omitted block from $P_0E$ to $(Q_0E)^\perp$ has norm at most
 $\eta_l$ by \eqref{newtrack}. For the other off-diagonal block
 take $v\perp P_0E$ and pair $B_xv$ with $Q_0y$. Replacing $Q_0y$
@@ -1178,19 +1204,19 @@ can continue on the orthogonal complement. The list elements
 $J_b/\sqrt d$ are orthonormal as matrices. Every member $Y$ of $\W$
 satisfies $Y Y^*=\|Y\|_{\nn}^2 I$.
 
-Use $\kappa=\eta_l E_{.444436}$.
+Use $\kappa=\eta_l E_{.40969}$.
 The next lemma specifies when to stop. At the terminal stage we
-can make a further restriction costing at most $n^{1.33350}$ in log
+can make a further restriction costing at most $n^{1.29450}$ in log
 cover and rebase, since this is equivalent to rebasing the $C_x$
 at the new base. In particular a partition into at most
-$\exp(n^{1.33345})$ cells permits such a restriction by taking a cell
+$\exp(n^{1.29445})$ cells permits such a restriction by taking a cell
 of largest original covering number.
 
 \begin{lemma}\label{schur}
 At one of the three stages the following holds for every permitted
 restriction and every base.
 Let $Y$ be a real contraction with commutator norm at most
-$\eta_l E_{.444581}$ against all corresponding relative letters.
+$\eta_l E_{.41027}$ against all corresponding relative letters.
 Then
 \[
         Y=Y_0+Y_1+Y_2,\qquad Y_0\in\W,\quad
@@ -1199,7 +1225,7 @@ Then
 \end{lemma}
 \begin{proof}
 For symmetric $Y$ this follows by the median cut at tolerance
-$n^{-300}$, using $\eta_l E_{.444581}\ll\tau$ even after any fixed
+$n^{-300}$, using $\eta_l E_{.41027}\ll\tau$ even after any fixed
 polynomial loss. For the skew part decompose into the simultaneous
 sign subspaces for conjugation by $J$ and $K$ when present.
 These involutions commute on matrices, preserve transpose and commute
@@ -1218,7 +1244,7 @@ by extending the projection to the original strong block.
 On that upper subspace the polar of $Y'$ is orthogonal skew, and
 anticommutes with $J$ when present. The projection of the upper
 subspace commutes with $J$ in the latter case. The polar extended by
-zero is fixed to $n^{O(1)}\eta_l E_{.444581}$ by the current relative
+zero is fixed to $n^{O(1)}\eta_l E_{.41027}$ by the current relative
 letters. Indeed the inverse square root on the upper spectrum, set
 to zero below, has polynomial Lipschitz constant on the spectrum,
 and commutator bounds in Hilbert--Schmidt norm transfer by the
@@ -1231,33 +1257,33 @@ Replace $T_x$ by $(T_x-KT_xK)/2$. This changes it in norm by at
 most half the commutator error with $K$. The resulting contraction
 commutes with $K$ and still commutes with $J$ when present, by
 anticommutation. On $E'$ it differs from $U_x$ by at most
-$n^{O(1)}\eta_l E_{.444581}$ including leakage. Take its orthogonal
+$n^{O(1)}\eta_l E_{.41027}$ including leakage. Take its orthogonal
 polar factor $C'_x$. This again preserves both commutations, since
 the adjoint and then the inverse square root of the Gram operator
 commute with each skew unit. The polar correction costs at most
 the same error by the singular value bounds. Restrict $P_0$ to $E'$
 and use $Q_0 C_b$ restricted to $E'$ for the other embedding.
 Equation~\eqref{newtrack} follows at the next stage since
-$n^{O(1)}\eta_l E_{.444581}\ll\eta_{l'}$ for $l'>l$.
+$n^{O(1)}\eta_l E_{.41027}\ll\eta_{l'}$ for $l'>l$.
 At size four every skew component has already been covered,
 so this procedure terminates.
 \end{proof}
 
 \begin{lemma}\label{matrixspace}
 If a space $V$ of real matrices of dimension at most $3n^{.360}$
-is preserved to $\eta_l E_{.444483}$ under conjugation by $D$,
+is preserved to $\eta_l E_{.40988}$ under conjugation by $D$,
 then for each subspace $W\subseteq V$ of dimension at most $2n^{.180}$
 there is one permitted restriction on which every unit vector
-of $W$ is fixed to $\eta_l E_{.444493}$ by the relative action.
+of $W$ is fixed to $\eta_l E_{.40992}$ by the relative action.
 In particular all these vectors have the decomposition in
 Lemma~\ref{schur} for the same scalar algebra.
 \end{lemma}
 \begin{proof}
 Record the compression to $V$ of the conjugation action on $W$,
-at diameter $\eta_l E_{.444483}$ in operator norm. The log cost
-is $O(n^{.180+.360+.66786167})<n^{1.33345}$ by volume comparison.
+at diameter $\eta_l E_{.40988}$ in operator norm. The log cost
+is $O(n^{.180+.360+.64978})<n^{1.29445}$ by volume comparison.
 In a cell the difference of the actions on every unit vector of $W$
-has norm at most $3\eta_l E_{.444483}$ including the two leakages.
+has norm at most $3\eta_l E_{.40988}$ including the two leakages.
 Use the cell of largest original price and rebase in that cell.
 \end{proof}
 
@@ -1266,11 +1292,11 @@ Use the cell of largest original price and rebase in that cell.
 \section{Tensor averages on most directions}\label{strong}
 Write $e=\log_n d$. The order depends on this exponent. Put
 \[
- \lambda_0=\min\{533200/1200000,
-      \max\{.0031,\tfrac43(e-.66640)\}\},
- \quad k_*=\floor{n^{\lambda_0+.0000125}} .
+ \lambda_0=\min\{.408,
+      \max\{.0087,\tfrac43(e-.64515)\}\},
+ \quad k_*=\floor{n^{\lambda_0+.00005}} .
 \]
-Thus $\lambda_0>.0030$ and $k_* n^{2(\ra-e)}=o(1)$ uniformly.
+Thus $\lambda_0>.0086$ and $k_* n^{2(\ra-e)}=o(1)$ uniformly.
 The product $k_* n^{\ra}/d$ can be large. We therefore remove
 concentrated directions twice, then use a separate argument for
 the low orders. This will give moments invariant under partial
@@ -1386,22 +1412,22 @@ is at most $n^{O(1)}\xi\le\eta_l E_{u'}$.
 \subsection{A criterion for excluding flat tensors}
 
 Consider a unit tensor $F$ of order $1\le j\le k_*$,
-harmonic at the first slot, fixed to $\eta_l E_{.444456}$ under $D$,
+harmonic at the first slot, fixed to $\eta_l E_{.40977}$ under $D$,
 with $\|R_{\{1\}}\|\le 10/d$. Let $Q$ be any orthogonal projection of
 corank $O(n^{\ra})$, possibly the identity. We require $Q$ to be
-preserved to $\eta_l E_{.444521}$ under $D$. Set
+preserved to $\eta_l E_{.41003}$ under $D$. Set
 \[
     p_S=\|Q^{\otimes |S|}R_S Q^{\otimes |S|}\|_\HS^2,\qquad
     p_\varnothing=1.
 \]
 Suppose that for some positive integer $m_0$ we have
-$j m_0\le 2n^{.66786667}$ and
+$j m_0\le 2n^{.64980000}$ and
 \begin{equation}\label{samplecriterion}
  d^2\sum_{\varnothing\ne S\subseteq\{2,\ldots,j\}}
-       (2/m_0)^{|S|}p_{\{1\}\cup S}\ll d n^{-.000435}.
+       (2/m_0)^{|S|}p_{\{1\}\cup S}\ll d n^{-.00174}.
 \end{equation}
 We show these assumptions are inconsistent. This criterion
-will serve both for $j\le n^{.00005}$ and for the higher orders.
+will serve both for $j\le n^{.00020}$ and for the higher orders.
 The case $j=1$ is immediate. The first covariance is nearly fixed
 under conjugation with error at most twice the tensor error in
 Hilbert--Schmidt norm. By a median cut at $n^{-100}$ and the norm
@@ -1419,7 +1445,7 @@ and
  \E\|Q(YY^*-d R_{\{1\}})Q\|_\HS^2
  &\le d^2\sum_{\varnothing\ne A\subseteq\{2,\ldots,j\}}
        (2/m_0)^{|A|}p_{\{1\}\cup A}
- \ll d n^{-.000435}.
+ \ll d n^{-.00174}.
  \label{sampl}
 \end{align}
 Indeed in each slot the sum of outer products is $I$ plus a centered
@@ -1443,18 +1469,18 @@ the squared error in \eqref{sampl} at most twice its bound, by
 adding the two costs divided by their respective upper bounds.
 It is important that these estimates do not require $j<m_0$.
 The matrix $YY^*$ has eigenvalues at least $1/2$ on a spectral
-subspace of codimension $O(d n^{-.000435})$. Indeed take the
+subspace of codimension $O(d n^{-.00174})$. Indeed take the
 intersection of $QE$, the good space of the first covariance
 and the right singular subspace of $Q(YY^*-dR_{\{1\}})Q$
 at singular values below $1/4$. The quadratic error there is
 less than $1/4$ on every unit vector. The discarded dimension
-is $O(n^{\ra}+d n^{-.000435})$, so the minimum principle applies.
+is $O(n^{\ra}+d n^{-.00174})$, so the minimum principle applies.
 This step requires no invariance of $Q$ under the letters.
 
 Let $P$ project onto the complement of the spectral subspace
 just obtained, so that
 \[
-   k:=\rank P\le d n^{-.0004275}, \qquad YY^*\ge\tfrac12(I-P).
+   k:=\rank P\le d n^{-.00171}, \qquad YY^*\ge\tfrac12(I-P).
 \]
 We use the same sample in several different orientations.
 The rotations used to change orientation must be short enough
@@ -1462,9 +1488,9 @@ to preserve the tensor, and their average must spread $P$.
 We first verify both requirements.
 
 Apply Lemma~\ref{weighted} to $D$ with
-$\epsilon=\rho=\eta_l E_{.444546}$ and $q=\ceil{n^6/\epsilon}$.
+$\epsilon=\rho=\eta_l E_{.41013}$ and $q=\ceil{n^6/\epsilon}$.
 The last error factor in \eqref{comparefinite} is at most $\epsilon$,
-since $\log(1/\epsilon)\le n^{.66786167}$ and $d\le n$.
+since $\log(1/\epsilon)\le n^{.64978}$ and $d\le n$.
 For each coordinate of $VPV^*$ apply the comparison to one plus
 that coordinate and one minus that coordinate, adding $2\rho$
 to each majorant. These functions have Lipschitz constant at most
@@ -1486,14 +1512,14 @@ against $I$ and then against $XX^*$ gives, for every contraction $X$,
 \end{equation}
 
 Put $X_0=I$. Take
-$h=2+\floor{(e-.66785417)/.000845}$, so $2\le h\le396$.
+$h=2+\floor{(e-.64975000)/.00338}$, so $2\le h\le105$.
 For $0\le i<h$ choose $V_i$ in this support so that
 $X_{i+1}=V_iPV_i^*X_i$ satisfies
 \[
-                    \|X_{i+1}\|_\HS^2\le d n^{-.0004225(i+1)}.
+                    \|X_{i+1}\|_\HS^2\le d n^{-.00169(i+1)}.
 \]
 This follows by induction from \eqref{turn}, since
-$\ra+.0004225 h\le \ra+.000845+(e-.66785417)/2<e$.
+$\ra+.00169 h\le \ra+.00338+(e-.64975000)/2<e$.
 These choices depend only on the original sample and the preceding
 projections.
 
@@ -1501,16 +1527,16 @@ For each $i$ record the images under $U V_i$, $U\in D$, of the
 original sign vectors after normalization, to diameter $n^{-13}$.
 For the common exceptional basis record only the compression of
 $U V_i$ to $(I-Q)E$, to operator diameter $n^{-13}$. Since
-$(q+1)\eta_l E_{.444521}$ is smaller than any inverse power,
+$(q+1)\eta_l E_{.41003}$ is smaller than any inverse power,
 the omitted components in $QE$ are negligible. This gives all
 the required images to diameter $n^{-12}$, at log cost
 $O((djm_0+n^{2\ra})\log n)$ per record. If $U,W$ have the same record at this step put
 $V=(WV_i)^*UV_i$. Then
 \[
- \|V^{\otimes j}F-F\|\le(2q+2)\eta_l E_{.444456},
+ \|V^{\otimes j}F-F\|\le(2q+2)\eta_l E_{.40977},
 \]
 and the right hand side times $d^j$ is smaller than any inverse
-power of $n$ because $.444366<.444456<.444546$.
+power of $n$ because $.40941<.40977<.41013$.
 We claim $\|(V-I)Y\|_\HS=o(n^{-2})$. Write $A_i$ for the enlarged
 list in slot $i$, viewed as a matrix, and $P_i$ for the inclusion
 of the original coordinates. Write
@@ -1528,7 +1554,7 @@ Hilbert--Schmidt norm for $Y_+$.
 This bounds the change from rotating
 the original lists alone. Rotating $F$ as well gives $VY$ exactly.
 The extra cost is bounded by
-$2\sqrt d\,(2q+2)\eta_l E_{.444456}(\sqrt d)^{j-1}$, since
+$2\sqrt d\,(2q+2)\eta_l E_{.40977}(\sqrt d)^{j-1}$, since
 each original list has Hilbert--Schmidt norm $\sqrt d$.
 This proves the claim. The lower bound on $YY^*$ now yields
 $\|(V-I)(I-P)\|=o(n^{-2})$, by testing the positive matrix
@@ -1539,10 +1565,10 @@ inequality against $(V-I)^*(V-I)$. Thus for $Z=U-W$ we have
 For a pair surviving all $h$ records, subtract consecutive
 $ZX_i$ and use $\|X_i\|\le1$. We get $\|Z-ZX_h\|=o(n^{-2})$.
 Let $Q$ project onto the right singular space of $X_h$ for
-singular values above $n^{-.000125}$. Then
+singular values above $n^{-.0005}$. Then
 \[
-            r:=\rank Q\le d n^{-.0004225h+.00025},\qquad
-            \|Z(I-Q)\|\le o(n^{-2})+2n^{-.000125}=o(1).
+            r:=\rank Q\le d n^{-.00169h+.001},\qquad
+            \|Z(I-Q)\|\le o(n^{-2})+2n^{-.0005}=o(1).
 \]
 
 Fix an anchor $U_0$ in the cell of all records and put $T_U=U_0^*U$.
@@ -1558,14 +1584,14 @@ diameter. Indeed the two remaining terms in a difference $B$ of the
 $T_U$ are $(I-Q)BQ$ and $B(I-Q)$, both of norm $o(1)$.
 The total log cost is
 \[
-           O(h(djm_0+n^{2\ra})\log n+r^2)=o(d n^{.66791517})
+           O(h(djm_0+n^{2\ra})\log n+r^2)=o(d n^{.64999400})
 \]
-since $2\ra<e+.66789167$, $j m_0\le2n^{.66786667}$ and $e-2(.0004225h-.00025)\le.66750917$
+since $2\ra<e+.64990000$, $j m_0\le2n^{.64980000}$ and $e-2(.00169h-.001)\le.64837000$
 by the choice of $h$.
 This contradicts the cover lower bound for $D$.
 
-We first deduce the nonexistence assertion for $j\le n^{.00005}$, with
-the error allowance $\eta_l E_{.444456}$. The case $j=1$ is immediate.
+We first deduce the nonexistence assertion for $j\le n^{.00020}$, with
+the error allowance $\eta_l E_{.40977}$. The case $j=1$ is immediate.
 For $i>1$ write $D_i=R_{\{1,i\}}$ and $\theta=n^{-.360}$.
 We claim
 \begin{equation}\label{pairmass}
@@ -1573,7 +1599,7 @@ We claim
 \end{equation}
 Cut $D_i$ between $\theta$ and $2\theta$ at an inverse polynomial
 gap. Its upper spectral space $V$ has dimension at most
-$1/\theta$ by trace one and is preserved to $\eta_l E_{.444483}$
+$1/\theta$ by trace one and is preserved to $\eta_l E_{.40988}$
 by the difference-of-products formula for a Gram matrix and the
 gap estimate. Under the identification of a two-tensor with a
 matrix, the action is conjugation. Every member of $V$ is
@@ -1592,7 +1618,7 @@ $M$ is a scalar times an isometry and $n^\ra=o(d)$. Thus
 $\|Z\|_\HS\le4$. On the same restriction cut $YY^*$ between
 $2/d$ and $2.1/d$. As in the first cut in Lemma~\ref{conditionfit},
 the upper projection $P_Y$ has rank below $n^\ra$ and is preserved
-to $\eta_l E_{.444496}$. We have
+to $\eta_l E_{.40993}$. We have
 \[
  1=\br{Y}Y\le 4\|P_Y Y\|_\HS+
          4\sqrt{\rank Z}\sqrt{2.1/d}+n^{-200}.
@@ -1616,13 +1642,13 @@ $2\theta+w/k\ll\theta+w^2$, since $k^{-2}\le\theta$.
 Use trace one again to bound their sum of squares.
 This proves \eqref{pairmass}.
 
-Take $Q=I$ in the sampling criterion and $m_0=\ceil{n^{.66780167}}$.
+Take $Q=I$ in the sampling criterion and $m_0=\ceil{n^{.64954}}$.
 After division by $d$ the singleton terms on the left of
 \eqref{samplecriterion} cost
 \[
-   O(n^{.00005-.66780167}(n^{2\ra-e}+n^{e-.360}))=o(n^{-.002}).
+   O(n^{.00020-.64954}(n^{2\ra-e}+n^{e-.360}))=o(n^{-.002}).
 \]
-For this use $2\ra-e<.665$. The remaining cost
+For this use $2\ra-e<.641$. The remaining cost
 after division by $d$ is $O(d(j/m_0)^2)$ by $p_S\le1$ and the
 binomial expansion. This proves the initial exclusion.
 
@@ -1636,19 +1662,19 @@ table in \file{WalshGram} through \file{WalshPrice}. See
 
 \begin{lemma}\label{flat}
 There is no unit tensor $F$ of order $1\le j\le k_*$, harmonic at
-the first slot, fixed to $\eta_l E_{.444451}$ under $D$, with
+the first slot, fixed to $\eta_l E_{.40975}$ under $D$, with
 $\|R_{\{1\}}\|\le 10/d$.
 \end{lemma}
 \begin{proof}
 The cutoff in the covariance test must grow with the tensor
-order. Use stages $v=0,\ldots,15$. The range is
+order. Use stages $v=0,\ldots,13$. The range is
 $j\le\min(k_*,n^{c_v})$ and the allowed error is
 $\eta_l E_{\sigma_v}$, where
 \[
- c_v=.00005\cdot(19/10)^v,\qquad \sigma_v=.444456-.0000003v.
+ c_v=.00020\cdot(19/10)^v,\qquad \sigma_v=.40977-.000001v.
 \]
 Stage zero was proved above. Stage thirteen covers the desired
-range since $c_{15}>.4443585$ and $\sigma_{15}>.444451$.
+range since $c_{13}>.40938$ and $\sigma_{13}>.40975$.
 
 At stage $v\ge1$ it suffices to treat $j>n^{c_{v-1}}$.
 Take the projection $Q$ from \eqref{allproj} below, of corank
@@ -1791,10 +1817,10 @@ With $s=|S|$ we obtain for $1\le s\le H$
        +\frac1d\sum_{h\in S}(p_{S-i}+p_{S-h})+2^{s-H}.
 \]
 For $s>H$ the last term alone suffices. Put
-$m_0=\ceil{n^{.66781417-\lambda_0}}$, $\beta=2/m_0$ and
+$m_0=\ceil{n^{.64959000-\lambda_0}}$, $\beta=2/m_0$ and
 $B_z=\sum_{S\subseteq I}z^{|S|}p_S$. Also put
 $B'_z=\sum_{S\subseteq I-\{1\}}z^{|S|}p_S(F')$. For $z=\beta,2\beta$ we have
-$zj/H\ll j^{1/2}n^{\lambda_0-.66781417}=o(1)$, so the total
+$zj/H\ll j^{1/2}n^{\lambda_0-.64959000}=o(1)$, so the total
 contribution of the last terms is at most
 $2^{-H}(1+2z)^j=\exp(-\Omega(H))$.
 
@@ -1811,10 +1837,10 @@ A one-slot remainder has at most $j$ preimages. Consequently
 \]
 For $F'$ on $I-\{1\}$ all anchors are ordinary, with $K_i=2$,
 and the same calculation holds with $1$ replaced by
-$p_\varnothing(F')=\|F'\|^4$. Since $j\le n^{.4443585}$,
-$z\ll n^{-.22347}$ and $d\ge n^{.66791492}$, we obtain
+$p_\varnothing(F')=\|F'\|^4$. Since $j\le n^{.40938}$,
+$z\ll n^{-.24148}$ and $d\ge n^{.64999300}$, we obtain
 \[
- B_z-1\ll n^{-.00125},\qquad
+ B_z-1\ll n^{-.005},\qquad
  B'_z\le 2(10r/d)^2+\exp(-\Omega(H)).
 \]
 
@@ -1834,29 +1860,26 @@ have a nonempty remainder, with the same bound for their multiplicity.
 Erasing any other single slot retains the first and costs at most
 $j\beta A$. Since $p_{\{1\}}\le10/d$ and $j\beta=o(d)$, we may
 absorb the contribution of $A-p_{\{1\}}$ from the right.
-Now $\beta(r+j)^2 B'_{2\beta}/d\ll n^{-.0025}$, since
+Now $\beta(r+j)^2 B'_{2\beta}/d\ll n^{-.008}$, since
 \[
-   4\ra-.66781417+\lambda_0-3e<-.0025 .
+   4\ra-.64959000+\lambda_0-3e<-.008 .
 \]
-To check the piecewise linear estimate, put
-$e_c=.66791667+\tfrac32(.666645+2600/1200000-.66791667)=.669259165$.
-On $[.66791667,e_c]$ we have $a(e)=e-2600/1200000$.
-The expression increases there, decreases for $e>e_c$, and on
-the lower end interval one may substitute $e=.66791492$.
-At $e=e_c$ it is less than $-.003$.
+The left side has nonpositive slope for $e\ge .65$, since the slopes
+of $a$ and $\lambda_0$ are at most $1/3$ and $4/3$. The same upper
+bound follows on the lower end interval by substitution.
 The term
 $j\beta p_{\{1\}}$ is smaller still.
-This proves \eqref{samplecriterion}. As $jm_0\le2n^{.66782667}$
+This proves \eqref{samplecriterion}. As $jm_0\le2n^{.64964000}$
 we have a contradiction.
 \end{proof}
 
 \begin{corollary}\label{fit}
 The conclusion of Lemma~\ref{conditionfit} holds at every order
-through $k_*$ for $\xi\le\eta_l E_{.444446}$.
+through $k_*$ for $\xi\le\eta_l E_{.40973}$.
 \end{corollary}
 \begin{proof}
-Apply Lemma~\ref{flat} with $u'=.444451$ in the hypothesis of
-Lemma~\ref{conditionfit}, taking $u=.444446$.
+Apply Lemma~\ref{flat} with $u'=.40975$ in the hypothesis of
+Lemma~\ref{conditionfit}, taking $u=.40973$.
 \end{proof}
 
 \checkref{\file{TierRemoval}, \file{GramAcross}, \file{GramWithin},
@@ -1869,24 +1892,24 @@ Lemma~\ref{conditionfit}, taking $u=.444446$.
 
 \subsection{A common exceptional subspace}\label{capture}
 We use the following assertion for $D$ and also for a permitted
-restriction with its new base member. Put $\lambda=1/E_{.444386}$.
+restriction with its new base member. Put $\lambda=1/E_{.40949}$.
 For every projection $P$ of rank $<n^\ra$ preserved to
-$\eta_l E_{.444496}$ by that family, we want
+$\eta_l E_{.40993}$ by that family, we want
 \begin{equation}\label{allproj}
                  \|P Q\|\le\lambda
 \end{equation}
 for one orthogonal projection $Q$ commuting with $\W$, of
-codimension $O(n^\ra)$ and preserved to $\eta_l E_{.444521}$.
+codimension $O(n^\ra)$ and preserved to $\eta_l E_{.41003}$.
 The projection $Q$ is common to all $P$ for a given family.
 
-First put $\lambda'=1/E_{.444396}$. Begin with $S=0$ and at
+First put $\lambda'=1/E_{.40953}$. Begin with $S=0$ and at
 each stage allow adding one of the projections in question to
 $S$. Allow $m=\ceil{8d/(\lambda')^2}$ additions. Divide
 $[(\lambda')^4,2(\lambda')^4]$ into $m+1$ equal consecutive
 intervals and cut $S$ in interval $i$ after $i$ additions,
 starting with $i=0$. We may choose a threshold at distance at
 least $(\lambda')^4/(4(d+1)(m+1))$ from the spectrum.
-The upper spectral projection is preserved to $\eta_l E_{.444508}$
+The upper spectral projection is preserved to $\eta_l E_{.40998}$
 by the gap bound applied to a sum of at most $m$ commutators.
 Its rank starts at zero and cannot increase by more than the
 rank of the added projection by the minimum principle and the
@@ -1909,7 +1932,7 @@ Taking $A=0$ rules out $m$ additions.
 Average $I-Q'$ under conjugation by the list members. The average
 $Z$ commutes with $\W$, has rank at most $4n^\ra$, and
 $Z\ge(I-Q')/4$. The letters commute with the list, so $Z$ retains
-the same commutator bound. Put $\chi=1/E_{.444393}$ and take $Q$
+the same commutator bound. Put $\chi=1/E_{.40952}$ and take $Q$
 to be the lower spectral projection of $Z$ with threshold between
 $\chi$ and $2\chi$, using a gap of size at least $\chi/(3d+3)$.
 This gives the required rank, exact commutations and preservation.
@@ -1921,22 +1944,22 @@ $\|P Q\|\le\lambda'+\sqrt{8\chi}\le\lambda$.
 \begin{proposition}\label{haar}
 There are an orthogonal projection $Q$ commuting with $\W$, of
 codimension $O(n^{\ra})$ in $E$ preserved by $D$ to
-$\eta_l E_{.444521}$, and a finite probability law $\mu$
+$\eta_l E_{.41003}$, and a finite probability law $\mu$
 on $\K$, unchanged by inversion, such that for $U\sim\mu$
 and every fixed $g\in\K_Q$,
 \[
- \|\E U^{\otimes j}-\E(g U)^{\otimes j}\|_\HS\le 1/E_{.444381}
+ \|\E U^{\otimes j}-\E(g U)^{\otimes j}\|_\HS\le 1/E_{.40947}
                  \qquad(1\le j\le k_*).
 \]
 Here $\K_Q$ acts fully over the field on $QE$ and fixes
-$(I-Q)E$ pointwise. Each sample $U$ has a lift in $A^{[E_{.66786917}]}$
-satisfying $\|\widetilde U L-LU\|_\HS\le 1/E_{.444426}$.
+$(I-Q)E$ pointwise. Each sample $U$ has a lift in $A^{[E_{.64981}]}$
+satisfying $\|\widetilde U L-LU\|_\HS\le 1/E_{.40965}$.
 \end{proposition}
 \begin{proof}
 Apply Lemma~\ref{weighted} to $D$, with
 $\epsilon=\kappa/20$, $\rho=\kappa/n^3$ and
 $q=\ceil{n^{12}/\kappa}$. The error term for $B=2$ is
-$o(\kappa)$ by $\log(1/\kappa)\le n^{.66786167}$ and
+$o(\kappa)$ by $\log(1/\kappa)\le n^{.64978}$ and
 $\log(1+\epsilon)\ge\epsilon/2$. Call this distribution $\mu_0$.
 For any two unit tensors $v,w$ of order $j\le k_*$ apply the lemma
 to $F(X)=1+\br{X^{\otimes j}v}w$ and $G=F+j\rho$.
@@ -1955,9 +1978,9 @@ Fix $g\in\K_Q$ and write $g_j=g^{\otimes j}$. For any tensor $T$,
 \]
 Indeed projection onto $(I-Q)E$ in every slot annihilates the
 difference. Telescope the product of these commuting projections.
-Put $B=E_{.0000125}$ and $L_r=\lambda+(5/6)^r$.
+Put $B=E_{.00005}$ and $L_r=\lambda+(5/6)^r$.
 We claim that if $\|T\|\le1$ and $T$ is fixed under $D$ to $e$ with
-$B^r e\le\eta_l E_{.444446}$, then
+$B^r e\le\eta_l E_{.40973}$, then
 \begin{equation}\label{pathloss}
                   \|(I-g_j)T\|\le B^j L_r .
 \end{equation}
@@ -1985,10 +2008,10 @@ The required estimate follows since $L_{r-1}\le(6/5)L_r$ and
 Now sum over the slots, using $m\le4j$ and
 $j(16+144j)\le B$. This proves \eqref{pathloss}.
 
-Take $r=\ceil{6n^{.444386}}$. Then $L_r\le2\lambda$ and
-$B^r\le E_{.444411}$, so the claim applies with $e=\kappa=\eta_l E_{.444436}$.
+Take $r=\ceil{6n^{.40949}}$. Then $L_r\le2\lambda$ and
+$B^r\le E_{.40959}$, so the claim applies with $e=\kappa=\eta_l E_{.40969}$.
 Taking the Hilbert--Schmidt norm over all columns costs at most
-$d^{j/2}$. Since $2d^{j/2}B^j\lambda\le1/E_{.444381}$, this proves
+$d^{j/2}$. Since $2d^{j/2}B^j\lambda\le1/E_{.40947}$, this proves
 the estimate for $\mu_0$. For independent $U_1,U_2$ of law $\mu_0$, take $\mu$
 to be the law of $U_1U_2^*$. Swapping the two inputs proves
 inversion symmetry. Right multiplication of the tensor averages
@@ -1996,21 +2019,21 @@ by the average of $(U_2^*)^{\otimes j}$ preserves the estimate
 by contractivity.
 
 For each sample multiply the lifts of its letters from \eqref{lifter}.
-The length is at most $4q\le E_{.66786917}$ and the total lifting
-error is bounded deterministically by $2q n^4\eta_l\le1/E_{.444426}$
-since $\kappa=\eta_l E_{.444436}$. In particular this step does not
+The length is at most $4q\le E_{.64981}$ and the total lifting
+error is bounded deterministically by $2q n^4\eta_l\le1/E_{.40965}$
+since $\kappa=\eta_l E_{.40969}$. In particular this step does not
 require an improvement on the linear accumulation of lifting errors.
 \end{proof}
 
-Put $D_+=D\cup\supp\mu$. Products in $D_+^{[E_{.444396}]}$ have lifts
-of length below $P$ and error $o(1/E_{.444416})$ in \eqref{lifter}
+Put $D_+=D\cup\supp\mu$. Products in $D_+^{[E_{.40953}]}$ have lifts
+of length below $P$ and error $o(1/E_{.40961})$ in \eqref{lifter}
 with the corresponding word. In particular
 \begin{equation}\label{cap}
-   \log N^{\nn}_{1/E_{.444416}}(D_+^{[E_{.444396}]})\le n^{1.66792020}.
+   \log N^{\nn}_{1/E_{.40961}}(D_+^{[E_{.40953}]})\le n^{1.65001500}.
 \end{equation}
 Indeed two lifts in a common covering ball have restrictions at
 operator distance at most $2P^{-100}$, in addition to the errors.
-The length bound follows from $4q E_{.444396}\le\exp(2\Lambda)$,
+The length bound follows from $4q E_{.40953}\le\exp(2\Lambda)$,
 since $\kappa\ge\Delta\ge\exp(-\Lambda)$.
 
 % ---- next proof section ----
@@ -2078,8 +2101,8 @@ Let $U$ have law $\mu$. Fix $X,Y_0\in\K$ and put
 \end{gather*}
 Set
 \[
- L_1=\ceil{n^{\lambda_0}},\qquad N_1=2^{\ceil{\log_2(n^{\lambda_0+.000005})}},
- \qquad K_1=\ceil{n^{\lambda_0/2+.000025}}.
+ L_1=\ceil{n^{\lambda_0}},\qquad N_1=2^{\ceil{\log_2(n^{\lambda_0+.00002})}},
+ \qquad K_1=\ceil{n^{\lambda_0/2+.00010}}.
 \]
 We will use a short prefix of length $K_1$ and a longer calculation
 through degree $N_1$ to control $L_1$ powers. We have $K_1<L_1<N_1$.
@@ -2122,7 +2145,7 @@ bounded number of products of normalized traces of contractions
 of length $O(N_1)$, with at most polynomially many summands
 and polynomial factors. In coordinates its coefficient sum is
 $\exp(O(N_1\log n))$, and its degree is $O(N_1)$.
-Proposition~\ref{haar} applies at $s=1/E_{.444376}$ since the
+Proposition~\ref{haar} applies at $s=1/E_{.40945}$ since the
 rotation belongs to $\K_Q$. Dividing the error by $s$ is harmless.
 The second derivative is polynomially bounded by the product rule,
 so the difference quotient suffices. The Cayley transform
@@ -2198,7 +2221,7 @@ the two orders. We use also the finer, unprojected test on
 $D_{0,0}$. With probability $1-o(1)$ in both orders,
 \begin{equation}\label{smallerrors}
  \max_{S,\,0\le m\le N_1}2^{-m}\sum_{k=0}^{N_1-1}|\widehat D^S_{m,k}|
-                  \le n^{-.01},\qquad |D_{0,0}|\le n^{\ra+.0000375}/d.
+                  \le n^{-.01},\qquad |D_{0,0}|\le n^{\ra+.00015}/d.
 \end{equation}
 Indeed, by Cauchy--Schwarz the expected square of the maximum
 is $O(N_1^4/d^2)=O(n^{-.22})$, using
@@ -2237,11 +2260,10 @@ For $k\le K$ the last sum over $i+j=k$ is at most $12\cdot2^m$.
 Use $a_i$ from row one of the other order and bound the single
 possible new entry $M_{m,K+1}$ by one. Here $K_1 p=o(1)$, since
 \[
- \ra+\lambda_0/2+.000025-e<-.000075.
+ \ra+\lambda_0/2+.00010-e<-.00030.
 \]
-This follows by testing $e=.66791492$ and $e=e_c$.
-Between $.66791667$ and $e_c$ the left side is nondecreasing, and
-above $e_c$ it is nonincreasing.
+The left side is nonincreasing by the slope bounds. Substitute
+$e=.649993$.
 Consequently \eqref{smallerrors} gives
 \begin{equation}\label{read}
        \sum_{k=0}^K|D_{m,k}|\le .001\cdot2^m .
@@ -2253,7 +2275,7 @@ The conditions \eqref{prefix} hold automatically through $K=1$.
 For a commutator, take $Y_0=X^*$. For such a sample and
 $x=\sigma(X)$, we have
 \begin{align}
-       c_1&=|x|^2+O(n^{\ra+.0000375}/d),\label{first}\\
+       c_1&=|x|^2+O(n^{\ra+.00015}/d),\label{first}\\
        |c_2|&\le 2|x|+|c_1|^2+.001.\label{second}
 \end{align}
 The first identity is the equation for $m=k=0$. For the second
@@ -2477,7 +2499,7 @@ $T_\infty^2$,
      \le 2(.011)^2+O\big((N/K)(p\log^4(2n)+2^{-h})\big)
      \le .001 ,
 \]
-since $Kp\ll1$ and $N/K^2\ll n^{-.000045}$. We have
+since $Kp\ll1$ and $N/K^2\ll n^{-.00018}$. We have
 $\rho^{2L}\ge1/4$ by Bernoulli's inequality. This proves the lemma.
 \end{proof}
 
@@ -2509,29 +2531,29 @@ first-return series, as explained in Section~\ref{budgets}.}
 For lengths measured in $D_+$ write $\mathcal C(t)=D_+^{[t]}$.
 The opening accuracy depends on $e=\log_n d$. Choose
 \[
- k_0=\max\left(480,\ceil{\tfrac23(e-.66791667+.000725)\cdot400000}\right),
- \qquad b_0=k_0/400000 .
+ k_0=\max\left(325,\ceil{\tfrac23(e-.65000000+.00290)10^5}\right),
+ \qquad b_0=k_0/10^5 .
 \]
 Put $e_*=e$, $\beta_0=n^{-b_0/2}$ and
-$\epsilon=n^{-b_0/2-.00015}$.
-We have $.00120\le b_0\le .221875$ and
-$\ra+.0000875+b_0+.0003<e$ with a uniform margin. At the
-constant cutoff use $e\ge.66791492$. Above it use
-$b_0\le 2(e-.66719167)/3+.0000025$ and substitute $a(e)+.0000025$.
+$\epsilon=n^{-b_0/2-.0006}$.
+We have $.00325\le b_0\le .23528$ and
+$\ra+.00035+b_0+.0012<e$ with a uniform margin. At the
+constant cutoff use $e\ge.64999300$. Above it use
+$b_0\le 2(e-.64710000)/3+.00001$ and substitute $a(e)+.00001$.
 An additional inequality used for the conjugacy
 cells is
 \begin{equation}\label{startmargin}
  b\le b_0\quad\Longrightarrow\quad
- 3b/2\le e-.66610.
+ 3b/2\le e-.64510.
 \end{equation}
 Indeed at the constant lower cutoff the left hand side is at most
-$.00180\le e-.66611$, and away from it the definition gives
-$3b/2\le e-.66719167+.00000375$. Thus $n^{\ra+.0000875}/d=o(\epsilon^2)$
-and $\epsilon/\beta_0=o(n^{-.0000175})$.
+$.004875\le e-.64511$, and away from it the definition gives
+$3b/2\le e-.64710000+.000015$. Thus $n^{\ra+.00035}/d=o(\epsilon^2)$
+and $\epsilon/\beta_0=o(n^{-.00028})$.
 We will use the following implication for any $x\in\mathcal C(t)$,
 $t\ge1$. Either of the hypotheses
 \begin{align}
-   .01<|\sigma(x)|\le1-n^{\ra+.0000875}/d,                    \label{moderate}\\
+   .01<|\sigma(x)|\le1-n^{\ra+.00035}/d,                    \label{moderate}\\
    \beta\le|\sigma(x)|\le.02,\qquad
          |\sigma(x^2)|\le.06,\qquad \beta_0\le\beta\le1 \label{regular}
 \end{align}
@@ -2540,20 +2562,20 @@ $\sum_{j=1}^{L_1}\tau(y^j)^2\le.01$ and the bias bound below.
 
 In the case of \eqref{moderate}, as long as $p=|\sigma(x)|>.01$ replace
 $x$ by a commutator as in \eqref{first}. The deficit from one becomes
-$(1+p)(1-p)+O(n^{\ra+.0000375}/d)\ge (201/200)(1-p)$, by induction from
-the starting deficit $n^{\ra+.0000875}/d$. Every such step gives real trace
+$(1+p)(1-p)+O(n^{\ra+.00015}/d)\ge (201/200)(1-p)$, by induction from
+the starting deficit $n^{\ra+.00035}/d$. Every such step gives real trace
 at least $.00005$ for large $n$. After $O(\log n)$ steps we obtain
 $X$ with $.00005\le \tau(X)\le|\sigma(X)|\le .01$. Take a further
 commutator $Z$ via \eqref{first} and \eqref{second}, giving
-$\sigma(Z)=|\sigma(X)|^2+O(n^{\ra+.0000375}/d)$ and $|\sigma(Z^2)|\le .06$.
+$\sigma(Z)=|\sigma(X)|^2+O(n^{\ra+.00015}/d)$ and $|\sigma(Z^2)|\le .06$.
 Apply Lemma~\ref{squarephase} with $Y_0=Z$. For $y=XUZU^*$ the equation
 with $m=k=0$ in the moment calculation gives
-$\sigma(y)=\sigma(X)|\sigma(X)|^2+O(n^{\ra+.0000375}/d)$,
+$\sigma(y)=\sigma(X)|\sigma(X)|^2+O(n^{\ra+.00015}/d)$,
 whose real part is bounded below by a positive constant.
 
 In the case of \eqref{regular} take $X=x$ and $Y_0=x^*$. A single
 commutator $y$ now has the conclusion of Lemma~\ref{squarephase},
-and \eqref{first} gives $\tau(y)\ge\beta^2-O(n^{\ra+.0000375}/d)$.
+and \eqref{first} gives $\tau(y)\ge\beta^2-O(n^{\ra+.00015}/d)$.
 Thus in either case \eqref{pairs} gives
 \begin{equation}\label{targetword}
        \tau(y)\ge c_0\beta^2,\qquad
@@ -2587,7 +2609,7 @@ This follows from $\|A-\sigma(A)\|_{\nn}^2=1-|\sigma(A)|^2$
 for a rotation $A$, using also
 $\|Y^2-\sigma(Y)^2\|_{\nn}\le 2\|Y-\sigma(Y)\|_{\nn}$ in the first case.
 
-Let $s=n^{-.0000175}$. Suppose $U,V,X=U^*V$ all lie in $\mathcal R$ and have $|\tau|\ge\beta$, and $|\lambda_U-\lambda_V|\le\epsilon$.
+Let $s=n^{-.00007}$. Suppose $U,V,X=U^*V$ all lie in $\mathcal R$ and have $|\tau|\ge\beta$, and $|\lambda_U-\lambda_V|\le\epsilon$.
 We have
 $V=\lambda_V V^*+O_{\nn}(\epsilon)$ and
 $U^*=\ol{\lambda_U}U+O_{\nn}(\epsilon)$, with errors measured in
@@ -2635,14 +2657,14 @@ with a preliminary interval at $k=k_0$. For subsequent intervals
 we decrease $k$ from $k_0-1$ to $130$ by steps of one.
 Write
 \[
- b=k/400000,\qquad \beta=n^{-b/2+.0000075},\qquad H=\floor{E_{.40401}} .
+ b=k/10^5,\qquad \beta=n^{-b/2+.00003},\qquad H=\floor{E_{.40920}} .
 \]
 For the steps with $k>130$ consider words of length at most $T'$,
 where $T'\ge100H$ will be specified at each step.
 The \emph{gap assumption} is that none of these words satisfies
 \eqref{moderate} or \eqref{regular} at this $\beta$. Its failure
 gives a word $y$ as in \eqref{targetword} with
-$\tau(y)\ge c_0 n^{-b+.000015}\ge n^{-(k-1)/400000}$.
+$\tau(y)\ge c_0 n^{-b+.00006}\ge n^{-(k-1)/10^5}$.
 The length cost of this implication is at most $T'n^{O(1)}$.
 
 We prove two consequences of the gap assumption. It forces
@@ -2662,7 +2684,7 @@ be at most $T'$.
 
 All the matrices below commute with the scalar list. Its center is
 real or is represented by the plane spanned by $I,J$. We work in
-the real matrix space throughout. Put $\epsilon_0=(n^{\ra+.0000875}/d)^{1/2}$.
+the real matrix space throughout. Put $\epsilon_0=(n^{\ra+.00035}/d)^{1/2}$.
 If $V$ is large, then
 \[
              1-|\sigma(V^j)|\le\epsilon_0^2\qquad(0\le j\le 2H).
@@ -2705,48 +2727,48 @@ $T=V-\lambda$. By \eqref{onephase} and telescoping,
        \|M-I\|_{\nn}\le30\epsilon_0,\qquad \|TM\|\le2/H.
 \]
 Indeed $\|V^j-u_j\|_{\nn}^2=2(1-|z_j|)$.
-In any orthonormal basis all but $O(d\epsilon_0^2)=O(n^{\ra+.0000875})$
+In any orthonormal basis all but $O(d\epsilon_0^2)=O(n^{\ra+.00035})$
 vectors $v$ satisfy $\|(M-I)v\|\le1/2$. For an eigenvector
 $Yv=yv$ of a real symmetric matrix $Y$ satisfying this last
 condition, testing $(Y-cI)M$ against $v$ gives
 $|y-c|\le2\|(Y-cI)M\|$. Taking $Y=T^*T$ and $c=0$ shows that
-only $O(n^{\ra+.0000875})$ singular values of $T$ exceed $\sqrt{8/H}$.
+only $O(n^{\ra+.00035})$ singular values of $T$ exceed $\sqrt{8/H}$.
 
 Put
 \[
-  G=\max(1,n^{1.66791677}/d^2),\qquad
-  F_v=\exp(n^v G),\qquad \delta=1/E_{.000025}.
+  G=\max(1,n^{1.65000010}/d^2),\qquad
+  F_v=\exp(n^v G),\qquad \delta=1/E_{.0001}.
 \]
 For fixed $X$, the set of $Y$ for which $X^*Y$ is large has log covering number
 \begin{equation}\label{scalarnet}
-                        O(d n^{\ra+.0001125})
+                        O(d n^{\ra+.00045})
 \end{equation}
 at operator diameter $\delta/2$, provided $X^*Y$ has the required
 word length. Indeed $X^*Y=\lambda+Z+T'$ with
-$\rank Z=O(n^{\ra+.0000875})$, $\|Z\|\le2$ and
+$\rank Z=O(n^{\ra+.00035})$, $\|Z\|\le2$ and
 $\|T'\|\le\sqrt{8/H}=o(\delta)$. Factor $Z$ through a real space
-of dimension $O(n^{\ra+.0000875})$ using two rectangular contractions up
+of dimension $O(n^{\ra+.00035})$ using two rectangular contractions up
 to a factor two. Volume comparison at accuracy $\delta/100$
 for both factors and the scalar costs
-$O((1+d n^{\ra+.0000875})\log(2000/\delta))$ in the logarithm.
+$O((1+d n^{\ra+.00035})\log(2000/\delta))$ in the logarithm.
 \checkref{\file{PhasePath}, \file{PhaseAverage}, \file{ScalarPhase},
 \file{TwistAverage}, \file{FlatFactors}, \file{FlatCover}, \file{EarlyCluster}.}
 
 \subsection{A subspace common to a cluster}\label{jointplane}
 For the same family and word length we can sharpen \eqref{scalarnet} to
 \begin{equation}\label{squarenet}
-                            O(n^{2\ra+.00020}).
+                            O(n^{2\ra+.00080}).
 \end{equation}
 This fits the cost of recording the letters once, since
-$2\ra+.00020<e+.66791517$ by substitution. For the smaller cells
+$2\ra+.00080<e+.64999400$ by substitution. For the smaller cells
 below we use only the scalar part of the record. The common subspace
 argument will give a uniform estimate even for these cheaper cells.
 
-Let $h=\floor{E_{.00005}}$, $m=\ceil{E_{.0000375}}$ and
-$\eta=1/E_{.0000425}$. The preceding single-cluster argument, with
+Let $h=\floor{E_{.00020}}$, $m=\ceil{E_{.00015}}$ and
+$\eta=1/E_{.00017}$. The preceding single-cluster argument, with
 $h$ in place of $H$, associates to every large word of length at
 most $2m T'/(4H)$ a unit scalar and a subspace of codimension at
-most $r=O(n^{\ra+.0000875})$ on which the word agrees with this scalar
+most $r=O(n^{\ra+.00035})$ on which the word agrees with this scalar
 up to operator error $\eta$. Indeed $mh\le H$ and
 $\sqrt{8/h}\le\eta$. Increase $r$ to a common integer bound
 with $r\ge1$. Partition the large words $X^*Y$ into cells of
@@ -2802,7 +2824,7 @@ proves \eqref{squarenet}.
 \subsection{Detecting the least large power}
 
 We now construct a polynomial that detects a large power, even if
-its exponent is unknown. Fix an integer $2\le q_0\le\ceil{n^{.33246}}$.
+its exponent is unknown. Fix an integer $2\le q_0\le\ceil{n^{.35134}}$.
 We first use $q_0=2$ and later take the full cutoff.
 Two lists of eigenvalue ratios having different least orders can
 be distinguished at scale $1/q_0$. This permits interpolation with
@@ -2811,7 +2833,7 @@ degree almost linear in $q_0$.
 \begin{lemma}\label{cheaporders}
 There is a real polynomial $P$ in the matrix entries with
 \[
-          \deg P=O(d n^{.30000+16/1200000}q_0)=o(d n^{.66789917}).
+          \deg P=O(d n^{.27500+16/300000}q_0)=o(d n^{.64993000}).
 \]
 It satisfies $P(I)=1$ and $|P|\le2$ on every rotation commuting
 with the scalar list.
@@ -2819,7 +2841,7 @@ For a word $V$ of length at most $T'/(2q_0H)$ with $|\sigma(V)|\le .01$
 and at least one
 large power $V^j$ for $2\le j\le q_0$ we have
 \[
-               |P(V)|\le 2H^{-2N},\qquad N=\ceil{d n^{.30000}}.
+               |P(V)|\le 2H^{-2N},\qquad N=\ceil{d n^{.27500}}.
 \]
 \end{lemma}
 
@@ -2879,7 +2901,7 @@ Thus its two sets of powers are still separated by at least $1/4$.
 The number of records is $\exp(O(d\log n))$, since we use the same
 intervals for every power.
 
-Put $k=\ceil{32 n^{4/1200000}}$. Fix $8N$ ordered $k$-tuples of
+Put $k=\ceil{32 n^{4/300000}}$. Fix $8N$ ordered $k$-tuples of
 indices from $B$ with the following property. For every record and
 one exceptional set of size at most $|B|/(16k)$, at least $4N$
 tuples hit every specified large set and avoid the exceptional one.
@@ -2922,7 +2944,7 @@ $v$ satisfies $|v^r-1|\le16/H$, and
 $|1+v+\cdots+v^{r-1}|\ge r/2$ by $|v-1|\le1/(32q_0)$.
 \checkref{\file{OrderTuple}, \file{CircleBins}, \file{OrderCenters}.}
 
-For a center $y$ put $D'=128q_0$, $p=\ceil{n^{12/1200000}}$ and
+For a center $y$ put $D'=128q_0$, $p=\ceil{n^{12/300000}}$ and
 \[
    K_y(w)=\left(\prod_{a=1}^k
      \frac1{D'}\sum_{j=0}^{D'-1}(w_a\ol{y_a})^j\right)^p .
@@ -2973,8 +2995,8 @@ $|z_i|=1$, the power sum is a trace or conjugate trace times $|B|$,
 of degree at most $|p_a-q_a|$. Induction on $|T|$ proves the degree
 bound, including after taking the real part. Finally
 \[
-       2p k D'\cdot8N=O(d n^{.30000+16/1200000}q_0)
-                         =o(d n^{.66789917}).
+       2p k D'\cdot8N=O(d n^{.27500+16/300000}q_0)
+                         =o(d n^{.64993000}).
 \]
 \end{proof}
 \checkref{\file{OrderDetector}, \file{PermutationIdentity},
@@ -3019,30 +3041,30 @@ $X^*Y$ is never large at distinct members. Since largeness is
 unchanged by inversion, \eqref{squarenet} and the fixed-diameter
 lower bound on the log cover of $D$ give
 \[
-               \log|\mathcal X|\ge\tfrac12 d n^{.66791517}.
+               \log|\mathcal X|\ge\tfrac12 d n^{.64999400}.
 \]
 Take $v_X=X$ in the normalized Hilbert--Schmidt inner product.
 Use Lemma~\ref{cheaporders} with $q_0=2$. Each relative product
 of letters has length at most two and $T'\ge100H$. Take
 \[
-     m=O(d n^{.30010}),\qquad D_0=d^2,\qquad
-     k'=\ceil{d n^{.66789917}}.
+     m=O(d n^{.27510}),\qquad D_0=d^2,\qquad
+     k'=\ceil{d n^{.64993000}}.
 \]
 Here $k'$ plays the role of the positive integer in
 \eqref{caprank}. We claim that
 \begin{equation}\label{rankfromgap}
-                              d\ge n^{.66787167+b}.
+                              d\ge n^{.64982000+b}.
 \end{equation}
-Otherwise $D_0/k'\le n^{b-.0000275}$. For distinct members of
+Otherwise $D_0/k'\le n^{b-.00011}$. For distinct members of
 $\mathcal X$, the word $V=X^*Y$ is not large. If $|\tau(V)|\ge\beta$
 then $V^2$ must be large by failure of \eqref{regular}, so
 $|P(V)|\le2H^{-2N}$. In the remaining case the inner product
 has magnitude less than $\beta$. Thus the rank estimate applies
-with $u=b-.0000275$ and $w=b/2-.0000075$, since $.66789917<.30000+.40401$. We obtain $\log|\mathcal X|=O(d n^{.66789917}\log n)$,
+with $u=b-.00011$ and $w=b/2-.00003$, since $.64993000<.27500+.40920$. We obtain $\log|\mathcal X|=O(d n^{.64993000}\log n)$,
 which is impossible.
 
-In the preliminary interval $b=k_0/400000\ge .00120$, so
-\eqref{rankfromgap} gives $d\ge n^{.66907167}$. This leaves room
+In the preliminary interval $b=k_0/10^5\ge .00325$, so
+\eqref{rankfromgap} gives $d\ge n^{.65307}$. This leaves room
 for a shorter interval and the more accurate trace test below.
 \checkref{\file{RowTrace}, \file{SpanPrice}, \file{FilterCode},
 \file{CheapScreen}, \file{GapRank}, \file{OpeningSafe}.}
@@ -3051,14 +3073,14 @@ for a shorter interval and the more accurate trace test below.
 
 Put
 \[
-  q_0=\ceil{n^{.33246}},\qquad L_0=\ceil{n^{.332425}}.
+  q_0=\ceil{n^{.35134}},\qquad L_0=\ceil{n^{.35124}}.
 \]
 Suppose the preliminary gap holds with $T'\ge100 q_0 H$. Define
 \[
-       w_*=\min\{.16606667,(e-.66791677)/2+.00001625\},
+       w_*=\min\{.17510,(e-.65000010)/2+.000065\},
        \qquad \beta_*=n^{-w_*}.
 \]
-We have $w_*\ge b/2-.0000075$ by \eqref{rankfromgap}.
+We have $w_*\ge b/2-.00003$ by \eqref{rankfromgap}.
 We retain this dependence on $e$ so that a smaller block gives a
 better first trace.
 We claim there is a word $y\in D^{-1}D$ with
@@ -3073,9 +3095,9 @@ Lemma~\ref{cheaporders}. If every relative product $V$ from distinct
 members with $|\tau(V)|\ge\beta_*$ had a large power through $q_0$,
 the corresponding entries would have magnitude at most $2H^{-2N}$.
 On the remaining pairs the first factor in the rank test is at most
-$\beta_*^{k'}$. We have $D_0/k'\le n^{e-.66789917}$ and
-$e-.66789917<2w_*$ in both cases of the minimum, since $e\le1$.
-Together with $.30000+.40401>.66789917$ this gives the same
+$\beta_*^{k'}$. We have $D_0/k'\le n^{e-.64993000}$ and
+$e-.64993000<2w_*$ in both cases of the minimum, since $e\le1$.
+Together with $.27500+.40920>.64993000$ this gives the same
 contradiction. Thus some relative product $y$ has
 $|\tau(y)|\ge\beta_*$ and none of its powers through $q_0$ is large.
 For $1\le j\le L_0$ both $y^j$ and $y^{2j}$ are among these powers.
@@ -3096,11 +3118,11 @@ Under the hypotheses giving \eqref{earlyword} there is a word
 $y$ of length $n^{O(1)}$ such that, writing $|\tau(y)|=n^{-v_0}$
 and $L=\ceil{n^{2v_0}}$, one has
 \begin{align*}
-  b/2-.0000075\le v_0\le w_*,\qquad
+  b/2-.00003\le v_0\le w_*,\qquad
   \max_{1\le j\le L}|\sigma(y^j)|&\le\beta,\\
-                 \sum_{j=1}^L|\tau(y^j)|^2&\le n^{.000225}.
+                 \sum_{j=1}^L|\tau(y^j)|^2&\le n^{.00090}.
 \end{align*}
-Here $b=k_0/400000$.
+Here $b=k_0/10^5$.
 \end{lemma}
 
 \begin{proof}
@@ -3110,22 +3132,22 @@ such that $V^{kj}$ is large, truncated at $M$. Put
 \[
                 f(k)=r(k)|\tau(V^k)|^2.
 \]
-Thus $f(1)\ge M\beta_*^2\ge M n^{-.33213334}\ge n^{.000125}$ and $f(k)\le M$.
+Thus $f(1)\ge M\beta_*^2\ge M n^{-.35020}\ge n^{.00050}$ and $f(k)\le M$.
 Starting at $k=1$, replace $k$ by $kj$ with $1\le j\le M$
-whenever $f(kj)>n^{.0000025}f(k)$. There are fewer than $256000$
-replacements since $.0000025\cdot256000>.332425$. At the end,
-$k\le M^{256000}$ and
+whenever $f(kj)>n^{.00001}f(k)$. There are fewer than $64000$
+replacements since $.00001\cdot64000>.35124$. At the end,
+$k\le M^{64000}$ and
 \begin{equation}\label{localmax88}
-                f(kj)\le n^{.0000025} f(k)\quad(1\le j\le M).
+                f(kj)\le n^{.00001} f(k)\quad(1\le j\le M).
 \end{equation}
 All powers used in this argument, including in the divisibility
-argument below, have length at most $2M^{256002}<100q_0 H$.
+argument below, have length at most $2M^{64002}<100q_0 H$.
 
 Set $y=V^k$. Then $|\tau(y)|\ge\beta_*$ as $r(k)\le M$,
-and $r(k)\ge n^{.000125+2v_0}>2L$. Both $y^j$ and $y^{2j}$
+and $r(k)\ge n^{.00050+2v_0}>2L$. Both $y^j$ and $y^{2j}$
 fail to be large for each $1\le j\le L$. Failure of
 \eqref{regular} gives the asserted bound on the scalar traces,
-which also gives $v_0\ge b/2-.0000075$.
+which also gives $v_0\ge b/2-.00003$.
 
 Let $q$ be the first positive $a$ with $y^a$ large, truncated at
 $M^2$. Thus $r(k)=\min(M,q)$. If $y^a,y^c$ are large with
@@ -3151,14 +3173,14 @@ over divisors gives
 For any fixed $\xi>0$ we have $\mathfrak d(q)\ll_\xi q^\xi$.
 Indeed $h+1\le 2^h\le p^{\xi h}$ for primes $p\ge 2^{1/\xi}$
 and the supremum of $(h+1)p^{-\xi h}$ is finite for every
-remaining prime. Using $\xi=1/1600$ gives
-$r(k)\mathfrak d(q)/q\ll M^{1/1600}$, even if $q>M$.
+remaining prime. Using $\xi=1/400$ gives
+$r(k)\mathfrak d(q)/q\ll M^{1/400}$, even if $q>M$.
 By \eqref{localmax88},
 \[
   \sum_{j=1}^L|\tau(y^j)|^2
-    \le n^{.0000025} L|\tau(y)|^2
+    \le n^{.00001} L|\tau(y)|^2
              \left(1+\frac{r(k)}q\mathfrak d(q)\right)
-    \ll n^{.0000025}M^{1/1600}=o(n^{.000225}),
+    \ll n^{.00001}M^{1/400}=o(n^{.00090}),
 \]
 since $L|\tau(y)|^2\le2$. This proves the lemma.
 \end{proof}
@@ -3179,7 +3201,7 @@ Fix a word $X$ in the mesh. Among the words $Y$ assigned to $X$,
 record only the scalar associated to $X^*Y$ in the proof of
 \eqref{squarenet}, at diameter $\eta$. We use this for words
 of length at most $t n^{O(1)}$, so all the required tests through
-$2h$ are available. The additional log cost is $O(n^{.0000425})$.
+$2h$ are available. The additional log cost is $O(n^{.00017})$.
 If $Y_1,Y_2$ have the same two records, $Y_1^*Y_2$ fixes a
 subspace of codimension $\le 2r$ to error $3\eta$.
 Call such words \emph{aligned}. Inverses and conjugates satisfy
@@ -3192,17 +3214,838 @@ satisfies
 Indeed $2hmtn^{O(1)}\le T'$ for every fixed polynomial loss, so
 the single-cluster step of the induction always applies.
 
+\section{Short words on small summands}\label{chunklocal}
+In the next sections we establish a general fact about finite
+sets of orthogonal maps. All parameters are local to these sections.
+We will then return to the counterexample of Section~\ref{minimal}.
+The result we need for this application is Corollary~\ref{chunkhighcase}.
+
+
+Let $E$ be real Euclidean of dimension $1\le d\le n$ and
+$H\le\OO(E)$. Use the operator norm throughout, except where
+the unnormalized Hilbert--Schmidt norm is indicated. Denote by
+$P_i:H\to\OO(E_i)$ a family of homomorphisms. For a finite set
+of indices $b$ put
+\[
+ |X|_b=\max_{i\in b}\|P_i(X)-I\|,
+ \qquad |\cdot|_\varnothing=0,\qquad
+ [X,Y]=XYX^{-1}Y^{-1}.
+\]
+An $\eps$-separated set has all distinct pairs at distance
+\emph{greater} than $\eps$. A record of diameter $\eps$ is
+a map whose fibres have diameter at most $\eps$. A cover of
+radius $\eps$ uses closed balls, with arbitrary centres.
+For $1\in C=C^{-1}$, $C^a$ consists of all words of length at most
+$a$ in $C$.
+
+\begin{theorem}[Local transfer]\label{chunktransfer}
+Take integers $t\ge600001$, $t^4\le n\le (2^t)^{1200000}$,
+$0\le k\le2^{t^2}-t^7$, and put $L=2^{t^8}$.
+Let $S\subset H$ be finite, nonempty and $n^{-5}$-separated.
+Write $C=S^{-1}S$. Suppose $|X|_b\le1/4$ for $X\in C$ and
+\begin{equation}\label{chunkcentral}
+ X,Y\in C^{2L},\quad\|X-I\|\le n^{-5}
+ \quad\Longrightarrow\quad
+ \|[X,Y]-I\|\le L^{-1}.
+\end{equation}
+There is an $n^{-5}$-separated set $T\subset C^L$ such that
+\begin{equation}\label{chunklocalout}
+ |X|_b\le 2^{-k}\ (X\in T),\qquad
+ |S|\le |T|^{t^4}\,2^{t^{16}d}.
+\end{equation}
+\end{theorem}
+
+For example take $t=1+\floor{\log_2 n}$ for sufficiently large
+$n$. The word length is then $\exp(O(\log^8 n))$, yet the
+displacement can be as small as $\exp(-n^a)$ for any fixed $a>0$.
+In logarithmic cardinality the additive loss is linear in $d$ up
+to a power of $\log n$. The separation threshold is unchanged.
+The bound is useful even when there are many more records at the
+fine scale than at the coarse one.
+\checkref{\file{LocalTransfer}, \file{LocalChunkLocalize}.}
+
+\section{Short tests for commutation}\label{chunktest}
+Set $j=t^4$, $p=(n^{6130})^j$, $h=t^2$, $r=2^{t^7}$.
+Here are elementary bounds used below:
+\begin{align}
+ n^{6130}&\le 2^{t^3},&
+ (3/4)^j&\le n^{-2020},&
+ p&\le r,\qquad 16^h+2\le r,\label{chunksizes}\\
+ 25rp^2+8r&\le L,&
+ 10rp^6 n^{2591}&\le L.\label{chunkroom}
+\end{align}
+Indeed $1200000\cdot6130\le t^2$ and $(3/4)^3<1/2$.
+Use $3t^3\le t^4$, then $r^9\le L$.
+\checkref{\file{LocalExponent}, \file{LocalReach}, \file{LocalError}.}
+
+\begin{lemma}\label{chunkfew}
+If $K\subset\OO(E)$ is finite and contains $I$, choose at most $j$
+words $Y$ in $K^p$ such that the following holds, for $a=116,636$.
+If $X\in\OO(E)$ and $\|[X,Y]-I\|\le n^{-a-4}$ for all chosen
+words, then $\|[X,V]-I\|\le n^{-a}$ for all $V\in K$.
+\end{lemma}
+
+\begin{proof}
+Act by conjugation on the Hilbert space of all matrices with its
+Hilbert--Schmidt norm, of real dimension $m=d^2$.
+Write $U_V=\Ad(V)$ for this action. For a finite set of orthogonal operators containing
+$I$, there is a convex average $A$ of products through length $l$ with
+$\|UA-A\|\le\mu$ for every generator if $l\mu^2>4m$.
+Start at $I$ and replace $A$ by $(A+UA)/2$ whenever the inequality
+fails. The squared Hilbert--Schmidt norm drops by more than
+$\mu^2/4$ each time by the parallelogram identity, and starts at $m$.
+
+Use $l=n^{2010}$ and $\mu=n^{-1000}$ for $\{U_V:V\in K\}$.
+Set $F_0=I-A$. Recursively take
+\[
+          F_{s+1}=F_s(I+U_{Y_{s+1}})/2,\quad
+          Y_{s+1}\in K^{M^{s+1}},\qquad M=n^{6130}.
+\]
+Every $F_s$ has norm at most two. To choose the next word apply
+the averaging argument to $K^{M^s}$ with length $M$ and
+accuracy $\xi=n^{-3060}$, obtaining $B$. All earlier probes
+belong to $K^{M^s}$, so
+\[
+      \|F_s B\|\le (l+s)\xi.
+\]
+For $s=0$ this uses the length bound for $A$. Each update to
+$F$ changes $FB$ by at most $\xi$. Averaging the squared
+Hilbert--Schmidt norm of $F_s(I+U_Y)/2$ over the words defining
+$B$ gives
+\[
+  \tfrac12\|F_s\|_{\HS}^2+\tfrac12\langle F_s,F_s B\rangle_{\HS}
+  \le \tfrac34\|F_s\|_{\HS}^2+\tfrac m4(l+s)^2\xi^2 .
+\]
+Choose a word attaining at most the average. Summing the geometric
+series and using \eqref{chunksizes} gives
+\[
+       \|F_j\|^2\le 4m(3/4)^j+m(l+j)^2\xi^2\le n^{-1980}.
+\]
+The probes move $X$ in Hilbert--Schmidt norm by at most
+$\sqrt d\,n^{-a-4}$. Telescoping the changes of $F_s X$ gives
+$\|(I-A)X\|_{\HS}\le\sqrt d\,(n^{-990}+j n^{-a-4})$.
+As $\|U_V A-A\|\le\mu$, the displacement of $X$ by $U_V$
+is at most $\sqrt d\,(2n^{-990}+\mu+2j n^{-a-4})\le n^{-a}$
+in Hilbert--Schmidt norm. This controls operator norm too.
+\end{proof}
+\checkref{\file{ProbeBlend}, \file{ProbeList}, \file{ProbeConjugacy}, \file{LocalProbeSelect}.}
+
+\section{Almost commuting families}\label{chunkalmost}
+
+\begin{lemma}\label{chunkabel}
+For $a\in\{5,120,640\}$, a finite family of orthogonal operators
+with commutators at distance at most $n^{-4a-31}$ from $I$
+has a record of diameter $n^{-a}$ with at most $D=2^{jd}$
+values.
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ \tau=n^{-2a-20},\quad g=n^{-2a-6},\quad
+ \sigma=n^{-a-1},\quad b_0=n^{-a-2}.
+\]
+Split the space on any nonzero proper orthogonal projection $Q$
+with $\|QU-UQ\|\le\tau$ for the whole family, whenever possible.
+Each off-diagonal block has norm at most $\tau$ and each diagonal
+block has singular values between $\sqrt{1-\tau^2}$ and $1$.
+Replace the diagonal blocks by orthogonals using polar decomposition,
+at cost at most $\tau^2$ per block. Passing to one child increases
+the bound on commutators by at most $6\tau^2$. Two omitted
+products of off-diagonal blocks cost $2\tau^2$, and the four
+changes to polar factors cost $4\tau^2$. If two operators agree
+to within $\sigma'$ on both corrected children then they agree
+to within $\sigma'+8\tau$ on the parent. There are fewer than $n$
+successive splits. Thus the commutator bound never exceeds
+$\theta=n^{-4a-30}$, and diameter $\sigma$ at the leaves suffices
+since $\sigma+8n\tau\le n^{-a}$.
+
+In a terminal space take any two members $U,V$ and set
+$Z=(U-V)^*(U-V)$. It commutes with each member to within
+$8\theta$, by expanding the commutator. If consecutive eigenvalues
+of $Z$ differ by more than $g$, project onto the eigenspaces below
+that gap. In an eigenbasis every cross entry of a member is bounded
+by $8\theta/g$. Consequently the projection commutators have norm
+at most $8n^2\theta/g\le\tau$, contradicting termination.
+The spectral spread of $Z$ is therefore at most $ng$.
+For any one fixed unit vector $x$ we have
+\[
+             \|U-V\|^2\le\|Ux-Vx\|^2+2ng .
+\]
+In a terminal space of dimension $d'$ record $Ux$ using a maximal
+$2b_0$-separated subset of the possible vectors. Disjoint balls
+of radius $b_0$ give at most
+$(1+1/b_0)^{d'}\le 2^{jd'}$ choices by \eqref{chunksizes}.
+The diameter is at most $\sigma$ since $(4b_0)^2+2ng\le\sigma^2$.
+Multiply these counts using the sum of the terminal dimensions.
+\end{proof}
+\checkref{\file{AbelianPolar}, \file{AbelianChild}, \file{AbelianRigid}, \file{AbelianEntropy}, \file{AbelianScale}.}
+
+For the next two lemmas write $c(X,Y)=\|XY-YX\|$,
+also equal to $\|[X,Y]-I\|$. It is unchanged by inverting either
+argument and is subadditive in products in either argument.
+
+\begin{lemma}\label{chunkmeta}
+Let $I\in K\subset\OO(E)$ be finite. Suppose that
+\[
+       c([X,W],[Y,W])\le n^{-2591}
+       \qquad(X,Y\in K,\ W\in K^p).
+\]
+Then $K$ has a record of diameter $n^{-120}$ with at most
+$D^{j+1}$ values.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{chunkfew} with $a=636$.
+For each probe $W$, record $[X,W]$ to diameter $n^{-640}$
+using Lemma~\ref{chunkabel}, at cost $D$.
+Within any one joint cell, fix $X_0$ in the cell.
+The identity
+\[
+        \|[X,W]-[X_0,W]\|= c(X_0^{-1}X,W)
+\]
+shows that $X_0^{-1}X$ commutes with every member of $K$
+to within $n^{-636}$. Thus these translated elements commute
+pairwise to within $2n^{-636}\le n^{-511}$. Another application
+of Lemma~\ref{chunkabel} gives the last factor $D$.
+\end{proof}
+\checkref{\file{LocalThin}, \file{LocalOrbits}, \file{LocalCalibrate}.}
+
+\begin{lemma}\label{chunkexpand}
+Let $I\in F=F^{-1}\subset\OO(E)$, $I\in A\subset F^r$.
+Suppose that for $a,b\in A$, $s\in F$, $Z\in F^L$ we have
+\[
+                 c([[a,b],s],Z)\le L^{-1}.
+\]
+Then $K=A^p$ satisfies the hypothesis of Lemma~\ref{chunkmeta}.
+\end{lemma}
+
+\begin{proof}
+Put $q=p^2$. We show that commutators of two words in $A^q$
+commute with one another to within $10rq^3/L$. This suffices by
+\eqref{chunkroom}. First, if $U=[a,b]$, $X,Y\in F^m$ and
+$5m+8r\le L$, then
+\begin{equation}\label{chunkfixbracket}
+                    c(U,[X,Y])\le 2m/L.
+\end{equation}
+Indeed put $Y'=UYU^{-1}$. Changing the first argument of
+$[X,Y']$ from $X$ to $UXU^{-1}$ costs
+$c([U,X],XY'X^{-1})$ by cancellation. Changing the second
+argument of $[X,Y]$ from $Y$ to $Y'$ costs $c([U,Y],YXY^{-1})$
+by inverting the commutator. The sum bounds the left side
+of \eqref{chunkfixbracket}. The identity
+\[
+                  [AB,C]=A[B,C]A^{-1}[A,C]
+\]
+expresses $[U,X]$ as a product of at most $m$ conjugates of
+$[U,s]$ by words of length at most $m$, and likewise for $Y$.
+Moving the conjugators to the other argument of $c$ leaves
+words of length at most $5m+8r$, proving \eqref{chunkfixbracket}.
+
+Now expand the first of the two commutators of $A^q$-words
+by the same identity in both arguments. There are at most $q^2$
+elementary commutators $[a,b]$ with conjugators of $A$-length
+at most $2q$. Move these conjugators across to the second
+commutator. Its two arguments now have $F$-length at most $5rq$.
+Apply \eqref{chunkfixbracket} with $m=5rq$, permitted by
+\eqref{chunkroom}, and sum. In particular $K^p\subset A^q$
+and $K\subset A^q$.
+\end{proof}
+\checkref{\file{LocalBrackets}, \file{LocalExpand}, \file{LocalCentral}, \file{LocalMeta}.}
+
+\section{From coarse to exponential displacement}\label{chunkdescent}
+
+\begin{proof}[Proof of Theorem~\ref{chunktransfer}]
+Throughout, $j,p,h,r$ are from Section~\ref{chunktest} and
+$D=2^{jd}$. Put $\sigma_i=2^{-2^i-1}$, so
+$\sigma_{i+1}=2\sigma_i^2$. At each stage we have a nonempty
+subset $S'$ of the original family and put $F=(S')^{-1}S'\subset C$.
+For $0\le i\le h$ write
+\[
+     K_i(F)=\{U\in F^{16^i}: |U|_b\le \sigma_i\}.
+\]
+The property at level $i$ is
+\begin{equation}\label{chunkinvar}
+        c(X,U)\le n^{-116}\qquad(X\in F,\ U\in K_i(F)).
+\end{equation}
+Shrinking $S'$ preserves this property since it only shrinks $F$.
+We always keep a largest cell of a record. A record with $M$ values
+therefore costs a factor of at most $M$ in cardinality.
+
+\smallskip
+\noindent\textit{The last, finest test.}
+Take a maximal $n^{-5}$-separated subset $T$ of
+$\{X\in C^L:|X|_b\le 2^{-k}\}$.
+This set admits a record of diameter $n^{-120}$ with at most
+$|T|D$ values. First record a nearest member of $T$.
+After translating each cell by the inverse of its centre,
+all elements lie in $C^{2L}$ at distance at most $n^{-5}$ from $I$.
+By \eqref{chunkcentral} they commute to within $1/L\le n^{-511}$.
+Lemma~\ref{chunkabel} gives the remaining record.
+
+Use Lemma~\ref{chunkfew} with $K_h(C)$ and $a=116$.
+Fix $X_0\in S$, and let $X=X_0^{-1}Z$ for $Z\in S$.
+For a probe $Y$, the commutator $[X,Y]$ has length at most
+$4\cdot 16^h p\le L$ in $C$. Conjugation preserves $|\cdot|_b$,
+so
+\[
+           |[X,Y]|_b\le 2|Y|_b\le2p\sigma_h\le2^{-k}.
+\]
+The last inequality uses $k+t^7\le 2^h$. Record all these
+commutators at joint cost $(|T|D)^j$. On a largest cell each
+relative product commutes with the probes to within $n^{-120}$
+by the cancellation identity in Lemma~\ref{chunkmeta}. This gives
+\eqref{chunkinvar} at level $h$.
+
+\smallskip
+\noindent\textit{Descent by one level.}
+Assume \eqref{chunkinvar} at level $i+1$, $0\le i<h$, and set
+\[
+              A=\{XUX^{-1}:X\in F,\ U\in K_i(F)\}.
+\]
+Then $A\subset F^r$. For $a,b'\in A$,
+$[a,b']\in K_{i+1}(F)$, since $4(16^i+2)\le16^{i+1}$
+and $|[a,b']|_b\le 2|a|_b|b'|_b$ by expanding the additive
+commutator of $a-I$ and $b'-I$ on each summand.
+Thus $[[a,b'],s]$ has distance at most $n^{-116}$ from $I$
+for every $s\in F$. It has length at most $8r+2\le L$ in $F$.
+By \eqref{chunkcentral}, the hypothesis of Lemma~\ref{chunkexpand}
+holds. Consequently $A^p$ admits a record of diameter $n^{-120}$
+with at most $D^{j+1}$ values.
+
+Now take the probes $Y$ from Lemma~\ref{chunkfew} for $K_i(F)$ and
+$a=116$. Fix $X_0\in S'$ and for $Z\in S'$ put $X=X_0^{-1}Z$.
+Each $XYX^{-1}$ is in $A^p$. Record them all at joint cost
+$D^{j(j+1)}$. If $X,X'$ share the record, then
+$c(X^{-1}X',Y)\le n^{-120}$ for every probe.
+Keeping a largest cell gives \eqref{chunkinvar} at level $i$.
+This step used the quadratic displacement bound on two conjugates
+of \emph{individual} elements of $K_i(F)$. Taking long products
+before applying that bound would introduce a spurious length factor.
+
+\smallskip
+\noindent\textit{End of descent.}
+At level zero $K_0(F)=F$. Hence the last family, translated by
+the inverse of any of its elements, commutes pairwise to within
+$n^{-116}$ and remains $n^{-5}$-separated. It has size at most
+$D$ by Lemma~\ref{chunkabel}. Multiplying the costs gives
+\[
+    |S|\le |T|^j D^{j+h j(j+1)+1}
+          \le |T|^{t^4}2^{t^{16}d}.
+\]
+\end{proof}
+\checkref{\file{LocalBlockWords}, \file{LocalBlockLast}, \file{LocalRefine}, \file{LocalPass}, \file{LocalDescent}, \file{LocalLadder}, \file{LocalCount}, \file{LocalBudget}, \file{LocalTransfer}.}
+
+\section{Paying for selected representations}\label{chunkmark}
+
+For the rest of the paper suppose the representations are
+contractive, meaning
+$\|P_i(X)-P_i(Y)\|\le\|X-Y\|$ on $H$. Restrictions to common
+invariant subspaces have this property. No independence between
+the representations is required.
+
+\begin{lemma}[Marking]\label{chunkmarklemma}
+Let $c$ be a finite set of indices and $C$ a finite symmetric
+subset of $H$ containing $I$. Suppose $\eps,\rho\ge0$ and
+$\eps+2|c|\rho\le\delta$. For positive integers $q,N$ there
+is $b\subseteq c$ with the following properties:
+\begin{enumerate}
+\item $C^{q|c|}$ contains an $\eps$-separated subset of size
+at least $N^{|b|}$.
+\item For $i\in c\setminus b$ the restriction of
+$\{X\in C^q:|X|_b\le\rho\}$ under $P_i$ has a cover by $N$
+balls of radius $\delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Start with $b=\varnothing$ and the single empty product.
+Whenever the second property fails, choose a failing index and
+a set of $N$ words witnessing failure by a maximal
+$\delta$-separated packing in that projection. Mark that index
+and multiply the previous products on the right by all these
+choices. For two different lists of choices take the first
+index where they differ. The common prefix cancels in that
+representation. The letters at this index give distance strictly
+greater than $\delta$. Each subsequent factor changes the projection
+by at most $\rho$ on either side. The final distance is greater
+than $\delta-2|c|\rho\ge\eps$, also in the ambient group by
+contractivity. Thus all products are distinct. There is one
+charge for all the marked indices together and the length is
+at most $q|c|$.
+\end{proof}
+\checkref{\file{LocalMarkPrefix}, \file{LocalMarkAppend}, \file{LocalMarkStop}, \file{LocalMarkPrice}.}
+
+\section{Simultaneous coarse covers}\label{chunksimultaneous}
+
+Write $\mathsf{CP}(p,m,F,N)$ for the following one-step
+packing assertion. In every real Euclidean space of dimension
+at most $m$, let $W$ be a finite $1/2000$-separated set of
+orthogonals. If $(W\cup W^{-1}\cup\{I\})^p$ is covered by
+$2^N$ operator balls of radius $p^{-100}$, then $|W|<2^F$.
+The centres need not be separated. The symbol $\mathsf{CP}$
+records the input to the following implication.
+
+\begin{theorem}\label{chunkall}
+Take integers $u\ge2^{2^{64}}$, $v^2\ge u$, $p\ge1$,
+and put
+\[
+ \begin{gathered}
+ D_0=300001,\quad R_0=495000,\quad z=105003,\quad
+ n=u^{D_0},\quad B\ge un,\\
+ A=u^{116000},\qquad L_*=u^{120000},\qquad l=2^{L_*},
+ \qquad \eps=2^{-101A}.
+ \end{gathered}
+\]
+Here $B$ is an integer and $p\le2^A$. Take a dimension bound
+$m_*\le v^{D_0}$. Suppose
+\begin{equation}\label{chunkind}
+      \mathsf{CP}(p,m_*,x^{R_0},x^{R_0+4})
+            \quad\text{for all integers }x\ge v.
+\end{equation}
+Let $C=C^{-1}\subset H$ be finite, containing $I$, in dimension
+$1\le d\le n$. Assume
+\begin{enumerate}
+\item For $X,Y\in C^l$ with $\|X-I\|\le n^{-5}$ we have
+$c(X,Y)\le 1/l$.
+\item Every $\eps$-separated subset of $C^l$ contained in the
+ball of radius $2n^{-5}$ about one of its members has cardinality
+at most $2^B$.
+\item $C$ contains an $n^{-5}$-separated set of size at least $2^B$.
+\end{enumerate}
+For any family of at most $n$ contractive representations of $H$,
+each of dimension at most $m_*$, there exists a single
+$n^{-5}$-separated set $T\subset C^l$ such that
+\begin{equation}\label{chunksimulation}
+  2^B\le |T|^u,\quad
+  P_i(T)\text{ has a }1/2000\text{-cover of size at most }
+     2^{2v^{R_0}}\quad\text{for every }i .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We give quantitative details because the word lengths and the
+costs of coarse and fine covers play different roles. Put
+$t=1+\floor{\log_2 u}$. Then $t\ge600001$ and
+\[
+              t^{1200000}\le u\le 2^t .
+\]
+Indeed $1200000(s+1)+1\le2^s$ for integers $s\ge64$ by induction.
+Substitute $s=\floor{\log_2 t}$. In particular
+$t^4\le n\le(2^t)^{1200000}$ and $\eqref{chunksizes}$ gives $2n\le 2^A$.
+Set
+\[
+ \delta=2^{-100A},\quad \rho=2^{-102A},\quad k=104A,\quad
+ w=2^{3A},\quad f=2\cdot 2^{t^8},\quad g=t^5 .
+\]
+Writing $c$ for the index set, we have
+\begin{align}
+ \eps+2|c|\rho&\le\delta\le p^{-100},&
+           p2^{-k}&\le\rho,& k+t^7&\le2^{t^2},\label{chunkdble}\\
+ f^z&\le2^A,&
+  f^zp|c|&\le w,& 2f^z&\le w,\label{chunklosses}\\
+ w^{4000000}&\le l,& 4g^z&\le v,& 4g^zt^{16}&\le u.\label{chunkcounts}
+\end{align}
+For \eqref{chunkdble} use $104A+t^7\le L_*\le2^{t^2}$.
+For \eqref{chunklosses} use $z(t^8+1)\le t^{12}\le A$.
+In \eqref{chunkcounts} use $12000000A\le L_*$ and
+$4g^z\le t^{525016}$. We will use $f$ as the multiplier of
+word length per step and $g$ as the loss in logarithmic size.
+
+\smallskip
+\noindent\textit{Choosing a length.}
+There are integers $m,b$ with $mw\le l$ and $b\ge B$ such that
+$C^m$ has an $n^{-5}$-separated subset $S$ of size at least $2^b$,
+and every $\eps$-separated subset of $C^{mw}$ has size at most
+$2^{vb}$. Start at $m=1$, $b=B$. If the second property fails,
+take a witnessing set and pass to a maximal $n^{-5}$-separated
+subset of it. By hypothesis 2 at most $2^B$ points lie near
+each selected point. We may replace $m$ by $mw$ and $b$ by
+$\floor{v/2}b$. This cannot continue for $4000000$ steps.
+Indeed $\floor{v/2}^2\ge v$ and $v^2\ge u$, so the new exponent
+would exceed $n^3$. An $n^{-5}$-separated subset of $\OO(E)$
+has at most $(1+2n^5)^{d^2}\le2^{n^3}$ members by comparison of
+volumes in the space of endomorphisms.
+\checkref{\file{LocalAmbient}, \file{LocalChunkBridge}, \file{LocalChunkWindow}.}
+
+\smallskip
+\noindent\textit{Cover sizes at successive scales.}
+For $0\le i\le z$ let $C_i=2v^{R_0+i}$, in bits.
+For $0\le i<z$ take $x_i$ least with $x_i^{R_0}\ge v^{R_0+i}$,
+and put $N_i=x_i^{R_0+4}$. Then
+\begin{equation}\label{chunkmargin}
+      x_i\ge v,\qquad x_i^{R_0}\le C_i,\qquad
+                 C_{i+1}v^2\le N_i .
+\end{equation}
+The rounding costs a factor at most two since $v\ge2R_0+1$
+and $(1+1/v)^{R_0}<2$. The last inequality follows from
+$v^4\ge2v^3$. Initially, at $i=z$, a volume estimate gives
+a $1/2000$-cover in every representation with at most $2^{C_z}$
+balls. Indeed $16(v^{D_0})^2\le C_z$ and one may use a maximal
+$1/2000$-separated subset.
+
+\smallskip
+\noindent\textit{Inductive step.}
+Suppose that after $a<z$ steps the current alphabet $S'$ consists
+of $n^{-5}$-separated words in $C^{m'}$, $m'=mf^a$. We have
+$2^b\le |S'|^{g^a}$ and a $1/2000$-cover of each projection by
+$2^{C_{i+1}}$ balls, where $i=z-a-1$. Set $q=mf^zp$.
+Lemma~\ref{chunkmarklemma} with $N=2^{N_i}$ marks $j'$ indices.
+Since $q|c|\le mw$, the choice of $m$ gives
+\[
+                            j'N_i\le vb .
+\]
+Record only the marked projections of $S'$ to diameter $1/1000$
+and keep a largest cell $S''$. The log cost in bits is at most
+$j'C_{i+1}\le b/v$ by \eqref{chunkmargin}. The relative products of
+$S''$ move every marked summand by at most $1/1000$.
+Theorem~\ref{chunktransfer} applies because
+$2m'f\le mw\le l$ and $l^{-1}\le 2^{-t^8}$. It yields
+an $n^{-5}$-separated alphabet $T'\subset C^{m'f}$ acting
+within $2^{-k}$ of the identity on every marked summand, with
+\begin{equation}\label{chunkpaid}
+      |S'|\le 2^{j'C_{i+1}}\ |T'|^{t^4}\ 2^{t^{16}d}.
+\end{equation}
+Each of the two additive costs in logarithmic size, multiplied
+by $g^a$, is at most $b/4$ by \eqref{chunkcounts} and $b\ge un$.
+Consequently $2^b\le |T'|^{g^{a+1}}$ since $g\ge2t^4$.
+
+Each marked projection of $T'$ needs just one coarse ball.
+All products of up to $p$ elements of $T'$ or their inverses
+belong to $C^q$ and have marked displacement at most $\rho$.
+Thus every unmarked projection of these products has a
+$\delta$-cover with at most $2^{N_i}$ balls.
+Apply \eqref{chunkind} with $x=x_i$ to a maximal $1/2000$-separated
+subset of this representation's image of $T'$. Products of its
+letters lift to products of the original letters without
+increasing length, so the required cover is available. The
+resulting coarse cover has size at most $2^{C_i}$ by
+\eqref{chunkmargin}. This proves the induction step. After $z$ steps
+we have \eqref{chunksimulation} since $g^z\le u$.
+\end{proof}
+\checkref{\file{LocalChunkDescend}, \file{LocalChunkReduce}, \file{LocalPay}, \file{LocalRates}, \file{LocalChunkLoop}, \file{LocalChunkAll}.}
+
+\section{How to use a smaller parameter}\label{chunkuse}
+
+The following form isolates the exact cost of one application in a
+dimension induction. Keep $D_0,R_0,n,l,\eps$ as above, and set
+$G_0=194999$. Suppose $600003\le Q\le T\le u$ and
+\[
+    285900\le e\le D_0,\qquad u^e Q^{D_0}\le T^{D_0},
+    \qquad 0\le i\le36000.
+\]
+The letter $T$ now denotes an integer parameter. As an inductive
+input assume $\mathsf{CP}(2^{v^{G_0-1}},m_*,x^{R_0},x^{R_0+4})$
+for $Q\le v<T$, $x\ge v$, $m_*Q^{D_0}\le v^{D_0}$.
+
+\begin{corollary}\label{chunkhighcase}
+Assume the three local hypotheses of Theorem~\ref{chunkall} with
+$B=u^{416000-i}$. Take at most $u^{122500-i}$ contractive
+representations of dimension at most $2u^{e-122250}$ each.
+There is an $n^{-5}$-separated subset of $C^l$ of size
+greater than $2^{u^{300004}}$ with diameter at most $1/1000$
+in each of these representations.
+\end{corollary}
+
+\begin{proof}
+Let $m_*=2u^{e-122250}$ and choose $v$ least with
+$m_*Q^{D_0}\le v^{D_0}$. Then $v\ge Q$. Rounding costs at
+most two since $Q>2D_0$. Consequently
+\[
+ v^{D_0}\le 4u^{e-122250}Q^{D_0}
+ \le 4T^{D_0}u^{-122250}<T^{D_0},\qquad
+ v^{D_0}\le u^{177752}.
+\]
+The lower bound on $e$ gives $v^2\ge u$. The upper estimate
+implies $v^{G_0-1}\le u^{116000}$ and $v^{R_0}\le u^{293400}$
+by multiplication of the integer exponents. We may thus use
+Theorem~\ref{chunkall}, since $B\ge un$. Record the chosen projections
+simultaneously in the family it supplies. If each cell had size
+at most $2^{u^{300004}}$, taking logarithms to base two in
+\eqref{chunksimulation} would give
+\[
+  B\le u\big(2u^{293400}u^{122500-i}+u^{300004}\big)
+      < u^{416000-i},
+\]
+a contradiction.
+\end{proof}
+\checkref{\file{LocalRootSize}, \file{LocalRootCompare}, \file{LocalChunkFit}, \file{LocalChunkCap}, \file{LocalChunkInduction}.}
+
+\section{Restricting a conjugacy cell}\label{jointconj}
+
+Return to the minimal counterexample in Section~\ref{minimal}.
+Thus $u$ denotes the cardinality parameter, $n=u^{300001}$,
+and $T$ is minimal for the given $Q$. We use lengths measured in
+$D_+$, the alphabet in Section~\ref{resonances}. We suppose the
+gap holds to length $T'\ge8Ht$, where $t\ge1$ is now a word
+length. The scalar record for a mesh can be made much finer
+than in \eqref{arcproduct} at little additional cost.
+
+\begin{lemma}\label{commonphase}
+Write
+\[
+ R=t E_{.40850},\quad M=\floor{E_{.40890}},\quad
+ \eta_*=1/E_{.40900},\quad \delta_*=1/E_{.40880}.
+\]
+For every large word of length at most $t E_{.40895}$ there is
+a unit central scalar from which it differs by at most $\eta_*$
+on a subspace of codimension at most $r=O(n^{\ra+.00035})$.
+Call a word finely aligned if it agrees with the identity to
+within $3\eta_*$ on a subspace of codimension at most $2r$.
+
+There is a single orthogonal projection $P_\circ$ of corank $O(r)$
+such that, for all $U$ of length at most $R$ and all finely
+aligned $V$ of length at most $4R$,
+\[
+ \|UP_\circ-P_\circ U\|\le 1/E_{.40875},\qquad
+ \|(V-I)P_\circ\|\le 1/E_{.40875}.
+\]
+\end{lemma}
+\begin{proof}
+Use the argument of Section~\ref{resonances} through the
+singular value estimate after \eqref{onephase}, now with
+$h_*=\floor{E_{.40910}}$ powers. We may do this even for words
+of length $M t E_{.40895}$ since $4h_*M t E_{.40895}\le T'$.
+As $\sqrt{8/h_*}\le\eta_*$ this gives the first assertion.
+Take $r\ge1$ to be a common integer bound.
+
+Let $\mathcal U$ consist of \emph{all} finely aligned words of
+length at most $t E_{.40895}$. Any product $Z$ of at most $M$
+members satisfies $\|Z-I\|_\HS^2\le5r$. Indeed the induction
+in Section~\ref{jointplane} applies verbatim with error
+$5M\eta_*$, as it starts only from the individual alignment
+of the factors. Applying the averaging argument there at tolerance
+$\delta_*$ gives a contraction $B$ with
+\[
+     \|B-I\|_\HS^2\le5r,\qquad
+     \|(V-I)B\|\le\delta_* \quad (V\in\mathcal U).
+\]
+Each step decreases $\|B\|_\HS^2$ by at least $\delta_*^2/4$,
+so $M$ steps suffice.
+
+For every finely aligned $V$ of length at most $4R$ and every
+$X$ of length at most $MR$, $X^*VX\in\mathcal U$. Therefore
+$\|(V-I)XB\|\le\delta_*$. We now average by conjugation.
+Whenever $\|UB-BU\|>\delta_*$ for a word $U$ of length at most $R$,
+replace $B$ by $(B+UBU^*)/2$. Again $\|B\|_\HS^2$ drops by
+more than $\delta_*^2/4$. The contraction and distance bounds
+are preserved. After $j$ such steps $\|(V-I)XB\|\le\delta_*$
+still holds for $|X|\le(M-j)R$, by applying the previous bound
+to $X$ and $XU$. Thus at termination the bound holds with $X=I$.
+
+Choose a point of $[1/4,1/2]$ at distance $\gg1/d$ from the
+spectrum of $BB^*$, and let $P_\circ$ project onto the spectrum
+above it. Since $\|BB^*-I\|_\HS^2\le20r$, its corank is $O(r)$.
+The commutator with $BB^*$ has norm at most $2\delta_*$.
+The entrywise estimate in an eigenbasis gives a bound
+$O(d^2\delta_*)$ for the commutator with the projection.
+Every unit vector in the image of $P_\circ$ is $Bv$ for a
+vector $v$ of norm at most two, proving the remaining bound.
+\end{proof}
+
+\checkref{\file{SummandCore}, \file{PlaneActive}, \file{PlaneConjugates},
+\file{PlaneCommon}, \file{SummandControl}.}
+
+\subsection{The plane and the selected blocks}
+Let $e=\log_n d\ge.953$. Write $D$ for the real dimension of
+$P_\circ$, so $D=d-O(r)$. We will work with genuine orthogonal
+maps of this real space. Put
+\[
+ e_1=\floor{\log_u d},\quad
+ i=\floor{300001(b/2-.00004)},\quad
+ m=u^{e_1-122250},\quad q=u^{122254-i}.
+\]
+Here $285900\le e_1\le300001$ and $20\le i\le36000$.
+In particular
+\begin{equation}\label{selectedfraction}
+                 qm/d=o(1),\qquad qm/d\gg\beta ,
+\end{equation}
+where the second ratio tends to infinity relative to $\beta$.
+Indeed $u^{3-i}\le qm/d\le u^{4-i}$ and
+$\beta=n^{-b/2+.00003}$.
+
+\begin{lemma}\label{blocksfromcell}
+Suppose $y\in\mathcal C(t)$ satisfies
+$\sum_{j=1}^{L_1}\tau(y^j)^2\le.01$. Let
+$\mathcal V\subseteq\mathcal C(t)$ be a mesh such that
+$A_X=XyX^*$ for $X\in\mathcal V$ have the same mesh
+representative $A_0$ of length at most $3t$ and the scalars
+of $A_0^*A_X$ in Lemma~\ref{commonphase} have diameter at most
+$\eta_*$. There are $q$ pairwise orthogonal summands in the
+plane $P_\circ$, each of dimension between $m$ and $2m$, and
+a set $S$ of $|\mathcal V|$ orthogonals of the plane preserving
+each summand. The set $S$ is $n^{-5}$-separated. Write
+$C=S\cup S^{-1}\cup\{I\}$ and $l=2^{u^{120000}}$.
+Every word $Z\in C^l$ has an original word $\widehat Z$ of
+length at most $2tl$ such that
+\begin{equation}\label{compareword}
+       \|\widehat Z\iota-\iota Z\|\le 1/E_{.40855},
+\end{equation}
+where $\iota$ includes the plane into the original space.
+\end{lemma}
+\begin{proof}
+The empty case follows by choosing arbitrary blocks of size $m$. Otherwise fix $X_0$ in it. For
+$U=X_0^*X$ the word $(yU)^*Uy$ is finely aligned. Indeed it
+is conjugate to $A_{X_0}^* A_X$, which is finely aligned by
+intersection. Replace $y,U$ on the plane by the polar factors
+$Y,L$ of their compressions. Each comparison as in
+\eqref{compareword} costs at most $2/E_{.40875}$ by the first
+estimate on $P_\circ$ and the singular value bound for the
+compression. Inverses satisfy the same estimate. The second
+estimate on $P_\circ$ for the commutator gives
+\[
+                     \|YL-LY\|\le 9/E_{.40875}.
+\]
+
+To choose the summands, fix an orthonormal eigenbasis of
+$(Y+Y^*)/2$, writing the eigenvalues as $\cos\theta_j$,
+$0\le\theta_j\le\pi$, with $D$ indices. Put $k=u^{122400}\le L_1$.
+The multiset of $2D$ phases $\exp(\pm\mathrm i\theta_j)$ has
+normalized power sums $\tr(Y^a)/D$. At each $1\le a\le k$
+these differ from $\tau(y^a)$ by $O(r/d+a/E_{.40875})$. Here
+$r/d\ll n^{-.206}$ throughout $e\ge.953$. It follows by
+expanding the squares that
+\[
+ \sum_{\lambda,\mu}
+     \left|\sum_{a=0}^{k-1}(\lambda\ol\mu)^a\right|^2
+       =O(D^2 k).
+\]
+Make components by joining two indices whenever their cosines
+differ by less than $n^{-6}$. Within each component the cosines
+differ by at most $Dn^{-6}$. The corresponding upper semicircle
+phases differ by $O(\sqrt{Dn^{-6}})=o(1/k)$, so every ordered
+pair within a component contributes $\gg k^2$.
+Thus the sum of squares of the component sizes is $O(D^2/k)$.
+Components larger than $m$ occupy in total $O(D^2/(km))=o(D)$,
+as $km\ge d u^{149}$. Group the rest greedily until each
+chosen group first reaches size $m$. We can form $q$ groups by
+\eqref{selectedfraction}. Use their spans as summands.
+
+Every $L$ almost commutes with $(Y+Y^*)/2$, to within
+$9/E_{.40875}$. Entries between different groups or between
+one group and the remainder are $O(n^6/E_{.40875})$ by the
+cosine gap. Delete these entries and take the polar factors of
+the diagonal blocks, including the remainder. The cost in
+operator norm is $O(d n^6/E_{.40875})$, since passing to the
+polar factor costs at most the distance to an orthogonal map.
+Use these corrected maps as $S$. Comparison with the translated
+originals telescopes on words of length $l$, proving
+\eqref{compareword}. Distinct translated originals have
+normalized distance greater than one. Agreement to operator
+error $n^{-5}$ on the plane would make this distance $o(1)$
+since $r=o(d)$. This proves separation and the cardinality claim.
+\end{proof}
+
+\begin{lemma}\label{highcell}
+Under the hypotheses of Lemma~\ref{blocksfromcell},
+\[
+                |\mathcal V|<2^{u^{416000-i}}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose otherwise. We apply Corollary~\ref{chunkhighcase} to
+the restrictions of the group preserving the selected summands.
+They are homomorphisms contracting the operator distance.
+Use $e_1$ in place of $e$ there and write $B=u^{416000-i}$.
+We have $u^{e_1}Q^{300001}\le d Q^{300001}\le T^{300001}$
+because $d\le N$. The induction input holds by minimality of $T$.
+The dimensions and number of chosen summands are within
+the limits of that corollary. We verify the two metric hypotheses
+on $C^l$. We already have the required separated set $S$.
+
+If $Z\in C^l$ is within $n^{-5}$ of the identity then
+$\widehat Z$ is large by \eqref{compareword} and $r=o(d)$.
+Given another word $X\in C^l$, the original commutator
+$(\widehat X\widehat Z)^*(\widehat Z\widehat X)$ is finely
+aligned. In fact it is a product comparing $\widehat Z$ with a
+conjugate using the same central scalar and two transported
+subspaces. The words have length at most $8tl\le4R$.
+Lemma~\ref{commonphase} and \eqref{compareword} imply
+\[
+           \|XZ-ZX\|\le 1/E_{.40875}+4/E_{.40855}<1/l.
+\]
+
+Next take a $2^{-101u^{116000}}$-separated subset of $C^l$
+within $2n^{-5}$ of one of its members $X$. For each member $Z$,
+$\widehat X^*\widehat Z$ is large by the same comparison.
+Record its central scalar at diameter $\eta_*$. If two records
+agree, $\widehat Z^*\widehat{Z'}$ is finely aligned, so
+\[
+               \|Z-Z'\|\le 1/E_{.40875}+2/E_{.40855}
+                    <2^{-101u^{116000}}.
+\]
+Thus each record occurs at most once. The logarithm of their
+number is $O(n^{.40900})=o(B)$.
+
+Corollary~\ref{chunkhighcase} now yields a set of more than
+$2^{u^{300004}}$ words in $C^l$, separated at $n^{-5}$, of
+operator diameter at most $1/1000$ on every selected summand.
+Choose one original word per member using \eqref{compareword}.
+They are distinct by separation. Denote their family by
+$\mathcal A$ and its mean by $D_\mathcal A$.
+On each basis vector of the selected summands, included in
+the original space, the images by $\mathcal A$ are unit vectors
+of diameter below $1/2$. Their mean has norm at least $1/2$.
+Extending this orthonormal family to a basis and using
+\eqref{selectedfraction} gives
+\[
+           \|D_\mathcal A\|_{\nn}^2\ge qm/(4d)>16\beta .
+\]
+
+Use the graph argument in Section~\ref{restart} through the
+construction of the concentrated subset. We spell out the input
+to this use so that it does not depend on any conjugacy count.
+The proof there starts from a family of mean squared norm at least
+$16\beta$. If neither of its two trace alternatives occurs, it
+gives a subset of normalized diameter at most $4\epsilon$ and
+log size at least $\log|\mathcal A|-O(d+\log n)$. All original
+words in $(\mathcal A^{-1}\mathcal A)^2$ have length at most
+$8tl\le T'$. Thus both alternatives are excluded by the gap,
+as $\epsilon_0^2=o(\epsilon^2)$.
+
+Fix an original in this subset and record the scalar for its
+relative product with each member. These products are large,
+and the same comparison as for the fine packing above gives at
+most one member per record. Therefore
+\[
+   u^{300004}\log2<\log|\mathcal A|
+             \le O(n^{.40900}+d+\log n)=O(u^{300001}),
+\]
+a contradiction.
+\end{proof}
+\checkref{\file{SummandScattered}, \file{SummandChunks}, \file{SummandCorrection},
+\file{SummandAlphabet}, \file{SummandConflict}, \file{SummandHigh},
+\file{SummandWindow}.}
+
+\subsection{The bound for all dimensions}
+For each conjugate first choose a mesh representative.
+When $e\ge .953$, record the scalar from
+Lemma~\ref{commonphase} at diameter $\eta_*$. At lower
+dimensions use the earlier scalar record in the paragraph
+preceding \eqref{arcproduct}. The additional log cost is
+$O(n^{.40900})$ in either case.
+
 \begin{lemma}\label{shortcell}
 Assume the gap with $T'\ge8Ht$. Let $y\in\mathcal C(t)$ satisfy
 $\sum_{j=1}^{L_1}\tau(y^j)^2\le .01$. Suppose
 $\mathcal V\subseteq\mathcal C(t)$ is a mesh and all the
 conjugates $XyX^*$ for $X\in\mathcal V$ have the same mesh
-representative and scalar record. Then
+representative of length at most $3t$ and corresponding scalar record. Then
 \[
-     \log|\mathcal V|=O(d n^{.66675-3b/2}\log n).
+     \log|\mathcal V|=O(d n^{.64822000-3b/2}\log n).
 \]
 \end{lemma}
 \begin{proof}
+If $e\ge .953$ use Lemma~\ref{highcell}.
+Indeed $416001/300001<1.38667$, and
+\[
+ \frac{416000-i}{300001}-e+3b/2
+ \le 1.38667+.00004-e+b<.64822
+\]
+by $b\le2(e-.64710)/3+.00001$ and $e\ge .953$.
+For $e<.953$ use the following argument, which also works in
+the preliminary interval after changing parameters.
+
 For two of the conjugates $A,B$ and $j\le d$, $A^{-j}B^j$
 is a product of $j$ conjugates of $A^{-1}B$ by powers of $A$.
 They are aligned and have length $O(dt)$. Hence
@@ -3224,14 +4067,14 @@ has dimension at most $\rank P_0$, and
 Consequently the distance from $X$ to $\mathcal L$ is
 $O(\epsilon_0)$. Thus
 \[
- D_0=\dim\mathcal L=O(d n^{.66669-b/2}).
+ D_0=\dim\mathcal L=O(d n^{.64804000-b/2}).
 \]
-Indeed $e-\lambda_0+b/2\le.66669$. When
-$\lambda_0=533200/1200000$ this follows from $e\le1$ and
-$b\le .221875$. Otherwise \eqref{startmargin} gives
+Indeed $e-\lambda_0+b/2\le.64804000$. When
+$\lambda_0=.408$ this follows from $e<.953$ and
+$b/2\le\max\{.001625,(e-.64710)/3+.000005\}$. Otherwise \eqref{startmargin} gives
 \[
  e-\lambda_0+b/2
-       \le \tfrac43(.66640)-.66610/3<.66669 .
+       \le \tfrac43(.64515)-.64510/3<.64804000 .
 \]
 Normalize
 the projection of $X$ onto $\mathcal L$ to a unit vector $v_X$,
@@ -3242,19 +4085,19 @@ not large, by the mesh assumption.
 Use the unit vectors $v_X$ in $\mathcal L$ and repeat the proof
 of Lemma~\ref{cheaporders} with order cutoff two. The only
 powers needed are those of $V^2$ through $2H$, available by
-$8Ht\le T'$. The same $N=\ceil{d n^{.30000}}$ works. This gives
-a polynomial of degree $O(d n^{.30010})$ that is at most
+$8Ht\le T'$. The same $N=\ceil{d n^{.27500}}$ works. This gives
+a polynomial of degree $O(d n^{.27510})$ that is at most
 $2H^{-2N}$ in magnitude when $V$ is not large but $V^2$ is.
-For $k'=\ceil{d n^{.66675-3b/2}}$ we have
+For $k'=\ceil{d n^{.64822000-3b/2}}$ we have
 \[
-     D_0/k'=O(n^{b-.000045}),\qquad .66675-3b/2\ge .33390>.30010 .
+     D_0/k'=O(n^{b-.00018}),\qquad .64822000-3b/2\ge .29525>.27510 .
 \]
 For distinct $X,Y$ put $V=X^*Y$. If $|\tau(V)|\ge\beta$ then
 $V^2$ is large. Otherwise
-$|\br{v_X}{v_Y}|\le\beta+O(\epsilon_0)\le n^{-b/2+.0000125}$.
-Apply \eqref{caprank} with $u=b-.000045$, $w=b/2-.0000125$.
-Here $b\le.221875$ and $.66669-.66675=-.00006<-.000045$.
-Since $u<2w$ and $.66675<.30000+.40401$, this gives the
+$|\br{v_X}{v_Y}|\le\beta+O(\epsilon_0)\le n^{-b/2+.00005}$.
+Apply \eqref{caprank} with $u=b-.00018$, $w=b/2-.00005$.
+Here $b\le.23528$ and $.64804000-.64822000=-.00018$.
+Since $u<2w$ and $.64822000<.27500+.40920$, this gives the
 claimed bound.
 \end{proof}
 \checkref{\file{ArcMesh}, \file{ArcRefine}, \file{ArcPowers},
@@ -3265,27 +4108,28 @@ In the preliminary interval use the word of Lemma~\ref{balancedword}.
 Under the other hypotheses of Lemma~\ref{shortcell}, with
 $T'\ge 100H q_0 t$, we have instead
 \[
-           \log|\mathcal V|=O(d n^{e_*+.000275-2v_0-b}\log n).
+           \log|\mathcal V|=O(d n^{e_*+.00110-2v_0-b}\log n).
 \]
-Repeat its proof with $L=\ceil{n^{2v_0}}$ in place of $L_1$.
+Use the projected-space part of its proof in every dimension
+with $L=\ceil{n^{2v_0}}$ in place of $L_1$.
 The trace calculation in \eqref{pairs} gives
 \[
     \|B_y\|_{\HS}^2\le\frac{d^2}{L}
           \left(1+2\sum_{j=1}^L|\tau(y^j)|^2\right)
-                    \le d^2 n^{.0002325-2v_0}.
+                    \le d^2 n^{.00093-2v_0}.
 \]
-The projected space has dimension $O(d n^{e_*+.0002325-2v_0})$.
-Take $k'=\ceil{d n^{e_*+.000275-2v_0-b}}$. Its exponent satisfies
+The projected space has dimension $O(d n^{e_*+.00093-2v_0})$.
+Take $k'=\ceil{d n^{e_*+.00110-2v_0-b}}$. Its exponent satisfies
 \[
- .44625\le e_*+.000275-2v_0-b\le e_*+.00029-2b\le .66690.
+ .41560\le e_*+.00110-2v_0-b\le e_*+.00116-2b\le .64670.
 \]
-For the first inequality use $e_*-2v_0\ge.66788417$ and $b\le.221875$.
-For the last, $e_*\le .66719167+3b/2$ and $b\ge .00120$.
+For the first inequality use $e_*-2v_0\ge.64987000$ and $b\le.23528$.
+For the last, $e_*\le .64710000+3b/2$ and $b\ge .00325$.
 Use \eqref{caprank} with
 the same order-two specialization of Lemma~\ref{cheaporders}
 as in Lemma~\ref{shortcell}. Its degree is $o(k')$ and
 $k'\log n=o(N\log H)$. The dimension ratio is
-$D_0/k'=O(n^{b-.0000425})$, so the inner product bound from
+$D_0/k'=O(n^{b-.00017})$, so the inner product bound from
 the same proof suffices. Only the absolute value of the first
 trace is used.
 \end{remark}
@@ -3309,7 +4153,7 @@ $P_x$ for projection onto $\mathbb F x$ and $R_x=I-2P_x$.
 For good $x$ we have $R_x\in\K_Q$. A pair consists of two good
 unit vectors with orthogonal field lines. Put
 \[
-                \zeta=1/E_{.444373},\qquad B_0=n^{10}.
+                \zeta=1/E_{.40944},\qquad B_0=n^{10}.
 \]
 The lower cutoff $\zeta$ is fixed throughout the argument.
 
@@ -3403,7 +4247,7 @@ $q^4=u^8/B_0^4\ge B_0^6h^{10}\ge B_0^5(2h^2)^5$.
 \file{OffLineFourth}, \file{TwinPropagation}.}
 
 \subsection{Iteration and digit packing}
-For $1\le t\le E_{.444388}$ and $Y\in\mathcal C(2t)$ with
+For $1\le t\le E_{.40950}$ and $Y\in\mathcal C(2t)$ with
 $\zeta\le h=\|Y-I\|\le 2\sqrt d\,\delta$ we claim that
 \begin{equation}\label{finecols}
              \|(I-P_x)(Y-I)x\|\le n^{-10}h
@@ -3412,19 +4256,19 @@ $\zeta\le h=\|Y-I\|\le 2\sqrt d\,\delta$ we claim that
 Otherwise \eqref{offcolumn} holds since $B_0^5 h<n^{-40}$.
 Apply \eqref{newpair} at least once. Its pair estimate implies
 \eqref{offcolumn} for the new matrix with $x=p$. Repeat while
-the new norm is greater than $1/E_{.35}$. The norm decreases by a factor of at least two
+the new norm is greater than $1/E_{.36}$. The norm decreases by a factor of at least two
 at each step and every input has norm at least $\zeta$.
-There are $O(n^{.35})$ steps. The word length grows by at most
+There are $O(n^{.36})$ steps. The word length grows by at most
 a factor of $16$ per step. We arrive at a word, again denoted
-by $Y$ with $h=\|Y-I\|$, of length at most $E_{.444391}$, with
-$\zeta^3\le h\le1/E_{.35}$ and a pair as in \eqref{newpair}.
+by $Y$ with $h=\|Y-I\|$, of length at most $E_{.40951}$, with
+$\zeta^3\le h\le1/E_{.36}$ and a pair as in \eqref{newpair}.
 
-Put $k=\floor{d^2 n^{-.000005}}$, $B=\floor{F_{.000015}}$
-and $\epsilon=\sqrt h$. Here $F_{.000015}\le E_{.333}$ since
-$e\ge.66791492$. All the conjugates $U^*(Y-I)U$ for
+Put $k=\floor{d^2 n^{-.00002}}$, $B=\floor{F_{.00006}}$
+and $\epsilon=\sqrt h$. Here $F_{.00006}\le E_{.351}$ since
+$e\ge.64999300$. All the conjugates $U^*(Y-I)U$ for
 $U\in\supp\mu$ must be within $\epsilon h$ in operator norm
 of a common real subspace $H$ of dimension less than $k$.
-In particular $\log B\le n^{.333}$, whereas $\log(1/h)\ge n^{.35}$.
+In particular $\log B\le n^{.351}$, whereas $\log(1/h)\ge n^{.36}$.
 
 Indeed select conjugates $A_i$ successively at distance greater than
 $\epsilon h$ from the span of their predecessors. If we reach $k$,
@@ -3438,9 +4282,9 @@ $(kBh)^2$. This follows by telescoping since each partial product is
 orthogonal and is within $kBh$ of $I$. Two linear sums are more
 than $\epsilon h$ apart by the last differing digit. Since
 $2(kB)^2h=o(\epsilon)$, the products are separated by at least
-$\epsilon h/(2\sqrt d)>1/E_{.444416}$ in normalized norm.
-Their length is at most $(E_{.444391}+2)kB<E_{.444396}$ and
-$k\log B\sim d^2 n^{.00001}G$, with $d^2G\ge n^{1.66791677}$. This contradicts \eqref{cap}.
+$\epsilon h/(2\sqrt d)>1/E_{.40961}$ in normalized norm.
+Their length is at most $(E_{.40951}+2)kB<E_{.40953}$ and
+$k\log B\sim d^2 n^{.00004}G$, with $d^2G\ge n^{1.65000010}$. This contradicts \eqref{cap}.
 
 Write $T=(Y-I)/h$ and let $P$ be orthogonal projection onto $H$
 in the matrix inner product. For every $V\in\K_Q$,
@@ -3485,7 +4329,7 @@ proves \eqref{finecols}.
 \checkref{\file{PulseIteration}, \file{PulsePacking}, \file{PulseBudget}.}
 
 \begin{lemma}\label{thinnet}
-Suppose $1\le t\le E_{.444388}$, $\zeta\le r\le\delta$ and
+Suppose $1\le t\le E_{.40950}$, $\zeta\le r\le\delta$ and
 $\mathcal U$ is an $r$-packing of $\mathcal C(t)$ in normalized
 Hilbert--Schmidt norm. One can retain a $\delta$-packing at log cost
 \[
@@ -3527,14 +4371,14 @@ Volume comparison now bounds the log size of each cell as claimed.
 
 We now give the schedule for the argument in Section~\ref{resonances}.
 Use maximal meshes in the nonterminal intervals, reserving metric
-packings at the coarse resolution $r=\delta=1/E_{.000025}$ for
+packings at the coarse resolution $r=\delta=1/E_{.0001}$ for
 the terminal interval.
 
 Start with $t_0=E_{.08}$ and put $t_j=32^jt_0$,
-$N=\ceil{n^{.444286}}$, $N_0=\ceil{n^{.33380}}$.
+$N=\ceil{n^{.40940}}$, $N_0=\ceil{n^{.35600}}$.
 Reserve $[0,N_0)$ for the preliminary interval $k=k_0$.
 For $i=1,\ldots,k_0-130$ reserve $[2iN,(2i+1)N)$ and take
-$k=k_0-i$. In particular $t_j\le E_{.444388}$ throughout.
+$k=k_0-i$. In particular $t_j\le E_{.40950}$ throughout.
 For $k>130$ test the gap assumption at
 \[
     T'=\begin{cases}
@@ -3543,7 +4387,7 @@ For $k>130$ test the gap assumption at
         \end{cases}
 \]
 If it fails we have a word as in \eqref{targetword} with
-trace at least $n^{-(k-1)/400000}$ by Section~\ref{resonances}.
+trace at least $n^{-(k-1)/10^5}$ by Section~\ref{resonances}.
 It fits before the next interval since
 $100q_0 H n^{O(1)}<32^N$. Thus whenever $k>130$ we may assume
 the gap holds and apply \eqref{rankfromgap}. At $k=130$ make
@@ -3554,14 +4398,14 @@ Its polynomial length fits in $t_0$. In a later interval we
 start with a word $y$ of length at most $t_{2iN}$ with
 \[
    \tau(y)\ge n^{-b},\qquad
-   \sum_{j=1}^{L_1}\tau(y^j)^2\le.01,\qquad b=k/400000.
+   \sum_{j=1}^{L_1}\tau(y^j)^2\le.01,\qquad b=k/10^5.
 \]
 Define the exponent
 \[
           z=\begin{cases}
-                    .66757917+b/2-2v_0 & k=k_0,\\
-                     .66681250-3b/2 & 130<k<k_0,\\
-                    .66620 & k=130.
+                    .64865000+b/2-2v_0 & k=k_0,\\
+                     .64847000-3b/2 & 130<k<k_0,\\
+                    .64333000 & k=130.
              \end{cases}
 \]
 For $k>130$ let $M(u)$ be the maximum mesh size in $\mathcal C(u)$.
@@ -3571,13 +4415,12 @@ In each case there is a $j$ in the interval with $t=t_j$ such that
                 \log M(32t)-\log M(t)\le d n^z .
 \end{equation}
 Indeed the sum over the interval telescopes and costs at most
-$n^{1.66792020}$ by \eqref{cap}. In the preliminary interval
-$e-2v_0\ge .66788417$ by the sharper initial trace, so
-$e+z+.33380\ge .66788417+.66757917+.00060+.33380>1.66792020$.
-In subsequent intervals $e\ge .66787167+b$ by \eqref{rankfromgap}
-until the terminal case.
-Thus $e+z+.444286\ge .66787167+.66681250+.444286-.221875/2>1.66792020$
-before termination. At termination $.66791492+.66620+.444286>1.66792020$.
+$n^{1.65001500}$ by \eqref{cap}. In the preliminary interval
+$e-2v_0\ge .64987000$ by the sharper initial trace, so
+$e+z+.35600\ge .64987000+.64865000+.001625+.35600>1.65001500$.
+In subsequent nonterminal intervals \eqref{startmargin} gives
+$e+z+.40940\ge .64510+.64847+.40940>1.65001500$
+before termination. At termination $.64999300+.64333000+.40940>1.65001500$.
 In all cases some step costs at most $\tfrac12 d n^z$.
 
 \subsection{The longer length}
@@ -3589,27 +4432,27 @@ At $k=130$ use a maximum $r n^{-10}$-packing, so the rounding
 error in normalized norm is at most $r n^{-10}$. By
 Lemma~\ref{thinnet} the additional log cost is at most
 \[
-             O\big((d+n^{2\ra})n^{.00004}\big)=o(d n^z).
+             O\big((d+n^{2\ra})n^{.00016}\big)=o(d n^z).
 \]
-Indeed $2\ra+.00004<e+.66620$ by substitution and
+Indeed $2\ra+.00016<e+.64333000$ by substitution and
 $r n^{-10}\ge\zeta$.
 
 Otherwise take a maximum mesh and partition further by the
 scalar record after \eqref{squarenet}. Use an actual member
 of each occupied cell for $C$. This proves \eqref{roundcost}
-since the additional log cost is $O(n^{.0000425})$ and $z>.333$.
+since the additional log cost is $O(n^{.00017})$ and $z>.294$.
 If $X$ rounds to $Y$, then $V=Y^*X$ is aligned. We show
 \begin{equation}\label{roundquality}
- \|X-Y\|_{\nn}\le n^{-.00025},\qquad
+ \|X-Y\|_{\nn}\le n^{-.001},\qquad
  \|(X-Y)WQ\|\le n^{-2}\quad (W\in\mathcal C(3t)).
 \end{equation}
 The first assertion follows from \eqref{arcproduct} since
-$e-\ra>.002$.
+$e-\ra>.0049$.
 
 For the second consider \emph{all} aligned words of length at
 most $100t$. Use the midpoint construction after
 \eqref{squarenet}, now with \eqref{arcproduct} and denoting
-the rank bound there by $r_1=O(n^{\ra+.0000875})$. It gives
+the rank bound there by $r_1=O(n^{\ra+.00035})$. It gives
 one contraction $T$ with $\|I-T\|_\HS^2\le5r_1$ and
 $\|(I-V')T\|\le\delta/100$ for all those words $V'$.
 This includes the conjugates of $V$ by $WU$, $U\in\supp\mu$.
@@ -3620,14 +4463,14 @@ $\E\|T^* U^* x\|^2\le\delta^2$. If $q\ne0$ reflect in the
 field line through $q$, sending $x$ to $x-2q$. This reflection
 belongs to $\K_Q$. The second moment in Proposition~\ref{haar}
 gives $\E\|T^*U^*(x-2q)\|^2\le2\delta^2$, since the change is
-at most $O(d/E_{.444381})$. Hence
+at most $O(d/E_{.40947})$. Hence
 $\E\|T^*U^*q\|^2=O(\delta^2)$. On the other hand
 \[
  \E\|(I-T)^*U^*q\|^2=o(1)\|q\|^2 .
 \]
 Indeed for any positive operator $B$ of bounded norm the form
 $\br{\E UBU^*z}z$ on unit $z\in QE$ varies by at most
-$O(d/E_{.444381})$ by the same second moment and transitivity.
+$O(d/E_{.40947})$ by the same second moment and transitivity.
 Its average over an orthonormal basis of $QE$ is at most
 $\tr(B)/\dim QE$. Use $B=(I-T)(I-T)^*$ with trace $o(d)$.
 By the squared triangle inequality $\|q\|=O(\delta)$, uniformly
@@ -3641,17 +4484,17 @@ maximum mesh $F$ in the set of conjugates if $k>130$, and
 a maximum $s$-packing there at $s=r n^{-4}$ if $k=130$.
 In either case $F\subseteq\mathcal C(3t)$. Assign each conjugator
 to a center in $F$ covering its conjugate. Before termination,
-subdivide each such cell by the scalar record, at additional
-log cost $O(n^{.0000425})=o(d n^z)$.
+subdivide each such cell by the corresponding scalar record,
+at additional log cost $O(n^{.40900})=o(d n^z)$.
 
 In the first interval Remark~\ref{openingcell} gives the bound
 \[
-            O\big(d n^{e_*+.000275-2v_0-b}\log n\big)
+            O\big(d n^{e_*+.00110-2v_0-b}\log n\big)
 \]
-for the logarithm of the cell size. Here $e_*+.000275-b\le.66746667+b/2$
+for the logarithm of the cell size. Here $e_*+.00110-b\le.64820000+b/2$
 by the definition of $k_0$. For $130<k<k_0$ use
-Lemma~\ref{shortcell}. This gives $O(d n^{.66675-3b/2}\log n)$,
-where $.66675-3b/2=z-.0000625$. Both word length conditions hold
+Lemma~\ref{shortcell}. This gives $O(d n^{.64822000-3b/2}\log n)$,
+where $.64822000-3b/2=z-.00025$. Both word length conditions hold
 by the choice of $T'$.
 
 At the terminal step use a direct covering instead. Translating
@@ -3667,7 +4510,7 @@ difference $Z$ of two such matrices,
               \le\|PZ\|_{\nn}+\tfrac12\|Z\|_{\nn}.
 \]
 The log cost is $O(d^2 n^{-\lambda_0}\log(9/\delta))$.
-Since $e-\lambda_0\le .66570$, this is $O(d n^{.66580})$.
+Since $e-\lambda_0\le .64300$, this is $O(d n^{.64310})$.
 
 Thus the maximum log cell size is $O(d n^z)$ in all cases.
 By \eqref{plateau} and \eqref{roundcost} this proves
@@ -3801,37 +4644,37 @@ hypothesis, with no concatenation of batches.
 
 \begin{corollary}\label{coarse}
 For $t\ge E_{.08}$ the ball $\mathcal C(t)$ has a packing $P$ at
-$p=n^{-.0000875}$ with $\log|P|\ge d n^{.66789417}$.
+$p=n^{-.00035}$ with $\log|P|\ge d n^{.64991000}$.
 \end{corollary}
 \begin{proof}
 Put $p_0=n^{-x}$ with
-$x=(e-.66791667)/2+.000165$. Thus $.0001625<x\le.16621$.
-First $D$ has a packing of log size at least $d n^{.66789917}$ at $p_0$.
+$x=(e-.65000000)/2+.00066$. Thus $.00065<x\le.17567$.
+First $D$ has a packing of log size at least $d n^{.64993000}$ at $p_0$.
 Indeed a maximal packing covers $D$ by $p_0$-balls.
 Relative to its center each member of a ball differs from $I$ by a
 matrix of unnormalized Hilbert--Schmidt norm at most $p_0\sqrt d$.
 Discard singular values below a sufficiently small fixed constant.
 The remainder has rank $O(dp_0^2)$ and operator norm at most two.
 Cover its two rectangular factors at fixed operator accuracy for
-log cost $O(1+d^2p_0^2)=o(d n^{.66791517})$, since $e-2x=.66758667$.
+log cost $O(1+d^2p_0^2)=o(d n^{.64999400})$, since $e-2x=.64868000$.
 Use the lower bound on the operator covering number of $D$.
 
 We first record the compression of each packed letter to $(I-Q)E$
 at operator diameter $n^{-12}$. The log cost is
-$O(n^{2\ra}\log n)=o(d n^{.66789917})$. Retain the largest cell.
-The letters preserve $Q$ to $\eta_l E_{.444521}$, smaller than any
+$O(n^{2\ra}\log n)=o(d n^{.64993000})$. Retain the largest cell.
+The letters preserve $Q$ to $\eta_l E_{.41003}$, smaller than any
 inverse power, so any relative product $X$ of two retained letters
 satisfies $\|(X-I)(I-Q)\|\le n^{-10}$.
 
-Start at $z=x$ and first replace it by $y=2x/3+.0000125$. Thereafter
-replace $z$ by $y=\max(.996 z,.0000875)$ until reaching $.0000875$.
+Start at $z=x$ and first replace it by $y=2x/3+.00005$. Thereafter
+replace $z$ by $y=\max(.996 z,.00035)$ until reaching $.00035$.
 Suppose we have a packing at $n^{-z}$ in $\mathcal C(T)$ with
 $T\ge1$. Put
 \[
- k=\ceil{n^{2(z-y)+.0000075}},\quad p_1=n^{-y},\quad
+ k=\ceil{n^{2(z-y)+.00003}},\quad p_1=n^{-y},\quad
  s^2=\begin{cases}
  16n^{-4y}&\text{at the first step},\\
- \max(16n^{-4y},n^{\ra+.00002-e})&\text{thereafter}.
+ \max(16n^{-4y},n^{\ra+.00008-e})&\text{thereafter}.
  \end{cases}
 \]
 For every $n^{-z}\le\rho<p_1$,
@@ -3839,9 +4682,9 @@ For every $n^{-z}\le\rho<p_1$,
   \rho^2\le s,\qquad k s^2=o(\rho^2),\qquad
   10^6p_1^2\le k\rho^2 .
 \]
-Indeed $4z+.0000075<6y$. After the first step
-$4z-2y+.0000075\le1.339x+.000033<e-\ra-.00002$. For the second
-inequality substitute $e=.66791492,.66791667,e_c,1$ on the successive
+Indeed $4z+.00003<6y$. After the first step
+$4z-2y+.00003\le1.339x+.000132<e-\ra-.00008$. For the second
+inequality substitute $e=.64999300,.65,1$ on the successive
 linear pieces.
 
 For relative products $X$ within $2\rho$ of $I$ in normalized
@@ -3891,7 +4734,7 @@ Fix $t$, the conjugate family $F$ and the set $C$ of rounding
 representatives from Section~\ref{count}. In the terminal interval
 $F$ has separation $r n^{-4}$ and rounding costs at most $r n^{-10}$
 in normalized norm. In the other intervals $F$ has separation one
-and rounding costs at most $n^{-.00025}$ in that norm, with the
+and rounding costs at most $n^{-.001}$ in that norm, with the
 additional estimate \eqref{roundquality}.
 For a nonempty $A\subseteq F$ put
 \[
@@ -3910,10 +4753,10 @@ We will increase $a(A)$ while keeping $\ell(A)$ small.
 \subsection{The mean cannot be too close to the unit sphere}
 We claim that
 \begin{equation}\label{ceiling}
-     \ell(A)\le d n^{.66788417}\quad\Longrightarrow\quad
-                   1-a(A)>n^{-.0001775}.
+     \ell(A)\le d n^{.64987000}\quad\Longrightarrow\quad
+                   1-a(A)>n^{-.00071}.
 \end{equation}
-Put $p=n^{-.0000875}$ and apply Corollary~\ref{coarse} to get a $p$-packing $P$ in $\mathcal C(t)$ with $\log |P|\ge d n^{.66789417}$.
+Put $p=n^{-.00035}$ and apply Corollary~\ref{coarse} to get a $p$-packing $P$ in $\mathcal C(t)$ with $\log |P|\ge d n^{.64991000}$.
 If $1-a(A)\le p^2/32$ then
 $\E_{X\in A}\|X-D_A\|_{\nn}^2=1-a(A)$ gives a subset $A_0$ of
 size at least $|A|/2$ and diameter at most $p/2$. The products
@@ -3928,13 +4771,13 @@ $|C|\ge |P||A|/2$, proving \eqref{ceiling} for large $n$.
 
 \subsection{The terminal step}
 First suppose $k=130$. Write $D_0=D_A$, $a=a(A)$ and
-$\delta_1=n^{-2v-.00025}$. Since
+$\delta_1=n^{-2v-.001}$. Since
 $M=D_0^*D_0$ is a symmetric contraction with $\tau(M)=a$,
 \eqref{linearavg} gives one $U\in\supp\mu$ for which
 \begin{equation}\label{choosemiddle}
              \tau(MUMU^*)\le a^2+\delta_1.
 \end{equation}
-Indeed $v=.000325$, so $O(n^{\ra}/d)=o(\delta_1)$.
+Indeed $v=.00130$, so $O(n^{\ra}/d)=o(\delta_1)$.
 Let $X,Y$ be independent and uniform in $A$. Round $Z_0=XUY^*$
 to $Z\in C$. This is possible since $A\subseteq\mathcal C(3t)$
 and $U\in D_+$. Each nonempty fibre of the map $(X,Y)\mapsto Z$
@@ -3977,27 +4820,25 @@ For example the opposite bound on every retained fibre would give
 an overall upper bound of $2a(1+a)-19\delta_1+4/n$, a contradiction.
 
 \subsection{Iteration}
-When $400000\delta_1\le a(1-a)$ the last inequality implies
+When $40000\delta_1\le a(1-a)$ the last inequality implies
 \[
-         19999a<(10000+9999a)a(A').
+         1999a<(1000+999a)a(A').
 \]
-Indeed at $a(A')=19999a/(10000+9999a)$ the deficit below $2a(1+a)$
-in the second inequality of \eqref{meanascent} is $a(1-a)(1+a)/(10000+9999a)>19\delta_1$.
-Thus the odds $a/(1-a)$ increase by a factor at least $1.9999$.
+Indeed at $a(A')=1999a/(1000+999a)$ the deficit below $2a(1+a)$
+in the second inequality of \eqref{meanascent} is $a(1-a)(1+a)/(1000+999a)>19\delta_1$.
+Thus the odds $a/(1-a)$ increase by a factor at least $1.999$.
 
-Take $m=\ceil{.0010\log_2 n}$ conditioning steps.
+Take $m=\ceil{.0040\log_2 n}$ conditioning steps.
 At every step we have
 \[
  \ell(A)\le 2^m(\ell(F)+\log n)
-       =O(d n^{.66620+.0010})<d n^{.66788417}.
+       =O(d n^{.64333000+.0040})<d n^{.64987000}.
 \]
-Thus \eqref{ceiling} holds at every step. By induction $a$ never
-decreases, since $a(1-a)\ge n^{-2v-.0001775}>400000\delta_1$.
-The inequality $1.9999^{3200}>2^{3199}$ now puts the final odds above
-\[
-               n^{.0010(3199/3200)-.00065}>n^{.0001775},
-\]
-contradicting \eqref{ceiling}.
+Consequently \eqref{ceiling} applies throughout. Inductively $a$
+never decreases and $a(1-a)\ge n^{-2v-.00071}>40000\delta_1$.
+Since $1.999^{800}>2^{799}$, the final odds exceed
+$n^{.0040(799/800)-.00260}>n^{.00071}$, contradicting
+\eqref{ceiling}.
 
 \subsection{Projecting the mean at the other steps}
 For $k>130$ we need to raise the squared norm only to $16\beta$.
@@ -4012,9 +4853,9 @@ $R=I-Q$ and $\nu=\tau(R)$. With $D_0=D_A$ let
 This is at most the original score $a(A)$. Initially
 $\sqrt a\ge|\tau(D_F)|-\nu\ge\tfrac12 n^{-v}$.
 Indeed $\nu\ll n^\ra/d=o(n^{-v})$. For $v=b$ use
-the lower cutoff $b\le.00120$ or the inequality
-$b\le 2(e-.66719167)/3+.0000025$. For $v=v_0$ use $2v_0\le e-.66788417$
-and the lower endpoint $e=.66791492$.
+the lower cutoff $b\le.00325$ or the inequality
+$b\le 2(e-.64710000)/3+.00001$. For $v=v_0$ use $2v_0\le e-.64987000$
+and the lower endpoint $e=.64999300$.
 
 Suppose $n^{-2v}/4\le a<16\beta$. We claim that for some
 $U\in\supp\mu$,
@@ -4067,19 +4908,19 @@ Discarding fibres of total probability at most $1/n=o(a)$ as
 before therefore yields a set $A'$ with
 \[
         \ell(A')\le 2\ell(A)+\log n,\qquad
-        \|D_{A'}Q\|_{\nn}^2>1.9999a .
+        \|D_{A'}Q\|_{\nn}^2>1.999a .
 \]
 
 Take at most $m=\ceil{w\log_2 n}$ steps with
-$w=2v-b/2+.0001875$. At each step
+$w=2v-b/2+.00075$. At each step
 \[
- \ell(A)\le 2^m(\ell(F)+\log n)=O(d n^{z+w})<d n^{.66788417}.
+ \ell(A)\le 2^m(\ell(F)+\log n)=O(d n^{z+w})<d n^{.64987000}.
 \]
-Indeed at $k=k_0$ we have $z+w=.66757917+.0001875=.66776667$.
-At the other nonterminal steps $z+w=.66681250+.0001875=.66700000$.
-Since $w<.335$, we have $w(3199/3200)>2v-b/2+.000075$.
+Indeed at $k=k_0$ we have $z+w=.64865000+.00075=.64940000$.
+At the other nonterminal steps $z+w=.64847000+.00075=.64922000$.
+Since $w<.354$, we have $w(799/800)>2v-b/2+.00030$.
 Thus after at most $m$ steps the projected squared norm reaches
-$16\beta$ since $\tfrac14 n^{-b/2+.000075}>16\beta$.
+$16\beta$ since $\tfrac14 n^{-b/2+.00030}>16\beta$.
 The full mean then has $a(A)\ge16\beta$ as well.
 
 \checkref{\file{RayMiddle}, \file{RayErrors}, \file{ArcTrial},
@@ -4138,9 +4979,9 @@ Apply the phase comparison of Section~\ref{graphphase} to $U_Y,U_Z$
 and $T=U_Y^*U_Z=Y^*Z$. All three are in $\mathcal R_1$ and all
 have absolute real trace at least $\beta$, so \eqref{eitherphase}
 applies. If $|\sigma(T)|\le.01$ we obtain
-$1-\tau(T^2)\ll\epsilon/\beta=o(n^{-.0000175})$.
-The same determinant estimate with $s=n^{-.0000175}$ gives
-$H(Y,Z)\le n^{-.0000175d}<\xi$, a contradiction. Thus every such $T$
+$1-\tau(T^2)\ll\epsilon/\beta=o(n^{-.00028})$.
+The same determinant estimate with $s=n^{-.00007}$ gives
+$H(Y,Z)\le n^{-.00007d}<\xi$, a contradiction. Thus every such $T$
 has $1-|\sigma(T)|<\epsilon^2$.
 
 Partition $B'$ once more according to $\sigma(Y^*Z)$, to
@@ -4148,16 +4989,16 @@ diameter $\epsilon$. Since $\|T-\sigma(T)\|_{\nn}\le\sqrt2\epsilon$,
 a largest cell $B''$ has diameter at most $4\epsilon<p/2$.
 We have lost only $O(d+\log n)$ in the logarithm of the size, so
 \[
-       \ell(B'')\le d n^{.66788417}+O(d+\log n).
+       \ell(B'')\le d n^{.64987000}+O(d+\log n).
 \]
 But the argument with translates in \eqref{ceiling} gives
-$|C|\ge |P||B''|$ and $\log |P|\ge d n^{.66789417}$. This
+$|C|\ge |P||B''|$ and $\log |P|\ge d n^{.64991000}$. This
 contradiction proves the claim.
 
 Every element of $\mathcal R_1^2$ has length at most $12t$,
-less than $T'$, and $n^{\ra+.0000875}/d<\epsilon^2$. Thus the claim
+less than $T'$, and $n^{\ra+.00035}/d<\epsilon^2$. Thus the claim
 contradicts the gap assumption. This forces a word of trace at
-least $n^{-(k_0-1)/400000}$ after the preliminary interval and
+least $n^{-(k_0-1)/10^5}$ after the preliminary interval and
 improves the trace in each later
 nonterminal interval. No cardinality loss
 passes from one interval to another. The terminal contradiction
@@ -4170,442 +5011,215 @@ transfer.
 
 \section{Parameters of the Lean proof}\label{budgets}
 
-The asymptotic proof and the certificate make slightly different
-choices within the same strict inequalities. This section gives the
-correspondence. In particular the certificate fixes a threshold,
-so the implicit constant in Theorem~\ref{cert} can be made explicit.
-The notation here is local to this section.
+Here we give the integer estimates corresponding to the argument
+above. The two proofs make slightly different choices within the
+strict inequalities. We include the details that matter for the
+exponent, in particular the two uses of the smaller parameter.
+All bit counts in this section use logarithms to base two.
+Subtraction on integer indices is truncated at zero.
 
-\subsection{Scale and exceptional dimension}
+\subsection{Length, dimension and density}
+Set $Q=600001+2^{2^{360}}$. In \file{ExactPacking} the outer
+dimension and horizon exponents are $300000$ and $195000$.
+The starting parameter is $T_*=Q^{300001}$. In the
+strong induction of \file{LocalPrior} we use $T\ge Q$,
+$u\ge T$, and an initial dimension bound $m$ with
+$mQ^{300001}\le T^{300001}$. The coarse and fine counts
+are $u^{495000}$ and $u^{495004}$ bits, respectively.
+The word length is $2^{T^{194998}}$. In particular, the
+base of the induction requires no separate small-dimension
+estimate. At $T=Q$ we have $m\le1$. At $T\ge T_*$
+we may take $m=T^{300000}$, which yields the assertion
+used in the reduction in Section~\ref{reprice}.
+In \file{ObtainReady} the fact that a selected block has
+dimension at most $m$ follows from the isometric inclusion
+back into the original space. The hypothesis on smaller
+values of $T$ follows the block through all the selections.
+It is recorded in \file{LocalHypothesis}.
 
-The input scale in \file{ExactPacking} is the integer $T\ge T_*$,
-where $T_*=2400001+2^{2^{1440}}$ is the explicit lower bound
-from \file{DivisorScale}. This threshold enters only in the
-divisor estimate and the transfer of that estimate to larger scales.
-Its dimension bound is $T^{1200000}$, its word length $2^{T^{801500}}$
-and its target for the log cardinality in base two is $T^{2001500}$.
-At every adjusted scale $u\ge T$, \texttt{covered\_products\_exact}
-in \file{ExactPacking} gives the following additional estimate.
-Keep dimension at most $T^{1200000}$ and let $P=2^{T^{801499}}$.
-A $1/2000$-separated family of rotations whose symmetric words
-through length $P$ are covered by $2^{u^{2001504}}$ balls of
-operator radius $P^{-100}$ has fewer than $2^{u^{2001500}}$ members.
-The centers here are arbitrary. See \texttt{CoveredProducts}
-in \file{RankPacking} and \texttt{rank\_scale} in \file{RankUpgrade}.
-Only the iteration to the final estimate uses separation of the
-centers. Internally one may use the weaker dimension bound
-$u^{1200000}$ after checking the initial precision. The exponents $1000750,199251,602247$ in the
-change of scale satisfy $199251+602247+1=801499$. The cap on the
-finer count in base two is now $u^{2001504}$.
-Write $T_b=2^{u^b}$ and use $d$ for a block dimension.
+Put $E_h=2^{u^h}$ in this section. The schedule in
+\file{RankSchedule} has ratio $E_{123450}$ and $u^{71510}$
+stages. For $e=\floor{\log_u d}$, $1\le d\le u^{300001}$, use
+\[
+ A(e)=\max\big(192949,\min(e-2050,193499+
+                              \floor{(e-194999)_+/3})\big),
+ \qquad B(e)=A((e-1)_+).
+\]
+The rank threshold in the first selection is $u^{B(e)}$.
+The remaining number of splits is controlled by
+\[
+   V(d)=(e+1)u^{e+1-B(e)}+\floor{d/u^{B(e)}}.
+\]
+The function decreases strictly at each split. For the initial
+dimension $d$ the volume test gives $u^{495000}\le16d^2$, hence
+$247499\le e\le300001$. In that range
+\[
+ e+2-B(e)\le71510,\qquad
+ 497(e+2-B(e)+123450)\le323e.
+\]
+As $e+4\le u$, this gives
+\[
+ ((V(d)+2)u^{123450})^{497}\le d^{323}
+       \le T^{300001\cdot323}\le T^{194998\cdot497}.
+\]
+Thus we may start at stage $u^{71510}-V(d)$ at the required
+precision even if $u$ is larger than $T$. The split budget in
+the schedule is $u^{387768}$ bits. The expansion test uses a
+length parameter $E_{194975}$ and the same fine count as above.
+An alleged surplus of separated words at the test precision
+would give words in the original space of length at most
+$2^{T^{194998}}$. The separation inequality itself bounds
+the length after multiplying by the current error.
 
-In \file{RankSchedule} write
-\[
-  A(e)=\max\big(798900,\min(e-2600,800000+\floor{(e-801500)_+/3})\big),
-\]
-\[
-  B(e)=A((e-1)_+),\qquad J=u^{267200}.
-\]
-Here $0\le e\le1200000$ and the formal definition extends $A$
-by the constant $932833$ above this range.
-The geometric schedule has ratio $T_{533540}$ and $J$ stages.
-Its parameter $u^{932800}$ governs the widths, while the
-covering comparison uses $u^{798900}$. At a block of dimension $d$
-take $e=\floor{\log_u d}$ and require both children to have
-dimension at least $u^{B(e)}$. The integer
-\[
- V(d)=(e+1)u^{e+1-B(e)}+\floor{d/u^{B(e)}}
-\]
-decreases at each split by \file{RankDepth}. At fixed $e$
-the last summand decreases. When $e$ decreases, the old
-first summand dominates the new sum since $e+1-B(e)$
-is nondecreasing and the last summand is strictly smaller
-than the corresponding power of $u$. In these two occurrences
-we truncate a negative exponent to zero.
+\checkref{\file{RankDepth}, \file{RankLength}, \file{RankSelection},
+\file{RankPacking}, \file{RankUpgrade}, \file{RankExpense}.}
 
-For the input dimension $N$ at the adjusted scale, start at index
-$J-V(N)$. The volume estimate gives $u^{2001500}\le16N^2$.
-Consequently we need the following inequalities only in the range
-$1000749\le e\le1200000$, where $e=\floor{\log_u N}$:
+\subsection{Sampling and the first trace}
+Write $d$ for the final dimension. The price now has at least
+$\max\{u^{389994},d u^{194997}\}$ bits, with
+$u^{194996}\le d\le u^{300001}$. Use
 \[
- e+2-B(e)\le267200,\qquad 400(e+2-B(e)+533540)\le 267e.
+ \lambda=2\min\left(61200,\max\left(1700,
+                 \floor{2(e-193599)_+/3}\right)\right).
 \]
-As $u\ge2400001$, this gives
-\[
- V(N)\le J,\qquad
- ((V(N)+2)u^{533540})^{400}\le N^{267}\le T^{320400000}.
-\]
-The lower bound on $e$ follows from the initial covering number
-by \file{RankLength}. Thus the starting precision is affordable
-even after changing scale. See \file{RankSelection},
-\file{RankPacking} and \file{RankUpgrade}. The expansion argument
-uses words up to length $2^{u^{801350}}$.
+In \file{SamplingBands} the moment order is $u^{\lambda+20}$
+and the lists have $u^{194919-\lambda}$ entries. The two
+bounds on the rank parameter $a=A(e)$ used in the tensor
+estimates are $a+2047\le e$ and $3a\le e+385498$.
+The record of a small subspace in \file{RecordBounds}
+uses a logarithmic precision of order $u^{194970}$
+and a cost at most $u^{387738}$ bits. For the two-slot
+test \file{RectangleRecord} uses the same budget for a
+rectangular part of the action. These records are paid for
+before starting the trace induction.
 
-The record of a space of dimension at most $u^{91450}$ at
-logarithmic precision $u^{801320}$ costs at most $u^{1600300}$
-bits by \file{RecordBounds}. For the two-slot test, \file{RectangleRecord}
-instead records the action from dimension at most $u^{216000}$ into
-dimension at most $u^{432000}$. The same budget suffices since
-$216000+432000+801320+3<1600300$. The split budget is $u^{1600350}$.
-The selected block has dimension $d_0\ge u^{801498}$ and
-log price at least $2d_0u^{801498}$ in base two.
-For the scalar restriction, if $a_0$ is the selected minimum
-dimension exponent and $h\le 2$ spaces are removed, the cost
-in \file{RankExpense} is bounded by
+The initial polynomial test uses $8d u^{82500}$ tuples of
+length $32u^4$ and tests powers through $u^{105363}$. Its
+degree estimate uses $82500+105363+19=187882$. The power on
+the raw inner product is $d u^{194981}$. Put
 \[
- h u^{1600300}+21(h u^{a_0})^2\le d_0u^{801498}.
+ h_0=\min(300001,\max(197149,e+1)),\qquad
+ i_0=\max\left(1000,\floor{(h_0+849-194999)_+/3}\right).
 \]
-The exponent at selection is $a_0=B(\floor{\log_u d_0})$.
-After the deletions $d$ is at least $d_0/u$. Thus for
-$e=\floor{\log_u d}$ we may take $a=A(e)\ge a_0$.
-The estimates from \file{RankStop}, \file{TrackedCorner},
-\file{RankExpense} and \file{Ready} are
-\[
- u^{801497}\le d\le u^{1200000},\qquad
- \log_2\operatorname{price}\ge\max(u^{1602996},d u^{801498}).
-\]
+Thus $i_0\le35283$ and $2i_0+16\le70582$. The length in
+the weighted maximization is $M=u^{105362}$, and the
+initial trace has absolute value at least $u^{-52516}$.
+In particular $105362-2\cdot52516=330$.
 
-The first exclusion uses orders through $u^{65}$ and lists
-of length $u^{801365}$. For the second, put $e=\floor{\log_u d}$ and
+For the divisor bound, write $\mathfrak d(q)$ for the number
+of divisors of a positive integer $q$. We have
 \[
- \lambda=2\min\left(266600,\max\left(1700,
-                     \floor{2(e-799700)/3}\right)\right).
+  \mathfrak d(q)^{360}\le 2^{3240\cdot2^{360}}q\le u^{3718}q.
 \]
-Put $l=\lambda+20$, $m=801420-\lambda$. We use lists of size
-$m_0=u^m$ and prove the exclusion up to order $u^l$ by induction.
-By \file{RankLines} we have $a+2047\le e$ and $3a\le e+1598500$.
-The two cuts in \file{TwiceFee} use
+Indeed for a prime $p\ge2^{360}$ use $(j+1)^{360}\le p^j$.
+For each of the at most $2^{360}$ smaller primes use
+$j+1\le2^9\,2^{\floor{j/360}}$.
+If $r\le\min(M,q)$ this gives
+$(r\mathfrak d(q))^{360}\le u^{105362+3718}q^{360}$,
+so $r\mathfrak d(q)\le u^{303}q$. The resulting sum of
+squared traces up to $u^{2v}$ for the selected word is at
+most $u^{307}$, where the absolute trace lies between
+$u^{-v}$ and $u^{1-v}$. Thus the projected dimension in the
+preliminary interval is at most $d u^{h_0+309-2v}$.
+The choice $z=i_0+194599-2v$ works because
 \[
- a+2(\floor{\lambda/4}+20)<e,\qquad
- 4(\lambda/2+20)\le e .
+       h_0+309-2v<z-10+2(i_0-1).
 \]
-At stage $65<N\le l$ the order is $j\le u^N$. Put
-$p=\floor{N/2}$. The cutoff in the projected sum is $u^p$,
-so tests on pairs of slots require only order $u^{p+1}$. This
-is a previous stage. The inequalities in \file{TierRange} and
-\file{TierCutoff} are
-\begin{align*}
- N &<p-1+m, & a+p+50 &\le e,\\
- N+1500 &<2m, & N+1500 &<m+e,\\
- 2N+1500 &<m+e, & 4a+530 &<m+3e .
-\end{align*}
-The first line covers the tail and the cost of testing a pair
-of lists of slots. The next three inequalities control the ordinary
-sum at scale $u^{-1500}$. Averaging over the chosen slot in
-\file{GramBulk} removes a factor $u^p$ from the first two of
-these bounds. The last inequality pays for all remainders in
-the marked sum. In \file{DiagonalPiece} an insertion to either of
-the two marked slots vanishes under the complementary projections.
-In \file{DiagonalSum} the comparison starts with the square of
-the exceptional mass, as in \eqref{maskedGram}.
-For the induction, with $\delta$ the current scalar tolerance,
-the allowed displacement $\varepsilon$ satisfies
-$T_{270000}^N\varepsilon\le\delta T_{533450}$.
-The previous stage can therefore be used at $T_{270000}\varepsilon$.
-This pays for $2u^{267000}$ removals in \file{TierFit}.
-At the last stage we can take $\varepsilon=\delta T_{533449}$
-by \file{TierInduction}. The variance allowance is
-$1/(d u^{520})$ and the spectral cut has rank at most $d u^{-508}$
-including the exceptional spaces.
+Indeed $h_0+849-194999\le3i_0+2$. This choice permits the
+first improvement of the trace before using the small
+summands.
 
-Here $j m_0\le u^{801440}$, leaving room in the recording budget
-$d u^{801469}$ per orientation. The choice of the number of orientations is also
-dimension dependent. In \file{TurnBands} put
-\[
-     h=\min\{400,2+\floor{(e-801420)_+/1014}\},\qquad
-     b=507h-8,\qquad f=507h+1.
-\]
-The squared norm saves $507h$ powers. The action on the exceptional
-space is recorded at quadratic cost in its dimension, using the
-preservation bound in \file{StableCover}. The strengthened trace
-estimate in \file{RetentionBudget} requires only $a+f<e$.
-The final singular value cutoff has rank at most $d u^{-b}$.
-Its square is at most $d u^{801420}$, since
-$d\le u^{801420+2b}$.
+\checkref{\file{Ready}, \file{RankLines}, \file{TierCutoff},
+\file{OpeningFamily}, \file{EarlyBounds}, \file{DivisorScale},
+\file{WeightedGcd}, \file{BalancedTrace}, \file{OpeningCuts},
+\file{ThinImages}, \file{OpeningAscent}.}
 
-The power of $u$ allowed for the rank-dependent factor in
-\file{AdaptiveSquare} is $2a+1-e$. The first-moment error
-is at most $2u^{a+3-e}$, since
+\subsection{Two estimates for conjugacy cells}
+In a subsequent interval with trace exponent
+$400<b\le2i_0+16$ put
 \[
-       2(e-a-3)+(2a+1-e)<e.
+ i=\floor{(b-6)/2},\qquad c_i=194499-3i,\qquad w=2b+2-i .
 \]
-This saves a power over the minimum deficit
-$u^{-2\floor{(e-a-10)/2}}$. While the absolute scalar trace is
-above $1/100$, that deficit grows by a factor at least $201/200$.
-The resulting polynomial length factor is bounded in
-\file{AdaptiveBudget} and \file{AdaptiveStop}. For the joint test
-in \file{ShieldedJoint} a required trace accuracy $u^{-\tau}$
-can be chosen as long as $\tau\le268010$ and $a+10+\tau\le e$.
-Use $a-9-\tau$ for the exponent of its rank allowance. Then
+We have $i\ge20$, $i+2\le35290$ and
 \[
-  2a <(a+10+\tau)+(a-9-\tau),\qquad
-  2\tau+(a-9-\tau)<a+10+\tau .
+                  194999+3i\le\max(198029,e+900).
 \]
-These two inequalities allow the small blocks to use a less
-demanding accuracy than the large blocks. The phase argument in
-\file{DiscPowers} uses
-\[
-  K=u^k,\quad k=\floor{\lambda/2}+14,\qquad
-  N=u^{\lambda+6},\quad L=u^\lambda,\quad \rho=1-1/(2L).
-\]
-The prefix fits because $k+40+a<e$. Set $h=u^2$ and $m=u^{\lambda+3}$.
-The first-moment estimate in \file{DiscHankel} controls the cost
-of exceptional phases. For the last estimate use
-$10^{30}(h+1)^4N\le K^2$, since $\lambda+6+16\le 2k$.
-Here is the finite version of the first-return calculation.
-Put $D_0=I$, $c_i=\tau(yD_i)$ and $D_{i+1}=yD_i-c_i I$. For
-$Z_m=\sum_{i<m}z^iD_i$ and $F_m=\sum_{i<m}z^{i+1}c_i$ one has
-\[
-       \|Z_{m+1}\|_{\nn}^2+|F_m|^2=1+|z|^2\|Z_m\|_{\nn}^2
-\]
-by orthogonality to $I$, using the complexified norm. Each $D_i$
-has normalized norm at most one. On $|z|=\rho$, changing $m+1$
-to $m$ in the squared norm costs at most $3\rho^m\|Z_m\|_{\nn}^2$
-since $\|Z_m\|_{\nn}\ge1$. Thus $|F_m|\le1$, as
-$3\rho^m+\rho^2\le1$. For $T=\sum_{j=1}^m z^j\tau(y^j)$ the
-coefficients of $F_m(1+T)-T$ through order $m$ vanish by iterating
-the recursion for $D_i$. Hence its modulus is at most $m^2\rho^m$.
-These estimates justify the geometric sum argument with an error
-absorbed in \file{DiscReturnPoint}. The mean of $TF_m^h$ over
-the $N$th roots of unity vanishes since $(h+1)m<N$.
-See \file{DiscReturnEnergy}, \file{DiscReturnRenew},
-\file{DiscReturnCancel} and \file{DiscReturnCost}.
+The last bound follows by retaining $b\le2i_0+16$ throughout
+the induction. In particular
+$e+c_i\ge191900+194499$, since $e\ge194995$.
+The interval has $u^{123049}$ steps. The inequality
+$191900+194499+123049>495005$ pays for the step selected by
+the covering argument.
 
-\subsection{A changing dimension bound}
-
-Write $q'$ for the length parameter of \file{Design}. With
-$N=u^{533139}$ the schedule in \file{TwoAscents} starts at $j=0$.
-The step length is $L_j=2^{5j+u^{20200}}(q'+1)$.
-In a window of $u^w$ steps a budget of $d u^k$ bits needs
-$54\le k$, $w\le533140$ and $2001505\le e+k+w$.
-The growth of the log packing number telescopes under the cap
-$u^{2001504}$, giving a step of cost at most $d u^{k-1}$ bits.
-
-For nonterminal steps \file{ArcWindow} uses a maximum mesh and
-refines the longer mesh by a scalar to precision $1/T_{50}$,
-at cost at most $2(u^{50}+3)$ bits. In \file{ArcNet} rounding
-changes the matrix by at most $u^{-200}$ in normalized norm and
-at most $u^{-800300}$ in operator norm on translates of the
-retained space by words through length $3L_j$.
-At the terminal step \file{FixedWindow} uses metric packings.
-With $h=u^{32}$ the resolutions are
+If $e<285900$, the dimension calculation is
 \[
-   r=T_4^{-(2h+1)},\quad s=T_4^{-(2h+2)},\quad r'=T_4^{-(2h+3)} .
+        2e+3-\lambda\le e+194299-i .
 \]
-Refining the longer packing to $r'$ costs at most
+Use the projected inner product test with power
+$d u^{194399-3i}$. For $e\ge285900$ we have
+$\lambda=122400$. Now use the strong induction, with
 \[
-           u^{52}\bigl(16u^{2a}+4d\bigr)\le d u^{k-1},
+  m'=u^{e-122250},\qquad q=u^{122254-i}.
 \]
-since $2a+54\le e+k$ for $k=799500$.
-See \file{FixedCover} and \file{FixedFee}.
-Both costs together fit within $d u^k$ bits.
-In a later interval starting at index $z$, a net step is chosen with $z\le j<z+N$.
-The gap is tested through length
-$2L_{z+N}u^{398861}(2T_{532851})$. Multiplying this by $u^{180000001}$
-still gives at most $L_{z+2N}$, as proved in \file{GapLength}.
-
-At a trace exponent $400<b\le266548$, with $a+10+b\le e$,
-set
+The selected summands number $q$, with dimensions between
+$m'$ and $2m'$. For clarity, the induction is used at the
+least $v$ with $2m' Q^{300001}\le v^{300001}$. The inequality
+$u^e Q^{300001}\le T^{300001}$ gives $Q\le v<T$, even in the
+case $d\ll u^{300001}$. The savings in both the word length
+and the number of bits follow from
 \[
-     i=\floor{(b-6)/2},\quad c_i=800610-3i,\quad w=2b+2-i.
+        v^{194998}\le u^{116000},\qquad
+        v^{495000}\le u^{293400}.
 \]
-The gap bounds the absolute scalar trace of a word with two
-small traces by $u^{-(i+2)}$. Its failure gives the next word
-since $2(i+2)<b-1$. For a nontrivial gap
-level $i\ge20$, take the polynomial of Lemma~\ref{cheaporders} with
-order cutoff two. The power of the raw inner product is $d u^{801482}$.
-With the angular parameter $i-1$, a rank-test contradiction occurs if
-$\min(e+1,1200000)<801482+2(i-1)$. Thus \file{CheapScreen} and
-\file{GapRank} give directly
+The same descent passes through $105003$ scales on the common
+family of products of length at most $E_{120000}$.
+In particular Section~\ref{chunkuse} supplies the cost
+$u^{416000-i}$ in the contradiction for a cell. For
+$e\ge285900$ the bound on $3i$ implies
+$416000-i<e+194499-3i$, with room for the scalar record.
+Thus both arguments lead to the same estimate. If $a$ is
+a mesh of conjugators and $a'$ is a mesh of their conjugates
+of the chosen word, then
 \[
-     801480+2i\le e+1 .
+                       |a|\le 2^{d u^{c_i}}|a'|.
 \]
+The two mesh conditions and the gap at the longer length
+are essential hypotheses of this estimate.
 
-In the preliminary interval choose
+\checkref{\file{GapImages}, \file{LocalRootCompare},
+\file{LocalChunkAll}, \file{PlaneInduction}, \file{SummandBudget},
+\file{SummandTotal}, \file{SummandHigh}, \file{SummandWindow},
+\file{GapWindow}.}
+
+\subsection{Completion}
+The gain in the conditioning argument is governed by $w$.
+For example, $(w+42)800\le799(w+200)$ and
+$c_i+1+w+200<194809$. The total charge for conditioning,
+including the final concentration argument, is at most
+$d u^{194809}$ bits. The amplified packing has strictly
+more than this many bits. At $b\le400$ the terminal
+argument uses the unfiltered cost $d u^{192999}$ and
+$194995+192999+123049>495005$.
+
+In \file{LengthScales} the length at index $j$ is
+$2^{5j+u^{20200}}(q'+1)$, where $q'$ bounds the lengths
+of the averaging words. The preliminary argument ends by
+index $u^{122810}$. Every nonterminal interval replaces
+the starting word by a new one with exponent $b-1$,
+keeping the bound on the sum of squared traces.
+One more interval suffices for the contradiction. The
+whole argument fits since
 \[
- h_0=\min(1200000,\max(803650,e+1)),\qquad
- i_0=\max(1000,\floor{(h_0+1300-801500)/3}).
+     u^{122810}+(2\cdot70582+1)u^{123049}\le u^{123050}.
 \]
-These parameters
-control the gap and the ambient dimension. The bound $i_0\ge1000$ and the rank test
-give $803479\le e$ by \file{OpeningSafe}.
-With the gap imposed through length
-$2L_{u^{400000}}u^{398861}(2T_{532851})$, the test for the first
-word uses Lemma~\ref{cheaporders} for powers through $u^{398861}$.
-By \file{BinPrice} the estimate on the number of test lists now
-requires only $N'\ge d u^3$. Here $N'=d u^{360000}$, with $8N'$ tuples of length $32u^4$ and
-interpolation power $u^{12}$. The polynomial has degree at most
-$d u^{758880}$ by \file{ScreenCosts}, since
-$360000+398861+19=758880$. The power on the raw inner
-product is $d u^{801482}$. Put
-\[
- \ell_0=\min(e+1,1200000),\qquad
- B=2+\min(199263,\floor{(e+30-801500)/2}).
-\]
-The angular test uses $d^2\le d u^{\ell_0}$ and
-$\ell_0<801482+2(B-2)$.
-The estimate in \file{ScreenCard} absorbs an extra factor of two
-from interpolation in one power of $u$ in the angular threshold.
-Consequently \file{OpeningFamily} gives a word with absolute trace at
-least $u^{-B}$. Its powers through $u^{398860}$ have scalar
-trace at most $u^{-1002}$ in magnitude. In the maximization,
-whenever a power and its square are both small, \file{EarlyBounds}
-retains the sharper bound $u^{-(i_0+2)}$. \file{WeightedWord} uses
-Lemma~\ref{balancedword} with $M=u^{398860}$, $\beta=u^{-(i_0+2)}$
-and $\beta_*=u^{-B}$. The initial score is at least $u^{330}$
-by $398860-2\cdot199265=330$. Each successful replacement
-multiplies the score by more than $u$. There are at most $398860$
-replacements, and the full test length $M^{398862}$ fits in $L_0$
-by \texttt{tested\_fit}. For the final power $y$ choose
-$1002\le i_0+2\le v\le B\le199265$ with $u^{-v}\le|\tau(y)|\le u^{1-v}$.
-In particular $2v+801500\le e+34$. The test uses $L=u^{2v}$.
+This rules out the selected block, proving the inductive
+step. The change of scale then gives the outer rotation
+estimate. The final dimension and horizon exponents yield
+$1+300000/195000=2+7/13$.
 
-Write $\mathfrak d(q)$ for the number of divisors.
-The estimates in \file{DivisorScale} and \file{WeightedGcd} give
-\[
- \mathfrak d(q)^{1440}\le 2^{15840\cdot 2^{1440}}q\le u^{15860}q.
-\]
-For $p\ge 2^{1440}$ use $(h+1)^{1440}\le p^h$ for an exponent
-$h$ in the prime factorization. For smaller primes use
-$h+1\le 2^{11}\,2^{\floor{h/1440}}$, and charge at most $2^{1440}$
-such primes. For $r\le\min(q,u^{398860})$ this gives
-\[
-       (r\mathfrak d(q))^{1440}\le u^{398860+15860}q^{1440},
-       \qquad r\mathfrak d(q)\le u^{288}q.
-\]
-Thus \file{WeightedGcd} and \file{BalancedTrace} give
-$\sum_{j=1}^L|\tau(y^j)|^2\le u^{292}$, including the
-local maximization and rounding losses.
-
-For the count inside a conjugacy cell the projected dimension
-is at most $d u^{h_0+294-2v}$ by \file{OpeningCuts}. Put
-\[
-        z=i_0+800690-2v,\qquad w_0=2v-i_0+5 .
-\]
-Use the inner product power $d u^{z-10}$. By the choice of $i_0$,
-$h_0+294-2v<z-10+2(i_0-1)$. Moreover
-$e+z+400000\ge801500-34+801690+400000>2001505$.
-Inside the projected space we may therefore use the order-two
-interpolation test described below. The screen degree
-fits because $z-10>360023$. In the other direction,
-$v\ge i_0+2$ gives $z-10+5<532850+360000$ as needed in
-\file{ThinImages}. The first squared mean is at least
-$u^{-2v}$. The odds gain $u^{w_0}$ at cost multiplier at most
-$u^{w_0+550}$ by
-\[
-      (w_0+42)800\le(w_0+550)799,\qquad
-                 z+1+w_0+550=801246<801300 .
-\]
-As $2v\le w_0+(i_0-3)+2$, the test at $\ell=i_0-3$ suffices.
-The word from \file{AdaptiveWord} has positive trace at least
-$u^{-(2i_0+16)}$ and controlled power sum through $u^\lambda$.
-By \file{OpeningSpan} it fits by index $u^{532900}$.
-
-In the subsequent intervals $b\le 2i_0+16\le266548$ and
-$a+10+b\le e$ by \file{EarlyBounds}. The rank test gives
-$801480+2i\le e+1$, where $i+2\le133273$. There is a second
-constraint. Since $b$ only decreases, $i\le i_0+5$. The definition
-of $i_0$ and $e\ge801497$ therefore give
-$801500+3i\le\max(804980,e+1350)$. This stronger inequality is retained in
-\file{GapStep}. For the net cost we have
-\[
-           e+c_i+533139\ge801479+800610-133273+533139>2001505.
-\]
-The two constraints also give $a+25+2(i+2)<e$ by substitution.
-This pays for comparing all the powers of two conjugates
-in one phase cell by \file{ArcFibres}. Some step has net cost at
-most $d u^{c_i}$ bits.
-The projected dimension in \file{GapImages} is at most
-$d u^{800410-i}$, using $2e+3-\lambda\le e+800410-i$ when
-$u^e\le d$. The last inequality follows from the formula for $\lambda$
-and $801500+3i\le\max(804980,e+1350)$, with $e\le1200000$ and $i+2\le133273$.
-See \file{SamplingBands}. Put $j'=800510-3i$ and use inner product power
-$d u^{j'}$. The polynomial in Lemma~\ref{cheaporders} with
-order cutoff two uses $N'=d u^{360000}$.
-The projected inner products are tested at exponent $i-1$,
-with $\max(j',800410-i)<j'+2(i-1)$. We have $j'\ge400690$
-and $j'+5\le532850+360000$. The same order-two test in the
-full matrix space fits by $801482+5\le532850+360000$.
-
-The common subspace argument in \file{CommonBudget} uses
-$T_{45}$ steps, $T_{60}$ powers, operator tolerance $1/T_{50}$
-and exceptional dimension parameter $u^{a+25}$. For the initial
-unprojected polynomial test the cost at precision $1/T_{40}$
-is at most $u^{2a+200}$ by \file{CoreFee}. This fits at the
-initial scale since $2a+200<e+801482$. In the conjugacy cells
-only the scalar is recorded. The same common subspace argument,
-applied also to short conjugates, justifies \file{ArcNet}.
-
-For the terminal refinement of the longer net, \file{PulseBudget}
-uses the lower norm cutoff $1/T_{533150}$ and $B_0=T_{12}$.
-The commutator iteration has at most $u^{398700}+1$ steps. Its
-length multiplier is bounded by $T_{398701}$ by \file{PulseLength}.
-Even including the digits, the corresponding multiplier fits
-inside $T_{398702}$. The resulting square record gives precisely
-the estimate of \file{FixedFee} above.
-
-\subsection{Conditioning and the last step}
-
-The length parameter $q'$ of the design is at most $T_{801305}$
-by \file{DesignCost}. The construction in \file{StairLetters} starts at $u^{-x}$
-where $x=\max(1200,\floor{(e-801496)/2}+10)$ and
-$1200\le x\le199550$. In \file{StepRecord} the exceptional
-compression costs at most $d u^{801469}$ bits.
-In \file{StepRise}, put $p_0=\min(70000,\floor{(x-11)/3})$ and $y=x-p_0$.
-With $u^{2p_0+10}$ draws and the local estimate at
-$u^{-(x+p_0+10)}$, the exponent of the separation decreases to $y$.
-In \file{StairRamp}, set $y_0=y$ and for $1\le j\le4$ put
-\[
- p_j=\ceil{y_{j-1}/2^{9-j}},\qquad y_j=y_{j-1}-p_j.
-\]
-Next take 31 steps of size $p=\floor{y_4/36}$ in \file{StairAmplify}.
-One mixing estimate at $u^{-(y+p_1+10)}$ suffices, since
-$y_j+p_{j+1}\le y_{j-1}+p_j$ for $1\le j<4$ and
-$y_4+p\le y_3+p_4$.
-A step of size $a'$ takes $u^{2a'+10}$ draws.
-The final shell reaches $u^{-100}$.
-The resulting packing has size greater than
-$2^{d u^{801310}}$.
-
-For the ordinary gap intervals, \file{RayConflict} uses
-$a+b+4<e$ by the two bounds for $i$, so the exceptional proportion
-is at most $u^{-(b+4)}$. From a projected squared mean at least
-$u^{-(2b+1)}$, \file{ArcPath} grows the score by a factor of
-$1999/1000$ per step until it reaches $u^{-i}$, since $2b+1\le w+i$.
-A gain of $u^w$ costs a multiplier at most $u^{w+560}$ by
-\[
-      (w+42)800\le799(w+560),\qquad c_i+1+w+560<801310.
-\]
-The full squared mean dominates the projected one, giving room
-for the test at $\ell=i-3$. In particular $\ell+4<i+2$.
-At the test level $b'=\ell+4$ use phase resolution
-$u^{-(b'+100)}$ in \file{TraceAlternative}. The squared
-precision suffices for the scalar deficit because
-$2(b'+100)<2\floor{(e-a-10)/2}$ by the two bounds at
-$i=\ell+3$. The preliminary conditioning in \file{OpeningAscent}
-uses the same projected score with $a+v+4<e$ by
-$2v+801500\le e+34$ and the formula for $a$.
-
-At $b\le400$ use precision $u^{-2000}$ and the unfiltered net cost $d u^{799500}$.
-Here $801496+799500+533139>2001504$, and $2b+201\le1100$.
-The budget follows from $(1100+42)800\le1200\cdot799$ and
-$799500+1+1200<801310$. The terminal estimate then contradicts
-the variance bound. All the steps fit because
-\[
-                 u^{532900}+(2\cdot266548+1)u^{533139}\le u^{533140}.
-\]
-\checkref{\file{GapWindow}, \file{GapBudget}, \file{RayConflict},
-\file{SecondAscent}, \file{OrbitExclusion}, \file{ExactPacking}.}
-
-% ---- next proof section ----
-
-\paragraph{Auxiliary statements.}
-The separate Gaussian sampling argument in \file{CountingBlock} has
-a smaller dimension bound $u^{300000}$. Its averaging hypothesis
-\texttt{PlaneTest} in \file{PlaneAverage} specifies the short words
-and the linear mean estimate that it needs. This auxiliary implication
-is independent of the proof of \texttt{endpoint\_certificate}, which
-uses the tensor sampling argument above.
+\checkref{\file{StepAmplify}, \file{GapBudget}, \file{GapStep},
+\file{RayConflict}, \file{TwoAscents}, \file{OrbitExclusion},
+\file{ExactPacking}, \file{Main}.}
 
 \section{Keeping the denominator}\label{ratsetup}
 
@@ -5002,7 +5616,7 @@ We have no prior absolute bound on the number of centers from the
 marking. Instead, by packing in the unit ball of endomorphisms the
 number is at most $2001^{d^2}\le2^{(4d)^2}$. Now $4d\le Nk_i$,
 with $N$ as in \eqref{constant}. Take $t$ as in the rounding
-argument of Section~\ref{intro}. Thus $t^{1200000}\ge Nk_i$,
+argument of Section~\ref{intro}. Thus $t^{300000}\ge Nk_i$,
 the product length required there is at most $J$ and the allowed
 radius of approximation is at least $J^{-100}$. Theorem~\ref{rotation}
 and that same rounding give
@@ -5179,7 +5793,7 @@ independent of $M$. Since
 taking $M$ sufficiently large suffices if $K^{b-1}\le q$. The cubic
 and quartic growth exponents would follow from $b=3/2$ and $b=4/3$
 respectively. These estimates remain additional hypotheses. The proof
-of Theorem~\ref{rotation} gives a small fixed improvement over two for
+of Theorem~\ref{rotation} gives a fixed improvement over two for
 the growth exponent. It does not yield a stretched exponential or the
 square-root scale of the Gap Conjecture.
 
@@ -5238,76 +5852,26 @@ one of its conditioning steps. We never apply it after passing to
 the next word.
 \end{itemize}
 
-\subsection{Limits of this calculation}
-Write $x$ for the saving from two in the exponent in the
-log packing estimate, here $x=797/2400$. Ignore strict margins in this
-discussion. In dimension $d=n$ start the main iteration at positive
-trace $n^{-b}$. Write $n^L$ for the number of controlled powers.
-The gap bounds the inner products of a code by roughly $n^{-b/2}$
-after paying for the exceptional squares. In dimension $d n^{1-L}$
-the cost exponent after division by $d$ is $1-L-b$. Raising the
-mean from $n^{-2b}$ to order $n^{-b/2}$ adds $3b/2$, so
-$L>x+b/2$ is needed.
+\subsection{Where this calculation stops}
 
-In the preliminary interval we can choose a power with trace of
-magnitude $n^{-v_0}$ and mean square of its first $n^{2v_0}$
-traces at most $n^{-2v_0+o(1)}$. For the two costs this gives
-\[
-        (1-2v_0-b)+(2v_0-b/2)=1-3b/2 .
-\]
-In particular $v_0$ cancels, and it suffices that $b>2x/3$ for
-this part. A uniform bound on each trace by $n^{-b/2}$ would
-instead give $1-2b+x-b/2$ in the worst case and require $b>4x/5$.
+At the largest dimensions the projected-space estimate alone
+would require a bound for $e-\lambda_0+b/2$ below $.64804$.
+At $e=1$ this expression can reach about $.71$. The induction
+on restrictions takes advantage of the fact that only a fraction
+slightly larger than $\beta$ of the space has to be recorded.
+The upper bound on $v^{495000}$ in Section~\ref{chunkuse}
+pays for the record on each selected summand. The common family
+of short products pays for all refinements needed before invoking
+the induction. No product of the cardinalities of the projected
+sets is used as a lower bound.
 
-Here are the remaining constraints in this calculation. Let
-$a$ be the split exponent and $n^M$ the number of samples per
-slot. A chain of $n^{1-a}$ successive splits pays for precision
-$\exp(-n^{L+o(1)})$ per split. This gives $a>x+L$. Recording
-the samples requires $M+L<1-x$. Requiring the order to be
-smaller than the number of samples would force $2L<1-x$,
-hence $x<3/11$ and $\alpha<19/8$.
-
-For a single split threshold one also needs $a<1-x$ at the
-smallest dimensions. Together with $a>x+L$ and $L>4x/3$
-this would impose $x<3/10$, or $\alpha<17/7$.
-The variable threshold follows the dimension throughout the
-selection. Its depth is charged to the starting dimension, as
-shown in Section~\ref{density}. We record
-the exceptional space at quadratic cost in its own dimension,
-and in the conjugacy cells we only record a scalar phase.
-In the signed products the first step uses a separate estimate
-on letters with matching exceptional compressions.
-
-There is a useful test of the covariance argument at $d=n$.
-Suppose we used the exceptional mass only for the empty remainder
-after erasing two slots. The remaining terms would cost
-$n^{2a-1-M}$ times the ordinary surplus. Even after averaging over
-the choice of anchor, that surplus estimate includes $n^{L-2M}$.
-To make this product small we would impose
-$2a-1+L-3M<0$. With $a>x+L$, $M<1-x-L$ and $L>4x/3$
-this would imply $13x<4$, or $\alpha<22/9$.
-By contracting the two extra slots after the low-order test we
-instead pay $O(n^{4a-3-M})$ for the whole marked contribution.
-This is small for the parameters here,
-\[
-      x=797/2400,\qquad a=932833/1200000,\qquad
-      L=533200/1200000,\qquad M=.66781417-L .
-\]
-
-Converting the projected loop equations coefficient by coefficient
-would require $a+L<1$. After the radial first-moment estimate,
-bounding the whole exceptional integral by the maximum squared
-times the measure would require $a+2L/3<1$. The first-return
-identity lets us use the maximum only once and reduces this to
-$a+L/2<1$. Projecting the conditional mean lets the exceptional
-proportion be compared to the square root of the initial score.
-
-Two limitations remain even in the largest block. The inequalities
-$a>x+L$ and $a+L/2<1$ force $x+3L/2<1$.
-Independently, the ordinary covariance estimate needs $L<2M$,
-which with $L+M<1-x$ gives the same requirement. Since $L>4x/3$
-we would need $x<1/3$, or $\alpha<5/2$, on this route. A moving
-threshold avoids a further loss at intermediate dimensions. None of these tests bounds the true growth exponent.
+This calculation still needs both enough powers to control the
+multiplicities of the angles and enough length to use the packing
+estimate on the small summands. There is little room left in the
+projection selection, where $1-a(1)+.411=.64933\ldots$ must
+stay below $.64978$. These are constraints on this argument.
+They give no obstruction to stronger growth bounds by other
+means. In particular no stretched-exponential bound follows here.
 
 \subsection{Which growth comparison follows?}
 

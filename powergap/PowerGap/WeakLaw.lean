@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ContinuousLinearMap InnerProductSpace
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 2800000
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
-variable {q t j m k n : ℕ} {big : 2400001 ≤ t} {L : F →ₗᵢ[ℝ] E}
+variable {q t j m k n : ℕ} {big : 600001 ≤ t} {L : F →ₗᵢ[ℝ] E}
   {D a b c d e : Finset (Rot E)} {U V W H Y Z : Rot E} {x y : F} {r η ε : ℝ}
 
 variable {I : Type} {s u : Finset I} {B : I → Rot F} {P : Finset (Rot F)} {S : Rot F}
@@ -31,9 +31,9 @@ variable [Finite I]
 
 variable {law : Law F}
 
-def dust (big : 2400001 ≤ t) (k : ℕ) := slack big k 100 * (tower t 2400000)⁻¹
+def dust (big : 600001 ≤ t) (k : ℕ) := slack big k 100 * (tower t 2400000)⁻¹
 
-structure WeakLaw (big : 2400001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (law : Law F) : Prop where
+structure WeakLaw (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (law : Law F) : Prop where
   index : k*t^280668 < t^300000
   one : 1 ∈ P
   symmetric : ∀ X ∈ P, X⁻¹ ∈ P

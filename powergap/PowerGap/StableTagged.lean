@@ -25,14 +25,14 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {A : Type} [Finite A] {s r : Finset A} [DecidableEq (Rot E)]
   {U : A → Rot E} {W : Rot E} {t i h n : ℕ} {P : Submodule ℝ E}
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 omit [DecidableEq I] [DecidableEq L] in
-theorem freeze_tagged_stable [Nonempty D] (big : 2400001 ≤ t)
+theorem freeze_tagged_stable [Nonempty D] (big : 600001 ≤ t)
     (ne : r.Nonempty) (inc : r ⊆ s) (hw : W ∈ (relatives s U)^n)
     (b : OrthonormalBasis D ℝ E) (u : I → Table M D) (tag : GoodTag q f)
     (bad : ∀ x ∉ q, b x ∈ P) (stable : Fixed (relatives s U) id P.starProjection δ)
-    (bd : (2*(n:ℝ)+1)*δ ≤ (tower t 533240)⁻¹)
+    (bd : (2*(n:ℝ)+1)*δ ≤ (tower t 123150)⁻¹)
     (ρ : ℝ) :
     ∃ z ⊆ r, z.Nonempty ∧
       price r U ρ ≤ 2^((t^10+3)*(finrank ℝ P)^2+(t^9+3)*(Fintype.card (I × M)*finrank ℝ E))*price z U ρ ∧

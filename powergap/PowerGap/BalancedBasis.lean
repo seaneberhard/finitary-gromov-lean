@@ -100,7 +100,7 @@ theorem basis_balance (high : ∀ V ∈ a, testBias t/2 ≤ partTrace L V) :
   exact ⟨e,fun i => sub_nonneg.mp (m i)⟩
 
 omit [FiniteDimensional ℝ E] in
-theorem balanced_success (big : 2400001 ≤ t) (e : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F)
+theorem balanced_success (big : 600001 ≤ t) (e : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F)
     (h : ∀ i, (a.card:ℝ)*(testBias t/2) ≤ ∑ V ∈ a, ⟪V (L (e i)),L (e i)⟫)
     {M : Finset (Fin (finrank ℝ F))} (small : (M.card:ℝ) ≤ dR F*(1/16)) :
     ∃ i ∉ M, ∃ b ⊆ a, a.card ≤ testFactor t*b.card ∧ ∀ V ∈ b, Kept t L (e i) V := by

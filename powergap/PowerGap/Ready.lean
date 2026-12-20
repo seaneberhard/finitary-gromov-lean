@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.DivisorScale
+public import PowerGap.LocalHypothesis
 public import PowerGap.RankExpense
 
 /-! The remaining rotation problem after scalar selection. The original alphabet no longer appears. Every cheap partition has a cell on which all scalar tests apply. -/
@@ -13,7 +13,7 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 4800000
+set_option exponentiation.threshold 1500000
 
 variable {I E F : Type} [Finite I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -52,25 +52,26 @@ theorem ScalarCells.uniform (a : ScalarCells s B J K r w τ ε η) :
   refine ⟨b,sub hb,fun P test => r' P (fun i hi => test i (sub hi)),fun Y y => ?_⟩
   exact k Y ⟨y.bound,fun i hi => y.fixed _ (sub hi)⟩
 
-structure Ready [DecidableEq (Rot E)] (big : 2400001 ≤ t) (i h : ℕ) (s : Finset I)
+structure Ready [DecidableEq (Rot E)] (big : 600001 ≤ t) (i h : ℕ) (s : Finset I)
     (B : I → Rot E) (J K : E →L[ℝ] E) : Prop where
   scale : Sketch.divisorBase ≤ t
+  prior : Sketch.PackingPrior t (finrank ℝ E)
   index : i < stageCount t
   stage : h ≤ 2
-  dim : finrank ℝ E ≤ t^1200000
-  rank : t^801497 ≤ finrank ℝ E
-  size : 2^(t^1602996) ≤ price s B ((weak big).ρ 0)
-  bits : 2^(finrank ℝ E*t^801498) ≤ price s B ((weak big).ρ 0)
+  dim : finrank ℝ E ≤ t^300001
+  rank : t^194996 ≤ finrank ℝ E
+  size : 2^(t^389994) ≤ price s B ((weak big).ρ 0)
+  bits : 2^(finrank ℝ E*t^194997) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K
-  cells : ScalarCells s B J K (t^(splitSize t (finrank ℝ E))) (t^1600300)
-    ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 533525) (tower t 4)⁻¹
-  cap : ∀ q : ℕ, 2*q ≤ 2^(t^801350) →
-    Cap s B q (2^(t^2001504)) (adjustedWidth t i h q)
+  cells : ScalarCells s B J K (t^(splitSize t (finrank ℝ E))) (t^387738)
+    ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 123435) (tower t 4)⁻¹
+  cap : ∀ q : ℕ, 2*q ≤ 2^(t^194975) →
+    Cap s B q (2^(t^495004)) (adjustedWidth t i h q)
 
 def ReadyBlock (t : ℕ) : Prop :=
-  ∃ (big : 2400001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)
+  ∃ (big : 600001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)
     (_ : InnerProductSpace ℝ E) (_ : FiniteDimensional ℝ E)
     (_ : DecidableEq (Rot E)) (i h : ℕ) (s : Finset I)
     (B : I → Rot E) (J K : E →L[ℝ] E), Ready big i h s B J K

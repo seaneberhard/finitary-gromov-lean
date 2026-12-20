@@ -15,7 +15,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t j k n w z : ℕ}
 
 def charges (t k : ℕ) : ℕ → ℕ
@@ -50,7 +50,7 @@ theorem rounds_growth (t w : ℕ) :
   rw [pow_mul,pow_mul]
   exact pow_le_pow_left₀ (by positivity) (by norm_num) _
 
-theorem rounds_length (big : 600001 ≤ t) (fit : (w+42)*800 ≤ z*799) :
+theorem rounds_length (big : 2400001 ≤ t) (fit : (w+42)*800 ≤ z*799) :
     2^rounds t w ≤ t^z := by
   let b := Nat.log 2 (t^w)/799+1
   have p : 0 < t := by omega
@@ -59,7 +59,7 @@ theorem rounds_length (big : 600001 ≤ t) (fit : (w+42)*800 ≤ z*799) :
     unfold b
     rw [mul_add,mul_one,pow_add,pow_add]
     exact Nat.mul_le_mul ((Nat.pow_le_pow_right (by decide) (Nat.mul_div_le _ _)).trans k)
-      ((by decide : 2^799 ≤ 600001^42).trans (Nat.pow_le_pow_left big 42))
+      ((by decide : 2^799 ≤ 2400001^42).trans (Nat.pow_le_pow_left big 42))
   apply (Nat.pow_le_pow_iff_left (by decide : 799 ≠ 0)).mp
   change (2^(800*b))^799 ≤ _
   rw [← pow_mul,show 800*b*799=799*b*800 by omega,pow_mul _ (799*b)]

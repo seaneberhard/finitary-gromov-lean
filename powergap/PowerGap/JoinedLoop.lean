@@ -26,11 +26,11 @@ variable [FiniteDimensional ℝ E] {Q : Submodule ℝ E} {R : Fin 4 → E →L[�
   {J K P X Y Z B S : E →L[ℝ] E} {H : I → I → E →L[ℝ] E}
   {k : ℕ} {ε : ℝ} {law : Law E}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable [Nontrivial E]
 
-theorem joined_loop_term (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem joined_loop_term (h : ∀ i j, Tangent Q J K (H i j)) (big : 2400001 ≤ t)
+    (dim : finrank ℝ E ≤ t^1200000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (s : ‖S‖ ≤ 1) (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (i j : ℕ) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*(i+j)+10) ((i+j+2:ℝ)*(4*ε))
       (fun U => loopTerm S B X (Sketch.spun Z U) i j) := by
@@ -44,8 +44,8 @@ theorem joined_loop_term (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ 
     (fun U => trace_small c (pow_small (mul_small x (spun_small z U)) j))
   exact (p.sub q big).weaken (by omega) (le_of_eq (by ring))
 
-theorem joined_loop_weight (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem joined_loop_weight (h : ∀ i j, Tangent Q J K (H i j)) (big : 2400001 ≤ t)
+    (dim : finrank ℝ E ≤ t^1200000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (small : k+1 ≤ momentOrder t (finrank ℝ E)) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+12) ((k+1:ℝ)*(k+2)*16*ε)
       (fun U => loopSum R B X (Sketch.spun Z U) k) := by

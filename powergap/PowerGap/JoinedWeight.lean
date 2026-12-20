@@ -37,7 +37,7 @@ theorem joined_const {a : ℝ} (ha : |a| ≤ 1) :
     fun _ => by simp⟩
 
 theorem Joined.mul (p : Joined V A t m C u) (q : Joined V A t n D v)
-    (big : 600001 ≤ t) (a : ∀ U, |u U| ≤ 1) (b : ∀ U, |v U| ≤ 1) :
+    (big : 2400001 ≤ t) (a : ∀ U, |u U| ≤ 1) (b : ∀ U, |v U| ≤ 1) :
     Joined V A t (m+n+1) (C+D) (fun U => u U*v U) := by
   obtain ⟨w,h,c⟩ := p
   obtain ⟨z,k,d⟩ := q
@@ -52,7 +52,7 @@ theorem Joined.mul (p : Joined V A t m C u) (q : Joined V A t n D v)
   exact (mul_le_of_le_one_left (abs_nonneg _) (a _)).trans (d _)
 
 theorem Joined.sub (p : Joined V A t m C u) (q : Joined V A t m D v)
-    (big : 600001 ≤ t) : Joined V A t (m+1) (C+D) (fun U => u U-v U) := by
+    (big : 2400001 ≤ t) : Joined V A t (m+1) (C+D) (fun U => u U-v U) := by
   obtain ⟨w,h,c⟩ := p
   obtain ⟨z,k,d⟩ := q
   refine ⟨fun i j U => w i j U-z i j U,fun i j => (h i j).sub (k i j) big,fun U => ?_⟩

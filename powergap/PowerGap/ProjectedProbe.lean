@@ -17,11 +17,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 2400001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -39,7 +39,7 @@ variable {D X Y : F →L[ℝ] F} {f₁ f₂ : F → F}
 open Submodule
 variable {Q T : Submodule ℝ F}
 
-theorem boost_probe (big : 600001 ≤ t) (c : Continuous f) (w : ∀ g, ‖f g‖ ≤ 1)
+theorem boost_probe (big : 2400001 ≤ t) (c : Continuous f) (w : ∀ g, ‖f g‖ ≤ 1)
     (X : F →L[ℝ] F) :
     probeSq (boosted t f) X ≤ power t 12880 * probeSq f X := by
   refine (integral_mono_of_nonneg (.of_forall fun _ => sq_nonneg _)

@@ -25,7 +25,7 @@ variable [FiniteDimensional ℝ E] {X Y M N T A J K H S Z : E →L[ℝ] E}
 open scoped commutatorElement
 variable {V W : Rot E} {ε : ℝ}
 
-set_option exponentiation.threshold 1600000
+set_option exponentiation.threshold 4800000
 variable {t n d : ℕ}
 
 theorem pair_aligned (p : ScalarList J K) (c : Commute J (op U)) (d : Commute J (op V))
@@ -81,7 +81,7 @@ theorem phase_excluded [Nontrivial E] (p : ScalarList J K) (c : Commute J (op U)
   rw [blade_inner]
   exact graph_decay s0 s1 hi (le_of_mul_le_mul_right (l.trans cost) lo)
 
-theorem phase_slack (big : 600001 ≤ t) {a i z : ℕ} (h : (z+1)*4+(i+4) < a) :
+theorem phase_slack (big : 2400001 ≤ t) {a i z : ℕ} (h : (z+1)*4+(i+4) < a) :
     19*invPower t a ≤ invPower t (z+1)^4*invPower t (i+4) := by
   have e : invPower t (z+1)^4 = invPower t ((z+1)*4) := by
     rw [invPower,invPower,inv_pow,power,power,pow_mul]

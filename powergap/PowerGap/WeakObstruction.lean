@@ -17,11 +17,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ContinuousLinearMap InnerProductSpace
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
-variable {q t j m k n : ℕ} {big : 600001 ≤ t} {L : F →ₗᵢ[ℝ] E}
+variable {q t j m k n : ℕ} {big : 2400001 ≤ t} {L : F →ₗᵢ[ℝ] E}
   {D a b c d e : Finset (Rot E)} {U V W H Y Z : Rot E} {x y : F} {r η ε : ℝ}
 
 variable {I : Type} {s u : Finset I} {B : I → Rot F} {P : Finset (Rot F)} {S : Rot F}
@@ -30,20 +30,20 @@ variable [DecidableEq (Rot F)] [DecidableEq (Rot E)] {v : Fin m → F}
 
 variable [Finite I]
 
-structure WeakFamily (big : 600001 ≤ t) (k : ℕ) (u : Finset I) (B : I → Rot F) : Prop where
+structure WeakFamily (big : 2400001 ≤ t) (k : ℕ) (u : Finset I) (B : I → Rot F) : Prop where
   rank : t^293598 ≤ finrank ℝ F
   room : finrank ℝ F + k*t^280668 ≤ t^300000
   size : 2^(finrank ℝ F*t^293598) ≤ price u B ((weak big).ρ k)
   rigid : NoSplitAfter u B (t^280668) (t^567857) ((weak big).ρ k) ((weak big).τ k)
 
 def WeakObstruction (t : ℕ) : Prop :=
-  ∃ (big : 600001 ≤ t) (I F : Type) (_ : Finite I) (_ : NormedAddCommGroup F)
+  ∃ (big : 2400001 ≤ t) (I F : Type) (_ : Finite I) (_ : NormedAddCommGroup F)
     (_ : InnerProductSpace ℝ F) (_ : FiniteDimensional ℝ F) (_ : DecidableEq (Rot F))
     (k : ℕ) (u : Finset I) (B : I → Rot F),
     WeakFamily big k u B ∧ ¬ BasisDisperses big k (relatives u B)
 
 omit [DecidableEq (Rot F)] in
-theorem weak_nontrivial (big : 600001 ≤ t) (dim : t^293598 ≤ finrank ℝ F) : Nontrivial F :=
+theorem weak_nontrivial (big : 2400001 ≤ t) (dim : t^293598 ≤ finrank ℝ F) : Nontrivial F :=
   finrank_pos_iff.mp ((pow_pos (by omega : 0 < t) _).trans_le dim)
 
 theorem Counting.tests (h : Counting big L D s B k q j a c) (no : ¬ WeakObstruction t) :

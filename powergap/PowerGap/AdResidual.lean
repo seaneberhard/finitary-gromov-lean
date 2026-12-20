@@ -16,7 +16,7 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule TensorProduct
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {A B : E →L[ℝ] E} {r s ε δ : ℝ}
@@ -55,7 +55,7 @@ theorem residual_rotate (lawtest : MomentLaw law t Q J K)
     (ord : 4 ≤ momentOrder t (finrank ℝ E)) (x : ‖X‖ ≤ 1) (v : Admissible Q J K V)
     (T : Submodule ℝ (E ⊗[ℝ] E)) :
     residualAd law T (adRot V X) ≤ residualAd law T X +
-      (dR Tᗮ*dR E^6)*(tower t 133300)⁻¹ := by
+      (dR Tᗮ*dR E^6)*(tower t 533300)⁻¹ := by
   have h := (abs_le.mp (lawtest.poly v.inverse ord (polynomial_projection Tᗮ x))).2
   change law.mean (fun U => ‖Tᗮ.starProjection (adRot (V⁻¹ * U)⁻¹ X)‖^2)
     - residualAd law T X ≤ _ at h

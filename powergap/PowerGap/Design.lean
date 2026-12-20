@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {A E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {J K : E →L[ℝ] E} {Q : Submodule ℝ E} {V : Rot E} {law : Law E}
-  {t i h : ℕ} {big : 600001 ≤ t}
+  {t i h : ℕ} {big : 2400001 ≤ t}
 
 variable [DecidableEq (Rot E)] {s : Finset A} {U : A → Rot E}
 
@@ -28,11 +28,11 @@ structure Design (ν : Law E) (Q : Submodule ℝ E) (q t i h : ℕ) (s : Finset 
     (U : A → Rot E) (J K : E →L[ℝ] E) [FiniteDimensional ℝ E] : Prop where
   rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))
   short : ν.Short (relatives s U) (2*q)
-  length : q ≤ 2^(t^200655)
-  error : q*blockTrack t i h ≤ (tower t 133415)⁻¹
+  length : q ≤ 2^(t^801305)
+  error : q*blockTrack t i h ≤ (tower t 533415)⁻¹
   sym : Reversible ν
   moments : MomentLaw ν t Q J K
-  stable : Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 133465)
+  stable : Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 533465)
 
 variable [FiniteDimensional ℝ E] {q : ℕ}
 
@@ -45,7 +45,7 @@ theorem Design.right (d : Design law Q q t i h s U J K) (v : Admissible Q J K V)
     {I : Type} [Fintype I] (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1) :
     |law.mean (fun Y => testProd z w Y⁻¹) - law.mean (fun Y => testProd z w (V*Y⁻¹))| ≤
-      (tower t 133300)⁻¹ := by
+      (tower t 533300)⁻¹ := by
   rw [d.sym (testProd z w),d.sym (fun U => testProd z w (V*U))]
   exact d.moments V v ord z w n m
 
@@ -53,7 +53,7 @@ theorem Design.left (d : Design law Q q t i h s U J K)
     {I : Type} [Fintype I] (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1)
     (v : Admissible Q J K V) :
-    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 133300)⁻¹ :=
+    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 533300)⁻¹ :=
   d.moments V v ord z w n m
 
 end Sketch

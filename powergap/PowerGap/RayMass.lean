@@ -20,7 +20,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {P Q : Submodule ℝ E} {J K B C : E →L[ℝ] E}
   {U V : Rot E} {x y z : E} {law : Law E} {t : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 theorem ray_bessel (P : Submodule ℝ E) (x : E) :
     ∑ i, ⟪((stdOrthonormalBasis ℝ P) i : E),x⟫^2 ≤ ‖x‖^2 := by
@@ -51,11 +51,11 @@ theorem ray_total (P : Submodule ℝ E) (B : E →L[ℝ] E) (law : Law E) :
   rw [vec_square,vec_square,transpose_mul,mul_assoc,realTr_comm,
     mul_assoc,adj_op_inv,mul_assoc B,← map_mul op,mul_inv_cancel,map_one,mul_one]
 
-theorem ray_unit [Nontrivial E] (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
+theorem ray_unit [Nontrivial E] (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nx : ‖x‖ = 1) (nb : ‖B‖ ≤ 1) (fx : x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      2*‖frame B‖^2 + dR E * (tower t 133300)⁻¹ := by
+      2*‖frame B‖^2 + dR E * (tower t 533300)⁻¹ := by
   let F := forbidden J K Q
   let P := (F ⊔ fieldLine J K x : Submodule ℝ E)ᗮ
   let b := stdOrthonormalBasis ℝ P
@@ -67,7 +67,7 @@ theorem ray_unit [Nontrivial E] (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
     unfold dR P
     exact_mod_cast (by omega : finrank ℝ E ≤ 2*finrank ℝ ↥(F ⊔ fieldLine J K x : Submodule ℝ E)ᗮ)
   have e (i) :
-      law.mean (fun U => ‖B (U⁻¹ x)‖^2) - dR E * (tower t 133300)⁻¹ ≤
+      law.mean (fun U => ‖B (U⁻¹ x)‖^2) - dR E * (tower t 533300)⁻¹ ≤
       law.mean (fun U => ‖B (U⁻¹ (b i:E))‖^2) := by
     have m : (b i:E) ∈ (forbidden J K Q)ᗮ :=
       orthogonal_le (show F ≤ F ⊔ fieldLine J K x from le_sup_left) (b i).prop

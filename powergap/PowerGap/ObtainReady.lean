@@ -12,14 +12,14 @@ open Finset Filter Real
 open scoped Pointwise
 open Module
 open scoped BigOperators RealInnerProductSpace
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {t i j d : ℕ}
 
 variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {s u : Finset I} {A : I → Rot F} {B : I → Rot E}
-  {L R : E →ₗᵢ[ℝ] F} {J K : E →L[ℝ] E} {big : 600001 ≤ t} {ρ : ℝ} {r h : ℕ}
+  {L R : E →ₗᵢ[ℝ] F} {J K : E →L[ℝ] E} {big : 2400001 ≤ t} {ρ : ℝ} {r h : ℕ}
 variable [DecidableEq (Rot F)]
 
 theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
@@ -31,20 +31,20 @@ theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
   obtain ⟨rank,allow⟩ := a.remaining b.stage b.rank
   have out := a.mass b.toRetained
   have size := (Nat.pow_le_pow_right (by decide : 0 < 2)
-    (show t^401696 ≤ finrank ℝ F*t^200848 from
-      (pow_add t 200848 200848).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
+    (show t^1602996 ≤ finrank ℝ F*t^801498 from
+      (pow_add t 801498 801498).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
   have inc := LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective
   have bits := (Nat.pow_le_pow_right (by decide : 0 < 2)
     (Nat.mul_le_mul_right _ inc)).trans out
-  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^401696)).trans_le
+  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^1602996)).trans_le
     (size.trans (cost_le_card _ _ _)))
   exact ⟨big,I,E,_,e₁,e₂,e₃,_,i,h,u,B,J,K,scale,a.index,b.stage,inc.trans a.dim,
     rank,size,bits,b.units,b.left,b.right,(b.cells a.stable a.room ne).widen allow,
     a.control.adjust b.sub b.track⟩
 
 omit [DecidableEq (Rot F)] in
-theorem no_ready (big : 600001 ≤ t) (scale : Sketch.divisorBase ≤ t) (h : ¬ ReadyBlock t) :
-    Sketch.RankExpansion (outer big) (t^198800) t (stageCount t) blockRank (2^(t^200700)) (t^500854) := by
+theorem no_ready (big : 2400001 ≤ t) (scale : Sketch.divisorBase ≤ t) (h : ¬ ReadyBlock t) :
+    Sketch.RankExpansion (outer big) (t^798900) t (stageCount t) blockRank (2^(t^801350)) (t^2001504) := by
   intro I E f e₁ e₂ e₃ d i s U _ dim idx bits dens _ stop
   by_contra! no
   have ctrl : Pressure big i s U 2 := by
@@ -56,9 +56,9 @@ theorem no_ready (big : 600001 ≤ t) (scale : Sketch.divisorBase ≤ t) (h : ¬
   exact h (a.ready scale)
 
 omit [DecidableEq (Rot F)] in
-theorem pack_ready (big : 600001 ≤ t) (scale : Sketch.divisorBase ≤ t)
+theorem pack_ready (big : 2400001 ≤ t) (scale : Sketch.divisorBase ≤ t)
     (exclude : ∀ u, t ≤ u → ¬ ReadyBlock u) :
-    RotationPacking (2^(t^200850)) (t^300000) (2^(t^500850)) :=
+    RotationPacking (2^(t^801500)) (t^1200000) (2^(t^2001500)) :=
   Sketch.rank_upgrade big (fun u tu => no_ready (big.trans tu) (scale.trans tu)
     (exclude u tu))
 

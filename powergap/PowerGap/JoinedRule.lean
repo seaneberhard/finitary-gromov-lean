@@ -30,20 +30,20 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E] {c : ℝ}
 
 set_option maxHeartbeats 1000000 in
-theorem joined_collected (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
+theorem joined_collected (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 0 < c) (fit : c ≤ dR E) :
     |law.mean (fun U => loopSum (screen P (units4 J K)) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 133260)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 533260)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   let T (i j : I) := crossGen (b i) (b j)
   let H (i j : I) := tiltGen (units4 J K) P (T i j)
   let A (i j : I) (U : Rot E) := tau (B*T i j*altWord X (spun Z U) k)

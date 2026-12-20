@@ -64,14 +64,14 @@ theorem vec_bound (D : F →L[ℝ] E) : ‖vec D‖^2 ≤ finrank ℝ F * ‖D�
       rw [b.orthonormal.norm_eq_one,mul_one])) 2
   simpa only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] using sum_le_sum h
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
-variable {I : Type} [Finite I] [DecidableEq (Rot E)] {t i h : ℕ} {big : 600001 ≤ t}
+variable {I : Type} [Finite I] [DecidableEq (Rot E)] {t i h : ℕ} {big : 2400001 ≤ t}
   {s : Finset I} {B : I → Rot E} {J K : E →L[ℝ] E} {P : Submodule ℝ (E ⊗[ℝ] E)}
 
 theorem Ready.pair_space (a : Ready big i h s B J K)
     (fixed : ∀ U ∈ relatives s B, commError P.starProjection (congrIsometry U U) ≤
-      blockTrack t i h*tower t 133500)
+      blockTrack t i h*tower t 533500)
     (dim : finrank ℝ P ≤ t^91450)
     (v : E ⊗[ℝ] E) (mem : v ∈ P) (norm : ‖v‖ ≤ 1) :
     Fits (mat v) J K (t^(splitSize t (finrank ℝ E))) (tower t 4)⁻¹ :=

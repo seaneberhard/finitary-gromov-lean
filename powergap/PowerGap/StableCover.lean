@@ -15,7 +15,7 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule ContinuousLinearMap InnerProductSpace TensorProduct
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {J K A B : E →L[ℝ] E} {x y z : E} {P Q T : Submodule ℝ E}
@@ -23,23 +23,23 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 variable {I : Type} {s : Finset I} {D : Finset (Rot E)} {F : I → Rot E} {r : ℕ} {g η θ : ℝ}
 
-variable {t i h : ℕ} {big : 600001 ≤ t} [Finite I] [DecidableEq (Rot E)]
+variable {t i h : ℕ} {big : 2400001 ≤ t} [Finite I] [DecidableEq (Rot E)]
 
 theorem stable_common (a : Ready big i h s F J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 133450)
-        (tower t 133360)⁻¹ Q ∧
-      Fixed (relatives s F) id Q.starProjection (blockTrack t i h*tower t 133455) := by
+      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 533450)
+        (tower t 533360)⁻¹ Q ∧
+      Fixed (relatives s F) id Q.starProjection (blockTrack t i h*tower t 533455) := by
   have p := (block_δ big i).le.trans (block_base big i h)
-  have w : (finrank ℝ E:ℝ)^2 * (((tower t 133380)⁻¹)⁻¹*
-      (((2^(t^133370):ℕ):ℝ)*(blockTrack t i h*tower t 133450))) ≤
-      blockTrack t i h*tower t 133455 := by
+  have w : (finrank ℝ E:ℝ)^2 * (((tower t 533380)⁻¹)⁻¹*
+      (((2^(t^533370):ℕ):ℝ)*(blockTrack t i h*tower t 533450))) ≤
+      blockTrack t i h*tower t 533455 := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact stable_fee big a.dim (by decide) (by decide) (tower_pos t 133370).le
+    exact stable_fee big a.dim (by decide) (by decide) (tower_pos t 533370).le
       (tower_mono big (by decide))
-  have b : CaptureBudget (relatives s F) id (t^(splitSize t (finrank ℝ E))) (2^(t^133370))
-      ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 133450)
-      (tower t 133380)⁻¹ (tower t 133360)⁻¹ := by
+  have b : CaptureBudget (relatives s F) id (t^(splitSize t (finrank ℝ E))) (2^(t^533370))
+      ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 533450)
+      (tower t 533380)⁻¹ (tower t 533360)⁻¹ := by
     refine ⟨rigid_rel a,capture_dim big a.rank,mul_nonneg p (tower_pos _ _).le,
       inv_pos.mpr (tower_pos _ _),w.trans ((mul_le_mul_of_nonneg_left
         (tower_mono big (by decide)) p).trans (stable_limit big a.stage)),
@@ -52,20 +52,20 @@ theorem stable_common (a : Ready big i h s F J K) :
 
 theorem stable_cover (a : Ready big i h s F J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 133450)
-        (tower t 133330)⁻¹ Q ∧
-      Fixed (relatives s F) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 133465) := by
+      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 533450)
+        (tower t 533330)⁻¹ Q ∧
+      Fixed (relatives s F) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 533465) := by
   obtain ⟨Q,rk,capt,fix⟩ := stable_common a
-  have fee := stable_fee (i := i) (h := h) (m := 133455) (n := 133465) big a.dim
+  have fee := stable_fee (i := i) (h := h) (m := 533455) (n := 533465) big a.dim
     (by decide) (by decide) (by norm_num : (0:ℝ) ≤ 4)
     (le_trans (by norm_num) (tower_big big _ (by decide)))
   obtain ⟨P,rP,eq,fixed,low⟩ := StableRefine a.units (fun _ hu => central_rel a.left hu)
     (fun _ hu => central_rel a.right hu) (rigid_rel a) (stable_dim big a.rank)
     rk fix (inv_pos.mpr (tower_pos _ _)) (fee.trans (stable_limit big a.stage))
-  have u : 0+(finrank ℝ E:ℝ)*(tower t 133380)⁻¹ ≤ ((tower t 133360)⁻¹)^2 := by
+  have u : 0+(finrank ℝ E:ℝ)*(tower t 533380)⁻¹ ≤ ((tower t 533360)⁻¹)^2 := by
     rw [zero_add]
     exact (le_mul_of_one_le_left (mul_nonneg (by positivity) (inv_pos.mpr (tower_pos _ _)).le)
-      (tower_one t 133370)).trans ((stable_small big a.dim).trans
+      (tower_one t 533370)).trans ((stable_small big a.dim).trans
         (div_le_self (sq_nonneg _) (by norm_num)))
   refine ⟨P,rP,fun R r v x hx n =>
     (capt.pull (inv_pos.mpr (tower_pos _ _)).le low u R r v x hx n).trans

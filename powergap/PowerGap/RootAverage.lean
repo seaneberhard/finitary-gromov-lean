@@ -39,17 +39,17 @@ theorem bounded_orders (mp : 0 < M)
   exact Or.inl (clipped_dvd a step (by exact Nat.mul_pos (Nat.succ_pos _) h.1.1)
     (Nat.mul_le_mul hj h.1.2) h.2)
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
-theorem root_average (big : 600001 ≤ t) (mp : 0 < M) (ms : M ≤ t^99610)
+theorem root_average (big : 2400001 ≤ t) (mp : 0 < M) (ms : M ≤ t^398960)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (wp : 0 ≤ W k)
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :
-    ∑ j ∈ range L, W (k*(j+1)) ≤ (L:ℝ)*((t:ℝ)^193*W k) := by
+    ∑ j ∈ range L, W (k*(j+1)) ≤ (L:ℝ)*((t:ℝ)^443*W k) := by
   obtain ⟨q,qp,lim,rq,div⟩ := bounded_orders (A := fun i => A (k*i)) mp step
-  have bound : q ≤ t^199220 := by
-    rw [show 199220 = 99610+99610 from rfl,pow_add]
+  have bound : q ≤ t^797920 := by
+    rw [show 797920 = 398960+398960 from rfl,pow_add]
     exact lim.trans (Nat.mul_le_mul ms ms)
   have tp : 1 ≤ (t:ℝ) := by exact_mod_cast (by omega : 1 ≤ t)
   calc
@@ -58,10 +58,10 @@ theorem root_average (big : 600001 ≤ t) (mp : 0 < M) (ms : M ≤ t^99610)
       have l := (mem_range.mp hj).trans_le le
       exact root_charge qp rq (local_bound A M k) (clipped_pos _ mp)
         (by simpa only [localOrder,mul_assoc] using div j l) tp wp (gain j l)
-    _ ≤ (t:ℝ)^192*L*((t:ℝ)*W k) := by
+    _ ≤ (t:ℝ)^442*L*((t:ℝ)*W k) := by
       rw [← sum_mul]
       exact mul_le_mul_of_nonneg_right (root_gcd big qp bound L) (by positivity)
-    _ = _ := by rw [show 193 = 192+1 from rfl,pow_succ _ 192]; ring
+    _ = _ := by rw [show 443 = 442+1 from rfl,pow_succ _ 442]; ring
 
 end Spectrum
 end Sketch

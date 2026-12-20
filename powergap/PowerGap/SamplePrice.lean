@@ -16,9 +16,9 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace TensorProduct Submodule ContinuousLinearMap
-set_option exponentiation.threshold 3600000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-  {t k : ℕ} {big : 600001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
+  {t k : ℕ} {big : 2400001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
   {ε : ℝ} {f : F → F} {V U : Rot F} {x y z g : F}
 
 variable {Y : Finset (Rot F)} {D : F →L[ℝ] F}
@@ -29,7 +29,7 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
 
 variable {A : Type} [Finite A] {u : Finset A} {B : A → Rot F} {ρ : ℝ}
 
-theorem record_rank (big : 600001 ≤ t) (cut : finrank ℝ T ≤ 2*t^280668)
+theorem record_rank (big : 2400001 ≤ t) (cut : finrank ℝ T ≤ 2*t^280668)
     (d : finrank ℝ Q ≤ t^293588) (a : finrank ℝ X ≤ t^293589) (P : F ⊗[ℝ] X) :
     finrank ℝ ↥(T ⊔ Q ⊔ LinearMap.range (mat P).toLinearMap) ≤ t^293590 := by
   have u := finrank_sup_add_finrank_inf_eq T Q

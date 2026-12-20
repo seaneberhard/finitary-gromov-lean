@@ -19,7 +19,7 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 1200000 in
+set_option exponentiation.threshold 4800000 in
 theorem large_factor {p : ℕ} (hp : 256^2 ≤ p) :
     rootFactor p ^ 2400 ≤ p := by
   have h := ratio_le (m := 256) (by decide) hp
@@ -30,11 +30,11 @@ theorem large_factor {p : ℕ} (hp : 256^2 ≤ p) :
   have u : (256:ℕ)^2400 ≤ 256^2*(256-1)^2400 := by decide
   exact_mod_cast u.trans (Nat.mul_le_mul_right _ hp)
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
-theorem large_product {q t : ℕ} (big : 600001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^199220) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
-    (h : ∀ p ∈ s, 256^2 ≤ p) : ∏ p ∈ s, rootFactor p ≤ (t:ℝ)^84 := by
+theorem large_product {q t : ℕ} (big : 2400001 ≤ t) (qp : 0 < q)
+    (bound : q ≤ t^797920) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
+    (h : ∀ p ∈ s, 256^2 ≤ p) : ∏ p ∈ s, rootFactor p ≤ (t:ℝ)^334 := by
   apply le_of_pow_le_pow_left₀ (by decide : (2400:ℕ) ≠ 0) (by positivity)
   rw [← prod_pow,← pow_mul]
   have pos (p) (hp : p ∈ s) := rootFactor_pos (Nat.prime_of_mem_primeFactors (sub hp)).two_le
@@ -44,11 +44,11 @@ theorem large_product {q t : ℕ} (big : 600001 ≤ t) (qp : 0 < q)
     (Finset.prod_dvd_prod_of_subset _ _ _ sub).trans (Nat.prod_primeFactors_dvd q)
   rw [← Nat.cast_prod]
   exact_mod_cast (Nat.le_of_dvd qp d).trans (bound.trans
-    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 199220 ≤ 84*2400)))
+    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 797920 ≤ 334*2400)))
 
-theorem root_price {q t : ℕ} (big : 600001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^199220) :
-    ∑ a ∈ q.divisors, (√(a:ℝ))⁻¹ ≤ (t:ℝ)^192 := by
+theorem root_price {q t : ℕ} (big : 2400001 ≤ t) (qp : 0 < q)
+    (bound : q ≤ t^797920) :
+    ∑ a ∈ q.divisors, (√(a:ℝ))⁻¹ ≤ (t:ℝ)^442 := by
   let s := q.primeFactors
   have a := below_256 (s := s.filter (· < 256^2))
     (fun _ hp => (Nat.prime_of_mem_primeFactors (mem_filter.mp hp).1).two_le)
@@ -59,11 +59,11 @@ theorem root_price {q t : ℕ} (big : 600001 ≤ t) (qp : 0 < q)
     have step : (2:ℕ)^(8*256) ≤ t^108 := by
       refine (Nat.pow_le_pow_right (by decide) (by decide : 8*256 ≤ 19*108)).trans ?_
       rw [pow_mul]
-      exact Nat.pow_le_pow_left (le_trans (by decide : 2^19 ≤ 600001) big) _
+      exact Nat.pow_le_pow_left (le_trans (by decide : 2^19 ≤ 2400001) big) _
     exact_mod_cast step
   refine (root_factors qp).trans ?_
   rw [← prod_filter_mul_prod_filter_not q.primeFactors (· < 256^2),
-    show 192 = 108+84 from rfl,pow_add]
+    show 442 = 108+334 from rfl,pow_add]
   exact mul_le_mul (a.trans h) b (prod_nonneg (fun p hp =>
     (rootFactor_pos (Nat.prime_of_mem_primeFactors (mem_filter.mp hp).1).two_le).le)) (by positivity)
 

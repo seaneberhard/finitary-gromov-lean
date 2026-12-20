@@ -30,7 +30,7 @@ open TensorProduct
 open Submodule
 variable {P Q : Submodule ℝ E}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {n t : ℕ}
 
 variable {x y z : E} {r δ : ℝ}
@@ -42,18 +42,18 @@ variable {H : Submodule ℝ (E ⊗[ℝ] E)}
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
-variable [DecidableEq (Rot E)] {i h j : ℕ} {big : 600001 ≤ t}
+variable [DecidableEq (Rot E)] {i h j : ℕ} {big : 2400001 ≤ t}
 
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   (L : F →ₗᵢ[ℝ] E)
 
-theorem retain_loss (big : 600001 ≤ t) {m n : ℕ}
+theorem retain_loss (big : 2400001 ≤ t) {m n : ℕ}
     (le : (m:ℝ)*(invPower t 6425/4) ≤ n) : m ≤ 2^(t^535060)*n := by
   have p := power_pos big 6425
   rw [invPower,← mul_div_assoc,← div_eq_mul_inv,div_le_iff₀ (by norm_num : (0:ℝ) < 4),
     div_le_iff₀ p] at le
   have a : 4*power t 6425 ≤ tower t 535060 := by
-    exact (power_gain big (by decide : 6425 < 6426) (by norm_num : (4:ℝ) ≤ 600001)).trans
+    exact (power_gain big (by decide : 6425 < 6426) (by norm_num : (4:ℝ) ≤ 2400001)).trans
       (polynomial_le_tower big (by decide) _ (by decide))
   have b : (m:ℝ) ≤ tower t 535060*n := by
     linarith only [le,mul_le_mul_of_nonneg_right a (Nat.cast_nonneg n)]
@@ -79,11 +79,12 @@ structure PartOrbit (L : F →ₗᵢ[ℝ] E) (D : Finset (Rot E)) (t q j : ℕ)
   net : Net (D^(32*orbitLength t q j)) (resolution t (j+1)) c
   cost : c.card ≤ 2^(3*t^535060)*a.card
 
-theorem Design.part_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
+omit [Finite I] in
+theorem PlaneTest.part_orbit (big : 2400001 ≤ t) (d : PlaneTest law (relatives s₀ R) Q t q)
     (extra : ∃ j b c, RichOrbit (relatives s₀ R) t q j b c)
     (dim : t^293598 ≤ finrank ℝ F) : ∃ j a c, PartOrbit L (relatives s₀ R) t q j a c := by
   obtain ⟨j,b,c,e⟩ := extra
-  obtain ⟨U,u,a,sub,y,v⟩ := d.many_parts L p dim e.trace
+  obtain ⟨U,u,a,sub,y,v⟩ := d.many_parts L big dim e.trace
   let f := fun V => turn V U⁻¹
   have h₀ : ∀ V ∈ a, ∀ W ∈ a, V ≠ W → intermediate t j < separation (f V) (f W) := by
     intro V z W w ne
@@ -99,7 +100,7 @@ theorem Design.part_orbit (p : Ready big i h s₀ R J K) (d : Design law Q q t i
       omega
     have sym := relatives_inv s₀ R
     have k := turn_word sym (e.words (sub z)) (word_inv sym u)
-    exact pow_subset_pow_right (Ready.has_one p) (by omega) k
+    exact pow_subset_pow_right (d.one) (by omega) k
   · intro X x
     obtain ⟨V,z,rfl⟩ := mem_image.mp x
     exact v V z

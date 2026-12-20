@@ -20,12 +20,12 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
 
-variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
+variable {t i h q j k n : ℕ} {big : 2400001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem Design.middle (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
@@ -40,7 +40,7 @@ theorem Design.middle (p : Ready big i h S R J K) (d : Design law Q q t i h S R 
   obtain ⟨x,w,l⟩ := atom_witness y
   exact ⟨x.2,atom_word p d w,by simpa only [add_comm] using l⟩
 
-theorem orbit_round (big : 600001 ≤ t) {D : Finset (Rot E)}
+theorem orbit_round (big : 2400001 ≤ t) {D : Finset (Rot E)}
     (one : 1 ∈ D) (sym : D⁻¹ = D) (v : LargeOrbit D t q j b c)
     (u : U ∈ D^(2*q)) (sub : a ⊆ b) :
     ∃ g : Rot E × Rot E → Rot E, (∀ x ∈ a ×ˢ a, g x ∈ c) ∧

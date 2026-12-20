@@ -16,16 +16,16 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ContinuousLinearMap InnerProductSpace
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
-variable {q t j m k n : ℕ} {big : 600001 ≤ t} {L : F →ₗᵢ[ℝ] E}
+variable {q t j m k n : ℕ} {big : 2400001 ≤ t} {L : F →ₗᵢ[ℝ] E}
   {D a b c d e : Finset (Rot E)} {U V W H Y Z : Rot E} {x y : F} {r η ε : ℝ}
 
 variable [DecidableEq (Rot E)] {a' d' : Finset (Rot E)} {v : Fin m → F}
 
-theorem PartOrbit.run [Nontrivial E] (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
+theorem PartOrbit.run [Nontrivial E] (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (h : PartOrbit L D t q j a c) (one : 1 ∈ D) (tests : TestChoice t D L)
     (l : m ≤ testCount t) :
     ∃ b d H, ∃ v : Fin m → F, Surviving t j D L a c b d H v := by
@@ -39,7 +39,7 @@ theorem PartOrbit.run [Nontrivial E] (big : 600001 ≤ t) (dim : finrank ℝ E �
       (fun V hv => h.trace V (p.words hv)) d H
     exact ⟨_,_,_,_,p.advance big dim l r u e sub y w a' z⟩
 
-theorem PartOrbit.covers_product (big : 600001 ≤ t) (h : PartOrbit L D t q j a c)
+theorem PartOrbit.covers_product (big : 2400001 ≤ t) (h : PartOrbit L D t q j a c)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (p : Surviving t j D L a c b d H v)
     (l : m ≤ testCount t) :
     ∃ f : Rot E → Rot E, ∀ V ∈ b, f V ∈ d ∧ separation (V*H⁻¹) (f V) ≤ resolution t (j+1) := by
@@ -59,7 +59,7 @@ theorem PartOrbit.covers_product (big : 600001 ≤ t) (h : PartOrbit L D t q j a
   obtain ⟨b',e⟩ := g _ (pow_subset_pow_right one (by omega) a)
   exact ⟨p.holds V hv _ b' 1 z (by rw [mul_one]; exact e),e⟩
 
-theorem PartOrbit.lower (big : 600001 ≤ t) (h : PartOrbit L D t q j a c)
+theorem PartOrbit.lower (big : 2400001 ≤ t) (h : PartOrbit L D t q j a c)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (p : Surviving t j D L a c b d H v)
     (l : m ≤ testCount t) : b.card ≤ d.card := by
   obtain ⟨f,g⟩ := h.covers_product big one sym p l
@@ -75,7 +75,7 @@ theorem PartOrbit.lower (big : 600001 ≤ t) (h : PartOrbit L D t q j a c)
   exact x.not_ge ((separation_tri _ _ _).trans
     ((add_le_add w y).trans ((two_mul _).symm.le.trans (last_room big j))))
 
-theorem PartOrbit.no_tests [Nontrivial E] (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
+theorem PartOrbit.no_tests [Nontrivial E] (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (h : PartOrbit L D t q j a c) (one : 1 ∈ D) (sym : D⁻¹ = D) :
     ¬ TestChoice t D L := by
   intro tests

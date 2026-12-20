@@ -20,17 +20,17 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
 
-variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
+variable {t i h q j k n : ℕ} {big : 2400001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 133139) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 533139) (by decide) (by decide) (by decide)
 
 theorem rotation_from_orbits : RotationSaving :=
   from_design (Eventually.of_forall no_design)

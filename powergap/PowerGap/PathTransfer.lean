@@ -17,35 +17,35 @@ namespace Sketch
 
 open Submodule TensorProduct
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {A D E : Type} [Fintype D] [DecidableEq D]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (b : OrthonormalBasis D ℝ E) {Q : Submodule ℝ E} {V : Rot E}
-  {t i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {t i h q : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem path_ready (big : 600001 ≤ t) {ε : ℝ}
-    (p : 0 ≤ ε) (use : ε ≤ blockTrack t i h*tower t 133440) :
-    (tower t 5)^(4*t^133330)*ε ≤ blockTrack t i h*tower t 133449 := by
-  have d : 4*t^133330 ≤ t^133331 := by
-    rw [pow_succ' t 133330]
+theorem path_ready (big : 2400001 ≤ t) {ε : ℝ}
+    (p : 0 ≤ ε) (use : ε ≤ blockTrack t i h*tower t 533440) :
+    (tower t 5)^(4*t^533330)*ε ≤ blockTrack t i h*tower t 533449 := by
+  have d : 4*t^533330 ≤ t^533331 := by
+    rw [pow_succ' t 533330]
     exact Nat.mul_le_mul_right _ (by omega)
-  have k := tensor_power (a := 5) (c := 133440) big d (by decide)
+  have k := tensor_power (a := 5) (c := 533440) big d (by decide)
   have l := (block_δ big i).le.trans (block_base big i h)
   refine (mul_le_mul k use p (tower_pos _ _).le).trans ?_
   rw [mul_left_comm,← sq]
   exact mul_le_mul_of_nonneg_left (tower_raise big (by decide) (by omega)) l
 
-theorem path_exact (big : 600001 ≤ t) (dim : q ≤ t^133220) :
-    pathLoss t q (4*t^133330) ≤ (tower t 133300)⁻¹ := by
-  have a : (5/6:ℝ)^(4*t^133330) ≤ (tower t 133330)⁻¹ := by
+theorem path_exact (big : 2400001 ≤ t) (dim : q ≤ t^533220) :
+    pathLoss t q (4*t^533330) ≤ (tower t 533300)⁻¹ := by
+  have a : (5/6:ℝ)^(4*t^533330) ≤ (tower t 533330)⁻¹ := by
     rw [tower,pow_mul,← inv_pow]
     exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
-  have f := tensor_power (a := 5) (c := 133300) big dim (by decide)
-  have w : 2 ≤ tower t 133300 := le_trans (by norm_num) (tower_big big _ (by decide))
+  have f := tensor_power (a := 5) (c := 533300) big dim (by decide)
+  have w : 2 ≤ tower t 533300 := le_trans (by norm_num) (tower_big big _ (by decide))
   rw [pathLoss]
-  refine (mul_le_mul f (add_le_add le_rfl a) (by have := tower_pos t 133330; positivity)
+  refine (mul_le_mul f (add_le_add le_rfl a) (by have := tower_pos t 533330; positivity)
     (tower_pos _ _).le).trans ?_
   rw [← two_mul,← mul_assoc,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
@@ -54,15 +54,15 @@ theorem path_exact (big : 600001 ≤ t) (dim : q ≤ t^133220) :
 
 theorem path_invariance [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 133450) (tower t 133330)⁻¹ Q)
+      (blockTrack t i h*tower t 533450) (tower t 533330)⁻¹ Q)
     {I F : Type} [Fintype I] [DecidableEq I]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (X : F) (n : ‖X‖ ≤ 1)
-    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ blockTrack t i h*tower t 133440)
+    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ blockTrack t i h*tower t 533440)
     (v : Admissible Q J K V) :
-    ‖X - liftRot b c V X‖ ≤ (tower t 133300)⁻¹ := by
-  have ep := mul_nonneg ((block_δ big i).le.trans (block_base big i h)) (tower_pos t 133440).le
+    ‖X - liftRot b c V X‖ ≤ (tower t 533300)⁻¹ := by
+  have ep := mul_nonneg ((block_δ big i).le.trans (block_base big i h)) (tower_pos t 533440).le
   exact (path_move b a prep captures v ord c le_rfl _ X n _ ep
     (path_ready big ep le_rfl) fix).trans (path_exact big (ord.trans (moment_order_le big _)))
 

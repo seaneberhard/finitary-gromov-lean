@@ -12,17 +12,17 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
-variable {t i h m : ℕ} {big : 600001 ≤ t}
+variable {t i h m : ℕ} {big : 2400001 ≤ t}
 
-theorem scale_floor (big : 600001 ≤ t) (i : ℕ) :
-    (tower t 200670)⁻¹ ≤ (outer big).δ i := by
-  let z := tower t 133540
+theorem scale_floor (big : 2400001 ≤ t) (i : ℕ) :
+    (tower t 801320)⁻¹ ≤ (outer big).δ i := by
+  let z := tower t 533540
   have p : 1 ≤ z := tower_one _ _
   have tp : 1 ≤ t := by omega
   have cheap := stage_total big
-  have e : z^(stageCount t+2) ≤ tower t 200670 := by
+  have e : z^(stageCount t+2) ≤ tower t 801320 := by
     unfold z tower
     rw [← pow_mul]
     exact pow_le_pow_right₀ (by norm_num)
@@ -33,26 +33,26 @@ theorem scale_floor (big : 600001 ≤ t) (i : ℕ) :
   apply div_le_div₀ (by positivity) _ (by positivity) e
   linarith only [show 1 ≤ z^i from one_le_pow₀ p]
 
-theorem record_cost (big : 600001 ≤ t) (dim : m ≤ t^91450) :
-    (t^200670+3)*m ≤ t^399440 := by
+theorem record_cost (big : 2400001 ≤ t) (dim : m ≤ t^91450) :
+    (t^801320+3)*m ≤ t^1600300 := by
   have tp : 0 < t := by omega
-  have a : t^200670+3 ≤ t^200671 :=
+  have a : t^801320+3 ≤ t^801321 :=
     (Nat.add_le_add_left (by simpa only [pow_one] using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans
       (power_add (by omega) (by decide) (by decide))
   refine (Nat.mul_le_mul a dim).trans ?_
   rw [← pow_add]
   exact Nat.pow_le_pow_right tp (by decide)
 
-theorem record_fits (big : 600001 ≤ t) (i h : ℕ) :
-    (tower t 200670)⁻¹+2*(blockTrack t i h*tower t 133500) ≤
-      blockTrack t i h*tower t 133525 := by
+theorem record_fits (big : 2400001 ≤ t) (i h : ℕ) :
+    (tower t 801320)⁻¹+2*(blockTrack t i h*tower t 533500) ≤
+      blockTrack t i h*tower t 533525 := by
   have a := (scale_floor big i).trans (block_base big i h)
-  have b : 3*tower t 133500 ≤ tower t 133525 := by
-    have e := le_trans (show (3:ℝ) ≤ 80000 by norm_num) (tower_big big 133500 (by decide))
+  have b : 3*tower t 533500 ≤ tower t 533525 := by
+    have e := le_trans (show (3:ℝ) ≤ 80000 by norm_num) (tower_big big 533500 (by decide))
     exact (mul_le_mul_of_nonneg_right e (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
   have p := (block_δ big i).le.trans (block_base big i h)
-  have j := le_mul_of_one_le_right p (tower_one t 133500)
+  have j := le_mul_of_one_le_right p (tower_one t 533500)
   linarith only [a,j,mul_le_mul_of_nonneg_left b p]
 
 variable {I E F : Type} [Finite I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -64,7 +64,7 @@ theorem Ready.matrix_space (a : Ready big i h s B J K)
     (R : Rot E → Rot F) (T : F →L[ℝ] (E →L[ℝ] E))
     (small : ‖T‖ ≤ 1) (action : ∀ U v, T (R U v) = act U (T v))
     (fixed : ∀ U ∈ relatives s B, commError P.starProjection (R U) ≤
-      blockTrack t i h*tower t 133500)
+      blockTrack t i h*tower t 533500)
     (dim : finrank ℝ P ≤ t^91450)
     (v : P) (norm : ‖v‖ ≤ 1) : Fits (T v) J K (t^(splitSize t (finrank ℝ E))) (tower t 4)⁻¹ :=
   a.cells.fixed_vector R T small action

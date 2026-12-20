@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ContinuousLinearMap InnerProductSpace
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
-variable {q t j m k n : ℕ} {big : 600001 ≤ t} {L : F →ₗᵢ[ℝ] E}
+variable {q t j m k n : ℕ} {big : 2400001 ≤ t} {L : F →ₗᵢ[ℝ] E}
   {D a b c d e : Finset (Rot E)} {U V W H Y Z : Rot E} {x y : F} {r η ε : ℝ}
 
 def Pass (t : ℕ) (L : F →ₗᵢ[ℝ] E) (x : F) (H Z : Rot E) :=
@@ -58,7 +58,7 @@ theorem kept_near (e : Kept t L x V) (p : ‖x‖ = 1)
   linarith only [e,(abs_le.mp (a.trans h)).1]
 
 omit [FiniteDimensional ℝ F] in
-theorem survives [Nontrivial E] (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^300000)
+theorem survives [Nontrivial E] (big : 2400001 ≤ t) (d : finrank ℝ E ≤ t^300000)
     (e : Kept t L x V) (p : ‖x‖ = 1)
     (h : ‖Y (L x)-L x‖ ≤ testBias t/24)
     (near : separation (V*Y*H⁻¹) Z ≤ resolution t (j+1)) : Pass t L x H Z := by

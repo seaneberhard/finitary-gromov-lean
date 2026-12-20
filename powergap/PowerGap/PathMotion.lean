@@ -17,23 +17,23 @@ namespace Sketch
 
 open Submodule TensorProduct
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {A D E : Type} [Fintype D] [DecidableEq D]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (b : OrthonormalBasis D ℝ E) {Q : Submodule ℝ E} {V : Rot E}
-  {t i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {t i h q : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem path_step [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 133450) (tower t 133330)⁻¹ Q)
+      (blockTrack t i h*tower t 533450) (tower t 533330)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q+1 ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) : PathMove b s U V t i h (q+1) := by
   intro I F _ _ _ _ _ c ord r X n ε ep cost fix
   have size := ord.trans qmax
   apply (telescope_slots b c Q v.fix X).trans
-  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 133230 :=
+  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 533230 :=
     (le_mul_of_one_le_left (by positivity) (by norm_num)).trans (unit_count big (size.trans (moment_order_le big _)) J K)
   apply le_trans _ (path_spend big (size.trans (moment_order_le big _)) k q r)
   rw [← nsmul_eq_mul,← card_univ,← sum_const]
@@ -54,7 +54,7 @@ theorem path_step [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
 
 theorem path_move [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 133450) (tower t 133330)⁻¹ Q)
+      (blockTrack t i h*tower t 533450) (tower t 533330)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q ≤ momentOrder t (finrank ℝ E)) :
     PathMove b s U V t i h q := by
   induction q with

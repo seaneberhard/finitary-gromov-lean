@@ -24,9 +24,9 @@ variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {J K : E →L[ℝ] E} {i : I}
 
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
-variable {t n h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
+variable {t n h : ℕ} {big : 2400001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
 
 variable {m k L : ℕ} {T : (I → D) → ℝ}
@@ -36,7 +36,7 @@ theorem tier_purity [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J K
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 133450) (tower t 133330)⁻¹ Q)
+      (blockTrack t n h*tower t 533450) (tower t 533330)⁻¹ Q)
     (norm : energy T ≤ 1)
     (budget : energy (slotGate qᶜ i T) ≤ 10*qᶜ.card*(finrank ℝ E:ℝ)⁻¹) (harm : HarmAt b J K T i)
     (fix : ∀ V ∈ relatives l U,

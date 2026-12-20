@@ -27,8 +27,8 @@ variable [FiniteDimensional ℝ E] {Q : Submodule ℝ E} {R : Fin 4 → E →L[�
 
 variable [Nontrivial E]
 
-theorem joined_power_right (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem joined_power_right (h : ∀ i j, Tangent Q J K (H i j)) (big : 2400001 ≤ t)
+    (dim : finrank ℝ E ≤ t^1200000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (k : ℕ) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*(X*Sketch.spun Z U)^k)) := by
@@ -41,8 +41,8 @@ theorem joined_power_right (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 �
     exact (joined_trace h big dim x z (mul_small b x) l k).weaken (by omega)
       (mul_le_mul_of_nonneg_right (by push_cast; linarith) (by positivity))
 
-theorem joined_power_left (h : ∀ i j, Tangent Q J K (H i j)) (big : 600001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+theorem joined_power_left (h : ∀ i j, Tangent Q J K (H i j)) (big : 2400001 ≤ t)
+    (dim : finrank ℝ E ≤ t^1200000) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (k : ℕ) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*(Sketch.spun Z U*X)^k)) := by

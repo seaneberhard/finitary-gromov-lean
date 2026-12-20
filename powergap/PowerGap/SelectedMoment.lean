@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 2400001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -59,7 +59,7 @@ theorem Selected.axis (s : Selected big k u B ν x M T) (z : F) :
     unfold dR
     exact_mod_cast (show finrank ℝ F ≤ 2*finrank ℝ Tᗮ by omega)
   · rw [one_div]
-    exact (inv_le_inv₀ (tower_pos _ _) dR_pos).mpr (strong_dim big s.family.dim _ (by decide))
+    exact (inv_le_inv₀ (tower_pos _ _) dR_pos).mpr (weak_dim big s.family.dim _ (by decide))
 
 theorem Selected.hs (s : Selected big k u B ν x M T) :
     ‖moment (kept ν t x M T)‖^2 ≤ 4/dR F :=
@@ -101,7 +101,7 @@ theorem Selected.large (s : Selected big k u B ν x M T)
   have p := (mul_le_mul_of_nonneg_left length (power_pos big 12880).le).trans
     (capped_negligible big (by decide))
   change invPower t 3 < meanSq (projected Tᗮ (boosted t v))
-  linarith only [a,l,q,p,invPower_gain big (by decide : 2 < 3) (by norm_num : (3:ℝ) ≤ 600001)]
+  linarith only [a,l,q,p,invPower_gain big (by decide : 2 < 3) (by norm_num : (3:ℝ) ≤ 2400001)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

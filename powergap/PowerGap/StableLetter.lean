@@ -14,14 +14,14 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open Submodule ContinuousLinearMap InnerProductSpace TensorProduct
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {J K A B : E →L[ℝ] E} {x y z : E} {P Q T : Submodule ℝ E}
   {U V : Rot E} {δ ε τ : ℝ}
 
 variable {L : Type} {s r : Finset L} {F : L → Rot E} {D : Finset (Rot E)}
-  [DecidableEq (Rot E)] {q : ℕ} {W : Rot E} {t i h : ℕ} {big : 600001 ≤ t}
+  [DecidableEq (Rot E)] {q : ℕ} {W : Rot E} {t i h : ℕ} {big : 2400001 ≤ t}
 omit [FiniteDimensional ℝ E]
 
 theorem stable_word (f : Fixed D id A ε) (w : W ∈ D^q) :

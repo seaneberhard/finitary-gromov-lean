@@ -16,19 +16,19 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 variable {r a ε : ℝ} {g z x y : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t} {A : Type} {c : Finset A} {v : A → F}
+variable {t k q : ℕ} {big : 2400001 ≤ t} {A : Type} {c : Finset A} {v : A → F}
 
 def capHeight (t : ℕ) := power t 140370
 
-theorem height_pos (big : 600001 ≤ t) : 0 < capHeight t := power_pos big _
+theorem height_pos (big : 2400001 ≤ t) : 0 < capHeight t := power_pos big _
 
-theorem height_grows (big : 600001 ≤ t) :
+theorem height_grows (big : 2400001 ≤ t) :
     8*(testFactor t:ℝ)^2 ≤ exp ((capHeight t)^2/2) := by
   have y : 2 ≤ exp 1 := by linarith only [Real.add_one_le_exp 1]
   have h : (8:ℝ)*(testFactor t:ℝ)^2 ≤ 2^(3+2*t^280730) := by
@@ -63,7 +63,7 @@ theorem peakList_mean (a : ℝ) (le : ∀ i ∈ c, ‖v i‖ ≤ 1) :
   rw [sum_const,nsmul_eq_mul,mul_comm]
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-theorem peakList_count (big : 600001 ≤ t) (low : peakList (capHeight t) c v g ≤ 8*c.card) :
+theorem peakList_count (big : 2400001 ≤ t) (low : peakList (capHeight t) c v g ≤ 8*c.card) :
     ∃ d : Finset A, testFactor t^2*d.card ≤ c.card ∧
       ∀ i ∈ c, capHeight t ≤ |⟪v i,g⟫| → i ∈ d := by
   classical

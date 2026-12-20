@@ -22,10 +22,10 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 variable {L : Submodule ℝ (E ⊗[ℝ] F)} {H Z : E ⊗[ℝ] F} {l : ℝ} {r : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   (b : OrthonormalBasis D ℝ E) (c : OrthonormalBasis (I → D) ℝ F)
-  {t i h : ℕ} {big : 600001 ≤ t} [Finite A] [DecidableEq (Rot E)]
+  {t i h : ℕ} {big : 2400001 ≤ t} [Finite A] [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 omit [Finite A] [DecidableEq (Rot E)] in
@@ -49,11 +49,11 @@ variable {V : Rot E} {q : ℕ}
 
 theorem branch_estimate (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 133450) (tower t 133330)⁻¹ Q)
+      (blockTrack t i h*tower t 533450) (tower t 533330)⁻¹ Q)
     (v : Admissible Q J K V) (ord : Fintype.card I ≤ q) (size : q ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) (n : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε)
     (p : 0 ≤ ε) (r : ℕ)
-    (cost : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 133449) :
+    (cost : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 533449) :
     ‖firstOp Qᗮ.starProjection (T-rotateFirst b c V T)‖ ≤
       slotCost (Fintype.card (I × UnitIndex J K))*pathLoss t q r := by
   induction r generalizing T ε with

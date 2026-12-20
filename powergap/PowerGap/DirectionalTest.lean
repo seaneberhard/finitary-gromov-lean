@@ -16,28 +16,28 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ContinuousLinearMap InnerProductSpace
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
-variable {q t j m k n : ℕ} {big : 600001 ≤ t} {L : F →ₗᵢ[ℝ] E}
+variable {q t j m k n : ℕ} {big : 2400001 ≤ t} {L : F →ₗᵢ[ℝ] E}
   {D a b c d e : Finset (Rot E)} {U V W H Y Z : Rot E} {x y : F} {r η ε : ℝ}
 
 variable {I : Type} {s u : Finset I} {B : I → Rot F} {P : Finset (Rot F)} {S : Rot F}
 
-def Allowed (big : 600001 ≤ t) (k n : ℕ) : Prop :=
+def Allowed (big : 2400001 ≤ t) (k n : ℕ) : Prop :=
   n ≤ testLength t ∧ 2*(n:ℝ)*(weak big).δ k ≤ testError t/2 ∧
     (n:ℝ)*(tower t 19525)⁻¹ ≤ testError t/2
 
 variable [DecidableEq (Rot F)]
 
-def Disperses (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (x : F) : Prop :=
+def Disperses (big : 2400001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (x : F) : Prop :=
   ∀ (A : Type) (c : Finset A) (z : A → F), (∀ i ∈ c, ‖z i‖ ≤ 1) →
     ∃ n : ℕ, Allowed big k n ∧ ∃ S ∈ P^n,
       ∃ d : Finset A, testFactor t^2*d.card ≤ c.card ∧
         ∀ i ∈ c, testBias t/8 ≤ ⟪S x,z i⟫ → i ∈ d
 
-def BasisDisperses (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) : Prop :=
+def BasisDisperses (big : 2400001 ≤ t) (k : ℕ) (P : Finset (Rot F)) : Prop :=
   ∀ b : OrthonormalBasis (Fin (finrank ℝ F)) ℝ F, ∃ (M : Finset (Fin (finrank ℝ F))),
     (M.card:ℝ) ≤ dR F*(1/16) ∧ ∀ i ∉ M, Disperses big k P (b i)
 
@@ -52,7 +52,7 @@ theorem capAxis_bound (L : F →ₗᵢ[ℝ] E) (p : ‖x‖ = 1) (V : Rot E) :
   exact restrictOp_small _ _
 
 omit [DecidableEq (Rot F)] in
-theorem pass_axis (big : 600001 ≤ t) (h : Pass t L x (H*U) Z) (p : ‖x‖ = 1)
+theorem pass_axis (big : 2400001 ≤ t) (h : Pass t L x (H*U) Z) (p : ‖x‖ = 1)
     (e : ‖U (L x)-L (S x)‖ ≤ testError t/2) :
     testBias t/8 ≤ ⟪S x,capAxis L x (Z*H)⟫ := by
   rw [capAxis,adjoint_inner_right,restrictOp_inner]

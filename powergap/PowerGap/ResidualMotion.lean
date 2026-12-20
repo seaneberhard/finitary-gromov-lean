@@ -16,9 +16,9 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace TensorProduct Submodule ContinuousLinearMap
-set_option exponentiation.threshold 3600000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-  {t k : ℕ} {big : 600001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
+  {t k : ℕ} {big : 2400001 ≤ t} {T Q W : Submodule ℝ F} {N M : F ⊗[ℝ] F}
   {ε : ℝ} {f : F → F} {V U : Rot F} {x y z g : F}
 
 variable {Y : Finset (Rot F)} {D : F →L[ℝ] F}
@@ -29,7 +29,7 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
 
 variable {H Z : Submodule ℝ F} {η : ℝ} {w : F}
 
-theorem residual_precision (big : 600001 ≤ t) {z : ℝ} {j : ℕ}
+theorem residual_precision (big : 2400001 ≤ t) {z : ℝ} {j : ℕ}
     (h : invPower t 300005*z^2 ≤ (2*invPower t (j+160000))^2) :
     invPower t (j+160000)+z ≤ invPower t j := by
   have a : (2*z)^2 ≤ (invPower t j)^2 := by
@@ -42,7 +42,7 @@ theorem residual_precision (big : 600001 ≤ t) {z : ℝ} {j : ℕ}
     linarith only [v,h]
   have y := (le_abs_self _).trans (sq_le_sq.mp a)
   rw [abs_of_nonneg (invPower_pos big _).le] at y
-  linarith only [y,invPower_gain big (by omega : j < j+160000) (by norm_num : (2:ℝ) ≤ 600001)]
+  linarith only [y,invPower_gain big (by omega : j < j+160000) (by norm_num : (2:ℝ) ≤ 2400001)]
 
 theorem SmoothField.residual_motion (h : SmoothField big k Y f) (v : k*t^280668 < t^300000)
     (p : ‖P‖ ≤ power t 300000) (q : LinearMap.range (mat P).toLinearMap ≤ W)

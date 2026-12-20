@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 2400001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -47,12 +47,12 @@ variable [Nontrivial F]
 open ContinuousLinearMap
 variable {D X Y : F →L[ℝ] F}
 
-theorem late_gap (big : 600001 ≤ t) (k : ℕ) {d : ℕ} (dim : d ≤ t^300000) :
+theorem late_gap (big : 2400001 ≤ t) (k : ℕ) {d : ℕ} (dim : d ≤ t^300000) :
     (d:ℝ)^2 * (((tower t 5)⁻¹)⁻¹ * slack big k 150) ≤ (weak big).τ k := by
   rw [inv_inv,← mul_assoc]
   refine (slack_grows big k (by decide : 150 < 151) ?_).trans (slack_bound big k (by decide))
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _)
-    (strong_dim big dim 5 (by decide)) 2) (tower_pos t 5).le).trans ?_
+    (weak_dim big dim 5 (by decide)) 2) (tower_pos t 5).le).trans ?_
   rw [← pow_succ]
   exact tower_raise big (by decide) (by omega)
 
@@ -79,7 +79,7 @@ theorem Selected.probe_fixed (h : Selected big k u B ν x M T)
   obtain ⟨_,e⟩ := h.family.probe_cut rig s f
   refine (probe_add h.smooth.cont h.smooth.bound X Y).trans ?_
   linarith only [h.symm m e,h.skew n a,invPower_gain big (by decide : 12920 < 12921)
-    (by norm_num : (4:ℝ) ≤ 600001)]
+    (by norm_num : (4:ℝ) ≤ 2400001)]
 
 theorem Selected.probe_cell (h : Selected big k u B ν x M T)
     (sub : s₀ ⊆ u)

@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 2400001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -40,24 +40,24 @@ variable [MeasurableSpace F] [BorelSpace F] {I : Type} [Fintype I] [Nonempty I]
 open Submodule
 variable {A : Type} [Finite A] {u s₀ : Finset A} {B : A → Rot F} {Q T : Submodule ℝ F}
 
-theorem median_gap (big : 600001 ≤ t) (k : ℕ) {d : ℕ} (dim : d ≤ t^300000) :
+theorem median_gap (big : 2400001 ≤ t) (k : ℕ) {d : ℕ} (dim : d ≤ t^300000) :
     (d:ℝ)^2 * (((tower t 5)⁻¹)⁻¹ * slack big k 102) ≤ slack big k 103 := by
   rw [inv_inv,← mul_assoc]
   refine slack_grows big k (by decide) ?_
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _)
-    (strong_dim big dim 5 (by decide)) 2) (tower_pos t 5).le).trans ?_
+    (weak_dim big dim 5 (by decide)) 2) (tower_pos t 5).le).trans ?_
   rw [← pow_succ]
   exact tower_raise big (by decide) (by omega)
 
-theorem median_width (big : 600001 ≤ t) {d : ℕ} (dim : d ≤ t^300000) :
+theorem median_width (big : 2400001 ≤ t) {d : ℕ} (dim : d ≤ t^300000) :
     (d:ℝ)*(tower t 5)⁻¹ ≤ (tower t 4)⁻¹ := by
   rw [← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
-  refine (mul_le_mul_of_nonneg_right (strong_dim big dim 4 (by decide))
+  refine (mul_le_mul_of_nonneg_right (weak_dim big dim 4 (by decide))
     (tower_pos t 4).le).trans ?_
   rw [← sq]
   exact tower_raise big (by decide) (by omega)
 
-structure MedianCut (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (f : F → F)
+structure MedianCut (big : 2400001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (f : F → F)
     (T : Submodule ℝ F) : Prop where
   rank : finrank ℝ T ≤ 2*t^280668
   stable : Fixed P id T.starProjection (slack big k 103)

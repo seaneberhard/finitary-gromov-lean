@@ -20,15 +20,15 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
 
-variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
+variable {t i h q j k n : ℕ} {big : 2400001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem charge_budget (big : 600001 ≤ t) {d w i z u : ℕ} (dp : 0 < d)
+theorem charge_budget (big : 2400001 ≤ t) {d w i z u : ℕ} (dp : 0 < d)
     (large : 4 ≤ i) (slack : z+(i+1) < u)
     (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ z*799) :
     charges t (2*(d*t^i)) n+20*d ≤ d*t^u := by
@@ -49,14 +49,14 @@ theorem charge_budget (big : 600001 ≤ t) {d w i z u : ℕ} (dp : 0 < d)
   exact (Nat.add_le_add c e).trans ((Nat.left_distrib d _ _).symm.le.trans
     (Nat.mul_le_mul_left _ (power_add (by omega) slack (by omega))))
 
-theorem orbit_budget (big : 600001 ≤ t) {d w : ℕ} (base : t^200847 ≤ d)
+theorem orbit_budget (big : 2400001 ≤ t) {d w : ℕ} (base : t^801497 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 1200*799) :
-    charges t (2*(d*t^198850)) n+20*d ≤ d*t^200660 :=
+    charges t (2*(d*t^799500)) n+20*d ≤ d*t^801310 :=
   charge_budget big ((pow_pos (by omega : 0 < t) _).trans_le base) (by decide) (by decide) small fit
 
-theorem restart_cost (big : 600001 ≤ t) {d w : ℕ} (base : t^200847 ≤ d)
+theorem restart_cost (big : 2400001 ≤ t) {d w : ℕ} (base : t^801497 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 1200*799) :
-    charges t (2*(d*t^198850)) n+1 ≤ d*t^200660 := by
+    charges t (2*(d*t^799500)) n+1 ≤ d*t^801310 := by
   have p : 0 < d := (pow_pos (by omega : 0 < t) _).trans_le base
   exact (Nat.add_le_add_left (by omega : 1 ≤ 20*d) _).trans (orbit_budget big base small fit)
 

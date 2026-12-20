@@ -19,28 +19,28 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t d e h i j k l m n Q N : ℕ}
 
-theorem width_pos (big : 600001 ≤ t) : 0 < width t :=
+theorem width_pos (big : 2400001 ≤ t) : 0 < width t :=
   Nat.mul_pos (by decide) (pow_pos (by omega) _)
 
-theorem width_le (big : 600001 ≤ t) : width t ≤ t^5 := by
+theorem width_le (big : 2400001 ≤ t) : width t ≤ t^5 := by
   rw [width,pow_succ' t 4]
   exact Nat.mul_le_mul_right _ (by omega)
 
-theorem power_two (big : 600001 ≤ t) (le : k ≤ 600000) : t^k ≤ 2^(t^2) := by
+theorem power_two (big : 2400001 ≤ t) (le : k ≤ 2400000) : t^k ≤ 2^(t^2) := by
   refine (Nat.pow_le_pow_left (Nat.lt_two_pow_self (n := t)).le k).trans ?_
   rw [← pow_mul,sq]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
-theorem bin_price (big : 600001 ≤ t) (q : Q ≤ t^99609) :
+theorem bin_price (big : 2400001 ≤ t) (q : Q ≤ t^398959) :
     binCount Q (width t) ≤ 2^(t^8) := by
   have tp : 0 < t := by omega
-  have a : 256*Q+1 ≤ t^99610 := by
-    have v : 0 < t^99609 := by positivity
-    rw [pow_succ' t 99609]
-    exact (show 256*Q+1 ≤ 257*t^99609 by omega).trans (Nat.mul_le_mul_right _ (by omega))
+  have a : 256*Q+1 ≤ t^398960 := by
+    have v : 0 < t^398959 := by positivity
+    rw [pow_succ' t 398959]
+    exact (show 256*Q+1 ≤ 257*t^398959 by omega).trans (Nat.mul_le_mul_right _ (by omega))
   have b : (256*Q+1)*(256*Q+1) ≤ 2^(t^2) :=
     (Nat.mul_le_mul a a).trans (by rw [← pow_add]; exact power_two big (by decide))
   refine (Nat.pow_le_pow_left b _).trans ?_
@@ -50,8 +50,8 @@ theorem bin_price (big : 600001 ≤ t) (q : Q ≤ t^99609) :
   rw [← pow_add]
   exact Nat.pow_le_pow_right tp (by decide)
 
-theorem bins_fit (big : 600001 ≤ t) (q : Q ≤ t^99609) (dim : d ≤ t^300000)
-    (upper : h ≤ 200000) :
+theorem bins_fit (big : 2400001 ≤ t) (q : Q ≤ t^398959) (dim : d ≤ t^1200000)
+    (upper : h ≤ 800000) :
     32*(d*t^h)*binCount Q (width t) ≤ 2^(t^12) := by
   have tp : 0 < t := by omega
   have a : 32*(d*t^h) ≤ 2^(t^2) := by
@@ -63,21 +63,21 @@ theorem bins_fit (big : 600001 ≤ t) (q : Q ≤ t^99609) (dim : d ≤ t^300000)
   exact Nat.pow_le_pow_right (by decide)
     (power_add (by omega) (by decide) (by decide))
 
-theorem tests_fit (big : 600001 ≤ t) (q : Q ≤ t^99609) :
-    Fintype.card (Fin Q × Bool) ≤ t^99610 := by
-  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 99609]
+theorem tests_fit (big : 2400001 ≤ t) (q : Q ≤ t^398959) :
+    Fintype.card (Fin Q × Bool) ≤ t^398960 := by
+  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 398959]
   exact Nat.mul_le_mul q (by omega)
 
-theorem test_count (big : 600001 ≤ t) (q : Q ≤ t^99609)
-    (lower : 99611 ≤ h) (d : ℕ) :
+theorem test_count (big : 2400001 ≤ t) (q : Q ≤ t^398959)
+    (lower : 398961 ≤ h) (d : ℕ) :
     d*2 * (1+Fintype.card (Fin Q × Bool)) ≤ d*t^h := by
   have e := tests_fit big q
-  have v : 0 < t^99610 := by exact pow_pos (by omega) _
+  have v : 0 < t^398960 := by exact pow_pos (by omega) _
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
   refine le_trans ?_ (Nat.pow_le_pow_right (by omega : 0 < t) lower)
-  rw [pow_succ' t 99610]
-  exact (show _ ≤ 4*t^99610 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^99610)).trans
+  rw [pow_succ' t 398960]
+  exact (show _ ≤ 4*t^398960 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^398960)).trans
     (Nat.mul_le_mul_right _ (by omega))
 
 end Spectrum

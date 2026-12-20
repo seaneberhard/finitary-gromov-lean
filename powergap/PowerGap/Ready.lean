@@ -13,7 +13,7 @@ open scoped Pointwise
 
 open Module
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {I E F : Type} [Finite I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -52,36 +52,27 @@ theorem ScalarCells.uniform (a : ScalarCells s B J K r w τ ε η) :
   refine ⟨b,sub hb,fun P test => r' P (fun i hi => test i (sub hi)),fun Y y => ?_⟩
   exact k Y ⟨y.bound,fun i hi => y.fixed _ (sub hi)⟩
 
-structure Ready [DecidableEq (Rot E)] (big : 600001 ≤ t) (i h : ℕ) (s : Finset I)
+structure Ready [DecidableEq (Rot E)] (big : 2400001 ≤ t) (i h : ℕ) (s : Finset I)
     (B : I → Rot E) (J K : E →L[ℝ] E) : Prop where
   scale : Sketch.divisorBase ≤ t
   index : i < stageCount t
   stage : h ≤ 2
-  dim : finrank ℝ E ≤ t^300000
-  rank : t^200847 ≤ finrank ℝ E
-  size : 2^(t^401696) ≤ price s B ((weak big).ρ 0)
-  bits : 2^(finrank ℝ E*t^200848) ≤ price s B ((weak big).ρ 0)
+  dim : finrank ℝ E ≤ t^1200000
+  rank : t^801497 ≤ finrank ℝ E
+  size : 2^(t^1602996) ≤ price s B ((weak big).ρ 0)
+  bits : 2^(finrank ℝ E*t^801498) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K
-  cells : ScalarCells s B J K (t^(splitSize t (finrank ℝ E))) (t^399440)
-    ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 133525) (tower t 4)⁻¹
-  cap : ∀ q : ℕ, 2*q ≤ 2^(t^200700) →
-    Cap s B q (2^(t^500854)) (adjustedWidth t i h q)
+  cells : ScalarCells s B J K (t^(splitSize t (finrank ℝ E))) (t^1600300)
+    ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 533525) (tower t 4)⁻¹
+  cap : ∀ q : ℕ, 2*q ≤ 2^(t^801350) →
+    Cap s B q (2^(t^2001504)) (adjustedWidth t i h q)
 
 def ReadyBlock (t : ℕ) : Prop :=
-  ∃ (big : 600001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)
+  ∃ (big : 2400001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)
     (_ : InnerProductSpace ℝ E) (_ : FiniteDimensional ℝ E)
     (_ : DecidableEq (Rot E)) (i h : ℕ) (s : Finset I)
     (B : I → Rot E) (J K : E →L[ℝ] E), Ready big i h s B J K
-
-
-theorem Ready.weak_block [DecidableEq (Rot E)] {big : 600001 ≤ t}
-    (a : Ready big i h s B J K)
-    (extra : 2^(finrank ℝ E*t^293599) ≤ price s B ((weak big).ρ 0)) :
-    ∃ (j : ℕ) (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
-      (_ : FiniteDimensional ℝ F) (u : Finset I) (V : I → Rot F)
-      (L R : F →ₗᵢ[ℝ] E), u ⊆ s ∧ Tracks u B V L R ((weak big).δ j) ∧ Weak big j u V :=
-  select_weak big a.dim ((pow_pos (by omega : 0 < t) _).trans_le a.rank) extra
 
 end BGT.Gap.Power.Rotations

@@ -17,11 +17,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 2400001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -45,7 +45,7 @@ variable {θ ε : ℝ}
 
 variable [Nontrivial F]
 
-theorem deficit_budget (big : 600001 ≤ t) {d w y : ℝ} (dim : d ≤ power t 300000)
+theorem deficit_budget (big : 2400001 ≤ t) {d w y : ℝ} (dim : d ≤ power t 300000)
     (b : temp t*invPower t 450000*w ≤ 32*(temp t*((invPower t 450000)^2*d)+1))
     (h : y ≤ w+d/temp t) : y ≤ invPower t 12888 := by
   have p := power_pos big 450000
@@ -70,7 +70,7 @@ theorem deficit_budget (big : 600001 ≤ t) {d w y : ℝ} (dim : d ≤ power t 3
     (invPower_gain big (by decide) (by norm_num))))
 
 omit [DecidableEq (Rot F)] in
-theorem field_deficit (big : 600001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
+theorem field_deficit (big : 2400001 ≤ t) (dim : finrank ℝ F ≤ t^300000)
     (ν : Law F) (p : ‖x‖ = 1) (M : F ⊗[ℝ] F) :
     1-meanSq (fieldAt ν (temp t) x M) ≤ invPower t 12888 := by
   have l : dR F ≤ power t 300000 := Nat.cast_le.mpr dim
@@ -81,7 +81,7 @@ theorem Selected.energy (s : Selected big k u B ν x M T) :
     invPower t 3 < meanSq (kept ν t x M T) :=
   s.large (field_deficit big s.family.dim ν s.unit M)
 
-theorem covariance_margin (big : 600001 ≤ t) {d : ℝ} (p : 0 < d) (dim : d ≤ power t 300000)
+theorem covariance_margin (big : 2400001 ≤ t) {d : ℝ} (p : 0 < d) (dim : d ≤ power t 300000)
     (h : invPower t 3 < a) :
     invPower t 300004 ≤ a/d-2*(tower t 4)⁻¹ := by
   have l : invPower t 300003 ≤ a/d := by
@@ -92,7 +92,7 @@ theorem covariance_margin (big : 600001 ≤ t) {d : ℝ} (p : 0 < d) (dim : d �
   have v : (tower t 4)⁻¹ ≤ invPower t 300004 :=
     (inv_le_inv₀ (tower_pos _ _) (power_pos big _)).mpr (polynomial_le_tower big (by decide) _ (by decide))
   linarith only [v,l,invPower_gain big (by decide : 300003 < 300004)
-    (by norm_num : (3:ℝ) ≤ 600001)]
+    (by norm_num : (3:ℝ) ≤ 2400001)]
 
 theorem Selected.lower (s : Selected big k u B ν x M T) (z : F) (hz : z ∈ Tᗮ) :
     energyRatio t (meanSq (kept ν t x M T))*invPower t 300004 * ‖z‖^2 ≤ ⟪moment (kept ν t x M T),dyad z⟫ := by

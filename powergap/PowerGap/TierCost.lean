@@ -16,17 +16,17 @@ namespace Sketch
 namespace CutGram
 
 variable {I : Type} [Fintype I] [DecidableEq I] {β : ℝ}
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t d j k l m a u : ℕ}
 
-theorem empty_cost (big : 600001 ≤ t) {r : ℝ} (pr : 0 ≤ r)
+theorem empty_cost (big : 2400001 ≤ t) {r : ℝ} (pr : 0 ≤ r)
     (slots : r+j ≤ 8*power t a) (rank : r ≤ 4*power t a)
     (dim : power t k ≤ (d:ℝ)) (fit : a+a+(a+a)+530 < m+k+(k+k)) :
     (2/power t m)*(r+j)^2*(d:ℝ)⁻¹*(10*r*(d:ℝ)⁻¹)^2 ≤ (power t 530)⁻¹ := by
   have p := (power_pos big _).trans_le dim
   have f := power_pos big m
   have g := power_pos big 530
-  have w := coeff big (by norm_num : (204800:ℝ) ≤ 600001) fit
+  have w := coeff big (by norm_num : (204800:ℝ) ≤ 2400001) fit
   simp only [← power_mul] at w
   have x := mul_le_mul_of_nonneg_right (mul_le_mul
     (pow_le_pow_left₀ (by positivity) slots 2)

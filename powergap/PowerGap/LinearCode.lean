@@ -22,23 +22,23 @@ open scoped Classical
 variable {n k : ℕ}
 
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t d m i j : ℕ}
 
-theorem angular_rectangle_cost (big : 600001 ≤ t) (hi : i ≤ 600000)
-    (hj : j ≤ 300000) (dim : d ≤ t^300000) (dp : 0 < d) (size : m ≤ d*t^300000) :
+theorem angular_rectangle_cost (big : 2400001 ≤ t) (hi : i ≤ 2400000)
+    (hj : j ≤ 1200000) (dim : d ≤ t^1200000) (dp : 0 < d) (size : m ≤ d*t^1200000) :
     4*t^i*(m+d*t^j-1).choose (d*t^j) ≤ 2^(d*t^(j+3)) := by
   have tp : 0 < t := by omega
-  have n : m+d*t^j-1 ≤ 4*t^600000 := by
-    have h : d*t^300000 ≤ t^600000 :=
-      (Nat.mul_le_mul_right _ dim).trans_eq (pow_add t 300000 300000).symm
+  have n : m+d*t^j-1 ≤ 4*t^2400000 := by
+    have h : d*t^1200000 ≤ t^2400000 :=
+      (Nat.mul_le_mul_right _ dim).trans_eq (pow_add t 1200000 1200000).symm
     have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp hj)
     omega
-  have lim : 4*t^600000 ≤ 2^(t^2) := by
+  have lim : 4*t^2400000 ≤ 2^(t^2) := by
     calc
-      _ ≤ t*t^600000 := Nat.mul_le_mul_right _ (by omega)
-      _ = t^600001 := (pow_succ' _ _).symm
-      _ ≤ (2^t)^600001 := Nat.pow_le_pow_left Nat.lt_two_pow_self.le _
+      _ ≤ t*t^2400000 := Nat.mul_le_mul_right _ (by omega)
+      _ = t^2400001 := (pow_succ' _ _).symm
+      _ ≤ (2^t)^2400001 := Nat.pow_le_pow_left Nat.lt_two_pow_self.le _
       _ ≤ 2^(t^2) := by
         rw [← pow_mul,sq]
         exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left t big)
@@ -56,19 +56,19 @@ theorem angular_rectangle_cost (big : 600001 ≤ t) (hi : i ≤ 600000)
       have := Nat.mul_le_mul_left (d*t^j) (by omega : 2 ≤ t)
       omega
 
-theorem SmallAngles.rectangle_price [FiniteDimensional ℝ E] (big : 600001 ≤ t)
-    (dim : d ≤ t^300000) (dp : 0 < d) (size : finrank ℝ E ≤ d*t^300000)
+theorem SmallAngles.rectangle_price [FiniteDimensional ℝ E] (big : 2400001 ≤ t)
+    (dim : d ≤ t^1200000) (dp : 0 < d) (size : finrank ℝ E ≤ d*t^1200000)
     (h : SmallAngles s f (invPower t i)) (hi : 1 ≤ i) (hj : 1 ≤ j)
-    (room : j+(i+i) = 300001) :
+    (room : j+(i+i) = 1200001) :
     s.card ≤ 2^(d*t^(j+3)) := by
   have tp : 0 < t := by omega
   have p := invPower_pos big i
   have cheap : 8*((finrank ℝ E+d*t^j-1:ℕ):ℝ)*invPower t i^2 ≤ ((d*t^j:ℕ):ℝ) := by
     rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _)]
     have a : 8*(finrank ℝ E+d*t^j-1) ≤ (d*t^j)*t^(i+i) := by
-      rw [mul_assoc,← pow_add,room,pow_succ' t 300000,mul_left_comm]
-      refine le_trans (b := 16*(d*t^300000)) ?_ ?_
-      · have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp (show j ≤ 300000 by omega))
+      rw [mul_assoc,← pow_add,room,pow_succ' t 1200000,mul_left_comm]
+      refine le_trans (b := 16*(d*t^1200000)) ?_ ?_
+      · have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp (show j ≤ 1200000 by omega))
         omega
       · exact Nat.mul_le_mul_right _ (by omega)
     unfold power

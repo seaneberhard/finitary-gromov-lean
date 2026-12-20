@@ -17,12 +17,12 @@ namespace Sketch
 
 open Submodule TensorProduct
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {A D E : Type} [Fintype D] [DecidableEq D]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (b : OrthonormalBasis D ℝ E) {Q : Submodule ℝ E} {V : Rot E}
-  {t i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {t i h q : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 structure Admissible (Q : Submodule ℝ E) (J K : E →L[ℝ] E) (V : Rot E) : Prop where

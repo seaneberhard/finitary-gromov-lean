@@ -15,36 +15,36 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t i j k : ℕ} {x y c : ℝ}
 
 abbrev invPower (t i : ℕ) : ℝ := (power t i)⁻¹
 
-theorem invPower_pos (big : 600001 ≤ t) (i : ℕ) : 0 < invPower t i :=
+theorem invPower_pos (big : 2400001 ≤ t) (i : ℕ) : 0 < invPower t i :=
   inv_pos.mpr (power_pos big i)
 
-theorem invPower_gain (big : 600001 ≤ t) (lt : i < j) {c : ℝ} (l : c ≤ 600001) :
+theorem invPower_gain (big : 2400001 ≤ t) (lt : i < j) {c : ℝ} (l : c ≤ 2400001) :
     c * invPower t j ≤ invPower t i := by
   rw [invPower,invPower,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul]
   exact power_gain big lt l
 
-theorem invPower_mono (big : 600001 ≤ t) (lt : i ≤ j) :
+theorem invPower_mono (big : 2400001 ≤ t) (lt : i ≤ j) :
     invPower t j ≤ invPower t i :=
   (inv_le_inv₀ (power_pos big _) (power_pos big _)).mpr (power_mono big lt)
 
 theorem invPower_mul (t i j : ℕ) : invPower t i * invPower t j = invPower t (i+j) := by
   rw [invPower,invPower,invPower,← mul_inv,power_mul]
 
-theorem invPower_tiny (big : 600001 ≤ t) (lt : 1 ≤ i) :
-    invPower t i ≤ 1/600001 := by
+theorem invPower_tiny (big : 2400001 ≤ t) (lt : 1 ≤ i) :
+    invPower t i ≤ 1/2400001 := by
   rw [invPower,one_div]
   exact (inv_le_inv₀ (power_pos big _) (by norm_num)).mpr (power_big big _ lt)
 
-theorem keep_bias {k : ℕ} (big : 600001 ≤ t) (b : invPower t i ≤ x)
+theorem keep_bias {k : ℕ} (big : 2400001 ≤ t) (b : invPower t i ≤ x)
     (j₁ : i+i < j) (j₂ : j ≤ k) :
     invPower t j ≤ x^2 - 2*invPower t k := by
-  have g := invPower_gain big j₁ (by norm_num : (3:ℝ) ≤ 600001)
+  have g := invPower_gain big j₁ (by norm_num : (3:ℝ) ≤ 2400001)
   rw [← invPower_mul,← sq] at g
   linarith only [g,invPower_mono big j₂,pow_le_pow_left₀ (invPower_pos big _).le b 2]
 

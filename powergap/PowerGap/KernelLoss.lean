@@ -22,7 +22,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 omit [FiniteDimensional ℝ E] in
 theorem unit_half_change (f : ‖A‖ ≤ 1) : ‖(1/2:ℝ) • (1-A)‖ ≤ 1 := by
@@ -38,13 +38,13 @@ theorem frame_half_change (A : E →L[ℝ] E) :
   ring
 
 variable [Nontrivial E]
-theorem kernel_loss (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
+theorem kernel_loss (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (f : ‖A‖ ≤ 1) (cost : ‖frame (A-1)‖^2 ≤ 1/32)
-    (fee : dR E*(tower t 133300)⁻¹ ≤ 1/32) (hx : x ∈ (forbidden J K Q)ᗮ) :
+    (fee : dR E*(tower t 533300)⁻¹ ≤ 1/32) (hx : x ∈ (forbidden J K Q)ᗮ) :
     ‖x‖^2 ≤ 4 * law.mean (fun U => ‖A (U⁻¹ x)‖^2) := by
   let B := (1/2:ℝ) • (1-A)
-  have b : 2*‖frame B‖^2 + dR E*(tower t 133300)⁻¹ ≤ 1/16 := by
+  have b : 2*‖frame B‖^2 + dR E*(tower t 533300)⁻¹ ≤ 1/16 := by
     unfold B
     rw [frame_half_change]
     linarith only [cost,fee]

@@ -24,10 +24,10 @@ open Submodule
 variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
  {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t e d j i f : ℕ}
 
-variable {h N L : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)] [Finite I]
+variable {h N L : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)] [Finite I]
   {s : Finset I} {F : Type} {T : Finset F} {Z : F → Rot E}
 
 theorem Ready.common (p : Ready big i h s R J K)
@@ -44,7 +44,7 @@ theorem Ready.common (p : Ready big i h s R J K)
   refine pow_subset_pow_right (Ready.has_one p) (le_trans ?_ fits) x
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
-  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 132851)
+  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 532851)
   rw [Nat.sub_add_cancel (show 1 ≤ openingPowers t from le_trans (by decide : 1 ≤ 2)
     (openingPowers_two big))] at v
   exact (Nat.mul_le_mul hk hn).trans v

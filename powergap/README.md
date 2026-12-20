@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{200850}=2+\frac{661}{1339}.
+\alpha_{\ast}=1+\frac{1200000}{801500}=2+\frac{797}{1603}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,19 +48,19 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=200850$, and $H=200850$.
-Let $T_*=600001+2^{2^{360}}$, the lower bound in
+Put $q=10000$, $D=1200000$, $E=801500$, and $H=801500$.
+Let $T_*=2400001+2^{2^{1440}}$, the lower bound in
 [DivisorScale](PowerGap/DivisorScale.lean). At each integer $t\ge T_*$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 [FixedScales](PowerGap/FixedScales.lean) uses the same length
-$2^{t^{200849}}$ at every step. At an enlarged parameter $u$ the
-number of centers is at most $2^{u^{500854}}$ in the smaller problem.
+$2^{t^{801499}}$ at every step. At an enlarged parameter $u$ the
+number of centers is at most $2^{u^{2001504}}$ in the smaller problem.
 They may be arbitrary by `covered_products_exact` in
 [ExactPacking](PowerGap/ExactPacking.lean).
 [RankUpgrade](PowerGap/RankUpgrade.lean) uses the original dimension
-bound $t^{300000}$ to limit how many splits can remain. This allows
+bound $t^{1200000}$ to limit how many splits can remain. This allows
 [LatePacking](PowerGap/LatePacking.lean) to lift the separated words
-even if the nominal horizon $2^{u^{200700}}$ exceeds the actual length.
+even if the nominal horizon $2^{u^{801350}}$ exceeds the actual length.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
 

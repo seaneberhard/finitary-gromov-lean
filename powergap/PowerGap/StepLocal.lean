@@ -21,8 +21,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t i h k : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1200000
+variable {t i h k : ℕ} {big : 2400001 ≤ t}
+set_option exponentiation.threshold 4800000
 
 omit [DecidableEq (Rot E)] in
 theorem step_mean (law : Law E) (B : E →L[ℝ] E) (p : ‖B‖ ≤ 1)
@@ -33,10 +33,10 @@ theorem step_mean (law : Law E) (B : E →L[ℝ] E) (p : ‖B‖ ≤ 1)
   exact sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (step_discard _ p i.2 small) (law.pos _ hi)
 
 omit [DecidableEq (Rot E)] in
-theorem step_law [Nontrivial E] (big : 600001 ≤ t) (h : MomentLaw law t Q J K)
+theorem step_law [Nontrivial E] (big : 2400001 ≤ t) (h : MomentLaw law t Q J K)
     (sym : Reversible law) (u : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (b : ‖B‖ ≤ 1) (small : ‖frame ((forbidden J K Q).starProjection*C)‖^2 ≤ r^2)
-    (size : ‖frame C‖^2 ≤ r) (dust : dR E*(tower t 133300)⁻¹ ≤ r) :
+    (size : ‖frame C‖^2 ≤ r) (dust : dR E*(tower t 533300)⁻¹ ≤ r) :
     law.mean (fun U => ‖frame (B*op U*C)‖^2) ≤ 4*r*‖frame B‖^2+4*r^2 := by
   let P := forbidden J K Q
   have l := ray_operator (C := Pᗮ.starProjection*C) big h u dim b
@@ -54,7 +54,7 @@ variable [Finite I]
 
 theorem step_good (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (h : ∀ v ∈ forbidden J K Q, ‖X v-v‖ ≤ r*‖v‖)
-    (size : ‖vector X‖^2 ≤ r) (dust : dR E*(tower t 133300)⁻¹ ≤ r) : StepMix law r X := by
+    (size : ‖vector X‖^2 ≤ r) (dust : dR E*(tower t 533300)⁻¹ ≤ r) : StepMix law r X := by
   let := Ready.nontrivial p
   intro Y
   have g : ‖frame (op X⁻¹-1)‖^2 ≤ r := by

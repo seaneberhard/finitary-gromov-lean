@@ -51,7 +51,7 @@ theorem square_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (hδ : δ ≤ d
   ring_nf
   gcongr <;> norm_num
 
-theorem square_rank_fit {t i j s : ℕ} {d r : ℝ} (big : 600001 ≤ t)
+theorem square_rank_fit {t i j s : ℕ} {d r : ℝ} (big : 2400001 ≤ t)
     (dim : power t i ≤ d) (rk : r ≤ power t j) (rp : 0 ≤ r) (room : j+j < s+i) :
     squareRank r d ≤ power t s := by
   have p := (power_pos big _).trans_le dim
@@ -59,7 +59,7 @@ theorem square_rank_fit {t i j s : ℕ} {d r : ℝ} (big : 600001 ≤ t)
   rw [squareRank,← div_eq_mul_inv,div_le_iff₀ p]
   refine le_trans ?_ (mul_le_mul_of_nonneg_left dim (power_pos big _).le)
   rw [power_mul]
-  have u := power_gain big room (by norm_num : (16:ℝ) ≤ 600001)
+  have u := power_gain big room (by norm_num : (16:ℝ) ≤ 2400001)
   rw [← power_mul] at u
   exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) h 2)
     (by norm_num : (0:ℝ) ≤ 4)).trans (by convert u using 1; ring)

@@ -17,11 +17,11 @@ namespace Sketch
 
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 2400001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -73,7 +73,7 @@ theorem mixed_hs (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (p : 0 < r)
   rw [integral_add s v,integral_const_mul,integral_const_mul,integral_const_mul,gauss_radius_four]
   simp
 
-theorem mixed_budget (big : 600001 ≤ t) {d : ℝ}
+theorem mixed_budget (big : 2400001 ≤ t) {d : ℝ}
     (lo : power t 293598 ≤ d) (hi : d ≤ power t 300000) :
     power t 450000*(4/d)+(power t 450000)⁻¹*(3*(d*(d+2))) ≤ power t 156405 := by
   have dp := (power_pos big _).trans_le lo

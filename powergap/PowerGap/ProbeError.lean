@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 2400001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -62,7 +62,7 @@ theorem probe_switch (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
   · rw [integral_add a v,integral_const_mul,integral_const_mul]
     exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (map_four X) (inv_pos.mpr p).le)
 
-theorem probe_error (big : 600001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
+theorem probe_error (big : 2400001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
     (e : meanSq f ≤ invPower t 12929) (m : ‖vec X‖ ≤ 8) :
     probeSq f X ≤ invPower t 12923 := by
   exact probe_tight big (by decide) (by decide) c b e m

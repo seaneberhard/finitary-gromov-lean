@@ -27,16 +27,16 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 variable {L : Submodule ℝ (E ⊗[ℝ] F)} {H Z : E ⊗[ℝ] F} {l : ℝ} {r : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   (b : OrthonormalBasis D ℝ E) (c : OrthonormalBasis (I → D) ℝ F)
-  {t i h : ℕ} {big : 600001 ≤ t} [Finite A] [DecidableEq (Rot E)]
+  {t i h : ℕ} {big : 2400001 ≤ t} [Finite A] [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 
 theorem long_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 671)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 133450) :
+    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 533450) :
     ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^(splitSize t (finrank ℝ E)) ∧
       ‖firstOp Pᗮ.starProjection T‖ ≤ 2/3 + ‖(inserts b c J K).starProjection T‖ := by
   let L := inserts b c J K
@@ -48,13 +48,13 @@ theorem long_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 671)
   have zn : ‖Z‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans norm
   have zf : InPlace b c s U Z ε := (stable.orth b c).project b c fix
   have sm := mul_le_mul_of_nonneg_right (removal_factor big a.dim) p
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 133450 := by
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 533450 := by
     have w := tower_pos t 5
     nlinarith only [sm,cost,p,mul_nonneg w.le p]
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^200847).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^801497).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z
@@ -66,11 +66,11 @@ theorem long_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 671)
     exact_mod_cast (show 2*(Fintype.card I * finrank ℝ (pairSpace J K)) ≤ 6000 by omega)
   have low : (6000:ℝ) ≤ √(finrank ℝ E:ℝ) := by
     apply Real.le_sqrt_of_sq_le
-    refine (by norm_num : (6000:ℝ)^2 ≤ 600001^2).trans ?_
+    refine (by norm_num : (6000:ℝ)^2 ≤ 2400001^2).trans ?_
     exact_mod_cast (Nat.pow_le_pow_left big 2).trans
-      ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 2 ≤ 200847)).trans a.rank)
+      ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 2 ≤ 801497)).trans a.rank)
   have pr : (6000:ℝ) ≤ (power t 920)^2 :=
-    (by norm_num : (6000:ℝ) ≤ 600001).trans
+    (by norm_num : (6000:ℝ) ≤ 2400001).trans
       ((power_big big 920 (by decide)).trans (le_self_pow₀ (power_one big _) (by decide)))
   have spread := assembly_protected b c a.units pos (count.trans low) big a.rank (count.trans pr)
   have wn : ‖W‖ ≤ 2/3 := return_small b c a Zord stable kill spread rank.le
@@ -84,7 +84,7 @@ theorem long_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 671)
 
 theorem long_scale (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 671)
     (norm : 0 < ‖T‖) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ ‖T‖ * (blockTrack t i h*tower t 133450)) :
+    (cost : tower t 5*ε ≤ ‖T‖ * (blockTrack t i h*tower t 533450)) :
     ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^(splitSize t (finrank ℝ E)) ∧
       ‖firstOp Pᗮ.starProjection T‖ ≤ 2/3 * ‖T‖ + ‖(inserts b c J K).starProjection T‖ := by
   have f : InPlace b c s U (‖T‖⁻¹ • T) (‖T‖⁻¹ * ε) := by

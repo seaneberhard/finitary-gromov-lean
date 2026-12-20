@@ -17,7 +17,7 @@ namespace Sketch
 
 open TensorProduct
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {I D E F L : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -25,7 +25,7 @@ variable {I D E F L : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq
   (b : OrthonormalBasis D ℝ E) (c : OrthonormalBasis (I → D) ℝ F)
   {J K : E →L[ℝ] E} {v : (I → D) → E} {T : E ⊗[ℝ] F} {ε : ℝ}
 
-variable {t i h : ℕ} {big : 600001 ≤ t}
+variable {t i h : ℕ} {big : 2400001 ≤ t}
   [Finite L] [DecidableEq (Rot E)] {s : Finset L} {U : L → Rot E}
 
 open CutGram
@@ -47,7 +47,7 @@ theorem tier_step {N : ℕ} (a : Ready big i h s U J K) (prep : Prepared b a)
     exact fixed V hV
   rw [← p,pack_cov] at flat
   have tp : 0 < t := by omega
-  have dp := (by positivity : 0 < t^200847).trans_le a.rank
+  have dp := (by positivity : 0 < t^801497).trans_le a.rank
   have : Nonempty D := Fintype.card_pos_iff.mp
     (dp.trans_eq (Module.finrank_eq_card_basis b.toBasis))
   obtain ⟨Q,q,rQ,good,cQ,stable⟩ := prep
@@ -56,7 +56,7 @@ theorem tier_step {N : ℕ} (a : Ready big i h s U J K) (prep : Prepared b a)
   have d := Nat.pow_log_le_self t dp.ne'
   obtain ⟨u,near,en⟩ := tier_lists c a tier rg d ord rQ good cQ m.le flat f harm tag
   have large (V) (hV : V ∈ relatives s U) :
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 133450 :=
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 533450 :=
     (f V hV).trans ((le_mul_of_one_le_left tier.pos (tower_one t _)).trans tier.cap)
   have ord' : Fintype.card I ≤ momentOrder t (finrank ℝ E) :=
     ord.trans (Nat.pow_le_pow_right tp ok)

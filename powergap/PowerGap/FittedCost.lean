@@ -15,14 +15,14 @@ namespace Sketch
 
 open scoped ComplexConjugate Classical
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {j t m l u : ℕ} {d r x : ℝ}
 
-theorem fitted_cost (big : 600001 ≤ t) (low : 900 ≤ u)
-    (dp : 0 < d) (dim : d ≤ power t 300000) (cut : r^2 ≤ d*power t (u-600))
+theorem fitted_cost (big : 2400001 ≤ t) (low : 3600 ≤ u)
+    (dp : 0 < d) (dim : d ≤ power t 1200000) (cut : r^2 ≤ d*power t (u-600))
     (xp : 0 ≤ x) (ratio : x ≤ (power t u)⁻¹) :
     2*(2*x*(((42*10^9)*d+4000*r^2)/d^2) + 2*x^336) ≤
-      (power t 300520)⁻¹ * samplingScale (power t 300000) d := by
+      (power t 1200520)⁻¹ * samplingScale (power t 1200000) d := by
   have w : ((42*10^9)*d+4000*r^2)/d^2 * d ≤ (44*10^9) * power t (u-600) := by
     rw [div_mul_eq_mul_div,div_le_iff₀ (by positivity),sq,mul_assoc,← mul_assoc]
     nlinarith only [cut,dp,mul_le_mul_of_nonneg_left (power_one big (u-600)) dp.le]
@@ -39,17 +39,17 @@ theorem fitted_cost (big : 600001 ≤ t) (low : 900 ≤ u)
           (by norm_num)) s.le) (by positivity) (by positivity)
       _ ≤ 1 := by rw [← mul_assoc (8:ℝ),inv_mul_le_iff₀ p,mul_one]; exact y
   have b : 8*x^336*d*power t 520 ≤ 1 := by
-    have y : 8*power t 300000*power t 520 ≤ (power t u)^336 := by
+    have y : 8*power t 1200000*power t 520 ≤ (power t u)^336 := by
       rw [mul_assoc,power_mul,slot_power]
       exact power_gain big (by omega) (by norm_num)
     calc
       _ = x^336*(8*d*power t 520) := by ring
-      _ ≤ ((power t u)⁻¹)^336*(8*power t 300000*power t 520) :=
+      _ ≤ ((power t u)⁻¹)^336*(8*power t 1200000*power t 520) :=
         mul_le_mul (pow_le_pow_left₀ xp ratio 336)
           (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left dim
             (by norm_num)) s.le) (by positivity) (by positivity)
       _ ≤ 1 := by rw [inv_pow,inv_mul_le_iff₀ (by positivity),mul_one]; exact y
-  have e : (power t 300520)⁻¹ * samplingScale (power t 300000) d * d * power t 520 = 1 := by
+  have e : (power t 1200520)⁻¹ * samplingScale (power t 1200000) d * d * power t 520 = 1 := by
     rw [samplingScale,mul_assoc _ (_/_),div_mul_cancel₀ _ dp.ne',mul_assoc,power_mul,
       inv_mul_cancel₀ (power_pos big _).ne']
   apply le_of_mul_le_mul_right _ (show 0 < d*power t 520 by positivity)

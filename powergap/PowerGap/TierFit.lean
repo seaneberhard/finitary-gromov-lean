@@ -20,47 +20,47 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 variable {L : Submodule ℝ (E ⊗[ℝ] F)} {H Z : E ⊗[ℝ] F} {l : ℝ} {r : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   (b : OrthonormalBasis D ℝ E) (c : OrthonormalBasis (I → D) ℝ F)
-  {t i h : ℕ} {big : 600001 ≤ t} [Finite A] [DecidableEq (Rot E)]
+  {t i h : ℕ} {big : 2400001 ≤ t} [Finite A] [DecidableEq (Rot E)]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem tier_fit {B M : ℕ} (a : Ready big i h s U J K)
-    (prev : Reject b s U J K M (tower t 70000*ε)) (ord : Fintype.card I ≤ M)
-    (cap : tower t 70000*ε ≤ blockTrack t i h*tower t 133450) (p : 0 ≤ ε)
+    (prev : Reject b s U J K M (tower t 270000*ε)) (ord : Fintype.card I ≤ M)
+    (cap : tower t 270000*ε ≤ blockTrack t i h*tower t 533450) (p : 0 ≤ ε)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
     (spread : StableSpread L (power t B) (t^(splitSize t (finrank ℝ E))))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 133450) (tower t 133330)⁻¹ Q)
+      (blockTrack t i h*tower t 533450) (tower t 533330)⁻¹ Q)
     (norm : ‖T‖ ≤ 1)
     (fix : InPlace b c s U T ε) :
-    ∃ H ∈ L, ‖firstOp Qᗮ.starProjection (T-H)‖^2 ≤ (tower t 66700)⁻¹ := by
-  have u : (tower t 5)^(2*t^67000)*ε ≤ tower t 70000*ε := by
+    ∃ H ∈ L, ‖firstOp Qᗮ.starProjection (T-H)‖^2 ≤ (tower t 266700)⁻¹ := by
+  have u : (tower t 5)^(2*t^267000)*ε ≤ tower t 270000*ε := by
     apply mul_le_mul_of_nonneg_right _ p
-    refine le_trans ?_ (tower_mono big (by decide : 67006 ≤ 70000))
+    refine le_trans ?_ (tower_mono big (by decide : 267006 ≤ 270000))
     unfold tower
     rw [← pow_mul,mul_left_comm,← pow_add]
     exact pow_le_pow_right₀ (by norm_num) ((Nat.mul_le_mul_right _ (by omega : 2 ≤ t)).trans
-      (pow_succ' t (5+67000)).symm.le)
+      (pow_succ' t (5+267000)).symm.le)
   obtain ⟨H,r,w⟩ := tier_repeat b c a prev ord cap stable kill spread captures norm fix p _ u
   refine ⟨H,r,?_⟩
-  have j : (2/3:ℝ)^(2*t^67000) ≤ (tower t 67000)⁻¹ := by
+  have j : (2/3:ℝ)^(2*t^267000) ≤ (tower t 267000)⁻¹ := by
     unfold tower
     rw [pow_mul,← inv_pow]
     exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
-  have d := one_div_le_one_div_of_le (tower_pos t 67000)
-    (tower_mono big (by decide : 67000 ≤ 133330))
+  have d := one_div_le_one_div_of_le (tower_pos t 267000)
+    (tower_mono big (by decide : 267000 ≤ 533330))
   rw [one_div,one_div] at d
-  have m : 4*tower t 66700 ≤ tower t 67000 := by
-    have o : 4 ≤ tower t 66700 := (by norm_num : (4:ℝ) ≤ 80000).trans
+  have m : 4*tower t 266700 ≤ tower t 267000 := by
+    have o : 4 ≤ tower t 266700 := (by norm_num : (4:ℝ) ≤ 80000).trans
       (tower_big big _ (by decide))
     exact (mul_le_mul_of_nonneg_right o (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
-  have x : 4*(tower t 67000)⁻¹ ≤ (tower t 66700)⁻¹ := by
+  have x : 4*(tower t 267000)⁻¹ ≤ (tower t 266700)⁻¹ := by
     rw [← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
     exact m
-  have y : ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ (tower t 66700)⁻¹ := by
+  have y : ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ (tower t 266700)⁻¹ := by
     linarith only [j,w,d,x]
   exact (pow_le_pow_left₀ (norm_nonneg _) y 2).trans (sq_le
     (inv_nonneg.mpr (tower_pos _ _).le) (inv_le_one_of_one_le₀ (tower_one _ _)))

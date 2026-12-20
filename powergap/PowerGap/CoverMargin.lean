@@ -15,27 +15,27 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t q i j h k n N l : ℕ}
 
-theorem track_margin (big : 600001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2) :
-    blockTrack t i h ≤ (tower t 133415)⁻¹ := by
-  have b := tower_big big 133525 (by decide)
+theorem track_margin (big : 2400001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2) :
+    blockTrack t i h ≤ (tower t 533415)⁻¹ := by
+  have b := tower_big big 533525 (by decide)
   have a := (stepError_hold (le_trans (by norm_num) b) (block_δ big i).le
     (block_limit big i) st).2
   have g := ((stageCount_range big hi).2.trans_lt (by norm_num : (1:ℝ)/80000 < 1))
-  change 20*tower t 133525^6*blockTrack t i h ≤ _ at a
-  have m : tower t 133415 ≤ 20*tower t 133525^6 := by
-    refine (tower_mono big (by decide : 133415 ≤ 133525)).trans ?_
-    have k := le_self_pow₀ (tower_one t 133525) (by decide : (6:ℕ) ≠ 0)
+  change 20*tower t 533525^6*blockTrack t i h ≤ _ at a
+  have m : tower t 533415 ≤ 20*tower t 533525^6 := by
+    refine (tower_mono big (by decide : 533415 ≤ 533525)).trans ?_
+    have k := le_self_pow₀ (tower_one t 533525) (by decide : (6:ℕ) ≠ 0)
     exact k.trans (le_mul_of_one_le_left (pow_nonneg (tower_pos _ _).le _) (by norm_num))
   rw [← one_div,le_div_iff₀ (tower_pos _ _),mul_comm]
   exact (mul_le_mul_of_nonneg_right m (track_positive big _ _).le).trans (a.trans g.le)
 
-theorem length_margin (big : 600001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 133415)⁻¹) (step : j ≤ t^133140) :
-    orbitLength t q j * blockTrack t i h ≤ tower t 133300 * (2*(tower t 133415)⁻¹) := by
-  have a : (↑(orbitLength t q j):ℝ) ≤ tower t 133300*((q:ℝ)+1) := by
+theorem length_margin (big : 2400001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
+    (error : q*blockTrack t i h ≤ (tower t 533415)⁻¹) (step : j ≤ t^533140) :
+    orbitLength t q j * blockTrack t i h ≤ tower t 533300 * (2*(tower t 533415)⁻¹) := by
+  have a : (↑(orbitLength t q j):ℝ) ≤ tower t 533300*((q:ℝ)+1) := by
     unfold tower
     exact_mod_cast orbit_upper big q step
   refine (mul_le_mul_of_nonneg_right a (track_positive big _ _).le).trans ?_
@@ -51,12 +51,12 @@ theorem small_margin {x y : ℝ} (p : 80000 ≤ x) (b : x^3 ≤ y) :
   refine le_trans ?_ b
   nlinarith only [mul_le_mul_of_nonneg_right p (sq_nonneg x),mul_le_mul_of_nonneg_right p a.le,a]
 
-theorem width_margin (big : 600001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 133415)⁻¹) (step : j ≤ t^133140) :
+theorem width_margin (big : 2400001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
+    (error : q*blockTrack t i h ≤ (tower t 533415)⁻¹) (step : j ≤ t^533140) :
     adjustedWidth t i h (orbitLength t q j) ≤ resolution t j := by
-  have r : tower t 133415 ≤ ((↑(2^(t^200700):ℕ):ℝ)^100) := by
+  have r : tower t 533415 ≤ ((↑(2^(t^801350):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 133415 ≤ 200700)).trans
+    exact (tower_mono big (by decide : 533415 ≤ 801350)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
   unfold adjustedWidth
@@ -65,7 +65,7 @@ theorem width_margin (big : 600001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
     (by norm_num : (0:ℝ) ≤ 16)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
   exact (small_margin (tower_big big _ (by decide)) (tower_raise big (by decide)
     (by omega))).trans (((inv_le_inv₀ (tower_pos _ _) (tower_pos _ _)).mpr
-      (tower_mono big (by decide : 133150 ≤ 133300))).trans (resolution_floor big step))
+      (tower_mono big (by decide : 533150 ≤ 533300))).trans (resolution_floor big step))
 
 end Sketch
 end BGT.Gap.Power.Rotations

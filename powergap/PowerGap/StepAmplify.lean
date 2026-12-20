@@ -25,18 +25,18 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1500000
+variable {t : ℕ} {big : 2400001 ≤ t}
+set_option exponentiation.threshold 10000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (small : 1200 ≤ x) (large : x ≤ 59000) (eq : y = x-min 17500 ((x-11)/3))
-    (mix : Mixes law (invPower t (y+(y+75)/76+10)))
+    (small : 1200 ≤ x) (large : x ≤ 201000) (eq : y = x-min 70000 ((x-11)/3))
+    (mix : Mixes law (invPower t (y+(y+255)/256+10)))
     (sub : s ⊆ S) (sep : Separated R s (invPower t x))
-    (many : 2^(finrank ℝ E*t^200846) < s.card) (j : ℕ) :
+    (many : 2^(finrank ℝ E*t^801496) < s.card) (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^200660) < f.card := by
+      2^(finrank ℝ E*t^801310) < f.card := by
   let := Ready.nontrivial p
   let D := relatives S R
   have one : 1 ∈ D := Ready.has_one p
@@ -55,9 +55,9 @@ theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q
   have lm : 2*q+1 ≤ m := block_short big q
   obtain ⟨a,sa,fa,ca⟩ := amplify_on (invPower_pos big y) (invPower_pos big x)
     (scale_span big (by omega) (by omega)) one sym (by omega : 1 ≤ m) diff short
-    (fun _ lo hi => step_rise (d := min 17500 ((x-11)/3)) big (by omega) (by omega) rfl (by omega)
+    (fun _ lo hi => step_rise (d := min 70000 ((x-11)/3)) big (by omega) (by omega) rfl (by omega)
       lo hi p d frozen (by omega)) Subset.rfl apart
-    ((pack_cost big finrank_pos (by decide : 200840+5 ≤ 200845)).trans_lt bound)
+    ((pack_cost big finrank_pos (by decide : 801490+5 ≤ 801495)).trans_lt bound)
   let A := D^(m+m)
   have ha : 1 ∈ A := one_mem_pow one
   have ia : A⁻¹ = A := by unfold A; rw [← inv_pow,sym]
@@ -67,14 +67,14 @@ theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q
     simpa using mul_mem_mul (show z.2 ∈ A from pow_subset_pow_right one
       (by omega : 2*q ≤ m+m) (short _ hz)) ha
   have sep₂ : Separated id a (invPower t y) := fa
-  obtain ⟨f,sf,af,cf⟩ := stair_ramp (k := 200660) big
+  obtain ⟨f,sf,af,cf⟩ := stair_ramp (k := 801310) big
     (by omega) (by omega) le_rfl (by omega)
     finrank_pos ha ia (relatives_block sym sa) v mix Subset.rfl sep₂ ca
   refine ⟨f,sf.trans ?_,af,cf⟩
   unfold A
   rw [← pow_mul]
   exact pow_subset_pow_right one ((stair_length big q 35).trans
-    (orbit_poly big q j (72001+36*36001) (by decide)))
+    (orbit_poly big q j (288001+36*144001) (by decide)))
 
 end Sampling
 end Sketch

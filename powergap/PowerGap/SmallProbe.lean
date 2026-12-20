@@ -16,11 +16,11 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {a b r : ℝ} {x y z w g h : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t}
+variable {t k q : ℕ} {big : 2400001 ≤ t}
 
 variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
 
@@ -67,7 +67,7 @@ theorem Selected.small_subspace (h : Selected big k u B ν x M T)
   refine (div_le_div_of_nonneg_left (by unfold power; positivity) (power_pos big _) d).trans ?_
   rw [div_eq_mul_inv,mul_right_comm 4]
   exact power_inv_gain big
-    (by decide : 280668+12929 < 293598) (by norm_num : (4:ℝ)*4 ≤ 600001)
+    (by decide : 280668+12929 < 293598) (by norm_num : (4:ℝ)*4 ≤ 2400001)
 
 theorem Selected.probe_low (h : Selected big k u B ν x M T)
     (r : finrank ℝ Q ≤ 4*t^280668) (range : ∀ z, Y z ∈ Q) (n : ‖vec Y‖ ≤ 8) :
@@ -114,7 +114,7 @@ theorem Selected.probe_fitted (h : Selected big k u B ν x M T)
   refine (probe_add h.smooth.cont h.smooth.bound _ _).trans ?_
   change 2*(probeSq (projected Tᗮ v) (s • 1)+probeSq (projected Tᗮ v) X) ≤ _
   linarith only [a₀,a₁,a₂,a₃,sh,xh,invPower_gain big (by decide : 12922 < 12923)
-    (by norm_num : (16:ℝ) ≤ 600001)]
+    (by norm_num : (16:ℝ) ≤ 2400001)]
 
 omit [Nontrivial F] in
 theorem Selected.probe_tiny (h : Selected big k u B ν x M T) (w : ‖X‖ ≤ invPower t 300000) :

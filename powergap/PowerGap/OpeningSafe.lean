@@ -23,30 +23,30 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 def openingSpan (t q : ℕ) :=
-  2 * orbitLength t q (t^100650) * (openingPowers t * (2*arcLength t))
+  2 * orbitLength t q (t^400000) * (openingPowers t * (2*arcLength t))
 
 theorem Ready.gap_initial (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K)
-    (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) : 202829 ≤ e := by
+    (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) : 803479 ≤ e := by
   have := openIndex_range e
-  have h := Ready.gap_rank (l := openIndex e) (n := t^100650) (q := q) scale p (by omega) none
+  have h := Ready.gap_rank (l := openIndex e) (n := t^400000) (q := q) scale p (by omega) none
   omega
 
-theorem opening_wide (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^100650) :
+theorem opening_wide (big : 2400001 ≤ t) (q : ℕ) (step : j ≤ t^400000) :
     2*orbitLength t q j ≤ openingSpan t q := by
   refine (Nat.mul_le_mul_left 2 (length_mono t q step)).trans (Nat.le_mul_of_pos_right _ ?_)
   exact Nat.mul_pos (by unfold openingPowers; exact pow_pos (by omega) _)
     (Nat.mul_pos (by decide) (arcLength_pos t))
 
 theorem Ready.opening_safe (p : Ready big i h s₀ R J K)
-    (w : V ∈ (relatives s₀ R)^m) (le : m ≤ 2*orbitLength t q (t^100650)) :
+    (w : V ∈ (relatives s₀ R)^m) (le : m ≤ 2*orbitLength t q (t^400000)) :
     SafePair t ((relatives s₀ R)^openingSpan t q) J V := by
   refine ⟨word_central p.left w,?_⟩
   intro n high
@@ -62,7 +62,7 @@ theorem Ready.safe_relatives (p : Ready big i h s₀ R J K) (q : ℕ) :
     exact mem_image.mpr ⟨(X,Y),mem_product.mpr ⟨hx,hy⟩,rfl⟩
   exact Ready.opening_safe p a (by rw [Nat.one_le_iff_ne_zero]; unfold orbitLength; positivity)
 
-theorem Ready.safe_orbit (p : Ready big i h s₀ R J K) (step : j ≤ t^100650)
+theorem Ready.safe_orbit (p : Ready big i h s₀ R J K) (step : j ≤ t^400000)
     (u : U ∈ (relatives s₀ R)^orbitLength t q j)
     (v : V ∈ (relatives s₀ R)^orbitLength t q j) :
     SafePair t ((relatives s₀ R)^openingSpan t q) J (U⁻¹*V) := by

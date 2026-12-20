@@ -13,14 +13,14 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t d : ℕ}
 
-def turns (t d : ℕ) := min 100 ((Nat.log t d-200770)/1014+2)
+def turns (t d : ℕ) := min 400 ((Nat.log t d-801420)/1014+2)
 def turnRank (t d : ℕ) := 507*turns t d - 8
 def turnError (t d : ℕ) := 507*turns t d + 1
 
-theorem turns_bound (t d : ℕ) : 2 ≤ turns t d ∧ turns t d ≤ 100 := by
+theorem turns_bound (t d : ℕ) : 2 ≤ turns t d ∧ turns t d ≤ 400 := by
   unfold turns
   omega
 
@@ -29,17 +29,17 @@ theorem turns_target (t d : ℕ) : turnRank t d+8 ≤ 507*turns t d := by
   unfold turnRank
   omega
 
-theorem turns_fee (big : 600001 ≤ t) (rank : t^200847 ≤ d) :
+theorem turns_fee (big : 2400001 ≤ t) (rank : t^801497 ≤ d) :
     8*power t ((splitSize t d) + turnError t d) ≤ (d:ℝ) := by
   have n := Nat.le_log_of_pow_le (by omega : 1 < t) rank
   have u : (splitSize t d) + turnError t d < Nat.log t d := by
     unfold turnError turns splitSize Rotations.splitAt
     split <;> omega
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 200847).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 801497).trans_le rank
   exact (power_gain big u (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
 
-theorem turns_fit (big : 600001 ≤ t) (dim : d ≤ t^300000) :
-    d ≤ t^(200770+(turnRank t d+turnRank t d)) := by
+theorem turns_fit (big : 2400001 ≤ t) (dim : d ≤ t^1200000) :
+    d ≤ t^(801420+(turnRank t d+turnRank t d)) := by
   have v : 1 < t := by omega
   have n := (Nat.log_mono_right dim).trans_eq (Nat.log_pow v _)
   refine (Nat.lt_pow_succ_log_self v d).le.trans (Nat.pow_le_pow_right (by omega) ?_)

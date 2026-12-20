@@ -26,8 +26,8 @@ variable [FiniteDimensional ℝ E] {X Y M N T A J K H S Z : E →L[ℝ] E}
 open scoped commutatorElement
 variable {V W : Rot E} {ε : ℝ}
 
-set_option exponentiation.threshold 1200000
-variable {t i h q n : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)] {D : Finset (Rot E)}
+set_option exponentiation.threshold 4800000
+variable {t i h q n : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)] {D : Finset (Rot E)}
 
 def CanSquare (D : Finset (Rot E)) (J : E →L[ℝ] E) (q L : ℕ) (ε : ℝ) : Prop :=
   ∀ (n : ℕ) ⦃V⦄, V ∈ D^n → ∃ W ∈ D^(2*n+4*q), SquaresBias L ε J V W
@@ -44,7 +44,7 @@ theorem word_commutator (sym : D⁻¹ = D) (v : V ∈ D^n) (u : U ∈ D^(2*q)) :
   exact mul_mem_mul (mul_mem_mul (mul_mem_mul v u) (word_inv sym v)) (word_inv sym u)
 
 omit [FiniteDimensional ℝ E] in
-theorem sample_error (big : 600001 ≤ t) : 2*(power t 1)⁻¹ ≤ 1/1000 := by
+theorem sample_error (big : 2400001 ≤ t) : 2*(power t 1)⁻¹ ≤ 1/1000 := by
   rw [← div_eq_mul_inv,div_le_div_iff₀ (power_pos big _) (by norm_num : (0:ℝ) < 1000)]
   linarith only [power_big big 1 (by decide)]
 
@@ -52,7 +52,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Ready.has_one (p : Ready big i h a R J K) : 1 ∈ relatives a R := by
-  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^401696)).trans_le
+  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^1602996)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   exact mem_image.mpr ⟨(y,y),mem_product.mpr ⟨hy,hy⟩,inv_mul_cancel _⟩
 
@@ -60,7 +60,7 @@ theorem Ready.nontrivial (p : Ready big i h a R J K) : Nontrivial E :=
   finrank_pos_iff.mp ((pow_pos (by omega : 0 < t) _).trans_le p.rank)
 
 theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 68010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    {τ : ℕ} (cut : τ ≤ 268010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
     (v : V ∈ (relatives a R)^n) :
     ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) J V ⁅V,U⁆ := by
   let := Ready.nontrivial p
@@ -76,7 +76,7 @@ theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h 
   exact ⟨U,hu,h,tail.second,f.commutator p.units c⟩
 
 theorem Design.can_square (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 68010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
+    {τ : ℕ} (cut : τ ≤ 268010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
     CanSquare (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) := by
   intro n V v
   obtain ⟨U,hu,u⟩ := d.commutator p cut ok v

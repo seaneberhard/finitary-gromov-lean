@@ -20,17 +20,17 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
 
-variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
+variable {t i h q j k n : ℕ} {big : 2400001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c)
-    (price : c.card ≤ 2^(2*(finrank ℝ E*t^198850))*b.card) {e : ℕ}
+    (price : c.card ≤ 2^(2*(finrank ℝ E*t^799500))*b.card) {e : ℕ}
     (hi : ∀ V ∈ b, invPower t e ≤ tau (op V)) (small : e+e+201 ≤ 1100) : False := by
   let := Ready.nontrivial p
   have y := mean_initial (o.nonempty (Ready.has_one p)) (invPower_pos big _).le hi
@@ -40,7 +40,7 @@ theorem exclude_orbit (p : Ready big i h S R J K) (d : Design law Q q t i h S R 
     exact invPower_gain big (by decide) (by norm_num)
   have g : 4*fixedFine t ≤ invPower t 100 :=
     ((mul_le_mul_of_nonneg_right
-      ((by norm_num : (4:ℝ) ≤ 600001).trans (power_big big 300000 (by decide)))
+      ((by norm_num : (4:ℝ) ≤ 2400001).trans (power_big big 1200000 (by decide)))
       (dyadic_pos _ _).le).trans (resolution_cost big (t^32))).trans (invPower_mono big (by decide))
 
   have a : 40000*invPower t 2000 ≤ invPower t (e+e)*invPower t 201 := by

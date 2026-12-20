@@ -15,34 +15,34 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {t d : ℕ}
 
 def halfDegree (t d : ℕ) := powerLength t d / 4 + 20
 
-theorem twice_price (big : 600001 ≤ t) (rank : t^200847 ≤ d) :
+theorem twice_price (big : 2400001 ≤ t) (rank : t^801497 ≤ d) :
     4000*(power t (halfDegree t d))^2*power t (splitSize t d) ≤ (d:ℝ) := by
   rw [mul_assoc,sq,power_mul,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 200847).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 801497).trans_le rank
   refine (power_gain big ?_ (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
   unfold halfDegree powerLength
   obtain ⟨s₁,s₂⟩ := rank_lines h
   have lo := splitSize_lo t d
   omega
 
-theorem twice_room (big : 600001 ≤ t) (rank : t^200847 ≤ d) :
+theorem twice_room (big : 2400001 ≤ t) (rank : t^801497 ≤ d) :
     (power t (spreadDegree t d))^2 ≤ √(d:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [spread_degree_sq,sq,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 200847).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 801497).trans_le rank
   refine (power_mono big ?_).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
   unfold powerLength
   omega
 
-theorem twice_budget (big : 600001 ≤ t) (dim : d ≤ t^300000) :
+theorem twice_budget (big : 2400001 ≤ t) (dim : d ≤ t^1200000) :
     4*(1+8*(d:ℝ)^4)^2 ≤ tower t 5 := by
   let B := tower t 4
   have p : 1 ≤ B := tower_one _ _

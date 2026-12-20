@@ -80,9 +80,9 @@ theorem score_cluster (s : Finset I) (ne : s.Nonempty) (A : I → Z) (ρ : ℝ)
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-theorem joint_cluster (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300000)
-    (size : finrank ℝ E ≤ d*t^300000) (rank : finrank ℝ F ≤ 2^(2*d))
-    (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 300001)
+theorem joint_cluster (big : 2400001 ≤ t) (dp : 0 < d) (dim : d ≤ t^1200000)
+    (size : finrank ℝ E ≤ d*t^1200000) (rank : finrank ℝ F ≤ 2^(2*d))
+    (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 1200001)
     (p : ∀ i ∈ s, ‖f i‖ = 1) (q : ∀ i ∈ s, ‖g i‖ = 1)
     (ne : s.Nonempty) (A : I → Z) (ρ : ℝ) :
     ∃ r ⊆ s, ∃ l ∈ s, cost s A ρ ≤ 2^(d*t^(j+4))*cost r A ρ ∧
@@ -98,7 +98,7 @@ theorem joint_cluster (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300000)
     rw [h l hl]
     exact pow_le_one₀ (invPower_pos big _).le ((invPower_tiny big (by omega)).trans (by norm_num))
   intro b sub e
-  refine le_trans ?_ (wedge_cost big dp dim size rank (by omega : j ≤ 300000))
+  refine le_trans ?_ (wedge_cost big dp dim size rank (by omega : j ≤ 1200000))
   apply gram_count b H _ c (fun l hl => h l (sub hl))
     (fun l hl u hu neq => (e l hl u hu neq).le) _ (wedge_small big dp size rank hi hj room)
     (pow_nonneg (invPower_pos big _).le _)
@@ -113,7 +113,7 @@ theorem score_first {x y : ℝ} (kp : 0 < k)
   rw [← sq_abs x,← pow_mul] at v
   exact le_of_not_gt fun e => v.not_gt (pow_lt_pow_left₀ e (abs_nonneg _) (by positivity))
 
-theorem score_second {x y : ℝ} (big : 600001 ≤ t) (dp : 0 < d)
+theorem score_second {x y : ℝ} (big : 2400001 ≤ t) (dp : 0 < d)
     (enough : 2*(i+16) ≤ 256*z) (q : |x| ≤ 1)
     (h : invPower t (i+16)^(2*(d*t^j)) ≤ (x^2)^(d*t^j)*(y^2)^(256*t^j)) :
     invPower t (z+1)^d < y^2 := by
@@ -121,7 +121,7 @@ theorem score_second {x y : ℝ} (big : 600001 ≤ t) (dp : 0 < d)
     (mul_le_of_le_one_left (pow_nonneg (sq_nonneg _) _)
       (pow_le_one₀ (sq_nonneg _) (by rw [← sq_abs]; exact pow_le_one₀ (abs_nonneg _) q))))
   have c : invPower t (z+1) < invPower t z := by
-    linarith only [invPower_gain big (by omega : z < z+1) (by norm_num : (2:ℝ) ≤ 600001),
+    linarith only [invPower_gain big (by omega : z < z+1) (by norm_num : (2:ℝ) ≤ 2400001),
       invPower_pos big (z+1)]
   refine lt_of_lt_of_le (pow_lt_pow_left₀ c (invPower_pos big _).le dp.ne') ?_
   have tp : 0 < t := by omega

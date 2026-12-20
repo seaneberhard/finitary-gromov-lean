@@ -18,7 +18,7 @@ namespace Disc
 open scoped ComplexConjugate
 variable {N K n m i j h d b : ℕ} {z w : ℂ} {s ρ ε η : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t L : ℕ}
 
 theorem return_limit (p : 0 < L) (e : 0 ≤ ε) (l : (L:ℝ)*ε ≤ 1)
@@ -34,9 +34,9 @@ theorem return_limit (p : 0 < L) (e : 0 ≤ ε) (l : (L:ℝ)*ε ≤ 1)
   have j : 0 ≤ (N:ℝ)*(L:ℝ)^2 := by positivity
   linarith only [v,k,j]
 
-theorem return_room (big : 600001 ≤ t) (r : n + 16 ≤ 2*m) :
+theorem return_room (big : 2400001 ≤ t) (r : n + 16 ≤ 2*m) :
     10^30*((↑(t^2:ℕ):ℝ)+1)^4*(↑(t^n:ℕ):ℝ) ≤ (↑(t^m:ℕ):ℝ)^2 := by
-  have p : 600001 ≤ (t:ℝ) := by exact_mod_cast big
+  have p : 2400001 ≤ (t:ℝ) := by exact_mod_cast big
   have f : 16*10^30 ≤ (t:ℝ)^8 :=
     le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) p 8)
   have h : (t:ℝ)^2 + 1 ≤ 2*t^2 := by linarith only [one_le_pow₀ (by linarith : (1:ℝ) ≤ t) (n := 2)]

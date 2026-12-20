@@ -22,20 +22,20 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
-  {law : Law E} {i h q : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
+  {law : Law E} {i h q : ℕ} {big : 2400001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
 variable {b₀ r₀ z w : ℕ}
 
-def gapCharge (i : ℕ) := 200350-(i+i+i)
+def gapCharge (i : ℕ) := 800610-(i+i+i)
 
 theorem Ready.gap_rank (scale : BlockScale t (finrank ℝ E) e)
-    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 33340)
+    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 133273)
     (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J) :
-    200830+(l+l) ≤ e+1 := by
+    801480+(l+l) ≤ e+1 := by
   let := Ready.nontrivial p
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩

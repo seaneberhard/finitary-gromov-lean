@@ -21,7 +21,7 @@ namespace Spectrum
 
 variable {t B v M r : ℕ} {x : ℝ}
 
-theorem score_lower (big : 600001 ≤ t) (ht : t^(2*B+3) ≤ M)
+theorem score_lower (big : 2400001 ≤ t) (ht : t^(2*B+3) ≤ M)
     (start : ((t:ℝ)^B)⁻¹ ≤ x) :
     (t:ℝ)^3 ≤ (M:ℝ)*x^2 := by
   have p : 0 < (t:ℝ) := by exact_mod_cast (by omega : 0 < t)
@@ -32,7 +32,7 @@ theorem score_lower (big : 600001 ≤ t) (ht : t^(2*B+3) ≤ M)
   field_simp
   exact le_rfl
 
-theorem score_room (big : 600001 ≤ t) (vp : 0 < v)
+theorem score_room (big : 2400001 ≤ t) (vp : 0 < v)
     (pos : 0 ≤ x) (hi : x ≤ ((t:ℝ)^(v-1))⁻¹)
     (h : (t:ℝ)^3 ≤ r*x^2) : 2*t^(2*v) < r := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
@@ -44,9 +44,9 @@ theorem score_room (big : 600001 ≤ t) (vp : 0 < v)
   have l := (mul_lt_mul_of_pos_right tp (by positivity : (0:ℝ) < (t:ℝ)^(2*v))).trans_le h'
   exact_mod_cast l
 
-theorem weighted_cost (big : 600001 ≤ t) (vp : 0 < v)
+theorem weighted_cost (big : 2400001 ≤ t) (vp : 0 < v)
     (pos : 0 ≤ x) (hi : x ≤ ((t:ℝ)^(v-1))⁻¹) :
-    ((t^(2*v):ℕ):ℝ)*((t:ℝ)^288*x^2) ≤ (t:ℝ)^290 := by
+    ((t^(2*v):ℕ):ℝ)*((t:ℝ)^290*x^2) ≤ (t:ℝ)^292 := by
   have tp : (1:ℝ) ≤ t := by exact_mod_cast (by omega : 1 ≤ t)
   rw [Nat.cast_pow]
   refine le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left

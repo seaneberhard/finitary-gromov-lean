@@ -29,13 +29,13 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E] {c : ℝ}
 
-theorem shielded_loop_square (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
+theorem shielded_loop_square (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 1 ≤ c) (fit : c^2 ≤ dR E) :
@@ -49,7 +49,7 @@ theorem shielded_loop_square (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300
   have g := (le_self_pow₀ cp (by decide : 2 ≠ 0)).trans fit
   exact u.trans (collected_budget dR_pos le_rfl q (collected_stride big dim q g) k)
 
-theorem shielded_expectation {c : ℝ} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
+theorem shielded_expectation {c : ℝ} (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 1 ≤ c) (fit : c^2 ≤ dR E) :
@@ -77,7 +77,7 @@ theorem shielded_expectation {c : ℝ} (big : 600001 ≤ t) (dim : finrank ℝ E
     sum_le_sum fun k hk => aux m i k hk).trans_eq ?_
   simp only [sum_const,card_range,nsmul_eq_mul,card_univ,Fintype.card_fin,Nat.cast_ofNat]
 
-theorem shielded_scaled {i h l u : ℕ} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
+theorem shielded_scaled {i h l u : ℕ} (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ momentOrder t (finrank ℝ E))
     (hi : power t i ≤ dR E) (fit : (power t u)^2 ≤ dR E)

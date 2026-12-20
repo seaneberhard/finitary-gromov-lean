@@ -23,9 +23,9 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {δ ε : ℝ} {L l k t e j m n i a z : ℕ}
   {I : Type} {S : Finset I} {R : I → Rot E} {D : Finset (Rot E)}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
-theorem gap_initial_width (big : 600001 ≤ t) : (tower t 4)⁻¹ ≤ (weak big).ρ 0 := by
+theorem gap_initial_width (big : 2400001 ≤ t) : (tower t 4)⁻¹ ≤ (weak big).ρ 0 := by
   change (tower t 4)⁻¹ ≤ widthAt (t^300000) 3 0
   refine (inv_anti₀ (by norm_num : (0:ℝ) < 80000) (tower_big big _ (by decide))).trans ?_
   norm_num [widthAt]
@@ -33,22 +33,22 @@ theorem gap_initial_width (big : 600001 ≤ t) : (tower t 4)⁻¹ ≤ (weak big)
 variable [Nontrivial E] [Finite I]
 
 theorem SafeFamily.gap_rank [DecidableEq (Rot E)] (p : SafeFamily t D J S R)
-    (guard : Common t D J S R) (big : 600001 ≤ t)
+    (guard : Common t D J S R) (big : 2400001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
-    (b : GapAt t e i D J) (fit : i+2 ≤ 33340)
-    (many : 2^(finrank ℝ E*t^200837) < price S R ((weak big).ρ 0)) :
-    200830+(i+i) ≤ e+1 := by
+    (b : GapAt t e i D J) (fit : i+2 ≤ 133273)
+    (many : 2^(finrank ℝ E*t^801487) < price S R ((weak big).ρ 0)) :
+    801480+(i+i) ≤ e+1 := by
   by_contra! h
   apply many.not_ge
   have lo := scale.lo
-  refine Common.thin guard (j := 200832) big scale s b
+  refine Common.thin guard (j := 801482) big scale s b
     ((inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 4 ≤ 39))).trans
       (gap_initial_width big)) (by unfold Rotations.splitAt; split <;> omega) ?_
   intro T sub thin
-  have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^(min (e+1) 300000) := by
+  have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^(min (e+1) 1200000) := by
     rw [finrank_tensorProduct]
     apply Nat.mul_le_mul_left
-    rcases min_choice (e+1) 300000 with h|h
+    rcases min_choice (e+1) 1200000 with h|h
     · rw [h]; exact scale.upto
     rw [h]; exact scale.max
   have g : SafeFamily t D J T R := fun _ x _ y => p _ (sub x) _ (sub y)

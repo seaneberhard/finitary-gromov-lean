@@ -15,20 +15,20 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {t e d : ℕ}
 
 /-- An integer exponent locating the dimension to within a factor of t. -/
 structure BlockScale (t d e : ℕ) : Prop where
-  lo : 200846 ≤ e
-  hi : e ≤ 300000
+  lo : 801496 ≤ e
+  hi : e ≤ 1200000
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   log_eq : Nat.log t d = e
 
-theorem locate_block (big : 600001 ≤ t)
-    (small : t^200846 ≤ d) (large : d ≤ t^300000) :
+theorem locate_block (big : 2400001 ≤ t)
+    (small : t^801496 ≤ d) (large : d ≤ t^1200000) :
     ∃ e, BlockScale t d e := by
   have h : 1 < t := by omega
   have p : 0 < d := lt_of_lt_of_le (pow_pos (by omega : 0 < t) _) small
@@ -45,11 +45,11 @@ theorem BlockScale.remaining (s : BlockScale t d e) : splitSize t d + 2046 ≤ e
   unfold Rotations.splitAt
   split <;> omega
 
-theorem scale_sum (a : 200846 ≤ e) (b : e ≤ 300000) :
-    (300041-e)+(2*e+2-70200)+1 = e+229844 := by omega
+theorem scale_sum (a : 801496 ≤ e) (b : e ≤ 1200000) :
+    (1200041-e)+(2*e+2-70200)+1 = e+1129844 := by omega
 
-theorem scale_power (big : 600001 ≤ t) (a : 200846 ≤ e) (b : e ≤ 300000) :
-    t^(300041-e)*(8*t^(2*e+2-70200)) ≤ t^(e+229844) := by
+theorem scale_power (big : 2400001 ≤ t) (a : 801496 ≤ e) (b : e ≤ 1200000) :
+    t^(1200041-e)*(8*t^(2*e+2-70200)) ≤ t^(e+1129844) := by
   rw [Nat.mul_left_comm,← pow_add,← scale_sum a b,pow_succ']
   exact Nat.mul_le_mul_right _ (by omega)
 

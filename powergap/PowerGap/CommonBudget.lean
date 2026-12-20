@@ -25,7 +25,7 @@ open Submodule
 variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
  {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t e d j i f : ℕ}
 
 variable [Nontrivial E] [DecidableEq (Rot E)]
@@ -34,7 +34,7 @@ abbrev Common (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
     (S : Finset I) (R : I → Rot E) := CoreGuard D J (coreH t) (coreM t) S R
 
 omit [Nontrivial E] [DecidableEq (Rot E)] in
-theorem common_budget (big : 600001 ≤ t) (g : ArcScale t e (finrank ℝ E)) :
+theorem common_budget (big : 2400001 ≤ t) (g : ArcScale t e (finrank ℝ E)) :
     CoreBudget E (arcThreshold t e) (tower t 50)⁻¹ (tower t 40)⁻¹
       (coreH t) (coreM t) (t^((Rotations.splitAt e)+25)) := by
   have v := pow_pos (by omega : 0 < t) ((Rotations.splitAt e)+25)
@@ -49,7 +49,7 @@ theorem common_budget (big : 600001 ≤ t) (g : ArcScale t e (finrank ℝ E)) :
     (core_walk big g.max).trans (by exact_mod_cast v),inv_nonneg.mpr (tower_pos _ _).le,
     core_many big g.max⟩
 
-theorem Common.thin [Finite I] (p : Common t D J S R) (big : 600001 ≤ t)
+theorem Common.thin [Finite I] (p : Common t D J S R) (big : 2400001 ≤ t)
     (g : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : Early D J (arcThreshold t e) θ) (le : (tower t 39)⁻¹ ≤ δ)
     (room : (2*(Rotations.splitAt e)+200) ≤ e+(j+4))

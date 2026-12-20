@@ -21,21 +21,21 @@ variable {I E α : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 open scoped Classical
 variable {n k : ℕ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t d i j : ℕ}
 
-theorem code_choose_cost (big : 600001 ≤ t) (hi : i ≤ 600000)
-    (hj : j ≤ 600000) (size : d ≤ t^600000) :
+theorem code_choose_cost (big : 2400001 ≤ t) (hi : i ≤ 2400000)
+    (hj : j ≤ 2400000) (size : d ≤ t^2400000) :
     4*t^i*(d+t^j-1).choose (t^j) ≤ 2^(t^(j+3)) := by
   have tp : 0 < t := by omega
-  have n : d+t^j-1 ≤ 4*t^600000 := by
+  have n : d+t^j-1 ≤ 4*t^2400000 := by
     have := Nat.pow_le_pow_right tp hj
     omega
-  have lim : 4*t^600000 ≤ 2^(t^2) := by
+  have lim : 4*t^2400000 ≤ 2^(t^2) := by
     calc
-      _ ≤ t*t^600000 := Nat.mul_le_mul_right _ (by omega)
-      _ = t^600001 := (pow_succ' _ _).symm
-      _ ≤ (2^t)^600001 := Nat.pow_le_pow_left Nat.lt_two_pow_self.le _
+      _ ≤ t*t^2400000 := Nat.mul_le_mul_right _ (by omega)
+      _ = t^2400001 := (pow_succ' _ _).symm
+      _ ≤ (2^t)^2400001 := Nat.pow_le_pow_left Nat.lt_two_pow_self.le _
       _ ≤ 2^(t^2) := by
         rw [← pow_mul,sq]
         exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left t big)
@@ -52,9 +52,9 @@ theorem code_choose_cost (big : 600001 ≤ t) (hi : i ≤ 600000)
       have := Nat.mul_le_mul_left (t^j) (by omega : 2 ≤ t)
       omega
 
-theorem SmallAngles.power_price [FiniteDimensional ℝ E] (big : 600001 ≤ t)
-    (size : finrank ℝ E ≤ t^600000) (h : SmallAngles s f (invPower t i))
-    (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 600001) :
+theorem SmallAngles.power_price [FiniteDimensional ℝ E] (big : 2400001 ≤ t)
+    (size : finrank ℝ E ≤ t^2400000) (h : SmallAngles s f (invPower t i))
+    (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 2400001) :
     s.card ≤ 2^(t^(j+3)) := by
   have tp : 0 < t := by omega
   let d := finrank ℝ E
@@ -62,12 +62,12 @@ theorem SmallAngles.power_price [FiniteDimensional ℝ E] (big : 600001 ≤ t)
   have cheap : 8*((d+t^j-1:ℕ):ℝ)*invPower t i^2 ≤ power t j := by
     rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),
       power_mul,room]
-    have a : 8*(d+t^j-1) ≤ t^600001 := by
-      refine le_trans (b := 16*t^600000) ?_ ?_
-      · have := Nat.pow_le_pow_right tp (show j ≤ 600000 by omega)
+    have a : 8*(d+t^j-1) ≤ t^2400001 := by
+      refine le_trans (b := 16*t^2400000) ?_ ?_
+      · have := Nat.pow_le_pow_right tp (show j ≤ 2400000 by omega)
         unfold d
         omega
-      · rw [pow_succ' t 600000]
+      · rw [pow_succ' t 2400000]
         exact Nat.mul_le_mul_right _ (by omega)
     unfold power
     exact_mod_cast a

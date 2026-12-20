@@ -15,10 +15,10 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t d e n j i k m l r M L H a z : ℕ}
 
-theorem arcThreshold_few_at (small : ((Rotations.splitAt e)+20) ≤ a) (big : 600001 ≤ t) (_lo : 200846 ≤ e)
+theorem arcThreshold_few_at (small : ((Rotations.splitAt e)+20) ≤ a) (big : 2400001 ≤ t) (_lo : 801496 ≤ e)
     (dim : d ≤ t^(e+1)) :
     3000*((d:ℝ)*arcThreshold t e ^2) ≤ ((t^a:ℕ):ℝ) := by
   have h : (d:ℝ) ≤ power t (e+1) := by unfold power; exact_mod_cast dim
@@ -28,18 +28,18 @@ theorem arcThreshold_few_at (small : ((Rotations.splitAt e)+20) ≤ a) (big : 60
   exact (mul_le_mul_of_nonneg_left h (by norm_num)).trans
     (power_gain big (by omega) (by norm_num))
 
-theorem resonance_exponent_at (big : 600001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 132850+a) :
-    t^3*(d*t^j) ≤ t^132850*(d/1024*t^a) := by
+theorem resonance_exponent_at (big : 2400001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 532850+a) :
+    t^3*(d*t^j) ≤ t^532850*(d/1024*t^a) := by
   have b : d ≤ d/1024*t :=
     (show d ≤ d/1024*2048 by omega).trans (Nat.mul_le_mul_left _ (by omega))
-  rw [mul_left_comm,← pow_add,mul_left_comm (t^132850),← pow_add]
+  rw [mul_left_comm,← pow_add,mul_left_comm (t^532850),← pow_add]
   refine (Nat.mul_le_mul_right _ b).trans ?_
   rw [mul_assoc,← pow_succ']
   exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by omega))
 
-theorem resonance_decay_at (big : 600001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 132850+a)
-    (ip : i ≤ 300000) :
-    (tower t 132850)⁻¹^(d/1024*t^a) ≤ invPower t i^(d*t^j) := by
+theorem resonance_decay_at (big : 2400001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 532850+a)
+    (ip : i ≤ 1200000) :
+    (tower t 532850)⁻¹^(d/1024*t^a) ≤ invPower t i^(d*t^j) := by
   rw [invPower,inv_pow,inv_pow]
   apply (inv_le_inv₀ (pow_pos (tower_pos _ _) _) (pow_pos (power_pos big _) _)).mpr
   refine (pow_le_pow_left₀ (power_pos big _).le

@@ -13,7 +13,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 theorem small_cost {j d f r w m k m₀ : ℝ} (dp : 0 < d) (fp : 0 ≤ f) (wp : 0 < w)
     (jp : 0 ≤ j) (mp : 0 < m) (kp : 0 < k) (flat : d*f ≤ 10)
@@ -44,34 +44,34 @@ theorem small_cost {j d f r w m k m₀ : ℝ} (dp : 0 < d) (fp : 0 ≤ f) (wp : 
   unfold x at hi lo u v
   linarith only [hi,lo,u,v]
 
-theorem small_debit {t d j : ℕ} {f : ℝ} (big : 600001 ≤ t)
-    (dim : d ≤ t^300000) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^200650*d)
+theorem small_debit {t d j : ℕ} {f : ℝ} (big : 2400001 ≤ t)
+    (dim : d ≤ t^1200000) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^801300*d)
     (ord : j ≤ t^65) (dp : 0 < (d:ℝ)) (fp : 0 ≤ f) (flat : (d:ℝ)*f ≤ 10) :
-    2*((2/power t 200715)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t 108000)⁻¹))+
-      (2/power t 200715)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 200715))^3)
-      ≤ (power t 300517)⁻¹ * samplingScale (power t 300000) d := by
+    2*((2/power t 801365)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t 432000)⁻¹))+
+      (2/power t 801365)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 801365))^3)
+      ≤ (power t 1200517)⁻¹ * samplingScale (power t 1200000) d := by
   have test := sample_fit big ord
-  have wp := power_pos big 200650
+  have wp := power_pos big 801300
   have kp := power_pos big 520
-  have a : (j:ℝ)*(2/power t 200715) ≤ 1/2 := by
+  have a : (j:ℝ)*(2/power t 801365) ≤ 1/2 := by
     refine test.trans ?_
     rw [div_le_div_iff₀ wp (by norm_num)]
-    linarith only [power_big big 200650 (by decide)]
-  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 200650*d := by
+    linarith only [power_big big 801300 (by decide)]
+  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 801300*d := by
     rw [sq,power_mul,mul_comm,power_mul]
     unfold power
     exact_mod_cast sz
-  have low (k : ℕ) (h : 300520 ≤ 200650+k) : power t 520*(d:ℝ) ≤ power t 200650*power t k := by
+  have low (k : ℕ) (h : 1200520 ≤ 801300+k) : power t 520*(d:ℝ) ≤ power t 801300*power t k := by
     rw [power_mul]
     refine (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr dim) kp.le).trans ?_
-    change power t 520*power t 300000 ≤ _
+    change power t 520*power t 1200000 ≤ _
     rw [power_mul]
     exact power_mono big h
   have g := small_cost dp fp wp (Nat.cast_nonneg j) (power_pos big _) kp
-    flat test a high (low _ (by decide : 300520 ≤ 200650+108000)) (low _ (by decide)) (power_pos big _)
+    flat test a high (low _ (by decide : 1200520 ≤ 801300+432000)) (low _ (by decide)) (power_pos big _)
   refine le_of_mul_le_mul_left (g.trans ?_) (mul_pos kp dp)
   unfold samplingScale
-  have bp := power_pos big 300517
+  have bp := power_pos big 1200517
   rw [mul_left_comm (power t 520*d),← mul_div_assoc,
     mul_right_comm _ (d:ℝ),mul_div_cancel_right₀ _ dp.ne',power_mul,← div_eq_inv_mul,
     le_div_iff₀ bp]

@@ -30,7 +30,7 @@ open TensorProduct
 open Submodule
 variable {P Q : Submodule ℝ E}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {n t : ℕ}
 
 variable {x y z : E} {r δ : ℝ}
@@ -42,7 +42,7 @@ variable {H : Submodule ℝ (E ⊗[ℝ] E)}
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
-variable {i h j : ℕ} {big : 600001 ≤ t}
+variable {i h j : ℕ} {big : 2400001 ≤ t}
 
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   (L : F →ₗᵢ[ℝ] E)
@@ -83,7 +83,8 @@ theorem many_means {D : Type} {s : Finset D} {f : D → Rot E → ℝ}
 
 variable [DecidableEq (Rot E)]
 
-theorem Design.many_parts (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
+omit [Finite I] in
+theorem PlaneTest.many_parts (big : 2400001 ≤ t) (d : PlaneTest law (relatives s₀ R) Q t q)
     (dim : t^293598 ≤ finrank ℝ F) (v : ∀ V ∈ a, invPower t 6425 ≤ tau (op V)) :
     ∃ U ∈ (relatives s₀ R)^(2*q), ∃ b ⊆ a, (a.card:ℝ)*(invPower t 6425/4) ≤ b.card ∧
       ∀ V ∈ b, invPower t 6425/2 ≤ partTrace L (turn V U⁻¹) := by
@@ -91,9 +92,9 @@ theorem Design.many_parts (p : Ready big i h s₀ R J K) (d : Design law Q q t i
   obtain ⟨x,u,b,sub,c,e⟩ := many_means (s := a) (f := fun V U => partTrace L (turn V U⁻¹))
     (law := law) (show 0 ≤ invPower t 6425/2 by positivity)
     (fun _ _ _ => (le_abs_self _).trans (partTrace_bound _ _))
-    (fun V hv => d.part L p dim (v V hv))
+    (fun V hv => d.part L big dim (v V hv))
   rw [show 3*invPower t 6425/4-invPower t 6425/2 = invPower t 6425/4 by ring] at c
-  exact ⟨x.2,atom_word p d u,b,sub,c,e⟩
+  exact ⟨x.2,d.short _ u,b,sub,c,e⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations

@@ -15,11 +15,11 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {t i h q n m : ℕ} {ε : ℝ}
 
-theorem tensor_power (big : 600001 ≤ t) {a b c : ℕ}
+theorem tensor_power (big : 2400001 ≤ t) {a b c : ℕ}
     (dim : q ≤ t^b) (le : a+b ≤ c) : (tower t a)^q ≤ tower t c := by
   refine (pow_le_pow_right₀ (tower_one _ _) dim).trans ?_
   unfold tower

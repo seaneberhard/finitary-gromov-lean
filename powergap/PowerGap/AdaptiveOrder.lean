@@ -17,14 +17,14 @@ namespace Sketch
 
 open scoped ComplexConjugate Classical
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t d : ℕ}
 
-theorem moment_order_le (big : 600001 ≤ t) (d : ℕ) :
-    momentOrder t d ≤ t^133220 :=
+theorem moment_order_le (big : 2400001 ≤ t) (d : ℕ) :
+    momentOrder t d ≤ t^533220 :=
   Nat.pow_le_pow_right (by omega) (by have := powerLength_hi t d; omega)
 
-theorem moment_order_base (big : 600001 ≤ t) (d : ℕ) :
+theorem moment_order_base (big : 2400001 ≤ t) (d : ℕ) :
     t^65 ≤ momentOrder t d :=
   Nat.pow_le_pow_right (by omega) (by have := powerLength_lo t d; omega)
 
@@ -35,8 +35,8 @@ theorem spread_degree_sq (t d : ℕ) :
   congr 1
   omega
 
-theorem wide_fee (big : 600001 ≤ t) {j : ℕ} (ord : j ≤ momentOrder t d) :
-    j*t^(listOrder t d) ≤ t^200790 := by
+theorem wide_fee (big : 2400001 ≤ t) {j : ℕ} (ord : j ≤ momentOrder t d) :
+    j*t^(listOrder t d) ≤ t^801440 := by
   refine (Nat.mul_le_mul_right _ ord).trans ?_
   unfold momentOrder listOrder
   rw [← pow_add]

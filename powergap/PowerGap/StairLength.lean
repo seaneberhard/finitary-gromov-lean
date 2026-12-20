@@ -21,31 +21,31 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
-variable {t : ℕ} {big : 600001 ≤ t}
-set_option exponentiation.threshold 1200000
+variable {t : ℕ} {big : 2400001 ≤ t}
+set_option exponentiation.threshold 4800000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-def stairLength (t q j : ℕ) := t^(72001+j*36001)*(q+1)
+def stairLength (t q j : ℕ) := t^(288001+j*144001)*(q+1)
 
-theorem stair_le (big : 600001 ≤ t) (q j : ℕ) :
+theorem stair_le (big : 2400001 ≤ t) (q j : ℕ) :
     1 ≤ stairLength t q j :=
   Nat.mul_pos (pow_pos (by omega : 0 < t) _) (by omega)
 
-theorem stair_length (big : 600001 ≤ t) (q j : ℕ) :
+theorem stair_length (big : 2400001 ≤ t) (q j : ℕ) :
     (coarseBlock t q+coarseBlock t q)*stairLength t 1 j ≤ stairLength t q (j+1) := by
   have a : (4*q+1+(4*q+1))*(1+1) ≤ t*(q+1) := by
     have f := Nat.mul_le_mul_right (q+1) (by omega : 16 ≤ t)
     omega
   unfold coarseBlock stairLength
-  rw [show 72001+(j+1)*36001=72001+j*36001+36000+1 by omega,
-    pow_succ t (72001+j*36001+36000),pow_add t (72001+j*36001) 36000]
+  rw [show 288001+(j+1)*144001=288001+j*144001+144000+1 by omega,
+    pow_succ t (288001+j*144001+144000),pow_add t (288001+j*144001) 144000]
   calc
-    _ = (t^(72001+j*36001)*t^36000)*((4*q+1+(4*q+1))*(1+1)) := by ring
-    _ ≤ _ := by rw [mul_assoc (t^(72001+j*36001)*t^36000) t]; exact Nat.mul_le_mul_left _ a
+    _ = (t^(288001+j*144001)*t^144000)*((4*q+1+(4*q+1))*(1+1)) := by ring
+    _ ≤ _ := by rw [mul_assoc (t^(288001+j*144001)*t^144000) t]; exact Nat.mul_le_mul_left _ a
 
 omit [DecidableEq (Rot E)] in
-theorem stair_terminal {u : ℕ} (big : 600001 ≤ t) (small : u ≤ 36000)
+theorem stair_terminal {u : ℕ} (big : 2400001 ≤ t) (small : u ≤ 144000)
     (low : invPower t u ≤ ρ) (high : ρ < invPower t 100)
     (mix : Mixes law (invPower t (u+u))) (q : ℕ) :
     Feasible law q (stairLength t q 0) ρ (invPower t 100) := by

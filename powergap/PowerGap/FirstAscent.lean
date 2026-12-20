@@ -20,15 +20,15 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
 
-variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
+variable {t i h q j k n : ℕ} {big : 2400001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem odds_threshold (big : 600001 ≤ t) {x : ℝ} {w ℓ s : ℕ}
+theorem odds_threshold (big : 2400001 ≤ t) {x : ℝ} {w ℓ s : ℕ}
     (fit : s ≤ w+(ℓ+2))
     (gain : ((1999/1000)^rounds t w*invPower t s)*(1-x) ≤ x) :
     invPower t (ℓ+3) ≤ x := by
@@ -41,7 +41,7 @@ theorem odds_threshold (big : 600001 ≤ t) {x : ℝ} {w ℓ s : ℕ}
   have a := mul_le_mul_of_nonneg_left (show 1/2 ≤ 1-x by linarith only [k])
     (invPower_pos big (ℓ+2)).le
   have b := (mul_le_mul_of_nonneg_right r (show 0 ≤ 1-x by linarith only [k])).trans gain
-  linarith only [a,b,z,invPower_gain big (by omega : ℓ+2 < ℓ+3) (by norm_num : (2:ℝ) ≤ 600001)]
+  linarith only [a,b,z,invPower_gain big (by omega : ℓ+2 < ℓ+3) (by norm_num : (2:ℝ) ≤ 2400001)]
 
 end Sketch
 end BGT.Gap.Power.Rotations

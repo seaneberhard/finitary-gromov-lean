@@ -29,11 +29,11 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
 variable {U : Rot E} {m L : ℕ}
 
-theorem discounted_cost (big : 600001 ≤ t)
+theorem discounted_cost (big : 2400001 ≤ t)
     {i s h l : ℕ} {d r : ℝ} (hi : power t i ≤ d) (lo : r ≤ (power t l)⁻¹)
     (room : h*4+s*2 < i+l) :
     ((power t s)^2*power t h) * (2*(2*(4*(power t h*(1024*power t h^2*
@@ -49,7 +49,7 @@ theorem discounted_cost (big : 600001 ≤ t)
   have sp := power_pos big s
   have a : (power t h)^4 = power t (h*4) := by simp only [power,Nat.cast_pow,pow_mul]
   have b : (power t s)^2 = power t (s*2) := by simp only [power,Nat.cast_pow,pow_mul]
-  have w := power_gain big room (by norm_num : (65536:ℝ) ≤ 600001)
+  have w := power_gain big room (by norm_num : (65536:ℝ) ≤ 2400001)
   rw [← power_mul,← a,← b,← power_mul] at w
   apply le_of_mul_le_mul_right _ p
   simp only [mul_assoc,inv_mul_cancel₀ p.ne',mul_one]
@@ -59,7 +59,7 @@ theorem discounted_cost (big : 600001 ≤ t)
 
 variable [Nontrivial E]
 
-theorem fast_expectation {c : ℝ} (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
+theorem fast_expectation {c : ℝ} (big : 2400001 ≤ t) (dim : finrank ℝ E ≤ t^1200000)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 1 ≤ c) (fit : c^2 ≤ dR E) :

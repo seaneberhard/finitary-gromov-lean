@@ -16,13 +16,13 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ProbabilityTheory MeasureTheory InnerProductSpace
-set_option exponentiation.threshold 2800000
+set_option exponentiation.threshold 4800000
 
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 variable {r a ε : ℝ} {g z x y : F}
 
-variable {t k q : ℕ} {big : 600001 ≤ t} {A : Type} {c : Finset A} {v : A → F}
+variable {t k q : ℕ} {big : 2400001 ≤ t} {A : Type} {c : Finset A} {v : A → F}
 
 variable {P : Finset (Rot F)} {f : F → ℝ}
 
@@ -71,7 +71,7 @@ theorem peak_transfer (p : ‖z‖ ≤ 1) (h : testBias t/8 ≤ ⟪y,z⟫)
 
 variable [DecidableEq (Rot F)]
 
-def GaussianReach (big : 600001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (x : F) : Prop :=
+def GaussianReach (big : 2400001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (x : F) : Prop :=
   ∃ q, Allowed big k q ∧ ∃ f : F → ℝ, (∀ g, 0 ≤ f g) ∧ Integrable f (stdGaussian F) ∧
     (∫ g, f g ∂stdGaussian F) ≤ 1/4 ∧ ∀ g, f g ≤ 1 →
       ∃ S ∈ P^q, ∃ a : ℝ, ‖S x-a • g‖ ≤ testBias t/16 ∧ |a| * capHeight t < testBias t/16

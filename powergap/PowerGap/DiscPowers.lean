@@ -19,12 +19,12 @@ namespace Disc
 open scoped ComplexConjugate
 variable {N K n m i j h d : ℕ} {z w : ℂ} {s ρ ε η : ℝ}
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 variable {t L M : ℕ}
 
 def prefixDegree (m : ℕ) := m/2+14
 
-theorem window_powers (big : 600001 ≤ t) (low : 100 ≤ m) (high : m+8 ≤ t)
+theorem window_powers (big : 2400001 ≤ t) (low : 100 ≤ m) (high : m+8 ≤ t)
     (e : 0 ≤ ε) (l : power t (prefixDegree m)*ε ≤ 1) :
     Window (t^(m+6)) (t^m) (t^(prefixDegree m)) (t^2) ε := by
   have p : 0 < t := by omega
@@ -39,12 +39,12 @@ theorem window_powers (big : 600001 ≤ t) (low : 100 ≤ m) (high : m+8 ≤ t)
     pow_dvd_pow _ (by omega),d,return_limit d e l (return_room big (by unfold prefixDegree; omega)),?_⟩
   exact ⟨t^(m+3),Nat.pow_le_pow_right p (by omega),return_scale big high _ d⟩
 
-theorem within_tol (big : 600001 ≤ t) : (power t 2)⁻¹ ≤ tol := by
+theorem within_tol (big : 2400001 ≤ t) : (power t 2)⁻¹ ≤ tol := by
   rw [← one_div,tol]
   apply one_div_le_one_div_of_le (by norm_num)
   unfold power
   rw [Nat.cast_pow]
-  exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) (show (600001:ℝ) ≤ t by exact_mod_cast big) 2)
+  exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) (show (2400001:ℝ) ≤ t by exact_mod_cast big) 2)
 
 end Disc
 

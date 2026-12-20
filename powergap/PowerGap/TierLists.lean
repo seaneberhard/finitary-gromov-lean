@@ -24,9 +24,9 @@ variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {J K : E →L[ℝ] E} {i : I}
 
 
-set_option exponentiation.threshold 1200000
+set_option exponentiation.threshold 4800000
 
-variable {t n h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
+variable {t n h : ℕ} {big : 2400001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
 
 variable {m k L : ℕ} {T : (I → D) → ℝ}
@@ -39,7 +39,7 @@ theorem tier_lists (a : Ready big n h l U J K)
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 133450) (tower t 133330)⁻¹ Q)
+      (blockTrack t n h*tower t 533450) (tower t 533330)⁻¹ Q)
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives l U,
       2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ ε)
@@ -48,7 +48,7 @@ theorem tier_lists (a : Ready big n h l U J K)
     ∃ u : I → Table (Fin (t^m)) D,
       ‖sampled (taggedRows f u) ((forbidden J K Q)ᗮ.starProjection ∘ v) -
         raw ((forbidden J K Q)ᗮ.starProjection ∘ v)‖^2 ≤
-        (power t 300520)⁻¹ * samplingScale (power t 300000) (finrank ℝ E) ∧
+        (power t 1200520)⁻¹ * samplingScale (power t 1200000) (finrank ℝ E) ∧
       padEnergy (taggedRows f u) v ≤
         4*Fintype.card (I → Fin (t^m) × (WalshBits D → Bool)) := by
   have tp : 0 < t := by omega
@@ -57,7 +57,7 @@ theorem tier_lists (a : Ready big n h l U J K)
   have d := dim.trans_eq (Module.finrank_eq_card_basis b.toBasis)
   have en := walsh_pad_bound (Fin (t^m)) tag norm (tier_pad big ord rg d)
   have dp := (power_pos big _).trans_le (Nat.cast_le.mpr dim : power t k ≤ (finrank ℝ E:ℝ))
-  have p := mul_pos (inv_pos.mpr (power_pos big 300520)) (div_pos (power_pos big 300000) dp)
+  have p := mul_pos (inv_pos.mpr (power_pos big 1200520)) (div_pos (power_pos big 1200000) dp)
   obtain ⟨u,x,y⟩ := joint_budget _ _ (half_pos p) (by positivity)
     (fun _ => sq_nonneg _) (fun u => padEnergy_nonneg (taggedRows f u) v) e en
   exact ⟨u,x.trans_eq (mul_div_cancel₀ _ (by norm_num)),y.trans_eq (by ring)⟩

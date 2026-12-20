@@ -24,18 +24,18 @@ variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
  {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
 
-set_option exponentiation.threshold 1200000
-variable {t i h e j : ℕ} {big : 600001 ≤ t} {law : Law E}
+set_option exponentiation.threshold 4800000
+variable {t i h e j : ℕ} {big : 2400001 ≤ t} {law : Law E}
   {a b : Finset (Rot E)} [Finite I] [DecidableEq (Rot E)]
 
 variable {w k : ℕ}
 
-theorem fixed_margin (big : 600001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 133415)⁻¹) (step : j ≤ t^133140) :
+theorem fixed_margin (big : 2400001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
+    (error : q*blockTrack t i h ≤ (tower t 533415)⁻¹) (step : j ≤ t^533140) :
     adjustedWidth t i h (orbitLength t q j) ≤ fixedR t := by
-  have r : tower t 133415 ≤ ((↑(2^(t^200700):ℕ):ℝ)^100) := by
+  have r : tower t 533415 ≤ ((↑(2^(t^801350):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 133415 ≤ 200700)).trans
+    exact (tower_mono big (by decide : 533415 ≤ 801350)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
   unfold adjustedWidth
@@ -44,13 +44,13 @@ theorem fixed_margin (big : 600001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
     (by norm_num : (0:ℝ) ≤ 16)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
   exact (small_margin (tower_big big _ (by decide)) (tower_raise big (by decide)
     (by omega))).trans (((inv_le_inv₀ (tower_pos _ _) (tower_pos _ _)).mpr
-      (tower_mono big (by decide : 39 ≤ 133300))).trans (fixed_floor big _ (by omega)))
+      (tower_mono big (by decide : 39 ≤ 533300))).trans (fixed_floor big _ (by omega)))
 
 
 theorem Design.fixed_window (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : 500854+1 ≤ e+k+w)
-    (square : 2*(splitSize t (finrank ℝ E))+54 ≤ e+k) (low : 54 ≤ k) (_ww : w ≤ 133140)
-    (z : ℕ) (room : z+t^w ≤ t^133140) :
+    (scale : BlockScale t (finrank ℝ E) e) (fee : 2001504+1 ≤ e+k+w)
+    (square : 2*(splitSize t (finrank ℝ E))+54 ≤ e+k) (low : 54 ≤ k) (_ww : w ≤ 533140)
+    (z : ℕ) (room : z+t^w ≤ t^533140) :
     ∃ j, z ≤ j ∧ j < z+t^w ∧ ∃ a c : Finset (Rot E),
       Net ((relatives S R)^orbitLength t q j) (fixedR t) a ∧
       Net ((relatives S R)^(32*orbitLength t q j)) (fixedFine t) c ∧
@@ -60,7 +60,7 @@ theorem Design.fixed_window (p : Ready big i h S R J K) (d : Design law Q q t i 
   choose f hf using u
   have ne : 1 ≤ (f z).card := card_pos.mpr
     ((hf z).nonempty ⟨1,one_mem_pow (Ready.has_one p)⟩)
-  have h : t^500854 ≤ finrank ℝ E*t^(k-1)*t^w := by
+  have h : t^2001504 ≤ finrank ℝ E*t^(k-1)*t^w := by
     refine le_trans ?_ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ scale.lower))
     rw [← pow_add,← pow_add]
     exact Nat.pow_le_pow_right (by omega) (by omega)

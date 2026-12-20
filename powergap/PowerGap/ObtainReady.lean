@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 20 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.SecondSelection
+public import PowerGap.RankStop
 public import PowerGap.SecondReady
 
 /-! One obstruction for the two ranges, with the same cap on relative words. -/
@@ -31,12 +31,12 @@ theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
   obtain ⟨rank,allow⟩ := a.remaining b.stage b.rank
   have out := a.mass b.toRetained
   have size := (Nat.pow_le_pow_right (by decide : 0 < 2)
-    (show t^412796 ≤ finrank ℝ F*t^206398 from
-      (pow_add t 206398 206398).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
+    (show t^404796 ≤ finrank ℝ F*t^202398 from
+      (pow_add t 202398 202398).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
   have inc := LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective
   have bits := (Nat.pow_le_pow_right (by decide : 0 < 2)
     (Nat.mul_le_mul_right _ inc)).trans out
-  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^412796)).trans_le
+  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^404796)).trans_le
     (size.trans (cost_le_card _ _ _)))
   exact ⟨big,I,E,_,e₁,e₂,e₃,_,i,h,u,B,J,K,scale,a.index,b.stage,inc.trans a.dim,
     rank,size,bits,b.units,b.left,b.right,(b.cells a.stable a.room ne).widen allow,
@@ -44,22 +44,22 @@ theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
 
 omit [DecidableEq (Rot F)] in
 theorem no_ready (big : 600001 ≤ t) (scale : Sketch.divisorBase ≤ t) (h : ¬ ReadyBlock t) :
-    LimitedExpansion (outer big) (2^(t^206250)) (t^506404) := by
-  intro I E f e₁ e₂ e₃ d i s U pos space _ dens _ stop
+    Sketch.RankExpansion (outer big) (t^199300) t (stageCount t) blockRank (2^(t^202250)) (t^502404) := by
+  intro I E f e₁ e₂ e₃ d i s U _ dim idx bits dens _ stop
   by_contra! no
   have ctrl : Pressure big i s U 2 := by
     intro q len u sub sep
     exact le_of_not_gt fun large => by
       obtain ⟨X,hx,Y,hy,ne,small⟩ := no q len u sub large
       exact (sep X hx Y hy ne).not_ge small
-  obtain ⟨F,f₁,f₂,f₃,_,j,r,ρ,v,B,a⟩ := second_selection space pos dens stop ctrl
+  have a := rank_stop dim idx bits dens stop ctrl
   exact h (a.ready scale)
 
 omit [DecidableEq (Rot F)] in
 theorem pack_ready (big : 600001 ≤ t) (scale : Sketch.divisorBase ≤ t)
     (exclude : ∀ u, t ≤ u → ¬ ReadyBlock u) :
-    RotationPacking (2^(t^206400)) (t^300000) (2^(t^506400)) :=
-  Sketch.double_packing big (fun u tu => no_ready (big.trans tu) (scale.trans tu)
+    RotationPacking (2^(t^202400)) (t^300000) (2^(t^502400)) :=
+  Sketch.rank_upgrade big (fun u tu => no_ready (big.trans tu) (scale.trans tu)
     (exclude u tu))
 
 theorem from_ready (h : ∀ᶠ t : ℕ in atTop, ¬ ReadyBlock t) : RotationSaving := by
@@ -68,7 +68,7 @@ theorem from_ready (h : ∀ᶠ t : ℕ in atTop, ¬ ReadyBlock t) : RotationSavi
   refine ⟨max T Sketch.divisorBase,fun t hi => ?_⟩
   obtain ⟨ht,scale⟩ := max_le_iff.mp hi
   have big := Sketch.divisorBase_start.trans scale
-  apply Sketch.double_packing big
+  apply Sketch.rank_upgrade big
   intro u tu
   apply no_ready (big.trans tu) (scale.trans tu)
   exact H u (ht.trans tu)

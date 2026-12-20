@@ -29,7 +29,7 @@ set_option exponentiation.threshold 1200000
 variable {t n h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
 
-theorem tier_space {u : ℕ} (bound : u ≤ 65000) (a : Ready big n h l U J K)
+theorem tier_space {u : ℕ} (bound : u ≤ 65700) (a : Ready big n h l U J K)
     (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))) :
     0 < finrank ℝ E ∧
     2*(Fintype.card ({j // j ≠ i} × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ) ∧

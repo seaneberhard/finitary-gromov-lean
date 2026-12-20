@@ -48,15 +48,15 @@ variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   (L : F →ₗᵢ[ℝ] E)
 
 theorem plane_loss (big : 600001 ≤ t) {d r : ℝ} (d₀ : power t 293598 ≤ d)
-    (r₀ : r ≤ power t 220090) :
+    (r₀ : r ≤ power t 231833) :
     64*(r+1) ≤ d*(invPower t 6425/4) := by
-  have g : 512*power t 220090*power t 6425 ≤ d := by
+  have g : 512*power t 231833*power t 6425 ≤ d := by
     rw [mul_assoc,power_mul]
     exact (power_gain big (by decide) (by norm_num)).trans d₀
   rw [invPower,← mul_div_assoc,le_div_iff₀ (by norm_num : (0:ℝ) < 4),← div_eq_mul_inv,
     le_div_iff₀ (power_pos big _)]
   linarith only [g,mul_le_mul_of_nonneg_right r₀ (power_pos big 6425).le,
-    mul_le_mul_of_nonneg_right (power_one big 220090) (power_pos big 6425).le]
+    mul_le_mul_of_nonneg_right (power_one big 231833) (power_pos big 6425).le]
 
 theorem mean_part [Nontrivial E] [Nontrivial F] (a : Law E)
     (w : |a.mean (fun U => tau (op V*spun (plane L) U)) -
@@ -79,7 +79,7 @@ theorem Design.part (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s�
   let : Nontrivial F := finrank_pos_iff.mp
     ((pow_pos (by omega : 0 < t) _).trans_le dim)
   have a : power t 293598 ≤ dR F := by unfold dR power; exact_mod_cast dim
-  have b : dR Q ≤ power t 220090 := Nat.cast_le.mpr
+  have b : dR Q ≤ power t 231833 := Nat.cast_le.mpr
     (d.rank.trans (Nat.pow_le_pow_right (by omega) (splitSize_hi _ _)))
   exact mean_part L law (d.linear p (plane_small L) (plane_adj L) (norm_op V))
     (plane_loss big a b) v

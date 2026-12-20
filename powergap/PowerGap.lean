@@ -1232,9 +1232,6 @@ public import PowerGap.DiscSlopes
 public import PowerGap.DiscSplitCost
 public import PowerGap.DiscSweep
 public import PowerGap.DiscTraceRate
-public import PowerGap.DoubleDepth
-public import PowerGap.DoubleSchedule
-public import PowerGap.DoubleShift
 public import PowerGap.KernelAction
 public import PowerGap.KernelBase
 public import PowerGap.KernelControl
@@ -1252,11 +1249,7 @@ public import PowerGap.PairPrecision
 public import PowerGap.PairSeparation
 public import PowerGap.PairSmallCost
 public import PowerGap.PairWeight
-public import PowerGap.SecondBlock
-public import PowerGap.SecondExpense
 public import PowerGap.SecondReady
-public import PowerGap.SecondSelection
-public import PowerGap.SecondStages
 public import PowerGap.StableAverage
 public import PowerGap.StableCell
 public import PowerGap.StableCommon
@@ -1308,3 +1301,14 @@ public import PowerGap.DiscReturnStart
 public import PowerGap.DiscReturnTail
 public import PowerGap.DiscReturnTrim
 public import PowerGap.DiscReturnWave
+public import PowerGap.RankBlock
+public import PowerGap.RankDepth
+public import PowerGap.RankDescent
+public import PowerGap.RankExpense
+public import PowerGap.RankLength
+public import PowerGap.RankPacking
+public import PowerGap.RankSchedule
+public import PowerGap.RankSelection
+public import PowerGap.RankStages
+public import PowerGap.RankStop
+public import PowerGap.RankUpgrade

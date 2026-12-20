@@ -1,12 +1,11 @@
 /- Lean proofs for the group growth gap, 20 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.DoubleShift
-public import PowerGap.DoubleDepth
+public import PowerGap.RankUpgrade
 public import PowerGap.CornerCost
 public import PowerGap.Cap
 
-/-! Using the second range of cuts preserves the density needed for the scalar stage. -/
+/-! At the selected depth the rank threshold is evaluated one dimension level below the block. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -18,6 +17,20 @@ set_option exponentiation.threshold 1200000
 
 variable {t i j d : ℕ}
 
+theorem width_quarter {n r : ℕ} (np : 0 < n) (rp : 4 ≤ r) (space : i*r < n) :
+    (i:ℝ)/(n:ℝ) ≤ 1/4 := by
+  rw [div_le_div_iff₀ (by positivity) (by norm_num),one_mul]
+  exact_mod_cast (Nat.mul_le_mul_left _ rp).trans space.le
+
+theorem outer_width (big : 600001 ≤ t) (space : i*t^229500 < t^300000) :
+    15/40000 ≤ (outer big).ρ i := by
+  have p : 1 ≤ t := by omega
+  have z := width_quarter (pow_pos p _) ((by omega : 4 ≤ t).trans
+    (le_self_pow₀ p (by decide))) space
+  change 15/40000 ≤ widthAt (t^300000) 4 i
+  unfold widthAt
+  linarith only [z]
+
 variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {s u : Finset I} {A : I → Rot F} {B : I → Rot E}
@@ -25,58 +38,36 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
 variable [DecidableEq (Rot F)]
 
 def Pressure (big : 600001 ≤ t) (i : ℕ) (s : Finset I) (A : I → Rot F) (c : ℝ) :=
-  ∀ q : ℕ, 2*q ≤ 2^(t^206250) →
-    Cap s A q (2^(t^506404))
-      (2*(c*(q:ℝ)*(outer big).δ i+(((2^(t^206250):ℕ):ℝ)^100)⁻¹))
+  ∀ q : ℕ, 2*q ≤ 2^(t^202250) →
+    Cap s A q (2^(t^502404))
+      (2*(c*(q:ℝ)*(outer big).δ i+(((2^(t^202250):ℕ):ℝ)^100)⁻¹))
 
 structure SecondBlock (big : 600001 ≤ t) (i r : ℕ) (ρ : ℝ) (s : Finset I)
     (A : I → Rot F) : Prop where
   dim : finrank ℝ F ≤ t^300000
   index : i < stageCount t
-  rank : t^206398 ≤ finrank ℝ F
-  range : r = 203300 ∨ r = 220090 ∧ t^250701 ≤ finrank ℝ F
+  rank : t^202398 ≤ finrank ℝ F
+  range : r = blockRank (Nat.log t (finrank ℝ F))
   width : 7/20000 ≤ ρ
-  bits : 2^(2*(finrank ℝ F*t^206398)) ≤ price s A ρ
-  stable : NoSplitAfter s A (t^r) (3*t^409490) ρ ((outer big).τ i)
+  bits : 2^(2*(finrank ℝ F*t^202398)) ≤ price s A ρ
+  stable : NoSplitAfter s A (t^r) (3*t^401490) ρ ((outer big).τ i)
   control : Pressure big i s A 4
 
 omit [DecidableEq (Rot F)] in
-theorem inner_rank (big : 600001 ≤ t)
-    (h : t^457100 ≤ 32*t^250701*d) : t^206398 ≤ d := by
-  have tp : 0 < t := by omega
-  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < 32*t^250701)
-  refine le_trans ?_ h
-  calc
-    _ ≤ t*t^250701*t^206398 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
-    _ = t^457100 := by rw [← pow_succ',← pow_add]
-
-omit [DecidableEq (Rot F)] in
-theorem second_stable {m n p k : ℕ} {plan : Schedule n m p (t^409520)}
-    (big : 600001 ≤ t) (stop : ¬ Splits plan k s A) :
-    NoSplitAfter s A p (3*t^409490) (plan.ρ k) (plan.τ k) := by
-  have price : 3*t^409490 ≤ splitPrice n m p (t^409520) (finrank ℝ F) := by
+theorem second_stable {m n p k : ℕ} {plan : Schedule n m p (t^401520)}
+    (big : 600001 ≤ t) (stop : ¬ RankSplit plan (t^199300) t blockRank k s A) :
+    NoSplitAfter s A (t^blockRank (Nat.log t (finrank ℝ F))) (3*t^401490) (plan.ρ k) (plan.τ k) := by
+  have price : 3*t^401490 ≤ splitPrice n m (t^199300) (t^401520) (finrank ℝ F) := by
     refine le_trans ?_ split_base
     exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans
       ((pow_succ' _ _).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide)))
   exact fun u sub keep b base P l k a c => stop ⟨u,sub,
     keep.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) price)),b,base,P,l,k,a,c⟩
 
-omit [Finite I] [FiniteDimensional ℝ F] [FiniteDimensional ℝ E] in
-theorem Pressure.pass [DecidableEq (Rot E)] (ctrl : Pressure big i s A 2)
-    (sub : u ⊆ s) (a : Tracks u A B L R ((outer big).δ j))
-    (le : (outer big).δ i ≤ (outer big).δ j) : Pressure big j u B 4 := by
-  have p : 0 ≤ (outer big).δ i := by
-    change 0 ≤ gap (stageCount t) (2^(t^126240)) _
-    unfold gap
-    positivity
-  intro q hq
-  exact (ctrl q hq).pullback a sub (p.trans le) (by positivity)
-    (by linarith only [mul_le_mul_of_nonneg_left le (Nat.cast_nonneg q : 0 ≤ (q:ℝ))])
-
 omit [Finite I] [FiniteDimensional ℝ F] in
 theorem Pressure.weaken (ctrl : Pressure big i s A 2) : Pressure big i s A 4 := by
   have p : 0 ≤ (outer big).δ i := by
-    change 0 ≤ gap (stageCount t) (2^(t^126240)) _
+    change 0 ≤ gap (stageCount t) (2^(t^131574)) _
     unfold gap
     positivity
   intro q hq v sub sep

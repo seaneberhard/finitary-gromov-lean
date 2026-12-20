@@ -43,7 +43,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 64010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
+    {τ : ℕ} (cut : τ ≤ 67010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
     CanMix (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) := by
   let := Ready.nontrivial p
   intro n m V W v w b e

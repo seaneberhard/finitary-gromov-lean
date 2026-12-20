@@ -1234,9 +1234,6 @@ import all PowerGap.DiscSlopes
 import all PowerGap.DiscSplitCost
 import all PowerGap.DiscSweep
 import all PowerGap.DiscTraceRate
-import all PowerGap.DoubleDepth
-import all PowerGap.DoubleSchedule
-import all PowerGap.DoubleShift
 import all PowerGap.KernelAction
 import all PowerGap.KernelBase
 import all PowerGap.KernelControl
@@ -1254,11 +1251,7 @@ import all PowerGap.PairPrecision
 import all PowerGap.PairSeparation
 import all PowerGap.PairSmallCost
 import all PowerGap.PairWeight
-import all PowerGap.SecondBlock
-import all PowerGap.SecondExpense
 import all PowerGap.SecondReady
-import all PowerGap.SecondSelection
-import all PowerGap.SecondStages
 import all PowerGap.StableAverage
 import all PowerGap.StableCell
 import all PowerGap.StableCommon
@@ -1310,6 +1303,17 @@ import all PowerGap.DiscReturnStart
 import all PowerGap.DiscReturnTail
 import all PowerGap.DiscReturnTrim
 import all PowerGap.DiscReturnWave
+import all PowerGap.RankBlock
+import all PowerGap.RankDepth
+import all PowerGap.RankDescent
+import all PowerGap.RankExpense
+import all PowerGap.RankLength
+import all PowerGap.RankPacking
+import all PowerGap.RankSchedule
+import all PowerGap.RankSelection
+import all PowerGap.RankStages
+import all PowerGap.RankStop
+import all PowerGap.RankUpgrade
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -6972,16 +6976,8 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Disc.thin_dual
 #check BGT.Gap.Power.Rotations.Sketch.Disc.trace_rate
 #print axioms BGT.Gap.Power.Rotations.Sketch.Disc.trace_rate
-#check BGT.Gap.Power.Rotations.Sketch.double_floor
-#print axioms BGT.Gap.Power.Rotations.Sketch.double_floor
-#check BGT.Gap.Power.Rotations.Sketch.double_packing
-#print axioms BGT.Gap.Power.Rotations.Sketch.double_packing
-#check BGT.Gap.Power.Rotations.Sketch.second_cost
-#print axioms BGT.Gap.Power.Rotations.Sketch.second_cost
 #check BGT.Gap.Power.Rotations.splitSize_hi
 #print axioms BGT.Gap.Power.Rotations.splitSize_hi
-#check BGT.Gap.Power.Rotations.splitSize_large
-#print axioms BGT.Gap.Power.Rotations.splitSize_large
 #check BGT.Gap.Power.Rotations.splitSize_lo
 #print axioms BGT.Gap.Power.Rotations.splitSize_lo
 #check BGT.Gap.Power.Rotations.split_power
@@ -6992,20 +6988,8 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.stageCount_range
 #check BGT.Gap.Power.Rotations.stage_total
 #print axioms BGT.Gap.Power.Rotations.stage_total
-#check BGT.Gap.Power.Rotations.inner_index
-#print axioms BGT.Gap.Power.Rotations.inner_index
-#check BGT.Gap.Power.Rotations.inner_shift
-#print axioms BGT.Gap.Power.Rotations.inner_shift
-#check BGT.Gap.Power.Rotations.inner_width
-#print axioms BGT.Gap.Power.Rotations.inner_width
-#check BGT.Gap.Power.Rotations.outer_index
-#print axioms BGT.Gap.Power.Rotations.outer_index
-#check BGT.Gap.Power.Rotations.outer_move
-#print axioms BGT.Gap.Power.Rotations.outer_move
 #check BGT.Gap.Power.Rotations.outer_width
 #print axioms BGT.Gap.Power.Rotations.outer_width
-#check BGT.Gap.Power.Rotations.shift_cut
-#print axioms BGT.Gap.Power.Rotations.shift_cut
 #check BGT.Gap.Power.Rotations.width_quarter
 #print axioms BGT.Gap.Power.Rotations.width_quarter
 #check BGT.Gap.Power.Rotations.Sketch.kernel_action
@@ -7086,12 +7070,8 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.RankError.first_weight
 #check BGT.Gap.Power.Rotations.Sketch.weight_transfer
 #print axioms BGT.Gap.Power.Rotations.Sketch.weight_transfer
-#check BGT.Gap.Power.Rotations.Pressure.pass
-#print axioms BGT.Gap.Power.Rotations.Pressure.pass
 #check BGT.Gap.Power.Rotations.Pressure.weaken
 #print axioms BGT.Gap.Power.Rotations.Pressure.weaken
-#check BGT.Gap.Power.Rotations.inner_rank
-#print axioms BGT.Gap.Power.Rotations.inner_rank
 #check BGT.Gap.Power.Rotations.second_stable
 #print axioms BGT.Gap.Power.Rotations.second_stable
 #check BGT.Gap.Power.Rotations.SecondBlock.price
@@ -7112,8 +7092,6 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.ScalarCells.widen
 #check BGT.Gap.Power.Rotations.SecondBlock.mass
 #print axioms BGT.Gap.Power.Rotations.SecondBlock.mass
-#check BGT.Gap.Power.Rotations.second_selection
-#print axioms BGT.Gap.Power.Rotations.second_selection
 #check BGT.Gap.Power.Rotations.block_base
 #print axioms BGT.Gap.Power.Rotations.block_base
 #check BGT.Gap.Power.Rotations.block_limit
@@ -7360,6 +7338,40 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.Disc.wave_output
 #check BGT.Gap.Power.Rotations.Sketch.Disc.wave_trace
 #print axioms BGT.Gap.Power.Rotations.Sketch.Disc.wave_trace
+#check BGT.Gap.Power.Rotations.depth_digits
+#print axioms BGT.Gap.Power.Rotations.depth_digits
+#check BGT.Gap.Power.Rotations.depth_falls
+#print axioms BGT.Gap.Power.Rotations.depth_falls
+#check BGT.Gap.Power.Rotations.depth_positive
+#print axioms BGT.Gap.Power.Rotations.depth_positive
+#check BGT.Gap.Power.Rotations.rank_next
+#print axioms BGT.Gap.Power.Rotations.rank_next
+#check BGT.Gap.Power.Rotations.SecondBlock.scale
+#print axioms BGT.Gap.Power.Rotations.SecondBlock.scale
+#check BGT.Gap.Power.Rotations.rank_cost
+#print axioms BGT.Gap.Power.Rotations.rank_cost
+#check BGT.Gap.Power.Rotations.rank_entry
+#print axioms BGT.Gap.Power.Rotations.rank_entry
+#check BGT.Gap.Power.Rotations.rank_time
+#print axioms BGT.Gap.Power.Rotations.rank_time
+#check BGT.Gap.Power.Rotations.Sketch.rank_packing
+#print axioms BGT.Gap.Power.Rotations.Sketch.rank_packing
+#check BGT.Gap.Power.Rotations.blockRank_base
+#print axioms BGT.Gap.Power.Rotations.blockRank_base
+#check BGT.Gap.Power.Rotations.blockRank_budget
+#print axioms BGT.Gap.Power.Rotations.blockRank_budget
+#check BGT.Gap.Power.Rotations.blockRank_steps
+#print axioms BGT.Gap.Power.Rotations.blockRank_steps
+#check BGT.Gap.Power.Rotations.splitAt_mono
+#print axioms BGT.Gap.Power.Rotations.splitAt_mono
+#check BGT.Gap.Power.Rotations.rank_selection
+#print axioms BGT.Gap.Power.Rotations.rank_selection
+#check BGT.Gap.Power.Rotations.rank_stop
+#print axioms BGT.Gap.Power.Rotations.rank_stop
+#check BGT.Gap.Power.Rotations.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Sketch.rank_upgrade
+#print axioms BGT.Gap.Power.Rotations.Sketch.rank_upgrade
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -7384,5 +7396,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 3024 then throwError "Only {checked} theorems were audited"
+  if checked < 3028 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

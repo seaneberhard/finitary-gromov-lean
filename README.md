@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{39}{86}=2.453488372093\ldots
+\alpha_{\ast}=2+\frac{122}{253}=2.482213438735\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/206400>2+301/699$ in
+Lean proves $\alpha_{\ast}=1+300000/202400>2+39/86$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,13 +82,13 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-Two estimates take the exponent past $22/9$. In a
-[reduced covariance](powergap/PowerGap/DiagonalPiece.lean) we keep
-two copies of the distinguished slot until after the low-order test.
-This lets us use the small mass on the exceptional subspace in
-every term. A [first-return identity](powergap/PowerGap/DiscReturnRenew.lean)
-then bounds the sum of squared traces from estimates on a shorter
-initial sequence of powers.
+The key change is how we split the rotation space.
+We [choose the minimum dimension of each child](powergap/PowerGap/RankSchedule.lean)
+as a function of the current dimension. A
+[decreasing integer](powergap/PowerGap/RankDepth.lean) then bounds
+the number of splits still possible. This lets us pay for the precision
+of the tensor and trace estimates using the initial dimension, even
+when the scale changes during the proof.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

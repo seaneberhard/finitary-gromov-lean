@@ -26,7 +26,7 @@ variable {i h q j k n : ℕ} {big : 600001 ≤ t} [DecidableEq (Rot E)]
 
 theorem arc_restart {ℓ : ℕ} (fit : ℓ+8 < 35310) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : ArcOrbit (relatives S R) t q j P b c) (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^206210)
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^202210)
     (hi : invPower t (ℓ+3) ≤ meanScore a) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p

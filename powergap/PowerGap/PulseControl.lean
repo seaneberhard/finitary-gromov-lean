@@ -31,8 +31,8 @@ structure PulseCut (t d w j k m n : ℕ) (B ζ H δ : ℝ) : Prop where
   steps : 1 ≤ 2^j * H
   delta : 0 ≤ δ
   finest : 2*δ ≤ ζ^6
-  loss : 8*(d:ℝ)^6*(tower t 126000)⁻¹ ≤ ζ^6
-  error : (d:ℝ)^8*(tower t 126000)⁻¹ ≤ ζ^3
+  loss : 8*(d:ℝ)^6*(tower t 131334)⁻¹ ≤ ζ^6
+  error : (d:ℝ)^8*(tower t 131334)⁻¹ ≤ ζ^3
   fourth : 16*(d:ℝ)^2 < B^5
   digits : (4*((k*m:ℕ):ℝ)^2)^2 * H ≤ 1
   dim : 4*w + 8 + 8*n ≤ d
@@ -49,7 +49,7 @@ theorem no_strong_entry (p : PulseData μ t Q J K B)
   rintro ⟨x,z,a,v⟩
   have zp := g.pos
   have u := (show 0 < ζ^3 by positivity).trans_le l
-  have i : dR E^8 * (tower t 126000)⁻¹ ≤ (√‖offset Y‖)^2 := by
+  have i : dR E^8 * (tower t 131334)⁻¹ ≤ (√‖offset Y‖)^2 := by
     rw [Real.sq_sqrt u.le]
     exact g.error.trans l
   have b := local_rigidity p.moment p.order p.scalar g.dim g.rank i (sqrt_nonneg _) le_rfl

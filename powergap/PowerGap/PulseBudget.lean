@@ -21,13 +21,13 @@ variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 
 theorem pulse_cut (big : 600001 ≤ t) (scale : BlockScale t d e) (rk : w ≤ t^(splitSize t d))
     (dim : d ≤ t^300000) :
-    PulseCut t d w (t^93800) (digitRank t e) (digitBase t e) (t^(e-2))
-      (tower t 12) (tower t 125850)⁻¹ (tower t 93800)⁻¹ (tower t 126100)⁻¹ := by
+    PulseCut t d w (t^97800) (digitRank t e) (digitBase t e) (t^(e-2))
+      (tower t 12) (tower t 131184)⁻¹ (tower t 97800)⁻¹ (tower t 131434)⁻¹ := by
   obtain ⟨x,y,u⟩ := pulse_parameters big dim
   obtain ⟨a,b⟩ := digit_dimensions big scale rk
   exact ⟨inv_pos.mpr (tower_pos _ _),
     inv_anti₀ (tower_pos _ _) (tower_mono big (by decide)),
-    inv_le_one_of_one_le₀ (tower_one _ _),(mul_inv_cancel₀ (tower_pos t 93800).ne').symm.le,
+    inv_le_one_of_one_le₀ (tower_one _ _),(mul_inv_cancel₀ (tower_pos t 97800).ne').symm.le,
     inv_nonneg.mpr (tower_pos _ _).le,x,y,u,pulse_fourth big dim,
     pulse_digits big scale.lo scale.hi,a,b⟩
 

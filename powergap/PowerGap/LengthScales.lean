@@ -38,29 +38,29 @@ theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 600001^
   exact Nat.pow_le_pow_right (by decide) ((Nat.mul_le_mul_left _ room).trans
     ((pow_succ' t 2).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
 
-theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^125840) :
-    orbitLength t q j ≤ 2^(t^126000)*(q+1) := by
+theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^131174) :
+    orbitLength t q j ≤ 2^(t^131334)*(q+1) := by
   have p : 0 < t := by omega
-  have u : 5*j ≤ t^125841 := by
-    rw [pow_succ' t 125840]
+  have u : 5*j ≤ t^131175 := by
+    rw [pow_succ' t 131174]
     exact Nat.mul_le_mul (by omega) step
   refine Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)
   exact (Nat.add_le_add_right u _).trans (power_add (by omega) (by decide) (by decide))
 
-theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^206190)) (step : j ≤ t^125840) :
-    2*orbitLength t q j ≤ 2^(t^206250) := by
-  have p : 1 ≤ (2:ℕ)^(t^206190) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^206190) := by omega
+theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^202190)) (step : j ≤ t^131174) :
+    2*orbitLength t q j ≤ 2^(t^202250) := by
+  have p : 1 ≤ (2:ℕ)^(t^202190) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^202190) := by omega
   refine (Nat.mul_le_mul_left 2 (orbit_upper big q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 126000 < 206191)
-    (by decide : 206190 < 206191)
-  have f : t^206191 + 2 ≤ t^206250 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 131334 < 202191)
+    (by decide : 202190 < 202191)
+  have f : t^202191 + 2 ≤ t^202250 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 206191 < 206250) (by decide : 1 < 206250)
+      (by decide : 202191 < 202250) (by decide : 1 < 202250)
   omega
 
 end Sketch

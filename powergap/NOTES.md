@@ -111,7 +111,7 @@ The proof uses the integer parameter in
 [ExactPacking](PowerGap/ExactPacking.lean) directly. For $T_*=600001+2^{2^{360}}$ and $t\ge T_*$ put
 
 $$
-n=t^{300000},\qquad m=t^{206400},\qquad h=t^{506400}.
+n=t^{300000},\qquad m=t^{202400},\qquad h=t^{502400}.
 $$
 
 Let $W$ be a finite set of orthogonal matrices in dimension at most $n$,
@@ -123,7 +123,7 @@ $1/1000$. The conclusion of `packing_exact` is $|W|<2^h$.
 See [RotationPacking](PowerGap/Rotations.lean).
 
 [DimensionTransfer](PowerGap/DimensionTransfer.lean) converts this to the
-common exponent $1+300000/206400$. The
+common exponent $1+300000/202400$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
 inequalities and the explicit coefficient.
 
@@ -151,11 +151,11 @@ group action.
 
 [LimitedPacking](PowerGap/LimitedPacking.lean) allows a separate
 bound on the number of centers. [FixedScales](PowerGap/FixedScales.lean)
-reduces the problem to ruling out $2^{u^{506400}}$ separated letters
-with at most $2^{u^{506404}}$ centers at word length $P=2^{t^{206399}}$
+reduces the problem to ruling out $2^{u^{502400}}$ separated letters
+with at most $2^{u^{502404}}$ centers at word length $P=2^{t^{202399}}$
 and radius $P^{-100}$. Here $t$ is the original parameter and $u$
 varies, but the actual dimension is at most $t^{300000}$ throughout.
-For $r=253200$ and $0\le i\le46801$,
+For $r=251200$ and $0\le i\le48801$,
 [PackingScale](PowerGap/PackingScale.lean) selects $u_i\ge t$ with
 
 $$
@@ -171,37 +171,47 @@ at $1/1000$ and the error is at most $1/4000$.
 [Picking representatives](PowerGap/PackingStep.lean) therefore
 retains the required separation for the next step. The inequality
 $u_{i+1}^{2r}\le4t^{2r+2i+2}\le u_i^{2r+4}$ gives the count.
-At the end $r+46801>300000$ and $P^{46801}\le2^{t^{206400}}$, so
+At the end $r+48801>300000$ and $P^{48801}\le2^{t^{202400}}$, so
 the separated words outnumber the original centers.
 
-The smaller problem permits a [late start](PowerGap/LateSelection.lean)
-in the selection argument. In [DoubleSchedule](PowerGap/DoubleSchedule.lean)
-set $N=u^{300000}$, $b=u^{220090}$, $J=N/b$, $J'=u^{47401}$
-and $z=2^{u^{126240}}$. Begin at depth
-$i_0=\lfloor(N-t^{300000})/b\rfloor$. Each split in this first part
-costs at least $b$ dimensions. If the chosen block has dimension below
-$u^{250701}$, we can run the selection again with minimum child
-dimension $u^{203300}$. This takes at most $J'$ more steps.
-
-At the first-stage depth $i$ we have
-$(J-i+2)b\le t^{300000}+3b$. At every scale used before the
-final comparison we have $u^{27}\le t^{32}$. Hence
+The smaller problem permits a [late start](PowerGap/RankUpgrade.lean).
+Put $J=u^{70500}$ and $z=2^{u^{131574}}$.
+At dimension $d$, write $e=\lfloor\log_u d\rfloor$ and set
 
 $$
-(J-i+2)u^{126240}\le t^{206151},\qquad
-J'u^{126240}\le t^{206151}.
+A(e)=199300+\left\lfloor\frac{\max(e-202400,0)}3\right\rfloor,\qquad
+B(e)=A(\max(e-1,0)).
 $$
 
-[Only the remaining depth](PowerGap/DoubleDepth.lean) contributes
-to the loss. In particular $P\Delta_i\ge2$ for
-$\Delta_i=3z^i/z^{J+J'+2}$.
-For the nominal horizon $Q=2^{u^{206250}}$, the expansion proof
+In [RankSchedule](PowerGap/RankSchedule.lean) the density comparison
+uses $u^{199300}$ and a split requires both children to have dimension
+at least $u^{B(e)}$. Then the following integer
+[decreases strictly](PowerGap/RankDepth.lean) at each split.
+
+$$
+V(d)=(e+1)u^{e+1-B(e)}+\lfloor d/u^{B(e)}\rfloor.
+$$
+
+At fixed $e$ the last summand drops. When $e$ falls, the first
+summand at the old dimension dominates the new sum because $e+1-B(e)$
+is nondecreasing. Negative exponents here are truncated to zero.
+For the actual input dimension $N$, [RankLength](PowerGap/RankLength.lean)
+gives
+
+$$
+V(N)\le J,\qquad ((V(N)+2)u^{131574})^3\le N^2\le t^{600000}.
+$$
+
+Hence the schedule can start at $J-V(N)$. Only the remaining steps
+contribute to the precision loss, giving $P\Delta_i\ge2$ for
+$\Delta_i=3z^i/z^{J+2}$.
+For the nominal horizon $Q=2^{u^{202250}}$, the expansion proof
 would give many words in relative letters of length $q$ separated
 by more than $4q\Delta_i+2Q^{-100}$. Diameter two forces $2q\le P$.
 [LateSlack](PowerGap/LateSlack.lean) allows lifting error
 $3\Delta_i/4$ per letter, so $3q\Delta_i+2P^{-100}\le4q\Delta_i$
 contradicts separation for two words with a common center.
-This proves the reduction in [DoubleDepth](PowerGap/DoubleDepth.lean).
+This proves the reduction in [RankPacking](PowerGap/RankPacking.lean).
 
 ## Counting with the current trace bound
 
@@ -211,19 +221,20 @@ gives the full integer bounds. Here are the inequalities responsible
 for the exponent.
 
 **Induction on tensor order.** The dimension and rank bounds are
-$u^{206397}\le d\le u^{300000}$ and $r\le4u^a$. Use $a=220090$ when
-$e\ge250700$ and $a=203300$ otherwise.
+$u^{202397}\le d\le u^{300000}$ and $r\le4u^a$. Use $a=A(e)$ as above. Since the passage to the scalar algebra
+loses at most one unit in $e$, this covers the original split
+threshold.
 [SamplingBands](PowerGap/SamplingBands.lean) sets
 
 $$
-\lambda=2\min\left(62950,\max\left(1700,
-\left\lfloor\frac{2(e-205000)}{3}\right\rfloor\right)\right).
+\lambda=2\min\left(65617,\max\left(1700,
+\left\lfloor\frac{2(e-201000)}{3}\right\rfloor\right)\right).
 $$
 
-Write $l=\lambda+20$ and $m=206320-\lambda$. The final order is at most
-$u^l$ with $u^m$ probes per slot. Thus $l+m=206340$ and $l$ may exceed $m$.
-The base case uses orders through $u^{1800}$ and $u^{204400}$ probes.
-At order at most $u^N$ with $1800<N\le l$, put $p=\lfloor N/2\rfloor$.
+Write $l=\lambda+20$ and $m=202320-\lambda$. The final order is at most
+$u^l$ with $u^m$ probes per slot. Thus $l+m=202340$ and $l$ may exceed $m$.
+The base case uses orders through $u^{340}$ and $u^{201940}$ probes.
+At order at most $u^N$ with $340<N\le l$, put $p=\lfloor N/2\rfloor$.
 We test reduced covariances on at most $u^p$ slots. The preceding
 result through order $u^{p+1}$ suffices because each covariance doubles
 the number of slots. [TierInduction](PowerGap/TierInduction.lean)
@@ -277,7 +288,7 @@ because $10^{30}(h+1)^4N\le K^2$.
 
 **Holding the resolution fixed.** In a window of $u^w$ possible
 steps the logarithms of the successive net growth ratios telescope.
-If $506405\le e+k+w$, $54\le k$ and $w\le125840$, some step costs
+If $502405\le e+k+w$, $54\le k$ and $w\le131174$, some step costs
 at most $d u^{k-1}$ bits at the fixed resolution.
 [ArcWindow](PowerGap/ArcWindow.lean) and [ArcNet](PowerGap/ArcNet.lean)
 refine the longer mesh by recording a scalar at cost at most
@@ -288,49 +299,48 @@ $$
 u^{52}(16u^{2a}+4d)\le d u^{k-1}
 $$
 
-using $k=204400$ and $2a+54\le e+k$. This records one square block
+using $k=200400$ and $2a+54\le e+k$. This records one square block
 and a vector cost. The total fits in $d u^k$ bits.
 
 **Starting the trace iteration.** Put
-$h=\min(300000,\max(208550,e+1))$ and
-$i_0=\max(1000,\lfloor(h+850-206400)/3\rfloor)$.
+$h=\min(300000,\max(204550,e+1))$ and
+$i_0=\max(1000,\lfloor(h+850-202400)/3\rfloor)$.
 With the preliminary trace restriction in force,
-[OpeningSafe](PowerGap/OpeningSafe.lean) gives $e\ge208379$.
+[OpeningSafe](PowerGap/OpeningSafe.lean) gives $e\ge204379$.
 [OpeningFamily](PowerGap/OpeningFamily.lean) interpolates on
-tuples of eigenvalue ratios for powers through $u^{93961}$.
+tuples of eigenvalue ratios for powers through $u^{97961}$.
 [WeightedWord](PowerGap/WeightedWord.lean) selects a power $y$ by
 weighting the squared trace by the least return time to a large
-scalar trace, capped at $u^{93960}$. There is an integer $v$ with
+scalar trace, capped at $u^{97960}$. There is an integer $v$ with
 
 $$
-i_0+2\le v\le46815,\qquad 2v+206400\le e+34,\qquad
+i_0+2\le v\le48815,\qquad 2v+202400\le e+34,\qquad
 u^{-v}\le|\tau(y)|\le u^{1-v}.
 $$
 
 [BalancedTrace](PowerGap/BalancedTrace.lean) and
 [WeightedGcd](PowerGap/WeightedGcd.lean) give
-$\sum_{j=1}^{u^{2v}}|\tau(y^j)|^2\le u^{275}$.
+$\sum_{j=1}^{u^{2v}}|\tau(y^j)|^2\le u^{286}$.
 By [OpeningCuts](PowerGap/OpeningCuts.lean) the projected dimension
-inside a conjugacy cell is at most $d u^{h+277-2v}$.
-With $k=i_0+206000-2v$ we have $e+k+95100\ge506405$.
+inside a conjugacy cell is at most $d u^{h+288-2v}$.
+With $k=i_0+202000-2v$ we have $e+k+99100\ge502405$.
 The factor $u^{2v}$ needed to start from the squared trace is
 offset by the saving in $k$. With $w=2v-i_0+5$ the full
-cost satisfies $k+1+w+160=206166<206200$.
+cost satisfies $k+1+w+165=202171<202200$.
 [AdaptiveWord](PowerGap/AdaptiveWord.lean) returns positive trace
 at least $u^{-(2i_0+16)}$ with a controlled power sum.
 
 **Repeating the step.** For a current threshold $u^{-b}$ with
-$400<b\le2i_0+16\le63022$ set $i=\lfloor(b-6)/2\rfloor$.
+$400<b\le2i_0+16\le65688$ set $i=\lfloor(b-6)/2\rfloor$.
 Unless the trace improves directly,
-[GapRank](PowerGap/GapRank.lean) gives $206380+2i\le e+1$.
-Consequently $e+(205900-3i)+125839\ge506405$.
+[GapRank](PowerGap/GapRank.lean) gives $202380+2i\le e+1$.
+Consequently $e+(201900-3i)+131173\ge502405$.
 The initial bound retained in [GapStep](PowerGap/GapStep.lean)
-also implies $206400+3i\le\max(209430,e+900)$.
+also implies $202400+3i\le\max(205430,e+900)$.
 [GapImages](PowerGap/GapImages.lean) bounds the projected dimension
-by $d u^{205700-i}$ and the inner product test uses degree
-$d u^{205800-3i}$. [GapBudget](PowerGap/GapBudget.lean) pays for
-conditioning on the projected mean. The two ranges of $a$
-give $a+b+4<e$, so the omitted proportion is at most $u^{-(b+4)}$.
+by $d u^{201700-i}$ and the inner product test uses degree
+$d u^{201800-3i}$. [GapBudget](PowerGap/GapBudget.lean) pays for
+conditioning on the projected mean. The formula for $a$ gives $a+b+4<e$, so the omitted proportion is at most $u^{-(b+4)}$.
 [ArcPath](PowerGap/ArcPath.lean) reaches squared norm at least $u^{-i}$
 from an initial value at least $u^{-(2b+1)}$.
 For $b\le400$ the terminal argument uses an unfiltered

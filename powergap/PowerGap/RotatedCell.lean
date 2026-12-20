@@ -26,16 +26,16 @@ variable {I L E D M : Type} [Fintype I] [DecidableEq I] [Fintype M] [Fintype D]
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem rotated_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^125920)
-    {samples : ℕ} (ys : samples ≤ 300000) (fee : Fintype.card I*t^samples ≤ t^206340)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^131254)
+    {samples : ℕ} (ys : samples ≤ 300000) (fee : Fintype.card I*t^samples ≤ t^202340)
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 126150))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 131484))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^samples))) :
-    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 126150) ≤ (tower t 125940)⁻¹ →
+    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 131484) ≤ (tower t 131274)⁻¹ →
     ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
     ∃ z ⊆ r, z.Nonempty ∧
-      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^206369)*price z U ((weak big).ρ 0) ∧
+      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^202369)*price z U ((weak big).ρ 0) ∧
       ∀ x ∈ z, ∀ y ∈ z,
         ‖(op (U x*W) - op (U y*W))*mat (sampled u v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
@@ -58,10 +58,10 @@ theorem rotated_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
   have act := test_shift test m hw
   rw [show W⁻¹*((U y)⁻¹*U x)*W = (U y*W)⁻¹*(U x*W) by
     rw [mul_inv_rev]; simp only [mul_assoc]] at act
-  have ep := mul_pos (turn_positive big i h) (tower_pos t 126150)
+  have ep := mul_pos (turn_positive big i h) (tower_pos t 131484)
   have p := padded_motion b (by positivity) act (fix y hy x hx) (pad_cost big d d) (pad_cost big sz d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 125930) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 131264) (by decide)
     bound (by positivity) (array_size big d ord)))
 
 end Sketch

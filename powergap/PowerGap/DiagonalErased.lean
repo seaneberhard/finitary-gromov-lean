@@ -33,7 +33,7 @@ theorem tier_diagonal [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J
     (tier : Tier b a u ε) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 126150) (tower t 126030)⁻¹ Q)
+      (blockTrack t n h*tower t 131484) (tower t 131364)⁻¹ Q)
     {T : (I → D) → ℝ} (norm : energy T ≤ 1)
     (fix : ∀ V ∈ relatives l U,
       4*energy (fun x => T x - turn b V T x) ≤ (ε)^2)

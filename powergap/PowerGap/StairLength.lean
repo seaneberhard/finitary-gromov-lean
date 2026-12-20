@@ -26,7 +26,7 @@ set_option exponentiation.threshold 1200000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-def stairLength (t q j : ℕ) := t^(60001+j*30001)*(q+1)
+def stairLength (t q j : ℕ) := t^(72001+j*36001)*(q+1)
 
 theorem stair_le (big : 600001 ≤ t) (q j : ℕ) :
     1 ≤ stairLength t q j :=
@@ -38,14 +38,14 @@ theorem stair_length (big : 600001 ≤ t) (q j : ℕ) :
     have f := Nat.mul_le_mul_right (q+1) (by omega : 16 ≤ t)
     omega
   unfold coarseBlock stairLength
-  rw [show 60001+(j+1)*30001=60001+j*30001+30000+1 by omega,
-    pow_succ t (60001+j*30001+30000),pow_add t (60001+j*30001) 30000]
+  rw [show 72001+(j+1)*36001=72001+j*36001+36000+1 by omega,
+    pow_succ t (72001+j*36001+36000),pow_add t (72001+j*36001) 36000]
   calc
-    _ = (t^(60001+j*30001)*t^30000)*((4*q+1+(4*q+1))*(1+1)) := by ring
-    _ ≤ _ := by rw [mul_assoc (t^(60001+j*30001)*t^30000) t]; exact Nat.mul_le_mul_left _ a
+    _ = (t^(72001+j*36001)*t^36000)*((4*q+1+(4*q+1))*(1+1)) := by ring
+    _ ≤ _ := by rw [mul_assoc (t^(72001+j*36001)*t^36000) t]; exact Nat.mul_le_mul_left _ a
 
 omit [DecidableEq (Rot E)] in
-theorem stair_terminal {u : ℕ} (big : 600001 ≤ t) (small : u ≤ 30000)
+theorem stair_terminal {u : ℕ} (big : 600001 ≤ t) (small : u ≤ 36000)
     (low : invPower t u ≤ ρ) (high : ρ < invPower t 100)
     (mix : Mixes law (invPower t (u+u))) (q : ℕ) :
     Feasible law q (stairLength t q 0) ρ (invPower t 100) := by

@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{206400}=2+\frac{39}{86}.
+\alpha_{\ast}=1+\frac{300000}{202400}=2+\frac{122}{253}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,17 +48,17 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=206400$, and $H=206400$.
+Put $q=10000$, $D=300000$, $E=202400$, and $H=202400$.
 Let $T_*=600001+2^{2^{360}}$, the lower bound in
 [DivisorScale](PowerGap/DivisorScale.lean). At each integer $t\ge T_*$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 [FixedScales](PowerGap/FixedScales.lean) uses the same length
-$2^{t^{206399}}$ at every step. At an enlarged parameter $u$ the
-number of centers is at most $2^{u^{506404}}$ in the smaller problem.
-[DoubleDepth](PowerGap/DoubleDepth.lean) uses the original dimension
+$2^{t^{202399}}$ at every step. At an enlarged parameter $u$ the
+number of centers is at most $2^{u^{502404}}$ in the smaller problem.
+[RankUpgrade](PowerGap/RankUpgrade.lean) uses the original dimension
 bound $t^{300000}$ to limit how many splits can remain. This allows
 [LatePacking](PowerGap/LatePacking.lean) to lift the separated words
-even if the nominal horizon $2^{u^{206250}}$ exceeds the actual length.
+even if the nominal horizon $2^{u^{202250}}$ exceeds the actual length.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
 
@@ -96,10 +96,10 @@ See [the precise hypotheses](NOTES.md#a-sufficient-estimate-for-a-strict-gain)
 for the separation, word horizon and covering assumptions.
 The proof has six main steps.
 
-1. [SecondSelection](PowerGap/SecondSelection.lean) chooses a block
-   with no cheap splitting. [DoubleSchedule](PowerGap/DoubleSchedule.lean)
-   uses a smaller minimum dimension after the first stage.
-   [SecondExpense](PowerGap/SecondExpense.lean) pays for passing to
+1. [RankSelection](PowerGap/RankSelection.lean) chooses a block
+   with no cheap splitting. [RankDepth](PowerGap/RankDepth.lean)
+   bounds the number of splits when the minimum dimension varies.
+   [RankExpense](PowerGap/RankExpense.lean) pays for passing to
    a real, complex or quaternionic scalar algebra.
 2. [SampleCost](PowerGap/SampleCost.lean) starts the tensor estimate
    at low orders. [TwiceReturn](PowerGap/TwiceReturn.lean) removes

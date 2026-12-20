@@ -81,7 +81,7 @@ theorem symmetric_average (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000
     (p : adjoint Z = Z) (b : ‖B‖ ≤ 1) :
     |law.mean (fun U => tau (B*spun Z U)) - tau B * tau Z| ≤ 64*(dR Q+1)*(dR E)⁻¹ := by
   have h : 5*0+4 ≤ momentOrder t (finrank ℝ E) :=
-    (by decide : 5*0+4 ≤ 600001).trans (big.trans ((Nat.le_self_pow (by decide : 1800 ≠ 0) _).trans (moment_order_base big _)))
+    (by decide : 5*0+4 ≤ 600001).trans (big.trans ((Nat.le_self_pow (by decide : 340 ≠ 0) _).trans (moment_order_base big _)))
   have v := trace_residual_mean big dim a s b z b h
   simp_rw [loop_zero s (spun_symm p _),spun_tau] at v
   rw [expect_sub,Law.mean_const,mul_comm (tau Z)] at v

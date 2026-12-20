@@ -21,33 +21,33 @@ namespace Spectrum
 
 set_option exponentiation.threshold 1200000 in
 theorem large_factor {p : ℕ} (hp : 256^2 ≤ p) :
-    rootFactor p ^ 2250 ≤ p := by
+    rootFactor p ^ 2350 ≤ p := by
   have h := ratio_le (m := 256) (by decide) hp
   have l : 2 ≤ p := le_trans (by decide) hp
-  refine (pow_le_pow_left₀ (rootFactor_pos l).le h 2250).trans ?_
+  refine (pow_le_pow_left₀ (rootFactor_pos l).le h 2350).trans ?_
   have pos : (0:ℝ) < ↑(256-1:ℕ) := by exact_mod_cast (by decide : 0 < 256-1)
   rw [bandRatio,div_pow,div_le_iff₀ (pow_pos pos _)]
-  have u : (256:ℕ)^2250 ≤ 256^2*(256-1)^2250 := by decide
+  have u : (256:ℕ)^2350 ≤ 256^2*(256-1)^2350 := by decide
   exact_mod_cast u.trans (Nat.mul_le_mul_right _ hp)
 
 set_option exponentiation.threshold 1200000
 
 theorem large_product {q t : ℕ} (big : 600001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^188120) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
+    (bound : q ≤ t^196120) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
     (h : ∀ p ∈ s, 256^2 ≤ p) : ∏ p ∈ s, rootFactor p ≤ (t:ℝ)^84 := by
-  apply le_of_pow_le_pow_left₀ (by decide : (2250:ℕ) ≠ 0) (by positivity)
+  apply le_of_pow_le_pow_left₀ (by decide : (2350:ℕ) ≠ 0) (by positivity)
   rw [← prod_pow,← pow_mul]
   have pos (p) (hp : p ∈ s) := rootFactor_pos (Nat.prime_of_mem_primeFactors (sub hp)).two_le
-  refine (Finset.prod_le_prod₀ (fun p hp => pow_nonneg (pos p hp).le 2250)
+  refine (Finset.prod_le_prod₀ (fun p hp => pow_nonneg (pos p hp).le 2350)
     (fun p hp => large_factor (h p hp))).trans ?_
   have d : ∏ p ∈ s, p ∣ q :=
     (Finset.prod_dvd_prod_of_subset _ _ _ sub).trans (Nat.prod_primeFactors_dvd q)
   rw [← Nat.cast_prod]
   exact_mod_cast (Nat.le_of_dvd qp d).trans (bound.trans
-    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 188120 ≤ 84*2250)))
+    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 196120 ≤ 84*2350)))
 
 theorem root_price {q t : ℕ} (big : 600001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^188120) :
+    (bound : q ≤ t^196120) :
     ∑ a ∈ q.divisors, (√(a:ℝ))⁻¹ ≤ (t:ℝ)^192 := by
   let s := q.primeFactors
   have a := below_256 (s := s.filter (· < 256^2))

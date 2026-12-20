@@ -26,15 +26,15 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 1200000
 
 omit [FiniteDimensional ℝ E] in
-theorem opening_size (lo : 1002 ≤ v) (hi : v ≤ 46815) (big : 600001 ≤ t) (h : finrank ℝ E ≤ t^(openDim e)) :
-    2*dR E^2 / power t (2*v-276) ≤ (↑(finrank ℝ E*t^(openDim e+277-2*v):ℕ):ℝ)*(1/2)^2 := by
-  have low : 208550 ≤ openDim e := by unfold openDim; omega
+theorem opening_size (lo : 1002 ≤ v) (hi : v ≤ 48815) (big : 600001 ≤ t) (h : finrank ℝ E ≤ t^(openDim e)) :
+    2*dR E^2 / power t (2*v-287) ≤ (↑(finrank ℝ E*t^(openDim e+288-2*v):ℕ):ℝ)*(1/2)^2 := by
+  have low : 204550 ≤ openDim e := by unfold openDim; omega
   have r : dR E ≤ power t (openDim e) := Nat.cast_le.mpr h
-  have w : 8*power t (openDim e) ≤ power t (openDim e+277-2*v)*power t (2*v-276) := by
+  have w : 8*power t (openDim e) ≤ power t (openDim e+288-2*v)*power t (2*v-287) := by
     rw [power_mul]
     exact power_gain big (by omega) (by norm_num)
   rw [div_le_iff₀ (power_pos big _),Nat.cast_mul]
-  change _ ≤ (dR E*power t (openDim e+277-2*v))*(1/2)^2*power t (2*v-276)
+  change _ ≤ (dR E*power t (openDim e+288-2*v))*(1/2)^2*power t (2*v-287)
   have a := (mul_le_mul_of_nonneg_left r (by norm_num : (0:ℝ) ≤ 8)).trans w
   linarith only [mul_le_mul_of_nonneg_right a (dR_nonneg E)]
 
@@ -42,7 +42,7 @@ variable [Nontrivial E]
 
 theorem OpeningWord.cut (w : OpeningWord t v J W) (big : 600001 ≤ t)
     (h : finrank ℝ E ≤ t^(openDim e)) :
-    ∃ P : Submodule ℝ (E ⊗[ℝ] E), finrank ℝ P ≤ finrank ℝ E*t^(openDim e+277-2*v) ∧
+    ∃ P : Submodule ℝ (E ⊗[ℝ] E), finrank ℝ P ≤ finrank ℝ E*t^(openDim e+288-2*v) ∧
       ‖adAverage W (balancedLength t v) * Pᗮ.starProjection‖ ≤ 1/2 :=
   small_singular (by norm_num : (0:ℝ) < 1/2)
     ((w.ad_mass big).trans (opening_size w.lo w.hi big h))

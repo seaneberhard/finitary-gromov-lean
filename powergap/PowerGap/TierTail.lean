@@ -35,7 +35,7 @@ theorem tier_tail (lo : 3 ≤ u) (big : 600001 ≤ t) (dim : d ≤ t^300000)
   rw [← pow_succ',← pow_succ]
   exact tower_raise big (by omega) (by omega)
 
-theorem tier_dust (lo : 3 ≤ u) (hi : u ≤ 65000) (big : 600001 ≤ t) (dim : d ≤ t^300000) :
+theorem tier_dust (lo : 3 ≤ u) (hi : u ≤ 65700) (big : 600001 ≤ t) (dim : d ≤ t^300000) :
     2*(tower t 66000)⁻¹ ≤ ((2:ℝ)^(t^u))⁻¹ ∧ (d:ℝ)*(2*(tower t 66000)⁻¹) ≤ 1 := by
   have m : 2 ≤ tower t u := (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by omega))
   have a : 2*(tower t 66000)⁻¹ ≤ (tower t u)⁻¹ := by

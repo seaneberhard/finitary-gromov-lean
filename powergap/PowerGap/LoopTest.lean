@@ -105,7 +105,7 @@ theorem Tangent.loop_average (h : Tangent Q J K H) (big : 600001 ≤ t)
     (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum R B X (Sketch.spun Z U) k *
       tau (B*S*insertions X (Sketch.spun Z U) H k))| ≤
-        (tower t 125960)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
+        (tower t 131294)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
   h.weighted big dim a x z (mul_small b s) w k
     (h.loop_weight big dim x z b r e l (by omega)) (by omega)
 

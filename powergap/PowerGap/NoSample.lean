@@ -27,7 +27,7 @@ variable {t i h d k : ℕ} {big : 600001 ≤ t} {L E : Type} [Finite L]
   {Y : E ⊗[ℝ] E}
 
 theorem anchor_square_budget (big : 600001 ≤ t) (dim : d ≤ t^300000)
-    (rk : k*t^(turnRank t d) ≤ d) : k*k ≤ d*t^206320 := by
+    (rk : k*t^(turnRank t d) ≤ d) : k*k ≤ d*t^202320 := by
   have tp : 0 < t := by omega
   apply Nat.le_of_mul_le_mul_right _ (show 0 < t^((turnRank t d)+(turnRank t d)) by positivity)
   rw [pow_add, mul_mul_mul_comm k k, mul_assoc d, ← pow_add, ← pow_add]
@@ -35,19 +35,19 @@ theorem anchor_square_budget (big : 600001 ≤ t) (dim : d ≤ t^300000)
 
 theorem recording_room (big : 600001 ≤ t) (dp : 0 < d)
     (dim : d ≤ t^300000) (rk : k*t^(turnRank t d) ≤ d) :
-    (turns t d)*(d*t^206369) + (18+3)*(k*k) < d*t^206398 := by
+    (turns t d)*(d*t^202369) + (18+3)*(k*k) < d*t^202398 := by
   have p : 1 < t := by omega
-  have b : (18+3)*t^206320 ≤ t^206372 := by
+  have b : (18+3)*t^202320 ≤ t^202372 := by
     refine (Nat.mul_le_mul (show 18+3 ≤ t by omega) le_rfl).trans ?_
     rw [← pow_succ']
     exact Nat.pow_le_pow_right (by omega) (by decide)
-  have c : (turns t d)*t^206369 ≤ t^206372 := by
+  have c : (turns t d)*t^202369 ≤ t^202372 := by
     refine (Nat.mul_le_mul (show (turns t d) ≤ t from (turns_bound _ _).2.trans (by omega)) le_rfl).trans ?_
     rw [← pow_succ']
     exact Nat.pow_le_pow_right (by omega) (by decide)
-  have h : (turns t d)*t^206369 + (18+3)*t^206320 < t^206398 :=
+  have h : (turns t d)*t^202369 + (18+3)*t^202320 < t^202398 :=
     ((Nat.add_le_add c b).trans
-    (power_add (k := 206375) p (by decide) (by decide))).trans_lt
+    (power_add (k := 202375) p (by decide) (by decide))).trans_lt
       (Nat.pow_lt_pow_right p (by decide))
   refine lt_of_le_of_lt (Nat.add_le_add_left
     (Nat.mul_le_mul_left _ (anchor_square_budget big dim rk)) _) ?_
@@ -58,28 +58,28 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
 
 theorem no_sample (a : Ready big i h s U J K)
-    (ord : Fintype.card I ≤ t^1800) (norm : ∑ x, ‖v x‖^2 = 1)
+    (ord : Fintype.card I ≤ t^340) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 126150))
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 126150))
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 131484))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 131484))
     (pairs : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (blockTrack t i h*tower t 126150))
+        (blockTrack t i h*tower t 131484))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
     False := by
   have tp : 0 < t := by omega
   have : Nonempty D := Fintype.card_pos_iff.mp
-    (((by positivity : 0 < t^206397).trans_le a.rank).trans_eq
+    (((by positivity : 0 < t^202397).trans_le a.rank).trans_eq
       (Module.finrank_eq_card_basis b.toBasis))
   obtain ⟨u,near,en⟩ := mass_lists a b ord norm.le flat pairs harm
   have small := sampled_fit a norm flat fixed near
-  have allowed : Fintype.card I ≤ t^125920 := ord.trans (Nat.pow_le_pow_right tp (by decide))
-  have fee : Fintype.card I*t^204400 ≤ t^206340 := by
+  have allowed : Fintype.card I ≤ t^131254 := ord.trans (Nat.pow_le_pow_right tp (by decide))
+  have fee : Fintype.card I*t^201940 ≤ t^202340 := by
     refine (Nat.mul_le_mul_right _ ord).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right tp (by decide)
-  obtain ⟨k,rk,cost⟩ := turned_price a b allowed (by decide : 204400 ≤ 300000) fee test u en (tilt_discard (m := 508) big (defect_symm _ _) small)
-  have dp := (by positivity : 0 < t^206397).trans_le a.rank
+  obtain ⟨k,rk,cost⟩ := turned_price a b allowed (by decide : 201940 ≤ 300000) fee test u en (tilt_discard (m := 508) big (defect_symm _ _) small)
+  have dp := (by positivity : 0 < t^202397).trans_le a.rank
   exact (a.bits.trans cost).not_gt
     (Nat.pow_lt_pow_right (by decide) (recording_room big dp a.dim rk))
 

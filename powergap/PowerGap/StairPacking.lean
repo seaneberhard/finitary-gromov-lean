@@ -38,7 +38,7 @@ theorem short_amplify {l x : ℕ} (big : 600001 ≤ t) (small : 800 ≤ x)
     (by omega) (by omega) (by omega) (by omega) le_rfl (by omega) (by omega)
     dp one sym diff short mix sub sep many
   exact ⟨f,sf.trans (pow_subset_pow_right one (orbit_poly big q j
-    (60001+35*30001) (by decide))),af,cf⟩
+    (72001+35*36001) (by decide))),af,cf⟩
 
 end Sampling
 

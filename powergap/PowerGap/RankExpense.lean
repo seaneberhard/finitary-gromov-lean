@@ -1,10 +1,10 @@
 /- Lean proofs for the group growth gap, 20 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.SecondBlock
-public import PowerGap.SecondStages
+public import PowerGap.RankBlock
+public import PowerGap.RankStages
 
-/-! After a scalar restriction, the discarded corner is affordable in both dimension ranges. -/
+/-! After a scalar restriction, the discarded corner is affordable at the prescribed rank. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -19,15 +19,15 @@ variable {t i j d : ℕ}
 
 variable {v r h : ℕ}
 
-theorem second_price (big : 600001 ≤ t) (rank : t^v ≤ d) (lo : 206398 ≤ v)
-    (fit : r+r+1 ≤ v+206398) (low : h ≤ 2) :
-    h*t^409490+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^206398 := by
+theorem second_price (big : 600001 ≤ t) (rank : t^v ≤ d) (lo : 202398 ≤ v)
+    (fit : r+r+1 ≤ v+202398) (low : h ≤ 2) :
+    h*t^401490+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^202398 := by
   have tp : 0 < t := by omega
-  have first : 2*(h*t^409490) ≤ t^v*t^206398 := by
+  have first : 2*(h*t^401490) ≤ t^v*t^202398 := by
     rw [← mul_assoc,← pow_add]
     exact (Nat.mul_le_mul_right _ (by omega : 2*h ≤ t)).trans
-      ((pow_succ' t 409490).symm.le.trans (Nat.pow_le_pow_right tp (by omega)))
-  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^206398 := by
+      ((pow_succ' t 401490).symm.le.trans (Nat.pow_le_pow_right tp (by omega)))
+  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^202398 := by
     rw [show 2*((18+3)*(h*t^r*(h*t^r))) = (42*h*h)*(t^r*t^r) by ring,
       ← pow_add,← pow_add]
     have b : 42*h*h ≤ t := by
@@ -35,7 +35,7 @@ theorem second_price (big : 600001 ≤ t) (rank : t^v ≤ d) (lo : 206398 ≤ v)
       omega
     exact (Nat.mul_le_mul_right _ b).trans
       ((pow_succ' t _).symm.le.trans (Nat.pow_le_pow_right tp fit))
-  exact le_trans (by omega : h*t^409490+(18+3)*(h*t^r*(h*t^r)) ≤ t^v*t^206398)
+  exact le_trans (by omega : h*t^401490+(18+3)*(h*t^r*(h*t^r)) ≤ t^v*t^202398)
     (Nat.mul_le_mul_right _ rank)
 
 theorem second_room (big : 600001 ≤ t) (rank : t^v ≤ d) (fit : r < v) :
@@ -59,26 +59,36 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {J K : E →L[ℝ] E} {big : 600001 ≤ t} {ρ : ℝ}
 variable [DecidableEq (Rot F)]
 
+theorem SecondBlock.scale (a : SecondBlock big i r ρ s A) :
+    let e := Nat.log t (finrank ℝ F)
+    t^e ≤ finrank ℝ F ∧ 202398 ≤ e ∧ r + 1 < e ∧ r + r + 1 ≤ e + 202398 := by
+  have p : 1 < t := by omega
+  have lo := Nat.le_log_of_pow_le p a.rank
+  have hi := (Nat.log_mono_right (b := t) a.dim).trans_eq (Nat.log_pow p 300000)
+  have pos : 0 < finrank ℝ F := (pow_pos (by omega : 0 < t) _).trans_le a.rank
+  rw [a.range]
+  exact ⟨Nat.pow_log_le_self _ pos.ne',lo,blockRank_budget lo hi⟩
+
 theorem SecondBlock.room (a : SecondBlock big i r ρ s A) : 3*t^r ≤ finrank ℝ F := by
-  rcases a.range with e|⟨e,l⟩
-  · exact second_room big a.rank (by omega)
-  · exact second_room big l (by omega)
+  obtain ⟨base,_,low,_⟩ := a.scale
+  exact second_room big base (by omega)
 
 theorem SecondBlock.price (a : SecondBlock big i r ρ s A) (low : h ≤ 2) :
-    h*t^409490+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^206398 := by
-  rcases a.range with e|⟨e,l⟩
-  · exact second_price big a.rank (by decide) (by omega) low
-  exact second_price big l (by decide) (by omega) low
+    h*t^401490+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^202398 := by
+  obtain ⟨base,lo,_,fit⟩ := a.scale
+  exact second_price big base lo fit low
 
 theorem SecondBlock.remaining (a : SecondBlock big i r ρ s A) (low : h ≤ 2)
     (loss : finrank ℝ F ≤ d+h*t^r) :
-    t^206397 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
-  have p : 0 < t := by omega
-  rcases a.range with e|⟨e,l⟩
-  · exact ⟨second_left (a := 206397) big a.rank (by omega) low loss,
-      Nat.pow_le_pow_right p (e.le.trans (splitSize_lo t d))⟩
-  have z := second_left (a := 250700) big l (by omega) low loss
-  rw [splitSize_large big z,e]
-  exact ⟨(Nat.pow_le_pow_right p (by decide : 206397 ≤ 250700)).trans z,le_rfl⟩
+    t^202397 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
+  obtain ⟨base,lo,small,_⟩ := a.scale
+  have p : 1 < t := by omega
+  let e := Nat.log t (finrank ℝ F)
+  have z : t^(e-1) ≤ d :=
+    second_left big (by rw [show e-1+1 = e by unfold e;omega]; exact base)
+      (by unfold e;omega) low loss
+  refine ⟨(Nat.pow_le_pow_right (by omega) (by unfold e;omega)).trans z,?_⟩
+  rw [a.range]
+  exact Nat.pow_le_pow_right (by omega) (splitAt_mono (Nat.le_log_of_pow_le p z))
 
 end BGT.Gap.Power.Rotations

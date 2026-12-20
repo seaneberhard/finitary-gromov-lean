@@ -37,12 +37,12 @@ theorem empty_cost (big : 600001 ≤ t) {r : ℝ} (pr : 0 ≤ r)
 
 theorem nonempty_cost (big : 600001 ≤ t) {r : ℝ} (pr : 0 ≤ r)
     (slots : r+j ≤ 8*power t a) (dim : power t k ≤ (d:ℝ))
-    (fit : a+a+530+2 ≤ m+k+27000) :
-    (2/power t m)*(r+j)^2*(d:ℝ)⁻¹*(51001*(power t 27000)⁻¹) ≤ (power t 530)⁻¹ := by
+    (fit : a+a+530+2 ≤ m+k+45000) :
+    (2/power t m)*(r+j)^2*(d:ℝ)⁻¹*(51001*(power t 45000)⁻¹) ≤ (power t 530)⁻¹ := by
   have p := (power_pos big _).trans_le dim
   have f := power_pos big m
   have g := power_pos big 530
-  have h := power_pos big 27000
+  have h := power_pos big 45000
   have w := power_gain_two big fit (by norm_num : (6528128:ℝ) ≤ 600001^2)
   simp only [← power_mul] at w
   have x := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) slots 2) g.le

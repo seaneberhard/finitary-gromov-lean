@@ -29,15 +29,15 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 
 theorem tier_repeat {B M : ℕ} {τ : ℝ} (a : Ready big i h s U J K)
     (prev : Reject b s U J K M τ) (ord : Fintype.card I ≤ M)
-    (cap : τ ≤ scalarTrack t i h*tower t 119350)
+    (cap : τ ≤ blockTrack t i h*tower t 121750)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : StableSpread L (power t B) (t^208400))
-    (captures : Captures (relatives s U) _root_.id (t^208400)
-      (scalarTrack t i h*tower t 119350) (tower t 119230)⁻¹ Q)
+    (spread : StableSpread L (power t B) (t^(splitSize t (finrank ℝ E))))
+    (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
+      (blockTrack t i h*tower t 121750) (tower t 121630)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
     (q : ℕ) (cost : (tower t 5)^q*ε ≤ τ) :
     ∃ H ∈ L, ‖firstOp Qᗮ.starProjection (T-H)‖ ≤
-      3*(tower t 119230)⁻¹ + (2/3:ℝ)^q := by
+      3*(tower t 121630)⁻¹ + (2/3:ℝ)^q := by
   induction q generalizing T ε with
   | zero =>
     refine ⟨0, L.zero_mem, ?_⟩

@@ -29,23 +29,23 @@ set_option exponentiation.threshold 1200000
 
 theorem assembly_protected {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
-    (big : 600001 ≤ t) (dim : t^211498 ≤ finrank ℝ E)
+    (big : 600001 ≤ t) (dim : t^209697 ≤ finrank ℝ E)
     (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t 920)^2) :
-    StableSpread (inserts b c J K) (power t 920) (t^208400) := by
+    StableSpread (inserts b c J K) (power t 920) (t^(splitSize t (finrank ℝ E))) := by
   refine ⟨assembly_energy_spread b c jk pos small (power_pos big _) size,?_⟩
   intro P rank H h
   have sqr : (power t 920)^2 = power t 1840 := by rw [sq,power_mul]
-  have u : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 208400 := by
+  have u : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t (splitSize t (finrank ℝ E)) := by
     rw [sqr] at size
-    linarith only [size,power_mono big (by decide : 1840 ≤ 208400),
+    linarith only [size,power_mono big (by have := splitSize_lo t (finrank ℝ E); omega : 1840 ≤ (splitSize t (finrank ℝ E))),
       Nat.cast_nonneg (α := ℝ) (Fintype.card (I × UnitIndex J K))]
-  have rp : (finrank ℝ P:ℝ) ≤ power t 208400 := Nat.cast_le.mpr rank
-  have room : 4000*power t 1840*power t 208400 ≤ (finrank ℝ E:ℝ) := by
+  have rp : (finrank ℝ P:ℝ) ≤ power t (splitSize t (finrank ℝ E)) := Nat.cast_le.mpr rank
+  have room : 4000*power t 1840*power t (splitSize t (finrank ℝ E)) ≤ (finrank ℝ E:ℝ) := by
     rw [mul_assoc,power_mul]
-    exact (power_gain big (by decide : 1840+208400 < 211498) (by norm_num)).trans
-      (Nat.cast_le.mpr dim)
+    exact (power_gain big (by omega : 1840+(splitSize t (finrank ℝ E)) < (splitSize t (finrank ℝ E))+3097) (by norm_num)).trans
+      (Nat.cast_le.mpr (split_power big dim le_rfl))
   have cap : (finrank ℝ E:ℝ)*‖firstOp P.starProjection H‖^2 ≤
-      (5*power t 208400)*(2*‖H‖^2) :=
+      (5*power t (splitSize t (finrank ℝ E)))*(2*‖H‖^2) :=
     (insertion_rank b c jk pos small P H h).trans
       (mul_le_mul_of_nonneg_right (by linarith only [rp,u]) (by positivity))
   apply le_of_sq_le_sq _ (by positivity)

@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.PairPeak
+public import PowerGap.PairBudget
 
 /-! The first marginal of a unit tensor is a positive contraction of trace one. The matrix identification is compatible with transposition, contractions and orthogonal changes of basis. -/
 

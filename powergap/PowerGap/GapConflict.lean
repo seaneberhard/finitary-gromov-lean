@@ -30,14 +30,14 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem gap_conflict (big : 600001 ≤ t) (rank : 211480+(l+l) ≤ e+1)
+theorem gap_conflict (big : 600001 ≤ t) (rank : 209680+(l+l) ≤ e+1) (sharp : 209700+3*l ≤ e+3300)
     (one : 1 ∈ D) (step : j ≤ n) (level : 20 ≤ l)
     (none : GapAt t e l (D^gapSpan t q n) J)
     (good : HigherStart t (l-3) J (D^(6*orbitLength t q j))) : False := by
   have tight : arcThreshold t e ^ 2 < invPower t ((l-3+4+1087)+(l-3+4+1087)) := by
     rw [arcThreshold,sq,invPower_mul]
     exact (lt_mul_of_one_lt_left (invPower_pos big _) (by norm_num : (1:ℝ) < 2)).trans_le
-      (invPower_gain big (by omega) (by norm_num))
+      (invPower_gain big (by unfold Rotations.splitAt; split <;> omega) (by norm_num))
   have room := gap_wide_twelve big q step
   rcases good with ⟨V,v,hi,d⟩|⟨V,v,y,u⟩
   · rw [← pow_mul] at v

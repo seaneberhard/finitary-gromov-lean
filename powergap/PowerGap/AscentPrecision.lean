@@ -28,20 +28,15 @@ variable [DecidableEq (Rot E)]
 variable {t i h q j k n : ℕ} {big : 600001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem score_precision_at {e z : ℕ} (fit : 208500+z < e) (big : 600001 ≤ t) {d r : ℝ}
-    (h : power t e ≤ d) (w : r ≤ power t 208500) :
+theorem score_precision_at {e z u : ℕ} (fit : u+z < e) (big : 600001 ≤ t) {d r : ℝ}
+    (h : power t e ≤ d) (w : r ≤ power t u) :
     64*(r+1)*d⁻¹ ≤ invPower t z := by
   have p : 0 < d := (power_pos big _).trans_le h
   rw [invPower,← div_eq_mul_inv,← one_div,div_le_div_iff₀ p (power_pos big _),one_mul]
-  have a : 64*(r+1) ≤ 128*power t 208500 := by linarith only [w,power_one big 208500]
+  have a : 64*(r+1) ≤ 128*power t u := by linarith only [w,power_one big u]
   refine (mul_le_mul_of_nonneg_right a (power_pos big _).le).trans ?_
   rw [mul_assoc,power_mul]
   exact (power_gain big fit (by norm_num)).trans h
-
-theorem score_precision (big : 600001 ≤ t) {d r : ℝ}
-    (h : power t 211300 ≤ d) (w : r ≤ power t 208500) :
-    64*(r+1)*d⁻¹ ≤ invPower t 2000 :=
-  score_precision_at (by decide) big h w
 
 theorem resolution_cost (big : 600001 ≤ t) (j : ℕ) :
     power t 300000*resolution t (j+1) ≤ invPower t 208500 := by

@@ -37,27 +37,6 @@ def variedTests (z : ℂ) (N : ℕ) (P S A X : E →L[ℝ] E) (D : ℕ → E →
   ‖realPoly N (rightTest S A (X^(m+1)) D) z -
     realPoly N (rightTest (P*S) (P*A) (X^(m+1)) D) z‖ ≤ tol*2^m
 
-theorem left_cost {F : ℕ → E →L[ℝ] E}
-    (l : N ≤ 2^h) (t : Thin (1-P) ε) (e : 0 ≤ ε)
-    (p : ‖S‖ ≤ 1) (f : ∀ i, ‖F i‖ ≤ 1) :
-    Charge N (debit h N ε) (fun z => fixedTests z N P S F) := by
-  apply unweighted l
-  intro i _
-  have d : Thin (S-P*S) ε := by simpa only [sub_mul,one_mul] using t.right p
-  rw [leftTest,leftTest,← map_sub,← sub_mul,← map_sub,tau_comm]
-  exact (d.adj _ (f i)).trans (by linarith)
-
-theorem right_cost {F : ℕ → E →L[ℝ] E}
-    (l : N ≤ 2^h) (u : ‖P‖ ≤ 1) (t : Thin (1-P) ε) (x : ‖X‖ ≤ 1)
-    (p : ‖S‖ ≤ 1) (q : ‖A‖ ≤ 1) (f : ∀ i, ‖F i‖ ≤ 1) :
-    Charge N (2*debit h N ε) (fun z => ∀ m ≤ N, variedTests z N P S A X F m) := by
-  refine row_charge (R := fun m z => variedTests z N P S A X F m) (debit_nonneg _ _ _) ?_ _
-  intro m
-  apply weighted l
-  intro i _
-  rw [two_mul]
-  exact two_trace_change u t p q (f i) (pow_small x _)
-
 end Disc
 
 end Sketch

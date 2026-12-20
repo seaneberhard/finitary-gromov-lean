@@ -5,7 +5,7 @@ public import PowerGap.CoreCluster
 public import PowerGap.CoreFee
 public import PowerGap.SieveLevels
 
-/-! Using a common subspace costs at most 417000 powers of the base in the logarithm of the covering number. -/
+/-! Charge the square of the chosen rank on a common subspace. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -36,15 +36,15 @@ abbrev Common (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
 omit [Nontrivial E] [DecidableEq (Rot E)] in
 theorem common_budget (big : 600001 ≤ t) (g : ArcScale t e (finrank ℝ E)) :
     CoreBudget E (arcThreshold t e) (tower t 50)⁻¹ (tower t 40)⁻¹
-      (coreH t) (coreM t) (t^208425) := by
-  have v := pow_pos (by omega : 0 < t) 208425
-  have x : 4 * t^208425 < finrank ℝ E := by
+      (coreH t) (coreM t) (t^((Rotations.splitAt e)+25)) := by
+  have v := pow_pos (by omega : 0 < t) ((Rotations.splitAt e)+25)
+  have x : 4 * t^((Rotations.splitAt e)+25) < finrank ℝ E := by
     have l := g.lo
     exact (Nat.mul_lt_mul_of_pos_right (by omega : 4 < t) v).trans_le
-      ((pow_succ' t 208425).symm.le.trans ((Nat.pow_le_pow_right (by omega)
-        (show 208425+1 ≤ e by omega)).trans g.lower))
+      ((pow_succ' t ((Rotations.splitAt e)+25)).symm.le.trans ((Nat.pow_le_pow_right (by omega)
+        (show ((Rotations.splitAt e)+25)+1 ≤ e by unfold Rotations.splitAt; split <;> omega)).trans g.lower))
   exact ⟨pow_pos (by decide) _,pow_pos (by decide) _,(arcThreshold_pos big e).le,
-    arcThreshold_small big g.lo,arcThreshold_few_at (by decide) big g.lo g.upto,
+    arcThreshold_small big g.lo,arcThreshold_few_at (by omega) big g.lo g.upto,
     inv_nonneg.mpr (tower_pos _ _).le,core_room big,x,
     (core_walk big g.max).trans (by exact_mod_cast v),inv_nonneg.mpr (tower_pos _ _).le,
     core_many big g.max⟩
@@ -52,7 +52,7 @@ theorem common_budget (big : 600001 ≤ t) (g : ArcScale t e (finrank ℝ E)) :
 theorem Common.thin [Finite I] (p : Common t D J S R) (big : 600001 ≤ t)
     (g : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : Early D J (arcThreshold t e) θ) (le : (tower t 39)⁻¹ ≤ δ)
-    (room : 417000 ≤ e+(j+4))
+    (room : (2*(Rotations.splitAt e)+200) ≤ e+(j+4))
     (cap : ∀ T ⊆ S, ThinFamily T R J → T.card ≤ 2^(finrank ℝ E*t^(j+4))) :
     price S R δ ≤ 2^(finrank ℝ E*t^(j+5)) :=
   (CoreGuard.cluster p s b (l := t^50) (q := t^40) (common_budget big g)

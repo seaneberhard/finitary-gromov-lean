@@ -46,7 +46,7 @@ theorem score_room (big : 600001 ≤ t) (vp : 0 < v)
 
 theorem weighted_cost (big : 600001 ≤ t) (vp : 0 < v)
     (pos : 0 ≤ x) (hi : x ≤ ((t:ℝ)^(v-1))⁻¹) :
-    ((t^(2*v):ℕ):ℝ)*((t:ℝ)^258*x^2) ≤ (t:ℝ)^260 := by
+    ((t^(2*v):ℕ):ℝ)*((t:ℝ)^263*x^2) ≤ (t:ℝ)^265 := by
   have tp : (1:ℝ) ≤ t := by exact_mod_cast (by omega : 1 ≤ t)
   rw [Nat.cast_pow]
   refine le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left

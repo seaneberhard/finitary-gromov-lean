@@ -1,11 +1,12 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.RayPath
+public import PowerGap.ArcRestart
+public import PowerGap.ArcPath
 public import PowerGap.GapConflict
 public import PowerGap.FirstAscent
 
-/-! Projected conditioning needs only the first power of the initial trace for precision. -/
+/-! The filtered charge covers all doublings on the coarse mesh. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -29,10 +30,11 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem Design.ray_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
+theorem Design.arc_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (o : LargeOrbit (relatives s₀ R) t q j b c) (step : j ≤ n)
-    (lo : 400 < b₀) (top : b₀ ≤ 59622)
+    (o : ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c) (step : j ≤ n)
+    (lo : 400 < b₀) (top : b₀ ≤ 60822)
+    (sharp : 209700+3*gapIndex b₀ ≤ e+3300)
     (fit : (gapIndex b₀-3)+8 < 35310)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J)
     (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀))))*b.card)
@@ -42,19 +44,23 @@ theorem Design.ray_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
   have fit' := gap_index_fits lo top
   have rank := Ready.gap_rank scale p fit'.2.1 none
   have hv : power t e ≤ dR E := Nat.cast_le.mpr scale.lower
-  have sz : dR Q ≤ power t 208500 :=
-    Nat.cast_le.mpr (d.rank.trans (Nat.pow_le_pow_right (by omega) (by decide)))
-  have q : 208500+(b₀+4) < e := by unfold gapIndex at rank; omega
+  have sz : dR Q ≤ power t (Rotations.splitAt e) := by
+    rw [← scale.split_eq]
+    exact Nat.cast_le.mpr d.rank
+  have q : (Rotations.splitAt e)+(b₀+4) < e := by unfold gapIndex at rank sharp; unfold Rotations.splitAt; split <;> omega
   have rP : dR P ≤ 4*dR Q := by unfold dR; exact_mod_cast forbidden_rank J K Q
   have pp : exceptionalRatio P ≤ invPower t (b₀+4) := by
     refine le_trans ?_ (score_precision_at q big hv sz)
     exact mul_le_mul_of_nonneg_right (by linarith only [rP,dR_nonneg Q]) (inv_nonneg.mpr (dR_nonneg E))
-  obtain ⟨f,r,v,cost,z⟩ := ray_finish (r := gapGain b₀) (ℓ := gapIndex b₀) p d
-    (P := P) rfl o price (by omega) pp (by omega) hi (by unfold gapGain; omega)
+  have avg : invPower t b₀ ≤ |tau (rotMean b)| := by
+    rw [← mean_trace]
+    exact (le_expect (o.nonempty (Ready.has_one p)) hi).trans (le_abs_self _)
+  obtain ⟨f,r,v,cost,z⟩ := arc_finish (r := gapGain b₀) (ℓ := gapIndex b₀) p d
+    (P := P) rfl o price (by omega) pp (by omega) avg (by unfold gapGain; omega)
   have dp : 0 < finrank ℝ E := finrank_pos
-  have h := new_start fit p d o r v cost (gap_cost big dp lo top le_rfl)
+  have h := arc_restart fit p d o r v cost (gap_cost big dp lo top le_rfl)
     (by rwa [Nat.sub_add_cancel (by omega : 3 ≤ gapIndex b₀)])
-  exact gap_conflict big rank (Ready.has_one p) step fit'.1 none h
+  exact gap_conflict big rank sharp (Ready.has_one p) step fit'.1 none h
 
 end Sketch
 end BGT.Gap.Power.Rotations

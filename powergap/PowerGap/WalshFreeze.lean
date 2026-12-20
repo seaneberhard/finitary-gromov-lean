@@ -42,37 +42,5 @@ theorem tagged_probe_change [Nonempty D] (b : OrthonormalBasis D ℝ E) (u : Tab
   simp only [map_smul,← smul_sub,norm_smul,sign_norm,one_mul]
   exact le.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le_univ _)) p)
 
-variable {A : Type} [Finite A] {s : Finset A}
-
-omit [DecidableEq I] [DecidableEq L] in
-theorem freeze_tagged [Nonempty D] (ne : s.Nonempty) (U : A → Rot E) (W : Rot E)
-    (b : OrthonormalBasis D ℝ E) (u : I → Table M D) (tag : GoodTag q f)
-    (l : ℕ) (ρ : ℝ) :
-    ∃ r ⊆ s, r.Nonempty ∧
-      price s U ρ ≤ 2^((l+3)*((Fintype.card (I × M)+qᶜ.card)*finrank ℝ E))*price r U ρ ∧
-      ∀ a ∈ r, ∀ c ∈ r, ∀ i j,
-        ‖((U a*W)⁻¹*(U c*W)) (probe b (tagged f (u i)) j)-probe b (tagged f (u i)) j‖ ≤
-          2*((2:ℝ)^l)⁻¹ := by
-  let T := (I × M) ⊕ ↥(qᶜ)
-  let e := Fintype.equivFin T
-  let v : T → E := Sum.elim (fun p => goodProbe b q (u p.1) p.2) (fun x => b x)
-  have vn (p : T) : ‖v p‖ ≤ 1 := by
-    cases p with
-    | inl x => exact good_probe_norm _ _ _ _
-    | inr x => exact (b.orthonormal.norm_eq_one x.val).le
-  obtain ⟨r,sub,good,keep,k⟩ := fix_tuple ne U (fun x => W (v (e.symm x)))
-    (fun x => (W.norm_map _).le.trans (vn _)) l ρ
-  rw [show Fintype.card T = Fintype.card (I × M)+qᶜ.card by
-    unfold T; rw [Fintype.card_sum,Fintype.card_coe]] at keep
-  refine ⟨r,sub,good,keep,fun a ha c hc i j => ?_⟩
-  have m (p : T) : ‖((U a*W)⁻¹*(U c*W)) (v p)-v p‖ ≤ ((2:ℝ)^l)⁻¹ := by
-    have d := k c hc a ha (e p)
-    rw [e.symm_apply_apply] at d
-    rw [← (U a*W).norm_map,map_sub]
-    change ‖(U a*W) ((U a*W).symm ((U c*W) (v p)))-(U a*W) (v p)‖ ≤ _
-    rwa [LinearIsometryEquiv.apply_symm_apply]
-  exact tagged_probe_change b _ tag (by positivity) j.1 j.2 (m (.inl (i,j.1)))
-    (fun x hx => m (.inr ⟨x,hx⟩))
-
 end Sketch
 end BGT.Gap.Power.Rotations

@@ -55,13 +55,10 @@ theorem Design.ascend_at (p : Ready big i h S R J K) (d : Design law Q q t i h S
 
 theorem Design.accurate (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K) :
     64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t 2000 := by
-  have dim : power t 211300 ≤ dR E := by
-    refine (power_mono big (by decide : 211300 ≤ 211498)).trans ?_
-    unfold power dR; exact_mod_cast p.rank
-  have rank : dR Q ≤ power t 208500 := by
-    refine le_trans ?_ (power_mono big (by decide : 208400 ≤ 208500))
-    unfold power dR; exact_mod_cast d.rank
-  exact score_precision big dim rank
+  have dim : power t ((splitSize t (finrank ℝ E))+3097) ≤ dR E :=
+    Nat.cast_le.mpr (split_power big p.rank le_rfl)
+  have rank : dR Q ≤ power t (splitSize t (finrank ℝ E)) := Nat.cast_le.mpr d.rank
+  exact score_precision_at (by omega) big dim rank
 
 theorem Design.ascend (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)

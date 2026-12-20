@@ -28,16 +28,6 @@ def rayFlatTest (P : Submodule ℝ E) (a : Finset (Rot E)) (U Z X : Rot E) :=
   2*(⟪point X,frame (rayMean P a)⟫ + ⟪point X,frame (shifted (rayMean P a) U Z)⟫) -
     2*rayScore P a - 2*⟪frame (rayMean P a),frame (shifted (rayMean P a) U Z)⟫
 
-theorem ray_round (P : Submodule ℝ E) (h : a.Nonempty)
-    (z : ‖op (X*U*Y⁻¹) - op Z‖ ≤ ε) :
-    rayTest P a U (X,Y) ≤ rayFlatTest P a U Z X + 4*ε := by
-  have α := shifted_error (rayMean_small P h) U z (norm_op X)
-  change |⟪point X,_⟫ - ⟪point X,_⟫| ≤ ε at α
-  rw [shifted_dot] at α
-  have β := shifted_error (rayMean_small P h) U z (rayMean_small P h)
-  simp only [rayTest,rayFlatTest]
-  linarith only [(abs_le.mp β).1,(abs_le.mp α).2]
-
 theorem ray_flat (h : b.Nonempty) (P : Submodule ℝ E) (Z : Rot E)
     (small : 10^10*(rayScore P a+exceptionalRatio P)^2 ≤ rayScore P a)
     (mix : ‖frame (P.starProjection*op U*adjoint (rayMean P a))‖^2 ≤

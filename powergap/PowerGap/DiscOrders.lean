@@ -31,7 +31,7 @@ theorem orders_cost (l : N ≤ 2^h) (p : ‖P‖ ≤ 1) (t : Thin (1-P) ε) (ep 
     (cx : Commute J X) (cy : Commute J Z) (c : Commute J (op U))
     (v : GoodTrace N η (screen P (units4 J K)) X Z U)
     (w : GoodTrace N η (screen P (units4 J K)) Z X U⁻¹) (e : η ≤ tol) :
-    Charge N (144*debit h N ε) (ordered N (momentsOf J X (spun Z U))
+    Charge N (144*arcDebit h N ε) (ordered N (momentsOf J X (spun Z U))
       (momentsOf J (spun Z U) X)) := by
   have j := scalar_skew (scalar_cases s).1
   have d := commute_adj c j

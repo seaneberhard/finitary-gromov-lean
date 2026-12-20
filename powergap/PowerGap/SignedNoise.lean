@@ -41,14 +41,12 @@ theorem noise_value (X Y : Rot E) (a : Draw E) :
     mul_assoc,← signed_defect X a]
   rfl
 
-theorem Mixes.noise (h : Mixes law r) (size : ‖vector X‖^2 ≤ 4*r) (Y : Rot E) :
+theorem StepMix.noise (h : StepMix law r X) (Y : Rot E) :
     (sample law).avg (fun a =>
       ‖vector (Y*signed X a)-vector Y-action a (vector X)‖^2) ≤
         4*r*‖vector Y‖^2+16*r^2 := by
-  have a := h _ _ (defect_bound Y) (defect_bound X) (defect_symm X)
-  rw [defect_trace,defect_trace] at a
   simp only [noise_value,sample,Pool.avg_pair,Pool.const]
-  exact a.trans (by linarith only [mul_le_mul_of_nonneg_left size (sq_nonneg ‖vector Y‖)])
+  exact h Y
 
 end Sampling
 

@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.LinearMixing
+public import PowerGap.StepMix
 
 /-! Averaging the two signs leaves only the squared displacement. Two independent rotations estimate the norm of the remaining drift. -/
 
@@ -44,29 +44,19 @@ theorem drift_formula (X : Rot E) (law : Law E) :
   rw [← Pool.apply,sample,Pool.avg_pair]
   simp only [coin_vector,Pool.smul]
 
-theorem Mixes.cross (h : Mixes law r) (X U : Rot E) :
-    (lawPool law).avg (fun a =>
-      ⟪frame (spun (defect X) U),frame (spun (defect X) a.2)⟫) ≤
-        ‖vector X‖^2*‖vector X‖^2+16*r^2 := by
-  have b : ‖spun (defect X) U‖ ≤ 4 := by rw [← defect_action]; exact defect_bound _
-  have a := h _ _ b (defect_bound X) (defect_symm X)
-  rw [spun_tau,defect_trace] at a
-  simp only [frame_inner,spun_symm (defect_symm X)]
-  exact a
-
-theorem Mixes.drift (h : Mixes law r) (size : ‖vector X‖^2 ≤ 4*r) :
+theorem StepMix.drift (h : StepMix law r X) (size : ‖vector X‖^2 ≤ 4*r) :
     ‖((sample law).avg action) (vector X)‖^2 ≤ 16*r^2 := by
   have bb (a : Mark E) : ⟪frame (spun (defect X) a.2),
       (lawPool law).avg (fun v => frame (spun (defect X) v.2))⟫ ≤
-        ‖vector X‖^2*‖vector X‖^2+16*r^2 := by
+        4*r*‖vector X‖^2+16*r^2 := by
     rw [← Pool.right]
-    exact h.cross X a.2
+    exact h.cross a.2
   have b := (lawPool law).bound (fun a _ => bb a)
   let F := fun a : Mark E => frame (spun (defect X) a.2)
   have d := ((lawPool law).left F ((lawPool law).avg F)).symm.trans_le b
   rw [real_inner_self_eq_norm_sq] at d
   unfold F at d
-  have a := pow_le_pow_left₀ (sq_nonneg _) size 2
+  have a := mul_le_mul_of_nonneg_left size ((sq_nonneg _).trans size)
   rw [drift_formula,norm_smul,Real.norm_eq_abs,abs_neg,abs_of_nonneg (by norm_num),mul_pow]
   linarith only [a,d,sq_nonneg r]
 

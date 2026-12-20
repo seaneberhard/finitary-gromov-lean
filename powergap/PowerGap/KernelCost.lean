@@ -22,7 +22,7 @@ def rowLoss (d : ℕ) : ℕ := 2^(4*d)
 
 theorem rowLoss_pos (d : ℕ) : 0 < rowLoss d := by unfold rowLoss; positivity
 
-theorem row_afford (big : 600001 ≤ t) (large : t^211498 ≤ d)
+theorem row_afford (big : 600001 ≤ t) (large : t^209697 ≤ d)
     (cost : r ≤ 2^(2*d)) :
     2*(rowLoss d:ℝ)⁻¹*r ≤ invPower t 36000 := by
   have p : 0 < t := by omega
@@ -41,7 +41,7 @@ theorem row_afford (big : 600001 ≤ t) (large : t^211498 ≤ d)
   unfold power
   exact_mod_cast c
 
-theorem row_small (big : 600001 ≤ t) (large : t^211498 ≤ d) :
+theorem row_small (big : 600001 ≤ t) (large : t^209697 ≤ d) :
     (rowLoss d:ℝ)⁻¹ ≤ invPower t 36000 := by
   have h := row_afford big large (one_le_pow₀ (by decide : (1:ℕ) ≤ 2) : 1 ≤ 2^(2*d))
   rw [Nat.cast_one,mul_one] at h

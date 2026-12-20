@@ -29,7 +29,7 @@ def testProd {I : Type} [Fintype I] (z w : I → E) (U : Rot E) :=
 def MomentLaw (law : Law E) (t : ℕ) (Q : Submodule ℝ E) (J K : E →L[ℝ] E) :=
   ∀ V, Admissible Q J K V → ∀ {I : Type} [Fintype I], Fintype.card I ≤ momentOrder t (finrank ℝ E) →
     ∀ z w : I → E, (∀ j, ‖z j‖ ≤ 1) → (∀ j, ‖w j‖ ≤ 1) →
-      |law.mean (testProd z w) - law.mean (fun U => testProd z w (V*U))| ≤ (tower t 119200)⁻¹
+      |law.mean (testProd z w) - law.mean (fun U => testProd z w (V*U))| ≤ (tower t 121600)⁻¹
 
 section
 variable {I D F : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
@@ -61,18 +61,18 @@ end
 variable [Finite A] [FiniteDimensional ℝ E] [DecidableEq (Rot E)] {s : Finset A} {U : A → Rot E}
 
 theorem design_from_comparison (a : Ready big i h s U J K)
-    (captures : Captures (relatives s U) id (t^208400)
-      (scalarTrack t i h*tower t 119350) (tower t 119230)⁻¹ Q)
-    (test : law.Compares (relatives s U) (scalarTrack t i h)
-      (scalarTrack t i h*tower t 119330) (scalarTrack t i h*tower t 119330)) :
+    (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
+      (blockTrack t i h*tower t 121750) (tower t 121630)⁻¹ Q)
+    (test : law.Compares (relatives s U) (blockTrack t i h)
+      (blockTrack t i h*tower t 121730) (blockTrack t i h*tower t 121730)) :
     MomentLaw law t Q J K := by
   classical
   intro V v I _ ord z w n m
   let D := Fin (finrank ℝ E)
   let F := EuclideanSpace ℝ (I → D)
-  obtain ⟨Q',r',c'⟩ := common a
+  obtain ⟨Q',r',c',fixed⟩ := stable_cover a
   obtain ⟨b,z,wz⟩ := CutGram.align (forbidden J K Q')
-  have prep : Prepared b a := ⟨Q',z,r',wz,c'⟩
+  have prep : Prepared b a := ⟨Q',z,r',wz,c',fixed⟩
   let c : OrthonormalBasis (I → D) ℝ F := EuclideanSpace.basisFun _ _
   apply testProd_displace b c w m
   apply path_invariance b a prep captures c ord _ (mean_norm _ (productAt_bound b c n)) _ v
@@ -84,18 +84,19 @@ theorem design_from_comparison (a : Ready big i h s U J K)
   exact design_precision big a.dim (ord.trans (moment_order_le big _)) i h
 
 theorem short_design (a : Ready big i h s U J K) :
-    ∃ (Q : Submodule ℝ E) (law : Law E) (q : ℕ), finrank ℝ Q ≤ t^208400 ∧
-      law.Short (relatives s U) q ∧ q ≤ 2^(t^211290) ∧
-      q*scalarTrack t i h ≤ (tower t 119315)⁻¹ ∧ MomentLaw law t Q J K := by
-  obtain ⟨Q,rk,cap⟩ := common a
+    ∃ (Q : Submodule ℝ E) (law : Law E) (q : ℕ), finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
+      law.Short (relatives s U) q ∧ q ≤ 2^(t^209490) ∧
+      q*blockTrack t i h ≤ (tower t 121715)⁻¹ ∧ MomentLaw law t Q J K ∧
+      Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 121765) := by
+  obtain ⟨Q,rk,cap,fixed⟩ := stable_cover a
   have p := track_positive big i h
-  have ep := mul_pos p (tower_pos t 119330)
+  have ep := mul_pos p (tower_pos t 121730)
   obtain ⟨j,low,high⟩ := integral_step ep (design_small big a.index a.stage)
   have fee := design_length big a.dim i h high
-  obtain ⟨ν,short,test⟩ := short_law (a := 0) (l := t^211290)
+  obtain ⟨ν,short,test⟩ := short_law (a := 0) (l := t^209490)
     (relatives s U) ep p (track_box big i h) low le_rfl
   rw [pow_zero,inv_one,mul_one] at test
-  exact ⟨Q,ν,_,rk,short,fee.2,fee.1,design_from_comparison a cap test⟩
+  exact ⟨Q,ν,_,rk,short,fee.2,fee.1,design_from_comparison a cap test,fixed⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations

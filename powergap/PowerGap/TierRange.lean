@@ -21,20 +21,21 @@ variable {I : Type} [Fintype I] [DecidableEq I] {β : ℝ}
 set_option exponentiation.threshold 1200000
 variable {t d j k l m a u : ℕ}
 
-structure TierRange (l m k u : ℕ) : Prop where
-  dim : 211498 ≤ k
-  order : l ≤ 119120
+structure TierRange (l m k u a : ℕ) : Prop where
+  grade : 206600 ≤ a
+  dim : 209697 ≤ k
+  order : l ≤ 121520
   samples : m ≤ 300000
   cutoff : l < (u-1)+m
-  two : u+l+27000 < m+m
-  one : u+l+27000 < m+k
-  basic : l+l+27000 < m+k
-  empty : 208400+208400+(208400+208400)+530 < m+k+(k+k)
-  saved : 208400+208400+530+2 ≤ m+k+27000
+  two : l+45000 < m+m
+  one : l+45000 < m+k
+  basic : l+l+45000 < m+k
+  empty : a+a+(a+a)+530 < m+k+(k+k)
+  saved : a+a+530+2 ≤ m+k+45000
 
-theorem tier_ledger (big : 600001 ≤ t) (rg : TierRange l m k u)
+theorem tier_ledger (big : 600001 ≤ t) (rg : TierRange l m k u a)
     (dim : t^k ≤ d) (count : j ≤ 2*t^l) :
-    Ledger (t^u) (2/power t m) d j 0 (power t 27000)⁻¹ := by
+    Ledger (t^u) (2/power t m) d j 0 (power t 45000)⁻¹ := by
   have p : 0 < t := by omega
   have slots : (j:ℝ) ≤ 2*power t l := by unfold power; exact_mod_cast count
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
@@ -43,24 +44,24 @@ theorem tier_ledger (big : 600001 ≤ t) (rg : TierRange l m k u)
     (power_one big _).trans g,Nat.cast_nonneg _,?_,tier_pair big slots rg.two,
     tier_cross big slots g rg.one,tier_harmonic big le_rfl x g rg.basic⟩
   rw [← one_div]
-  have b : (1000000:ℝ) ≤ power t 27000 := by
-    have z := mul_le_mul (power_big big 1 le_rfl) (power_big big 26999 (by decide))
+  have b : (1000000:ℝ) ≤ power t 45000 := by
+    have z := mul_le_mul (power_big big 1 le_rfl) (power_big big 44999 (by decide))
       (by norm_num) (power_pos big _).le
     rw [power_mul] at z
     exact (by norm_num : (1000000:ℝ) ≤ 600001*600001).trans z
   exact one_div_le_one_div_of_le (by norm_num) b
 
-theorem tier_pay (big : 600001 ≤ t) {r : ℕ} (ex : r ≤ 4*t^208400)
-    (rg : TierRange l m k u) (dim : t^k ≤ d) (count : j ≤ 2*t^l) :
+theorem tier_pay (big : 600001 ≤ t) {r : ℕ} (ex : r ≤ 4*t^a)
+    (rg : TierRange l m k u a) (dim : t^k ≤ d) (count : j ≤ 2*t^l) :
     (2/power t m)*(r+j:ℝ)^2*(d:ℝ)⁻¹*
-      ((10*(r:ℝ)*(d:ℝ)⁻¹)^2+51001*(power t 27000)⁻¹) ≤ 3*(power t 530)⁻¹ := by
+      ((10*(r:ℝ)*(d:ℝ)⁻¹)^2+51001*(power t 45000)⁻¹) ≤ 3*(power t 530)⁻¹ := by
   have p : 0 < t := by omega
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
   have v := count.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right p
-    (rg.order.trans (by decide : 119120 ≤ 208400))))
-  have x : (r:ℝ)+j ≤ 8*power t 208400 := by
+    (rg.order.trans (by have := rg.grade; omega : 121520 ≤ a))))
+  have x : (r:ℝ)+j ≤ 8*power t a := by
     unfold power
-    exact_mod_cast (by omega : r+j ≤ 8*t^208400)
+    exact_mod_cast (by omega : r+j ≤ 8*t^a)
   have y := empty_cost big (Nat.cast_nonneg r) x (by unfold power; exact_mod_cast ex) g rg.empty
   have z := nonempty_cost big (Nat.cast_nonneg r) x g rg.saved
   rw [mul_add]

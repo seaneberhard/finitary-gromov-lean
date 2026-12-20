@@ -40,18 +40,6 @@ theorem huge_ratio (big : 600001 ≤ t) (k : ℕ) (kp : 2 ≤ k) :
             ((sq t).symm.le.trans (Nat.pow_le_pow_right tp kp)))
   exact_mod_cast e
 
-def strong (big : 600001 ≤ t) :
-    Schedule (t^300000) (t^511500) (t^208400) (t^419720) :=
-  geometric (j := t^91600) (z := 2^(t^119440)) (D := 4)
-    (by have : 0 < t := by omega
-        positivity)
-    (by have : 0 < t := by omega
-        positivity)
-    (by have : 0 < t := by omega
-        positivity)
-    (power_room big (by decide)) (by rw [← pow_add])
-    (huge_ratio big _ (by decide)) (by norm_num)
-
 def weak (big : 600001 ≤ t) :
     Schedule (t^300000) (t^593599) (t^280668) (t^567860) :=
   geometric (j := t^19332) (z := 2^(t^180)) (D := 3)
@@ -63,19 +51,6 @@ def weak (big : 600001 ≤ t) :
         positivity)
     (power_room big (by decide)) (by rw [← pow_add])
     (huge_ratio big _ (by decide)) (by norm_num)
-
-theorem strong_fine (big : 600001 ≤ t) : (strong big).ρ 0 ≤ 1/2000 := by
-  change widthAt (t^300000) 4 0 ≤ 1/2000
-  norm_num [widthAt]
-
-theorem between_width (big : 600001 ≤ t) {i : ℕ} (hi : i*t^208400 < t^300000) :
-    (weak big).ρ 0 ≤ (strong big).ρ i := by
-  have tp : 0 < t := by omega
-  have a := frac_bound (by positivity) hi
-  change widthAt (t^300000) 3 0 ≤ widthAt (t^300000) 4 i
-  unfold widthAt
-  rw [Nat.cast_zero,zero_div]
-  linarith
 
 theorem massive {s : ℕ} (big : 600001 ≤ t)
     (h : 2^((t^a)^2) ≤ s^(64*(t^300000)^2)) (room : b+1+600000 ≤ a*2) :

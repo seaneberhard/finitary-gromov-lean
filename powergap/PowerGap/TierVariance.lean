@@ -38,11 +38,11 @@ variable [Nonempty D] {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F
   {v : (I → D) → E} {f : D → WalshBits D → Bool}
 
 theorem tier_variance (a : Ready big n h l U J K)
-    {u : ℕ} {ε : ℝ} (tier : Tier b a u ε) (rg : TierRange L m k u) (dim : t^k ≤ finrank ℝ E) (ord : Fintype.card I ≤ t^L)
-    (rank : finrank ℝ Q ≤ t^208400)
+    {u : ℕ} {ε : ℝ} (tier : Tier b a u ε) (rg : TierRange L m k u (splitSize t (finrank ℝ E))) (dim : t^k ≤ finrank ℝ E) (ord : Fintype.card I ≤ t^L)
+    (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
-    (captures : Captures (relatives l U) _root_.id (t^208400)
-      (scalarTrack t n h*tower t 119350) (tower t 119230)⁻¹ Q)
+    (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
+      (blockTrack t n h*tower t 121750) (tower t 121630)⁻¹ Q)
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives l U,
       2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ ε)

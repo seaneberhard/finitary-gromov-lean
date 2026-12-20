@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.MassMargin
+public import PowerGap.Columns
 
 /-! Transfer upper packing bounds between labelled families with different source and target embeddings. No extra word length is needed for the passage to relatives. -/
 

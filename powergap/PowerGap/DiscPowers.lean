@@ -4,7 +4,7 @@ module
 public import PowerGap.DiscRadius
 public import PowerGap.DiscArithmetic
 
-/-! A prefix of order three quarters in logarithmic scale suffices for the nonexceptional trace conclusion at the full order. -/
+/-! A prefix of order two thirds in logarithmic scale suffices for the nonexceptional trace conclusion at the full order. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -22,7 +22,7 @@ variable {N K n m i j h d : ℕ} {z w : ℂ} {s ρ ε η : ℝ}
 set_option exponentiation.threshold 1200000
 variable {t L M : ℕ}
 
-def prefixDegree (m : ℕ) := 3*m/4+10
+def prefixDegree (m : ℕ) := 2*m/3+10
 
 theorem window_powers (big : 600001 ≤ t) (low : 100 ≤ m) (high : m+6 ≤ t)
     (e : 0 ≤ ε) (l : power t (prefixDegree m)*ε ≤ 1) :
@@ -36,7 +36,7 @@ theorem window_powers (big : 600001 ≤ t) (low : 100 ≤ m) (high : m+6 ≤ t)
   have d : 0 < t^(prefixDegree m) := by positivity
   refine ⟨le_trans (by omega : 12 ≤ t) (Nat.le_self_pow (by omega) _),u,
     Nat.pow_le_pow_right p (by omega),Nat.pow_le_pow_right p q,
-    pow_dvd_pow _ (by omega),d,debit_limit d e l (debit_room big (by unfold prefixDegree; omega)),?_⟩
+    pow_dvd_pow _ (by omega),d,arc_limit d e l (arc_room big (by unfold prefixDegree; omega)),?_⟩
   refine radius_tail (by positivity : 0 < t^m) ?_ u ?_
   · exact (by decide : (100000000:ℕ) ≤ 2^27).trans
       (Nat.pow_le_pow_right (by decide) (le_trans (by omega : 27 ≤ t) (Nat.le_self_pow (by decide) _)))

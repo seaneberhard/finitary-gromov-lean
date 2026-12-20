@@ -24,8 +24,8 @@ structure Ledger (H : ℕ) (β d j r η : ℝ) : Prop where
   size : 1 ≤ d
   count : 0 ≤ j
   tiny : η ≤ 1/1000000
-  pairs : (H:ℝ)*j*β^2 ≤ η
-  cross : (H:ℝ)*j*β*d⁻¹ ≤ η
+  pairs : j*β^2 ≤ η
+  cross : j*β*d⁻¹ ≤ η
   harmonic : β*(r+j)^2*d⁻¹ ≤ η
 
 variable {d j r η : ℝ}
@@ -34,21 +34,17 @@ theorem Ledger.positive (c : Ledger H β d j r η) : 0 ≤ η :=
   le_trans (by have := c.count; positivity) c.pairs
 
 theorem Ledger.cost (c : Ledger H β d j r η) :
-    ordinaryCost H (2*β) d j ≤ 17000*η := by
+    ordinaryCost (2*β) d j ≤ 17000*η := by
   unfold ordinaryCost
   linarith only [c.pairs,c.cross,c.positive]
 
 theorem Ledger.price (c : Ledger H β d j r η) :
-    ordinaryCost H (2*β) d j ≤ 1/2 := by
+    ordinaryCost (2*β) d j ≤ 1/2 := by
   linarith only [c.cost,c.tiny]
 
 theorem Ledger.joint (c : Ledger H β d j r η) : β*j*d⁻¹ ≤ η := by
-  have a := c.count
-  have b := c.base
-  have m := zero_le_one.trans c.size
-  have h : (1:ℝ) ≤ H := by exact_mod_cast c.level
-  have g := le_mul_of_one_le_left (by positivity : 0 ≤ β*j*d⁻¹) h
-  linarith only [g,c.cross]
+  rw [mul_comm β]
+  exact c.cross
 
 theorem Ledger.reduce (c : Ledger H β d j r η)
     {a a₀ x y e w : ℝ} (n : 0 ≤ a) (small : d*e ≤ η)

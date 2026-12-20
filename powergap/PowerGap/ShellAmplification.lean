@@ -26,7 +26,8 @@ variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
 def multiplicity (b : ℕ) := 3*(100000000*b)^16000001
 
 theorem inside_shell (hr : 0 < ρ) (one : 1 ∈ D) (sym : D⁻¹ = D)
-    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q)) (mix : Mixes law r) (fine : ρ^2 ≤ r)
+    (short : ∀ u ∈ law.atoms, u.2 ∈ D^(2*q))
+    (mix : ∀ i ∈ s, ‖vector (R i)‖^2 ≤ 4*ρ^2 → StepMix law r (R i)) (fine : ρ^2 ≤ r)
     (n₀ : 0 < n) (small : 1000000*(n:ℝ)*r ≤ 1)
     (slack : 1000000*(n:ℝ)*r^2 ≤ ρ^2) (room : 1000000*ε^2 ≤ n*ρ^2)
     (space : n*(4*q+1) ≤ m) (net : Net (D^m) ε c)
@@ -48,13 +49,13 @@ theorem inside_shell (hr : 0 < ρ) (one : 1 ∈ D) (sym : D⁻¹ = D)
   obtain ⟨f,hf⟩ := record_net one sym short letters space net
   have w : Records (sample law) action (fun i => vector (R i)) (readout f R n)
       vector (ρ^2) c s := by
-    refine ⟨action_iso law,by positivity,e,n₀,a,fun i hi => (mix.drift (a' _ hi)).trans v,?_,?_,
+    refine ⟨action_iso law,by positivity,e,n₀,a,fun i hi => ((mix i hi (a i hi)).drift (a' _ hi)).trans v,?_,?_,
       fun b hb i hi => (hf b hb i hi).1⟩
     · intro i hi j hj ne
       rw [vector_sub]
       exact pow_lt_pow_left₀ (sep _ hi _ hj ne) hr.le (by decide)
     intro i hi
-    exact (mix.localError (a' i hi)).fit (action_iso law).center nr
+    exact ((mix i hi (a i hi)).localError (a' i hi)).fit (action_iso law).center nr
       small slack room (fun b hb => (hf b hb i hi).2)
   exact w.count (net.nonempty ⟨1,one_mem_pow one⟩)
 

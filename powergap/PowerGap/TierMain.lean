@@ -32,11 +32,11 @@ variable {t n h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (
 variable {m k L : ℕ} {T : (I → D) → ℝ}
 
 theorem tier_purity [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J K)
-    (tier : Tier b a u ε) (rg : TierRange L m k u) (dim : t^k ≤ finrank ℝ E) (count : Fintype.card I ≤ 2*t^L)
-    (rank : finrank ℝ Q ≤ t^208400)
+    (tier : Tier b a u ε) (rg : TierRange L m k u (splitSize t (finrank ℝ E))) (dim : t^k ≤ finrank ℝ E) (count : Fintype.card I ≤ 2*t^L)
+    (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
-    (captures : Captures (relatives l U) _root_.id (t^208400)
-      (scalarTrack t n h*tower t 119350) (tower t 119230)⁻¹ Q)
+    (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
+      (blockTrack t n h*tower t 121750) (tower t 121630)⁻¹ Q)
     (norm : energy T ≤ 1)
     (budget : energy (slotGate qᶜ i T) ≤ 10*qᶜ.card*(finrank ℝ E:ℝ)⁻¹) (harm : HarmAt b J K T i)
     (fix : ∀ V ∈ relatives l U,

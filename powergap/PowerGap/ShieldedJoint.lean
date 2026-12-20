@@ -35,7 +35,7 @@ variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E]
 
-theorem sample_floor {n : ℕ} (big : 600001 ≤ t) (rk : t^211498 ≤ n) :
+theorem sample_floor {n : ℕ} (big : 600001 ≤ t) (rk : t^209697 ≤ n) :
     power t (2*powerLength t n+40) ≤ (n:ℝ) := by
   have nh := Nat.le_log_of_pow_le (by omega : 1 < t) rk
   have ne : n ≠ 0 := ((pow_pos (by omega : 0 < t) _).trans_le rk).ne'
@@ -44,9 +44,9 @@ theorem sample_floor {n : ℕ} (big : 600001 ≤ t) (rk : t^211498 ≤ n) :
   omega
 
 theorem shielded_joint (big : 600001 ≤ t) {τ : ℕ}
-    (cut : τ ≤ 64010) (ok : t^(208410+τ) ≤ finrank ℝ E)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^211498 ≤ finrank ℝ E)
-    (q : finrank ℝ Q ≤ t^208400)
+    (cut : τ ≤ 64010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^209697 ≤ finrank ℝ E)
+    (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     {P : E →L[ℝ] E} (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) :
@@ -54,12 +54,13 @@ theorem shielded_joint (big : 600001 ≤ t) {τ : ℕ}
       GoodTrace 1 (power t τ)⁻¹ (units4 J K) X Z u.2 ∧
       GoodTrace (t^(powerLength t (finrank ℝ E)+6)) (power t 2)⁻¹ (screen P (units4 J K)) X Z u.2 ∧
       GoodTrace (t^(powerLength t (finrank ℝ E)+6)) (power t 2)⁻¹ (screen P (units4 J K)) Z X u.2⁻¹ := by
-  have c : dR Q ≤ power t 208400 := by unfold power dR; exact_mod_cast q
+  have rs := splitSize_lo t (finrank ℝ E)
+  have c : dR Q ≤ power t (splitSize t (finrank ℝ E)) := by unfold power dR; exact_mod_cast q
   let n := powerLength t (finrank ℝ E)
   have ord : power t (2*n+40) ≤ dR E := sample_floor big rk
   have fit : power t (2*n+20) ≤ dR E := (power_mono big (by omega)).trans ord
-  have d : power t (208410+τ) ≤ dR E := Nat.cast_le.mpr ok
-  have f := rank_allowance (s := 208391-τ) big d c (dR_nonneg Q) (by omega)
+  have d : power t (((splitSize t (finrank ℝ E))+10)+τ) ≤ dR E := Nat.cast_le.mpr ok
+  have f := rank_allowance (s := ((splitSize t (finrank ℝ E))-9)-τ) big d c (dR_nonneg Q) (by omega)
   have low := rank_discount (s := 2*n+20) (j := 0) (r := 0) big ord (power_pos big _).le le_rfl (by omega)
   have l : 10*t^0+17 ≤ momentOrder t (finrank ℝ E) := by
     rw [pow_zero]

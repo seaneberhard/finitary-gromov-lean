@@ -31,20 +31,20 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 theorem twice_return (a : Ready big i h s U J K) (prep : Prepared b a)
     (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    {m : ℝ} (spread : TwiceSpread L l m (t^208400))
-    (rank : finrank ℝ P ≤ t^208400) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
+    {m : ℝ} (spread : TwiceSpread L l m (t^(splitSize t (finrank ℝ E))))
+    (rank : finrank ℝ P ≤ t^(splitSize t (finrank ℝ E))) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
     (fixed : InPlace b c s U W ε) (p : 0 ≤ ε)
-    (cost : 4*(1+8*(finrank ℝ E:ℝ)^4)*ε ≤ scalarTrack t i h*tower t 119349) :
+    (cost : 4*(1+8*(finrank ℝ E:ℝ)^4)*ε ≤ blockTrack t i h*tower t 121749) :
     ‖W‖ ≤ 2/3 := by
   let B := 1+8*(finrank ℝ E:ℝ)^4
   let X := Lᗮ.starProjection W
   have xn : ‖X‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans
     (hw.symm ▸ (first_contract Pᗮ Z).trans norm)
   have xf : InPlace b c s U X ε := (stable.orth b c).project b c fixed
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ scalarTrack t i h*tower t 119350 := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 119349 ≤ 119350))
-      ((stage_δ big i).le.trans (track_base big i h)))
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 121750 := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 121749 ≤ 121750))
+      ((block_δ big i).le.trans (block_base big i h)))
     linarith only [cost,p,mul_nonneg (by positivity : 0 ≤ (finrank ℝ E:ℝ)^4) p]
   have room := capture_dim big a.rank
   have pos : 0 < finrank ℝ E := (pow_pos (by omega : 0 < t) _).trans_le a.rank

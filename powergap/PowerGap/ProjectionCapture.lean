@@ -54,19 +54,19 @@ variable {t i h : ℕ} {big : 600001 ≤ t} [Finite I] [DecidableEq (Rot E)]
   {J K : E →L[ℝ] E}
 
 theorem rigid_rel (a : Ready big i h s U J K) :
-    Rigid (relatives s U) (fun V => op V) (t^208400)
-      ((strong big).τ i-4*scalarTrack t i h) := by
+    Rigid (relatives s U) (fun V => op V) (t^(splitSize t (finrank ℝ E)))
+      ((outer big).τ i-4*blockTrack t i h) := by
   obtain ⟨b,hb,rig,_⟩ := a.cells.uniform
   intro P p
   exact rig P fun x hx => p _ (mem_image.mpr ⟨(b,x),mem_product.mpr ⟨hb,hx⟩,rfl⟩)
 
 theorem common (a : Ready big i h s U J K) :
-    ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^208400 ∧
-      Captures (relatives s U) id (t^208400) (scalarTrack t i h*tower t 119350)
-        (tower t 119230)⁻¹ Q := by
-  apply CaptureBudget.common (m := 2^(t^119240)) (g := (tower t 119250)⁻¹)
-    (τ := (strong big).τ i-4*scalarTrack t i h)
-  have p := (stage_δ big i).le.trans (track_base big i h)
+    ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
+      Captures (relatives s U) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 121750)
+        (tower t 121630)⁻¹ Q := by
+  apply CaptureBudget.common (m := 2^(t^121640)) (g := (tower t 121650)⁻¹)
+    (τ := (outer big).τ i-4*blockTrack t i h)
+  have p := (block_δ big i).le.trans (block_base big i h)
   refine ⟨rigid_rel a,capture_dim big a.rank,mul_nonneg p (tower_pos _ _).le,
     inv_pos.mpr (tower_pos _ _),?_,inv_nonneg.mpr (tower_pos _ _).le,?_,?_⟩
   all_goals rw [Nat.cast_pow,Nat.cast_ofNat]

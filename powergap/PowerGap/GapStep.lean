@@ -31,9 +31,9 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (lo : 400 < b₀) (hi : b₀ ≤ 59622) (band : 208410+b₀ ≤ e) (high : b₀ ≤ openStart e)
-    (fit : (gapIndex b₀-3)+8 < 35310) (long : 118752 ≤ w)
-    (fee : 511505+29810 ≤ 211479+211000+w) (room : z+t^w ≤ t^119040)
+    (lo : 400 < b₀) (hi : b₀ ≤ 60822) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e) (high : b₀ ≤ openStart e)
+    (fit : (gapIndex b₀-3)+8 < 35310) (long : 121152 ≤ w)
+    (fee : 509705+30410 ≤ 209679+209200+w) (room : z+t^w ≤ t^121440)
     (m : W ∈ (relatives s₀ R)^orbitLength t q z)
     (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) (pos : invPower t b₀ ≤ tau (op W)) :
     ∃ V ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
@@ -41,13 +41,13 @@ theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
   apply d.gap_word scale p lo hi band long
   intro gap
   have a := gap_index_fits lo hi
-  have sharp : 211500+3*gapIndex b₀ ≤ e+3300 := by
+  have sharp : 209700+3*gapIndex b₀ ≤ e+3300 := by
     have := scale.lo
     unfold openStart openIndex openDim at high
     unfold gapIndex
     omega
-  obtain ⟨j,_,step,f,c,o,price,tr⟩ := d.filtered_window scale p fee a.2.1 a.1 sharp gap room m seed
-  exact d.ray_gap_ascent scale p o step.le lo hi fit gap price (fun V v => pos.trans (tr V v))
+  obtain ⟨j,_,step,f,c,o,price,tr⟩ := d.arc_gap_window scale p fee a.2.1 a.1 sharp gap room m seed
+  exact d.arc_gap_ascent scale p o step.le lo hi sharp fit gap price (fun V v => pos.trans (tr V v))
 
 end Sketch
 end BGT.Gap.Power.Rotations

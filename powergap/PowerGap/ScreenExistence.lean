@@ -24,7 +24,7 @@ variable {t d e h i j k l m n Q N : ℕ}
 
 theorem build_screen {B : Type} [Fintype B] (bd : Fintype.card B = d*2)
     (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300000)
-    (qp : 0 < Q) (q : Q ≤ t^88959) (lower : 88961 ≤ h) (upper : h ≤ 200000)
+    (qp : 0 < Q) (q : Q ≤ t^90759) (lower : 90761 ≤ h) (upper : h ≤ 200000)
     (high : 4 ≤ k) (long : 3 < l) (span : l < j) :
     Nonempty (Screen B Q (2^(t^j)) (d*t^h) (t^12) t (invPower t k) (tower t l)⁻¹) := by
   have tp : 0 < t := by omega

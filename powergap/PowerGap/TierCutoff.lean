@@ -22,21 +22,23 @@ variable {t d j k l m a u : ℕ}
 
 variable {N : ℕ}
 
-theorem tier_ranges (big : 600001 ≤ t) (y : t^211498 ≤ d)
+theorem tier_ranges (big : 600001 ≤ t) (y : t^209697 ≤ d)
     (ok : N ≤ powerLength t d+20) :
-    TierRange N (listOrder t d) (Nat.log t d) (N/4) := by
+    TierRange N (listOrder t d) (Nat.log t d) (N/2) (splitSize t d) := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
   unfold listOrder powerLength at *
-  constructor <;> omega
+  unfold splitSize Rotations.splitAt
+  split <;> constructor <;> omega
 
-theorem tier_room (big : 600001 ≤ t) (y : t^211498 ≤ d)
+theorem tier_room (big : 600001 ≤ t) (y : t^209697 ≤ d)
     (ok : N ≤ powerLength t d+20) :
-    t^(208400+N/4+50) ≤ d := by
+    t^((splitSize t d)+N/2+50) ≤ d := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
   have p := (pow_pos (by omega : 0 < t) _).trans_le y
   refine (Nat.pow_le_pow_right (by omega : 0 < t) ?_).trans (Nat.pow_log_le_self t p.ne')
   unfold powerLength at ok
-  omega
+  unfold splitSize Rotations.splitAt
+  split <;> omega
 
 end CutGram
 

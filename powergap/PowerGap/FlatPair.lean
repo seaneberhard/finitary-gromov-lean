@@ -53,29 +53,4 @@ theorem mat_slice_le (u : E ⊗[ℝ] F ⊗[ℝ] G) {z : G} (p : ‖z‖ ≤ 1) :
   rw [norm_tmul]
   exact mul_le_of_le_one_right (norm_nonneg _) p
 
-set_option exponentiation.threshold 1200000
-
-variable {t i h : ℕ} {big : 600001 ≤ t}
-  {I : Type} [Finite I] [DecidableEq (Rot E)] {s : Finset I} {B : I → Rot E}
-  {J K : E →L[ℝ] E} {T : E ⊗[ℝ] E ⊗[ℝ] F}
-
-theorem Ready.flat_pair (a : Ready big i h s B J K) (norm : ‖T‖ ≤ 1)
-    (fixed : ∀ U ∈ relatives s B, ∃ W : Rot F,
-      2*‖T-congrIsometry (congrIsometry U U) W T‖ ≤ scalarTrack t i h*tower t 119350)
-    (flat : (finrank ℝ E:ℝ)*‖marginal (assocIsometry ℝ E E F T)‖ ≤ 10)
-    (kill : ∀ z, PairHarmonic J K (mat T z)) :
-    ‖marginal T‖ ≤ 2*(threshold t*dimensionFactor t (finrank ℝ E)) := by
-  apply a.pair_bound (marginal_cov norm)
-  · intro U hu
-    obtain ⟨W,c⟩ := fixed U hu
-    exact (marginal_comm norm _ W).trans c
-  intro y _
-  obtain ⟨z,q,eq⟩ := peak_vector T y
-  have b := (mat_op _).trans norm
-  refine ⟨mat T z, ((mat T).le_opNorm _).trans
-    ((mul_le_of_le_one_right (norm_nonneg _) q).trans b),kill _,?_,eq⟩
-  rw [marginal_norm] at flat
-  exact (mul_le_mul_of_nonneg_left
-    (pow_le_pow_left₀ (norm_nonneg _) (mat_slice_le T q) 2) (by positivity)).trans flat
-
 end BGT.Gap.Power.Rotations

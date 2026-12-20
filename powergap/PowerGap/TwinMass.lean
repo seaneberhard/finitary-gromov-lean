@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.FlatHarmonic
 public import PowerGap.BlockPurity
 public import PowerGap.FlatHarmonic
 public import PowerGap.FirstMap

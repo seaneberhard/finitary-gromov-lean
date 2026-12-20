@@ -32,16 +32,16 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 theorem all_scales (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {a b : ℕ} (size : t^b ≤ finrank ℝ E) (fit : 208500+(a+a)<b) :
+    {a b : ℕ} (size : t^b ≤ finrank ℝ E) (fit : ((splitSize t (finrank ℝ E))+100)+(a+a)<b) :
     Mixes law (invPower t a) := by
   have dim : power t b ≤ dR E := by unfold power dR; exact_mod_cast size
-  have rank : dR Q ≤ power t 208500 := by
-    refine le_trans ?_ (power_mono big (by decide : 208400 ≤ 208500))
+  have rank : dR Q ≤ power t ((splitSize t (finrank ℝ E))+100) := by
+    refine le_trans ?_ (power_mono big (by omega : (splitSize t (finrank ℝ E)) ≤ ((splitSize t (finrank ℝ E))+100)))
     unfold power dR; exact_mod_cast d.rank
   apply mixes_of_design p d
   rw [sq,invPower_mul,invPower,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ ((power_pos big _).trans_le dim) (power_pos big _),one_mul]
-  have a : 64*(dR Q+1) ≤ 128*power t 208500 := by linarith only [rank,power_one big 208500]
+  have a : 64*(dR Q+1) ≤ 128*power t ((splitSize t (finrank ℝ E))+100) := by linarith only [rank,power_one big ((splitSize t (finrank ℝ E))+100)]
   refine (mul_le_mul_of_nonneg_right a (power_pos big _).le).trans ?_
   rw [mul_assoc,power_mul]
   exact (power_gain big fit (by norm_num)).trans dim

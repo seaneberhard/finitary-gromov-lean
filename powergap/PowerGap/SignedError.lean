@@ -58,7 +58,7 @@ theorem signed_error (law : Law E) (X Y : Rot E) (a : Draw E) :
   linarith only [twice_dot (vector (Y*signed X a)-vector Y-action a (vector X))
     (((sample law).avg action) (vector X))]
 
-theorem Mixes.localError (h : Mixes law r) (size : ‖vector X‖^2 ≤ 4*r) :
+theorem StepMix.localError (h : StepMix law r X) (size : ‖vector X‖^2 ≤ 4*r) :
     LocalError (sample law) (data law) (vector X) vector (signed X) r where
   start := sub_self _
   size := size
@@ -68,7 +68,7 @@ theorem Mixes.localError (h : Mixes law r) (size : ‖vector X‖^2 ≤ 4*r) :
   noise Y := by
     have b := (sample law).mono (fun a _ => signed_error law X Y a)
     rw [Pool.add,Pool.mul,Pool.const] at b
-    linarith only [b,h.noise size Y,h.drift size]
+    linarith only [b,h.noise Y,h.drift size]
 
 end Sampling
 

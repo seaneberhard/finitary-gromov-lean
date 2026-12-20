@@ -29,18 +29,18 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem pair_branch (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
-    (captures : Captures (relatives s U) _root_.id (t^208400)
-      (scalarTrack t i h*tower t 119350) (tower t 119230)⁻¹ Q)
+    (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
+      (blockTrack t i h*tower t 121750) (tower t 121630)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ scalarTrack t i h*tower t 119349) :
+    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 121749) :
     ∃ (X : Pieces I D J K) (W : E ⊗[ℝ] F),
-      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X-W)‖ ≤ (tower t 119230)⁻¹ ∧
+      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X-W)‖ ≤ (tower t 121630)⁻¹ ∧
       ‖W‖ ≤ 2/3 ∧ InPlace b c s U W (tower t 5*ε/4) ∧
       ∀ q, ‖X q‖ ≤ 6 ∧ ∀ V ∈ relatives s U,
         ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*ε := by
   have small := (unit_wide big ord J K).trans (twice_room big a.rank)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^211498).trans_le a.rank
+  have pos := (by positivity : 0 < t^209697).trans_le a.rank
   have sp := assembly_twice b c a.units pos small big a.rank (unit_wide big ord J K)
   obtain ⟨H,W,⟨X,rfl⟩,bound,move,smallW,fixedW,error⟩ := one_removal b c a prep ord
     (inserts_stable b c a.left a.right) (fun _ => inserts_orth b c) sp captures norm fix p cost

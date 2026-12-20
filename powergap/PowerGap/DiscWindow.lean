@@ -33,12 +33,12 @@ structure Window (N M L h : ℕ) (ε : ℝ) : Prop where
   short : L ≤ M
   divides : L ∣ N
   positive : 0 < L
-  cost : (44*(N:ℝ)/L)^2 * (144*debit h N ε) ≤ (N:ℝ)/1000
+  cost : (44*(N:ℝ)/L)^2 * (144*arcDebit h N ε) ≤ (N:ℝ)/1000
   cut : ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ ≤ 1 ∧ 1/2 ≤ ρ^M ∧ (N:ℝ)^2*ρ^N ≤ tol
 
 theorem Window.estimate [Nontrivial E] (w : Window N M₀ L h ε)
     (f : Bounded A₀) (g : Bounded B₀) (a : MixedStart A₀ true) (d : MixedStart B₀ false)
-    (r : ∀ i, A₀ 0 i = traces J V i) (q : Charge N (144*debit h N ε) (ordered N A₀ B₀))
+    (r : ∀ i, A₀ 0 i = traces J V i) (q : Charge N (144*arcDebit h N ε) (ordered N A₀ B₀))
     (t : Tiny L V) : Light M₀ V := by
   obtain ⟨ρ,e,j,l,k⟩ := w.cut
   refine signal_light ((by decide : 0 < 12).trans_le w.high) w.long e j l

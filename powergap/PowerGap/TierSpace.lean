@@ -29,8 +29,8 @@ set_option exponentiation.threshold 1200000
 variable {t n h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
 
-theorem tier_space {u : ℕ} (bound : u ≤ 30000) (a : Ready big n h l U J K)
-    (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^208400) :
+theorem tier_space {u : ℕ} (bound : u ≤ 65000) (a : Ready big n h l U J K)
+    (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))) :
     0 < finrank ℝ E ∧
     2*(Fintype.card ({j // j ≠ i} × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ) ∧
     2*(Fintype.card ({j // j ≠ i} × UnitIndex J K):ℝ) ≤ (power t (u/2+20))^2 ∧
@@ -54,11 +54,11 @@ theorem tier_space {u : ℕ} (bound : u ≤ 30000) (a : Ready big n h l U J K)
   · unfold power
     exact_mod_cast charge.trans (show t^(u+2) ≤ (t^(u/2+20))^2 by rw [← pow_mul]; exact Nat.pow_le_pow_right p (by omega))
   have y := (forbidden_rank J K Q).trans (Nat.mul_le_mul_left 4 rank)
-  have w := m.trans (Nat.mul_le_mul_left 4 (Nat.pow_le_pow_right p (by omega : (u+1) ≤ 208400)))
-  have r : 160*t^208400 ≤ finrank ℝ E := by
+  have w := m.trans (Nat.mul_le_mul_left 4 (Nat.pow_le_pow_right p (by have := splitSize_lo t (finrank ℝ E); omega : (u+1) ≤ (splitSize t (finrank ℝ E)))))
+  have r : 160*t^(splitSize t (finrank ℝ E)) ≤ finrank ℝ E := by
     refine (Nat.mul_le_mul_right _ (by omega : 160 ≤ t)).trans ?_
     rw [← pow_succ']
-    exact (Nat.pow_le_pow_right p (by omega)).trans a.rank
+    exact split_power big a.rank (by omega)
   exact_mod_cast (show 8*(4*finrank ℝ (forbidden J K Q)+
     Fintype.card ({j // j ≠ i} × UnitIndex J K)) ≤ finrank ℝ E by omega)
 

@@ -31,19 +31,6 @@ def regular (N : ℕ) (P J K X Y : E →L[ℝ] E) (z : ℂ) : Prop :=
       (∀ m ≤ N, variedTests z N P (units4 J K l) (units4 J K w) X (altWord X Y) m) ∧
       (∀ m ≤ N, variedTests z N P (units4 J K l) (units4 J K w) X (fun i => (X*Y)^i) m)
 
-theorem regular_cost (l : N ≤ 2^h) (u : ‖P‖ ≤ 1) (t : Thin (1-P) ε) (e : 0 ≤ ε)
-    (c : ScalarList J K) (x : ‖X‖ ≤ 1) (y : ‖Y‖ ≤ 1) :
-    Charge N (72*debit h N ε) (regular N P J K X Y) := by
-  have r := units4_bound c
-  have a := alt_small x y
-  have b := pow_small (mul_small y x)
-  have d := pow_small (mul_small x y)
-  have z := four_charge (fun i =>
-    ((left_cost l t e (r i) b).and (left_cost l t e (r i) a)).and
-      (four_charge (fun j =>
-        (right_cost l u t x (r i) (r j) a).and (right_cost l u t x (r i) (r j) d))))
-  exact z.mono (le_of_eq (by ring)) fun _ v => v
-
 end Disc
 
 end Sketch

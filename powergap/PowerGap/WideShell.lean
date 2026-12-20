@@ -40,7 +40,7 @@ theorem scale_move (big : 600001 ≤ t) (a b : ℕ) :
 
 omit [DecidableEq (Rot E)] in
 theorem wide_shell {x h y : ℕ} (big : 600001 ≤ t) (small : 200 ≤ x)
-    (large : x ≤ 44550) (heq : h = (x+x)/3) (yeq : y = h+20)
+    (large : x ≤ 45000) (heq : h = (x+x)/3) (yeq : y = h+20)
     (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (mix : Mixes law (invPower t (y+y))) (q : ℕ) :
     Feasible law q (t^30000*(4*q+1)) ρ (invPower t y) := by

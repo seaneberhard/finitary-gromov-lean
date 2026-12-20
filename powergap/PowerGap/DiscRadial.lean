@@ -32,26 +32,23 @@ theorem OnRadius.conjugate (v : OnRadius z w) : OnRadius z (conj w) := by
   rw [starRingEnd_apply,starRingEnd_apply,star_star]
   exact ⟨s,a,b,Or.inl rfl⟩
 
-def Rate (h N : ℕ) (ε : ℝ) := ((h:ℝ)+1)^2*((N:ℝ)*(N*ε^2))
-
-theorem radial_exists (l : N ≤ 2^h) {f : ℕ → ℝ} (b : ∀ i < N, |f i| ≤ ε) :
-    ∃ A : ℕ → ℝ, (∑ k ∈ range N, A k ≤ Rate h N ε) ∧
-      ∀ k ∈ range N, 0 ≤ A k ∧ ∀ z, OnRadius (phase N k) z → ‖realPoly N f z‖^2 ≤ A k := by
-  obtain ⟨A,c,a⟩ := maximal_exists (ε := ε) le_rfl l (f := fun i => (f i:ℂ))
-    (fun i hi => by rw [Complex.norm_real,Real.norm_eq_abs]; exact b i hi)
+theorem radial_energy (a : n ≤ N) (l : n ≤ 2^h) (f : ℕ → ℝ) :
+    ∃ A : ℕ → ℝ, (∑ k ∈ range N, A k ≤ ((h:ℝ)+1)^2*((N:ℝ)*∑ i ∈ range n, (f i)^2)) ∧
+      ∀ k ∈ range N, 0 ≤ A k ∧ ∀ z, OnRadius (phase N k) z → ‖realPoly n f z‖^2 ≤ A k := by
+  obtain ⟨A,c,a⟩ := maximal_energy a l (f := fun i => (f i:ℂ))
+  simp only [Complex.norm_real, Real.norm_eq_abs, sq_abs] at a
   refine ⟨A,a,fun k hk => ?_⟩
-  have p := (sq_nonneg _).trans (c k hk 0 (Nat.zero_le N))
+  have p := (sq_nonneg _).trans (c k hk 0 (Nat.zero_le n))
   refine ⟨p,fun z w => ?_⟩
   obtain ⟨s,x,y,hz⟩ := w
-  have u := abel x y (n := N) (ε := √(A k)) (z := phase N k)
+  have u := abel x y (n := n) (ε := √(A k)) (z := phase N k)
     (f := fun i => (f i:ℂ)) (fun i hi => Real.le_sqrt_of_sq_le (c k hk i hi))
-  have d : ‖realPoly N f (s*phase N k)‖^2 ≤ A k :=
+  have d : ‖realPoly n f (s*phase N k)‖^2 ≤ A k :=
     (pow_le_pow_left₀ (norm_nonneg _) u 2).trans_eq (Real.sq_sqrt p)
   rcases hz with rfl|rfl
   · exact d
   rw [realPoly_conj,Complex.norm_conj]
   exact d
-
 end Disc
 
 end Sketch

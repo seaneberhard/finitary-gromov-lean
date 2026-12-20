@@ -2,7 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.GramCutoff
-public import PowerGap.ProjectionCapture
+public import PowerGap.StableCover
 
 /-! A captured exceptional space in a basis adapted to the scalar operators. -/
 
@@ -30,9 +30,10 @@ variable {t i h : ℕ} {big : 600001 ≤ t}
 open CutGram
 
 def Prepared (b : OrthonormalBasis D ℝ E) (_a : Ready big i h s U J K) : Prop :=
-  ∃ (Q : Submodule ℝ E) (q : Finset D), finrank ℝ Q ≤ t^208400 ∧
-    Aligned b q (forbidden J K Q) ∧ Captures (relatives s U) _root_.id (t^208400)
-      (scalarTrack t i h*tower t 119350) (tower t 119230)⁻¹ Q
+  ∃ (Q : Submodule ℝ E) (q : Finset D), finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
+    Aligned b q (forbidden J K Q) ∧ Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
+      (blockTrack t i h*tower t 121750) (tower t 121630)⁻¹ Q ∧
+      Fixed (relatives s U) _root_.id (forbidden J K Q).starProjection (blockTrack t i h*tower t 121765)
 
 end Sketch
 end BGT.Gap.Power.Rotations

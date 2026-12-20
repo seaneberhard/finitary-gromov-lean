@@ -30,7 +30,7 @@ theorem drop_projection [DecidableEq (Rot E)] {m q : ℕ} {z w : ℝ}
     (s : |θ| ≤ ‖law.mean (tilted P)‖)
     (cut : ‖Qᗮ.starProjection*(law.mean (tilted P)-θ • 1)‖ ≤ δ)
     (item : 4*(finrank ℝ P:ℝ)*z ≤ finrank ℝ E) (fee : 4*z^m ≤ w)
-    (fit : (8*(finrank ℝ Q:ℝ)+2*finrank ℝ E*δ^2)*w^2 ≤ finrank ℝ E) :
+    (fit : (2*(finrank ℝ Q:ℝ)+finrank ℝ E*δ)*w ≤ finrank ℝ E) :
     Drops P (A^q) z m := by
   intro i hi X p small
   have g : 4*z^(i+1) ≤ w := (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ zp hi)

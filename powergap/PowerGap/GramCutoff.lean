@@ -34,24 +34,18 @@ variable {t n h : ℕ} {big : 600001 ≤ t} {A : Type} [Finite A] [DecidableEq (
 variable {m k L : ℕ} {T : (I → D) → ℝ}
 
 omit [DecidableEq (Rot E)] in
-theorem space_size (big : 600001 ≤ t) (q : Finset D)
-    (h : qᶜ.card ≤ 4*t^208400) : qᶜ.card ≤ t^211440 :=
-  h.trans ((Nat.mul_le_mul_right _ (by omega : 4 ≤ t)).trans
-    ((pow_succ' t 208400).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
-
-omit [DecidableEq (Rot E)] in
 theorem discard_rank (big : 600001 ≤ t) {d p w : ℕ}
-    (rank : t^211498 ≤ d) (cost : p*t^511 ≤ d) (r : w ≤ 4*t^208400) :
+    (rank : t^209697 ≤ d) (cost : p*t^511 ≤ d) (r : w ≤ 4*t^(splitSize t d)) :
     (p+2*w)*t^508 ≤ d := by
   have a : p*t^509 ≤ d :=
     (Nat.mul_le_mul_left p (Nat.pow_le_pow_right (by omega : 0 < t)
       (by decide : 509 ≤ 511))).trans cost
   have b : w*t^509 ≤ d := by
     have s := r.trans ((Nat.mul_le_mul_right _ (by omega : 4 ≤ t)).trans
-      (pow_succ' t 208400).symm.le)
+      (pow_succ' t (splitSize t d)).symm.le)
     refine (Nat.mul_le_mul_right _ s).trans ?_
     rw [← pow_add]
-    exact (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 208401+509 ≤ 211498)).trans rank
+    exact split_power big rank (by omega)
   rw [pow_succ,← mul_assoc] at a b
   have u := (Nat.mul_le_mul_left (p*t^508) (show 3 ≤ t by omega)).trans a
   have v := (Nat.mul_le_mul_left (w*t^508) (show 3 ≤ t by omega)).trans b

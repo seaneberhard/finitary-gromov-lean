@@ -32,14 +32,14 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 theorem Design.adaptive_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (start : ¬NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^118800),
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^121200),
       invPower t (openStart e) ≤ tau (op W) ∧ Disc.Light (t^(powerLength t (finrank ℝ E))) W := by
   have bound := openStart_range e
   have idx := openIndex_range e
   have el := scale.lo
   have cut : openStart e ≤ 64010 := by omega
-  have ok : t^(208410+openStart e) ≤ finrank ℝ E :=
-    (Nat.pow_le_pow_right (by omega : 0 < t) (by omega)).trans scale.lower
+  have ok : t^(((splitSize t (finrank ℝ E))+10)+openStart e) ≤ finrank ℝ E :=
+    (Nat.pow_le_pow_right (by omega : 0 < t) (by rw [scale.split_eq]; omega)).trans scale.lower
   have sqr := d.can_square p cut ok
   have one := Ready.has_one p
   have le := span_base big q

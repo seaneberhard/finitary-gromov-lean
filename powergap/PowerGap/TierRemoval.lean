@@ -33,25 +33,25 @@ structure Tier (b : OrthonormalBasis D ℝ E) {l : Finset A}
     {U : A → Rot E} {J K : E →L[ℝ] E} (_a : Ready big n h l U J K)
     (u : ℕ) (ε : ℝ) : Prop where
   low : 3 ≤ u
-  bound : u ≤ 30000
-  room : t^(208400+u+50) ≤ finrank ℝ E
+  bound : u ≤ 65000
+  room : t^((splitSize t (finrank ℝ E))+u+50) ≤ finrank ℝ E
   pos : 0 ≤ ε
-  cap : tower t 35000*ε ≤ scalarTrack t n h*tower t 119350
-  prev : Reject b l U J K (t^(u+1)) (tower t 35000*ε)
+  cap : tower t 70000*ε ≤ blockTrack t n h*tower t 121750
+  prev : Reject b l U J K (t^(u+1)) (tower t 70000*ε)
 
 variable {u : ℕ} {ε : ℝ}
 
 theorem tier_removal [Nonempty D] {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] (c : OrthonormalBasis (I → D) ℝ F)
     (a : Ready big n h l U J K)
-    (tier : Tier b a u ε) (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^208400)
+    (tier : Tier b a u ε) (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
-    (captures : Captures (relatives l U) _root_.id (t^208400)
-      (scalarTrack t n h*tower t 119350) (tower t 119230)⁻¹ Q)
+    (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
+      (blockTrack t n h*tower t 121750) (tower t 121630)⁻¹ Q)
     (T : F) (norm : ‖T‖ ≤ 1)
     (fix : ∀ V ∈ relatives l U, ‖T - liftRot b c V T‖ ≤ ε) :
     energy (shadow q (fun x => ⟪T,c x⟫)) ≤ 8*links b J K i (shadow q (fun x => ⟪T,c x⟫))
-      + (tower t 31000)⁻¹ := by
+      + (tower t 66000)⁻¹ := by
   obtain ⟨pos,small,size,room⟩ := tier_space tier.bound a ord i rank
   let d := tails i D
   have move : InPlace b d l U (focusAt b c i T) ε := by

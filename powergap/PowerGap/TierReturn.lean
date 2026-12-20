@@ -38,8 +38,8 @@ omit [Finite A] in
 theorem tier_return {B M : ℕ} {τ : ℝ} (big : 600001 ≤ t)
     (prev : Reject b s U J K M τ) (ord : Fintype.card I ≤ M)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
-    (spread : StableSpread L (power t B) (t^208400))
-    (rank : finrank ℝ P ≤ t^208400) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
+    (spread : StableSpread L (power t B) (t^(splitSize t (finrank ℝ E))))
+    (rank : finrank ℝ P ≤ t^(splitSize t (finrank ℝ E))) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
     (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ τ) :
     ‖W‖ ≤ 2/3 := by

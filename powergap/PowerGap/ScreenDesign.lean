@@ -39,7 +39,7 @@ variable [Nontrivial E]
   {s : Finset A₀} {T : A₀ → Rot E}
 
 theorem Design.shielded (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
-    {τ : ℕ} (cut : τ ≤ 64010) (ok : t^(208410+τ) ≤ finrank ℝ E)
+    {τ : ℕ} (cut : τ ≤ 64010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (cx : Commute J X) (cz : Commute J Z) :
     ∃ U ∈ (relatives s T)^(2*q), Commute J (op U) ∧
       Meets 1 (2*(power t τ)⁻¹) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) ∧

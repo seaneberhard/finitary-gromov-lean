@@ -49,17 +49,17 @@ theorem deviations_close (s : ScalarList J K) (U V : Rot E)
 
 theorem coordinate_price (a : Finset I) (R : I → Rot E) (s : ScalarList J K) :
     cost a (fun i => ctau J (op (R i))) (1/10000) ≤ 2^32 := by
-  have m := small_cost a (fun i => ctau J (op (R i))) (le_rfl : (1:ℝ)/10000 ≤ 1/10000)
+  have m := Rotations.small_cost a (fun i => ctau J (op (R i))) (le_rfl : (1:ℝ)/10000 ≤ 1/10000)
     (fun i _ => ctau_small s (norm_op (R i)))
   rw [Complex.finrank_real_complex] at m
   exact m
 
-theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^(211490+u))
+theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 600001 ≤ t) (d : finrank ℝ E ≤ t^(209690+u))
     (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t u) :
-    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^211495*finrank ℝ E)) := by
+    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^209695*finrank ℝ E)) := by
   let V := fun x => U⁻¹*R x
   have h := coordinate_price a V s
-  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^211495)
+  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^209695)
     (fun x _ => deviation_norm s (V x)) (fun x hx => deviation_trace (u := u) big d s (e x hx))
   rw [pow_add]
   refine (joint_cost a (fun x => op (R x)) (fun x => ctau J (op (V x)))
@@ -73,16 +73,16 @@ theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 600001 ≤ t) (d : fin
   norm_num [widthAt]
 
 theorem scalar_price_loss (big : 600001 ≤ t) {d : ℕ} (dp : 0 < d) :
-    d*t^211496+(32+40*(t^211495*d)) < d*t^211499 := by
+    d*t^209696+(32+40*(t^209695*d)) < d*t^209698 := by
   have tp : 0 < t := by omega
-  have one : 1 ≤ d*t^211496 := Nat.mul_pos dp (pow_pos tp _)
-  have small : t^211495*d ≤ d*t^211496 := by
+  have one : 1 ≤ d*t^209696 := Nat.mul_pos dp (pow_pos tp _)
+  have small : t^209695*d ≤ d*t^209696 := by
     rw [mul_comm]
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide))
-  have a : 74*(d*t^211496) ≤ d*t^211497 := by
-    rw [mul_left_comm,pow_succ' t 211496]
+  have a : 74*(d*t^209696) ≤ d*t^209697 := by
+    rw [mul_left_comm,pow_succ' t 209696]
     exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
-  exact lt_of_lt_of_le (by omega : d*t^211496+(32+40*(t^211495*d)) < d*t^211497)
+  exact lt_of_lt_of_le (by omega : d*t^209696+(32+40*(t^209695*d)) < d*t^209697)
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide)))
 
 end Sketch

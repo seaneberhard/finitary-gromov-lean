@@ -26,18 +26,18 @@ variable {E L : Type} [Finite L] [NormedAddCommGroup E] [InnerProductSpace ℝ E
 
 theorem scalar_cut (a : Ready big i h s U J K)
     (symm : D.toLinearMap.IsSymmetric)
-    (fixed : Fixed (relatives s U) id D (scalarTrack t i h*tower t 119350)) :
-    ∃ (θ : ℝ) (P : Submodule ℝ E), |θ| ≤ ‖D‖ ∧ finrank ℝ P < 2*t^208400 ∧
+    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 121750)) :
+    ∃ (θ : ℝ) (P : Submodule ℝ E), |θ| ≤ ‖D‖ ∧ finrank ℝ P < 2*t^(splitSize t (finrank ℝ E)) ∧
       ‖Pᗮ.starProjection * (D-θ • 1)‖ ≤ (tower t 4)⁻¹ := by
-  let p := scalarStages big a.dim a.index
+  let p := blockStages (splitSize t (finrank ℝ E)) big a.dim a.index
   obtain ⟨x,hx,hard,_⟩ := a.cells.uniform
-  have q : t^208400 ≤ finrank ℝ E := by have := pair_rank big a.rank; omega
+  have q : t^(splitSize t (finrank ℝ E)) ≤ finrank ℝ E := by have := pair_rank big a.rank; omega
   have f : (finrank ℝ E : ℝ)^2*(p.g⁻¹*(2*p.test h)) ≤
-      (strong big).τ i-4*scalarTrack t i h :=
+      (outer big).τ i-4*blockTrack t i h :=
     le_sub_iff_add_le.mpr (p.fit h a.stage _ le_rfl)
-  have tiny : scalarTrack t i h * tower t 119350 ≤ 2*p.test h := by
-    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 119350 ≤ 119425))
-      ((stage_δ big i).le.trans (track_base big i h))).trans ?_
+  have tiny : blockTrack t i h * tower t 121750 ≤ 2*p.test h := by
+    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 121750 ≤ 121825))
+      ((block_δ big i).le.trans (block_base big i h))).trans ?_
     exact le_mul_of_one_le_left (p.ep _ a.stage) (by norm_num)
   have g (y) (hy : y ∈ s) : ‖D*op ((U x)⁻¹*U y)-op ((U x)⁻¹*U y)*D‖ ≤ 2*p.test h :=
     (fixed _ (mem_image.mpr ⟨(x,y),mem_product.mpr ⟨hx,hy⟩,rfl⟩)).trans tiny

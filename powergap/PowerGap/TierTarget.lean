@@ -22,7 +22,7 @@ variable {t d j k l m a u : ℕ}
 
 omit [DecidableEq I] in
 theorem tier_pad (big : 600001 ≤ t) {D : Type} [Fintype D] [Nonempty D] {M : Type}
-    [Fintype M] [Nonempty M] (ord : Fintype.card I ≤ t^l) (rg : TierRange l m k u)
+    [Fintype M] [Nonempty M] (ord : Fintype.card I ≤ t^l) (rg : TierRange l m k u a)
     (dim : t^k ≤ Fintype.card D) :
     (Fintype.card I:ℝ)*(2 / Fintype.card (M × (WalshBits D → Bool))) ≤ 1/2 := by
   have x := rg.order

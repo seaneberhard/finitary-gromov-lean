@@ -35,7 +35,7 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
     (smin : 1 ≤ i) (smax : i ≤ 300000)
-    (cap : j+5 ≤ 118750+120500) (room : 120522 ≤ j)
+    (cap : j+5 ≤ 121150+117500) (room : 117522 ≤ j)
     (size : finrank ℝ F ≤ finrank ℝ E*t^l)
     (lo : j ≤ l) (hi : l ≤ 300000) (angle : l < j+(i-1+(i-1)))
     (v : I → F) (unit : ∀ x ∈ S, ‖v x‖ = 1)
@@ -44,23 +44,23 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (by decide : 0 < 2)
-    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 88959 ≠ 0) _))
-    (by decide : 88961 ≤ 120500) (by decide)
-    (show 4 ≤ (e-208410)/2 by have h := scale.lo; omega) (by decide : 3 < 118750)
-    (by decide : 118750 < 118751)
+    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 90759 ≠ 0) _))
+    (by decide : 90761 ≤ 117500) (by decide)
+    (show 4 ≤ (e-((Rotations.splitAt e)+10))/2 by have h := scale.lo; unfold Rotations.splitAt; split <;> omega) (by decide : 3 < 121150)
+    (by decide : 121150 < 121151)
   have safe : EarlyFamily D J (arcLength t) 2 S R := by
     intro x hx y hy
     have u := p x hx y hy
     exact ⟨u.central,fun k hk => u.powers k (hk.trans (Nat.mul_le_mul_right _ (openingPowers_two big)))⟩
-  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 120500
-  have decay : (tower t 118750)⁻¹^(finrank ℝ E*t^120500) ≤
+  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 117500
+  have decay : (tower t 121150)⁻¹^(finrank ℝ E*t^117500) ≤
       invPower t (i-1+1)^(finrank ℝ E*t^j) := by
     refine le_trans ?_ (resonance_decay_at big (scale.large big) cap (by omega))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
   refine w.card (i := i-1) (j := j) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) S R safe thin v unit scale.max size
-    (by omega : 2+(120500+1+19) ≤ j) lo hi angle deg decay ?_
+    (by omega : 2+(117500+1+19) ≤ j) lo hi angle deg decay ?_
   intro x hx y hy ne
   have m := EarlyOrbit.mem (safe x hx y hy) (by decide) (arcLength_pos t)
   rcases le_or_gt (bias J (((R x)⁻¹*R y)^2)) (1/100) with a|a

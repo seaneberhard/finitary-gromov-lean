@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.DiscArcTest
 public import PowerGap.DiscTravel
 public import PowerGap.DiscDifference
 
@@ -52,9 +53,9 @@ theorem clean_cost (l : N ≤ 2^h) (p : ‖P‖ ≤ 1) (t : Thin (1-P) ε) (ep :
     (s : ScalarList J K) (x : ‖X‖ ≤ 1) (y : ‖spun Z U‖ ≤ 1)
     (cx : Commute J X) (cy : Commute J (spun Z U))
     (v : GoodTrace N η (screen P (units4 J K)) X Z U) (e : η ≤ tol) (b : Bool) :
-    Charge N (72*debit h N ε) (cleans N (momentsOf J X (spun Z U))
+    Charge N (72*arcDebit h N ε) (cleans N (momentsOf J X (spun Z U))
       (momentsOf J (spun Z U) X) b) :=
-  (regular_cost l p t ep s x y).mono le_rfl (fun _ => regular_clean s x y cx cy p v e)
+  (regular_arc l p t ep s x y).mono le_rfl (fun _ => regular_clean s x y cx cy p v e)
 
 end Disc
 

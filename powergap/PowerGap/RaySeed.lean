@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.RayAscent
+public import PowerGap.ArcStep
 
 /-! A trace lower bound seeds the projected score. The loss requires only first-power accuracy in the trace. -/
 
@@ -23,37 +23,6 @@ set_option exponentiation.threshold 1200000
 
 variable {a b c : Finset (Rot E)} {D M T : E →L[ℝ] E} {X Y Z : Rot E}
   {δ ε l u r v : ℝ}
-
-theorem ray_seed [Nontrivial E] (P : Submodule ℝ E) (h : a.Nonempty)
-    (s : ∀ X ∈ a, u ≤ tau (op X)) :
-    u ≤ ‖frame (rayMean P a)‖ + exceptionalRatio P := by
-  have q := le_expect h s
-  rw [mean_trace] at q
-  have j := inner_estimate (frame (rayMean P a)) (frame_unit (1 : Rot E)).le
-  rw [real_inner_comm,frame_inner,adj_op_inv,inv_one,map_one,one_mul] at j
-  have f := (proj_thin P _ (small_rotMean h)).trans
-    (show dR P * (dR E)⁻¹ ≤ exceptionalRatio P from
-      mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one)
-        (inv_nonneg.mpr (dR_nonneg _)))
-  rw [rayMean,show Pᗮ.starProjection = 1 - P.starProjection from P.starProjection_orthogonal,
-    mul_sub,mul_one,map_sub] at j
-  rw [rayMean,show Pᗮ.starProjection = 1 - P.starProjection from P.starProjection_orthogonal,
-    mul_sub,mul_one]
-  linarith only [q,(abs_le.mp j).2,(abs_le.mp f).2]
-
-theorem ray_start [Nontrivial E] {b : ℕ} (big : 600001 ≤ t)
-    (h : a.Nonempty) (s : ∀ X ∈ a, invPower t b ≤ tau (op X))
-    (small : exceptionalRatio P ≤ invPower t (b+4)) :
-    invPower t (b+b+1) ≤ rayScore P a := by
-  have p := ray_seed P h s
-  have f := small.trans (invPower_mono big (by omega : b+1 ≤ b+4))
-  have k := invPower_gain (c := 2) big (by omega : b < b+1) (by norm_num)
-  have l : invPower t b ≤ 2*‖frame (rayMean P a)‖ := by linarith only [p,f,k]
-  have z := pow_le_pow_left₀ (invPower_pos big b).le l 2
-  rw [sq,invPower_mul,mul_pow] at z
-  have g := invPower_gain (c := 4) big (by omega : b+b < b+b+1) (by norm_num)
-  unfold rayScore
-  linarith only [z,g]
 
 theorem ray_slack {b i : ℕ} (big : 600001 ≤ t) (lo : 3 ≤ i)
     (small : exceptionalRatio P ≤ invPower t (b+4))

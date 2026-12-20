@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.StairRamp
 public import PowerGap.StairPacking
 public import PowerGap.CoarseLetters
 public import PowerGap.StepRise
@@ -31,11 +32,11 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
 
 theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (small : 1200 ≤ x) (large : x ≤ 59000) (eq : y = x-min 17500 ((x-11)/3))
-    (mix : Mixes law (invPower t (y+y/40+10)))
+    (mix : Mixes law (invPower t (y+(y+75)/76+10)))
     (sub : s ⊆ S) (sep : Separated R s (invPower t x))
-    (many : 2^(finrank ℝ E*t^201296) < s.card) (j : ℕ) :
+    (many : 2^(finrank ℝ E*t^200846) < s.card) (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^201110) < f.card := by
+      2^(finrank ℝ E*t^200660) < f.card := by
   let := Ready.nontrivial p
   let D := relatives S R
   have one : 1 ∈ D := Ready.has_one p
@@ -56,7 +57,7 @@ theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q
     (scale_span big (by omega) (by omega)) one sym (by omega : 1 ≤ m) diff short
     (fun _ lo hi => step_rise (d := min 17500 ((x-11)/3)) big (by omega) (by omega) rfl (by omega)
       lo hi p d frozen (by omega)) Subset.rfl apart
-    ((pack_cost big finrank_pos (by decide : 201290+5 ≤ 201295)).trans_lt bound)
+    ((pack_cost big finrank_pos (by decide : 200840+5 ≤ 200845)).trans_lt bound)
   let A := D^(m+m)
   have ha : 1 ∈ A := one_mem_pow one
   have ia : A⁻¹ = A := by unfold A; rw [← inv_pow,sym]
@@ -66,8 +67,8 @@ theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q
     simpa using mul_mem_mul (show z.2 ∈ A from pow_subset_pow_right one
       (by omega : 2*q ≤ m+m) (short _ hz)) ha
   have sep₂ : Separated id a (invPower t y) := fa
-  obtain ⟨f,sf,af,cf⟩ := stair_amplify (d := y/40) (j := 35) (k := 201110) big
-    (by omega) (by omega) (by omega) (by omega) le_rfl (by omega) (by omega)
+  obtain ⟨f,sf,af,cf⟩ := stair_ramp (k := 200660) big
+    (by omega) (by omega) le_rfl (by omega)
     finrank_pos ha ia (relatives_block sym sa) v mix Subset.rfl sep₂ ca
   refine ⟨f,sf.trans ?_,af,cf⟩
   unfold A

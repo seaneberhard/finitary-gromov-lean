@@ -41,7 +41,7 @@ theorem loop_collected (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (cp : 0 < c) (fit : c^2 ≤ dR E) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 132720)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 133260)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   choose g h e using skew_rule b big dim a s p x z y small
   refine collect_double b law _ g e ?_
   intro U
@@ -66,11 +66,11 @@ theorem collected_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (cp : 0 < c)
 
 theorem collected_stride (big : 600001 ≤ t) (dim : finrank ℝ E ≤ t^300000)
     (cp : 0 < c) (fit : c ≤ dR E) :
-    (tower t 132720)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ * c⁻¹ := by
+    (tower t 133260)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ * c⁻¹ := by
   rw [← mul_inv,← mul_inv]
   apply inv_anti₀ (by have := dR_pos (E := E); positivity)
   have d := strong_dim big dim 4 (by decide)
-  refine le_trans ?_ (tower_raise big (by decide : 4 < 132720) (by omega : 3 ≤ t))
+  refine le_trans ?_ (tower_raise big (by decide : 4 < 133260) (by omega : 3 ≤ t))
   rw [show 3 = 2+1 by decide,pow_succ,sq]
   have e := dR_pos (E := E)
   exact mul_le_mul (mul_le_mul d d e.le (e.le.trans d)) (fit.trans d) cp.le

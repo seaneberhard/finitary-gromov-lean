@@ -2,7 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.PairConcentration
-public import PowerGap.PairSeparation
+public import PowerGap.RectangleMass
 public import PowerGap.PairSample
 
 /-! The compression of the first marginal bounds the whole high spectral mass of every two-slot marginal. -/
@@ -32,9 +32,9 @@ variable {A B X : Type} [Fintype A] [Fintype B] [Fintype X]
 
 theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 1)
     (fix : moves (relatives s U) (fun V => congrIsometry V V) (reframe e b v)
-      (blockTrack t i h*tower t 132910))
+      (blockTrack t i h*tower t 133450))
     (kill : ∀ y, PairHarmonic J K (reframe e b v y)) :
-    purity e v ≤ (256*(power t (splitSize t (finrank ℝ E))*‖mat (raw v)‖))^2 + 2*(power t 99500)⁻¹ := by
+    purity e v ≤ (512*(power t (splitSize t (finrank ℝ E))*‖mat (raw v)‖))^2 + 2*(power t 108000)⁻¹ := by
   rw [purity_eq e b]
   let z := reframe e b v
   have mass : ∑ y, ‖z y‖^2 ≤ 1 := (reframe_total e b v).le.trans n
@@ -51,25 +51,33 @@ theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 
   have nn (j) : 0 ≤ a j := (c.positive _).trans_eq (eq j)
   have tr := c.trace f
   simp only [eq] at tr
-  have pay : 1 ≤ (↑(t^99500:ℕ):ℝ)*(power t 99500)⁻¹ :=
-    (mul_inv_cancel₀ (power_pos big 99500).ne').ge
+  have pay : 1 ≤ (↑(t^108000:ℕ):ℝ)*(power t 108000)⁻¹ :=
+    (mul_inv_cancel₀ (power_pos big 108000).ne').ge
   obtain ⟨u,k,sep,lo⟩ := cut_top (inv_pos.mpr (tower_pos t 3)) (inv_pos.mpr (power_pos big _)) pay nn tr
   have stab : Fixed (relatives s U) (fun V => congrIsometry V V)
-      (axis f u).starProjection (blockTrack t i h*tower t 132960) := by
+      (axis f u).starProjection (blockTrack t i h*tower t 133500) := by
     intro V hv
     have h := d.cut (X := op (congrIsometry V V)) sep (inv_pos.mpr (tower_pos t 3))
       (fix.comm mass V hv)
     refine h.trans ?_
     rw [Fintype.card_fin,finrank_tensorProduct]
     exact pair_stability big p.dim _ _
-  obtain ⟨Q,rk,w⟩ := Ready.pair_rows p stab ((axis_rank f u).le.trans k)
-  refine upper_squares d nn (by have := power_pos big 99500; positivity) tr (u := u) ?_ ?_
+  have tp : 0 < t := by omega
+  have scale : 1 ≤ (↑(t^54000 : ℕ):ℝ)^2 * (2*(power t 108000)⁻¹) := by
+    have e : (↑(t^54000 : ℕ):ℝ)^2 = power t 108000 := by
+      unfold power
+      rw [← Nat.cast_pow,← pow_mul]
+    rw [e,mul_left_comm,mul_inv_cancel₀ (power_pos big _).ne',mul_one]
+    norm_num
+  rw [show (512:ℝ) = 2*256 by norm_num,mul_assoc (2:ℝ) 256]
+  refine selective_squares d nn (by positivity) scale (by have := power_pos big 108000; positivity)
+    tr (u := u) ?_ ?_
   · intro j hj
     have low := lo j hj
     rw [Fintype.card_fin,finrank_tensorProduct] at low
-    have a := Nat.mul_le_mul_right (t^99500) (Nat.mul_le_mul p.dim p.dim)
+    have a := Nat.mul_le_mul_right (t^108000) (Nat.mul_le_mul p.dim p.dim)
     rw [← pow_add,← pow_add] at a
-    have z := (Nat.cast_le.mpr a : (↑(finrank ℝ E * finrank ℝ E * t^99500:ℕ):ℝ) ≤ power t (300000+300000+99500)).trans
+    have z := (Nat.cast_le.mpr a : (↑(finrank ℝ E * finrank ℝ E * t^108000:ℕ):ℝ) ≤ power t (300000+300000+108000)).trans
       (polynomial_le_tower big (by decide) 3 (by decide))
     rw [Nat.cast_mul] at z
     rw [two_mul]
@@ -77,6 +85,12 @@ theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 
     rw [← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),← div_eq_inv_mul,
       le_div_iff₀ (power_pos big _)]
     exact z
+  intro M sub card
+  have inc : axis f M ≤ axis f u := Submodule.span_mono (by
+    rintro _ ⟨j,rfl⟩
+    exact ⟨⟨j.val,sub j.prop⟩,rfl⟩)
+  obtain ⟨Q,rk,w⟩ := Ready.pair_rows p stab ((axis_rank f u).le.trans k) inc
+    ((axis_rank f M).le.trans card)
   exact (pair_trace_bound d kill nn w).trans (mul_le_mul_of_nonneg_left
     ((reframe_rows e b v Q).trans (mul_le_mul_of_nonneg_right
       (Nat.cast_le.mpr rk) (norm_nonneg _))) (by norm_num))

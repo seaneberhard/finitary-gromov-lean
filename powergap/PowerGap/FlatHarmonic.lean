@@ -48,13 +48,13 @@ theorem no_flat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^65)
     (norm : ‖T‖ = 1) (flat : (finrank ℝ E : ℝ)*‖marginal T‖ ≤ 10)
     (harm : FirstHarmonic b c J K T) :
     ∃ V ∈ relatives s U,
-      blockTrack t i h*tower t 132910 < 2*‖T-rotateFirst b c V T‖ := by
+      blockTrack t i h*tower t 133450 < 2*‖T-rotateFirst b c V T‖ := by
   by_contra! fixed
   let v := fun x => mat T (c x)
   have p : pack c v = T := rebuild c _
   have m : ∑ x, ‖v x‖^2 = 1 := by rw [← pack_norm c,p,norm,one_pow]
   have f (V) (hV : V ∈ relatives s U) :
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 132910 := by
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 133450 := by
     rw [p]
     exact fixed V hV
   rw [← p,pack_cov] at flat

@@ -22,17 +22,17 @@ namespace Sketch
 set_option exponentiation.threshold 1200000
 variable {t d e n j i k m l r M L H a : ℕ}
 
-def arcLength (t : ℕ) : ℕ := 2^(t^132311)
+def arcLength (t : ℕ) : ℕ := 2^(t^132851)
 def arcThreshold (t e : ℕ) := invPower t ((e-((Rotations.splitAt e)+10))/2)
 theorem arcLength_pos (t : ℕ) : 0 < arcLength t := pow_pos (by decide) _
 
-theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 132311 := by
+theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 132851 := by
   rw [arcLength,tower,Nat.cast_pow,Nat.cast_ofNat]
 
 theorem arcThreshold_pos (big : 600001 ≤ t) (e : ℕ) : 0 < arcThreshold t e :=
   invPower_pos big _
 
-theorem arcThreshold_small (big : 600001 ≤ t) (lo : 201296 ≤ e) :
+theorem arcThreshold_small (big : 600001 ≤ t) (lo : 200846 ≤ e) :
     arcThreshold t e ≤ 1/100 :=
   (invPower_tiny big (by unfold Rotations.splitAt; split <;> omega : 1 ≤ (e-((Rotations.splitAt e)+10))/2)).trans (by norm_num)
 

@@ -26,36 +26,36 @@ theorem tier_ceiling (big : 600001 ≤ t) (slots : (j:ℝ) ≤ 2*power t l)
   linarith only [slots,coeff big (by norm_num : (4:ℝ) ≤ 600001) fit]
 
 theorem tier_pair (big : 600001 ≤ t) (slots : (j:ℝ) ≤ 2*power t l)
-    (fit : l+4000 < m+m) :
-    (j:ℝ)*(2/power t m)^2 ≤ (power t 4000)⁻¹ := by
+    (fit : l+1500 < m+m) :
+    (j:ℝ)*(2/power t m)^2 ≤ (power t 1500)⁻¹ := by
   rw [div_pow,← mul_div_assoc,← one_div,div_le_div_iff₀ (pow_pos (power_pos big _) _)
     (power_pos big _),one_mul,sq (power t m),power_mul]
   have g := coeff big (by norm_num : (8:ℝ) ≤ 600001) fit
   rw [← power_mul] at g
-  have w := mul_le_mul_of_nonneg_left slots (power_pos big 4000).le
+  have w := mul_le_mul_of_nonneg_left slots (power_pos big 1500).le
   linarith only [g,w]
 
 theorem tier_cross (big : 600001 ≤ t) (slots : (j:ℝ) ≤ 2*power t l)
-    (dim : power t k ≤ (d:ℝ)) (fit : l+4000 < m+k) :
-    (j:ℝ)*(2/power t m)*(d:ℝ)⁻¹ ≤ (power t 4000)⁻¹ := by
+    (dim : power t k ≤ (d:ℝ)) (fit : l+1500 < m+k) :
+    (j:ℝ)*(2/power t m)*(d:ℝ)⁻¹ ≤ (power t 1500)⁻¹ := by
   have p := (power_pos big _).trans_le dim
   rw [← mul_div_assoc,← div_eq_mul_inv,div_div,← one_div]
   have g := coeff big (by norm_num : (4:ℝ) ≤ 600001) fit
   rw [← power_mul,← power_mul] at g
-  have w := mul_le_mul_of_nonneg_left slots (power_pos big 4000).le
+  have w := mul_le_mul_of_nonneg_left slots (power_pos big 1500).le
   have z := mul_le_mul_of_nonneg_left dim (power_pos big m).le
   rw [div_le_div_iff₀ (mul_pos (power_pos big _) p) (power_pos big _)]
   linarith only [g,w,z]
 
 theorem tier_harmonic (big : 600001 ≤ t) {r : ℝ} (pr : 0 ≤ r)
-    (slots : r+j ≤ 8*power t a) (dim : power t k ≤ (d:ℝ)) (fit : a+a+4000 < m+k) :
-    (2/power t m)*(r+j)^2*(d:ℝ)⁻¹ ≤ (power t 4000)⁻¹ := by
+    (slots : r+j ≤ 8*power t a) (dim : power t k ≤ (d:ℝ)) (fit : a+a+1500 < m+k) :
+    (2/power t m)*(r+j)^2*(d:ℝ)⁻¹ ≤ (power t 1500)⁻¹ := by
   have p := (power_pos big _).trans_le dim
   rw [div_mul_eq_mul_div,← div_eq_mul_inv,div_div,← one_div,
     div_le_div_iff₀ (mul_pos (power_pos big _) p) (power_pos big _)]
   have g := coeff big (by norm_num : (128:ℝ) ≤ 600001) fit
   rw [← power_mul,← power_mul,← power_mul] at g
-  have w := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) slots 2) (power_pos big 4000).le
+  have w := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) slots 2) (power_pos big 1500).le
   have z := mul_le_mul_of_nonneg_left dim (power_pos big m).le
   linarith only [g,w,z]
 

@@ -31,15 +31,15 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 omit [DecidableEq I] [DecidableEq (Rot E)] in
-theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^132680)
+theorem unit_count (big : 600001 ≤ t) (ord : Fintype.card I ≤ t^133220)
     (J K : E →L[ℝ] E) :
-    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 132690 := by
+    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 133230 := by
   rw [Fintype.card_prod,Nat.cast_mul]
   have u : (Fintype.card (UnitIndex J K):ℝ) ≤ 4 := by
     simpa only [UnitIndex,Fintype.card_fin] using
       (show (finrank ℝ (pairSpace J K):ℝ) ≤ 4 by exact_mod_cast pair_dim J K)
-  have q : (Fintype.card I:ℝ) ≤ power t 132680 := Nat.cast_le.mpr ord
-  refine le_trans ?_ (power_gain big (by decide : 132680 < 132690) (by norm_num : (8:ℝ) ≤ 600001))
+  have q : (Fintype.card I:ℝ) ≤ power t 133220 := Nat.cast_le.mpr ord
+  refine le_trans ?_ (power_gain big (by decide : 133220 < 133230) (by norm_num : (8:ℝ) ≤ 600001))
   linarith only [q,mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (Fintype.card I))]
 
 omit [DecidableEq I] [DecidableEq (Rot E)] in
@@ -57,16 +57,16 @@ theorem unit_wide (big : 600001 ≤ t) (ord : Fintype.card I ≤ momentOrder t (
 
 theorem pair_resolution (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 132910) (tower t 132790)⁻¹ Q)
+      (blockTrack t i h*tower t 133450) (tower t 133330)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 132796*ε ≤ blockTrack t i h*tower t 132909) :
+    (cost : tower t 133336*ε ≤ blockTrack t i h*tower t 133449) :
     ∃ X : Pieces I D J K,
-      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 132790)⁻¹ ∧
+      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 133330)⁻¹ ∧
       ∀ q, ‖X q‖ ≤ 6 ∧ ∀ V ∈ relatives s U,
-        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 132796*ε) := by
+        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 133336*ε) := by
   have small := (unit_wide big ord J K).trans (twice_room big a.rank)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^201297).trans_le a.rank
+  have pos := (by positivity : 0 < t^200847).trans_le a.rank
   have sp := assembly_twice b c a.units pos small big a.rank (unit_wide big ord J K)
   obtain ⟨H,⟨X,rfl⟩,bound,move,error⟩ := approximation b c a prep ord
     (inserts_stable b c a.left a.right) (fun _ => inserts_orth b c) sp captures norm fix p cost

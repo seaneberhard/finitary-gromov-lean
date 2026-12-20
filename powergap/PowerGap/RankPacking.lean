@@ -28,16 +28,27 @@ def RankExpansion (a : Schedule n h r w) (l u j : ℕ) (g : ℕ → ℕ) (p c : 
       ∀ X ∈ t, ∀ Y ∈ t, X ≠ Y →
         2*(2*(q:ℝ)*a.δ i + ((p:ℝ)^100)⁻¹) < ‖op X-op Y‖
 
+/-- A separated alphabet with a fine cover of all products. We only count the centers. -/
+def CoveredProducts (p n H c : ℕ) : Prop :=
+  ∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [DecidableEq (E ≃ₗᵢ[ℝ] E)]
+    (W : Finset (E ≃ₗᵢ[ℝ] E)) (B : Finset (E →L[ℝ] E)),
+    finrank ℝ E ≤ n → B.card ≤ 2^c →
+    (∀ U ∈ W, ∀ V ∈ W, U ≠ V → 1/2000 < ‖op U - op V‖) →
+    (∀ U ∈ (symmetric W)^p, ∃ X ∈ B, ‖op U - X‖ ≤ ((p:ℝ)^100)⁻¹) →
+    W.card < H
+
+
 theorem rank_packing {c m : ℕ} (pp : 0 < p) (fit : m ≤ n)
     (base : 1 < u) (slope : RankSteps g) (minimum : ∀ e, l ≤ u^(g e))
     (weight : 2*n*w ≤ l*h)
     (slots : j*r ≤ n) (fine : ∀ i, a.ρ i ≤ 1/2000) (room : Roomy a)
-    (floor : ∀ d ≤ m, h ≤ 32*n*d →
+    (floor : ∀ d ≤ m, h ≤ 16*d^2 →
       ∃ z, z + blockDepth u g d ≤ j ∧ ∀ i, z ≤ i → i < j → 2 ≤ (p:ℝ)*a.δ i)
     (expand : RankExpansion a l u j g q c) :
-    LimitedPacking p m (2^h) c := by
+    CoveredProducts p m (2^h) c := by
   classical
-  intro F _ _ _ _ A B dim size sep _ cover
+  intro F _ _ _ _ A B dim size sep cover
   by_contra! many
   let W := fun x : A => (x:F ≃ₗᵢ[ℝ] F)
   have many' (b : ℕ) : 2^h ≤ price univ W (a.ρ b) := by
@@ -48,10 +59,7 @@ theorem rank_packing {c m : ℕ} (pp : 0 < p) (fit : m ≤ n)
     exact (fine b).trans_lt (sep i i.prop j j.prop (fun e => ne (Subtype.ext e)))
   have count := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp
     ((many' 0).trans (price_upper _ _ (a.large 0 (by simpa using a.np))))
-  have bound : h ≤ 32*n*finrank ℝ F :=
-    count.trans (by rw [sq,← mul_assoc]; exact Nat.mul_le_mul_right _ (Nat.mul_le_mul
-      (by decide) (dim.trans fit)))
-  obtain ⟨z,start,le⟩ := floor _ dim bound
+  obtain ⟨z,start,le⟩ := floor _ dim count
   obtain ⟨i,E,e₁,e₂,e₃,s,U,L,R,bi,_,pos,space,hi,tracks,high,rank,mass,stop⟩ :=
     rank_selection (tighter a room) base slope minimum weight slots (dim.trans fit) start (many' z)
   obtain ⟨k,_,t,sub,big,apart⟩ := expand i s U pos space hi rank high mass stop

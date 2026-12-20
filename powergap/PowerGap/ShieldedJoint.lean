@@ -35,7 +35,7 @@ variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E]
 
-theorem sample_floor {n : ℕ} (big : 600001 ≤ t) (rk : t^201297 ≤ n) :
+theorem sample_floor {n : ℕ} (big : 600001 ≤ t) (rk : t^200847 ≤ n) :
     power t (2*powerLength t n+40) ≤ (n:ℝ) := by
   have nh := Nat.le_log_of_pow_le (by omega : 1 < t) rk
   have ne : n ≠ 0 := ((pow_pos (by omega : 0 < t) _).trans_le rk).ne'
@@ -45,7 +45,7 @@ theorem sample_floor {n : ℕ} (big : 600001 ≤ t) (rk : t^201297 ≤ n) :
 
 theorem shielded_joint (big : 600001 ≤ t) {τ : ℕ}
     (cut : τ ≤ 68010) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
-    (dim : finrank ℝ E ≤ t^300000) (rk : t^201297 ≤ finrank ℝ E)
+    (dim : finrank ℝ E ≤ t^300000) (rk : t^200847 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     {P : E →L[ℝ] E} (p : Shield Q (units4 J K) P ε)

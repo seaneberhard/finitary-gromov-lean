@@ -66,11 +66,11 @@ omit [FiniteDimensional ℝ E] in
 theorem shift_second (l : MomentLaw μ t Q J K) (u : Admissible Q J K U)
     (o : m ≤ momentOrder t (finrank ℝ E)) (f : Rot E → Rot E → ℝ)
     (poly : ∀ R, PolyTest m C (f R)) :
-    twoDraw μ (fun R S => f R (U*S)) ≤ twoDraw μ f + C*(tower t 132760)⁻¹ := by
-  have p (R : Rot E) : μ.mean (fun S => f R (U*S)) ≤ μ.mean (f R) + C*(tower t 132760)⁻¹ :=
+    twoDraw μ (fun R S => f R (U*S)) ≤ twoDraw μ f + C*(tower t 133300)⁻¹ := by
+  have p (R : Rot E) : μ.mean (fun S => f R (U*S)) ≤ μ.mean (f R) + C*(tower t 133300)⁻¹ :=
     sub_le_iff_le_add'.mp (le_trans (le_abs_self _) (l.poly u o (poly R)))
   unfold twoDraw
-  refine le_trans ?_ ((μ.mean_add _ (fun _ => C*(tower t 132760)⁻¹)).trans
+  refine le_trans ?_ ((μ.mean_add _ (fun _ => C*(tower t 133300)⁻¹)).trans
     (congrArg (_ + ·) (μ.mean_const _))).le
   exact sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (p _) (μ.pos i hi)
 
@@ -78,13 +78,13 @@ theorem shift_bracket (l : MomentLaw μ t Q J K) (u : Admissible Q J K U)
     (v : Admissible Q J K V) (o : 4 ≤ momentOrder t (finrank ℝ E))
     (a : ‖M‖ ≤ 1) (p : ‖x‖ ≤ 1) (q : ‖z‖ ≤ 1) :
     twoDraw μ (fun R S => (bracketEntry (back U M) (back V M) x z R S)^2) ≤
-      twoDraw μ (fun R S => (bracketEntry M M x z R S)^2) + 8*(dR E)^6*(tower t 132760)⁻¹ := by
+      twoDraw μ (fun R S => (bracketEntry M M x z R S)^2) + 8*(dR E)^6*(tower t 133300)⁻¹ := by
   let f (R S : Rot E) := (bracketEntry M M x z R S)^2
   have i := shift_second l v o (fun R S => f (U*R) S)
     (fun R => test_bracket_second a a p q (U*R))
   have j := shift_second l u o (fun S R => f R S) (test_bracket_first a a p q)
   have k : twoDraw μ (fun R S => f (U*R) (V*S)) ≤
-      twoDraw μ f + 8*(dR E)^6*(tower t 132760)⁻¹ := by
+      twoDraw μ f + 8*(dR E)^6*(tower t 133300)⁻¹ := by
     refine i.trans ?_
     rw [draws_comm, draws_comm μ f]
     linarith only [j]

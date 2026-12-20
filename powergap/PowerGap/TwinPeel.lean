@@ -36,7 +36,7 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 
 theorem twin_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 15)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 132910) :
+    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 133450) :
     ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^(splitSize t (finrank ℝ E)) ∧
       ‖firstOp Pᗮ.starProjection T‖ ≤ 2/3 + ‖(inserts b c J K).starProjection T‖ := by
   let L := inserts b c J K
@@ -48,13 +48,13 @@ theorem twin_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 15)
   have zn : ‖Z‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans norm
   have zf : InPlace b c s U Z ε := (stable.orth b c).project b c fix
   have sm := mul_le_mul_of_nonneg_right (removal_factor big a.dim) p
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 132910 := by
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 133450 := by
     have w := tower_pos t 5
     nlinarith only [sm,cost,p,mul_nonneg w.le p]
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^201297).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^200847).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z
@@ -84,7 +84,7 @@ theorem twin_peel (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 15)
 
 theorem twin_scale (a : Ready big i h s U J K) (ord : Fintype.card I ≤ 15)
     (norm : 0 < ‖T‖) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ ‖T‖ * (blockTrack t i h*tower t 132910)) :
+    (cost : tower t 5*ε ≤ ‖T‖ * (blockTrack t i h*tower t 133450)) :
     ∃ P : Submodule ℝ E, finrank ℝ P ≤ t^(splitSize t (finrank ℝ E)) ∧
       ‖firstOp Pᗮ.starProjection T‖ ≤ 2/3 * ‖T‖ + ‖(inserts b c J K).starProjection T‖ := by
   have f : InPlace b c s U (‖T‖⁻¹ • T) (‖T‖⁻¹ * ε) := by

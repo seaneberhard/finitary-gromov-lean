@@ -37,24 +37,24 @@ variable [Nontrivial E]
 
 open TensorProduct Submodule
 
-theorem SafeFamily.fixed_count {b₀ : ℕ} (_vl : 1002 ≤ b₀) (vh : b₀ ≤ 49365) (p : SafeFamily t D J S R) (big : 600001 ≤ t)
+theorem SafeFamily.fixed_count {b₀ : ℕ} (_vl : openIndex e + 2 ≤ b₀) (vh : b₀ ≤ 49590) (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : NoStart t e D J) (thin : ThinFamily S R J)
     {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)} {P : Submodule ℝ (E ⊗[ℝ] E)}
-    (cut : ‖Y*Pᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ P ≤ finrank ℝ E*t^(openDim e+291-2*b₀))
+    (cut : ‖Y*Pᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ P ≤ finrank ℝ E*t^(openDim e+292-2*b₀))
     (moved : ∀ i ∈ S, ‖Y (point (R i))-point (R i)‖ ≤ invPower t (openIndex e+2)) :
     S.card ≤ 2^(finrank ℝ E*t^((openPrice e b₀-10)+4)) := by
   obtain ⟨Q,r,v,unit,h⟩ := fixed_images (v := fun i => point (R i)) cut
     (fun _ _ => point_unit _) (gap_tiny big (openIndex e)) moved
   have r₁ := openIndex_range e
-  have r₂ : 203450 ≤ openDim e ∧ openDim e ≤ 300000 := by unfold openDim; omega
-  have r₃ : openDim e+850-201300 ≤ 3*openIndex e+2 := by unfold openIndex; omega
+  have r₂ : 203000 ≤ openDim e ∧ openDim e ≤ 300000 := by unfold openDim; omega
+  have r₃ : openDim e+850-200850 ≤ 3*openIndex e+2 := by unfold openIndex; omega
   generalize hj : openPrice e b₀-10 = j₀
   unfold openPrice at hj
   refine p.cheap_count (i := openIndex e) big scale s b thin (by omega)
     (by omega) (by omega) (by omega)
     (r.trans (rank.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right
-      (by omega : 0 < t) (le_max_right j₀ (openDim e+291-2*b₀))))))
+      (by omega : 0 < t) (le_max_right j₀ (openDim e+292-2*b₀))))))
     (le_max_left j₀ _) (by omega) (by omega) v unit ?_
   intro x hx y hy
   have w := h x hx y hy

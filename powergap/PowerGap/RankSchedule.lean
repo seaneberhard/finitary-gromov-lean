@@ -18,14 +18,15 @@ set_option exponentiation.threshold 1200000
 variable {t i j d : ℕ}
 
 
-def splitAt (e : ℕ) := if 300000 < e then 232150 else 199250+(e-201300)/3
+def splitAt (e : ℕ) := if 300000 < e then 232900 else
+  max 198800 (min (e-2050) (199850+(e-200850)/3))
 def blockRank (e : ℕ) := splitAt (e-1)
 def splitSize (t d : ℕ) := splitAt (Nat.log t d)
-def stageCount (t : ℕ) := t^68000
+def stageCount (t : ℕ) := t^67110
 
 def outer (big : 600001 ≤ t) :
-    Schedule (t^300000) (t^501300) (t^232000) (t^400370) :=
-  geometric (j := stageCount t) (z := 2^(t^133000)) (D := 4)
+    Schedule (t^300000) (t^500850) (t^232890) (t^399470) :=
+  geometric (j := stageCount t) (z := 2^(t^133540)) (D := 4)
     (by have : 0 < t := by omega
         positivity)
     (by have : 0 < t := by omega
@@ -41,17 +42,17 @@ theorem stageCount_range (big : 600001 ≤ t) (hi : i < stageCount t) :
   have tp : 1 ≤ t := by omega
   have np : 1 ≤ t^300000 := one_le_pow₀ tp
   have np' : 1 ≤ (↑(t^300000:ℕ):ℝ) := by exact_mod_cast np
-  refine ⟨by change 0 ≤ cut (stageCount t) (2^(t^133000)) i; unfold cut; positivity,
-    (cut_small np (huge_ratio big 133000 (by decide)) hi).trans ?_⟩
+  refine ⟨by change 0 ≤ cut (stageCount t) (2^(t^133540)) i; unfold cut; positivity,
+    (cut_small np (huge_ratio big 133540 (by decide)) hi).trans ?_⟩
   rw [← one_div]
   exact one_div_le_one_div_of_le (by norm_num)
     (le_mul_of_one_le_right (by norm_num) np')
 
-theorem splitSize_lo (t d : ℕ) : 199250 ≤ splitSize t d := by
+theorem splitSize_lo (t d : ℕ) : 198800 ≤ splitSize t d := by
   unfold splitSize splitAt
   split <;> omega
 
-theorem splitSize_hi (t d : ℕ) : splitSize t d ≤ 232150 := by
+theorem splitSize_hi (t d : ℕ) : splitSize t d ≤ 232900 := by
   unfold splitSize splitAt
   split <;> omega
 
@@ -65,31 +66,31 @@ theorem blockRank_steps : RankSteps blockRank := by
   unfold blockRank splitAt
   split_ifs <;> omega
 
-theorem blockRank_base (e : ℕ) : 199250 ≤ blockRank e := by
+theorem blockRank_base (e : ℕ) : 198800 ≤ blockRank e := by
   unfold blockRank splitAt
   split <;> omega
 
-theorem blockRank_budget {e : ℕ} (lo : 201298 ≤ e) (hi : e ≤ 300000) :
-    blockRank e + 1 < e ∧ blockRank e + blockRank e + 1 ≤ e+201298 := by
+theorem blockRank_budget {e : ℕ} (lo : 200848 ≤ e) (hi : e ≤ 300000) :
+    blockRank e + 1 < e ∧ blockRank e + blockRank e + 1 ≤ e+200848 := by
   unfold blockRank splitAt
   split <;> omega
 
-theorem split_room (big : 600001 ≤ t) (dim : t^201297 ≤ d) :
+theorem split_room (big : 600001 ≤ t) (dim : t^200847 ≤ d) :
     splitSize t d + 2047 ≤ Nat.log t d := by
   have := Nat.le_log_of_pow_le (by omega : 1 < t) dim
   unfold splitSize splitAt
   split <;> omega
 
-theorem split_power (big : 600001 ≤ t) (dim : t^201297 ≤ d) {k : ℕ}
+theorem split_power (big : 600001 ≤ t) (dim : t^200847 ≤ d) {k : ℕ}
     (fit : k ≤ splitSize t d + 2047) : t^k ≤ d := by
   have p := (pow_pos (by omega : 0 < t) _).trans_le dim
   exact (Nat.pow_le_pow_right (by omega : 0 < t) (fit.trans (split_room big dim))).trans
     (Nat.pow_log_le_self t p.ne')
 
-theorem stage_total (big : 600001 ≤ t) : stageCount t + 2 ≤ t^68001 := by
+theorem stage_total (big : 600001 ≤ t) : stageCount t + 2 ≤ t^67111 := by
   have p : 1 ≤ t := by omega
-  have a : 1 ≤ t^68000 := one_le_pow₀ p
-  exact le_trans (by unfold stageCount; omega : stageCount t+2 ≤ 4*t^68000)
+  have a : 1 ≤ t^67110 := one_le_pow₀ p
+  exact le_trans (by unfold stageCount; omega : stageCount t+2 ≤ 4*t^67110)
     ((Nat.mul_le_mul_right _ (show 4 ≤ t by omega)).trans_eq (pow_succ' _ _).symm)
 
 end BGT.Gap.Power.Rotations

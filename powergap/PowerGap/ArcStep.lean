@@ -28,7 +28,7 @@ theorem Design.arc_step (p : Ready big i h S R J K) (d : Design law Q q t i h S 
     (eq : P = forbidden J K Q)
     (o : ArcOrbit (relatives S R) t q j P b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card)
-    (start : 10^6*invPower t 200100 ≤ rayScore P a)
+    (start : 10^6*invPower t 199650 ≤ rayScore P a)
     (small : 10^10*(rayScore P a+exceptionalRatio P)^2 ≤ rayScore P a) :
     ∃ f ⊆ a, f.Nonempty ∧ c.card ≤ 2^(2*k+t^4)*f.card ∧
       (1999/1000)*rayScore P a ≤ rayScore P f := by

@@ -23,19 +23,19 @@ set_option exponentiation.threshold 1200000
 variable {t d j k l m a u : ℕ}
 
 structure TierRange (l m k u a : ℕ) : Prop where
-  grade : 199250 ≤ a
-  dim : 201297 ≤ k
-  order : l ≤ 132680
+  grade : 198800 ≤ a
+  dim : 200847 ≤ k
+  order : l ≤ 133220
   samples : m ≤ 300000
   cutoff : l < (u-1)+m
-  two : l+4000 < m+m
-  one : l+4000 < m+k
-  basic : l+l+4000 < m+k
+  two : l+1500 < m+m
+  one : l+1500 < m+k
+  basic : l+l+1500 < m+k
   empty : a+a+(a+a)+530 < m+k+(k+k)
 
 theorem tier_ledger (big : 600001 ≤ t) (rg : TierRange l m k u a)
     (dim : t^k ≤ d) (count : j ≤ 2*t^l) :
-    Ledger (t^u) (2/power t m) d j 0 (power t 4000)⁻¹ := by
+    Ledger (t^u) (2/power t m) d j 0 (power t 1500)⁻¹ := by
   have p : 0 < t := by omega
   have slots : (j:ℝ) ≤ 2*power t l := by unfold power; exact_mod_cast count
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
@@ -44,8 +44,8 @@ theorem tier_ledger (big : 600001 ≤ t) (rg : TierRange l m k u a)
     (power_one big _).trans g,Nat.cast_nonneg _,?_,tier_pair big slots rg.two,
     tier_cross big slots g rg.one,tier_harmonic big le_rfl x g rg.basic⟩
   rw [← one_div]
-  have b : (1000000:ℝ) ≤ power t 4000 := by
-    have z := mul_le_mul (power_big big 1 le_rfl) (power_big big 3999 (by decide))
+  have b : (1000000:ℝ) ≤ power t 1500 := by
+    have z := mul_le_mul (power_big big 1 le_rfl) (power_big big 1499 (by decide))
       (by norm_num) (power_pos big _).le
     rw [power_mul] at z
     exact (by norm_num : (1000000:ℝ) ≤ 600001*600001).trans z
@@ -58,7 +58,7 @@ theorem tier_pay (big : 600001 ≤ t) {r : ℕ} (ex : r ≤ 4*t^a)
   have p : 0 < t := by omega
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
   have v := count.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right p
-    (rg.order.trans (by have := rg.grade; omega : 132680 ≤ a))))
+    (rg.order.trans (by have := rg.grade; omega : 133220 ≤ a))))
   have x : (r:ℝ)+j ≤ 8*power t a := by
     unfold power
     exact_mod_cast (by omega : r+j ≤ 8*t^a)

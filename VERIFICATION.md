@@ -3,7 +3,7 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{329}{671}.
+0<\alpha\le 2+\frac{661}{1339}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -23,10 +23,10 @@ uses a second positive coefficient throughout that same range, chosen in
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 9,736 theorems across 1,313 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 9,776 theorems across 1,322 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The [audit](powergap/scripts/Audit.lean) includes 3,028 individual type and
+The [audit](powergap/scripts/Audit.lean) includes 3,052 individual type and
 axiom reports. A separate pass covers all theorem declarations in the
 local PowerGap proof modules. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
@@ -72,9 +72,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-a0bc439ac8eff95983d1a8a61dece3fd7710bce5984ceda9c5106657e6d410d2  -
-1b6c6c84a7bcb064703eaa87ffc25d6f7445f3add7999fde04582392e306191f  paper/growth-gap.pdf
-822c786c0fdb8aacf13e12ee2f77c8bbece38c890073a751c23f0c3e0ee2ef5e  paper/growth-gap.tex
+45418e2f5d7dc693378ffd378938473827628b50ddab4321f88fd5027e8902d0  -
+3e2e5a106df9772306d5328a08540ac020694cd2dec473579312151f85d44f8e  paper/growth-gap.pdf
+0920d197d0c34e029553c5dbb4afcd2c50a8634b5973b3eaf44d544eb57f3427  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -83,7 +83,7 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-The [preceding milestone](https://github.com/seaneberhard/finitary-gromov-lean/commit/7576eaaafe7ffbd6f7ed4765dcc99d341c122b77)
-proved the common bound through $2+122/253$. Its
-[verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/7576eaaafe7ffbd6f7ed4765dcc99d341c122b77/VERIFICATION.md)
+The [preceding milestone](https://github.com/seaneberhard/finitary-gromov-lean/commit/99afce7e01c21d8acf7235a1458947f012f8cdfc)
+proved the common bound through $2+329/671$. Its
+[verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/99afce7e01c21d8acf7235a1458947f012f8cdfc/VERIFICATION.md)
 includes the proof input and manuscript hashes.

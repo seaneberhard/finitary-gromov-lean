@@ -1314,6 +1314,15 @@ import all PowerGap.RankSelection
 import all PowerGap.RankStages
 import all PowerGap.RankStop
 import all PowerGap.RankUpgrade
+import all PowerGap.BinPrice
+import all PowerGap.BinStability
+import all PowerGap.BinTuples
+import all PowerGap.RankLines
+import all PowerGap.RectangleMass
+import all PowerGap.RectanglePair
+import all PowerGap.RectangleRecord
+import all PowerGap.RobustParts
+import all PowerGap.StairRamp
 import Lean
 
 #check BGT.Gap.Power.criterion_squared
@@ -7372,6 +7381,54 @@ import Lean
 #print axioms BGT.Gap.Power.Rotations.Sketch.rank_floor
 #check BGT.Gap.Power.Rotations.Sketch.rank_upgrade
 #print axioms BGT.Gap.Power.Rotations.Sketch.rank_upgrade
+#check BGT.Gap.Power.covered_products_exact
+#print axioms BGT.Gap.Power.covered_products_exact
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.Moments.perm
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.Moments.perm
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.product_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.product_small
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.trial_bound
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.trial_bound
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.trial_one
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.trial_one
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.trial_small
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.trial_small
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.average_abs
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.average_abs
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.average_one
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.average_one
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.detector_one
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.detector_one
+#check BGT.Gap.Power.Rotations.rank_volume
+#print axioms BGT.Gap.Power.Rotations.rank_volume
+#check BGT.Gap.Power.Rotations.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.stamp_price
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.stamp_price
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.stamp_close
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.stamp_close
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.stamp_sets
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.stamp_sets
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.bin_tuples
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.bin_tuples
+#check BGT.Gap.Power.Rotations.Sketch.rank_lines
+#print axioms BGT.Gap.Power.Rotations.Sketch.rank_lines
+#check BGT.Gap.Power.Rotations.Sketch.few_expensive
+#print axioms BGT.Gap.Power.Rotations.Sketch.few_expensive
+#check BGT.Gap.Power.Rotations.Sketch.selective_squares
+#print axioms BGT.Gap.Power.Rotations.Sketch.selective_squares
+#check BGT.Gap.Power.Rotations.Sketch.ScalarCells.pair_rectangle
+#print axioms BGT.Gap.Power.Rotations.Sketch.ScalarCells.pair_rectangle
+#check BGT.Gap.Power.Rotations.record_rectangle
+#print axioms BGT.Gap.Power.Rotations.record_rectangle
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.robust_circle_parts
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.robust_circle_parts
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.robust_real_part
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.robust_real_part
+#check BGT.Gap.Power.Rotations.Sketch.Spectrum.robust_real_parts
+#print axioms BGT.Gap.Power.Rotations.Sketch.Spectrum.robust_real_parts
+#check BGT.Gap.Power.Rotations.Sketch.Sampling.stair_ramp
+#print axioms BGT.Gap.Power.Rotations.Sketch.Sampling.stair_ramp
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -7396,5 +7453,5 @@ run_cmd do
           for ax in ← collectAxioms n do
             unless [`propext, `Classical.choice, `Quot.sound].contains ax do
               throwError "{n} depends on {ax}"
-  if checked < 3028 then throwError "Only {checked} theorems were audited"
+  if checked < 3052 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

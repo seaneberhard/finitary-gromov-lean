@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 18 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.OrderTuple
+public import PowerGap.BinTuples
 
 /-! A single deterministic choice of index tuples detects every admissible order and spectral list. -/
 
@@ -27,19 +27,18 @@ structure Moments (z : B → ℂ) (H r : ℕ) (ε : ℝ) : Prop where
   high : ∀ j < H, Fintype.card B - ‖∑ i, ((z i)^r)^j‖ ≤ Fintype.card B * ε^2
 
 theorem sampled_order {p : Fin (8*N) → Fin (width t) → B}
-    (u : Adequate (Fin M × Bool) p) (a : Fin (width t))
+    (u : TestsAt M p) (a : Fin (width t))
     (pos : 0 < H) (rp : 0 < r) (size : r ≤ M)
     {z : B → ℂ} (m : Moments z H r ε) (low : 64*width t*ε^2 ≤ 1) :
     ∃ U : Finset (Fin (8*N)), 4*N ≤ U.card ∧
       ∀ v ∈ U, Good H r (ratios z a (p v)) := by
   obtain ⟨s,tiny,arc⟩ := adequate_arc (fun i => (z i)^r)
     (fun i => by rw [norm_pow,m.unit,one_pow]) pos m.high low
-  obtain ⟨l,large,e⟩ := tests_of_moments z m.unit m.small M
-  obtain ⟨U,hu,g⟩ := u s l tiny large
+  obtain ⟨l,e,U,hu,g⟩ := u s z tiny m.unit
   refine ⟨U,hu,?_⟩
   intro v hv
   obtain ⟨free,hit⟩ := g v hv
-  exact Good.of_hits m.unit rp size l e hit (fun i j => arc _ (free i) _ (free j))
+  exact Good.of_hits m.unit rp size l (fun j h => e j (m.small _ (by omega) h)) hit (fun i j => arc _ (free i) _ (free j))
 
 omit [Nonempty B] in
 theorem Moments.perm {z : B → ℂ} (m : Moments z H r ε) (σ : Equiv.Perm B) :

@@ -34,16 +34,16 @@ variable {b₀ r₀ z w : ℕ}
 def gapIndex (b : ℕ) := (b-6)/2
 def gapGain (b : ℕ) := b+b+2-gapIndex b
 
-theorem gap_index_fits (lo : 400 < b₀) (hi : b₀ ≤ 66422) :
-    20 ≤ gapIndex b₀ ∧ gapIndex b₀+2 ≤ 33210 ∧
+theorem gap_index_fits (lo : 400 < b₀) (hi : b₀ ≤ 66682) :
+    20 ≤ gapIndex b₀ ∧ gapIndex b₀+2 ≤ 33340 ∧
     (gapIndex b₀+2)+(gapIndex b₀+2) < b₀-1 ∧
     b₀+b₀ ≤ gapGain b₀+((gapIndex b₀-3)+2) := by
   unfold gapGain gapIndex
   omega
 
 theorem gap_cost (big : 600001 ≤ t) {d : ℕ} (dp : 0 < d)
-    (lo : 400 < b₀) (hi : b₀ ≤ 66422) (step : n ≤ rounds t (gapGain b₀)) :
-    charges t (2*(d*t^(gapCharge (gapIndex b₀)))) n+20*d ≤ d*t^201110 := by
+    (lo : 400 < b₀) (hi : b₀ ≤ 66682) (step : n ≤ rounds t (gapGain b₀)) :
+    charges t (2*(d*t^(gapCharge (gapIndex b₀)))) n+20*d ≤ d*t^200660 := by
   apply charge_budget (z := gapGain b₀+200) big dp _ _ step
   all_goals simp only [gapGain, gapCharge, gapIndex]; omega
 

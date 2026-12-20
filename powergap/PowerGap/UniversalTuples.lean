@@ -32,7 +32,7 @@ def Adequate (A : Type) [Fintype A] (p : Fin (8*N) → Fin (width t) → B) : Pr
 set_option exponentiation.threshold 1200000
 
 theorem universal [Nonempty B] (big : 600001 ≤ t)
-    (cap : Fintype.card A ≤ t^99160)
+    (cap : Fintype.card A ≤ t^99610)
     (size : Fintype.card B * (1+Fintype.card A) ≤ N) :
     ∃ p : Fin (8*N) → Fin (width t) → B, Adequate A p := by
   let C := Finset B × (A → Finset B)

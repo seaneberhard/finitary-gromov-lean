@@ -65,7 +65,7 @@ theorem return_small (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^65)
     (spread : StableSpread L (power t 920) (t^(splitSize t (finrank ℝ E))))
     (rank : finrank ℝ P ≤ t^(splitSize t (finrank ℝ E))) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
-    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ blockTrack t i h*tower t 132910) :
+    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ blockTrack t i h*tower t 133450) :
     ‖W‖ ≤ 2/3 := by
   obtain ⟨small,low⟩ := spread.return_flat rank (power_one big _)
     hz norm hw flat

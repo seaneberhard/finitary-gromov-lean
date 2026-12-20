@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.RankLines
 public import PowerGap.TierRange
 public import PowerGap.GramCutoff
 
@@ -22,23 +23,32 @@ variable {t d j k l m a u : ℕ}
 
 variable {N : ℕ}
 
-theorem tier_ranges (big : 600001 ≤ t) (y : t^201297 ≤ d)
+theorem tier_ranges (big : 600001 ≤ t) (y : t^200847 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     TierRange N (listOrder t d) (Nat.log t d) (N/2) (splitSize t d) := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
-  unfold listOrder powerLength at *
-  unfold splitSize Rotations.splitAt
-  split <;> constructor <;> omega
+  have a := powerLength_hi t d
+  have b : 3 * powerLength t d ≤ max 10200 (4 * Nat.log t d - 797800) := by
+    unfold powerLength
+    omega
+  unfold listOrder
+  obtain ⟨s₁,s₂⟩ := rank_lines h
+  have lo := splitSize_lo t d
+  generalize powerLength t d = L at a b ok ⊢
+  generalize splitSize t d = r at lo s₁ s₂ ⊢
+  generalize Nat.log t d = e at h s₁ s₂ b ⊢
+  constructor <;> omega
 
-theorem tier_room (big : 600001 ≤ t) (y : t^201297 ≤ d)
+theorem tier_room (big : 600001 ≤ t) (y : t^200847 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     t^((splitSize t d)+N/2+50) ≤ d := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
   have p := (pow_pos (by omega : 0 < t) _).trans_le y
   refine (Nat.pow_le_pow_right (by omega : 0 < t) ?_).trans (Nat.pow_log_le_self t p.ne')
   unfold powerLength at ok
-  unfold splitSize Rotations.splitAt
-  split <;> omega
+  obtain ⟨s₁,s₂⟩ := rank_lines h
+  have lo := splitSize_lo t d
+  omega
 
 end CutGram
 

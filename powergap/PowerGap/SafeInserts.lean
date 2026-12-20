@@ -29,7 +29,7 @@ set_option exponentiation.threshold 1200000
 
 theorem assembly_protected {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
-    (big : 600001 ≤ t) (dim : t^201297 ≤ finrank ℝ E)
+    (big : 600001 ≤ t) (dim : t^200847 ≤ finrank ℝ E)
     (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t 920)^2) :
     StableSpread (inserts b c J K) (power t 920) (t^(splitSize t (finrank ℝ E))) := by
   refine ⟨assembly_energy_spread b c jk pos small (power_pos big _) size,?_⟩

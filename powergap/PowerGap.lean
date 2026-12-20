@@ -1312,3 +1312,12 @@ public import PowerGap.RankSelection
 public import PowerGap.RankStages
 public import PowerGap.RankStop
 public import PowerGap.RankUpgrade
+public import PowerGap.BinPrice
+public import PowerGap.BinStability
+public import PowerGap.BinTuples
+public import PowerGap.RankLines
+public import PowerGap.RectangleMass
+public import PowerGap.RectanglePair
+public import PowerGap.RectangleRecord
+public import PowerGap.RobustParts
+public import PowerGap.StairRamp

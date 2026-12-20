@@ -22,11 +22,11 @@ variable {t d j k l m a u : ℕ}
 omit [DecidableEq I] in
 theorem tier_tail (lo : 3 ≤ u) (big : 600001 ≤ t) (dim : d ≤ t^300000)
     (p : 0 ≤ β) (cost : (Fintype.card I:ℝ)*β ≤ power t (u-1)) :
-    (d:ℝ)*weight (2*β) (dust (I := I) (t^u)) ≤ (power t 4000)⁻¹ := by
+    (d:ℝ)*weight (2*β) (dust (I := I) (t^u)) ≤ (power t 1500)⁻¹ := by
   rw [weight_dust,← mul_assoc,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (by positivity) (power_pos big _),one_mul]
   have f := absorb_exp p (t^(u-1)) cost
-  have e : power t 4000 ≤ tower t (u-1) :=
+  have e : power t 1500 ≤ tower t (u-1) :=
     strong_dim big (Nat.pow_le_pow_right (by omega) (by omega)) _ (by omega)
   have w := strong_dim big dim (u-1) (by omega)
   refine (mul_le_mul (mul_le_mul w f (by positivity) (tower_pos _ _).le)
@@ -35,7 +35,7 @@ theorem tier_tail (lo : 3 ≤ u) (big : 600001 ≤ t) (dim : d ≤ t^300000)
   rw [← pow_succ',← pow_succ]
   exact tower_raise big (by omega) (by omega)
 
-theorem tier_dust (lo : 3 ≤ u) (hi : u ≤ 66400) (big : 600001 ≤ t) (dim : d ≤ t^300000) :
+theorem tier_dust (lo : 3 ≤ u) (hi : u ≤ 66650) (big : 600001 ≤ t) (dim : d ≤ t^300000) :
     2*(tower t 66700)⁻¹ ≤ ((2:ℝ)^(t^u))⁻¹ ∧ (d:ℝ)*(2*(tower t 66700)⁻¹) ≤ 1 := by
   have m : 2 ≤ tower t u := (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by omega))
   have a : 2*(tower t 66700)⁻¹ ≤ (tower t u)⁻¹ := by

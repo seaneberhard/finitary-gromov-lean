@@ -31,12 +31,12 @@ theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
   obtain ⟨rank,allow⟩ := a.remaining b.stage b.rank
   have out := a.mass b.toRetained
   have size := (Nat.pow_le_pow_right (by decide : 0 < 2)
-    (show t^402596 ≤ finrank ℝ F*t^201298 from
-      (pow_add t 201298 201298).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
+    (show t^401696 ≤ finrank ℝ F*t^200848 from
+      (pow_add t 200848 200848).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
   have inc := LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective
   have bits := (Nat.pow_le_pow_right (by decide : 0 < 2)
     (Nat.mul_le_mul_right _ inc)).trans out
-  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^402596)).trans_le
+  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^401696)).trans_le
     (size.trans (cost_le_card _ _ _)))
   exact ⟨big,I,E,_,e₁,e₂,e₃,_,i,h,u,B,J,K,scale,a.index,b.stage,inc.trans a.dim,
     rank,size,bits,b.units,b.left,b.right,(b.cells a.stable a.room ne).widen allow,
@@ -44,7 +44,7 @@ theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
 
 omit [DecidableEq (Rot F)] in
 theorem no_ready (big : 600001 ≤ t) (scale : Sketch.divisorBase ≤ t) (h : ¬ ReadyBlock t) :
-    Sketch.RankExpansion (outer big) (t^199250) t (stageCount t) blockRank (2^(t^201150)) (t^501304) := by
+    Sketch.RankExpansion (outer big) (t^198800) t (stageCount t) blockRank (2^(t^200700)) (t^500854) := by
   intro I E f e₁ e₂ e₃ d i s U _ dim idx bits dens _ stop
   by_contra! no
   have ctrl : Pressure big i s U 2 := by
@@ -58,7 +58,7 @@ theorem no_ready (big : 600001 ≤ t) (scale : Sketch.divisorBase ≤ t) (h : ¬
 omit [DecidableEq (Rot F)] in
 theorem pack_ready (big : 600001 ≤ t) (scale : Sketch.divisorBase ≤ t)
     (exclude : ∀ u, t ≤ u → ¬ ReadyBlock u) :
-    RotationPacking (2^(t^201300)) (t^300000) (2^(t^501300)) :=
+    RotationPacking (2^(t^200850)) (t^300000) (2^(t^500850)) :=
   Sketch.rank_upgrade big (fun u tu => no_ready (big.trans tu) (scale.trans tu)
     (exclude u tu))
 

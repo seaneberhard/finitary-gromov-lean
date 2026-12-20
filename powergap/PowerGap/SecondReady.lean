@@ -37,10 +37,10 @@ variable {big : 600001 ≤ t} [DecidableEq (Rot F)]
 
 omit [FiniteDimensional ℝ E] in
 theorem SecondBlock.mass (a : SecondBlock big i r ρ s A)
-    (b : Retained s A (t^400340) ρ (blockStages r big a.dim a.index) h u B L R) :
-    2^(finrank ℝ F*t^201298) ≤ Rotations.price u B ((weak big).ρ 0) := by
+    (b : Retained s A (t^399440) ρ (blockStages r big a.dim a.index) h u B L R) :
+    2^(finrank ℝ F*t^200848) ≤ Rotations.price u B ((weak big).ρ 0) := by
   have ne : u.Nonempty := by
-    have e := (by positivity : 0 < (2:ℕ)^(2*(finrank ℝ F*t^201298))).trans_le
+    have e := (by positivity : 0 < (2:ℕ)^(2*(finrank ℝ F*t^200848))).trans_le
       (a.bits.trans b.price_ok)
     exact card_pos.mp ((Nat.pos_of_mul_pos_left e).trans_le (cost_le_card _ _ _))
   have dp := (block_δ big i).le.trans (block_base big i h)
@@ -49,9 +49,9 @@ theorem SecondBlock.mass (a : SecondBlock big i r ρ s A)
     norm_num [widthAt]
   have f := b.track.square_price ne wp dp (block_width big a.index a.width b.stage) b.rank
   have cost := a.bits.trans (b.price_ok.trans (Nat.mul_le_mul_left _ f))
-  rw [← mul_assoc (2^(h*t^400340)),← pow_add] at cost
+  rw [← mul_assoc (2^(h*t^399440)),← pow_add] at cost
   apply Nat.le_of_mul_le_mul_left _ (by positivity :
-    0 < (2:ℕ)^(h*t^400340+(18+3)*(h*t^r*(h*t^r))))
+    0 < (2:ℕ)^(h*t^399440+(18+3)*(h*t^r*(h*t^r))))
   rw [← pow_add]
   refine le_trans (Nat.pow_le_pow_right (by decide) ?_) cost
   have k := a.price b.stage
@@ -60,7 +60,7 @@ theorem SecondBlock.mass (a : SecondBlock big i r ρ s A)
 omit [Finite I] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem Pressure.adjust [DecidableEq (Rot E)] (cap : Pressure big i s A 4)
     (sub : u ⊆ s) (a : Tracks u A B L R (blockTrack t i h))
-    (q : ℕ) (len : 2*q ≤ 2^(t^201150)) : Cap u B q (2^(t^501304)) (adjustedWidth t i h q) := by
+    (q : ℕ) (len : 2*q ≤ 2^(t^200700)) : Cap u B q (2^(t^500854)) (adjustedWidth t i h q) := by
   have p := block_δ big i
   have d := block_base big i h
   refine (cap q len).pullback a sub (p.le.trans d) (by positivity) ?_

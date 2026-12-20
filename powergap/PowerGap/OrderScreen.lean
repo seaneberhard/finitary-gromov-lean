@@ -29,7 +29,7 @@ variable {H Q N m t : ℕ} {ε a θ : ℝ} {D : Finset (Rot E)}
 structure Screen (B : Type) [Fintype B] (Q H N m t : ℕ) (ε a : ℝ) where
   f : Interpolator Q m H (weight N) (Fin (width t))
   p : Fin (8*N) → Fin (width t) → B
-  good : Adequate (Fin Q × Bool) p
+  good : TestsAt Q p
   i : Fin (width t)
   count : 0 < N
   low : 64*width t*ε^2 ≤ 1

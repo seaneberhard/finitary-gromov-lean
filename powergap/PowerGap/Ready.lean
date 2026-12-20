@@ -58,16 +58,16 @@ structure Ready [DecidableEq (Rot E)] (big : 600001 ≤ t) (i h : ℕ) (s : Fins
   index : i < stageCount t
   stage : h ≤ 2
   dim : finrank ℝ E ≤ t^300000
-  rank : t^201297 ≤ finrank ℝ E
-  size : 2^(t^402596) ≤ price s B ((weak big).ρ 0)
-  bits : 2^(finrank ℝ E*t^201298) ≤ price s B ((weak big).ρ 0)
+  rank : t^200847 ≤ finrank ℝ E
+  size : 2^(t^401696) ≤ price s B ((weak big).ρ 0)
+  bits : 2^(finrank ℝ E*t^200848) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K
-  cells : ScalarCells s B J K (t^(splitSize t (finrank ℝ E))) (t^400340)
-    ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 132985) (tower t 4)⁻¹
-  cap : ∀ q : ℕ, 2*q ≤ 2^(t^201150) →
-    Cap s B q (2^(t^501304)) (adjustedWidth t i h q)
+  cells : ScalarCells s B J K (t^(splitSize t (finrank ℝ E))) (t^399440)
+    ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 133525) (tower t 4)⁻¹
+  cap : ∀ q : ℕ, 2*q ≤ 2^(t^200700) →
+    Cap s B q (2^(t^500854)) (adjustedWidth t i h q)
 
 def ReadyBlock (t : ℕ) : Prop :=
   ∃ (big : 600001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)

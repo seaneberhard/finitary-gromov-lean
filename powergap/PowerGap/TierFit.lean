@@ -28,11 +28,11 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 
 theorem tier_fit {B M : ℕ} (a : Ready big i h s U J K)
     (prev : Reject b s U J K M (tower t 70000*ε)) (ord : Fintype.card I ≤ M)
-    (cap : tower t 70000*ε ≤ blockTrack t i h*tower t 132910) (p : 0 ≤ ε)
+    (cap : tower t 70000*ε ≤ blockTrack t i h*tower t 133450) (p : 0 ≤ ε)
     (stable : BlockStable b c s U L) (kill : ∀ X ∈ Lᗮ, FirstHarmonic b c J K X)
     (spread : StableSpread L (power t B) (t^(splitSize t (finrank ℝ E))))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 132910) (tower t 132790)⁻¹ Q)
+      (blockTrack t i h*tower t 133450) (tower t 133330)⁻¹ Q)
     (norm : ‖T‖ ≤ 1)
     (fix : InPlace b c s U T ε) :
     ∃ H ∈ L, ‖firstOp Qᗮ.starProjection (T-H)‖^2 ≤ (tower t 66700)⁻¹ := by
@@ -50,7 +50,7 @@ theorem tier_fit {B M : ℕ} (a : Ready big i h s U J K)
     rw [pow_mul,← inv_pow]
     exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
   have d := one_div_le_one_div_of_le (tower_pos t 67000)
-    (tower_mono big (by decide : 67000 ≤ 132790))
+    (tower_mono big (by decide : 67000 ≤ 133330))
   rw [one_div,one_div] at d
   have m : 4*tower t 66700 ≤ tower t 67000 := by
     have o : 4 ≤ tower t 66700 := (by norm_num : (4:ℝ) ≤ 80000).trans

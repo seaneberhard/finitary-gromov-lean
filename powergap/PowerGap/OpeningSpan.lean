@@ -38,23 +38,23 @@ theorem opening_poly (big : 600001 ≤ t) {k : ℕ} (h : k ≤ 600001^2) :
   simpa only [orbitLength,mul_zero,zero_add,mul_one] using orbit_poly big 0 0 k h
 
 theorem span_room (big : 600001 ≤ t) (q : ℕ) :
-    t^45000001*openingSpan t q ≤ orbitLength t q (t^132360) := by
+    t^45000001*openingSpan t q ≤ orbitLength t q (t^132900) := by
   have p : 0 < t := by omega
-  have poly := opening_poly big (by decide : 45099062 ≤ (600001:ℕ)^2)
-  have room : t^20200+1+(5*t^100200+t^20200)+(1+t^132311) ≤ 5*t^132360+t^20200 := by
-    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 132311)
-    have b := Nat.pow_le_pow_right p (by decide : 100200 ≤ 132311)
-    have c : 8*t^132311 ≤ t^132360 :=
+  have poly := opening_poly big (by decide : 45099512 ≤ (600001:ℕ)^2)
+  have room : t^20200+1+(5*t^100650+t^20200)+(1+t^132851) ≤ 5*t^132900+t^20200 := by
+    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 132851)
+    have b := Nat.pow_le_pow_right p (by decide : 100650 ≤ 132851)
+    have c : 8*t^132851 ≤ t^132900 :=
       (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
-      ((pow_succ' t 132311).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
-    have r : 1 ≤ t^132311 := Nat.one_le_pow _ _ p
+      ((pow_succ' t 132851).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
+    have r : 1 ≤ t^132851 := Nat.one_le_pow _ _ p
     omega
   rw [openingSpan,orbitLength,orbitLength,openingPowers,arcLength]
   calc
-    _ = ((t^45099062*2)*2^(5*t^100200+t^20200)*(2*2^(t^132311)))*(q+1) := by
-        rw [show 45099062 = 45000001+99061 by decide,pow_add t]
+    _ = ((t^45099512*2)*2^(5*t^100650+t^20200)*(2*2^(t^132851)))*(q+1) := by
+        rw [show 45099512 = 45000001+99511 by decide,pow_add t]
         ac_rfl
-    _ ≤ ((2^(t^20200)*2)*2^(5*t^100200+t^20200)*(2*2^(t^132311)))*(q+1) :=
+    _ ≤ ((2^(t^20200)*2)*2^(5*t^100650+t^20200)*(2*2^(t^132851)))*(q+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
           (Nat.mul_le_mul_right _ poly)))
     _ ≤ _ := by

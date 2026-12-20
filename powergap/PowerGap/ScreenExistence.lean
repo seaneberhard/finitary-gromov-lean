@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.ScreenCosts
+public import PowerGap.BinPrice
 
 /-! All independent choices are made before the relative matrix on which the detector is tested. -/
 
@@ -24,7 +25,7 @@ variable {t d e h i j k l m n Q N : ℕ}
 
 theorem build_screen {B : Type} [Fintype B] (bd : Fintype.card B = d*2)
     (big : 600001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300000)
-    (qp : 0 < Q) (q : Q ≤ t^99159) (lower : 99161 ≤ h) (upper : h ≤ 200000)
+    (qp : 0 < Q) (q : Q ≤ t^99609) (lower : 3 ≤ h) (upper : h ≤ 200000)
     (high : 4 ≤ k) (long : 3 < l) (span : l < j) :
     Nonempty (Screen B Q (2^(t^j)) (d*t^h) (t^12) t (invPower t k) (tower t l)⁻¹) := by
   have tp : 0 < t := by omega
@@ -37,8 +38,8 @@ theorem build_screen {B : Type} [Fintype B] (bd : Fintype.card B = d*2)
     exact_mod_cast u
   obtain ⟨f⟩ := weighted_interpolator (Fin (width t)) ht qp np
     (by rw [Fintype.card_fin]; exact bins_fit big q dim upper)
-  obtain ⟨p,g⟩ := universal big (tests_fit big q) (B := B) (N := d*t^h)
-    (by rw [bd]; exact test_count big q lower d)
+  obtain ⟨p,g⟩ := bin_tuples big (tests_fit big q) (B := B) (N := d*t^h)
+    (stamp_price big q lower bd)
   refine ⟨⟨f,p,g,⟨0,wide⟩,np,arc_sparse big high,?_,(inv_pos.mpr (tower_pos _ _)).le,
     ?_,by positivity⟩⟩
   · rw [show (↑(2^(t^j):ℕ):ℝ) = tower t j by simp [tower]]

@@ -19,15 +19,15 @@ variable {t i j d : ℕ}
 
 variable {v r h : ℕ}
 
-theorem second_price (big : 600001 ≤ t) (rank : t^v ≤ d) (lo : 201298 ≤ v)
-    (fit : r+r+1 ≤ v+201298) (low : h ≤ 2) :
-    h*t^400340+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^201298 := by
+theorem second_price (big : 600001 ≤ t) (rank : t^v ≤ d) (lo : 200848 ≤ v)
+    (fit : r+r+1 ≤ v+200848) (low : h ≤ 2) :
+    h*t^399440+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^200848 := by
   have tp : 0 < t := by omega
-  have first : 2*(h*t^400340) ≤ t^v*t^201298 := by
+  have first : 2*(h*t^399440) ≤ t^v*t^200848 := by
     rw [← mul_assoc,← pow_add]
     exact (Nat.mul_le_mul_right _ (by omega : 2*h ≤ t)).trans
-      ((pow_succ' t 400340).symm.le.trans (Nat.pow_le_pow_right tp (by omega)))
-  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^201298 := by
+      ((pow_succ' t 399440).symm.le.trans (Nat.pow_le_pow_right tp (by omega)))
+  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^200848 := by
     rw [show 2*((18+3)*(h*t^r*(h*t^r))) = (42*h*h)*(t^r*t^r) by ring,
       ← pow_add,← pow_add]
     have b : 42*h*h ≤ t := by
@@ -35,7 +35,7 @@ theorem second_price (big : 600001 ≤ t) (rank : t^v ≤ d) (lo : 201298 ≤ v)
       omega
     exact (Nat.mul_le_mul_right _ b).trans
       ((pow_succ' t _).symm.le.trans (Nat.pow_le_pow_right tp fit))
-  exact le_trans (by omega : h*t^400340+(18+3)*(h*t^r*(h*t^r)) ≤ t^v*t^201298)
+  exact le_trans (by omega : h*t^399440+(18+3)*(h*t^r*(h*t^r)) ≤ t^v*t^200848)
     (Nat.mul_le_mul_right _ rank)
 
 theorem second_room (big : 600001 ≤ t) (rank : t^v ≤ d) (fit : r < v) :
@@ -61,7 +61,7 @@ variable [DecidableEq (Rot F)]
 
 theorem SecondBlock.scale (a : SecondBlock big i r ρ s A) :
     let e := Nat.log t (finrank ℝ F)
-    t^e ≤ finrank ℝ F ∧ 201298 ≤ e ∧ r + 1 < e ∧ r + r + 1 ≤ e + 201298 := by
+    t^e ≤ finrank ℝ F ∧ 200848 ≤ e ∧ r + 1 < e ∧ r + r + 1 ≤ e + 200848 := by
   have p : 1 < t := by omega
   have lo := Nat.le_log_of_pow_le p a.rank
   have hi := (Nat.log_mono_right (b := t) a.dim).trans_eq (Nat.log_pow p 300000)
@@ -74,13 +74,13 @@ theorem SecondBlock.room (a : SecondBlock big i r ρ s A) : 3*t^r ≤ finrank �
   exact second_room big base (by omega)
 
 theorem SecondBlock.price (a : SecondBlock big i r ρ s A) (low : h ≤ 2) :
-    h*t^400340+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^201298 := by
+    h*t^399440+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^200848 := by
   obtain ⟨base,lo,_,fit⟩ := a.scale
   exact second_price big base lo fit low
 
 theorem SecondBlock.remaining (a : SecondBlock big i r ρ s A) (low : h ≤ 2)
     (loss : finrank ℝ F ≤ d+h*t^r) :
-    t^201297 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
+    t^200847 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
   obtain ⟨base,lo,small,_⟩ := a.scale
   have p : 1 < t := by omega
   let e := Nat.log t (finrank ℝ F)

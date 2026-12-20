@@ -38,29 +38,29 @@ theorem orbit_poly (big : 600001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 600001^
   exact Nat.pow_le_pow_right (by decide) ((Nat.mul_le_mul_left _ room).trans
     ((pow_succ' t 2).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
 
-theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^132600) :
-    orbitLength t q j ≤ 2^(t^132760)*(q+1) := by
+theorem orbit_upper (big : 600001 ≤ t) (q : ℕ) (step : j ≤ t^133140) :
+    orbitLength t q j ≤ 2^(t^133300)*(q+1) := by
   have p : 0 < t := by omega
-  have u : 5*j ≤ t^132601 := by
-    rw [pow_succ' t 132600]
+  have u : 5*j ≤ t^133141 := by
+    rw [pow_succ' t 133140]
     exact Nat.mul_le_mul (by omega) step
   refine Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)
   exact (Nat.add_le_add_right u _).trans (power_add (by omega) (by decide) (by decide))
 
-theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^201090)) (step : j ≤ t^132600) :
-    2*orbitLength t q j ≤ 2^(t^201150) := by
-  have p : 1 ≤ (2:ℕ)^(t^201090) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^201090) := by omega
+theorem orbit_limit (big : 600001 ≤ t) (len : q ≤ 2^(t^200655)) (step : j ≤ t^133140) :
+    2*orbitLength t q j ≤ 2^(t^200700) := by
+  have p : 1 ≤ (2:ℕ)^(t^200655) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^200655) := by omega
   refine (Nat.mul_le_mul_left 2 (orbit_upper big q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 132760 < 201091)
-    (by decide : 201090 < 201091)
-  have f : t^201091 + 2 ≤ t^201150 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 133300 < 200656)
+    (by decide : 200655 < 200656)
+  have f : t^200656 + 2 ≤ t^200700 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 201091 < 201150) (by decide : 1 < 201150)
+      (by decide : 200656 < 200700) (by decide : 1 < 200700)
   omega
 
 end Sketch

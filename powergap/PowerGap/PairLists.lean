@@ -29,20 +29,20 @@ theorem mass_lists (a : Ready big i h s U J K) (b : OrthonormalBasis D ℝ E)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
     (fixed : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (blockTrack t i h*tower t 132910))
+        (blockTrack t i h*tower t 133450))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
-    ∃ u : I → Table (Fin (t^201165)) D,
+    ∃ u : I → Table (Fin (t^200715)) D,
       ‖sampled u v - raw v‖^2 ≤
         (power t 300517)⁻¹ * samplingScale (power t 300000) (finrank ℝ E) ∧
-      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^201165)) := by
+      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^200715)) := by
   have tp : 0 < t := by omega
-  have : NeZero (t^201165) := ⟨by positivity⟩
-  have fit : (Fintype.card I:ℝ)*(2/(Fintype.card (Fin (t^201165)):ℝ)) ≤ 1/2 := by
+  have : NeZero (t^200715) := ⟨by positivity⟩
+  have fit : (Fintype.card I:ℝ)*(2/(Fintype.card (Fin (t^200715)):ℝ)) ≤ 1/2 := by
     rw [Fintype.card_fin]
     refine (sample_fit big ord).trans ?_
     rw [div_le_div_iff₀ (power_pos big _) (by norm_num)]
-    linarith only [power_big big 201100 (by decide)]
-  have sz : t^((splitSize t (finrank ℝ E))+(splitSize t (finrank ℝ E))+520) ≤ t^201100*finrank ℝ E := by
+    linarith only [power_big big 200650 (by decide)]
+  have sz : t^((splitSize t (finrank ℝ E))+(splitSize t (finrank ℝ E))+520) ≤ t^200650*finrank ℝ E := by
     have h := Nat.le_log_of_pow_le (by omega : 1 < t) a.rank
     have pos := (pow_pos tp _).trans_le a.rank
     refine le_trans ?_ (Nat.mul_le_mul_left _ (Nat.pow_log_le_self t pos.ne'))
@@ -53,7 +53,7 @@ theorem mass_lists (a : Ready big i h s U J K) (b : OrthonormalBasis D ℝ E)
   have dp : 0 < (finrank ℝ E:ℝ) := Nat.cast_pos.mpr ((pow_pos tp _).trans_le a.rank)
   have p := small_debit big a.dim sz ord dp (norm_nonneg _) flat
   have z : ∑ j, purity (splitAt j D) v ≤
-      (Fintype.card I:ℝ)*((256*(power t (splitSize t (finrank ℝ E))*‖mat (raw v)‖))^2+2*(power t 99500)⁻¹) := by
+      (Fintype.card I:ℝ)*((512*(power t (splitSize t (finrank ℝ E))*‖mat (raw v)‖))^2+2*(power t 108000)⁻¹) := by
     refine (sum_le_sum fun j _ => Ready.pair_mass a norm (fixed j) (harm j)).trans_eq ?_
     rw [sum_const,card_univ,nsmul_eq_mul]
   have f : ∑ A ∈ (univ : Finset I).powersetCard 2, purity (splitSet A D) v ≤ (Fintype.card I:ℝ)^2 := by

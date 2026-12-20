@@ -31,9 +31,9 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (lo : 400 < b₀) (hi : b₀ ≤ 66422) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e) (high : b₀ ≤ openStart e)
-    (fit : (gapIndex b₀-3)+8 < 35310) (long : 132312 ≤ w)
-    (fee : 501305+33210 ≤ 201279+200800+w) (room : z+t^w ≤ t^132600)
+    (lo : 400 < b₀) (hi : b₀ ≤ 66682) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e) (high : b₀ ≤ openStart e)
+    (fit : (gapIndex b₀-3)+8 < 35310) (long : 132852 ≤ w)
+    (fee : 500855+33340 ≤ 200829+200350+w) (room : z+t^w ≤ t^133140)
     (m : W ∈ (relatives s₀ R)^orbitLength t q z)
     (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) (pos : invPower t b₀ ≤ tau (op W)) :
     ∃ V ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
@@ -41,7 +41,7 @@ theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
   apply d.gap_word scale p lo hi band long
   intro gap
   have a := gap_index_fits lo hi
-  have sharp : 201300+3*gapIndex b₀ ≤ max 204330 (e+900) := by
+  have sharp : 200850+3*gapIndex b₀ ≤ max 203880 (e+900) := by
     have := scale.lo
     unfold openStart openIndex openDim at high
     unfold gapIndex

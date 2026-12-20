@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{329}{671}=2.490312965722\ldots
+\alpha_{\ast}=2+\frac{661}{1339}=2.493651979088\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/201300>2+122/253$ in
+Lean proves $\alpha_{\ast}=1+300000/200850>2+329/671$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,13 +82,13 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The [split threshold](powergap/PowerGap/RankSchedule.lean) varies
-with the dimension. The [number of remaining steps](powergap/PowerGap/RankDepth.lean)
-and the precision at each step now have combined cost at most
-$N^{104/155}$ in the logarithm, where $N$ is the input dimension.
-The [tensor argument](powergap/PowerGap/TierInduction.lean)
-uses fewer probes at the smallest orders and a longer range of orders
-at the final step.
+Two changes reduce the number of records needed. In the
+[tensor argument](powergap/PowerGap/RectangleMass.lean), it is
+enough to record the action on a small selection of eigenvectors
+at a time. The [polynomial test](powergap/PowerGap/BinPrice.lean)
+uses one discretization of the eigenvalues for every power tested.
+The [split threshold](powergap/PowerGap/RankSchedule.lean) also
+varies with the current dimension.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

@@ -55,7 +55,7 @@ theorem detector_bound (np : 0 < N) (z : B → ℂ) (unit : ∀ i, ‖z i‖ = 1
   average_abs _ (fun σ => trial_bound f p i np (z ∘ σ) (fun _ => unit _))
 
 theorem detector_small (np : 0 < N) (ap : 0 ≤ a) (ah : a ≤ 1/2) (hp : 0 < H)
-    (u : Adequate (Fin M × Bool) p) {r : ℕ} (lo : 2 ≤ r) (hi : r ≤ M)
+    (u : TestsAt M p) {r : ℕ} (lo : 2 ≤ r) (hi : r ≤ M)
     {z : B → ℂ} (mom : Moments z H r ε) (low : 64*width t*ε^2 ≤ 1)
     (room : weight N * (m * (width t * (((128*M:ℕ):ℝ)*(32/H)))) ≤ a) :
     |detector f p i z| ≤ a^N :=

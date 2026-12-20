@@ -35,7 +35,7 @@ theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
   intro none
   let := Ready.nontrivial p
   obtain ⟨v,low,top,tight,j,step,b,c,o,card,y⟩ := d.arc_opening scale p none
-  have room : finrank ℝ E*t^201100 ≤ finrank ℝ E*t^201110 :=
+  have room : finrank ℝ E*t^200650 ≤ finrank ℝ E*t^200660 :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by decide))
   have hv : power t e ≤ dR E := Nat.cast_le.mpr scale.lower
   have sz : dR Q ≤ power t (Rotations.splitAt e) := by
@@ -53,18 +53,18 @@ theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
   have h := arc_restart (ℓ := openIndex e-3) (by omega) p d o r n cost
     ((opening_budget big p.rank low top le_rfl).trans room)
     (by rwa [Nat.sub_add_cancel (by omega : 3 ≤ openIndex e)])
-  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^100200) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
+  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^100650) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
 
 theorem Design.after_opening (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K)
     (d : Design law Q q t i h s₀ R J K) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^132360),
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^132900),
       invPower t (openStart e) ≤ tau (op W) ∧ Disc.Light (t^(powerLength t (finrank ℝ E))) W := by
   exact d.adaptive_word scale p (d.arc_not_early scale p)
 
-theorem opening_windows_fit (big : 600001 ≤ t) {w : ℕ} (lo : 132360 ≤ w) (hi : w < 132600) :
-    t^132360+(2*66422+1)*t^w ≤ t^132600 := by
+theorem opening_windows_fit (big : 600001 ≤ t) {w : ℕ} (lo : 132900 ≤ w) (hi : w < 133140) :
+    t^132900+(2*66682+1)*t^w ≤ t^133140 := by
   have a := Nat.pow_le_pow_right (by omega : 0 < t) lo
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 132600 from hi)
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 133140 from hi)
   rw [pow_succ'] at k
   refine le_trans ?_ ((Nat.mul_le_mul_right _ (by omega : 134000 ≤ t)).trans k)
   omega

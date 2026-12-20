@@ -36,7 +36,7 @@ structure Tier (b : OrthonormalBasis D ℝ E) {l : Finset A}
   bound : u ≤ 65000
   room : t^((splitSize t (finrank ℝ E))+u+50) ≤ finrank ℝ E
   pos : 0 ≤ ε
-  cap : tower t 70000*ε ≤ blockTrack t n h*tower t 121750
+  cap : tower t 70000*ε ≤ blockTrack t n h*tower t 126150
   prev : Reject b l U J K (t^(u+1)) (tower t 70000*ε)
 
 variable {u : ℕ} {ε : ℝ}
@@ -47,7 +47,7 @@ theorem tier_removal [Nonempty D] {F : Type} [NormedAddCommGroup F] [InnerProduc
     (tier : Tier b a u ε) (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 121750) (tower t 121630)⁻¹ Q)
+      (blockTrack t n h*tower t 126150) (tower t 126030)⁻¹ Q)
     (T : F) (norm : ‖T‖ ≤ 1)
     (fix : ∀ V ∈ relatives l U, ‖T - liftRot b c V T‖ ≤ ε) :
     energy (shadow q (fun x => ⟪T,c x⟫)) ≤ 8*links b J K i (shadow q (fun x => ⟪T,c x⟫))

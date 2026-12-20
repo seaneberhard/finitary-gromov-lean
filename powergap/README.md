@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{300000}{209700}=2+\frac{301}{699}.
+\alpha_{\ast}=1+\frac{300000}{206400}=2+\frac{39}{86}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,17 +48,17 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=300000$, $E=209700$, and $H=209700$.
+Put $q=10000$, $D=300000$, $E=206400$, and $H=206400$.
 Let $T_*=600001+2^{2^{360}}$, the lower bound in
 [DivisorScale](PowerGap/DivisorScale.lean). At each integer $t\ge T_*$, the rotation theorem has dimension
 bound $t^D$, word horizon $2^{t^H}$, and packing bound $2^{t^{D+E}}$.
 [FixedScales](PowerGap/FixedScales.lean) uses the same length
-$2^{t^{209699}}$ at every step. At an enlarged parameter $u$ the
-number of centers is at most $2^{u^{509704}}$ in the smaller problem.
+$2^{t^{206399}}$ at every step. At an enlarged parameter $u$ the
+number of centers is at most $2^{u^{506404}}$ in the smaller problem.
 [DoubleDepth](PowerGap/DoubleDepth.lean) uses the original dimension
 bound $t^{300000}$ to limit how many splits can remain. This allows
 [LatePacking](PowerGap/LatePacking.lean) to lift the separated words
-even if the nominal horizon $2^{u^{209550}}$ exceeds the actual length.
+even if the nominal horizon $2^{u^{206250}}$ exceeds the actual length.
 [Details of the reduction](NOTES.md#comparing-product-lengths) explain
 how the original word length pays for every step.
 
@@ -107,9 +107,9 @@ The proof has six main steps.
    bounds projected covariances by pair contractions.
    [GramBulk](PowerGap/GramBulk.lean) averages over the first slot
    of the pair.
-   [SteadyMask](PowerGap/SteadyMask.lean) and
-   [SteadyClose](PowerGap/SteadyClose.lean) improve the estimate when
-   the remainder is empty. [TierRange](PowerGap/TierRange.lean) checks
+   [DiagonalPiece](PowerGap/DiagonalPiece.lean) and
+   [DiagonalSum](PowerGap/DiagonalSum.lean) retain the exceptional
+   projection for every remainder. [TierRange](PowerGap/TierRange.lean) checks
    the resulting variance bound and [TierInduction](PowerGap/TierInduction.lean)
    excludes flat harmonic tensors through the order selected by
    [SamplingBands](PowerGap/SamplingBands.lean).
@@ -117,7 +117,11 @@ The proof has six main steps.
    by iterating on its deficit. [DiscRegular](PowerGap/DiscRegular.lean)
    and [DiscAdvance](PowerGap/DiscAdvance.lean) control moments along
    most radii of the unit disc. [DiscHankel](PowerGap/DiscHankel.lean)
-   bounds a first moment over phases. [DiscPowers](PowerGap/DiscPowers.lean)
+   bounds a first moment over phases.
+   [DiscReturnEnergy](PowerGap/DiscReturnEnergy.lean) and
+   [DiscReturnCancel](PowerGap/DiscReturnCancel.lean) bound the contribution
+   of the exceptional phases by a first-return calculation.
+   [DiscPowers](PowerGap/DiscPowers.lean)
    combines this with a short initial estimate to bound the sum of
    squared traces. [GraphCluster](PowerGap/GraphCluster.lean)
    uses the exterior product of a graph to handle nearly involutory

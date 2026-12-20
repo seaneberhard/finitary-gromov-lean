@@ -22,7 +22,7 @@ variable {t d j k l m a u : ℕ}
 
 variable {N : ℕ}
 
-theorem tier_ranges (big : 600001 ≤ t) (y : t^209697 ≤ d)
+theorem tier_ranges (big : 600001 ≤ t) (y : t^206397 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     TierRange N (listOrder t d) (Nat.log t d) (N/2) (splitSize t d) := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
@@ -30,7 +30,7 @@ theorem tier_ranges (big : 600001 ≤ t) (y : t^209697 ≤ d)
   unfold splitSize Rotations.splitAt
   split <;> constructor <;> omega
 
-theorem tier_room (big : 600001 ≤ t) (y : t^209697 ≤ d)
+theorem tier_room (big : 600001 ≤ t) (y : t^206397 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     t^((splitSize t d)+N/2+50) ≤ d := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y

@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.CoverMargin
 
-/-! Telescope exactly t^121440 steps. The endpoint bound equals the product of the allowable factors, so a strict excess at every step is impossible. -/
+/-! Telescope exactly t^125840 steps. The endpoint bound equals the product of the allowable factors, so a strict excess at every step is impossible. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations

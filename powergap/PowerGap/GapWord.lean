@@ -32,8 +32,8 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (lo : 400 < b₀) (hi : b₀ ≤ 60822) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e)
-    (long : 121152 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
+    (lo : 400 < b₀) (hi : b₀ ≤ 63022) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e)
+    (long : 125552 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
     ∃ W ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
       invPower t (b₀-1) ≤ tau (op W) ∧ Disc.Light (t^(powerLength t (finrank ℝ E))) W := by
   have el := scale.lo

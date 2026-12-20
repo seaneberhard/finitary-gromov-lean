@@ -33,7 +33,7 @@ variable [Finite I] [DecidableEq (Rot E)]
 
 def ArcRound (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (X Y : Rot E) :=
   separation X Y ≤ invPower t 200 ∧
-    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 208500
+    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 205200
 
 def ArcNet (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (c₀ : Finset (Rot E)) :=
   ∀ X ∈ D^(32*L), ∃ Y ∈ c₀, ArcRound D t L P X Y

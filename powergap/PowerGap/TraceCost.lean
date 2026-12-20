@@ -62,7 +62,7 @@ def defect (Y : E ⊗[ℝ] E) : E →L[ℝ] E := 1-(finrank ℝ E : ℝ) • mat
 
 theorem defect_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 121750)) :
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 126150)) :
     ‖vec (defect (raw v))‖^2 ≤ power t ((splitSize t (finrank ℝ E))+50) := by
   obtain ⟨θ,P,u,r,m⟩ := scalar_cut a (raw_symm v) (fixed.comm norm.le)
   refine (scale_close (Nat.cast_nonneg _) P ?_ flat u m).trans (trace_cost big a.dim r)
@@ -71,7 +71,7 @@ theorem defect_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
 
 theorem sampled_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 121750))
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 126150))
     (near : ‖Y-raw v‖^2 ≤
       (power t 300517)⁻¹ * samplingScale (power t 300000) (finrank ℝ E)) :
     ‖vec (defect Y)‖^2 * power t 516 ≤ (finrank ℝ E:ℝ) := by

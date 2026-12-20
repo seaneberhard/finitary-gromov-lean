@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.TierSchedule
 
-/-! Two separate harmonic charges for the empty and nonempty remainders. -/
+/-! The same harmonic saving on all remainders after a diagonal restriction. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -32,21 +32,6 @@ theorem empty_cost (big : 600001 ≤ t) {r : ℝ} (pr : 0 ≤ r)
     (pow_le_pow_left₀ (by positivity) slots 2)
     (pow_le_pow_left₀ pr rank 2) (by positivity) (by positivity)) g.le
   have z := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (power_pos big k).le dim 3) f.le
-  field_simp
-  linarith only [w,x,z]
-
-theorem nonempty_cost (big : 600001 ≤ t) {r : ℝ} (pr : 0 ≤ r)
-    (slots : r+j ≤ 8*power t a) (dim : power t k ≤ (d:ℝ))
-    (fit : a+a+530+2 ≤ m+k+45000) :
-    (2/power t m)*(r+j)^2*(d:ℝ)⁻¹*(51001*(power t 45000)⁻¹) ≤ (power t 530)⁻¹ := by
-  have p := (power_pos big _).trans_le dim
-  have f := power_pos big m
-  have g := power_pos big 530
-  have h := power_pos big 45000
-  have w := power_gain_two big fit (by norm_num : (6528128:ℝ) ≤ 600001^2)
-  simp only [← power_mul] at w
-  have x := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) slots 2) g.le
-  have z := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left dim f.le) h.le
   field_simp
   linarith only [w,x,z]
 

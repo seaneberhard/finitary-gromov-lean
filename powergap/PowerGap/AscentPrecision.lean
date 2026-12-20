@@ -39,7 +39,7 @@ theorem score_precision_at {e z u : ℕ} (fit : u+z < e) (big : 600001 ≤ t) {d
   exact (power_gain big fit (by norm_num)).trans h
 
 theorem resolution_cost (big : 600001 ≤ t) (j : ℕ) :
-    power t 300000*resolution t (j+1) ≤ invPower t 208500 := by
+    power t 300000*resolution t (j+1) ≤ invPower t 205200 := by
   have a : resolution t (j+1) ≤ (tower t 4)⁻¹ :=
     (inv_le_inv₀ (pow_pos (tower_pos _ _) _) (tower_pos _ _)).mpr
       (le_self_pow₀ (tower_one _ _) (by omega))
@@ -50,7 +50,7 @@ theorem resolution_cost (big : 600001 ≤ t) (j : ℕ) :
 
 omit [FiniteDimensional ℝ E] [DecidableEq (Rot E)] in
 theorem score_resolution (big : 600001 ≤ t) (j : ℕ) (dim : finrank ℝ E ≤ t^300000) :
-    √(dR E)*resolution t (j+1) ≤ invPower t 208500 := by
+    √(dR E)*resolution t (j+1) ≤ invPower t 205200 := by
   have h : dR E ≤ power t 300000 := by unfold dR power; exact_mod_cast dim
   have l : √(dR E) ≤ power t 300000 := by
     apply le_of_sq_le_sq _ (power_pos big _).le
@@ -59,7 +59,7 @@ theorem score_resolution (big : 600001 ≤ t) (j : ℕ) (dim : finrank ℝ E ≤
   exact (mul_le_mul_of_nonneg_right l (dyadic_pos _ _).le).trans (resolution_cost big j)
 
 theorem ascent_pay (big : 600001 ≤ t) (k : ℕ) :
-    10*((2^(2*k) : ℕ):ℝ)/((2^(2*k+t^4) : ℕ):ℝ) ≤ 10*invPower t 208500 := by
+    10*((2^(2*k) : ℕ):ℝ)/((2^(2*k+t^4) : ℕ):ℝ) ≤ 10*invPower t 205200 := by
   rw [pow_add,Nat.cast_mul,div_mul_eq_div_div, mul_div_cancel_right₀ _
     (by positivity : ((2^(2*k) : ℕ):ℝ) ≠ 0),div_eq_mul_inv]
   apply mul_le_mul_of_nonneg_left _ (by norm_num)

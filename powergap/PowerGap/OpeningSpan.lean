@@ -38,23 +38,23 @@ theorem opening_poly (big : 600001 ≤ t) {k : ℕ} (h : k ≤ 600001^2) :
   simpa only [orbitLength,mul_zero,zero_add,mul_one] using orbit_poly big 0 0 k h
 
 theorem span_room (big : 600001 ≤ t) (q : ℕ) :
-    t^45000001*openingSpan t q ≤ orbitLength t q (t^121200) := by
+    t^45000001*openingSpan t q ≤ orbitLength t q (t^125600) := by
   have p : 0 < t := by omega
-  have poly := opening_poly big (by decide : 45090662 ≤ (600001:ℕ)^2)
-  have room : t^20200+1+(5*t^91800+t^20200)+(1+t^121151) ≤ 5*t^121200+t^20200 := by
-    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 121151)
-    have b := Nat.pow_le_pow_right p (by decide : 91800 ≤ 121151)
-    have c : 8*t^121151 ≤ t^121200 :=
+  have poly := opening_poly big (by decide : 45093962 ≤ (600001:ℕ)^2)
+  have room : t^20200+1+(5*t^95100+t^20200)+(1+t^125551) ≤ 5*t^125600+t^20200 := by
+    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 125551)
+    have b := Nat.pow_le_pow_right p (by decide : 95100 ≤ 125551)
+    have c : 8*t^125551 ≤ t^125600 :=
       (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
-      ((pow_succ' t 121151).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
-    have r : 1 ≤ t^121151 := Nat.one_le_pow _ _ p
+      ((pow_succ' t 125551).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
+    have r : 1 ≤ t^125551 := Nat.one_le_pow _ _ p
     omega
   rw [openingSpan,orbitLength,orbitLength,openingPowers,arcLength]
   calc
-    _ = ((t^45090662*2)*2^(5*t^91800+t^20200)*(2*2^(t^121151)))*(q+1) := by
-        rw [show 45090662 = 45000001+90661 by decide,pow_add t]
+    _ = ((t^45093962*2)*2^(5*t^95100+t^20200)*(2*2^(t^125551)))*(q+1) := by
+        rw [show 45093962 = 45000001+93961 by decide,pow_add t]
         ac_rfl
-    _ ≤ ((2^(t^20200)*2)*2^(5*t^91800+t^20200)*(2*2^(t^121151)))*(q+1) :=
+    _ ≤ ((2^(t^20200)*2)*2^(5*t^95100+t^20200)*(2*2^(t^125551)))*(q+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
           (Nat.mul_le_mul_right _ poly)))
     _ ≤ _ := by

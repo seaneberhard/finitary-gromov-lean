@@ -26,19 +26,19 @@ theorem tower_margin (big : 600001 ≤ t) {a b c : ℕ} (x₀ : x ≤ tower t a)
   exact tower_times big x₀ (tower_raise big (by omega : b < b+1) q) u v
     (pow_nonneg (tower_pos _ _).le _)
 
-theorem pulse_digits (big : 600001 ≤ t) (a : 209696 ≤ e) (v : e ≤ 300000) :
-    (4*((digitRank t e * digitBase t e:ℕ):ℝ)^2)^2 * (tower t 90500)⁻¹ ≤ 1 := by
+theorem pulse_digits (big : 600001 ≤ t) (a : 206396 ≤ e) (v : e ≤ 300000) :
+    (4*((digitRank t e * digitBase t e:ℕ):ℝ)^2)^2 * (tower t 93800)⁻¹ ≤ 1 := by
   rw [← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),one_mul]
-  have u := tower_steps big (digit_count big v) (by omega : (509700-2*e)+22 < 90490)
+  have u := tower_steps big (digit_count big v) (by omega : (506400-2*e)+22 < 93790)
     (by omega : 2 ≤ t) (Nat.cast_nonneg _)
   have y := tower_times big (tower_up big 3 (by decide) (by norm_num : (4:ℝ) ≤ 80000)) u
-    (by decide : 3 < 90491) (by decide) (sq_nonneg _)
+    (by decide : 3 < 93791) (by decide) (sq_nonneg _)
   exact tower_steps big y (by decide) (by omega) (by positivity)
 
 theorem pulse_parameters (big : 600001 ≤ t) (dim : d ≤ t^300000) :
-    2*(tower t 121700)⁻¹ ≤ ((tower t 121450)⁻¹)^6 ∧
-    8*(d:ℝ)^6*(tower t 121600)⁻¹ ≤ ((tower t 121450)⁻¹)^6 ∧
-    (d:ℝ)^8*(tower t 121600)⁻¹ ≤ ((tower t 121450)⁻¹)^3 := by
+    2*(tower t 126100)⁻¹ ≤ ((tower t 125850)⁻¹)^6 ∧
+    8*(d:ℝ)^6*(tower t 126000)⁻¹ ≤ ((tower t 125850)⁻¹)^6 ∧
+    (d:ℝ)^8*(tower t 126000)⁻¹ ≤ ((tower t 125850)⁻¹)^3 := by
   have g := strong_dim big dim 3 (by decide)
   have u := tower_times big (tower_up big 3 (by decide) (by norm_num : (8:ℝ) ≤ 80000))
     (tower_steps big g (by decide : 3 < 4) (by omega : 6 ≤ t) (by positivity))

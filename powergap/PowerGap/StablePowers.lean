@@ -44,11 +44,11 @@ theorem quality_le (A : ℕ → Prop) (W : ℕ → ℝ) (M k : ℕ)
   exact (mul_le_of_le_one_right (Nat.cast_nonneg _) u).trans
     (by exact_mod_cast local_bound A M k)
 
-theorem stable_powers (big : 600001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^90660)
+theorem stable_powers (big : 600001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^93960)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :
-    ∑ j ∈ range L, W (k*(j+1))^2 ≤ (L:ℝ)*((t:ℝ)^263*(W k)^2) := by
+    ∑ j ∈ range L, W (k*(j+1))^2 ≤ (L:ℝ)*((t:ℝ)^273*(W k)^2) := by
   obtain ⟨q,qp,rq,div⟩ := clipped_orders (A := fun i => A (k*i)) mp step
   refine weighted_total (S := fun j => localOrder A M (k*(j+1))) big scale qp rq
     (local_bound A M k) ((local_bound A M k).trans ms) (sq_nonneg _)

@@ -3,7 +3,8 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.TierCost
 public import PowerGap.TierTail
-public import PowerGap.SteadyClose
+public import PowerGap.DiagonalClose
+public import PowerGap.DiagonalDust
 
 /-! Admissible costs for the sampling calculation at a variable test depth. -/
 
@@ -22,20 +23,19 @@ set_option exponentiation.threshold 1200000
 variable {t d j k l m a u : ℕ}
 
 structure TierRange (l m k u a : ℕ) : Prop where
-  grade : 206600 ≤ a
-  dim : 209697 ≤ k
-  order : l ≤ 121520
+  grade : 203300 ≤ a
+  dim : 206397 ≤ k
+  order : l ≤ 125920
   samples : m ≤ 300000
   cutoff : l < (u-1)+m
-  two : l+45000 < m+m
-  one : l+45000 < m+k
-  basic : l+l+45000 < m+k
+  two : l+5000 < m+m
+  one : l+5000 < m+k
+  basic : l+l+5000 < m+k
   empty : a+a+(a+a)+530 < m+k+(k+k)
-  saved : a+a+530+2 ≤ m+k+45000
 
 theorem tier_ledger (big : 600001 ≤ t) (rg : TierRange l m k u a)
     (dim : t^k ≤ d) (count : j ≤ 2*t^l) :
-    Ledger (t^u) (2/power t m) d j 0 (power t 45000)⁻¹ := by
+    Ledger (t^u) (2/power t m) d j 0 (power t 5000)⁻¹ := by
   have p : 0 < t := by omega
   have slots : (j:ℝ) ≤ 2*power t l := by unfold power; exact_mod_cast count
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
@@ -44,8 +44,8 @@ theorem tier_ledger (big : 600001 ≤ t) (rg : TierRange l m k u a)
     (power_one big _).trans g,Nat.cast_nonneg _,?_,tier_pair big slots rg.two,
     tier_cross big slots g rg.one,tier_harmonic big le_rfl x g rg.basic⟩
   rw [← one_div]
-  have b : (1000000:ℝ) ≤ power t 45000 := by
-    have z := mul_le_mul (power_big big 1 le_rfl) (power_big big 44999 (by decide))
+  have b : (1000000:ℝ) ≤ power t 5000 := by
+    have z := mul_le_mul (power_big big 1 le_rfl) (power_big big 4999 (by decide))
       (by norm_num) (power_pos big _).le
     rw [power_mul] at z
     exact (by norm_num : (1000000:ℝ) ≤ 600001*600001).trans z
@@ -54,18 +54,15 @@ theorem tier_ledger (big : 600001 ≤ t) (rg : TierRange l m k u a)
 theorem tier_pay (big : 600001 ≤ t) {r : ℕ} (ex : r ≤ 4*t^a)
     (rg : TierRange l m k u a) (dim : t^k ≤ d) (count : j ≤ 2*t^l) :
     (2/power t m)*(r+j:ℝ)^2*(d:ℝ)⁻¹*
-      ((10*(r:ℝ)*(d:ℝ)⁻¹)^2+51001*(power t 45000)⁻¹) ≤ 3*(power t 530)⁻¹ := by
+      (10*(r:ℝ)*(d:ℝ)⁻¹)^2 ≤ (power t 530)⁻¹ := by
   have p : 0 < t := by omega
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
   have v := count.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right p
-    (rg.order.trans (by have := rg.grade; omega : 121520 ≤ a))))
+    (rg.order.trans (by have := rg.grade; omega : 125920 ≤ a))))
   have x : (r:ℝ)+j ≤ 8*power t a := by
     unfold power
     exact_mod_cast (by omega : r+j ≤ 8*t^a)
-  have y := empty_cost big (Nat.cast_nonneg r) x (by unfold power; exact_mod_cast ex) g rg.empty
-  have z := nonempty_cost big (Nat.cast_nonneg r) x g rg.saved
-  rw [mul_add]
-  exact (add_le_add y z).trans (by linarith only [inv_pos.mpr (power_pos big 530)])
+  exact empty_cost big (Nat.cast_nonneg r) x (by unfold power; exact_mod_cast ex) g rg.empty
 
 end CutGram
 

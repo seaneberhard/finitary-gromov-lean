@@ -21,7 +21,7 @@ set_option exponentiation.threshold 1200000
 variable {t d : ℕ}
 
 theorem moment_order_le (big : 600001 ≤ t) (d : ℕ) :
-    momentOrder t d ≤ t^121520 :=
+    momentOrder t d ≤ t^125920 :=
   Nat.pow_le_pow_right (by omega) (by have := powerLength_hi t d; omega)
 
 theorem moment_order_base (big : 600001 ≤ t) (d : ℕ) :
@@ -36,7 +36,7 @@ theorem spread_degree_sq (t d : ℕ) :
   omega
 
 theorem wide_fee (big : 600001 ≤ t) {j : ℕ} (ord : j ≤ momentOrder t d) :
-    j*t^(listOrder t d) ≤ t^209640 := by
+    j*t^(listOrder t d) ≤ t^206340 := by
   refine (Nat.mul_le_mul_right _ ord).trans ?_
   unfold momentOrder listOrder
   rw [← pow_add]

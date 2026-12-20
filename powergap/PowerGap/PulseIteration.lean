@@ -37,7 +37,7 @@ theorem pulse_word (one : 1 ∈ D) (sym : D⁻¹ = D) (y : Y ∈ D^m) (u : U ∈
 theorem PulseData.iterate (p : PulseData μ t Q J K B)
     (one : 1 ∈ D) (sym : D⁻¹ = D)
     (a : 0 < ζ) (z : ζ ≤ H)
-    (e : 8*(dR E)^6*(tower t 121600)⁻¹ ≤ ζ^6)
+    (e : 8*(dR E)^6*(tower t 126000)⁻¹ ≤ ζ^6)
     (j : ℕ) (step : ‖offset Y‖ ≤ 2^j*H)
     (small : ‖offset Y‖ ≤ 1/4) (low : ζ ≤ ‖offset Y‖)
     (w : ∀ r ∈ μ.atoms, r.2 ∈ D^m) (y : Y ∈ D^m) (c : StrongColumn J K Q B Y) :

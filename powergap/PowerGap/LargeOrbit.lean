@@ -51,7 +51,7 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^121440
+  step : j < t^125840
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b (fixedS t)
   net : Net (D^(32*orbitLength t q j)) (fixedFine t) c
@@ -63,21 +63,21 @@ theorem length_mono (t q : ℕ) {z j : ℕ} (le : z ≤ j) :
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
 theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 509705 ≤ 209696+207700+r)
-    (room : z+t^r ≤ t^121440) {W : Rot E}
+    {r z : ℕ} (fee : 506405 ≤ 206396+204400+r)
+    (room : z+t^r ≤ t^125840) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
-      c.card ≤ 2^(2*(finrank ℝ E*t^207700))*b.card ∧
+      c.card ≤ 2^(2*(finrank ℝ E*t^204400))*b.card ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
   obtain ⟨e,scale⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
   obtain ⟨H,u⟩ := seed.cut big scale
-  have ww : r ≤ 121440 := (Nat.pow_le_pow_iff_right (by omega : 1 < t)).mp
+  have ww : r ≤ 125840 := (Nat.pow_le_pow_iff_right (by omega : 1 < t)).mp
     (le_trans (Nat.le_add_left _ _) room)
   have el := scale.lo
   obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.fixed_window p scale
-    (k := 207700) (by omega) (by rw [scale.split_eq]; unfold Rotations.splitAt; split <;> omega) (by decide) ww z room
+    (k := 204400) (by omega) (by rw [scale.split_eq]; unfold Rotations.splitAt; split <;> omega) (by decide) ww z room
   have r' := length_mono t q zj
   have l := jw.trans_le room
   obtain ⟨b,n⟩ := rot_net (a.image (turn W))

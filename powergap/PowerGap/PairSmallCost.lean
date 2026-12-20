@@ -45,30 +45,30 @@ theorem small_cost {j d f r w m k m₀ : ℝ} (dp : 0 < d) (fp : 0 ≤ f) (wp : 
   linarith only [hi,lo,u,v]
 
 theorem small_debit {t d j : ℕ} {f : ℝ} (big : 600001 ≤ t)
-    (dim : d ≤ t^300000) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^205900*d)
+    (dim : d ≤ t^300000) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^202600*d)
     (ord : j ≤ t^1800) (dp : 0 < (d:ℝ)) (fp : 0 ≤ f) (flat : (d:ℝ)*f ≤ 10) :
-    2*((2/power t 207700)*((j:ℝ)*((256*(power t (splitSize t d)*f))^2+2*(power t 99000)⁻¹))+
-      (2/power t 207700)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 207700))^3)
+    2*((2/power t 204400)*((j:ℝ)*((256*(power t (splitSize t d)*f))^2+2*(power t 99000)⁻¹))+
+      (2/power t 204400)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 204400))^3)
       ≤ (power t 300517)⁻¹ * samplingScale (power t 300000) d := by
   have test := sample_fit big ord
-  have wp := power_pos big 205900
+  have wp := power_pos big 202600
   have kp := power_pos big 520
-  have a : (j:ℝ)*(2/power t 207700) ≤ 1/2 := by
+  have a : (j:ℝ)*(2/power t 204400) ≤ 1/2 := by
     refine test.trans ?_
     rw [div_le_div_iff₀ wp (by norm_num)]
-    linarith only [power_big big 205900 (by decide)]
-  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 205900*d := by
+    linarith only [power_big big 202600 (by decide)]
+  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 202600*d := by
     rw [sq,power_mul,mul_comm,power_mul]
     unfold power
     exact_mod_cast sz
-  have low (k : ℕ) (h : 300520 ≤ 205900+k) : power t 520*(d:ℝ) ≤ power t 205900*power t k := by
+  have low (k : ℕ) (h : 300520 ≤ 202600+k) : power t 520*(d:ℝ) ≤ power t 202600*power t k := by
     rw [power_mul]
     refine (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr dim) kp.le).trans ?_
     change power t 520*power t 300000 ≤ _
     rw [power_mul]
     exact power_mono big h
   have g := small_cost dp fp wp (Nat.cast_nonneg j) (power_pos big _) kp
-    flat test a high (low _ (by decide : 300520 ≤ 205900+99000)) (low _ (by decide)) (power_pos big _)
+    flat test a high (low _ (by decide : 300520 ≤ 202600+99000)) (low _ (by decide)) (power_pos big _)
   refine le_of_mul_le_mul_left (g.trans ?_) (mul_pos kp dp)
   unfold samplingScale
   have bp := power_pos big 300517

@@ -32,7 +32,7 @@ variable {A B X : Type} [Fintype A] [Fintype B] [Fintype X]
 
 theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 1)
     (fix : moves (relatives s U) (fun V => congrIsometry V V) (reframe e b v)
-      (blockTrack t i h*tower t 121750))
+      (blockTrack t i h*tower t 126150))
     (kill : ∀ y, PairHarmonic J K (reframe e b v y)) :
     purity e v ≤ (256*(power t (splitSize t (finrank ℝ E))*‖mat (raw v)‖))^2 + 2*(power t 99000)⁻¹ := by
   rw [purity_eq e b]
@@ -55,7 +55,7 @@ theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 
     (mul_inv_cancel₀ (power_pos big 99000).ne').ge
   obtain ⟨u,k,sep,lo⟩ := cut_top (inv_pos.mpr (tower_pos t 3)) (inv_pos.mpr (power_pos big _)) pay nn tr
   have stab : Fixed (relatives s U) (fun V => congrIsometry V V)
-      (axis f u).starProjection (blockTrack t i h*tower t 121800) := by
+      (axis f u).starProjection (blockTrack t i h*tower t 126200) := by
     intro V hv
     have h := d.cut (X := op (congrIsometry V V)) sep (inv_pos.mpr (tower_pos t 3))
       (fix.comm mass V hv)

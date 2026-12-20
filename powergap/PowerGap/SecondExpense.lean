@@ -19,15 +19,15 @@ variable {t i j d : ℕ}
 
 variable {v r h : ℕ}
 
-theorem second_price (big : 600001 ≤ t) (rank : t^v ≤ d) (lo : 209698 ≤ v)
-    (fit : r+r+1 ≤ v+209698) (low : h ≤ 2) :
-    h*t^416090+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^209698 := by
+theorem second_price (big : 600001 ≤ t) (rank : t^v ≤ d) (lo : 206398 ≤ v)
+    (fit : r+r+1 ≤ v+206398) (low : h ≤ 2) :
+    h*t^409490+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^206398 := by
   have tp : 0 < t := by omega
-  have first : 2*(h*t^416090) ≤ t^v*t^209698 := by
+  have first : 2*(h*t^409490) ≤ t^v*t^206398 := by
     rw [← mul_assoc,← pow_add]
     exact (Nat.mul_le_mul_right _ (by omega : 2*h ≤ t)).trans
-      ((pow_succ' t 416090).symm.le.trans (Nat.pow_le_pow_right tp (by omega)))
-  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^209698 := by
+      ((pow_succ' t 409490).symm.le.trans (Nat.pow_le_pow_right tp (by omega)))
+  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^206398 := by
     rw [show 2*((18+3)*(h*t^r*(h*t^r))) = (42*h*h)*(t^r*t^r) by ring,
       ← pow_add,← pow_add]
     have b : 42*h*h ≤ t := by
@@ -35,7 +35,7 @@ theorem second_price (big : 600001 ≤ t) (rank : t^v ≤ d) (lo : 209698 ≤ v)
       omega
     exact (Nat.mul_le_mul_right _ b).trans
       ((pow_succ' t _).symm.le.trans (Nat.pow_le_pow_right tp fit))
-  exact le_trans (by omega : h*t^416090+(18+3)*(h*t^r*(h*t^r)) ≤ t^v*t^209698)
+  exact le_trans (by omega : h*t^409490+(18+3)*(h*t^r*(h*t^r)) ≤ t^v*t^206398)
     (Nat.mul_le_mul_right _ rank)
 
 theorem second_room (big : 600001 ≤ t) (rank : t^v ≤ d) (fit : r < v) :
@@ -65,20 +65,20 @@ theorem SecondBlock.room (a : SecondBlock big i r ρ s A) : 3*t^r ≤ finrank �
   · exact second_room big l (by omega)
 
 theorem SecondBlock.price (a : SecondBlock big i r ρ s A) (low : h ≤ 2) :
-    h*t^416090+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^209698 := by
+    h*t^409490+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^206398 := by
   rcases a.range with e|⟨e,l⟩
   · exact second_price big a.rank (by decide) (by omega) low
   exact second_price big l (by decide) (by omega) low
 
 theorem SecondBlock.remaining (a : SecondBlock big i r ρ s A) (low : h ≤ 2)
     (loss : finrank ℝ F ≤ d+h*t^r) :
-    t^209697 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
+    t^206397 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
   have p : 0 < t := by omega
   rcases a.range with e|⟨e,l⟩
-  · exact ⟨second_left (a := 209697) big a.rank (by omega) low loss,
+  · exact ⟨second_left (a := 206397) big a.rank (by omega) low loss,
       Nat.pow_le_pow_right p (e.le.trans (splitSize_lo t d))⟩
-  have z := second_left (a := 258500) big l (by omega) low loss
+  have z := second_left (a := 250700) big l (by omega) low loss
   rw [splitSize_large big z,e]
-  exact ⟨(Nat.pow_le_pow_right p (by decide : 209697 ≤ 258500)).trans z,le_rfl⟩
+  exact ⟨(Nat.pow_le_pow_right p (by decide : 206397 ≤ 250700)).trans z,le_rfl⟩
 
 end BGT.Gap.Power.Rotations

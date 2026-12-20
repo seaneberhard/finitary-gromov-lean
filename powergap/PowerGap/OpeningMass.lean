@@ -29,7 +29,7 @@ variable [Nontrivial E]
 
 theorem OpeningWord.ad_mass (w : OpeningWord t v J W) (big : 600001 ≤ t) :
     realTr (adjoint (adAverage W (balancedLength t v))*adAverage W (balancedLength t v)) ≤
-      2*dR E^2 / power t (2*v-266) := by
+      2*dR E^2 / power t (2*v-276) := by
   have i := w.lo
   rw [power,Nat.cast_pow]
   exact Spectrum.ad_mass big (by omega) w.squares

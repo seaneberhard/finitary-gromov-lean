@@ -32,7 +32,7 @@ theorem freeze_tagged_stable [Nonempty D] (big : 600001 ≤ t)
     (ne : r.Nonempty) (inc : r ⊆ s) (hw : W ∈ (relatives s U)^n)
     (b : OrthonormalBasis D ℝ E) (u : I → Table M D) (tag : GoodTag q f)
     (bad : ∀ x ∉ q, b x ∈ P) (stable : Fixed (relatives s U) id P.starProjection δ)
-    (bd : (2*(n:ℝ)+1)*δ ≤ (tower t 121540)⁻¹)
+    (bd : (2*(n:ℝ)+1)*δ ≤ (tower t 125940)⁻¹)
     (ρ : ℝ) :
     ∃ z ⊆ r, z.Nonempty ∧
       price r U ρ ≤ 2^((t^10+3)*(finrank ℝ P)^2+(t^9+3)*(Fintype.card (I × M)*finrank ℝ E))*price z U ρ ∧

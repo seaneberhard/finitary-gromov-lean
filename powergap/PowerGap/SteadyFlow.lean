@@ -28,32 +28,6 @@ variable {S B : Finset I} {T : (I → D) → ℝ} {H : ℕ} {ε : ℝ}
 
 variable {β : ℝ}
 
-theorem masked_incident [Nonempty D] (s : ScalarList J K) (pos : 0 < finrank ℝ E)
-    (h : Aligned b q (forbidden J K Q)) (g : HarmAt b J K T i) (p : 0 ≤ β)
-    {w : ℝ} (cheap : energy (slotGate qᶜ i T) ≤ w) :
-    weight β (omitOne i (incident b J K q T i)) ≤
-      β*(4*((qᶜ.card+Fintype.card I:ℝ)*(finrank ℝ E:ℝ)⁻¹)^2*
-        (w^2 + weight β (surplus (values q T)))) := by
-  let r := 4*((qᶜ.card+Fintype.card I:ℝ)*(finrank ℝ E:ℝ)⁻¹)^2
-  let f := up (owed b J K q T i)
-  rw [← down_owed,down_weight]
-  apply mul_le_mul_of_nonneg_left _ p
-  have emp : f ∅ ≤ r*w^2 := (masked_fee s pos h g ∅).trans
-    (mul_le_mul_of_nonneg_left ((cut_energy _ _ _).trans
-      (pow_le_pow_left₀ (by unfold energy; positivity) cheap 2)) (by positivity))
-  have rest : weight β (surplus f) ≤ r*weight β (surplus (values q T)) := by
-    rw [← weight_mul]
-    apply weight_le p
-    intro S
-    by_cases he : S = ∅
-    · simp [he,surplus]
-    simp only [surplus,ite_eq_right he]
-    exact harmonic_fee s pos h g S
-  rw [weight_surplus] at rest
-  change weight β f ≤ r*_
-  rw [mul_add]
-  linarith only [rest,emp]
-
 theorem steady_sum [Nonempty D] (s : ScalarList J K) (pos : 0 < finrank ℝ E)
     (g : Tested b J K q H ε T) (norm : energy T ≤ 1) (err : 2*ε ≤ ((2:ℝ)^H)⁻¹)
     {r w : ℝ} (fee : weight (2*β) (omitOne i (incident b J K q T i)) ≤ 2*β*(r*w)) (p : 0 ≤ β) :

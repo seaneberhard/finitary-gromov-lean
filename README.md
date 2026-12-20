@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{301}{699}=2.430615164520\ldots
+\alpha_{\ast}=2+\frac{39}{86}=2.453488372093\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+300000/209700>2+59/141$ in
+Lean proves $\alpha_{\ast}=1+300000/206400>2+301/699$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The exact expression above defines
 the endpoint. The decimal is for orientation.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
@@ -82,13 +82,13 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-Three savings let us pass $17/7$. We
-[change the minimum size of a split](powergap/PowerGap/DoubleSchedule.lean)
-as the dimension falls. In the [tensor estimate](powergap/PowerGap/GramBulk.lean)
-we average over the choice of a distinguished slot, so each group of
-slots contributes only once. And when comparing conjugate rotations
-we [record their scalar phases](powergap/PowerGap/ArcNet.lean) on
-a common subspace. This reduces the number of choices we have to count.
+Two estimates take the exponent past $22/9$. In a
+[reduced covariance](powergap/PowerGap/DiagonalPiece.lean) we keep
+two copies of the distinguished slot until after the low-order test.
+This lets us use the small mass on the exceptional subspace in
+every term. A [first-return identity](powergap/PowerGap/DiscReturnRenew.lean)
+then bounds the sum of squared traces from estimates on a shorter
+initial sequence of powers.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

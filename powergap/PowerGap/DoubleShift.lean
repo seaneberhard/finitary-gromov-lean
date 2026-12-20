@@ -21,7 +21,7 @@ theorem width_quarter {n r : ℕ} (np : 0 < n) (rp : 4 ≤ r) (space : i*r < n) 
   rw [div_le_div_iff₀ (by positivity) (by norm_num),one_mul]
   exact_mod_cast (Nat.mul_le_mul_left _ rp).trans space.le
 
-theorem outer_width (big : 600001 ≤ t) (space : i*t^212500 < t^300000) :
+theorem outer_width (big : 600001 ≤ t) (space : i*t^220090 < t^300000) :
     15/40000 ≤ (outer big).ρ i := by
   have p : 1 ≤ t := by omega
   have z := width_quarter (pow_pos p _) ((by omega : 4 ≤ t).trans
@@ -30,19 +30,19 @@ theorem outer_width (big : 600001 ≤ t) (space : i*t^212500 < t^300000) :
   unfold widthAt
   linarith only [z]
 
-theorem inner_width (big : 600001 ≤ t) (space : i*t^206600 < t^258501) :
+theorem inner_width (big : 600001 ≤ t) (space : i*t^203300 < t^250701) :
     7/20000 ≤ (innerSchedule big).ρ i := by
   have p : 1 ≤ t := by omega
   have z := width_quarter (pow_pos p _) ((by omega : 4 ≤ t).trans
     (le_self_pow₀ p (by decide))) space
-  change 7/20000 ≤ widthAt (t^258501) (15/4) i
+  change 7/20000 ≤ widthAt (t^250701) (15/4) i
   unfold widthAt
   linarith only [z]
 
-theorem inner_index (space : i*t^206600 < t^258501) : t^87500+i < stageCount t := by
+theorem inner_index (space : i*t^203300 < t^250701) : t^79910+i < stageCount t := by
   exact Nat.add_lt_add_left (index_bound (by rw [← pow_add]) space) _
 
-theorem outer_index (space : i*t^212500 < t^300000) : i < t^87500 :=
+theorem outer_index (space : i*t^220090 < t^300000) : i < t^79910 :=
   index_bound (by rw [← pow_add]) space
 
 theorem shift_cut {z : ℝ} (p : 0 < z) (m n : ℕ) :
@@ -52,12 +52,12 @@ theorem shift_cut {z : ℝ} (p : 0 < z) (m n : ℕ) :
   constructor <;> field_simp
 
 theorem inner_shift (big : 600001 ≤ t) (j : ℕ) :
-    (outer big).τ (t^87500+j) = (innerSchedule big).τ j ∧
-      (outer big).δ (t^87500+j) = (innerSchedule big).δ j :=
-  shift_cut (i := j) (show (0:ℝ) < 2^(t^121840) by positivity) _ _
+    (outer big).τ (t^79910+j) = (innerSchedule big).τ j ∧
+      (outer big).δ (t^79910+j) = (innerSchedule big).δ j :=
+  shift_cut (i := j) (show (0:ℝ) < 2^(t^126240) by positivity) _ _
 
-theorem outer_move (big : 600001 ≤ t) (space : i*t^212500 < t^300000) (j : ℕ) :
-    (outer big).δ i ≤ (outer big).δ (t^87500+j) := by
+theorem outer_move (big : 600001 ≤ t) (space : i*t^220090 < t^300000) (j : ℕ) :
+    (outer big).δ i ≤ (outer big).δ (t^79910+j) := by
   have le := outer_index space
   change gap _ _ _ ≤ gap _ _ _
   unfold gap

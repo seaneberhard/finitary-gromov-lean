@@ -36,7 +36,7 @@ theorem tier_purity [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J K
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 121750) (tower t 121630)⁻¹ Q)
+      (blockTrack t n h*tower t 126150) (tower t 126030)⁻¹ Q)
     (norm : energy T ≤ 1)
     (budget : energy (slotGate qᶜ i T) ≤ 10*qᶜ.card*(finrank ℝ E:ℝ)⁻¹) (harm : HarmAt b J K T i)
     (fix : ∀ V ∈ relatives l U,
@@ -54,8 +54,11 @@ theorem tier_purity [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J K
   have ex := good.count.trans ((forbidden_rank J K Q).trans (Nat.mul_le_mul_left 4 rank))
   have c := tier_ledger big rg dim count
   obtain ⟨err,low⟩ := tier_dust tier.low tier.bound big a.dim
-  exact steady_close a.units pos g norm err small good harm c
-    (inv_anti₀ (power_pos big _) (power_mono big (by decide))) budget (tier_pay big ex rg dim count) low
+  have g' := diagonal_tests a tier rank good captures norm i fix
+  have e' := diagonal_dust tier.low tier.bound big
+    ((Module.finrank_eq_card_basis b.toBasis).symm.le.trans a.dim)
+  exact diagonal_close a.units pos g norm err small good harm c
+    (inv_anti₀ (power_pos big _) (power_mono big (by decide))) budget g' e' (tier_pay big ex rg dim count) low
     (tier_tail tier.low big a.dim c.base
       (tier_ceiling big (by unfold power; exact_mod_cast count) rg.cutoff))
 

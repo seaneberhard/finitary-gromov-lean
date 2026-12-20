@@ -29,14 +29,14 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 1200000
 
 theorem orbit_projected_rank (big : 600001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
-    (top : e ≤ 300000) (fit : i+2 ≤ 30410) (rank : 209700+3*i ≤ e+3300) (h : SparseAd t e W H) :
-    finrank ℝ H ≤ finrank ℝ E*t^(209000-i) := by
+    (top : e ≤ 300000) (fit : i+2 ≤ 31510) (rank : 206400+3*i ≤ max 209430 (e+900)) (h : SparseAd t e W H) :
+    finrank ℝ H ≤ finrank ℝ E*t^(205700-i) := by
   have room := projected_level big top scale.lower fit rank
   refine h.2.1.trans ?_
   calc
     _ ≤ t*t^(2*e+2-(powerLength t (finrank ℝ E))) := Nat.mul_le_mul_right _ (by omega)
     _ = t^(2*e+2-(powerLength t (finrank ℝ E))+1) := (pow_succ' t _).symm
-    _ ≤ t^(e+(209000-i)) := Nat.pow_le_pow_right (by omega) (by omega)
+    _ ≤ t^(e+(205700-i)) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ _ := by rw [pow_add]; exact Nat.mul_le_mul_right _ scale.lower
 
 variable [Nontrivial E]
@@ -44,17 +44,17 @@ variable [Nontrivial E]
 theorem SafeFamily.projected (p : SafeFamily t D J S R) (big : 600001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
-    (fit : i+2 ≤ 30410) (lo : 117522 ≤ j) (hi : j ≤ 209100)
-    (pos : 1 ≤ i) (angle : max j (209000-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
-    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(209000-i))
+    (fit : i+2 ≤ 31510) (lo : 110922 ≤ j) (hi : j ≤ 205800)
+    (pos : 1 ≤ i) (angle : max j (205700-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
+    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(205700-i))
     (moved : ∀ x ∈ S, ‖Y (point (R x))-point (R x)‖ ≤ invPower t (i+2)) :
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   obtain ⟨Q,r,v,unit,u⟩ := fixed_images (v := fun x => point (R x)) cut
     (fun _ _ => point_unit _) (gap_tiny big i) moved
   refine p.cheap_count big scale s b thin pos (by omega) (by omega) (by omega)
     (r.trans (rank.trans
-      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (209000-i))))))
-    (le_max_left j (209000-i)) (by omega)
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (205700-i))))))
+    (le_max_left j (205700-i)) (by omega)
     angle v unit ?_
   intro x hx y hy
   have a := u x hx y hy

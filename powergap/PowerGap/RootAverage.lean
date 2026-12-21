@@ -41,15 +41,15 @@ theorem bounded_orders (mp : 0 < M)
 
 set_option exponentiation.threshold 25000000
 
-theorem root_average (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^1100462)
+theorem root_average (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^908462)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (wp : 0 ≤ W k)
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :
-    ∑ j ∈ range L, W (k*(j+1)) ≤ (L:ℝ)*((t:ℝ)^933*W k) := by
+    ∑ j ∈ range L, W (k*(j+1)) ≤ (L:ℝ)*((t:ℝ)^993*W k) := by
   obtain ⟨q,qp,lim,rq,div⟩ := bounded_orders (A := fun i => A (k*i)) mp step
-  have bound : q ≤ t^2200924 := by
-    rw [show 2200924 = 1100462+1100462 from rfl,pow_add]
+  have bound : q ≤ t^1816924 := by
+    rw [show 1816924 = 908462+908462 from rfl,pow_add]
     exact lim.trans (Nat.mul_le_mul ms ms)
   have tp : 1 ≤ (t:ℝ) := by exact_mod_cast (by omega : 1 ≤ t)
   calc
@@ -58,10 +58,10 @@ theorem root_average (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^1100462)
       have l := (mem_range.mp hj).trans_le le
       exact root_charge qp rq (local_bound A M k) (clipped_pos _ mp)
         (by simpa only [localOrder,mul_assoc] using div j l) tp wp (gain j l)
-    _ ≤ (t:ℝ)^932*L*((t:ℝ)*W k) := by
+    _ ≤ (t:ℝ)^992*L*((t:ℝ)*W k) := by
       rw [← sum_mul]
       exact mul_le_mul_of_nonneg_right (root_gcd big qp bound L) (by positivity)
-    _ = _ := by rw [show 933 = 932+1 from rfl,pow_succ _ 932]; ring
+    _ = _ := by rw [show 993 = 992+1 from rfl,pow_succ _ 992]; ring
 
 end Spectrum
 end Sketch

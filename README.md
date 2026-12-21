@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{11}{19}=2.578947368\ldots
+\alpha_{\ast}=2+\frac{23}{27}=2.\overline{851}
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+3000000/1900000>2+9/16$ in
+Lean proves $\alpha_{\ast}=1+3000000/1620000>2+113/137$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The fraction is exact.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
@@ -81,14 +81,26 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-To improve the exponent, [a second sampling step](powergap/PowerGap/SpreadJump.lean)
-uses short signed products to separate rotations that are close together.
-The proof counts the conjugates of a short word by
-restricting the conjugating rotations to smaller subspaces.
-The [inductive bound](powergap/PowerGap/LocalPrior.lean) charges
-each restriction in proportion to the dimension of its subspace.
-The [simultaneous count](powergap/PowerGap/LocalChunkAll.lean)
-controls the total cost using one set of products.
+The proof uses a second application of the packing argument.
+[ShorterOrbitExclusion](powergap/PowerGap/ShorterOrbitExclusion.lean)
+works over a shorter range of word lengths. [NestedScale](powergap/PowerGap/NestedScale.lean)
+converts its bound to the dimensions needed for conjugacy cells.
+[ReserveExpansion](powergap/PowerGap/ReserveExpansion.lean) allows
+more stages for a second selection in large initial dimensions.
+In smaller dimensions the same number of rotations gives a larger
+count per dimension, so fewer stages suffice.
+During a split, [ConvexSelection](powergap/PowerGap/ConvexSelection.lean)
+uses the drop in the sum of the squared dimensions to pay for a
+more accurate record. [VariableRecords](powergap/PowerGap/VariableRecords.lean)
+chooses how many columns to record using the current dimension.
+
+At the first trace test, the conjugating rotations are already
+separated. [MeshPacking](powergap/PowerGap/MeshPacking.lean) applies
+a shorter packing theorem to these rotations. This reduces the
+length required by [repeated selection](powergap/PowerGap/BridgeAdvance.lean).
+At the last interval [TermFees](powergap/PowerGap/TermFees.lean)
+checks a separate length and counting estimate for each of two
+families of subspaces.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

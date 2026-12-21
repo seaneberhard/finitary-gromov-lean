@@ -36,7 +36,7 @@ omit [Nontrivial E] in
 theorem no_start (big : 6000001 ≤ t) (span : Rotations.splitAt e+2*i+220 ≤ e)
     (one : 1 ∈ T) (level : 20 ≤ i)
     (none : GapAt t e i (T^horizon t) J) :
-    ¬ HigherStart t (i-3) J ((T^(2^(t^1163900)))^4) := by
+    ¬ HigherStart t (i-3) J ((T^(2^(t^911900)))^4) := by
   have tight : arcThreshold t e ^ 2 < invPower t ((i-3+4+100)+(i-3+4+100)) := by
     rw [arcThreshold,sq,invPower_mul]
     exact (lt_mul_of_one_lt_left (invPower_pos big _) (by norm_num : (1:ℝ) < 2)).trans_le
@@ -46,7 +46,7 @@ theorem no_start (big : 6000001 ≤ t) (span : Rotations.splitAt e+2*i+220 ≤ e
   · rw [← pow_mul,← pow_mul,← mul_assoc] at v
     exact tight.not_ge (d.trans (none.upper V (pow_subset_pow_right one room v) hi))
   rw [← pow_mul] at v
-  have m := pow_subset_pow_right one (show 2^(t^1163900)*4 ≤ horizon t by omega) v
+  have m := pow_subset_pow_right one (show 2^(t^911900)*4 ≤ horizon t by omega) v
   have f := (y.trans (Complex.abs_re_le_norm (ctau J (op V)))).trans (none.lower V m u)
   exact ((lt_mul_of_one_lt_left (invPower_pos big (i+2))
     (by norm_num : (1:ℝ) < 2)).trans_le

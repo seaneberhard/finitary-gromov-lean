@@ -30,17 +30,22 @@ set_option exponentiation.threshold 25000000
 variable {t i h e j : ℕ} {big : 6000001 ≤ t} {law : Law E}
   {a b : Finset (Rot E)} [Finite I] [DecidableEq (Rot E)]
 
+theorem reserveLevel (p : Ready big i h S R J K) (scale : BlockScale t (finrank ℝ E) e) :
+    1856899 ≤ e := by
+  rw [← scale.log_eq]
+  exact Nat.le_log_of_pow_le (by omega) p.reserve
+
 theorem Design.pulse_cap (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^1164650) :
-    SmallPacking ((relatives S R)^(3*(16^(t^1100202+1)*(2*orbitLength t q j))))
-      (digitRank t e) (digitBase t e) (tower t 1164910)⁻¹ := by
+    (step : j ≤ t^912650) :
+    SmallPacking ((relatives S R)^(3*(16^(t^908202+1)*(2*orbitLength t q j))))
+      (digitRank t e) (digitBase t e) (tower t 912910)⁻¹ := by
   intro F u f
   rw [← pow_mul] at u
-  refine lt_of_le_of_lt (p.cap _ (pulse_limit big scale.lo scale.hi d.length step) F u ?_)
+  refine lt_of_le_of_lt (p.cap _ (pulse_limit big (reserveLevel p scale) scale.hi d.length step) F u ?_)
     (digit_overflow big scale.lo scale.hi)
   intro V v W w ne
-  exact (pulse_width big scale.lo scale.hi p.index p.stage d.error step).trans_lt (f V v W w ne)
+  exact (pulse_width big (reserveLevel p scale) scale.hi p.index p.stage d.error step).trans_lt (f V v W w ne)
 
 theorem Design.pulse_data (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K) :
@@ -53,7 +58,7 @@ theorem Design.pulse_data (scale : BlockScale t (finrank ℝ E) e)
 
 theorem Design.pulse_pairs (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^1164650)
+    (step : j ≤ t^912650)
     (u : U ∈ (relatives S R)^orbitLength t q j)
     (v : V ∈ (relatives S R)^orbitLength t q j)
     (low : fixedFine t < separation U V) (near : separation U V ≤ 2*fixedR t) :
@@ -67,7 +72,7 @@ theorem Design.pulse_pairs (scale : BlockScale t (finrank ℝ E) e)
     ((mul_le_mul_of_nonneg_left near (sqrt_nonneg _)).trans rr.1)
   rw [← x] at w g
   obtain ⟨sm,fit⟩ := fixed_pairs big g
-  refine (d.pulse_data scale p).control (pulse_cut big scale d.rank p.dim) (Ready.has_one p)
+  refine (d.pulse_data scale p).control (pulse_cut big (reserveLevel p scale) scale d.rank p.dim) (Ready.has_one p)
     (relatives_inv S R) (d.pulse_cap scale p step) ?_ ?_ w sm fit
     (inv_nonneg.mpr (tower_pos _ _).le)
   · intro z hz

@@ -15,6 +15,8 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
+variable {K₁ h₁ J₁ p₁ z₁ : ℕ}
+
 open ContinuousLinearMap InnerProductSpace Submodule
 open scoped Classical ComplexConjugate
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -30,17 +32,16 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 set_option exponentiation.threshold 25000000
 
 theorem Ready.high_gap (p : Ready big i h s₀ R J K)
-    (prior : PackingPrior t (finrank ℝ E))
-    (s : Summand.Parameters t e l (finrank ℝ E) (Rotations.splitAt e+25))
+    (fund : LocalPayment t (e-h₁) (h₁+4-l) (e+J₁-l))
+    (s : Summand.Parameters t e l (finrank ℝ E) (Rotations.splitAt e+25) K₁ h₁ J₁ p₁ z₁)
     (span : Rotations.splitAt e+2*l+220 ≤ e)
     (jw : j ≤ n) (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (y : W ∈ (relatives s₀ R)^orbitLength t q j)
-    (light : Disc.Light (t^1164000) W)
+    (light : PairAllowance (t^K₁) W p₁)
     (mesh : Mesh J ((relatives s₀ R)^orbitLength t q j) a₀)
     (msh : Mesh J (a₀.image (turn W)) b₀) :
-    a₀.card ≤ 2^(finrank ℝ E*t^(1899499-(l+l+l)))*b₀.card := by
+    a₀.card ≤ 2^(finrank ℝ E*t^(z₁))*b₀.card := by
   let := Ready.nontrivial p
-  obtain ⟨Q₀,T₀,base,le,t₀,dim,ind⟩ := prior
   let A := (relatives s₀ R)^orbitLength t q j
   have u : 1 ∈ A := one_mem_pow (Ready.has_one p)
   have v : A⁻¹ = A := by unfold A; rw [← inv_pow,relatives_inv]
@@ -58,7 +59,7 @@ theorem Ready.high_gap (p : Ready big i h s₀ R J K)
     exact (Summand.horizon_le big).trans ((Nat.le_mul_of_pos_left _ (by decide : 0 < 2)).trans
       (Nat.le_mul_of_pos_left _ z))
   exact s.count (by omega) span (divisorBase_log.trans p.scale) primeCutoff_large
-    (divisorBase_three.trans base) le t₀ ((Nat.mul_le_mul_right _ s.low).trans dim) ind
+    fund
     u v left p.units (none.subset w) y light mesh msh
 
 end Sketch

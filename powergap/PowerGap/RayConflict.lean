@@ -33,9 +33,9 @@ variable {b₀ r₀ z w : ℕ}
 theorem Design.arc_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (o : ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c) (step : j ≤ n)
-    (lo : 400 < b₀) (top : b₀ ≤ 733916)
-    (sharp : 1899999+3*gapIndex b₀ ≤ max 1903029 (e+900))
-    (fit : (gapIndex b₀-3)+8 < 366977)
+    (lo : 400 < b₀) (top : b₀ ≤ 623116)
+    (sharp : 2*gapIndex b₀ ≤ max 2016 (2*((min e 3000001-2092000)/3)+16))
+    (fit : (gapIndex b₀-3)+8 < 311577)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J)
     (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀))))*b.card)
     (hi : ∀ V ∈ b, invPower t b₀ ≤ tau (op V)) : False := by
@@ -47,7 +47,10 @@ theorem Design.arc_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
   have sz : dR Q ≤ power t (Rotations.splitAt e) := by
     rw [← scale.split_eq]
     exact Nat.cast_le.mpr d.rank
-  have q : (Rotations.splitAt e)+(b₀+4) < e := by unfold gapIndex at rank sharp; unfold Rotations.splitAt; split <;> omega
+  have q : (Rotations.splitAt e)+(b₀+4) < e := by
+    have th := gap_threshold_room rank fit'.1 sharp
+    unfold gapIndex at th
+    omega
   have rP : dR P ≤ 4*dR Q := by unfold dR; exact_mod_cast forbidden_rank J K Q
   have pp : exceptionalRatio P ≤ invPower t (b₀+4) := by
     refine le_trans ?_ (score_precision_at q big hv sz)

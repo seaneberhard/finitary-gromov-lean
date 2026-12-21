@@ -30,12 +30,12 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-def gapCharge (i : ℕ) := 1899499-(i+i+i)
+def gapCharge (i : ℕ) := 1619499-(i+i+i)
 
 theorem Ready.gap_rank (scale : BlockScale t (finrank ℝ E) e)
-    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 366957)
+    (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 311557)
     (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J) :
-    1899979+(l+l) ≤ e+1 := by
+    1619979+(l+l) ≤ e+1 := by
   let := Ready.nontrivial p
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩

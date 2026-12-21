@@ -1,0 +1,53 @@
+/- Lean proofs for the group growth gap, 21 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.NestedScale
+public import PowerGap.ShorterOrbitExclusion
+public import PowerGap.SmallInitial
+
+/-! A packing estimate on a second scale, proved independently using the
+projection argument. Its horizon is chosen before passing to finer covers. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+open Finset Filter Real
+open scoped Pointwise
+open Module
+namespace Sketch
+set_option exponentiation.threshold 25000000
+
+theorem pilot_scale {u : ℕ} (base : divisorBase ≤ u) : NestedScale u := by
+  have ha : 24 ≤ Shorter.Sketch.primeCutoff := by
+    rw [Shorter.Sketch.primeCutoff_eq]
+    exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
+  have hb : 14*Shorter.Sketch.primeCutoff ≤ primeCutoff := by
+    rw [Shorter.Sketch.primeCutoff_eq,primeCutoff_eq]
+    refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
+    rw [← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by decide)
+  have start : 2*5313004+1 ≤ Shorter.Sketch.divisorBase ∧ Shorter.Sketch.divisorBase^7 ≤ divisorBase := by
+    rw [Shorter.Sketch.divisorBase_eq,divisorBase_eq]
+    exact cutoff_power ha hb
+  apply nested_scale start.1 (start.2.trans base)
+  intro v h x hx m pos dim
+  exact Shorter.Sketch.shorter_packing h hx pos dim
+
+variable {u x y r v : ℕ}
+
+theorem cover_compare (up : 0 < u) (top : v^500000 ≤ u^(r+1))
+    (line : (r+1)*x ≤ 500000*y) : v^x ≤ u^y := by
+  by_contra! h
+  have z := Nat.pow_lt_pow_left h (by decide : (500000:ℕ) ≠ 0)
+  rw [← pow_mul,← pow_mul,mul_comm x,mul_comm y,pow_mul v] at z
+  exact z.not_ge ((Nat.pow_le_pow_left top x).trans
+    ((pow_mul _ _ _).symm.trans_le (Nat.pow_le_pow_right up line)))
+
+theorem cover_fine (up : 0 < u) (xf : u^r ≤ v^500000)
+    (line : x*500000 ≤ r*y) : u^x ≤ v^y := by
+  apply (Nat.pow_le_pow_iff_left (by decide : (500000:ℕ) ≠ 0)).mp
+  rw [← pow_mul,← pow_mul,mul_comm y,pow_mul v]
+  exact (Nat.pow_le_pow_right up line).trans
+    ((pow_mul u r y).le.trans (Nat.pow_le_pow_left xf y))
+
+end Sketch
+end BGT.Gap.Power.Rotations

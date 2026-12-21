@@ -4,7 +4,7 @@ module
 public import PowerGap.LocalPrior
 public import PowerGap.DivisorScale
 
-/-! Carry the packing hypothesis at strictly smaller initial parameters through dimension descent. -/
+/-! A common lower cutoff for both packing arguments. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -15,13 +15,6 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 set_option exponentiation.threshold 25000000
-
-def PackingPrior (t d : ℕ) :=
-  ∃ Q T, divisorBase ≤ Q ∧ Q ≤ T ∧ T ≤ t ∧ d*Q^3000001 ≤ T^3000001 ∧ ShorterPacking Q T
-
-theorem PackingPrior.restrict {t d m : ℕ} (p : PackingPrior t d) (u : m ≤ d) : PackingPrior t m := by
-  obtain ⟨Q,T,a,b,c,f,h⟩ := p
-  exact ⟨Q,T,a,b,c,(Nat.mul_le_mul_right _ u).trans f,h⟩
 
 theorem divisorBase_log : 2^primeCutoff ≤ divisorBase := by
   rw [divisorBase_eq]

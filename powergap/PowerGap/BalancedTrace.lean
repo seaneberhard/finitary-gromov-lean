@@ -25,15 +25,15 @@ variable {t M B I : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 25000000
 
 theorem balanced_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : t^(2*B+3) ≤ M) (ms : M ≤ t^1100362)
+    (room : t^(2*B+3) ≤ M) (ms : M ≤ t^908362)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^1100362 →
+    (step : ∀ k, 0 < k → k ≤ M^908362 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^1100362 → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^908362 → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^1100362 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^908362 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(2*v) < localOrder A M k ∧
       ∑ j ∈ range (t^(2*v)), W (k*(j+1))^2 ≤ (t:ℝ)^315 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
@@ -45,7 +45,7 @@ theorem balanced_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0
     exact score_lower big room start
   have two : (2:ℝ) < (t:ℝ)^3 :=
     tp.trans_le (by simpa only [pow_one] using pow_le_pow_right₀ tp' (show (1:ℕ) ≤ 3 by decide))
-  have cap (i : ℕ) : quality A W M i ≤ (t:ℝ)^1100362 :=
+  have cap (i : ℕ) : quality A W M i ≤ (t:ℝ)^908362 :=
     (quality_le _ _ _ _ (unit i).1 (unit i).2).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,h,gain⟩ := local_maximum (by omega : 2 ≤ t) mp
     (one_lt_two.trans (two.trans_le init)) cap

@@ -32,9 +32,9 @@ variable {A B X : Type} [Fintype A] [Fintype B] [Fintype X]
 
 theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 1)
     (fix : moves (relatives s U) (fun V => congrIsometry V V) (reframe e b v)
-      (blockTrack t i h*tower t 1164960))
+      (blockTrack t i h*tower t 912960))
     (kill : ∀ y, PairHarmonic J K (reframe e b v y)) :
-    purity e v ≤ (512*(power t (splitSize t (finrank ℝ E))*‖mat (raw v)‖))^2 + 2*(power t 1140000)⁻¹ := by
+    purity e v ≤ (512*(power t (splitSize t (finrank ℝ E))*‖mat (raw v)‖))^2 + 2*(power t (pairIndex t (finrank ℝ E)))⁻¹ := by
   rw [purity_eq e b]
   let z := reframe e b v
   have mass : ∑ y, ‖z y‖^2 ≤ 1 := (reframe_total e b v).le.trans n
@@ -51,11 +51,11 @@ theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 
   have nn (j) : 0 ≤ a j := (c.positive _).trans_eq (eq j)
   have tr := c.trace f
   simp only [eq] at tr
-  have pay : 1 ≤ (↑(t^1140000:ℕ):ℝ)*(power t 1140000)⁻¹ :=
-    (mul_inv_cancel₀ (power_pos big 1140000).ne').ge
+  have pay : 1 ≤ (↑(t^(pairIndex t (finrank ℝ E)):ℕ):ℝ)*(power t (pairIndex t (finrank ℝ E)))⁻¹ :=
+    (mul_inv_cancel₀ (power_pos big (pairIndex t (finrank ℝ E))).ne').ge
   obtain ⟨u,k,sep,lo⟩ := cut_top (inv_pos.mpr (tower_pos t 3)) (inv_pos.mpr (power_pos big _)) pay nn tr
   have stab : Fixed (relatives s U) (fun V => congrIsometry V V)
-      (axis f u).starProjection (blockTrack t i h*tower t 1165010) := by
+      (axis f u).starProjection (blockTrack t i h*tower t 913010) := by
     intro V hv
     have h := d.cut (X := op (congrIsometry V V)) sep (inv_pos.mpr (tower_pos t 3))
       (fix.comm mass V hv)
@@ -63,22 +63,22 @@ theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 
     rw [Fintype.card_fin,finrank_tensorProduct]
     exact pair_stability big p.dim _ _
   have tp : 0 < t := by omega
-  have scale : 1 ≤ (↑(t^570000 : ℕ):ℝ)^2 * (2*(power t 1140000)⁻¹) := by
-    have e : (↑(t^570000 : ℕ):ℝ)^2 = power t 1140000 := by
+  have scale : 1 ≤ (↑(t^(columnIndex t (finrank ℝ E)) : ℕ):ℝ)^2 * (2*(power t (pairIndex t (finrank ℝ E)))⁻¹) := by
+    have e : (↑(t^(columnIndex t (finrank ℝ E)) : ℕ):ℝ)^2 = power t (pairIndex t (finrank ℝ E)) := by
       unfold power
-      rw [← Nat.cast_pow,← pow_mul]
+      rw [← Nat.cast_pow,← pow_mul,pairIndex,mul_comm _ 2]
     rw [e,mul_left_comm,mul_inv_cancel₀ (power_pos big _).ne',mul_one]
     norm_num
   rw [show (512:ℝ) = 2*256 by norm_num,mul_assoc (2:ℝ) 256]
-  refine selective_squares d nn (by positivity) scale (by have := power_pos big 1140000; positivity)
+  refine selective_squares d nn (by positivity) scale (by have := power_pos big (pairIndex t (finrank ℝ E)); positivity)
     tr (u := u) ?_ ?_
   · intro j hj
     have low := lo j hj
     rw [Fintype.card_fin,finrank_tensorProduct] at low
-    have a := Nat.mul_le_mul_right (t^1140000) (Nat.mul_le_mul p.dim p.dim)
+    have a := Nat.mul_le_mul_right (t^(pairIndex t (finrank ℝ E))) (Nat.mul_le_mul p.dim p.dim)
     rw [← pow_add,← pow_add] at a
-    have z := (Nat.cast_le.mpr a : (↑(finrank ℝ E * finrank ℝ E * t^1140000:ℕ):ℝ) ≤ power t (3000001+3000001+1140000)).trans
-      (polynomial_le_tower big (by decide) 3 (by decide))
+    have z := (Nat.cast_le.mpr a : (↑(finrank ℝ E * finrank ℝ E * t^(pairIndex t (finrank ℝ E)):ℕ):ℝ) ≤ power t (3000001+3000001+(pairIndex t (finrank ℝ E)))).trans
+      (polynomial_le_tower big (by have := pair_limit t (finrank ℝ E); omega) 3 (by decide))
     rw [Nat.cast_mul] at z
     rw [two_mul]
     refine low.trans (add_le_add le_rfl ?_)

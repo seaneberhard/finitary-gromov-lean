@@ -29,9 +29,9 @@ variable {V W : Rot E} {ε : ℝ}
 set_option exponentiation.threshold 25000000
 variable {t i h q n : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)] {D : Finset (Rot E)}
 
-def CanMix (D : Finset (Rot E)) (J : E →L[ℝ] E) (q L : ℕ) (ε : ℝ) : Prop :=
+def CanMix (D : Finset (Rot E)) (J : E →L[ℝ] E) (q t l : ℕ) (ε : ℝ) : Prop :=
   ∀ (n m : ℕ) ⦃V W⦄, V ∈ D^n → W ∈ D^m → bias J V ≤ 1/100 → TwoTraces J W →
-    ∃ Z ∈ D^(n+m+4*q), ‖ctau J (op Z) - ctau J (op W) * ctau J (op V)‖ ≤ ε ∧ Disc.Light L Z
+    ∃ Z ∈ D^(n+m+4*q), ‖ctau J (op Z) - ctau J (op W) * ctau J (op V)‖ ≤ ε ∧ Disc.AtLevel t l Z
 
 omit [FiniteDimensional ℝ E] in
 theorem word_mixed (sym : D⁻¹ = D) (v : V ∈ D^n) (w : W ∈ D^m) (u : U ∈ D^(2*q)) :
@@ -44,7 +44,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
 
 theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
     {τ : ℕ} (cut : τ ≤ 735000) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
-    CanMix (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) := by
+    CanMix (relatives a R) J q t (powerLength t (finrank ℝ E)) (2*(power t τ)⁻¹) := by
   let := Ready.nontrivial p
   intro n m V W v w b e
   have x : Commute J (op V) := word_central p.left v

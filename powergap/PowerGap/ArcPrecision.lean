@@ -26,7 +26,7 @@ set_option exponentiation.threshold 25000000
 variable {i h e d j N L : ℕ} {big : 6000001 ≤ t}
 
 theorem arc_design_small (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
-    (d:ℝ) * (tower t 1164810)⁻¹ ≤ invPower t 5000000 := by
+    (d:ℝ) * (tower t 912810)⁻¹ ≤ invPower t 5000000 := by
   rw [invPower,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (power_pos big _),one_mul]
   have q : (d:ℝ) ≤ power t 3000001 := Nat.cast_le.mpr hi
   refine (mul_le_mul_of_nonneg_right q (power_pos big _).le).trans ?_
@@ -34,8 +34,8 @@ theorem arc_design_small (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
   exact polynomial_le_tower big (by decide) _ (by decide)
 
 theorem arc_precision (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
-    (d:ℝ)*(tower t 1164810)⁻¹ ≤ 1/32 ∧
-      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 1164810)⁻¹) ≤ (invPower t 1898799)^2 := by
+    (d:ℝ)*(tower t 912810)⁻¹ ≤ 1/32 ∧
+      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 912810)⁻¹) ≤ (invPower t 1618799)^2 := by
   have h := arc_design_small big hi
   have p : ((tower t 40)⁻¹)^2 ≤ invPower t 5000000 := by
     rw [inv_pow,invPower]
@@ -43,8 +43,8 @@ theorem arc_precision (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
       ((polynomial_le_tower big (by decide) _ (by decide)).trans
         (le_self_pow₀ (tower_one _ _) (by decide)))
   refine ⟨h.trans ((invPower_tiny big (by decide)).trans (by norm_num)),?_⟩
-  rw [sq (invPower t 1898799),invPower_mul]
-  linarith only [h,p,invPower_gain big (by decide : 1898799+1898799 < 5000000)
+  rw [sq (invPower t 1618799),invPower_mul]
+  linarith only [h,p,invPower_gain big (by decide : 1618799+1618799 < 5000000)
     (by norm_num : (32:ℝ) ≤ 6000001)]
 
 theorem arc_price (big : 6000001 ≤ t) (lo : 54 ≤ j) {d : ℕ} (dp : 0 < d) :

@@ -30,12 +30,12 @@ set_option exponentiation.threshold 25000000
 variable [FiniteDimensional ℝ E] {I : Type} [Finite I] {s : Finset I} {R : I → Rot E}
   {i h : ℕ} {big : 6000001 ≤ t}
 theorem spread_amplify {U w : Finset I} {x y z : ℕ} (p : Ready big i h U R J K) (d : Design law Q q t i h U R J K)
-    (small : 1200 ≤ x) (large : x ≤ 590000) (eq : y = x-min 184000 ((x-11)/3))
-    (zeq : z = max 800 (y-y/4)) (mix : Mixes law (invPower t (z+z/37+10)))
+    (small : 1200 ≤ x) (large : x ≤ 690301) (eq : y = x-min 185440 ((x-11)/3))
+    (zeq : z = max 800 (y-(y-12)/3)) (mix : Mixes law (invPower t (z+z/37+10)))
     (sub : w ⊆ U) (sep : Separated R w (invPower t x))
-    (many : 2^(finrank ℝ E*t^1899995) < w.card) (j : ℕ) :
+    (many : 2^(finrank ℝ E*t^1619995) < w.card) (j : ℕ) :
     ∃ f ⊆ (relatives U R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^1899809) < f.card := by
+      2^(finrank ℝ E*t^1619809) < f.card := by
   let := Ready.nontrivial p
   let D := relatives U R
   have one : 1 ∈ D := Ready.has_one p
@@ -54,9 +54,9 @@ theorem spread_amplify {U w : Finset I} {x y z : ℕ} (p : Ready big i h U R J K
   have lm : 2*q+1 ≤ m := block_short big q
   obtain ⟨a,sa,fa,ca⟩ := amplify_on (invPower_pos big y) (invPower_pos big x)
     (scale_span big (by omega) (by omega)) one sym (by omega : 1 ≤ m) diff short
-    (fun _ lo hi => step_rise (d := min 184000 ((x-11)/3)) big (by omega) (by omega) rfl (by omega)
+    (fun _ lo hi => step_rise (d := min 185440 ((x-11)/3)) big (by omega) (by omega) rfl (by omega)
       lo hi p d frozen (by omega)) Subset.rfl apart
-    ((pack_cost big finrank_pos (by decide : 1899989+5 ≤ 1899994)).trans_lt bound)
+    ((pack_cost big finrank_pos (by decide : 1619989+5 ≤ 1619994)).trans_lt bound)
   let A := D^(m+m)
   have ha : 1 ∈ A := one_mem_pow one
   have ia : A⁻¹ = A := by unfold A; rw [← inv_pow,sym]

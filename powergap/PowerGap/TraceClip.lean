@@ -61,7 +61,7 @@ theorem clip_floor (tp : 0 < (t:ℝ)) (le : I ≤ B) (p : 0 ≤ x)
 
 theorem root_tail (big : 6000001 ≤ t) {v : ℕ} (vp : 0 < v)
     (pos : 0 ≤ x) (hi : x ≤ ((t:ℝ)^(v-1))⁻¹) :
-    ((t^(2*v):ℕ):ℝ)*((t:ℝ)^933*x^2) ≤ (t:ℝ)^935 := by
+    ((t^(2*v):ℕ):ℝ)*((t:ℝ)^993*x^2) ≤ (t:ℝ)^995 := by
   have tp : (1:ℝ) ≤ t := by exact_mod_cast (by omega : 1 ≤ t)
   rw [Nat.cast_pow]
   refine le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left

@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.OpeningOrbit
+public import PowerGap.BridgeSecond
 public import PowerGap.ArcPath
 public import PowerGap.ArcRestart
 public import PowerGap.AdaptiveWord
@@ -34,15 +34,15 @@ theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
     ¬ NoStart t e ((relatives s₀ R)^openingSpan t q) J := by
   intro none
   let := Ready.nontrivial p
-  obtain ⟨v,low,top,tight,j,step,b,c,o,card,y⟩ := d.arc_opening scale p none
-  have room : finrank ℝ E*t^1899799 ≤ finrank ℝ E*t^1899809 :=
+  obtain ⟨v,low,top,tight,j,step,b,c,o,card,y⟩ := d.second_advance scale p none
+  have room : finrank ℝ E*t^1619799 ≤ finrank ℝ E*t^1619809 :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by decide))
   have hv : power t e ≤ dR E := Nat.cast_le.mpr scale.lower
   have sz : dR Q ≤ power t (Rotations.splitAt e) := by
     rw [← scale.split_eq]
     exact Nat.cast_le.mpr d.rank
   let P := forbidden J K Q
-  have g : (Rotations.splitAt e)+(v+4) < e := by unfold Rotations.splitAt; split <;> omega
+  have g : (Rotations.splitAt e)+(v+4) < e := by have := window_split scale.lo; omega
   have rP : dR P ≤ 4*dR Q := by unfold dR; exact_mod_cast forbidden_rank J K Q
   have pp : exceptionalRatio P ≤ invPower t (v+4) := by
     refine le_trans ?_ (score_precision_at g big hv sz)
@@ -51,20 +51,20 @@ theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
   obtain ⟨f,r,n,cost,z⟩ := arc_finish (r := openGain e v) (ℓ := openIndex e) p d
     (P := P) rfl o card (by omega) pp (by omega) y (by unfold openGain; omega)
   have h := arc_restart (ℓ := openIndex e-3) (by omega) p d o r n cost
-    ((opening_budget big p.rank low top le_rfl).trans room)
+    ((opening_budget big p.rank low top tight le_rfl).trans room)
     (by rwa [Nat.sub_add_cancel (by omega : 3 ≤ openIndex e)])
-  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^1101502) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
+  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^909502) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
 
 theorem Design.after_opening (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K)
     (d : Design law Q q t i h s₀ R J K) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^1164410),
-      invPower t (openStart e) ≤ tau (op W) ∧ Disc.Light (t^(powerLength t (finrank ℝ E))) W := by
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^912410),
+      invPower t (openStart e) ≤ tau (op W) ∧ Disc.AtLevel t (powerLength t (finrank ℝ E)) W := by
   exact d.adaptive_word scale p (d.arc_not_early scale p)
 
-theorem opening_windows_fit (big : 6000001 ≤ t) {w : ℕ} (lo : 1164410 ≤ w) (hi : w < 1164650) :
-    t^1164410+(2*733916+1)*t^w ≤ t^1164650 := by
+theorem opening_windows_fit (big : 6000001 ≤ t) {w : ℕ} (lo : 912410 ≤ w) (hi : w < 912649) :
+    t^912410+(2*623116+1)*t^w ≤ t^912649 := by
   have a := Nat.pow_le_pow_right (by omega : 0 < t) lo
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 1164650 from hi)
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 912649 from hi)
   rw [pow_succ'] at k
   refine le_trans ?_ ((Nat.mul_le_mul_right _ (by omega : 1500000 ≤ t)).trans k)
   omega

@@ -44,7 +44,7 @@ theorem rank_packing {c m H : ℕ} (hp : 0 < H) (inc : m*h ≤ n*H) (pp : 0 < p)
     (weight : 2*n*w ≤ l*h)
     (slots : j*r ≤ n) (fine : ∀ i, a.ρ i ≤ 1/2000) (room : Roomy a)
     (floor : ∀ d ≤ m, H ≤ 16*d^2 →
-      ∃ z, z + blockDepth u g d ≤ j ∧ ∀ i, z ≤ i → i < j → 2 ≤ (p:ℝ)*a.δ i)
+      CoveredProducts p d (2^H) c ∨ ∃ z, z + blockDepth u g d ≤ j ∧ ∀ i, z ≤ i → i < j → 2 ≤ (p:ℝ)*a.δ i)
     (expand : RankExpansion a l u j g q c m) :
     CoveredProducts p m (2^H) c := by
   classical
@@ -59,7 +59,8 @@ theorem rank_packing {c m H : ℕ} (hp : 0 < H) (inc : m*h ≤ n*H) (pp : 0 < p)
     exact (fine b).trans_lt (sep i i.prop j j.prop (fun e => ne (Subtype.ext e)))
   have count := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp
     ((many' 0).trans (price_upper _ _ (a.large 0 (by simpa using a.np))))
-  obtain ⟨z,start,le⟩ := floor _ dim count
+  rcases floor _ dim count with localBound | ⟨z,start,le⟩
+  · exact many.not_gt (localBound A B le_rfl size sep cover)
   obtain ⟨i,E,e₁,e₂,e₃,s,U,L,R,bi,_,pos,space,hi,tracks,high,rank,mass,stop⟩ :=
     rank_selection (tighter a room) base slope minimum weight slots (dim.trans fit) start
       ((one_lt_pow₀ (by decide : (1:ℕ) < 2) hp.ne').trans_le (many' z)) (dense_linear dim inc (many' z))

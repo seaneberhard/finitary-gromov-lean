@@ -43,7 +43,7 @@ variable {X L E : Type} [Finite L] [Fintype X] [NormedAddCommGroup E] [InnerProd
 
 theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 1164960))
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 912960))
     (near : ‖Y-raw v‖^2 ≤
       (power t 3000521)⁻¹ * samplingScale (power t 3000001) (finrank ℝ E)) :
     ‖vec (defect Y)‖^2 * power t 519 ≤ (finrank ℝ E:ℝ) := by
@@ -64,7 +64,7 @@ theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 
     (power_pos big _).le).trans (combined_fitted_scale big h b)
 
 theorem fitted_rank (big : 6000001 ≤ t) {p q : ℕ}
-    (rank : t^1899996 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^(splitSize t d)) :
+    (rank : t^1619996 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^(splitSize t d)) :
     (p+2*q)*t^508 ≤ d := by
   have a : p*t^509 ≤ d :=
     (Nat.mul_le_mul_left p (Nat.pow_le_pow_right (by omega : 0 < t)

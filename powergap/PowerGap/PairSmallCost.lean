@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.VariableRecords
 public import PowerGap.SampleCost
 
 /-! The high mass is squared in the sampling variance. Even a split rank larger than the sample length is affordable. -/
@@ -45,30 +46,33 @@ theorem small_cost {j d f r w m k m₀ : ℝ} (dp : 0 < d) (fp : 0 ≤ f) (wp : 
   linarith only [hi,lo,u,v]
 
 theorem small_debit {t d j : ℕ} {f : ℝ} (big : 6000001 ≤ t)
-    (dim : d ≤ t^3000001) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^1899799*d)
+    (dim : d ≤ t^3000001) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^1619799*d)
     (ord : j ≤ t^65) (dp : 0 < (d:ℝ)) (fp : 0 ≤ f) (flat : (d:ℝ)*f ≤ 10) :
-    2*((2/power t 1899864)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t 1140000)⁻¹))+
-      (2/power t 1899864)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 1899864))^3)
+    2*((2/power t 1619864)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t (pairIndex t d))⁻¹))+
+      (2/power t 1619864)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 1619864))^3)
       ≤ (power t 3000518)⁻¹ * samplingScale (power t 3000001) d := by
   have test := sample_fit big ord
-  have wp := power_pos big 1899799
+  have wp := power_pos big 1619799
   have kp := power_pos big 520
-  have a : (j:ℝ)*(2/power t 1899864) ≤ 1/2 := by
+  have a : (j:ℝ)*(2/power t 1619864) ≤ 1/2 := by
     refine test.trans ?_
     rw [div_le_div_iff₀ wp (by norm_num)]
-    linarith only [power_big big 1899799 (by decide)]
-  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 1899799*d := by
+    linarith only [power_big big 1619799 (by decide)]
+  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 1619799*d := by
     rw [sq,power_mul,mul_comm,power_mul]
     unfold power
     exact_mod_cast sz
-  have low (k : ℕ) (h : 3000521 ≤ 1899799+k) : power t 520*(d:ℝ) ≤ power t 1899799*power t k := by
+  have low (k : ℕ) (h : 3000521 ≤ 1619799+k) : power t 520*(d:ℝ) ≤ power t 1619799*power t k := by
     rw [power_mul]
     refine (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr dim) kp.le).trans ?_
     change power t 520*power t 3000001 ≤ _
     rw [power_mul]
     exact power_mono big h
+  have debit : power t 520*(d:ℝ) ≤ power t 1619799*power t (pairIndex t d) := by
+    unfold power
+    exact_mod_cast pair_room big dim
   have g := small_cost dp fp wp (Nat.cast_nonneg j) (power_pos big _) kp
-    flat test a high (low _ (by decide : 3000521 ≤ 1899799+1140000)) (low _ (by decide)) (power_pos big _)
+    flat test a high debit (low _ (by decide)) (power_pos big _)
   refine le_of_mul_le_mul_left (g.trans ?_) (mul_pos kp dp)
   unfold samplingScale
   have bp := power_pos big 3000518

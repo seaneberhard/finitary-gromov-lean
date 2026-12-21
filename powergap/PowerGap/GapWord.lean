@@ -32,10 +32,10 @@ variable {b₀ r₀ z w : ℕ}
 
 theorem Design.gap_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    (lo : 400 < b₀) (hi : b₀ ≤ 733916) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e)
-    (long : 1164362 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
+    (lo : 400 < b₀) (hi : b₀ ≤ 623116) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e)
+    (long : 912362 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
     ∃ W ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
-      invPower t (b₀-1) ≤ tau (op W) ∧ Disc.Light (t^(powerLength t (finrank ℝ E))) W := by
+      invPower t (b₀-1) ≤ tau (op W) ∧ Disc.AtLevel t (powerLength t (finrank ℝ E)) W := by
   have el := scale.lo
   have cut : b₀-1 ≤ 735000 := by omega
   have ok : t^(((splitSize t (finrank ℝ E))+10)+(b₀-1)) ≤ finrank ℝ E :=
@@ -51,17 +51,17 @@ theorem Design.gap_word (scale : BlockScale t (finrank ℝ E) e)
         TwoTraces J V → bias J V ≤ invPower t (gapIndex b₀+2) := fun z => start ⟨hi,z⟩
     push Not at bad
     obtain ⟨V,v,u,hv⟩ := bad
-    obtain ⟨W,w',con⟩ := sqr _ v
+    obtain ⟨W,w',con,extra⟩ := sqr _ v
     have l : 2*gapSpan t q (z+t^w)+4*q ≤ t^450000001*gapSpan t q (z+t^w) :=
       le_trans (by omega : 2*gapSpan t q (z+t^w)+4*q ≤ 6*gapSpan t q (z+t^w))
         (Nat.mul_le_mul_right _ (le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide) _)))
     exact ⟨W,pow_subset_pow_right one (l.trans cost) w',
       (keep_bias big (show invPower t (gapIndex b₀+2) ≤ bias J V from hv.le)
-        gain le_rfl).trans con.real,con.tail u⟩
+        gain le_rfl).trans con.real,extra u⟩
   push Not at hi
   obtain ⟨V,v,b,g⟩ := hi
   obtain ⟨m,c,T,u,trace,small⟩ := d.adaptive_stop scale p v b g.le
-  obtain ⟨U,w',r⟩ := sqr _ u
+  obtain ⟨U,w',r,_⟩ := sqr _ u
   obtain ⟨W,a,f,tail⟩ := d.can_mix p cut ok _ _ u w' small (r.second small)
   have l := length_twice (length_twice c)
   have lim : 2^(arcSteps t+2)*(2*gapSpan t q (z+t^w)+4*q+4*q) ≤

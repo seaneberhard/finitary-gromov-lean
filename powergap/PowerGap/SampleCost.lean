@@ -53,7 +53,7 @@ theorem power_gain (big : 6000001 ≤ t) (ij : i < j) {x : ℝ} (le : x ≤ 6000
   exact power_mono big (by omega)
 
 theorem sample_fit (big : 6000001 ≤ t) (ord : j ≤ t^65) :
-    (j:ℝ)*(2 / power t 1899864) ≤ 2 / power t 1899799 := by
+    (j:ℝ)*(2 / power t 1619864) ≤ 2 / power t 1619799 := by
   rw [← mul_div_assoc,div_le_div_iff₀ (power_pos big _) (power_pos big _),
     mul_comm _ (2:ℝ),mul_assoc]
   have h : (j:ℝ) ≤ power t 65 := Nat.cast_le.mpr ord

@@ -3,7 +3,7 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{11}{19}.
+0<\alpha\le 2+\frac{23}{27}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -19,14 +19,14 @@ uses a second positive coefficient throughout that same range, chosen in
 [RatioCertified](powergap/PowerGap/RatioCertified.lean). See also the
 [two-radius statements](powergap/PowerGap/RatioBetween.lean).
 
-## Checks on 20 December 2026
+## Checks on 21 December 2026
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 10,677 theorems across 1,480 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 45,954 theorems across 2,053 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The [audit](powergap/scripts/Audit.lean) includes 3,970 individual type and
+The [audit](powergap/scripts/Audit.lean) includes 4,359 individual type and
 axiom reports. A separate pass covers all theorem declarations in the
 local PowerGap proof modules. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
@@ -37,11 +37,21 @@ It checks the formal proof. The accompanying PDF is a mathematical
 exposition, with a section relating its estimates to the exact Lean
 parameters.
 
-The first build of this snapshot stopped when a Lean compiler process
-for `StairRamp` exited with code 137. We ran the complete release
-command again against the same sources and existing build cache.
-That run completed both projects and the fresh PowerGap kernel replay.
-The proof input digest below was checked before and after.
+PowerGap was rebuilt and replayed for this snapshot. The independent
+Vtlean checks ran on 21 December 2026. Before and after this PowerGap
+run, all 101 files used by Vtlean were compared byte for byte with
+the inputs to that successful run. They include the toolchain pin,
+manifest, Lake configuration, scripts, examples and Lean sources.
+To check their joint SHA-256 digest, run the following in the repository
+root with GNU tools.
+
+```sh
+export LC_ALL=C
+find Vtlean Vtlean.lean examples scripts lakefile.toml lake-manifest.json lean-toolchain -type f | sort | xargs sha256sum | sha256sum
+```
+
+The expected digest is
+`836a15bca89606ccae2c0294156f1e9853ed93087801a482285584922fcebb1d`.
 
 ## Reproduce the milestone
 
@@ -78,9 +88,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-3bd04f27ab71dcb2a48bab9de651edbec121fc67f10fd352b355036461479ab9  -
-034c3129ca9897a87dd500d990a1944dc6d86d231b60c786d9488e1703b79c97  paper/growth-gap.pdf
-e1f3c57fccbe139630c7825965d46bb1845d3601ded4eac5cb6ab6f66c7e8f36  paper/growth-gap.tex
+46d8459e284b929290f89d3d2aaaf3f336cb43383bb57db9d771e0a4575cc921  -
+ef7d67ccc76b7d163e5a686bfd6350d8759ac998d43de363bc64adc8d9126d30  paper/growth-gap.pdf
+beb892cf4e746160f9a4062cc42d82be1019cb59a4f54476c5422288f528d9c3  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -89,7 +99,7 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-The [preceding milestone](https://github.com/seaneberhard/finitary-gromov-lean/commit/980b18b2f734c18903435c057c2942da9cd15e9f)
-proved the common bound through $2+9/16$. Its
-[verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/980b18b2f734c18903435c057c2942da9cd15e9f/VERIFICATION.md)
+An [earlier milestone](https://github.com/seaneberhard/finitary-gromov-lean/commit/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318)
+proved the common bound through $2+11/19$. Its
+[verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/VERIFICATION.md)
 includes the proof input and manuscript hashes.

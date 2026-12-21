@@ -29,7 +29,7 @@ variable [FiniteDimensional ℝ E] [Nontrivial E]
 theorem spread_base (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (p : P = forbidden J K Q) (nx : ‖x‖ ≤ 1) (nb : ‖B‖ ≤ 1)
-    (dust : dR E*(tower t 1164810)⁻¹ ≤ δ) (ν : Law E) (V : Rot E) :
+    (dust : dR E*(tower t 912810)⁻¹ ≤ δ) (ν : Law E) (V : Rot E) :
     law.mean (fun U => beam ν B (V⁻¹ (U⁻¹ x))) ≤
       law.mean (fun U => beam ν B (V⁻¹ (U⁻¹ (P.starProjection x)))) +
       (‖Pᗮ.starProjection x‖^2*(2*‖frame B‖^2+δ)+δ) := by
@@ -49,7 +49,7 @@ theorem spread_base (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
 theorem spread_ceiling (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (p : P = forbidden J K Q) (nx : ‖x‖ ≤ 1) (nb : ‖B‖ ≤ 1)
-    (dust : dR E*(tower t 1164810)⁻¹ ≤ δ) (cp : μ.Compares H ε ε ε)
+    (dust : dR E*(tower t 912810)⁻¹ ≤ δ) (cp : μ.Compares H ε ε ε)
     (ep : 0 ≤ ε) (es : ε ≤ 1) (inside : ∀ i ∈ law.atoms, i.2⁻¹ ∈ H)
     (cap : ∀ y, beam ν B y ≤ a*‖y‖^2) :
     smoothBeam μ ν B x ≤ a*‖P.starProjection x‖^2 +

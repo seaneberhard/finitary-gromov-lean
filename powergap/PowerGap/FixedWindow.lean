@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.WindowCap
 public import PowerGap.FixedFee
 
 /-! First telescope at one scale. Pay for just one finer record at the selected longer length. -/
@@ -31,11 +32,11 @@ variable {t i h e j : ℕ} {big : 6000001 ≤ t} {law : Law E}
 variable {w k : ℕ}
 
 theorem fixed_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 1164925)⁻¹) (step : j ≤ t^1164650) :
+    (error : q*blockTrack t i h ≤ (tower t 912925)⁻¹) (step : j ≤ t^912650) :
     adjustedWidth t i h (orbitLength t q j) ≤ fixedR t := by
-  have r : tower t 1164925 ≤ ((↑(2^(t^1899975):ℕ):ℝ)^100) := by
+  have r : tower t 912925 ≤ ((↑(2^(t^1619975):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 1164925 ≤ 1899975)).trans
+    exact (tower_mono big (by decide : 912925 ≤ 1619975)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
   unfold adjustedWidth
@@ -44,13 +45,13 @@ theorem fixed_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2
     (by norm_num : (0:ℝ) ≤ 16)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
   exact (small_margin (tower_big big _ (by decide)) (tower_raise big (by decide)
     (by omega))).trans (((inv_le_inv₀ (tower_pos _ _) (tower_pos _ _)).mpr
-      (tower_mono big (by decide : 39 ≤ 1164810))).trans (fixed_floor big _ (by omega)))
+      (tower_mono big (by decide : 39 ≤ 912810))).trans (fixed_floor big _ (by omega)))
 
 
 theorem Design.fixed_window (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : 4900004+1 ≤ e+k+w)
-    (square : 2*(splitSize t (finrank ℝ E))+54 ≤ e+k) (low : 54 ≤ k) (_ww : w ≤ 1164650)
-    (z : ℕ) (room : z+t^w ≤ t^1164650) :
+    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 4620005 ≤ e+k+w)
+    (square : 2*(splitSize t (finrank ℝ E))+54 ≤ e+k) (low : 54 ≤ k) (_ww : w ≤ 912650)
+    (z : ℕ) (room : z+t^w ≤ t^912650) :
     ∃ j, z ≤ j ∧ j < z+t^w ∧ ∃ a c : Finset (Rot E),
       Net ((relatives S R)^orbitLength t q j) (fixedR t) a ∧
       Net ((relatives S R)^(32*orbitLength t q j)) (fixedFine t) c ∧
@@ -60,12 +61,8 @@ theorem Design.fixed_window (p : Ready big i h S R J K) (d : Design law Q q t i 
   choose f hf using u
   have ne : 1 ≤ (f z).card := card_pos.mpr
     ((hf z).nonempty ⟨1,one_mem_pow (Ready.has_one p)⟩)
-  have h : t^4900004 ≤ finrank ℝ E*t^(k-1)*t^w := by
-    refine le_trans ?_ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ scale.lower))
-    rw [← pow_add,← pow_add]
-    exact Nat.pow_le_pow_right (by omega) (by omega)
   have cost : (f (z+t^w)).card ≤ 2^(finrank ℝ E*t^(k-1)*t^w) := by
-    refine le_trans ?_ (Nat.pow_le_pow_right (by decide) h)
+    refine local_window_cap (v:=4620004) big scale.upto scale.lower fee (hf _).apart ?_
     refine p.cap _ (orbit_limit big d.length room) _ (hf _).subset ?_
     intro U x V y uv
     exact (fixed_margin big p.index p.stage d.error room).trans_lt

@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.RankLines
 public import PowerGap.StableCover
 public import PowerGap.WalshCost
 
@@ -23,8 +24,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 variable {t i h d r m : ℕ}
 
-theorem stable_square (big : 6000001 ≤ t) (dim : t^1899996 ≤ d) (rank : r ≤ 4*t^(splitSize t d)) :
-    r^2 ≤ d*t^1899939 := by
+theorem stable_square (big : 6000001 ≤ t) (dim : t^1619996 ≤ d) (rank : r ≤ 4*t^(splitSize t d)) :
+    r^2 ≤ d*t^1619939 := by
   have tp : 0 < t := by omega
   have pos := (pow_pos tp _).trans_le dim
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) dim
@@ -35,12 +36,12 @@ theorem stable_square (big : 6000001 ≤ t) (dim : t^1899996 ≤ d) (rank : r �
   refine le_trans ?_ (Nat.mul_le_mul_right _ (Nat.pow_log_le_self t pos.ne'))
   rw [← pow_add]
   refine Nat.pow_le_pow_right tp ?_
-  unfold splitSize Rotations.splitAt
-  split <;> omega
+  have split_bound := (rank_lines h).2
+  omega
 
-theorem stable_charge (big : 6000001 ≤ t) (samples : m ≤ t^1899939)
-    (size : r^2 ≤ d*t^1899939) :
-    (t^10+3)*r^2+(t^9+3)*(m*d) ≤ d*t^1899968 := by
+theorem stable_charge (big : 6000001 ≤ t) (samples : m ≤ t^1619939)
+    (size : r^2 ≤ d*t^1619939) :
+    (t^10+3)*r^2+(t^9+3)*(m*d) ≤ d*t^1619968 := by
   have tp : 0 < t := by omega
   have p : t^10+3 ≤ t^11 :=
     (Nat.add_le_add_left (by simpa only [pow_one] using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans

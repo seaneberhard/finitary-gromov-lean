@@ -15,6 +15,8 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
+variable {K₁ h₁ J₁ p₁ z₁ : ℕ}
+
 open ContinuousLinearMap InnerProductSpace Submodule
 open scoped Classical ComplexConjugate
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -31,16 +33,16 @@ set_option exponentiation.threshold 25000000
 open Summand
 
 omit [Nontrivial E] in
-theorem Summand.Parameters.control (s : Summand.Parameters t e i (finrank ℝ E) b)
+theorem Summand.Parameters.control (s : Summand.Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
     (base : Rotations.splitAt e+20 ≤ b)
     (sc : ScalarList J K) (z : GapAt t e i Z J)
-    (access : CoreAccess Z J (2^(t^1164300)) (2^(t^1164260)) C) :
-    ArcControl E C J K (t^b) (tower t 1164270)⁻¹ (tower t 1164240)⁻¹ 1 := by
+    (access : CoreAccess Z J (2^(t^912300)) (2^(t^912260)) C) :
+    ArcControl E C J K (t^b) (tower t 912270)⁻¹ (tower t 912240)⁻¹ 1 := by
   have h := s.big
   have m := s.lo
   have walk := Summand.core_walk h s.hi
-  have bud : CoreBudget E (arcThreshold t e) (tower t 1164270)⁻¹ (tower t 1164240)⁻¹
-      (2^(t^1164300)) (2^(t^1164260)) (t^b) :=
+  have bud : CoreBudget E (arcThreshold t e) (tower t 912270)⁻¹ (tower t 912240)⁻¹
+      (2^(t^912300)) (2^(t^912260)) (t^b) :=
     ⟨pow_pos (by decide) _,pow_pos (by decide) _,(arcThreshold_pos h e).le,
       arcThreshold_small h (by omega),arcThreshold_few_at base h (by omega) s.high,
       inv_nonneg.mpr (tower_pos _ _).le,Summand.core_room h,s.fraction.1,
@@ -52,29 +54,29 @@ theorem Summand.Parameters.control (s : Summand.Parameters t e i (finrank ℝ E)
   unfold dR
   linarith only [u,Nat.cast_nonneg (α := ℝ) (t^b)]
 
-theorem Summand.Parameters.plane (s : Summand.Parameters t e i (finrank ℝ E) b)
-    (arc : ArcControl E C J K (t^b) (tower t 1164270)⁻¹ (tower t 1164240)⁻¹ 1)
-    (conjugates : ∀ j ≤ 2^(t^1164260), ∀ U ∈ D^j, ∀ W ∈ S, U⁻¹*W*U ∈ C)
+theorem Summand.Parameters.plane (s : Summand.Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
+    (arc : ArcControl E C J K (t^b) (tower t 912270)⁻¹ (tower t 912240)⁻¹ 1)
+    (conjugates : ∀ j ≤ 2^(t^912260), ∀ U ∈ D^j, ∀ W ∈ S, U⁻¹*W*U ∈ C)
     (left : ∀ V ∈ D, J*op V = op V*J)
     (letter : D ⊆ C)
     (diff : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ C)
     (pair : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ S)
     (bracket : ∀ U ∈ D, ∀ V ∈ D, (V*U)⁻¹*(U*V) ∈ S) :
     ∃ P : Submodule ℝ E,
-      PlaneBounds J K D S C P (t^b) (tower t 1164270)⁻¹ (tower t 1164200)⁻¹
-        (tower t 1164240)⁻¹ 1 (tower t 1164160)⁻¹ (invPower (t^3000001) 5)
-          (wordEps (t^1163900)) := by
+      PlaneBounds J K D S C P (t^b) (tower t 912270)⁻¹ (tower t 912200)⁻¹
+        (tower t 912240)⁻¹ 1 (tower t 912160)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^911900)) := by
   have h := s.big
   obtain ⟨P,p⟩ := arc.plane conjugates (Summand.core_many h s.hi) (invPower_pos h 3000005)
     (invPower_one h _) s.cut.1 s.cut.2.1 s.cut.2.2
   refine ⟨P,arc,p,left,letter,diff,pair,bracket,inv_nonneg.mpr (tower_pos _ _).le,
     (invPower_pos (by exact h.trans (Nat.le_self_pow (by decide : 3000001 ≠ 0) _)) _).le,
     inv_nonneg.mpr (tower_pos _ _).le,s.basic.2,?_⟩
-  have u := tower_fraction h (by decide : 3 < 1164160) (by decide : 1163900 < 1164160)
+  have u := tower_fraction h (by decide : 3 < 912160) (by decide : 911900 < 912160)
     (tower_up h 3 (by decide) (by norm_num : (8:ℝ) ≤ 80000))
-  have v := tower_fraction h (by decide : 3 < 1164200) (by decide : 1163900 < 1164200)
+  have v := tower_fraction h (by decide : 3 < 912200) (by decide : 911900 < 912200)
     (tower_up h 3 (by decide) (by norm_num : (2:ℝ) ≤ 80000))
-  change _ ≤ (tower t 1163900)⁻¹
+  change _ ≤ (tower t 911900)⁻¹
   linarith only [u,v]
 
 end Sketch

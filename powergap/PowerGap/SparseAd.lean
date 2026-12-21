@@ -33,7 +33,7 @@ variable {P Q : Submodule ℝ E}
 set_option exponentiation.threshold 25000000
 variable {n t : ℕ}
 
-theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 1899995 ≤ e) (n : ℕ)
+theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 1619995 ≤ e) (n : ℕ)
     {d : ℝ} (p : 0 ≤ d) (u : d ≤ power t (e+1)) :
     2*d^2 / power t (powerLength t n) ≤ (↑(8*t^(2*e+2-(powerLength t n)):ℕ):ℝ)*(1/2)^2 := by
   have := powerLength_hi t n
@@ -47,12 +47,12 @@ theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 1899995 ≤ e) (n : ℕ)
   ring
 
 def SparseAd (t e : ℕ) (W : Rot E) (P : Submodule ℝ (E ⊗[ℝ] E)) : Prop :=
-  invPower t 733924 ≤ tau (op W) ∧ finrank ℝ P ≤ 8*t^(2*e+2-(powerLength t (finrank ℝ E))) ∧
+  invPower t 623124 ≤ tau (op W) ∧ finrank ℝ P ≤ 8*t^(2*e+2-(powerLength t (finrank ℝ E))) ∧
     ‖adAverage W (t^(powerLength t (finrank ℝ E)))*Pᗮ.starProjection‖ ≤ 1/2
 
 theorem BiasedWord.cut [Nontrivial E] (big : 6000001 ≤ t) {e : ℕ} (d : BlockScale t (finrank ℝ E) e)
-    (a : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) : ∃ P, SparseAd t e W P := by
-  have h := a.2.trace_bound (pow_pos (by omega : 0 < t) _)
+    (a : BiasedWord t (powerLength t (finrank ℝ E)) J W) : ∃ P, SparseAd t e W P := by
+  have h := a.2.1.trace_bound (pow_pos (by omega : 0 < t) _)
   have dim : dR E ≤ power t (e+1) := by unfold dR power; exact_mod_cast d.upto
   obtain ⟨P,k,p⟩ := small_singular (k := 8*t^(2*e+2-(powerLength t (finrank ℝ E)))) (by norm_num : (0:ℝ) < 1/2)
     (h.trans (ad_size big d.lo (finrank ℝ E) (dR_nonneg E) dim))

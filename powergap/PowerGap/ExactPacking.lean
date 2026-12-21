@@ -18,32 +18,32 @@ theorem exclude_ready (t : ℕ) : ¬ ReadyBlock t := fun b =>
 
 set_option exponentiation.threshold 25000000
 
-theorem recursive_pack : RecursiveStep divisorBase :=
+theorem adjusted_pack : PackingRange divisorBase :=
   pack_ready le_rfl (fun u _ => exclude_ready u)
 
 /-- Lower starting parameter for the final dimension reduction. -/
-def startParam : ℕ := divisorBase^3000001
+def startParam : ℕ := divisorBase
 
 theorem startParam_large : 6000001 ≤ startParam :=
-  divisorBase_start.trans (Nat.le_self_pow (by decide : 3000001 ≠ 0) _)
+  divisorBase_start
 
 theorem packing_exact (t : ℕ) (ht : startParam ≤ t) :
-    RotationPacking (2^(t^1900000)) (t^3000000) (2^(t^(3000000+1900000))) :=
-  recursive_pack.rotation divisorBase_three ht
+    RotationPacking (2^(t^1620000)) (t^3000000) (2^(t^(3000000+1620000))) :=
+  adjusted_pack.rotation divisorBase_three ht
 
-/-- The recursive estimate admits arbitrary centers and a larger cardinality scale. -/
+/-- The adjusted estimate admits arbitrary centers and a larger cardinality scale. -/
 theorem covered_products_exact {t u : ℕ} (ht : startParam ≤ t) (tu : t ≤ u) :
-    CoveredProducts (2^(t^1899998)) (t^3000000) (2^(u^4900000)) (u^4900004) :=
-  fun {_} _ _ _ _ W B => recursive_pack.wide (lt_of_lt_of_le (by decide) divisorBase_three) ht tu W B
+    CoveredProducts (2^(t^1619998)) (t^3000000) (2^(u^4620000)) (u^4620004) :=
+  fun {_} _ _ _ _ W B => adjusted_pack t ht u tu W B
 
 /-- The rational endpoint. -/
-def endpoint : ℝ := 1 + (3000000:ℝ)/1900000
+def endpoint : ℝ := 1 + (3000000:ℝ)/1620000
 
 theorem endpoint_gt : 2 < endpoint := by norm_num [endpoint]
 
-theorem endpoint_eq : endpoint = 2 + 11/19 := by norm_num [endpoint]
+theorem endpoint_eq : endpoint = 2 + 23/27 := by norm_num [endpoint]
 
-theorem endpoint_improves : 2 + 9/16 < endpoint := by norm_num [endpoint]
+theorem endpoint_improves : 2 + 113/137 < endpoint := by norm_num [endpoint]
 
 theorem level_start_exists : ∃ x : ℕ, x = startParam^3000000 := ⟨_,rfl⟩
 
@@ -76,7 +76,7 @@ theorem commonCoefficient_small : commonCoefficient < 1/2 :=
 universe u
 
 theorem endpoint_certificate : Certificate.{u} endpoint commonCoefficient := by
-  have h := Fractional.levels (E := 1900000) (D := 3000000) (H := 1900000)
+  have h := Fractional.levels (E := 1620000) (D := 3000000) (H := 1620000)
     (T := startParam) (N := initialDim) (by decide) (by decide) (by decide) (by decide)
     startParam_large (level_start_eq.symm.le.trans (Nat.le_add_left levelStart 2000000000)) initialDim_large packing_exact
   exact h.certificate initialLevel_large (by positivity) (by norm_num)

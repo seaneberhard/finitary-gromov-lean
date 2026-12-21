@@ -2,7 +2,8 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.RankLength
-public import PowerGap.RankPacking
+public import PowerGap.ReserveExpansion
+public import PowerGap.VariableRecords
 public import PowerGap.LateBudget
 
 /-! Applying the dimension-dependent rank test at every adjusted scale. -/
@@ -15,45 +16,87 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 3300000000
+set_option exponentiation.threshold 25000000
 
 variable {t u d : ℕ}
 
-theorem rank_floor {m : ℕ} (pos : 0 < m) (sub : d ≤ m) (big : 6000001 ≤ t) (y : t ≤ u) (dim : d ≤ t^3000001)
-    (limit : m*u^1899999 ≤ 16*d^2) :
-    ∃ z, z + blockDepth u blockRank d ≤ stageCount u ∧ ∀ i, z ≤ i → i < stageCount u →
-      2 ≤ (↑(2^(t^1899998):ℕ):ℝ)*(outer (big.trans y)).δ i := by
-  obtain ⟨h,p⟩ := rank_cost pos sub (big.trans y) (dim.trans (Nat.pow_le_pow_left y _)) limit
-  refine ⟨stageCount u - blockDepth u blockRank d,by omega,?_⟩
-  intro i le hi
-  apply geometric_floor _ hi.le
-  refine (Nat.mul_le_mul_right _ (show stageCount u-i+2 ≤ blockDepth u blockRank d+2 by omega)).trans ?_
-  apply (Nat.pow_le_pow_iff_left (by decide : 1069 ≠ 0)).mp
-  refine p.trans ((Nat.pow_le_pow_left dim 677).trans ?_)
+private theorem rank_stretch {t a b c x : ℕ} (pos : 0 < t) (h : a*b ≤ c*x) :
+    (t^a)^b ≤ (t^c)^x := by
   rw [← pow_mul,← pow_mul]
-  exact Nat.pow_le_pow_right (by omega) (by decide)
+  exact Nat.pow_le_pow_right pos h
 
-theorem rank_scale {m : ℕ} (pos : 0 < m) (bound : m ≤ t^3000001) (big : 6000001 ≤ t) (lower : t ≤ u)
-    (test : RankExpansion (outer (big.trans lower)) (u^1897949)
-      u (stageCount u) blockRank (2^(u^1899975)) (u^4900004) m) :
-    CoveredProducts (2^(t^1899998)) m (2^(m*u^1899999)) (u^4900004) := by
+theorem rank_floor {b v : ℕ} (big : 6000001 ≤ t) (y : t ≤ u) (dim : d ≤ t^3000001)
+    (low : u^2643000 ≤ d) (choice : v = 471000 ∨ v = 656000 ∧ u^2910000 ≤ d)
+    (width : b ≤ u^v) :
+    ∃ z, z + blockDepth u blockRank d ≤ stageCount u-b ∧ ∀ i, z ≤ i → i < stageCount u-b →
+      2 ≤ (↑(2^(t^1619998):ℕ):ℝ)*(outer (big.trans y)).δ i := by
+  obtain ⟨h,p⟩ := rank_cost (big.trans y) (dim.trans (Nat.pow_le_pow_left y _)) low choice
+  refine ⟨stageCount u - b - blockDepth u blockRank d,by omega,?_⟩
+  intro i le hi
+  apply geometric_floor _ (by unfold reservedStages; omega)
+  refine (Nat.mul_le_mul_right _ (show reservedStages u-i+2 ≤ blockDepth u blockRank d+2+u^v by unfold reservedStages; omega)).trans ?_
+  apply (Nat.pow_le_pow_iff_left (by decide : 100000 ≠ 0)).mp
+  refine p.trans ((Nat.pow_le_pow_left dim 53995).trans ?_)
+  exact rank_stretch (by omega) (by decide)
+
+theorem rank_scale {m : ℕ} (bound : m ≤ t^3000001) (big : 6000001 ≤ t) (lower : t ≤ u)
+    (small : ∀ d ≤ m, 0 < d → d ≤ u^2643000 →
+      CoveredProducts (2^(t^1619998)) d (2^(u^4620000)) (u^4620004))
+    (test : ReserveExpansion (u^4690000) (u^656000) (u^471000) (outer (big.trans lower)) (u^1617949)
+      u (stageCount u) blockRank (2^(u^1619975)) (u^4620004) m) :
+    CoveredProducts (2^(t^1619998)) m (2^(u^4620000)) (u^4620004) := by
   intro F _ _ _ _ W B dim
   have p : 0 < t := by omega
   have cap := bound.trans (Nat.pow_le_pow_left lower 3000001)
   have q := big.trans lower
-  have scale : m*u^4900000 ≤ u^3000001*(m*u^1899999) := by
-    rw [mul_left_comm,← pow_add]
-  refine rank_packing (a := outer q) (p := 2^(t^1899998)) (by positivity) scale (by positivity)
-    cap (by omega) blockRank_steps (fun k => Nat.pow_le_pow_right (by omega) (blockRank_base k))
-    (rank_power_room q (by decide)) (by unfold stageCount;rw [← pow_add]) ?_ ?_
-    (fun _ sm => rank_floor pos sm big lower (sm.trans bound)) test W B dim
-  · intro k
-    change widthAt (u^3000001) 4 k ≤ 1/2000
+  have scale := Nat.mul_le_mul_right (u^4620000) cap
+  have up : 1 < u := by omega
+  have stages : stageCount u * u^2305991 ≤ u^3000001 := by
+    unfold stageCount
+    rw [← pow_add]
+  have fine : ∀ k, (outer q).ρ k ≤ 1/2000 := by
+    intro k
+    change widthAt (u^3000001) (9/2) k ≤ 1/2000
     unfold widthAt
     have h : 0 ≤ (k:ℝ)/(u^3000001:ℕ) := by positivity
     linarith only [h]
-  · unfold outer
+  have room : Roomy (outer q) := by
+    unfold outer
     apply roomy_geometric
+  have dense : ∀ f ≤ m, f ≤ u^2910000 →
+      CoveredProducts (2^(t^1619998)) f (2^(u^4620000)) (u^4620004) := by
+    intro f sm low D _ _ _ _ U V dimV
+    have raised : u^4620000 ≤ u^4690000 := Nat.pow_le_pow_right up.le (by decide)
+    have total : f * u^4690000 ≤ u^3000001 * u^4620000 := by
+      refine (Nat.mul_le_mul_right _ low).trans ?_
+      rw [← pow_add,← pow_add]
+      exact Nat.pow_le_pow_right up.le (by decide)
+    refine convex_packing (a := enriched (outer q) raised) (p := 2^(t^1619998))
+      (by positivity) total (by positivity) (sm.trans cap) up blockRank_steps
+      (fun k => Nat.pow_le_pow_right up.le (blockRank_base k))
+      ((main_rank_price q).trans (Nat.mul_le_mul_left _ raised)) ((Nat.mul_le_mul_right _ (Nat.sub_le _ _)).trans stages) fine (fun i hi => room i hi)
+      ?_ (test.small raised sm) U V dimV
+    intro d hd count
+    rcases le_total d (u^2643000) with x|y
+    · have dp : 0 < d := by
+        by_contra! n
+        have z : 0 < u^4620000 := by positivity
+        rw [show d=0 by omega] at count
+        norm_num at count
+        omega
+      exact Or.inl (small d (hd.trans sm) dp x)
+    exact Or.inr (rank_floor (v := 471000) (b := u^471000) big lower ((hd.trans sm).trans bound) y
+      (Or.inl rfl) le_rfl)
+  refine convex_packing (a := outer q) (p := 2^(t^1619998)) (by positivity) scale (by positivity)
+    cap up blockRank_steps (fun k => Nat.pow_le_pow_right up.le (blockRank_base k))
+    (main_rank_price q) ((Nat.mul_le_mul_right _ (Nat.sub_le _ _)).trans stages) fine room
+    ?_ test.early W B dim
+  intro d hd _
+  rcases le_total d (u^2910000) with low|high
+  · exact Or.inl (dense d hd low)
+  exact Or.inr (rank_floor (v := 656000) big lower (hd.trans bound)
+    ((Nat.pow_le_pow_right up.le (by decide : 2643000 ≤ 2910000)).trans high)
+    (Or.inr ⟨rfl,high⟩) le_rfl)
 
 end Sketch
 end BGT.Gap.Power.Rotations

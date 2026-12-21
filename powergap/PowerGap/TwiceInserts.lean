@@ -30,7 +30,7 @@ set_option exponentiation.threshold 25000000
 
 theorem assembly_twice {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
-    (big : 6000001 ≤ t) (dim : t^1899996 ≤ finrank ℝ E)
+    (big : 6000001 ≤ t) (dim : t^1619996 ≤ finrank ℝ E)
     (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t (spreadDegree t (finrank ℝ E)))^2) :
     TwiceSpread (inserts b c J K) (power t (spreadDegree t (finrank ℝ E)))
       (power t (halfDegree t (finrank ℝ E))) (t^(splitSize t (finrank ℝ E))) := by

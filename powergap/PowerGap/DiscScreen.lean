@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.DiscWindow
+public import PowerGap.BulkStrong
 public import PowerGap.ScreenRead
 
 /-! A pair of screened tests at the longer length gives both the short recursions and a certificate for squared trace energy. -/
@@ -26,12 +26,12 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 variable {A₀ B₀ : MomentGrid} {M₀ : ℕ} {δ : ℝ}
 
-structure Certified (M L : ℕ) (δ : ℝ) (A B : MomentGrid) : Prop where
+structure Certified (N M L : ℕ) (δ : ℝ) (A B : MomentGrid) : Prop where
   early : StepMeets L δ A B
   reverse : StepMeets L δ B A
   light : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] (J : E →L[ℝ] E) (V : Rot E), MixedStart A true → MixedStart B false →
-      (∀ i, A 0 i = traces J V i) → Light M V
+      (∀ i, A 0 i = traces J V i) → Strong N M L V
 
 theorem certify (w : Window N M₀ L h ε) (p : ‖P‖ ≤ 1) (t : Thin (1-P) ε) (ep : 0 ≤ ε)
     (s : ScalarList J K) (x : ‖X‖ ≤ 1) (y : ‖Z‖ ≤ 1)
@@ -39,7 +39,7 @@ theorem certify (w : Window N M₀ L h ε) (p : ‖P‖ ≤ 1) (t : Thin (1-P) �
     (v : GoodTrace N η (screen P (units4 J K)) X Z U)
     (r : GoodTrace N η (screen P (units4 J K)) Z X U⁻¹) (e : η ≤ tol)
     (cost : (L:ℝ)*ε ≤ 1) (fee : η+96*((L:ℝ)*ε) ≤ δ) (small : 2*δ ≤ 1/1000) :
-    Certified M₀ L (2*δ) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) := by
+    Certified N M₀ L (2*δ) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) := by
   have j := scalar_skew (scalar_cases s).1
   have b := commute_adj c j
   rw [adj_op_inv] at b
@@ -53,7 +53,7 @@ theorem certify (w : Window N M₀ L h ε) (p : ‖P‖ ≤ 1) (t : Thin (1-P) �
   rw [← moments_spin s c Z (spun X U⁻¹),← moments_spin s c (spun X U⁻¹) Z,spun_cancel] at z
   refine ⟨g,z,?_⟩
   intro E' _ _ _ _ J' V' a d f
-  exact w.estimate (moments_bound s x (spun_small y U)) (moments_bound s (spun_small y U) x)
+  exact w.strong (moments_bound s x (spun_small y U)) (moments_bound s (spun_small y U) x)
     a d f (orders_cost w.length p t ep s x y cx cy c v r e) (tiny_of_step g z small a d f)
 
 end Disc

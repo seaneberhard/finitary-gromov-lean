@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.PlaneRestrictions
+public import PowerGap.SparsePlane
 public import PowerGap.LocalChunkInduction
 
 /-! Applying the smaller-parameter hypothesis on a common plane, with a return map for the resulting cluster. -/
@@ -13,6 +14,8 @@ open scoped Pointwise
 open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
+
+variable {K₁ h₁ J₁ p₁ z₁ : ℕ}
 
 open ContinuousLinearMap InnerProductSpace Submodule
 open scoped Classical ComplexConjugate
@@ -32,21 +35,22 @@ set_option exponentiation.threshold 25000000
 
 theorem PlaneBounds.induct
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^3000001) 5) (wordEps (t^1163900)))
+      (invPower (t^3000001) 5) (wordEps (t^911900)))
     (act : Actions H₀ R) (sub : ∀ X ∈ C₀, X ∈ H₀)
-    (lift : ∀ X ∈ (addInverses C₀)^(2^(t^1163900)),
+    (lift : ∀ X ∈ (addInverses C₀)^(2^(t^911900)),
       ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ)
-    (big : 2^k ≤ t) (size : 2^64 ≤ k) (large : 6000003 ≤ Q₀)
-    (low : Q₀ ≤ T₀) (hi : T₀ ≤ t) (e₀ : 2771800 ≤ e) (i₀ : i ≤ 370000)
-    (le : t^e*Q₀^3000001 ≤ T₀^3000001) (dim : finrank ℝ E ≤ t^3000001)
-    (precision : wordEps (t^1163900) ≤ wordEps (101*t^1163700))
-    (price : (l+3)*2 ≤ t^(e+1164000-i))
+    (big : 2^k ≤ t) (size : 2^64 ≤ k)
+    (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i)) (dim : finrank ℝ E ≤ t^3000001)
+    (precision : wordEps (t^911900) ≤ wordEps (101*t^911700))
+    (price : (l+3)*2 ≤ t^(e+J₁-i))
+    (b₁ : 500*dR Pᗮ ≤ dR P) (sm : σ ≤ 1/1000)
+    (ok : wordEps (t^911900) ≤ invPower (t^3000001) 5)
+    (cheap : (l+3)*2+8 ≤ t^3000004)
     (sep : UDSeparated C₀ (invPower (t^3000001) 5))
-    (many : 2^(t^(e+1164000-i)) ≤ C₀.card)
+    (many : 2^(t^(e+J₁-i)) ≤ C₀.card)
     (norm : ∀ j ∈ c, ∀ U ∈ H₀, ∀ V ∈ H₀, ud (R j U) (R j V) ≤ ud U V)
-    (ind : ShorterPacking Q₀ T₀)
-    (dims : ∀ j ∈ c, finrank ℝ (F' j) ≤ 2*t^(e-1163850))
-    (blocks : c.card ≤ t^(1164100-i)) :
+    (dims : ∀ j ∈ c, finrank ℝ (F' j) ≤ 2*t^(e-h₁))
+    (blocks : c.card ≤ t^(h₁+4-i)) :
     ∃ A : Finset (Rot P), (∀ X ∈ A, X ∈ H₀) ∧
       (∀ X ∈ A, ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ) ∧
       UDSeparated A (invPower (t^3000001) 5) ∧
@@ -54,8 +58,8 @@ theorem PlaneBounds.induct
   obtain ⟨one,sym,incl⟩ := addInverses_properties C₀
   obtain ⟨gap,pay⟩ := p.restrictions lift precision price
   have h := addInverses_inside sub
-  obtain ⟨A,z,y⟩ := chunk_induction act h one sym big size large low hi e₀ i₀ le
-    (P.finrank_le.trans dim) gap pay incl sep many norm ind dims blocks
+  obtain ⟨A,z,y⟩ := chunk_induction act h one sym big size fund
+    (P.finrank_le.trans dim) gap pay (p.sparse b₁ sm ok lift cheap) incl sep many norm dims blocks
   exact ⟨A,fun X x => closed_word h (z x),fun X x => lift _ (z x),y⟩
 
 end Sketch

@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{3000000}{1900000}=2+\frac{11}{19}.
+\alpha_{\ast}=1+\frac{3000000}{1620000}=2+\frac{23}{27}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,19 +48,18 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=3000000$, $E=1900000$, and $H=1900000$.
-Put $Q=6000001+2^{2^{3800}}$ and $T_*=Q^{3000001}$. The definitions
+Put $q=10000$, $D=3000000$, $E=1620000$, and $H=1620000$.
+Put $Q=6000001+2^{2^{4070}}$ and $T_*=Q$. The definitions
 are in [DivisorScale](PowerGap/DivisorScale.lean) and
 [ExactPacking](PowerGap/ExactPacking.lean). At each integer $t\ge T_*$
 the rotation theorem has dimension bound $t^D$, word horizon $2^{t^H}$
 and packing bound $2^{t^{D+E}}$.
 
-[LocalPrior](PowerGap/LocalPrior.lean) organizes a strong induction
-on $T\ge Q$. For a dimension bound $m\ge 1$ with $mQ^{3000001}\le T^{3000001}$ the
-smaller problem uses a word horizon $P=2^{T^{1899998}}$ and allows
-arbitrary centers. For any $u\ge T$ its initial and final counts
-in bits are $m u^{1899999}$ and $u^{4900004}$. This includes $m=t^{3000000}$
-at $T=t$. The [change of scale](NOTES.md#comparing-product-lengths)
+[LocalPrior](PowerGap/LocalPrior.lean) states the estimate for
+arbitrary centers. Let $T\ge Q$, $u\ge T$ and $P=2^{T^{1619998}}$.
+In dimension at most $T^{3000000}$ the initial and final counts
+in bits are $u^{4620000}$ and $u^{4620004}$. The
+[change of scale](NOTES.md#comparing-product-lengths)
 gives the required estimate with the separated centers supplied by
 the group action.
 
@@ -98,9 +97,11 @@ See [the precise hypotheses](NOTES.md#a-sufficient-estimate-for-a-strict-gain)
 for the separation, word horizon and covering assumptions.
 The proof has six main steps.
 
-1. [RankSelection](PowerGap/RankSelection.lean) chooses a block
+1. [ConvexSelection](PowerGap/ConvexSelection.lean) chooses a block
    with no cheap splitting. [RankDepth](PowerGap/RankDepth.lean)
    bounds the number of splits when the minimum dimension varies.
+   [LongerChoice](PowerGap/LongerChoice.lean) runs a second selection
+   if the first one ends in dimension at most $u^{1856900}$.
    [RankExpense](PowerGap/RankExpense.lean) pays for passing to
    a real, complex or quaternionic scalar algebra.
 2. [SampleCost](PowerGap/SampleCost.lean) starts the tensor estimate
@@ -136,24 +137,32 @@ The proof has six main steps.
    expresses the permutation average in power sums without increasing
    its degree. [OpeningFamily](PowerGap/OpeningFamily.lean) applies
    this test with the dimension of the actual block. [WeightedWord](PowerGap/WeightedWord.lean) chooses a
-   power with a [bound on the squared traces](PowerGap/BalancedTrace.lean).
+   power with a [bound on the squared traces up to a cutoff](PowerGap/PowerClipped.lean).
+   The [shorter packing theorem](PowerGap/ShorterOrbitExclusion.lean)
+   repeats the argument at a smaller scale. [WindowPayments](PowerGap/WindowPayments.lean)
+   applies it to the spectral subspaces of this power.
    [OpeningAscent](PowerGap/OpeningAscent.lean) supplies the word for
    the next interval.
 5. [GapRank](PowerGap/GapRank.lean) and [GapWindow](PowerGap/GapWindow.lean)
    repeat the dimension and net estimates at the current trace.
    [ArcWindow](PowerGap/ArcWindow.lean) counts at a fixed resolution
    and [ArcNet](PowerGap/ArcNet.lean) records one extra scalar.
-   The last interval uses the square block in
-   [FixedCover](PowerGap/FixedCover.lean).
+   The choice at the last interval is in [AtWindow](PowerGap/AtWindow.lean).
+   In ordinary nonterminal intervals the cutoff is $e=2092000$.
    Below the cutoff, [GapImages](PowerGap/GapImages.lean)
    bounds the dimension needed for the rank test in each conjugacy cell.
    Above it, [PlaneCommon](PowerGap/PlaneCommon.lean) gives one large
    space on which the conjugators nearly commute with the chosen word.
    [SummandChunks](PowerGap/SummandChunks.lean) and
    [SummandCorrection](PowerGap/SummandCorrection.lean) produce
-   genuine rotations on smaller summands. The simultaneous count in
-   [LocalChunkAll](PowerGap/LocalChunkAll.lean) and the induction
-   hypothesis yield [SummandHigh](PowerGap/SummandHigh.lean).
+   genuine rotations on smaller summands.
+   [PaymentChoices](PowerGap/PaymentChoices.lean) and
+   [LocalChunkAll](PowerGap/LocalChunkAll.lean) give the bound on each
+   summand separately, using the shorter packing theorem in every case.
+   [KernelLeaf](PowerGap/KernelLeaf.lean) produces words close to the
+   identity on one summand. [KernelUnion](PowerGap/KernelUnion.lean)
+   combines these families by commutators. This gives
+   [SummandHigh](PowerGap/SummandHigh.lean).
    [StairLetters](PowerGap/StairLetters.lean) amplifies separation
    in several steps. [ArcPath](PowerGap/ArcPath.lean) grows the squared
    norm of the projected mean, and [RayConflict](PowerGap/RayConflict.lean)
@@ -164,6 +173,18 @@ The proof has six main steps.
    for all the intervals, but pays for each restriction of a family
    only within its own interval. At the final trace threshold the
    conditional mean violates the variance bound.
+   The preliminary step can be repeated. [BridgeMean](PowerGap/BridgeMean.lean)
+   and [BridgeRamsey](PowerGap/BridgeRamsey.lean) extract a large family
+   with pairwise positive correlation. [BridgeResonance](PowerGap/BridgeResonance.lean)
+   and [BridgeStart](PowerGap/BridgeStart.lean) turn a pair into a new
+   word. [BridgeAdvance](PowerGap/BridgeAdvance.lean) controls the total length.
+   In the last interval [FixedOrbit](PowerGap/FixedOrbit.lean) suffices for $e<2529500$.
+   In higher dimensions [BulkIndependent](PowerGap/BulkIndependent.lean) bounds the
+   number of directions outside groups of small spectral components.
+   [TermChain](PowerGap/TermChain.lean) applies the shorter packing estimate
+   to two families of subspaces with separate dimension bounds.
+   [TermFees](PowerGap/TermFees.lean) checks the two costs.
+   [TermOrbit](PowerGap/TermOrbit.lean) gives the resulting count.
 
 ## Reproduction
 

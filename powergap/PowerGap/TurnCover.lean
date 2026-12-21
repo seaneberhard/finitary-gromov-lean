@@ -73,7 +73,7 @@ theorem turn_cover {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
   refine (norm_add_le _ _).trans ((add_le_add ((norm_mul_le _ _).trans
     ((mul_le_of_le_one_right (norm_nonneg _) Qᗮ.starProjection_norm_le).trans (test x hx y hy)))
     ((norm_mul_le _ _).trans (mul_le_mul g cut (norm_nonneg _) (by norm_num)))).trans ?_)
-  have f : ((turns t (finrank ℝ E):ℕ):ℝ) ≤ 1100 := by exact_mod_cast (turns_bound t (finrank ℝ E)).2
+  have f : ((turns t (finrank ℝ E):ℕ):ℝ) ≤ 1600 := by exact_mod_cast (turns_bound t (finrank ℝ E)).2
   linarith only [f]
 
 end Sketch

@@ -30,14 +30,21 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem gap_conflict (big : 6000001 ≤ t) (rank : 1899979+(l+l) ≤ e+1) (sharp : 1899999+3*l ≤ max 1903029 (e+900))
+theorem gap_threshold_room (rank : 1619979+(l+l) ≤ e+1) (level : 20 ≤ l)
+    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2092000)/3)+16)) :
+    2*l+220+Rotations.splitAt e ≤ e := by
+  have a : 2*Rotations.splitAt e ≤ e + 1617004 := by rw [splitAt_eq]; omega
+  have h : Rotations.splitAt e ≤ 2306000 := by rw [splitAt_eq]; omega
+  omega
+
+theorem gap_conflict (big : 6000001 ≤ t) (rank : 1619979+(l+l) ≤ e+1) (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2092000)/3)+16))
     (one : 1 ∈ D) (step : j ≤ n) (level : 20 ≤ l)
     (none : GapAt t e l (D^gapSpan t q n) J)
     (good : HigherStart t (l-3) J (D^(6*orbitLength t q j))) : False := by
   have tight : arcThreshold t e ^ 2 < invPower t ((l-3+4+100)+(l-3+4+100)) := by
     rw [arcThreshold,sq,invPower_mul]
     exact (lt_mul_of_one_lt_left (invPower_pos big _) (by norm_num : (1:ℝ) < 2)).trans_le
-      (invPower_gain big (by unfold Rotations.splitAt; split <;> omega) (by norm_num))
+      (invPower_gain big (by have := gap_threshold_room rank level sharp; omega) (by norm_num))
   have room := gap_wide_twelve big q step
   rcases good with ⟨V,v,hi,d⟩|⟨V,v,y,u⟩
   · rw [← pow_mul] at v

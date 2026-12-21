@@ -26,7 +26,7 @@ variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
 
-theorem final_cost (big : 6000001 ≤ t) (large : 6000001 ≤ n) (hi : n ≤ (2^t)^12000000)
+theorem final_cost (big : 6000001 ≤ t) (large : 6000001 ≤ n) (hi : n ≤ (2^t)^13900000)
     (sm : η ≤ ((2:ℝ)^(t^8))⁻¹) :
     η ≤ invPower n (4*120+31) ∧ n^(120+3) ≤ 2^(t^4) := by
   constructor

@@ -2,9 +2,9 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.PilotPrelude
-public import PowerGap.ShorterPaddedEnergy
-public import PowerGap.ShorterPaintEnergy
-public import PowerGap.ShorterQuadMean
+public import PowerGap.ShorterGramMean
+public import PowerGap.ShorterPartialOverlap
+public import PowerGap.ShorterRowContraction
 public import PowerGap.ShorterSlotTest
 public import PowerGap.ShorterTwiceInserts
 public import PowerGap.ShorterWalshTags

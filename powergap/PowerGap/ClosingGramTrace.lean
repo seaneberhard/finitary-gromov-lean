@@ -1,9 +1,9 @@
 /- Lean proofs for the group growth gap, 21 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.ClosingPaddedEnergy
-public import PowerGap.ClosingPaintEnergy
-public import PowerGap.ClosingQuadMean
+public import PowerGap.ClosingGramMean
+public import PowerGap.ClosingPartialOverlap
+public import PowerGap.ClosingRowContraction
 public import PowerGap.ClosingSlotTest
 public import PowerGap.ClosingTwiceInserts
 public import PowerGap.ClosingWalshTags

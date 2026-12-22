@@ -32,19 +32,19 @@ variable [Nontrivial E]
 open BGT.Gap.Power.Rotations.Sketch.Spectrum
 set_option exponentiation.threshold 25000000
 
-def balancedLength (t v : ℕ) := t^(min (2*v) 811700)
+def balancedLength (t v : ℕ) := t^(min (2*v) 792300)
 
 theorem balancedLength_pos (big : 6000001 ≤ t) (v : ℕ) : 0 < balancedLength t v :=
   pow_pos (by omega) _
 
 structure OpeningWord (t v : ℕ) (J : E →L[ℝ] E) (W : Rot E) : Prop where
   lo : 1002 ≤ v
-  hi : v ≤ 725016
+  hi : v ≤ 732016
   trace : invPower t v ≤ |tau (op W)|
   powers : ∀ j, 0 < j → j ≤ balancedLength t v → bias J (W^j) ≤ invPower t 1002
   squares : ∑ j ∈ range (balancedLength t v), tau (op (W^(j+1)))^2 ≤ (t:ℝ)^315
 
-def testedLength (t : ℕ) := (t^811762)^811762 * (t^811762*t^811762)
+def testedLength (t : ℕ) := (t^792362)^792362 * (t^792362*t^792362)
 
 theorem tested_fit (big : 6000001 ≤ t) (q j : ℕ) :
     testedLength t ≤ orbitLength t q j := by
@@ -69,26 +69,26 @@ theorem high_difference {idx : ℕ} (s : ScalarList J K) (a : Early D J ε (invP
 theorem weighted_word {idx : ℕ} (ul : 1002 ≤ idx) (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (s : ScalarList J K)
     (a : Early D J ε (invPower t idx)) (np : 0 ≤ ε) (tiny : ε ≤ 1/100)
     (mem : ∀ j ≤ testedLength t, W^j ∈ D)
-    {B : ℕ} (blo : idx ≤ B) (bhi : B ≤ 725016)
+    {B : ℕ} (blo : idx ≤ B) (bhi : B ≤ 732016)
     (trace : invPower t B ≤ |tau (op W)|)
-    (clear : ∀ j, 0 < j → j ≤ t^811762 → bias J (W^j) ≤ invPower t 1002) :
+    (clear : ∀ j, 0 < j → j ≤ t^792362 → bias J (W^j) ≤ invPower t 1002) :
     ∃ k ≤ testedLength t, ∃ v, v ≤ B ∧ idx ≤ v ∧ OpeningWord t v J (W^k) := by
-  let M := t^811761
+  let M := t^792361
   let A := fun i : ℕ => 1/100 < bias J (W^i)
   let f := fun i : ℕ => |tau (op (W^i))|
   have mp : 0 < M := pow_pos (by omega) _
   have pos : 0 < M*M := Nat.mul_pos mp mp
-  have bound : M ≤ t^811762 := Nat.pow_le_pow_right (by omega) (by decide)
-  have size : M^811762*(M*M) ≤ testedLength t :=
+  have bound : M ≤ t^792362 := Nat.pow_le_pow_right (by omega) (by decide)
+  have size : M^792362*(M*M) ≤ testedLength t :=
     Nat.mul_le_mul (Nat.pow_le_pow_left bound _) (Nat.mul_le_mul bound bound)
-  have word (k i : ℕ) (h : k ≤ M^811762) (u : i ≤ M*M) : W^(k*i) ∈ D :=
+  have word (k i : ℕ) (h : k ≤ M^792362) (u : i ≤ M*M) : W^(k*i) ∈ D :=
     mem _ ((Nat.mul_le_mul h u).trans size)
-  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^811762) (i : ℕ) (u : i ≤ M*M)
+  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^792362) (i : ℕ) (u : i ≤ M*M)
       (j : ℕ) (l : j < i) (x : A (k*i)) (y : A (k*j)) : A (k*(i-j)) := by
     rw [Nat.mul_sub]
     exact high_difference s a np tiny (Nat.mul_lt_mul_of_pos_left l kp)
       (word k i h u) (word k j h (by omega)) x y
-  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^811762*(M*M)) (x : ¬ A k) (y : ¬ A (k*2)) :
+  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^792362*(M*M)) (x : ¬ A k) (y : ¬ A (k*2)) :
       f k ≤ ((t:ℝ)^idx)⁻¹ := by
     have b : bias J ((W^k)^2) ≤ 1/100 := by rw [← pow_mul]; exact le_of_not_gt y
     have g := a.low (mem k (h.trans size)) (le_of_not_gt x) b
@@ -100,17 +100,17 @@ theorem weighted_word {idx : ℕ} (ul : 1002 ≤ idx) (big : 6000001 ≤ t) (sca
   have first (j : ℕ) (jp : 0 < j) (le : j ≤ M) : ¬ A j :=
     not_lt_of_ge ((clear j jp (le.trans bound)).trans ((invPower_tiny big (by decide : 1 ≤ 1002)).trans
       (by norm_num)))
-  obtain ⟨k,_,km,v,vl,vh,tr,r,c⟩ := clipped_trace (L:=811700) (A := A) (W := f)
+  obtain ⟨k,_,km,v,vl,vh,tr,r,c⟩ := clipped_trace (L:=792300) (A := A) (W := f)
     big scale (by omega : 0 < idx) blo
-    ((Nat.mul_lt_mul_of_pos_right (by omega : 2 < t) (pow_pos (by omega) 811700)).trans_le
-      ((pow_succ' t 811700).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
+    ((Nat.mul_lt_mul_of_pos_right (by omega : 2 < t) (pow_pos (by omega) 792300)).trans_le
+      ((pow_succ' t 792300).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
     (le_refl M) (fun _ => ⟨abs_nonneg _,(tau_bound _).trans (norm_op _)⟩)
     start first order (fun k kp km => low k kp (km.trans (Nat.le_mul_of_pos_right _ pos)))
   refine ⟨k,(km.trans (Nat.le_mul_of_pos_right _ pos)).trans size,v,vh,vl,ul.trans vl,vh.trans bhi,?_,?_,?_⟩
   · rwa [invPower,power,Nat.cast_pow]
   · intro j jp le
-    change j ≤ t^(min (2*v) 811700) at le
-    change 2*t^(min (2*v) 811700) < localOrder A M k at r
+    change j ≤ t^(min (2*v) 792300) at le
+    change 2*t^(min (2*v) 792300) < localOrder A M k at r
     have u := local_bound A M k
     have b := local_clear jp (by omega : j < localOrder A M k)
     have d := local_clear (by omega : 0 < j*2) (by omega : j*2 < localOrder A M k)

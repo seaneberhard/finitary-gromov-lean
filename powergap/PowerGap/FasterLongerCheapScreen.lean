@@ -470,7 +470,7 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 variable {t d e h i j k l m n Q N : ℕ}
 
 theorem width_pos (big : 6000001 ≤ t) : 0 < width t :=
@@ -485,13 +485,13 @@ theorem power_two (big : 6000001 ≤ t) (le : k ≤ 600000) : t^k ≤ 2^(t^2) :=
   rw [← pow_mul,sq]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
-theorem bin_price (big : 6000001 ≤ t) (q : Q ≤ t^14597) :
+theorem bin_price (big : 6000001 ≤ t) (q : Q ≤ t^18077) :
     binCount Q (width t) ≤ 2^(t^8) := by
   have tp : 0 < t := by omega
-  have a : 256*Q+1 ≤ t^14598 := by
-    have v : 0 < t^14597 := by positivity
-    rw [pow_succ' t 14597]
-    exact (show 256*Q+1 ≤ 257*t^14597 by omega).trans (Nat.mul_le_mul_right _ (by omega))
+  have a : 256*Q+1 ≤ t^18078 := by
+    have v : 0 < t^18077 := by positivity
+    rw [pow_succ' t 18077]
+    exact (show 256*Q+1 ≤ 257*t^18077 by omega).trans (Nat.mul_le_mul_right _ (by omega))
   have b : (256*Q+1)*(256*Q+1) ≤ 2^(t^2) :=
     (Nat.mul_le_mul a a).trans (by rw [← pow_add]; exact power_two big (by decide))
   refine (Nat.pow_le_pow_left b _).trans ?_
@@ -501,7 +501,7 @@ theorem bin_price (big : 6000001 ≤ t) (q : Q ≤ t^14597) :
   rw [← pow_add]
   exact Nat.pow_le_pow_right tp (by decide)
 
-theorem bins_fit (big : 6000001 ≤ t) (q : Q ≤ t^14597) (dim : d ≤ t^300001)
+theorem bins_fit (big : 6000001 ≤ t) (q : Q ≤ t^18077) (dim : d ≤ t^300001)
     (upper : h ≤ 299998) :
     32*(d*t^h)*binCount Q (width t) ≤ 2^(t^12) := by
   have tp : 0 < t := by omega
@@ -514,21 +514,21 @@ theorem bins_fit (big : 6000001 ≤ t) (q : Q ≤ t^14597) (dim : d ≤ t^300001
   exact Nat.pow_le_pow_right (by decide)
     (power_add (by omega) (by decide) (by decide))
 
-theorem tests_fit (big : 6000001 ≤ t) (q : Q ≤ t^14597) :
-    Fintype.card (Fin Q × Bool) ≤ t^14598 := by
-  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 14597]
+theorem tests_fit (big : 6000001 ≤ t) (q : Q ≤ t^18077) :
+    Fintype.card (Fin Q × Bool) ≤ t^18078 := by
+  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 18077]
   exact Nat.mul_le_mul q (by omega)
 
-theorem test_count (big : 6000001 ≤ t) (q : Q ≤ t^14597)
-    (lower : 14599 ≤ h) (d : ℕ) :
+theorem test_count (big : 6000001 ≤ t) (q : Q ≤ t^18077)
+    (lower : 18079 ≤ h) (d : ℕ) :
     d*2 * (1+Fintype.card (Fin Q × Bool)) ≤ d*t^h := by
   have e := tests_fit big q
-  have v : 0 < t^14598 := by exact pow_pos (by omega) _
+  have v : 0 < t^18078 := by exact pow_pos (by omega) _
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
   refine le_trans ?_ (Nat.pow_le_pow_right (by omega : 0 < t) lower)
-  rw [pow_succ' t 14598]
-  exact (show _ ≤ 4*t^14598 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^14598)).trans
+  rw [pow_succ' t 18078]
+  exact (show _ ≤ 4*t^18078 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^18078)).trans
     (Nat.mul_le_mul_right _ (by omega))
 
 end Spectrum
@@ -553,7 +553,7 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 variable {t d e h i j k l m n Q N : ℕ}
 
 theorem degree_price (big : 6000001 ≤ t) (q : Q ≤ t^k) (d h : ℕ) :
@@ -577,20 +577,20 @@ theorem arc_sparse (big : 6000001 ≤ t) (high : 4 ≤ k) :
   rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),one_mul]
   exact e.trans (power_mono big (by omega))
 
-theorem screen_price (big : 6000001 ≤ t) (q : Q ≤ t^14597) (np : 0 < N) :
+theorem screen_price (big : 6000001 ≤ t) (q : Q ≤ t^18077) (np : 0 < N) :
     weight N * ((↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32))) ≤ tower t 3 := by
-  have g : (↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32)) ≤ power t 14616 := by
+  have g : (↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32)) ≤ power t 18096 := by
     unfold power
-    have h : t^12 * (width t * (128*Q*32)) ≤ t^14616 := by
+    have h : t^12 * (width t * (128*Q*32)) ≤ t^18096 := by
       refine (Nat.mul_le_mul_left _ (Nat.mul_le_mul (width_le big)
         (Nat.mul_le_mul (Nat.mul_le_mul (by omega : 128 ≤ t) q) (by omega : 32 ≤ t)))).trans ?_
-      rw [← pow_succ' t 14597,← pow_succ,← pow_add,← pow_add]
+      rw [← pow_succ' t 18077,← pow_succ,← pow_add,← pow_add]
     exact_mod_cast h
   exact (mul_le_mul (weight_le np) g (by positivity) (by norm_num)).trans
-    ((power_gain big (by decide : 14616 < 14617) (by norm_num)).trans
+    ((power_gain big (by decide : 18096 < 18097) (by norm_num)).trans
       (polynomial_le_tower big (by decide) 3 (by decide)))
 
-theorem screen_room (big : 6000001 ≤ t) (q : Q ≤ t^14597) (np : 0 < N)
+theorem screen_room (big : 6000001 ≤ t) (q : Q ≤ t^18077) (np : 0 < N)
     (long : 3 < l) (span : l < j) :
     weight N * ((↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*(32/(tower t j))))) ≤
       (tower t l)⁻¹ := by
@@ -626,16 +626,16 @@ namespace Spectrum
 
 variable {B : Type} [Fintype B] {Q t h d : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 
-theorem stamp_price (big : 6000001 ≤ t) (q : Q ≤ t^14597) (lower : 3 ≤ h)
+theorem stamp_price (big : 6000001 ≤ t) (q : Q ≤ t^18077) (lower : 3 ≤ h)
     (bd : Fintype.card B = d*2) :
     Fintype.card (Finset B × (B → Stamp Q)) ≤ 2^(d*t^h) := by
   have tp : 0 < t := by omega
-  have a : 256*Q+1 ≤ t^14598 := by
-    have v : 0 < t^14597 := by positivity
-    rw [pow_succ' t 14597]
-    exact (show 256*Q+1 ≤ 257*t^14597 by omega).trans (Nat.mul_le_mul_right _ (by omega))
+  have a : 256*Q+1 ≤ t^18078 := by
+    have v : 0 < t^18077 := by positivity
+    rw [pow_succ' t 18077]
+    exact (show 256*Q+1 ≤ 257*t^18077 by omega).trans (Nat.mul_le_mul_right _ (by omega))
   have b : 2*Fintype.card (Stamp Q) ≤ 2^(t^2) := by
     rw [Fintype.card_prod,Fintype.card_fin]
     refine (Nat.mul_le_mul (by omega : 2 ≤ t) (Nat.mul_le_mul a a)).trans ?_
@@ -672,12 +672,12 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 variable {t d e h i j k l m n Q N : ℕ}
 
 theorem build_screen {B : Type} [Fintype B] (bd : Fintype.card B = d*2)
     (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
-    (qp : 0 < Q) (q : Q ≤ t^14597) (lower : 3 ≤ h) (upper : h ≤ 299998)
+    (qp : 0 < Q) (q : Q ≤ t^18077) (lower : 3 ≤ h) (upper : h ≤ 299998)
     (high : 4 ≤ k) (long : 3 < l) (span : l < j) :
     Nonempty (Screen B Q (2^(t^j)) (d*t^h) (t^12) t (invPower t k) (tower t l)⁻¹) := by
   have tp : 0 < t := by omega
@@ -727,7 +727,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable [Nontrivial E] {I F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] {H Q N t m k M : ℕ} {a ε θ u : ℝ} {D : Finset (Rot E)}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 
 theorem Screen.card {i j l r : ℕ} (big : 6000001 ≤ t)
     (w : Screen (Labels E) Q H N m t ε a)
@@ -771,10 +771,10 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 variable {t d e n j i k m l r M L H a z : ℕ}
 
-theorem arcThreshold_few_at (small : ((Rotations.Faster.Longer.splitAt e)+20) ≤ a) (big : 6000001 ≤ t) (_lo : 285859 ≤ e)
+theorem arcThreshold_few_at (small : ((Rotations.Faster.Longer.splitAt e)+20) ≤ a) (big : 6000001 ≤ t) (_lo : 282379 ≤ e)
     (dim : d ≤ t^(e+1)) :
     3000*((d:ℝ)*arcThreshold t e ^2) ≤ ((t^a:ℕ):ℝ) := by
   have h : (d:ℝ) ≤ power t (e+1) := by unfold power; exact_mod_cast dim
@@ -784,18 +784,18 @@ theorem arcThreshold_few_at (small : ((Rotations.Faster.Longer.splitAt e)+20) �
   exact (mul_le_mul_of_nonneg_left h (by norm_num)).trans
     (power_gain big (by omega) (by norm_num))
 
-theorem resonance_exponent_at (big : 6000001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 98412+a) :
-    t^3*(d*t^j) ≤ t^98412*(d/1024*t^a) := by
+theorem resonance_exponent_at (big : 6000001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 92712+a) :
+    t^3*(d*t^j) ≤ t^92712*(d/1024*t^a) := by
   have b : d ≤ d/1024*t :=
     (show d ≤ d/1024*2048 by omega).trans (Nat.mul_le_mul_left _ (by omega))
-  rw [mul_left_comm,← pow_add,mul_left_comm (t^98412),← pow_add]
+  rw [mul_left_comm,← pow_add,mul_left_comm (t^92712),← pow_add]
   refine (Nat.mul_le_mul_right _ b).trans ?_
   rw [mul_assoc,← pow_succ']
   exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by omega))
 
-theorem resonance_decay_at (big : 6000001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 98412+a)
+theorem resonance_decay_at (big : 6000001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 92712+a)
     (ip : i ≤ 300001) :
-    (tower t 98412)⁻¹^(d/1024*t^a) ≤ invPower t i^(d*t^j) := by
+    (tower t 92712)⁻¹^(d/1024*t^a) ≤ invPower t i^(d*t^j) := by
   rw [invPower,inv_pow,inv_pow]
   apply (inv_le_inv₀ (pow_pos (tower_pos _ _) _) (pow_pos (power_pos big _) _)).mpr
   refine (pow_le_pow_left₀ (power_pos big _).le
@@ -864,7 +864,7 @@ open Submodule
 variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
  {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 variable {t e d j i f : ℕ}
 
 open BGT.Gap.Power.Rotations.Faster.Longer.Sketch.Spectrum
@@ -875,7 +875,7 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
     (smin : 1 ≤ i) (smax : i ≤ 300001)
-    (cap : j+5 ≤ 98412+261528) (room : 261550 ≤ j)
+    (cap : j+5 ≤ 92712+254568) (room : 254590 ≤ j)
     (size : finrank ℝ F ≤ finrank ℝ E*t^l)
     (lo : j ≤ l) (hi : l ≤ 300001) (angle : l < j+(i-1+(i-1)))
     (v : I → F) (unit : ∀ x ∈ S, ‖v x‖ = 1)
@@ -884,23 +884,23 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (by decide : 0 < 2)
-    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 14597 ≠ 0) _))
-    (by decide : 3 ≤ 261528) (by decide)
-    (show 4 ≤ (e-((Rotations.Faster.Longer.splitAt e)+10))/2 by have h := scale.lo; unfold Rotations.Faster.Longer.splitAt; split <;> omega) (by decide : 3 < 98412)
-    (by decide : 98412 < 98413)
+    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 18077 ≠ 0) _))
+    (by decide : 3 ≤ 254568) (by decide)
+    (show 4 ≤ (e-((Rotations.Faster.Longer.splitAt e)+10))/2 by have h := scale.lo; unfold Rotations.Faster.Longer.splitAt; split <;> omega) (by decide : 3 < 92712)
+    (by decide : 92712 < 92713)
   have safe : EarlyFamily D J (arcLength t) 2 S R := by
     intro x hx y hy
     have u := p x hx y hy
     exact ⟨u.central,fun k hk => u.powers k (hk.trans (Nat.mul_le_mul_right _ (openingPowers_two big)))⟩
-  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 261528
-  have decay : (tower t 98412)⁻¹^(finrank ℝ E*t^261528) ≤
+  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 254568
+  have decay : (tower t 92712)⁻¹^(finrank ℝ E*t^254568) ≤
       invPower t (i-1+1)^(finrank ℝ E*t^j) := by
     refine le_trans ?_ (resonance_decay_at big (scale.large big) cap (by omega))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
   refine w.card (i := i-1) (j := j) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) S R safe thin v unit scale.max size
-    (by omega : 2+(261528+1+19) ≤ j) lo hi angle deg decay ?_
+    (by omega : 2+(254568+1+19) ≤ j) lo hi angle deg decay ?_
   intro x hx y hy ne
   have m := EarlyOrbit.mem (safe x hx y hy) (by decide) (arcLength_pos t)
   rcases le_or_gt (bias J (((R x)⁻¹*R y)^2)) (1/100) with a|a

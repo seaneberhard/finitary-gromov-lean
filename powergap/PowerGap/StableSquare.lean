@@ -24,8 +24,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 variable {t i h d r m : ℕ}
 
-theorem stable_square (big : 6000001 ≤ t) (dim : t^1549996 ≤ d) (rank : r ≤ 4*t^(splitSize t d)) :
-    r^2 ≤ d*t^1549939 := by
+theorem stable_square (big : 6000001 ≤ t) (dim : t^1535996 ≤ d) (rank : r ≤ 4*t^(splitSize t d)) :
+    r^2 ≤ d*t^1535939 := by
   have tp : 0 < t := by omega
   have pos := (pow_pos tp _).trans_le dim
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) dim
@@ -39,9 +39,9 @@ theorem stable_square (big : 6000001 ≤ t) (dim : t^1549996 ≤ d) (rank : r �
   have split_bound := (rank_lines h).2
   omega
 
-theorem stable_charge (big : 6000001 ≤ t) (samples : m ≤ t^1549939)
-    (size : r^2 ≤ d*t^1549939) :
-    (t^10+3)*r^2+(t^9+3)*(m*d) ≤ d*t^1549968 := by
+theorem stable_charge (big : 6000001 ≤ t) (samples : m ≤ t^1535939)
+    (size : r^2 ≤ d*t^1535939) :
+    (t^10+3)*r^2+(t^9+3)*(m*d) ≤ d*t^1535968 := by
   have tp : 0 < t := by omega
   have p : t^10+3 ≤ t^11 :=
     (Nat.add_le_add_left (by simpa only [pow_one] using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans

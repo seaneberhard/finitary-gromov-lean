@@ -35,19 +35,19 @@ theorem Design.terminal_orbit
     (p : Ready big i z S R J K) (d : Design law Q q t i z S R J K)
     (pilot : FastPilot t)
     (size : TerminalSize t (finrank ℝ E) e (splitSize t (finrank ℝ E)))
-    (step : j+t^806640 ≤ t^816050)
+    (step : j+t^787240 ≤ t^796650)
     (seed : W ∈ (relatives S R)^orbitLength t q j)
-    (light : Disc.AtLevel t 815400 W)
+    (light : Disc.AtLevel t 796000 W)
     (sub : b ⊆ (relatives S R)^orbitLength t q j)
     (apart : Apart b (fixedR t)) (net : Net (b.image (turn W)) (fixedS t) c) :
-    b.card ≤ 2^(finrank ℝ E*t^1547999)*c.card := by
+    b.card ≤ 2^(finrank ℝ E*t^1533999)*c.card := by
   classical
   let := Ready.nontrivial p
   let T := (relatives S R)^orbitLength t q j
   let F' := (T^8)^(lastHorizon t)
   have one : 1 ∈ T := one_mem_pow (Ready.has_one p)
   have sym : T⁻¹ = T := by unfold T;rw [← inv_pow,relatives_inv]
-  have high : 4550015 ≤ 2*e := (by decide : 4550015 ≤ 2*2362900).trans (Nat.mul_le_mul_left 2 size.high)
+  have high : 4536015 ≤ 2*e := (by decide : 4536015 ≤ 2*2329500).trans (Nat.mul_le_mul_left 2 size.high)
   obtain ⟨P,pl⟩ := d.boundary_plane scale p high step
   have centr (Y) (y : Y ∈ F') : J*op Y = op Y*J := by
     unfold F' T at y

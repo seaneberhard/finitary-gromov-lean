@@ -46,29 +46,29 @@ theorem small_cost {j d f r w m k m₀ : ℝ} (dp : 0 < d) (fp : 0 ≤ f) (wp : 
   linarith only [hi,lo,u,v]
 
 theorem small_debit {t d j : ℕ} {f : ℝ} (big : 6000001 ≤ t)
-    (dim : d ≤ t^3000001) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^1549799*d)
+    (dim : d ≤ t^3000001) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^1535799*d)
     (ord : j ≤ t^65) (dp : 0 < (d:ℝ)) (fp : 0 ≤ f) (flat : (d:ℝ)*f ≤ 10) :
-    2*((2/power t 1549864)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t (pairIndex t d))⁻¹))+
-      (2/power t 1549864)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 1549864))^3)
+    2*((2/power t 1535864)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t (pairIndex t d))⁻¹))+
+      (2/power t 1535864)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 1535864))^3)
       ≤ (power t 3000518)⁻¹ * samplingScale (power t 3000001) d := by
   have test := sample_fit big ord
-  have wp := power_pos big 1549799
+  have wp := power_pos big 1535799
   have kp := power_pos big 520
-  have a : (j:ℝ)*(2/power t 1549864) ≤ 1/2 := by
+  have a : (j:ℝ)*(2/power t 1535864) ≤ 1/2 := by
     refine test.trans ?_
     rw [div_le_div_iff₀ wp (by norm_num)]
-    linarith only [power_big big 1549799 (by decide)]
-  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 1549799*d := by
+    linarith only [power_big big 1535799 (by decide)]
+  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 1535799*d := by
     rw [sq,power_mul,mul_comm,power_mul]
     unfold power
     exact_mod_cast sz
-  have low (k : ℕ) (h : 3000521 ≤ 1549799+k) : power t 520*(d:ℝ) ≤ power t 1549799*power t k := by
+  have low (k : ℕ) (h : 3000521 ≤ 1535799+k) : power t 520*(d:ℝ) ≤ power t 1535799*power t k := by
     rw [power_mul]
     refine (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr dim) kp.le).trans ?_
     change power t 520*power t 3000001 ≤ _
     rw [power_mul]
     exact power_mono big h
-  have debit : power t 520*(d:ℝ) ≤ power t 1549799*power t (pairIndex t d) := by
+  have debit : power t 520*(d:ℝ) ≤ power t 1535799*power t (pairIndex t d) := by
     unfold power
     exact_mod_cast pair_room big dim
   have g := small_cost dp fp wp (Nat.cast_nonneg j) (power_pos big _) kp

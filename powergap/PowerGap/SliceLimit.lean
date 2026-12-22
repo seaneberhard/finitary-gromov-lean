@@ -34,8 +34,8 @@ structure SliceLimit (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   test : 0 < ζ
   plane : 4*finrank ℝ Q+8+8*n ≤ finrank ℝ E
   slots : 2*(k+2*finrank ℝ (forbidden J K Q)*finrank ℝ E) ≤ n^2
-  gram : 8*(dR E)^6*(tower t 816210)⁻¹*b^2 ≤ ζ^4
-  moment : dR E^8*(tower t 816210)⁻¹*b^4 ≤ ζ^4
+  gram : 8*(dR E)^6*(tower t 796810)⁻¹*b^2 ≤ ζ^4
+  moment : dR E^8*(tower t 796810)⁻¹*b^4 ≤ ζ^4
   tolerance : 0 ≤ δ
   resolution : 2*δ*b^2 ≤ ζ^2
 

@@ -37,18 +37,18 @@ set_option exponentiation.threshold 120000000
 
 omit [DecidableEq (Rot E)] in
 theorem TerminalSize.choose [Nontrivial E] (p : TerminalSize u (finrank ℝ E) e h)
-    (sh : Shadows P.subtypeₗᵢ W L (4*termE u 807580))
-    (light : Disc.AtLevel u 815400 W)
-    (near : commError P.starProjection W ≤ termE u 807580)
-    (tiny : termE u 807580 < 1) (pilot : FastPilot u) :
+    (sh : Shadows P.subtypeₗᵢ W L (4*termE u 788180))
+    (light : Disc.AtLevel u 796000 W)
+    (near : commError P.starProjection W ≤ termE u 788180)
+    (tiny : termE u 788180 < 1) (pilot : FastPilot u) :
     ∃ c : Finset (Finset (Spectrum.Axis P)),
-      Spectrum.Selection (angleValues L) (invPower u 6000000) (u^(e-811900)) c ∧
-      TermPayment u (finrank ℝ E*u^1547900) (2*u^(e-811900)) c.card ∧
-      TermPayment u (finrank ℝ E*u^1547900) (univ \ c.biUnion id).card 1 := by
+      Spectrum.Selection (angleValues L) (invPower u 6000000) (u^(e-792500)) c ∧
+      TermPayment u (finrank ℝ E*u^1533900) (2*u^(e-792500)) c.card ∧
+      TermPayment u (finrank ℝ E*u^1533900) (univ \ c.biUnion id).card 1 := by
   have b := p.big
   have y := p.room P.finrank_le
-  have thin := Spectrum.independent_scattering b (κ := 807580) (L₀ := 815400)
-    (r := 811900) (M := 405700) (by decide) (by decide) p.ceil
+  have thin := Spectrum.independent_scattering b (κ := 788180) (L₀ := 796000)
+    (r := 792500) (M := 396000) (by decide) (by decide) p.ceil
     (by decide) (by decide) near tiny sh light
   have f : Rotations.Separated univ (angleValues L) (invPower u 6000000) :=
     fun _ _ j z => (z (mem_univ _)).elim

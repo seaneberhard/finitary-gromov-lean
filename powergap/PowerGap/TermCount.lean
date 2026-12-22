@@ -35,15 +35,15 @@ theorem terminal_orbit_count [Nontrivial E]
     (size : TerminalSize t (finrank ℝ E) e h)
     (pilot : FastPilot t) (base : divisorBase ≤ t)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (seed : W ∈ D)
-    (light : Disc.AtLevel t 815400 W)
+    (light : Disc.AtLevel t 796000 W)
     (s : ScalarList J K)
     (centr : ∀ Y ∈ (D^8)^(lastHorizon t), J*op Y = op Y*J)
     (pl : ScalarPlane ((D^8)^(lastHorizon t)) (termSmall ((D^8)^(lastHorizon t)) t)
-      J P r (termE t 807580))
+      J P r (termE t 788180))
     (small : r ≤ t^h)
     (sub : b ⊆ D)
     (apart : Apart b (fixedR t)) (net : Net (b.image (turn W)) (fixedS t) c) :
-    b.card ≤ 2^(finrank ℝ E*t^1547999)*c.card := by
+    b.card ≤ 2^(finrank ℝ E*t^1533999)*c.card := by
   classical
   obtain ⟨f,hf⟩ := net.assign
   refine card_le_mul_card_image_of_maps_to (f := fun V => f (turn W V))

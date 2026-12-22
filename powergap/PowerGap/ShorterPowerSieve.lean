@@ -5,9 +5,9 @@ public import PowerGap.AbelianEntropy
 public import PowerGap.PilotPrelude
 public import PowerGap.ShorterAngleSeparation
 public import PowerGap.ShorterCoreTrace
+public import PowerGap.ShorterGramMean
 public import PowerGap.ShorterJetSeparation
 public import PowerGap.ShorterPlaneCommon
-public import PowerGap.ShorterQuadMean
 public import PowerGap.ShorterSquareCount
 public import PowerGap.WeightedWords
 

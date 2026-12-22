@@ -32,7 +32,7 @@ variable {j k : I} {P : Submodule ℝ E} {M N : E ⊗[ℝ] E}
 
 set_option exponentiation.threshold 1500000
 
-theorem tier_protected {t u : ℕ} (bound : u ≤ 32110) (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
+theorem tier_protected {t u : ℕ} (bound : u ≤ 32974) (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
     (big : 6000001 ≤ t) (dim : t^((splitSize t (finrank ℝ E))+u+50) ≤ finrank ℝ E)
     (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t (u/2+20))^2) :

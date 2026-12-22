@@ -32,7 +32,7 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 
 variable {U : Rot E} {m L : ℕ}
 

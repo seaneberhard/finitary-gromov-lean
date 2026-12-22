@@ -2,10 +2,9 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.PaceCoreTrace
+public import PowerGap.PaceGramMean
 public import PowerGap.PaceJetSeparation
-public import PowerGap.PaceMatFrame
 public import PowerGap.PacePowerSieve
-public import PowerGap.PaceQuadMean
 public import PowerGap.PaceScoreOdds
 public import PowerGap.PaceScoreRows
 public import PowerGap.PilotPrelude
@@ -94,7 +93,7 @@ def rowLoss (d : ℕ) : ℕ := 2^(4*d)
 
 theorem rowLoss_pos (d : ℕ) : 0 < rowLoss d := by unfold rowLoss; positivity
 
-theorem row_afford (big : 6000001 ≤ t) (large : t^2117996 ≤ d)
+theorem row_afford (big : 6000001 ≤ t) (large : t^2081996 ≤ d)
     (cost : r ≤ 2^(2*d)) :
     2*(rowLoss d:ℝ)⁻¹*r ≤ invPower t 371000 := by
   have p : 0 < t := by omega
@@ -113,7 +112,7 @@ theorem row_afford (big : 6000001 ≤ t) (large : t^2117996 ≤ d)
   unfold power
   exact_mod_cast c
 
-theorem row_small (big : 6000001 ≤ t) (large : t^2117996 ≤ d) :
+theorem row_small (big : 6000001 ≤ t) (large : t^2081996 ≤ d) :
     (rowLoss d:ℝ)⁻¹ ≤ invPower t 371000 := by
   have h := row_afford big large (one_le_pow₀ (by decide : (1:ℕ) ≤ 2) : 1 ≤ 2^(2*d))
   rw [Nat.cast_one,mul_one] at h
@@ -218,7 +217,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem phase_cell {I : Type} {s : Finset I} {d : ℕ} (big : 6000001 ≤ t)
-    (rank : t^2117996 ≤ d) (ne : s.Nonempty) (f : I → ℂ) (bd : ∀ i ∈ s, ‖f i‖ ≤ 1) :
+    (rank : t^2081996 ≤ d) (ne : s.Nonempty) (f : I → ℂ) (bd : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ∃ u ⊆ s, u.Nonempty ∧ s.card ≤ rowLoss d*u.card ∧
       ∀ i ∈ u, ∀ j ∈ u, ‖f i-f j‖ ≤ ((2:ℝ)^(t^4))⁻¹ := by
   obtain ⟨u,sub,n,c,q⟩ := complex_cell ne f bd (t^4)
@@ -228,7 +227,7 @@ theorem phase_cell {I : Type} {s : Finset I} {d : ℕ} (big : 6000001 ≤ t)
     (by decide : 0 < 2) (show (t^4+3)*2 ≤ 4*d by omega))),q⟩
 
 theorem scalar_part [Nontrivial E] (big : 6000001 ≤ t)
-    (rank : t^2117996 ≤ finrank ℝ E) (p : ScalarList J K) (ne : a.Nonempty)
+    (rank : t^2081996 ≤ finrank ℝ E) (p : ScalarList J K) (ne : a.Nonempty)
     (high : ∀ Y ∈ a, 1-bias J (X⁻¹*Y) ≤ invPower t 204) :
     ∃ u ⊆ a, u.Nonempty ∧ a.card ≤ rowLoss (finrank ℝ E)*u.card ∧
       ∀ Y ∈ u, ∀ Z ∈ u, separation Y Z ≤ invPower t 100/2 := by
@@ -319,7 +318,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
-theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 311577) (big : 6000001 ≤ t) (rank : t^2117996 ≤ finrank ℝ E)
+theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 311577) (big : 6000001 ≤ t) (rank : t^2081996 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L) (bad : ¬ HigherStart t ℓ J L) :
@@ -381,7 +380,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
 set_option maxHeartbeats 650000 in
-theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 311577) (big : 6000001 ≤ t) (rank : t^2117996 ≤ finrank ℝ E)
+theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 311577) (big : 6000001 ≤ t) (rank : t^2081996 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L)
@@ -449,7 +448,7 @@ set_option exponentiation.threshold 25000000
 
 theorem PlaneBounds.concentration
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ d τ)
-    (fit : ℓ+8 < 311577) (big : 6000001 ≤ t) (rank : t^2117996 ≤ finrank ℝ E)
+    (fit : ℓ+8 < 311577) (big : 6000001 ≤ t) (rank : t^2081996 ≤ finrank ℝ E)
     (one : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
     (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t ℓ J L)
     (sub : A₀ ⊆ D) (ne : A₀.Nonempty) (hi : invPower t (ℓ+3) ≤ meanScore A₀)

@@ -4,9 +4,9 @@ module
 public import PowerGap.AbelianEntropy
 public import PowerGap.PaceAngleSeparation
 public import PowerGap.PaceCoreTrace
+public import PowerGap.PaceGramMean
 public import PowerGap.PaceJetSeparation
 public import PowerGap.PacePlaneCommon
-public import PowerGap.PaceQuadMean
 public import PowerGap.PaceSquareCount
 public import PowerGap.PilotPrelude
 public import PowerGap.WeightedWords

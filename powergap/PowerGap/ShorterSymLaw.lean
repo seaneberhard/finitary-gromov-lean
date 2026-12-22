@@ -98,31 +98,31 @@ theorem track_positive (big : 6000001 ≤ t) (i h : ℕ) : 0 < blockTrack t i h 
   (block_δ big i).trans_le (block_base big i h)
 
 theorem track_box (big : 6000001 ≤ t) (i h : ℕ) :
-    2+blockTrack t i h ≤ tower t 2150963*blockTrack t i h := by
+    2+blockTrack t i h ≤ tower t 2104963*blockTrack t i h := by
   have p := track_positive big i h
   have v := stage_total big
-  have e := tensor_power (a := 607050) (c := 2150963) big v (by decide)
-  have k : 3 ≤ tower t 2150963*blockTrack t i h := by
+  have e := tensor_power (a := 565050) (c := 2104963) big v (by decide)
+  have k : 3 ≤ tower t 2104963*blockTrack t i h := by
     refine le_trans ?_ (mul_le_mul e (block_base big i h) (block_δ big i).le (tower_pos _ _).le)
-    change 3 ≤ (tower t 607050)^(reservedStages t+2) * gap _ (tower t 607050) i
+    change 3 ≤ (tower t 565050)^(reservedStages t+2) * gap _ (tower t 565050) i
     unfold gap
     rw [mul_div_cancel₀ _ (pow_ne_zero _ (tower_pos _ _).ne')]
     exact le_mul_of_one_le_right (by norm_num) (one_le_pow₀ (tower_one _ _))
-  have w := mul_le_mul_of_nonneg_right (tower_big big 2150963 (by decide)) p.le
+  have w := mul_le_mul_of_nonneg_right (tower_big big 2104963 (by decide)) p.le
   linarith only [k,w]
 
 theorem design_fee (big : 6000001 ≤ t) (dim : n ≤ t^3000001) :
-    2*(↑(t^2150963*n^2+0+1:ℕ):ℝ) * tower t 606925 ≤ tower t 606940 := by
-  let B := tower t 606925
+    2*(↑(t^2104963*n^2+0+1:ℕ):ℝ) * tower t 564925 ≤ tower t 564940 := by
+  let B := tower t 564925
   have p : 1 ≤ B := tower_one _ _
   have g : 4 ≤ B := le_trans (by norm_num) (tower_big big _ (by decide))
-  have l : (↑(t^2150963:ℕ):ℝ) ≤ B :=
-    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 2150963 ≤ 3000001)) _ (by decide)
+  have l : (↑(t^2104963:ℕ):ℝ) ≤ B :=
+    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 2104963 ≤ 3000001)) _ (by decide)
   have n' : (n:ℝ) ≤ B := strong_dim big dim _ (by decide)
   rw [add_zero,Nat.cast_add,Nat.cast_one,Nat.cast_mul,Nat.cast_pow n]
   have k := (mul_le_mul l (pow_le_pow_left₀ (by positivity) n' 2)
     (by positivity) (zero_le_one.trans p)).trans_eq (pow_succ' _ 2).symm
-  change (↑(t^2150963:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
+  change (↑(t^2104963:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
   calc
     _ ≤ B^4*B := by
       apply mul_le_mul_of_nonneg_right _ (tower_pos _ _).le
@@ -132,11 +132,11 @@ theorem design_fee (big : 6000001 ≤ t) (dim : n ≤ t^3000001) :
     _ = B^5 := (pow_succ _ _).symm
     _ ≤ _ := tower_raise big (by decide) (by omega)
 
-theorem design_precision (big : 6000001 ≤ t) (dim : n ≤ t^3000001) (ord : q ≤ t^606730)
+theorem design_precision (big : 6000001 ≤ t) (dim : n ≤ t^3000001) (ord : q ≤ t^564730)
     (i h : ℕ) :
-    (n:ℝ)^q * (q*blockTrack t i h) ≤ blockTrack t i h * tower t 606940 := by
+    (n:ℝ)^q * (q*blockTrack t i h) ≤ blockTrack t i h * tower t 564940 := by
   have e := array_size big dim ord
-  have v : (q:ℝ) ≤ tower t 606740 :=
+  have v : (q:ℝ) ≤ tower t 564740 :=
     (Nat.cast_le.mpr ord).trans (polynomial_le_tower big (by decide) _ (by decide))
   rw [mul_comm _ (blockTrack t i h),mul_left_comm]
   apply mul_le_mul_of_nonneg_left _ (track_positive big _ _).le
@@ -144,20 +144,20 @@ theorem design_precision (big : 6000001 ≤ t) (dim : n ≤ t^3000001) (ord : q 
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
 theorem design_small (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2) :
-    blockTrack t i h*tower t 606940 ≤ 1 := by
-  refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 606940 ≤ 606960))
+    blockTrack t i h*tower t 564940 ≤ 1 := by
+  refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 564940 ≤ 564960))
     (track_positive big i h).le).trans ((test_small big hi st).trans ?_)
   exact inv_le_one_of_one_le₀ (tower_one _ _)
 
 theorem design_move (big : 6000001 ≤ t) (i h : ℕ) (sm : ε ≤ 1)
-    (e : ε = blockTrack t i h*tower t 606940) {δ : ℝ} (d : δ ≤ ε) :
-    2*ε+(1+ε)*δ+2*ε ≤ blockTrack t i h*tower t 606950 := by
+    (e : ε = blockTrack t i h*tower t 564940) {δ : ℝ} (d : δ ≤ ε) :
+    2*ε+(1+ε)*δ+2*ε ≤ blockTrack t i h*tower t 564950 := by
   have p := track_positive big i h
   have ep : 0 ≤ ε := (mul_nonneg p.le (tower_pos _ _).le).trans e.ge
-  have v : 6*ε ≤ blockTrack t i h*tower t 606950 := by
+  have v : 6*ε ≤ blockTrack t i h*tower t 564950 := by
     rw [e,mul_left_comm]
     refine mul_le_mul_of_nonneg_left ?_ p.le
-    have b : 6 ≤ tower t 606940 := le_trans (by norm_num) (tower_big big _ (by decide))
+    have b : 6 ≤ tower t 564940 := le_trans (by norm_num) (tower_big big _ (by decide))
     exact (mul_le_mul_of_nonneg_right b (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
   linarith only [v,mul_le_mul_of_nonneg_left d (show 0 ≤ 1+ε by linarith),
@@ -173,21 +173,21 @@ theorem integral_step (p : 0 < ε) (sm : ε ≤ 1) :
   exact ⟨k,by linarith⟩
 
 theorem design_length (big : 6000001 ≤ t) (dim : n ≤ t^3000001) (i h : ℕ)
-    (step : (q:ℝ)*(blockTrack t i h*tower t 606940) ≤ 2) :
-    let L := t^2150963*n^2+0+1
-    (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 606925)⁻¹ ∧ q*L ≤ 2^(t^2150963) := by
+    (step : (q:ℝ)*(blockTrack t i h*tower t 564940) ≤ 2) :
+    let L := t^2104963*n^2+0+1
+    (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 564925)⁻¹ ∧ q*L ≤ 2^(t^2104963) := by
   intro L
   have p := track_positive big i h
-  have width : (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 606925)⁻¹ := by
+  have width : (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 564925)⁻¹ := by
     rw [← one_div,le_div_iff₀ (tower_pos _ _)]
-    apply le_of_mul_le_mul_right _ (tower_pos t 606940)
+    apply le_of_mul_le_mul_right _ (tower_pos t 564940)
     calc
-      _ = (q*(blockTrack t i h*tower t 606940))*(L*tower t 606925) := by rw [Nat.cast_mul]; ring
-      _ ≤ 2*(L*tower t 606925) :=
+      _ = (q*(blockTrack t i h*tower t 564940))*(L*tower t 564925) := by rw [Nat.cast_mul]; ring
+      _ ≤ 2*(L*tower t 564925) :=
         mul_le_mul_of_nonneg_right step (mul_nonneg (by positivity) (tower_pos _ _).le)
       _ ≤ _ := by rw [← mul_assoc,one_mul]; exact design_fee big dim
   refine ⟨width,?_⟩
-  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 2150963 := by
+  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 2104963 := by
     apply le_of_mul_le_mul_right _ p
     exact width.trans ((inv_le_one_of_one_le₀ (tower_one _ _)).trans
       ((by linarith : 1 ≤ 2+blockTrack t i h).trans (track_box big i h)))
@@ -214,11 +214,11 @@ set_option exponentiation.threshold 25000000
 variable {t q n m r : ℕ} {ε : ℝ}
 
 def pathLoss (t q r : ℕ) : ℝ :=
-  (tower t 5)^q*((tower t 606840)⁻¹+(5/6)^r)
+  (tower t 5)^q*((tower t 564840)⁻¹+(5/6)^r)
 
 def slotCost (m : ℕ) : ℝ := 16+36*(m:ℝ)
 
-theorem path_min (t q r : ℕ) : (tower t 606840)⁻¹ ≤ pathLoss t q r :=
+theorem path_min (t q r : ℕ) : (tower t 564840)⁻¹ ≤ pathLoss t q r :=
   (le_add_of_nonneg_right (pow_nonneg (by norm_num : (0:ℝ) ≤ 5/6) r)).trans
     (le_mul_of_one_le_left (add_nonneg (inv_nonneg.mpr (tower_pos _ _).le)
       (pow_nonneg (by norm_num) r)) (one_le_pow₀ (tower_one _ _)))
@@ -230,10 +230,10 @@ theorem path_recur (t q r : ℕ) :
     (5/6:ℝ)*pathLoss t q r ≤ pathLoss t q (r+1) := by
   rw [pathLoss,pathLoss,mul_left_comm,pow_succ' (5/6:ℝ)]
   apply mul_le_mul_of_nonneg_left _ (pow_nonneg (tower_pos _ _).le _)
-  linarith only [inv_pos.mpr (tower_pos t 606840)]
+  linarith only [inv_pos.mpr (tower_pos t 564840)]
 
 theorem path_pay (t q r m : ℕ) :
-    2*(tower t 606840)⁻¹+(m:ℝ)*(6*pathLoss t q (r+1))+
+    2*(tower t 564840)⁻¹+(m:ℝ)*(6*pathLoss t q (r+1))+
       2/3*(slotCost m*pathLoss t q r) ≤ slotCost m*pathLoss t q (r+1) := by
   have u : 0 ≤ slotCost m := by unfold slotCost; positivity
   have a := mul_le_mul_of_nonneg_left (path_recur t q r) u
@@ -249,8 +249,8 @@ theorem path_start (t q m : ℕ) : 2 ≤ slotCost m*pathLoss t q 0 := by
   have k : 2 ≤ slotCost m := by unfold slotCost; linarith only [Nat.cast_nonneg (α := ℝ) m]
   exact k.trans (le_mul_of_one_le_right ((by norm_num : (0:ℝ) ≤ 2).trans k) a)
 
-theorem path_spend (big : 6000001 ≤ t) (dim : n ≤ t^606730)
-    (parts : (m:ℝ) ≤ power t 606740) (q r : ℕ) :
+theorem path_spend (big : 6000001 ≤ t) (dim : n ≤ t^564730)
+    (parts : (m:ℝ) ≤ power t 564740) (q r : ℕ) :
     n*(slotCost m*pathLoss t q r) ≤ pathLoss t (q+1) r := by
   have b : 1 ≤ tower t 4 := tower_one _ _
   have w : 52 ≤ tower t 4 := (by norm_num : (52:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
@@ -300,7 +300,7 @@ def PathMove (b : OrthonormalBasis D ℝ E) (s : Finset A) (U : A → Rot E)
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (c : OrthonormalBasis (I → D) ℝ F), Fintype.card I ≤ q →
     ∀ (r : ℕ) (X : F), ‖X‖ ≤ 1 → ∀ ε : ℝ, 0 ≤ ε →
-    (tower t 5)^r*ε ≤ blockTrack t i h*tower t 606959 →
+    (tower t 5)^r*ε ≤ blockTrack t i h*tower t 564959 →
     (∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ ε) →
     ‖X - liftRot b c V X‖ ≤ pathLoss t q r
 
@@ -310,7 +310,7 @@ theorem PathMove.six (prev : PathMove b s U V t i h q)
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ q)
     (r : ℕ) (X : F) (n : ‖X‖ ≤ 6) {ε : ℝ} (ep : 0 ≤ ε)
-    (pay : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 606959)
+    (pay : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 564959)
     (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ 2*ε) :
     ‖X - liftRot b c V X‖ ≤ 6*pathLoss t q r := by
   have y : ‖(1/6:ℝ) • X‖ ≤ 1 := by rw [norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/6)]; linarith
@@ -360,17 +360,17 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 
 theorem pair_branch (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 606960) (tower t 606840)⁻¹ Q)
+      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 606959) :
+    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 564959) :
     ∃ (X : Pieces I D J K) (W : E ⊗[ℝ] F),
-      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X-W)‖ ≤ (tower t 606840)⁻¹ ∧
+      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X-W)‖ ≤ (tower t 564840)⁻¹ ∧
       ‖W‖ ≤ 2/3 ∧ InPlace b c s U W (tower t 5*ε/4) ∧
       ∀ q, ‖X q‖ ≤ 6 ∧ ∀ V ∈ relatives s U,
         ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*ε := by
   have small := (unit_wide big ord J K).trans (twice_room big a.rank)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^2150996).trans_le a.rank
+  have pos := (by positivity : 0 < t^2104996).trans_le a.rank
   have sp := assembly_twice b c a.units pos small big a.rank (unit_wide big ord J K)
   obtain ⟨H,W,⟨X,rfl⟩,bound,move,smallW,fixedW,error⟩ := one_removal b c a prep ord
     (inserts_stable b c a.left a.right) (fun _ => inserts_orth b c) sp captures norm fix p cost
@@ -432,11 +432,11 @@ variable {V : Rot E} {q : ℕ}
 
 theorem branch_estimate (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 606960) (tower t 606840)⁻¹ Q)
+      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
     (v : Admissible Q J K V) (ord : Fintype.card I ≤ q) (size : q ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) (n : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε)
     (p : 0 ≤ ε) (r : ℕ)
-    (cost : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 606959) :
+    (cost : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 564959) :
     ‖firstOp Qᗮ.starProjection (T-rotateFirst b c V T)‖ ≤
       slotCost (Fintype.card (I × UnitIndex J K))*pathLoss t q r := by
   induction r generalizing T ε with
@@ -493,13 +493,13 @@ variable {A D E : Type} [Fintype D] [DecidableEq D]
 
 theorem path_step [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 606960) (tower t 606840)⁻¹ Q)
+      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q+1 ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) : PathMove b s U V t i h (q+1) := by
   intro I F _ _ _ _ _ c ord r X n ε ep cost fix
   have size := ord.trans qmax
   apply (telescope_slots b c Q v.fix X).trans
-  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 606740 :=
+  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 564740 :=
     (le_mul_of_one_le_left (by positivity) (by norm_num)).trans (unit_count big (size.trans (moment_order_le big _)) J K)
   apply le_trans _ (path_spend big (size.trans (moment_order_le big _)) k q r)
   rw [← nsmul_eq_mul,← card_univ,← sum_const]
@@ -520,7 +520,7 @@ theorem path_step [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
 
 theorem path_move [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 606960) (tower t 606840)⁻¹ Q)
+      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q ≤ momentOrder t (finrank ℝ E)) :
     PathMove b s U V t i h q := by
   induction q with
@@ -555,26 +555,26 @@ variable {A D E : Type} [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem path_ready (big : 6000001 ≤ t) {ε : ℝ}
-    (p : 0 ≤ ε) (use : ε ≤ blockTrack t i h*tower t 606950) :
-    (tower t 5)^(4*t^606840)*ε ≤ blockTrack t i h*tower t 606959 := by
-  have d : 4*t^606840 ≤ t^606841 := by
-    rw [pow_succ' t 606840]
+    (p : 0 ≤ ε) (use : ε ≤ blockTrack t i h*tower t 564950) :
+    (tower t 5)^(4*t^564840)*ε ≤ blockTrack t i h*tower t 564959 := by
+  have d : 4*t^564840 ≤ t^564841 := by
+    rw [pow_succ' t 564840]
     exact Nat.mul_le_mul_right _ (by omega)
-  have k := tensor_power (a := 5) (c := 606950) big d (by decide)
+  have k := tensor_power (a := 5) (c := 564950) big d (by decide)
   have l := (block_δ big i).le.trans (block_base big i h)
   refine (mul_le_mul k use p (tower_pos _ _).le).trans ?_
   rw [mul_left_comm,← sq]
   exact mul_le_mul_of_nonneg_left (tower_raise big (by decide) (by omega)) l
 
-theorem path_exact (big : 6000001 ≤ t) (dim : q ≤ t^606730) :
-    pathLoss t q (4*t^606840) ≤ (tower t 606810)⁻¹ := by
-  have a : (5/6:ℝ)^(4*t^606840) ≤ (tower t 606840)⁻¹ := by
+theorem path_exact (big : 6000001 ≤ t) (dim : q ≤ t^564730) :
+    pathLoss t q (4*t^564840) ≤ (tower t 564810)⁻¹ := by
+  have a : (5/6:ℝ)^(4*t^564840) ≤ (tower t 564840)⁻¹ := by
     rw [tower,pow_mul,← inv_pow]
     exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
-  have f := tensor_power (a := 5) (c := 606810) big dim (by decide)
-  have w : 2 ≤ tower t 606810 := le_trans (by norm_num) (tower_big big _ (by decide))
+  have f := tensor_power (a := 5) (c := 564810) big dim (by decide)
+  have w : 2 ≤ tower t 564810 := le_trans (by norm_num) (tower_big big _ (by decide))
   rw [pathLoss]
-  refine (mul_le_mul f (add_le_add le_rfl a) (by have := tower_pos t 606840; positivity)
+  refine (mul_le_mul f (add_le_add le_rfl a) (by have := tower_pos t 564840; positivity)
     (tower_pos _ _).le).trans ?_
   rw [← two_mul,← mul_assoc,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
@@ -583,15 +583,15 @@ theorem path_exact (big : 6000001 ≤ t) (dim : q ≤ t^606730) :
 
 theorem path_invariance [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 606960) (tower t 606840)⁻¹ Q)
+      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
     {I F : Type} [Fintype I] [DecidableEq I]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (X : F) (n : ‖X‖ ≤ 1)
-    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ blockTrack t i h*tower t 606950)
+    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ blockTrack t i h*tower t 564950)
     (v : Admissible Q J K V) :
-    ‖X - liftRot b c V X‖ ≤ (tower t 606810)⁻¹ := by
-  have ep := mul_nonneg ((block_δ big i).le.trans (block_base big i h)) (tower_pos t 606950).le
+    ‖X - liftRot b c V X‖ ≤ (tower t 564810)⁻¹ := by
+  have ep := mul_nonneg ((block_δ big i).le.trans (block_base big i h)) (tower_pos t 564950).le
   exact (path_move b a prep captures v ord c le_rfl _ X n _ ep
     (path_ready big ep le_rfl) fix).trans (path_exact big (ord.trans (moment_order_le big _)))
 
@@ -625,7 +625,7 @@ def testProd {I : Type} [Fintype I] (z w : I → E) (U : Rot E) :=
 def MomentLaw (law : Law E) (t : ℕ) (Q : Submodule ℝ E) (J K : E →L[ℝ] E) :=
   ∀ V, Admissible Q J K V → ∀ {I : Type} [Fintype I], Fintype.card I ≤ momentOrder t (finrank ℝ E) →
     ∀ z w : I → E, (∀ j, ‖z j‖ ≤ 1) → (∀ j, ‖w j‖ ≤ 1) →
-      |law.mean (testProd z w) - law.mean (fun U => testProd z w (V*U))| ≤ (tower t 606810)⁻¹
+      |law.mean (testProd z w) - law.mean (fun U => testProd z w (V*U))| ≤ (tower t 564810)⁻¹
 
 section
 variable {I D F : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
@@ -658,9 +658,9 @@ variable [Finite A] [FiniteDimensional ℝ E] [DecidableEq (Rot E)] {s : Finset 
 
 theorem design_from_comparison (a : Ready big i h s U J K)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 606960) (tower t 606840)⁻¹ Q)
+      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
     (test : law.Compares (relatives s U) (blockTrack t i h)
-      (blockTrack t i h*tower t 606940) (blockTrack t i h*tower t 606940)) :
+      (blockTrack t i h*tower t 564940) (blockTrack t i h*tower t 564940)) :
     MomentLaw law t Q J K := by
   classical
   intro V v I _ ord z w n m
@@ -681,15 +681,15 @@ theorem design_from_comparison (a : Ready big i h s U J K)
 
 theorem short_design (a : Ready big i h s U J K) :
     ∃ (Q : Submodule ℝ E) (law : Law E) (q : ℕ), finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      law.Short (relatives s U) q ∧ q ≤ 2^(t^2150963) ∧
-      q*blockTrack t i h ≤ (tower t 606925)⁻¹ ∧ MomentLaw law t Q J K ∧
-      Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 606975) := by
+      law.Short (relatives s U) q ∧ q ≤ 2^(t^2104963) ∧
+      q*blockTrack t i h ≤ (tower t 564925)⁻¹ ∧ MomentLaw law t Q J K ∧
+      Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 564975) := by
   obtain ⟨Q,rk,cap,fixed⟩ := stable_cover a
   have p := track_positive big i h
-  have ep := mul_pos p (tower_pos t 606940)
+  have ep := mul_pos p (tower_pos t 564940)
   obtain ⟨j,low,high⟩ := integral_step ep (design_small big a.index a.stage)
   have fee := design_length big a.dim i h high
-  obtain ⟨ν,short,test⟩ := short_law (a := 0) (l := t^2150963)
+  obtain ⟨ν,short,test⟩ := short_law (a := 0) (l := t^2104963)
     (relatives s U) ep p (track_box big i h) low le_rfl
   rw [pow_zero,inv_one,mul_one] at test
   exact ⟨Q,ν,_,rk,short,fee.2,fee.1,design_from_comparison a cap test,fixed⟩

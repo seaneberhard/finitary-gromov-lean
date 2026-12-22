@@ -30,7 +30,7 @@ theorem root_multiples {p : ℕ} (h : 0 < p) (L : ℕ) :
   rw [inv_mul_eq_div,le_div_iff₀ (by positivity),mul_assoc,← sq,Real.sq_sqrt g.le]
   exact_mod_cast Nat.div_mul_le_self L p
 
-theorem root_gcd (big : 6000001 ≤ t) (qp : 0 < q) (bound : q ≤ t^1623724) (L : ℕ) :
+theorem root_gcd (big : 6000001 ≤ t) (qp : 0 < q) (bound : q ≤ t^1584924) (L : ℕ) :
     ∑ j ∈ range L, √(q.gcd (j+1):ℝ) ≤ (t:ℝ)^992*L := by
   calc
     _ ≤ ∑ j ∈ range L, ∑ r ∈ q.divisors, if r ∣ j+1 then √(r:ℝ) else 0 := by

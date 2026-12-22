@@ -24,18 +24,18 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {i h q j k n e v z : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {I : Type} [Finite I] {S : Finset I} {R : I → Rot E}
 
-def windowPrice (χ v : ℕ) := χ+1549599-2*v
+def windowPrice (χ v : ℕ) := χ+1535599-2*v
 
 theorem Design.preliminary {χ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (none : NoStart t e ((relatives S R)^openingSpan t q) J)
     (w : W ∈ (relatives S R)^orbitLength t q n)
-    (lo : openIndex e+2 ≤ v) (sharp : 2*v+1549999 ≤ e+34) (start : OpeningWord t v J W)
-    (fit : n+t^812901 ≤ t^812902)
-    (floor : openIndex e ≤ χ) (enough : min (v-2) 650000 ≤ χ) (capχ : χ ≤ v)
-    (fee : ∀ a : Finset (Rot E), Mesh J ((relatives S R)^orbitLength t q (n+t^812901)) a →
-      a.card ≤ 2^(finrank ℝ E*t^(windowPrice χ v-1)*t^812901)) :
-    ∃ j < n+t^812901, ∃ b c : Finset (Rot E),
+    (lo : openIndex e+2 ≤ v) (sharp : 2*v+1535999 ≤ e+34) (start : OpeningWord t v J W)
+    (fit : n+t^793501 ≤ t^793502)
+    (floor : openIndex e ≤ χ) (enough : min (v-2) 708000 ≤ χ) (capχ : χ ≤ v)
+    (fee : ∀ a : Finset (Rot E), Mesh J ((relatives S R)^orbitLength t q (n+t^793501)) a →
+      a.card ≤ 2^(finrank ℝ E*t^(windowPrice χ v-1)*t^793501)) :
+    ∃ j < n+t^793501, ∃ b c : Finset (Rot E),
       ArcOrbit (relatives S R) t q j (forbidden J K Q) b c ∧
       (∀ U ∈ b, ∀ V ∈ b, U ≠ V → bias J (U⁻¹*V) < 1/50) ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(windowPrice χ v)))*b.card ∧
@@ -43,8 +43,8 @@ theorem Design.preliminary {χ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
   let := Ready.nontrivial p
   have high := Ready.gap_initial scale p none
   have top := start.hi
-  have room := fit.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 812902 ≤ 816050))
-  have span : gapSpan t q (n+t^812901) ≤ openingSpan t q :=
+  have room := fit.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 793502 ≤ 796650))
+  have span : gapSpan t q (n+t^793501) ≤ openingSpan t q :=
     Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (length_mono _ _ fit))
   obtain ⟨j,zj,step,a,c,g,f,hi⟩ := d.telescope_mesh p scale
     (by unfold windowPrice; omega) n fee
@@ -54,7 +54,7 @@ theorem Design.preliminary {χ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
   have z : W ∈ (relatives S R)^orbitLength t q j :=
     pow_subset_pow_right (Ready.has_one p) (length_mono t q zj) w
   have y : a.card ≤ 2^(finrank ℝ E*t^(windowPrice χ v))*b.card := by
-    obtain ⟨fund,par⟩ := early_payment (pilot_scale p.scale) (range_two_law p.scale) (range_three_law p.scale) big scale p.dim lo top sharp floor enough capχ
+    obtain ⟨fund,par⟩ := early_payment (pilot_scale p.scale) (range_two_law p.scale) (range_three_law p.scale) (range_four_law p.scale) big scale p.dim lo top sharp floor enough capχ
     have edge := opening_edge e
     exact Ready.high_gap p fund par (window_edge scale (by omega) edge)
       l.le none z (balanced_allowance (by omega : 3 ≤ t) start.squares) g n

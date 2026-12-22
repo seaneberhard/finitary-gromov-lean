@@ -31,10 +31,10 @@ variable [FiniteDimensional ℝ E] {I : Type} [Finite I] {s : Finset I} {R : I �
 theorem spread_jump {x y : ℕ} (p : Ready big i h s R J K) (d : Design law Q q t i h s R J K)
     (one : 1 ∈ H) (sym : H⁻¹ = H) (inside : ∀ j ∈ law.atoms, j.2 ∈ H)
     (inc : S ⊆ H) (diff : relatives S id ⊆ H)
-    (sep : Apart S (invPower t x)) (many : 2^(finrank ℝ E*t^1549989) < S.card)
+    (sep : Apart S (invPower t x)) (many : 2^(finrank ℝ E*t^1535989) < S.card)
     (small : 800 ≤ x) (large : x ≤ 570000) (eq : y = max 800 (x-(x-12)/3)) :
     ∃ A ⊆ H^(coarseBlock t (2^(t^4))), Apart A (invPower t y) ∧
-      2^(finrank ℝ E*t^1549974) < A.card := by
+      2^(finrank ℝ E*t^1535974) < A.card := by
   let := Ready.nontrivial p
   have inv (j) (hj : j ∈ law.atoms) : j.2⁻¹ ∈ H := by
     have e : j.2⁻¹ ∈ H⁻¹ := mem_inv.mpr ⟨_,inside j hj,rfl⟩
@@ -63,16 +63,16 @@ theorem spread_jump {x y : ℕ} (p : Ready big i h s R J K) (d : Design law Q q 
     (scale_span big (by omega) (by omega)) one sym ((by omega : 1 ≤ 2*l+1).trans (block_short big l))
     m short (fun _ lo hi => spread_rise (d := x-y) big (by omega) (by omega) rfl (by omega)
       lo hi rise (by omega)) Subset.rfl far
-    ((pack_cost big finrank_pos (by decide : 1549974+5 ≤ 1549988)).trans_lt bound)
+    ((pack_cost big finrank_pos (by decide : 1535974+5 ≤ 1535988)).trans_lt bound)
 
 theorem spread_finish {x y : ℕ} (p : Ready big i h s R J K) (d : Design law Q q t i h s R J K)
     (one : 1 ∈ H) (sym : H⁻¹ = H) (inside : ∀ j ∈ law.atoms, j.2 ∈ H)
     (inc : S ⊆ H) (diff : relatives S id ⊆ H)
-    (sep : Apart S (invPower t x)) (many : 2^(finrank ℝ E*t^1549989) < S.card)
+    (sep : Apart S (invPower t x)) (many : 2^(finrank ℝ E*t^1535989) < S.card)
     (small : 800 ≤ x) (large : x ≤ 570000) (eq : y = max 800 (x-(x-12)/3))
     (mix : Mixes law (invPower t (y+y/37+10))) :
     ∃ f ⊆ H^(stairLength t (2^(t^4)) 33), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^1549809) < f.card := by
+      2^(finrank ℝ E*t^1535809) < f.card := by
   let := Ready.nontrivial p
   obtain ⟨a,sa,fa,ca⟩ := spread_jump p d one sym inside inc diff sep many small large eq
   let m := coarseBlock t (2^(t^4))
@@ -86,7 +86,7 @@ theorem spread_finish {x y : ℕ} (p : Ready big i h s R J K) (d : Design law Q 
     have g : z.2 ∈ H^1 := by simpa using inside z hz
     simpa using mul_mem_mul (show z.2 ∈ A from pow_subset_pow_right one (by omega : 1 ≤ m+m) g) ha
   have sep₂ : Separated id a (invPower t y) := fa
-  obtain ⟨f,sf,af,cf⟩ := stair_amplify (d := y/37) (j := 32) (k := 1549809) big
+  obtain ⟨f,sf,af,cf⟩ := stair_amplify (d := y/37) (j := 32) (k := 1535809) big
     (by omega) (by omega) (by omega) (by omega) le_rfl (by omega) (by omega)
     finrank_pos ha ia (relatives_block sym sa) v mix Subset.rfl sep₂ ca
   refine ⟨f,sf.trans ?_,af,cf⟩

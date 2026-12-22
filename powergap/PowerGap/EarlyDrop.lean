@@ -35,23 +35,23 @@ theorem early_drop (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^65)
     (spread : StableSpread L (power t 920) (t^(splitSize t (finrank ℝ E))))
     (wide : StableSpread L l (t^(splitSize t (finrank ℝ E)))) (lp : 1 ≤ l)
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 816360) (tower t 816240)⁻¹ Q)
+      (blockTrack t i h*tower t 796960) (tower t 796840)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 816360) :
+    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 796960) :
     ∃ W, l * ‖L.starProjection W‖ ≤ 1/20 ∧ ‖W‖ ≤ 2/3 ∧
       InPlace b c s U W (tower t 5*ε/4) ∧
-      ‖firstOp Qᗮ.starProjection (T-L.starProjection T-W)‖ ≤ (tower t 816240)⁻¹ := by
+      ‖firstOp Qᗮ.starProjection (T-L.starProjection T-W)‖ ≤ (tower t 796840)⁻¹ := by
   let Z := Lᗮ.starProjection T
   have zn : ‖Z‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans norm
   have zf : InPlace b c s U Z ε := (stable.orth b c).project b c fix
   have sm := mul_le_mul_of_nonneg_right (removal_factor big a.dim) p
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 816360 := by
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 796960 := by
     have w := tower_pos t 5
     nlinarith only [sm,cost,p,mul_nonneg w.le p]
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^1549996).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^1535996).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z
@@ -63,7 +63,7 @@ theorem early_drop (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^65)
     wn,w,?_⟩
   have eq : T-L.starProjection T = Z := by unfold Z; rw [L.starProjection_orthogonal]; rfl
   rw [eq,show W = Z-firstOp P.starProjection Z from first_orth _ _,sub_sub_cancel]
-  have dp := inv_nonneg.mpr (tower_pos t 816240).le
+  have dp := inv_nonneg.mpr (tower_pos t 796840).le
   exact (first_capture captures rank.le (fun v hv => (pf v hv).trans ok) dp Z).trans
     (mul_le_of_le_one_right dp zn)
 

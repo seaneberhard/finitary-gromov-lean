@@ -3,14 +3,77 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.ClosingCoreTrace
 public import PowerGap.ClosingCountingBlock
-public import PowerGap.ClosingGcdCost
 public import PowerGap.ClosingKernelFlip
-public import PowerGap.ClosingOrbitRestart
+public import PowerGap.ClosingOpeningWindow
 public import PowerGap.ClosingPlaneCommon
 public import PowerGap.ClosingRayScore
+public import PowerGap.ClosingSparseProjection
 public import PowerGap.ClosingSquareCount
 public import PowerGap.ClosingSummandActions
+public import PowerGap.ClosingWindowPayments
 public import PowerGap.PilotPrelude
+
+/-! A large score against a fixed net supplies a new starting word. The diameter alternative is impossible because each short translate would have a distinct image in the net. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Closing
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
+  {δ ε l u v : ℝ}
+
+set_option exponentiation.threshold 25000000
+
+variable [DecidableEq (Rot E)]
+  {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
+
+variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
+  {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
+
+theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 311577) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+    (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b) (ne : a.Nonempty)
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^2135809)
+    (hi : invPower t (ℓ+3) ≤ meanScore a) :
+    HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
+  let := Ready.nontrivial p
+  by_contra bad
+  have mem (U : Rot E) (u : U ∈ a) (V : Rot E) (v : V ∈ a) :
+      U⁻¹*V ∈ (relatives S R)^(6*orbitLength t q j) := by
+    rw [show 6*orbitLength t q j=3*orbitLength t q j+3*orbitLength t q j by omega,pow_add]
+    exact mul_mem_mul (word_inv (relatives_inv _ _) (o.words (sub u))) (o.words (sub v))
+  obtain ⟨f,sf,fn,large,diam⟩ := concentrated_rows fit big p.rank p.units ne hi
+    (one_mem_pow (Ready.has_one p)) mem (fun _ v => word_central p.left v) bad
+  obtain ⟨s,ss,ap,more⟩ := Sampling.stair_letters p d j
+  have gap : 4*fixedFine t ≤ invPower t 100 :=
+    ((mul_le_mul_of_nonneg_right
+      ((by norm_num : (4:ℝ) ≤ 6000001).trans (power_big big 3000001 (by decide)))
+      (dyadic_pos _ _).le).trans (resolution_cost big (t^32))).trans (invPower_mono big (by decide))
+  have cost : s.card*f.card ≤ c.card := by
+    refine translate_count (A := id) ap (o.apart.restrict (sf.trans sub))
+      diam (last_room big (t^32)) gap ?_
+    intro y hy X hx
+    apply o.net.covers
+    refine pow_subset_pow_right (Ready.has_one p)
+      (show orbitLength t q j+3*orbitLength t q j ≤ 32*orbitLength t q j by omega) ?_
+    rw [pow_add]
+    exact mul_mem_mul (ss hy) (o.words (sub (sf hx)))
+  have z := (cost.trans price).trans (Nat.mul_le_mul_left _ large)
+  rw [← mul_assoc,← pow_add] at z
+  exact (Nat.mul_lt_mul_of_pos_right
+    ((Nat.pow_le_pow_right (by decide : 0 < 2) budget).trans_lt more) fn.card_pos).not_ge z
+
+end Sketch
+end BGT.Gap.Power.Rotations.Closing
+end
 
 /-! The first ascent pays for the graph argument as well. The second ascent starts again from its own net, so the bit costs from the two runs do not multiply. -/
 
@@ -59,14 +122,14 @@ theorem charge_budget (big : 6000001 ≤ t) {d w i z u : ℕ} (dp : 0 < d)
   exact (Nat.add_le_add c e).trans ((Nat.left_distrib d _ _).symm.le.trans
     (Nat.mul_le_mul_left _ (power_add (by omega) slack (by omega))))
 
-theorem orbit_budget (big : 6000001 ≤ t) {d w : ℕ} (base : t^2185996 ≤ d)
+theorem orbit_budget (big : 6000001 ≤ t) {d w : ℕ} (base : t^2135996 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*8000 ≤ 1200*7999) :
-    charges t (2*(d*t^2183999)) n+20*d ≤ d*t^2185809 :=
+    charges t (2*(d*t^2133999)) n+20*d ≤ d*t^2135809 :=
   charge_budget big ((pow_pos (by omega : 0 < t) _).trans_le base) (by decide) (by decide) small fit
 
-theorem restart_cost (big : 6000001 ≤ t) {d w : ℕ} (base : t^2185996 ≤ d)
+theorem restart_cost (big : 6000001 ≤ t) {d w : ℕ} (base : t^2135996 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*8000 ≤ 1200*7999) :
-    charges t (2*(d*t^2183999)) n+1 ≤ d*t^2185809 := by
+    charges t (2*(d*t^2133999)) n+1 ≤ d*t^2135809 := by
   have p : 0 < d := (pow_pos (by omega : 0 < t) _).trans_le base
   exact (Nat.add_le_add_left (by omega : 1 ≤ 20*d) _).trans (orbit_budget big base small fit)
 
@@ -144,12 +207,12 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_fee {v : ℕ} (top : v ≤ 407016) (e : ℕ) (_sharp : 2*v+2185999 ≤ e+34) :
+theorem opening_fee {v : ℕ} (top : v ≤ 432016) (e : ℕ) (_sharp : 2*v+2135999 ≤ e+34) :
     (openGain e v+42)*8000 ≤ (openGain e v+191)*7999 := by unfold openGain openIndex; omega
 
-theorem opening_budget (big : 6000001 ≤ t) {d v : ℕ} (base : t^2185996 ≤ d)
-    (low : openIndex e+2 ≤ v) (top : v ≤ 407016) (sharp : 2*v+2185999 ≤ e+34) (small : n ≤ rounds t (openGain e v)) :
-    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^2185799 := by
+theorem opening_budget (big : 6000001 ≤ t) {d v : ℕ} (base : t^2135996 ≤ d)
+    (low : openIndex e+2 ≤ v) (top : v ≤ 432016) (sharp : 2*v+2135999 ≤ e+34) (small : n ≤ rounds t (openGain e v)) :
+    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^2135799 := by
   have dp := (pow_pos (by omega : 0 < t) _).trans_le base
   have := openIndex_range e
   exact charge_budget big dp (by unfold openPrice; omega)
@@ -330,10 +393,10 @@ variable [Nontrivial E]
 theorem kernel_loss (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (f : ‖A‖ ≤ 1) (cost : ‖frame (A-1)‖^2 ≤ 1/32)
-    (fee : dR E*(tower t 580810)⁻¹ ≤ 1/32) (hx : x ∈ (forbidden J K Q)ᗮ) :
+    (fee : dR E*(tower t 544810)⁻¹ ≤ 1/32) (hx : x ∈ (forbidden J K Q)ᗮ) :
     ‖x‖^2 ≤ 4 * law.mean (fun U => ‖A (U⁻¹ x)‖^2) := by
   let B := (1/2:ℝ) • (1-A)
-  have b : 2*‖frame B‖^2 + dR E*(tower t 580810)⁻¹ ≤ 1/16 := by
+  have b : 2*‖frame B‖^2 + dR E*(tower t 544810)⁻¹ ≤ 1/16 := by
     unfold B
     rw [frame_half_change]
     linarith only [cost,fee]
@@ -386,9 +449,9 @@ theorem kernel_action (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (p : P = forbidden J K Q)
     (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (f : ‖A‖ ≤ 1) (cost : ‖frame (A-1)‖^2 ≤ 1/32)
-    (fee : dR E*(tower t 580810)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 544810)⁻¹ ≤ 1/32)
     (unit : ‖x‖ ≤ 1) (hit : ∀ i ∈ law.atoms, ‖adjoint A (i.2⁻¹ x)‖ ≤ δ) :
-    ‖Pᗮ.starProjection x‖^2 ≤ 4*(δ^2 + dR E*(tower t 580810)⁻¹) := by
+    ‖Pᗮ.starProjection x‖^2 ≤ 4*(δ^2 + dR E*(tower t 544810)⁻¹) := by
   have g : ‖adjoint A‖ ≤ 1 := (adjoint.norm_map _).le.trans f
   have a : ‖frame (adjoint A-1)‖^2 ≤ 1/32 := by
     rw [← adjoint_one (𝕜 := ℝ) (E := E),← map_sub,ray_frame_adjoint]
@@ -402,15 +465,15 @@ theorem kernel_action (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
       (pow_le_pow_left₀ (norm_nonneg _) (hit i hi) 2) (law.pos _ hi)
   have w := shift_kernel big h unit g v
   have z := kernel_diff law (adjoint A) q
-  linarith only [d,u,w,z,mul_nonneg (dR_nonneg E) (inv_nonneg.mpr (tower_pos t 580810).le)]
+  linarith only [d,u,w,z,mul_nonneg (dR_nonneg E) (inv_nonneg.mpr (tower_pos t 544810).le)]
 
 theorem kernel_restrict (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (p : P = forbidden J K Q)
     (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (f : ‖A‖ ≤ 1) (cost : ‖frame (A-1)‖^2 ≤ 1/32)
-    (fee : dR E*(tower t 580810)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 544810)⁻¹ ≤ 1/32)
     (u : ‖M‖ ≤ 2) (hit : ∀ i ∈ law.atoms, ‖M*op i.2*A‖ ≤ δ)
-    (c : 0 ≤ ε) (r : 16*(δ^2 + dR E*(tower t 580810)⁻¹) ≤ ε^2) :
+    (c : 0 ≤ ε) (r : 16*(δ^2 + dR E*(tower t 544810)⁻¹) ≤ ε^2) :
     ‖M*Pᗮ.starProjection‖ ≤ ε := by
   rw [← adjoint.norm_map (M*Pᗮ.starProjection),transpose_mul,proj_adj]
   refine opNorm_le_of_unit_norm c (fun x nx => ?_)
@@ -471,10 +534,10 @@ variable [Nontrivial E] [DecidableEq (Rot E)] {ρ : ℝ}
 theorem ArcControl.uniform (g : ArcControl E C J K r η δ ρ)
     (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (p : P = forbidden J K Q) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
-    (fee : dR E*(tower t 580810)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 544810)⁻¹ ≤ 1/32)
     (near : NearOn (U⁻¹*V) 1 (r+r) (3*η))
     (inside : ∀ i ∈ law.atoms, (X*i.2)⁻¹*(U⁻¹*V)*(X*i.2) ∈ C)
-    (c : 0 ≤ ε) (a : 16*(δ^2 + dR E*(tower t 580810)⁻¹) ≤ ε^2) :
+    (c : 0 ≤ ε) (a : 16*(δ^2 + dR E*(tower t 544810)⁻¹) ≤ ε^2) :
     ‖(op V-op U)*op X*Pᗮ.starProjection‖ ≤ ε := by
   obtain ⟨A,f,cost,small⟩ := g.stable
   refine kernel_restrict big h g.scalar p dim f cost fee ?_ ?_ c a
@@ -573,7 +636,7 @@ set_option exponentiation.threshold 25000000
 variable {i h e d j N L : ℕ} {big : 6000001 ≤ t}
 
 theorem arc_design_small (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
-    (d:ℝ) * (tower t 580810)⁻¹ ≤ invPower t 5000000 := by
+    (d:ℝ) * (tower t 544810)⁻¹ ≤ invPower t 5000000 := by
   rw [invPower,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (power_pos big _),one_mul]
   have q : (d:ℝ) ≤ power t 3000001 := Nat.cast_le.mpr hi
   refine (mul_le_mul_of_nonneg_right q (power_pos big _).le).trans ?_
@@ -581,8 +644,8 @@ theorem arc_design_small (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
   exact polynomial_le_tower big (by decide) _ (by decide)
 
 theorem arc_precision (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
-    (d:ℝ)*(tower t 580810)⁻¹ ≤ 1/32 ∧
-      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 580810)⁻¹) ≤ (invPower t 2184799)^2 := by
+    (d:ℝ)*(tower t 544810)⁻¹ ≤ 1/32 ∧
+      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 544810)⁻¹) ≤ (invPower t 2134799)^2 := by
   have h := arc_design_small big hi
   have p : ((tower t 40)⁻¹)^2 ≤ invPower t 5000000 := by
     rw [inv_pow,invPower]
@@ -590,8 +653,8 @@ theorem arc_precision (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
       ((polynomial_le_tower big (by decide) _ (by decide)).trans
         (le_self_pow₀ (tower_one _ _) (by decide)))
   refine ⟨h.trans ((invPower_tiny big (by decide)).trans (by norm_num)),?_⟩
-  rw [sq (invPower t 2184799),invPower_mul]
-  linarith only [h,p,invPower_gain big (by decide : 2184799+2184799 < 5000000)
+  rw [sq (invPower t 2134799),invPower_mul]
+  linarith only [h,p,invPower_gain big (by decide : 2134799+2134799 < 5000000)
     (by norm_num : (32:ℝ) ≤ 6000001)]
 
 theorem arc_price (big : 6000001 ≤ t) (lo : 54 ≤ j) {d : ℕ} (dp : 0 < d) :
@@ -635,7 +698,7 @@ variable [Finite I] [DecidableEq (Rot E)]
 
 def ArcRound (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (X Y : Rot E) :=
   separation X Y ≤ invPower t 200 ∧
-    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 2184799
+    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 2134799
 
 def ArcNet (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (c₀ : Finset (Rot E)) :=
   ∀ X ∈ D^(32*L), ∃ Y ∈ c₀, ArcRound D t L P X Y
@@ -698,12 +761,12 @@ variable [Finite I] [DecidableEq (Rot E)]
 
 theorem Design.terminal_crude (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 5186005 ≤ e+k+m)
-    (room : j ≤ t^580650) (mesh : Mesh J ((relatives S R)^orbitLength t q j) b₀) :
+    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 5136005 ≤ e+k+m)
+    (room : j ≤ t^544650) (mesh : Mesh J ((relatives S R)^orbitLength t q j) b₀) :
     b₀.card ≤ 2^(finrank ℝ E*t^(k-1)*t^m) := by
   let := Ready.nontrivial p
   have low : fixedR t ≤ 1 := dyadic_small _ _
-  refine local_window_cap (v:=5186004) big scale.upto scale.lower fee
+  refine local_window_cap (v:=5136004) big scale.upto scale.lower fee
     (fun U x V y uv => low.trans_lt (mesh.apart U x V y uv)) ?_
   refine p.cap _ (orbit_limit big d.length room) _ mesh.subset ?_
   intro U x V y uv
@@ -746,8 +809,8 @@ theorem Design.telescope_mesh (p : Ready big i h S R J K)
 
 theorem Design.arc_window (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 5186005 ≤ e+k+m)
-    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^580650)
+    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 5136005 ≤ e+k+m)
+    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^544650)
     (b : Early ((relatives S R)^gapSpan t q (z+t^m)) J (arcThreshold t e) θ) :
     ∃ j, z ≤ j ∧ j < z+t^m ∧ ∃ a c : Finset (Rot E),
       Mesh J ((relatives S R)^orbitLength t q j) a ∧

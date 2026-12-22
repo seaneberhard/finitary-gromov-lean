@@ -33,7 +33,7 @@ theorem terminal_cross (p : TerminalScalar D J P ε ρ)
     (a : ∀ X ∈ relatives s g', MatchWord T P L X σ δ)
     (sub : T^(2^(t^8)+2^(t^8)) ⊆ D)
     (sp : 0 ≤ σ) (ep : 0 ≤ ε) (lim : ρ ≤ 1) (e : ε ≤ 1)
-    (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^14600000) (dim : finrank ℝ E ≤ n)
+    (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^14800000) (dim : finrank ℝ E ≤ n)
     (fine : k+t^7 ≤ 2^(t^2))
     (room : (↑(2^(t^8)+2^(t^8) : ℕ):ℝ)*σ+invPower n 5 ≤ ρ)
     (price : 6*((↑(2^(t^8)+2^(t^8) : ℕ):ℝ)*σ)+2*ε+

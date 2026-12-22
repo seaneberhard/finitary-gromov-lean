@@ -37,7 +37,7 @@ variable {w : ℕ}
 
 theorem all_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^4 ≤ n)
-    (hi : n ≤ (2^t)^14600000) (dim : finrank ℝ E ≤ n)
+    (hi : n ≤ (2^t)^14800000) (dim : finrank ℝ E ≤ n)
     (sm : η ≤ ((2:ℝ)^(t^8))⁻¹) (fine : k+t^7 ≤ 2^(t^2))
     (gap : CentralGap C l (invPower n 5) η)
     (pay : FineCells (C^l) ε (invPower n 5) (2^B))

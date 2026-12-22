@@ -27,13 +27,13 @@ variable {A D E : Type} [Fintype D] [DecidableEq D]
 
 theorem path_step [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 816360) (tower t 816240)⁻¹ Q)
+      (blockTrack t i h*tower t 796960) (tower t 796840)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q+1 ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) : PathMove b s U V t i h (q+1) := by
   intro I F _ _ _ _ _ c ord r X n ε ep cost fix
   have size := ord.trans qmax
   apply (telescope_slots b c Q v.fix X).trans
-  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 816140 :=
+  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 796740 :=
     (le_mul_of_one_le_left (by positivity) (by norm_num)).trans (unit_count big (size.trans (moment_order_le big _)) J K)
   apply le_trans _ (path_spend big (size.trans (moment_order_le big _)) k q r)
   rw [← nsmul_eq_mul,← card_univ,← sum_const]
@@ -54,7 +54,7 @@ theorem path_step [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
 
 theorem path_move [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 816360) (tower t 816240)⁻¹ Q)
+      (blockTrack t i h*tower t 796960) (tower t 796840)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q ≤ momentOrder t (finrank ℝ E)) :
     PathMove b s U V t i h q := by
   induction q with

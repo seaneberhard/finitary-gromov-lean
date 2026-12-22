@@ -4,9 +4,9 @@ module
 public import PowerGap.PilotPrelude
 public import PowerGap.ShorterConjugateMoments
 public import PowerGap.ShorterFibreScore
+public import PowerGap.ShorterGramMean
 public import PowerGap.ShorterJetSeparation
 public import PowerGap.ShorterKernelFlip
-public import PowerGap.ShorterQuadMean
 public import PowerGap.ShorterScoreOdds
 public import PowerGap.Tilt
 
@@ -806,9 +806,9 @@ theorem ray_ratio (P : Submodule ℝ E) :
 omit [DecidableEq (Rot E)] in
 theorem ray_design_error [Nontrivial E] (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (P : Submodule ℝ E) :
-    dR E * (tower t 606810)⁻¹ ≤ exceptionalRatio P := by
+    dR E * (tower t 564810)⁻¹ ≤ exceptionalRatio P := by
   have p := dR_pos (E := E)
-  have v : dR E*dR E ≤ tower t 606810 := by
+  have v : dR E*dR E ≤ tower t 564810 := by
     refine le_trans ?_ (polynomial_le_tower (k := 6000002) big (by decide) _ (by decide))
     have e := Nat.mul_le_mul dim dim
     rw [← pow_add] at e

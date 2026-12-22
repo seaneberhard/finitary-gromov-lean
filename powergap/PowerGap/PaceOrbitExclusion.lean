@@ -32,11 +32,11 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 626648) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 588648) (by decide) (by decide) (by decide)
 
 theorem uniform_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
     (dim : m ≤ T^2999941) :
-    CoveredProducts (2^(T^1078000)) m (2^(u^5117940)) (u^5118004) :=
+    CoveredProducts (2^(T^1056000)) m (2^(u^5081940)) (u^5082004) :=
   rank_scale dim (divisorBase_start.trans scale) le
     (no_ready (divisorBase_start.trans (scale.trans le)) (scale.trans le)
       (fun r => no_design u (design_block r)))

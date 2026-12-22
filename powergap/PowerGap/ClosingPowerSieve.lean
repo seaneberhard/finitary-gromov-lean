@@ -4,9 +4,9 @@ module
 public import PowerGap.AbelianEntropy
 public import PowerGap.ClosingAngleSeparation
 public import PowerGap.ClosingCoreTrace
+public import PowerGap.ClosingGramMean
 public import PowerGap.ClosingJetSeparation
 public import PowerGap.ClosingPlaneCommon
-public import PowerGap.ClosingQuadMean
 public import PowerGap.ClosingSquareCount
 public import PowerGap.PilotPrelude
 public import PowerGap.WeightedWords

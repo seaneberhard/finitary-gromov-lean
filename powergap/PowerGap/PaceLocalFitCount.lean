@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 21 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.FineShadow
 public import PowerGap.PaceAbelianScale
 public import PowerGap.PaceLocalChunkCell
 public import PowerGap.PaceLocalProbes
@@ -590,7 +591,7 @@ theorem chunk_loop (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (len : m*wordRate t^z*p ≤ q) (slack : (p:ℝ)*((2:ℝ)^k)⁻¹ ≤ ρ)
     (small : ((2:ℝ)^k)⁻¹ ≤ 1/2000)
     {boundDim : ℕ} (allow : boundDim ≤ v^D)
-    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(boundDim*u^R)) (u^(D+R+4)))
+    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(boundDim*u^R)) (fineBits boundDim v R u))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (prec : δ ≤ ((p:ℝ)^100)⁻¹)
     (pr : 0 < R) (start : D < R+z) (first : 2*R+1 ≤ v) (vg : 16 ≤ v)
@@ -629,7 +630,7 @@ theorem chunk_loop (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     have wc : 4*cardRate t^a ≤ 4*cardRate t^z :=
       Nat.mul_le_mul_left _ (Nat.pow_le_pow_right cp (by omega))
     refine ⟨T,w,y,fun i h => ?_,next_payment (by omega : 2 ≤ t) g s
-      (mark_charge (by omega) (wc.trans wage) (shadow_margin vg u₀ allow) h)
+      (mark_charge (by omega) (wc.trans wage) (shadow_fine (m:=boundDim) u₀.left) h)
       ((Nat.mul_le_mul wc (Nat.mul_le_mul_left _ dim)).trans rich)⟩
     obtain ⟨V,hv,b⟩ := a₁ i h
     exact ⟨V,hv.trans (Nat.pow_le_pow_right (by decide) (shadow_done boundDim u₀)),b⟩
@@ -683,7 +684,7 @@ theorem all_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (products : wordRate t^z*p*c.card ≤ w) (reach : 2*wordRate t^z ≤ w)
     (slack : (p:ℝ)*((2:ℝ)^k)⁻¹ ≤ ρ) (small : ((2:ℝ)^k)⁻¹ ≤ 1/2000)
     {boundDim : ℕ} (allow : boundDim ≤ v^D)
-    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(boundDim*u^R)) (u^(D+R+4)))
+    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(boundDim*u^R)) (fineBits boundDim v R u))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (prec : δ ≤ ((p:ℝ)^100)⁻¹)
     (pr : 0 < R) (start : D < R+z) (first : 2*R+1 ≤ v) (vg : 16 ≤ v)
@@ -793,10 +794,10 @@ set_option exponentiation.threshold 50000000
 variable {v u d B L R A : ℕ}
 
 theorem local_wage (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (base : u ≤ v^2) :
-    4*cardRate t^882003 ≤ v ∧
-    4*cardRate t^882003*t^16 ≤ u := by
+    4*cardRate t^918003 ≤ v ∧
+    4*cardRate t^918003*t^16 ≤ u := by
   have pp : 0 < t := by omega
-  have a : 4*cardRate t^882003 ≤ t^4410016 := by
+  have a : 4*cardRate t^918003 ≤ t^4590016 := by
     unfold cardRate
     rw [← pow_mul]
     exact (Nat.mul_le_mul_right _ (by omega : 4 ≤ t)).trans_eq (by rw [← pow_succ'])
@@ -805,11 +806,11 @@ theorem local_wage (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (base : u ≤ v
     rw [← pow_mul] at h
     by_contra! e
     exact (Nat.pow_lt_pow_left e (by decide : (2:ℕ) ≠ 0)).not_ge
-      (h.trans ((Nat.pow_le_pow_right pp (by decide : 4410016*2 ≤ 13700000)).trans
+      (h.trans ((Nat.pow_le_pow_right pp (by decide : 4590016*2 ≤ 13700000)).trans
         (lo.trans base)))
   refine (Nat.mul_le_mul_right _ a).trans ?_
   rw [← pow_add]
-  exact (Nat.pow_le_pow_right pp (by decide : 4410016+16 ≤ 13700000)).trans lo
+  exact (Nat.pow_le_pow_right pp (by decide : 4590016+16 ≤ 13700000)).trans lo
 
 theorem local_endpoint (vg : 16 ≤ v) (base : u ≤ v^2) (b : 0 < B) :
     (u^3000001)^3 < (v/2)^40000000*B := by

@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{3000000}{1550000}=2+\frac{29}{31}.
+\alpha_{\ast}=1+\frac{3000000}{1536000}=2+\frac{61}{64}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -48,7 +48,7 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=3000000$, $E=1550000$, and $H=1550000$.
+Put $q=10000$, $D=3000000$, $E=1536000$, and $H=1536000$.
 Put $Q=6000001+2^{2^{4070}}$ and $T_*=Q$. The definitions
 are in [DivisorScale](PowerGap/DivisorScale.lean) and
 [ExactPacking](PowerGap/ExactPacking.lean). At each integer $t\ge T_*$
@@ -56,9 +56,9 @@ the rotation theorem has dimension bound $t^D$, word horizon $2^{t^H}$
 and packing bound $2^{t^{D+E}}$.
 
 [LocalPrior](PowerGap/LocalPrior.lean) states the estimate for
-arbitrary centers. Let $T\ge Q$, $u\ge T$ and $P=2^{T^{1549998}}$.
+arbitrary centers. Let $T\ge Q$, $u\ge T$ and $P=2^{T^{1535998}}$.
 In dimension at most $T^{3000000}$ the initial and final counts
-in bits are $u^{4550000}$ and $u^{4550004}$. The
+in bits are $u^{4536000}$ and $u^{4536004}$. The
 [change of scale](NOTES.md#comparing-product-lengths)
 gives the required estimate with the separated centers supplied by
 the group action.
@@ -101,7 +101,7 @@ The proof has six main steps.
    with no cheap splitting. [RankDepth](PowerGap/RankDepth.lean)
    bounds the number of splits when the minimum dimension varies.
    [LongerChoice](PowerGap/LongerChoice.lean) runs a second selection
-   if the first one ends in dimension at most $u^{1870000}$.
+   if the first one ends in dimension at most $u^{1872500}$.
    [RankExpense](PowerGap/RankExpense.lean) pays for passing to
    a real, complex or quaternionic scalar algebra.
 2. [SampleCost](PowerGap/SampleCost.lean) starts the tensor estimate
@@ -139,7 +139,8 @@ The proof has six main steps.
    this test with the dimension of the actual block. [WeightedWord](PowerGap/WeightedWord.lean) chooses a
    power with a [bound on the squared traces up to a cutoff](PowerGap/PowerClipped.lean).
    The [shorter packing theorem](PowerGap/ShorterOrbitExclusion.lean)
-   repeats the argument at a smaller scale. Three other instances give different choices of length and density. [WindowPayments](PowerGap/WindowPayments.lean)
+   repeats the argument at a smaller scale. Four other instances give different choices of length and density.
+   All five use [IntervalOrbitExclusion](PowerGap/IntervalOrbitExclusion.lean). [WindowPayments](PowerGap/WindowPayments.lean)
    applies it to the spectral subspaces of this power.
    [OpeningAscent](PowerGap/OpeningAscent.lean) supplies the word for
    the next interval.
@@ -148,7 +149,7 @@ The proof has six main steps.
    [ArcWindow](PowerGap/ArcWindow.lean) counts at a fixed resolution
    and [ArcNet](PowerGap/ArcNet.lean) records one extra scalar.
    The choice at the last interval is in [AtWindow](PowerGap/AtWindow.lean).
-   In ordinary nonterminal intervals the cutoff is $e=2186600$.
+   In ordinary nonterminal intervals the cutoff is $e=2206000$.
    Below the cutoff, [GapImages](PowerGap/GapImages.lean)
    bounds the dimension needed for the rank test in each conjugacy cell.
    Above it, [PlaneCommon](PowerGap/PlaneCommon.lean) gives one large
@@ -178,7 +179,7 @@ The proof has six main steps.
    with pairwise positive correlation. [BridgeResonance](PowerGap/BridgeResonance.lean)
    and [BridgeStart](PowerGap/BridgeStart.lean) turn a pair into a new
    word. [BridgeAdvance](PowerGap/BridgeAdvance.lean) controls the total length.
-   In the last interval [FixedOrbit](PowerGap/FixedOrbit.lean) suffices for $e<2362900$.
+   In the last interval [FixedOrbit](PowerGap/FixedOrbit.lean) suffices for $e<2329500$.
    In higher dimensions [BulkIndependent](PowerGap/BulkIndependent.lean) bounds the
    number of directions outside groups of small spectral components.
    [TermChain](PowerGap/TermChain.lean) applies the shorter packing estimate

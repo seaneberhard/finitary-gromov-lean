@@ -36,7 +36,7 @@ structure SpreadData (law μ : Law E) (H : Finset (Rot E)) (P : Submodule ℝ E)
   letters : ∀ i ∈ law.atoms, i.2⁻¹ ∈ H
   design : ∃ (t : ℕ) (Q : Submodule ℝ E) (J K : E →L[ℝ] E),
     6000001 ≤ t ∧ MomentLaw law t Q J K ∧ ScalarList J K ∧ 8*finrank ℝ Q + 8 ≤ finrank ℝ E ∧
-    P = forbidden J K Q ∧ dR E*(tower t 816210)⁻¹ ≤ θ
+    P = forbidden J K Q ∧ dR E*(tower t 796810)⁻¹ ≤ θ
 
 theorem SpreadData.peak (r : SpreadData law μ H P δ θ)
     (nb : ‖B‖ ≤ 1) (rate : 2*‖frame B‖^2+2*δ ≤ a)

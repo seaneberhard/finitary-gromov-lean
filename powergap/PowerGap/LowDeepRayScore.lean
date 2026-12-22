@@ -47,10 +47,10 @@ theorem scale_move (big : 6000001 ≤ t) (a b : ℕ) :
 
 omit [DecidableEq (Rot E)] in
 theorem wide_shell {x h y : ℕ} (big : 6000001 ≤ t) (small : 200 ≤ x)
-    (large : x ≤ 18200) (heq : h = (x+x)/3) (yeq : y = h+20)
+    (large : x ≤ 20900) (heq : h = (x+x)/3) (yeq : y = h+20)
     (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (mix : Mixes law (invPower t (y+y))) (q : ℕ) :
-    Feasible law q (t^16703*(4*q+1)) ρ (invPower t y) := by
+    Feasible law q (t^18965*(4*q+1)) ρ (invPower t y) := by
   have tp : 0 < t := by omega
   have u := pow_le_pow_left₀ (invPower_pos big _).le low 2
   have v := pow_le_pow_left₀ ((invPower_pos big _).le.trans low) high.le 2
@@ -101,7 +101,7 @@ set_option exponentiation.threshold 1200000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-def coarseBlock (t q : ℕ) := t^16703*(4*q+1)
+def coarseBlock (t q : ℕ) := t^18965*(4*q+1)
 
 theorem block_short (big : 6000001 ≤ t) (q : ℕ) : 2*q+1 ≤ coarseBlock t q := by
   unfold coarseBlock
@@ -109,16 +109,16 @@ theorem block_short (big : 6000001 ≤ t) (q : ℕ) : 2*q+1 ≤ coarseBlock t q 
   exact (show 2*q+1 ≤ 4*q+1 by omega).trans (Nat.le_mul_of_pos_left _ (pow_pos tp _))
 
 theorem block_length (big : 6000001 ≤ t) (q j : ℕ) :
-    (coarseBlock t q+coarseBlock t q)*t^33407 ≤ orbitLength t q j := by
-  refine le_trans ?_ (orbit_poly big q j 50111 (by decide))
-  rw [show 50111=16703+33407+1 by decide,pow_succ t (16703+33407),pow_add t 16703 33407]
+    (coarseBlock t q+coarseBlock t q)*t^37931 ≤ orbitLength t q j := by
+  refine le_trans ?_ (orbit_poly big q j 56897 (by decide))
+  rw [show 56897=18965+37931+1 by decide,pow_succ t (18965+37931),pow_add t 18965 37931]
   have b : (4*q+1)+(4*q+1) ≤ t*(q+1) := by
     have f := Nat.mul_le_mul_right (q+1) (by omega : 8 ≤ t)
     omega
   unfold coarseBlock
   calc
-    _ = (t^16703*t^33407)*((4*q+1)+(4*q+1)) := by ring
-    _ ≤ _ := by rw [mul_assoc (t^16703*t^33407) t]; exact Nat.mul_le_mul_left _ b
+    _ = (t^18965*t^37931)*((4*q+1)+(4*q+1)) := by ring
+    _ ≤ _ := by rw [mul_assoc (t^18965*t^37931) t]; exact Nat.mul_le_mul_left _ b
 
 omit [FiniteDimensional ℝ E] in
 theorem relatives_block {a : Finset (Rot E)} (sym : D⁻¹ = D) (sub : a ⊆ D^m) :
@@ -132,9 +132,9 @@ theorem relatives_block {a : Finset (Rot E)} (sym : D⁻¹ = D) (sub : a ⊆ D^m
   exact mul_mem_mul u (sub y)
 
 omit [DecidableEq (Rot E)] in
-theorem regular_shell {u : ℕ} (big : 6000001 ≤ t) (small : u ≤ 16703) (low : invPower t u ≤ ρ)
+theorem regular_shell {u : ℕ} (big : 6000001 ≤ t) (small : u ≤ 18965) (low : invPower t u ≤ ρ)
     (high : ρ < invPower t 100) (mix : Mixes law (invPower t (u+u))) :
-    Feasible law 1 (t^33407) ρ (invPower t 100) := by
+    Feasible law 1 (t^37931) ρ (invPower t 100) := by
   have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
   rw [sq (invPower _ _),invPower_mul] at a
   have w : Mixes law (ρ^2) := by
@@ -186,7 +186,7 @@ theorem mixes_relax {a w : ℕ} (big : 6000001 ≤ t)
 
 omit [DecidableEq (Rot E)] in
 theorem stair_shell {x h y w d : ℕ} (big : 6000001 ≤ t) (small : 3*d+10 ≤ x)
-    (large : d ≤ 1820) (heq : h = 2*d+10) (yeq : x = y+d)
+    (large : d ≤ 2090) (heq : h = 2*d+10) (yeq : x = y+d)
     (fit : x+d+10 ≤ w) (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (mix : Mixes law (invPower t w)) (q : ℕ) :
     Feasible law q (coarseBlock t q) ρ (invPower t y) := by
@@ -240,7 +240,7 @@ set_option exponentiation.threshold 1200000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-def stairLength (t q j : ℕ) := t^(33407+j*16704)*(q+1)
+def stairLength (t q j : ℕ) := t^(37931+j*18966)*(q+1)
 
 theorem stair_le (big : 6000001 ≤ t) (q j : ℕ) :
     1 ≤ stairLength t q j :=
@@ -252,14 +252,14 @@ theorem stair_length (big : 6000001 ≤ t) (q j : ℕ) :
     have f := Nat.mul_le_mul_right (q+1) (by omega : 16 ≤ t)
     omega
   unfold coarseBlock stairLength
-  rw [show 33407+(j+1)*16704=33407+j*16704+16703+1 by omega,
-    pow_succ t (33407+j*16704+16703),pow_add t (33407+j*16704) 16703]
+  rw [show 37931+(j+1)*18966=37931+j*18966+18965+1 by omega,
+    pow_succ t (37931+j*18966+18965),pow_add t (37931+j*18966) 18965]
   calc
-    _ = (t^(33407+j*16704)*t^16703)*((4*q+1+(4*q+1))*(1+1)) := by ring
-    _ ≤ _ := by rw [mul_assoc (t^(33407+j*16704)*t^16703) t]; exact Nat.mul_le_mul_left _ a
+    _ = (t^(37931+j*18966)*t^18965)*((4*q+1+(4*q+1))*(1+1)) := by ring
+    _ ≤ _ := by rw [mul_assoc (t^(37931+j*18966)*t^18965) t]; exact Nat.mul_le_mul_left _ a
 
 omit [DecidableEq (Rot E)] in
-theorem stair_terminal {u : ℕ} (big : 6000001 ≤ t) (small : u ≤ 16703)
+theorem stair_terminal {u : ℕ} (big : 6000001 ≤ t) (small : u ≤ 18965)
     (low : invPower t u ≤ ρ) (high : ρ < invPower t 100)
     (mix : Mixes law (invPower t (u+u))) (q : ℕ) :
     Feasible law q (stairLength t q 0) ρ (invPower t 100) := by
@@ -300,7 +300,7 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
 
 omit [Finite I] in
 theorem stair_amplify {l x w d : ℕ} (big : 6000001 ≤ t)
-    (small : 20 ≤ d) (large : d ≤ 1820) (start : j*d+5*d ≤ x)
+    (small : 20 ≤ d) (large : d ≤ 2090) (start : j*d+5*d ≤ x)
     (stop : x ≤ j*d+5*d+39) (fit : x+d+10 ≤ w) (last : 11*d+80 ≤ w)
     (span : x ≤ t) (dp : 0 < l)
     (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)
@@ -388,7 +388,7 @@ theorem stair_ramp {l x w : ℕ} (big : 6000001 ≤ t)
   have lm : 2*q+1 ≤ m := block_short big q
   obtain ⟨a,sa,fa,ca⟩ := amplify (invPower_pos big y) (invPower_pos big x)
     (scale_span big (by omega) span) one sym (by omega : 1 ≤ m) diff short
-    (fun _ lo hi => stair_shell big (by omega) (by omega : d ≤ 1820) rfl eq fit lo hi mix q) sub sep
+    (fun _ lo hi => stair_shell big (by omega) (by omega : d ≤ 2090) rfl eq fit lo hi mix q) sub sep
     ((pack_cost big dp (by omega : k+5*35+5 ≤ k+5*36)).trans_lt many)
   let A := D^(m+m)
   have ha : 1 ∈ A := one_mem_pow one
@@ -450,7 +450,7 @@ theorem short_amplify {l x : ℕ} (big : 6000001 ≤ t) (small : 800 ≤ x)
     (by omega) (by omega) (by omega) (by omega) le_rfl (by omega) (by omega)
     dp one sym diff short mix sub sep many
   exact ⟨f,sf.trans (pow_subset_pow_right one (orbit_poly big q j
-    (33407+35*16704) (by decide))),af,cf⟩
+    (37931+35*18966) (by decide))),af,cf⟩
 
 end Sampling
 
@@ -534,7 +534,7 @@ theorem ray_flip_test (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ y,z⟫^2)| ≤
-      (tower t 197181)⁻¹ := by
+      (tower t 203012)⁻¹ := by
   let V := negateOn (fieldLine J K (x-y))
   have v := field_sign s (field_sub fx fy)
   have flip : V⁻¹ x = y := by
@@ -563,7 +563,7 @@ theorem ray_compare (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) - law.mean (fun U => ‖B (U⁻¹ y)‖^2) ≤
-      dR E * (tower t 197181)⁻¹ := by
+      dR E * (tower t 203012)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]
@@ -632,7 +632,7 @@ theorem ray_unit [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nx : ‖x‖ = 1) (nb : ‖B‖ ≤ 1) (fx : x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      2*‖frame B‖^2 + dR E * (tower t 197181)⁻¹ := by
+      2*‖frame B‖^2 + dR E * (tower t 203012)⁻¹ := by
   let F := forbidden J K Q
   let P := (F ⊔ fieldLine J K x : Submodule ℝ E)ᗮ
   let b := stdOrthonormalBasis ℝ P
@@ -644,7 +644,7 @@ theorem ray_unit [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K
     unfold dR P
     exact_mod_cast (by omega : finrank ℝ E ≤ 2*finrank ℝ ↥(F ⊔ fieldLine J K x : Submodule ℝ E)ᗮ)
   have e (i) :
-      law.mean (fun U => ‖B (U⁻¹ x)‖^2) - dR E * (tower t 197181)⁻¹ ≤
+      law.mean (fun U => ‖B (U⁻¹ x)‖^2) - dR E * (tower t 203012)⁻¹ ≤
       law.mean (fun U => ‖B (U⁻¹ (b i:E))‖^2) := by
     have m : (b i:E) ∈ (forbidden J K Q)ᗮ :=
       orthogonal_le (show F ≤ F ⊔ fieldLine J K x from le_sup_left) (b i).prop
@@ -689,7 +689,7 @@ theorem ray_input (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nb : ‖B‖ ≤ 1) (fx : x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      ‖x‖^2 * (2*‖frame B‖^2 + dR E * (tower t 197181)⁻¹) := by
+      ‖x‖^2 * (2*‖frame B‖^2 + dR E * (tower t 203012)⁻¹) := by
   by_cases z : x = 0
   · simp [z,Law.mean_const]
   have p := norm_pos_iff.mpr z
@@ -711,7 +711,7 @@ theorem ray_operator (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nb : ‖B‖ ≤ 1) (fc : ∀ x, C x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖frame (B*op U⁻¹*C)‖^2) ≤
-      ‖frame C‖^2 * (2*‖frame B‖^2 + dR E * (tower t 197181)⁻¹) := by
+      ‖frame C‖^2 * (2*‖frame B‖^2 + dR E * (tower t 203012)⁻¹) := by
   apply le_of_mul_le_mul_left _ (dR_pos (E := E))
   rw [← expect_scale,← mul_assoc,← vec_scale]
   let b := stdOrthonormalBasis ℝ E
@@ -766,9 +766,9 @@ theorem ray_ratio (P : Submodule ℝ E) :
 omit [DecidableEq (Rot E)] in
 theorem ray_design_error [Nontrivial E] (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     (P : Submodule ℝ E) :
-    dR E * (tower t 197181)⁻¹ ≤ exceptionalRatio P := by
+    dR E * (tower t 203012)⁻¹ ≤ exceptionalRatio P := by
   have p := dR_pos (E := E)
-  have v : dR E*dR E ≤ tower t 197181 := by
+  have v : dR E*dR E ≤ tower t 203012 := by
     refine le_trans ?_ (polynomial_le_tower (k := 600002) big (by decide) _ (by decide))
     have e := Nat.mul_le_mul dim dim
     rw [← pow_add] at e

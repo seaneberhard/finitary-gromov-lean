@@ -33,8 +33,8 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem gap_window_room (low : 1549995 ≤ e) (h : ¬ 2186600 ≤ e)
-    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2186600)/3)+16)) :
+theorem gap_window_room (low : 1535995 ≤ e) (h : ¬ 2206000 ≤ e)
+    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2206000)/3)+16)) :
     Rotations.splitAt e + 25 + (l+2)+(l+2) < e := by
   have a : 2*l ≤ 2016 := by omega
   clear sharp h
@@ -48,10 +48,10 @@ theorem Ready.arc_generic_count (arc : ArcScale t e (finrank ℝ E)) (_small : l
     (z' : W ∈ (relatives s₀ R)^orbitLength t q j)
     (pos : 0 < L) (len : L ≤ finrank ℝ E)
     (cut : ‖adAverage W L*Hᗮ.starProjection‖ ≤ 1/2)
-    (rk : finrank ℝ H ≤ finrank ℝ E*t^(1549299-l))
+    (rk : finrank ℝ H ≤ finrank ℝ E*t^(1535299-l))
     (g : Mesh J ((relatives s₀ R)^orbitLength t q j) a)
     (v : Mesh J (a.image (turn W)) b) :
-    a.card ≤ 2^(finrank ℝ E*t^((1549399-(l+l+l))+4+1))*b.card := by
+    a.card ≤ 2^(finrank ℝ E*t^((1535399-(l+l+l))+4+1))*b.card := by
   let := Ready.nontrivial p
   refine Ready.mesh_count p arc jw none dim (by omega) pos len z' g v ?_
   intro B F safe thin moved
@@ -60,7 +60,7 @@ theorem Ready.arc_generic_count (arc : ArcScale t e (finrank ℝ E)) (_small : l
 
 theorem Ready.arc_gap_count (pilot : NestedScale t) (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 311557) (lo : 20 ≤ l)
-    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2186600)/3)+16)) (jw : j ≤ n)
+    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2206000)/3)+16)) (jw : j ≤ n)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (z' : W ∈ (relatives s₀ R)^orbitLength t q j) (u : SparseAd t e W H)
     (light : Disc.Light (t^(powerLength t (finrank ℝ E))) W)
@@ -71,24 +71,24 @@ theorem Ready.arc_gap_count (pilot : NestedScale t) (scale : BlockScale t (finra
   have rank := Ready.gap_rank scale p fit none
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
-  by_cases high : 2186600 ≤ e
+  by_cases high : 2206000 ≤ e
   · have top := scale.hi
     obtain ⟨fund,par⟩ := ordinary_payment pilot big scale p.dim high lo (by omega) (by omega)
     exact Ready.high_gap p fund par (window_edge scale (by omega) (by omega))
       jw none z' (Disc.Light.allowance light) g v
   have len : t^(powerLength t (finrank ℝ E)) ≤ finrank ℝ E :=
     (Nat.pow_le_pow_right (by omega) ((powerLength_hi _ _).trans
-      ((by decide : 815400 ≤ 1549995).trans scale.lo))).trans scale.lower
+      ((by decide : 796000 ≤ 1535995).trans scale.lo))).trans scale.lower
   refine le_trans (Ready.arc_generic_count arc (by omega) p fit lo jw (gap_window_room scale.lo high sharp) none z'
     (pow_pos (by omega) _) len u.2.2 (orbit_projected_rank big arc (by omega) fit sharp u) g v) ?_
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _
     (Nat.pow_le_pow_right (by omega) (by unfold gapCharge; omega))))
 
 theorem Design.arc_gap_window (pilot : NestedScale t) (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 4550005 ≤ 2186100+1549499+r)
-    (fit : l+2 ≤ 311557) (lo : 20 ≤ l) (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2186600)/3)+16))
+    {r z : ℕ} (fee : 4536005 ≤ 2205500+1535499+r)
+    (fit : l+2 ≤ 311557) (lo : 20 ≤ l) (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2206000)/3)+16))
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q (z+t^r)) J)
-    (room : z+t^r ≤ t^816050) {W : Rot E}
+    (room : z+t^r ≤ t^796650) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (powerLength t (finrank ℝ E)) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge l)))*b.card ∧
@@ -96,7 +96,7 @@ theorem Design.arc_gap_window (pilot : NestedScale t) (scale : BlockScale t (fin
   let := Ready.nontrivial p
   have rank := Ready.gap_rank scale p fit none
   have lower := reserveLevel p scale
-  have pay : min (2*e+55) 4550005 ≤ e+gapCharge l+r := by unfold gapCharge; omega
+  have pay : min (2*e+55) 4536005 ≤ e+gapCharge l+r := by unfold gapCharge; omega
   obtain ⟨H,u⟩ := seed.cut big scale
   obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.arc_window p scale pay
     (by unfold gapCharge; omega) z room none

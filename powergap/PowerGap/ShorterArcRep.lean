@@ -7,10 +7,10 @@ public import PowerGap.PilotPrelude
 public import PowerGap.PlanePolar
 public import PowerGap.ShorterBulkCycle
 public import PowerGap.ShorterCoreTrace
+public import PowerGap.ShorterGramMean
 public import PowerGap.ShorterJetSeparation
 public import PowerGap.ShorterJointCluster
 public import PowerGap.ShorterPlaneCommon
-public import PowerGap.ShorterQuadMean
 public import PowerGap.ShorterSphericalCode
 
 /-! Two nearby phases give nearby values of the truncated sum. -/

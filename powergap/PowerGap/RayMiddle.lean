@@ -36,9 +36,9 @@ theorem ray_ratio (P : Submodule ℝ E) :
 omit [DecidableEq (Rot E)] in
 theorem ray_design_error [Nontrivial E] (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (P : Submodule ℝ E) :
-    dR E * (tower t 816210)⁻¹ ≤ exceptionalRatio P := by
+    dR E * (tower t 796810)⁻¹ ≤ exceptionalRatio P := by
   have p := dR_pos (E := E)
-  have v : dR E*dR E ≤ tower t 816210 := by
+  have v : dR E*dR E ≤ tower t 796810 := by
     refine le_trans ?_ (polynomial_le_tower (k := 6000002) big (by decide) _ (by decide))
     have e := Nat.mul_le_mul dim dim
     rw [← pow_add] at e

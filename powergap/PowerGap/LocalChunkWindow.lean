@@ -35,7 +35,7 @@ variable {v w B : ℕ}
 
 omit [Nontrivial E] in
 theorem chunk_window (one : 1 ∈ C) (big : 6000001 ≤ t) (lo : t^4 ≤ n)
-    (hi : n ≤ (2^t)^14600000) (dim : finrank ℝ E ≤ n) (vg : 16 ≤ v) (wp : 0 < w)
+    (hi : n ≤ (2^t)^14800000) (dim : finrank ℝ E ≤ n) (vg : 16 ≤ v) (wp : 0 < w)
     (endpt : n^3 < (v/2)^r*B) (len : w^r ≤ l)
     (pay : FineCells (C^l) ε (invPower n 5) (2^B))
     (sub : S ⊆ C) (sep : UDSeparated S (invPower n 5)) (many : 2^B ≤ S.card) :

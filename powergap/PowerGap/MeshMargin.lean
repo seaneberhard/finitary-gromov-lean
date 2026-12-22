@@ -31,34 +31,34 @@ theorem product_slack (a : 80000 ≤ x) (b : x^103 ≤ y) (small : p ≤ x) (hp 
     _ = x^103 := (pow_succ' _ _).symm
     _ ≤ _ := b
 
-theorem product_limit (big : 6000001 ≤ t) (len : q ≤ 2^(t^1549963)) (step : j ≤ t^816050)
-    (span : n ≤ 2^(t^816210)) :
-    2*(orbitLength t q j*n) ≤ 2^(t^1549975) := by
-  have p : 1 ≤ (2:ℕ)^(t^1549963) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^1549963) := by omega
+theorem product_limit (big : 6000001 ≤ t) (len : q ≤ 2^(t^1535963)) (step : j ≤ t^796650)
+    (span : n ≤ 2^(t^796810)) :
+    2*(orbitLength t q j*n) ≤ 2^(t^1535975) := by
+  have p : 1 ≤ (2:ℕ)^(t^1535963) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^1535963) := by omega
   have l := (orbit_upper big q step).trans (Nat.mul_le_mul_left _ a)
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul l span)).trans ?_
   rw [← pow_succ',← pow_add,← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 816210 < 1549964)
-    (by decide : 1549963 < 1549964)
-  have f := power_add (by omega : 2 ≤ t) (by decide : 1549964 < 1549965)
-    (by decide : 816210 < 1549965)
-  have z := power_add (by omega : 2 ≤ t) (by decide : 1549965 < 1549975)
-    (by decide : 1 < 1549975)
+  have g := power_add (by omega : 2 ≤ t) (by decide : 796810 < 1535964)
+    (by decide : 1535963 < 1535964)
+  have f := power_add (by omega : 2 ≤ t) (by decide : 1535964 < 1535965)
+    (by decide : 796810 < 1535965)
+  have z := power_add (by omega : 2 ≤ t) (by decide : 1535965 < 1535975)
+    (by decide : 1 < 1535975)
   rw [pow_one] at z
   omega
 
 theorem product_width (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 816325)⁻¹) (step : j ≤ t^816050)
-    (np : 0 < n) (span : n ≤ 2^(t^816210)) :
+    (error : q*blockTrack t i h ≤ (tower t 796925)⁻¹) (step : j ≤ t^796650)
+    (np : 0 < n) (span : n ≤ 2^(t^796810)) :
     adjustedWidth t i h (orbitLength t q j*n) ≤ ((n:ℝ)^100)⁻¹ := by
-  have r : tower t 816325 ≤ ((↑(2^(t^1549975):ℕ):ℝ)^100) := by
+  have r : tower t 796925 ≤ ((↑(2^(t^1535975):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 816325 ≤ 1549975)).trans
+    exact (tower_mono big (by decide : 796925 ≤ 1535975)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
-  have sn : (n:ℝ) ≤ tower t 816210 := by unfold tower; exact_mod_cast span
+  have sn : (n:ℝ) ≤ tower t 796810 := by unfold tower; exact_mod_cast span
   unfold adjustedWidth
   rw [Nat.cast_mul,mul_assoc (16:ℝ),mul_right_comm _ (n:ℝ)]
   refine (add_le_add (mul_le_mul_of_nonneg_left

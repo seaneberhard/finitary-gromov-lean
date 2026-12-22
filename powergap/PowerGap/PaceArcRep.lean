@@ -5,10 +5,10 @@ public import PowerGap.BulkGrid
 public import PowerGap.Labels
 public import PowerGap.PaceBulkCycle
 public import PowerGap.PaceCoreTrace
+public import PowerGap.PaceGramMean
 public import PowerGap.PaceJetSeparation
 public import PowerGap.PaceJointCluster
 public import PowerGap.PacePlaneCommon
-public import PowerGap.PaceQuadMean
 public import PowerGap.PaceSphericalCode
 public import PowerGap.PilotPrelude
 public import PowerGap.PlanePolar

@@ -34,18 +34,18 @@ variable {u t w : ℕ}
 set_option exponentiation.threshold 120000000
 
 theorem terminal_finish [Nontrivial P]
-    (p : TerminalScalar D J P (termE u 807580) (invPower u 72000000))
+    (p : TerminalScalar D J P (termE u 788180) (invPower u 72000000))
     (one : 1 ∈ T) (sym : T⁻¹ = T)
-    (words : T^(2^(u^806436)) ⊆ S) (inside : S ⊆ D)
+    (words : T^(2^(u^787036)) ⊆ S) (inside : S ⊆ D)
     (pair : ∀ U ∈ S, ∀ V ∈ S, U⁻¹*V ∈ D)
-    (a : ∀ X ∈ C, MatchWord T P L X ε (termE u 806580))
-    (ep : 0 ≤ ε) (cap : ε ≤ termE u 806820)
+    (a : ∀ X ∈ C, MatchWord T P L X ε (termE u 787180))
+    (ep : 0 ≤ ε) (cap : ε ≤ termE u 787420)
     (sep : UDSeparated C (invPower (u^17000000) 5))
     (f : Spectrum.Selection (angleValues L) (invPower u 6000000) m c)
-    (price : finrank ℝ E*u^806491 ≤ w)
+    (price : finrank ℝ E*u^787091 ≤ w)
     (first : TermPayment u w (2*m) c.card)
     (second : TermPayment u w (univ \ c.biUnion id).card 1)
-    (big : 6000001 ≤ t) (lo : t^14600000 ≤ u) (hi : u^2 ≤ 2^t)
+    (big : 6000001 ≤ t) (lo : t^14800000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
     (rich : u*u^3000001 ≤ w) : C.card < 2^(u^3*(u^3*w)) := by
   classical

@@ -154,7 +154,7 @@ namespace Sketch
 namespace CutGram
 
 variable {I : Type} [Fintype I] [DecidableEq I] {β : ℝ}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 variable {t d j k l m a u : ℕ}
 
 omit [DecidableEq I] in
@@ -173,10 +173,10 @@ theorem tier_tail (lo : 3 ≤ u) (big : 6000001 ≤ t) (dim : d ≤ t^300001)
   rw [← pow_succ',← pow_succ]
   exact tower_raise big (by omega) (by omega)
 
-theorem tier_dust (lo : 3 ≤ u) (hi : u ≤ 10074) (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
-    2*(tower t 10124)⁻¹ ≤ ((2:ℝ)^(t^u))⁻¹ ∧ (d:ℝ)*(2*(tower t 10124)⁻¹) ≤ 1 := by
+theorem tier_dust (lo : 3 ≤ u) (hi : u ≤ 12394) (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
+    2*(tower t 12444)⁻¹ ≤ ((2:ℝ)^(t^u))⁻¹ ∧ (d:ℝ)*(2*(tower t 12444)⁻¹) ≤ 1 := by
   have m : 2 ≤ tower t u := (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by omega))
-  have a : 2*(tower t 10124)⁻¹ ≤ (tower t u)⁻¹ := by
+  have a : 2*(tower t 12444)⁻¹ ≤ (tower t u)⁻¹ := by
     rw [← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
     exact (mul_le_mul_of_nonneg_right m (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by omega) (by omega)))

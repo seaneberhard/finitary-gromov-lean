@@ -19,13 +19,13 @@ variable {t i j d : ℕ}
 
 variable {v r h : ℕ}
 
-theorem second_price (big : 6000001 ≤ t) (rank : t^v ≤ d) (lo : 1870000 ≤ v)
-    (fit : r+r+1 ≤ v+1549997) (low : h ≤ 2) :
-    h*t^(cellIndex t d)+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^1549997 := by
+theorem second_price (big : 6000001 ≤ t) (rank : t^v ≤ d) (lo : 1872500 ≤ v)
+    (fit : r+r+1 ≤ v+1535997) (low : h ≤ 2) :
+    h*t^(cellIndex t d)+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^1535997 := by
   have tp : 0 < t := by omega
-  have debit : 2*(h*t^(cellIndex t d)) ≤ d*t^1549997 :=
-    cell_payment big ((Nat.pow_le_pow_right tp (by omega : 1549996 ≤ v)).trans rank) low
-  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^1549997 := by
+  have debit : 2*(h*t^(cellIndex t d)) ≤ d*t^1535997 :=
+    cell_payment big ((Nat.pow_le_pow_right tp (by omega : 1535996 ≤ v)).trans rank) low
+  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^1535997 := by
     rw [show 2*((18+3)*(h*t^r*(h*t^r))) = (42*h*h)*(t^r*t^r) by ring,
       ← pow_add,← pow_add]
     have b : 42*h*h ≤ t := by
@@ -57,9 +57,9 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {J K : E →L[ℝ] E} {big : 6000001 ≤ t} {ρ : ℝ}
 variable [DecidableEq (Rot F)]
 
-theorem SecondBlock.scale (a : SecondBlock big i r ρ s A) (high : t^1870000 < finrank ℝ F) :
+theorem SecondBlock.scale (a : SecondBlock big i r ρ s A) (high : t^1872500 < finrank ℝ F) :
     let e := Nat.log t (finrank ℝ F)
-    t^e ≤ finrank ℝ F ∧ 1870000 ≤ e ∧ r + 1 < e ∧ r + r + 1 ≤ e + 1549997 := by
+    t^e ≤ finrank ℝ F ∧ 1872500 ≤ e ∧ r + 1 < e ∧ r + r + 1 ≤ e + 1535997 := by
   have p : 1 < t := by omega
   have lo := Nat.le_log_of_pow_le p high.le
   have hi := (Nat.log_mono_right (b := t) a.dim).trans_eq (Nat.log_pow p 3000001)
@@ -67,25 +67,25 @@ theorem SecondBlock.scale (a : SecondBlock big i r ρ s A) (high : t^1870000 < f
   rw [a.range]
   exact ⟨Nat.pow_log_le_self _ pos.ne',lo,blockRank_budget lo hi⟩
 
-theorem SecondBlock.room (a : SecondBlock big i r ρ s A) (high : t^1870000 < finrank ℝ F) : 3*t^r ≤ finrank ℝ F := by
+theorem SecondBlock.room (a : SecondBlock big i r ρ s A) (high : t^1872500 < finrank ℝ F) : 3*t^r ≤ finrank ℝ F := by
   obtain ⟨base,_,low,_⟩ := a.scale high
   exact second_room big base (by omega)
 
-theorem SecondBlock.price (a : SecondBlock big i r ρ s A) (high : t^1870000 < finrank ℝ F) (low : h ≤ 2) :
-    h*t^(cellIndex t (finrank ℝ F))+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^1549997 := by
+theorem SecondBlock.price (a : SecondBlock big i r ρ s A) (high : t^1872500 < finrank ℝ F) (low : h ≤ 2) :
+    h*t^(cellIndex t (finrank ℝ F))+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^1535997 := by
   obtain ⟨base,lo,_,fit⟩ := a.scale high
   exact second_price big base lo fit low
 
-theorem SecondBlock.remaining (a : SecondBlock big i r ρ s A) (high : t^1870000 < finrank ℝ F) (low : h ≤ 2)
+theorem SecondBlock.remaining (a : SecondBlock big i r ρ s A) (high : t^1872500 < finrank ℝ F) (low : h ≤ 2)
     (loss : finrank ℝ F ≤ d+h*t^r) :
-    t^1549996 ≤ d ∧ t^1869999 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
+    t^1535996 ≤ d ∧ t^1872499 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
   obtain ⟨base,lo,small,_⟩ := a.scale high
   have p : 1 < t := by omega
   let e := Nat.log t (finrank ℝ F)
   have z : t^(e-1) ≤ d :=
     second_left big (by rw [show e-1+1 = e by unfold e;omega]; exact base)
       (by unfold e;omega) low loss
-  have long : 1870000 ≤ e := Nat.le_log_of_pow_le p high.le
+  have long : 1872500 ≤ e := Nat.le_log_of_pow_le p high.le
   refine ⟨(Nat.pow_le_pow_right (by omega) (by omega)).trans z,
     (Nat.pow_le_pow_right (by omega) (by omega)).trans z,?_⟩
   rw [a.range,blockRank_agrees lo]

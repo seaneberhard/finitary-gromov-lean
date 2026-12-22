@@ -104,7 +104,7 @@ set_option exponentiation.threshold 1500000
 theorem shift_entry (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nz : ‖z‖ ≤ 1) (v : Admissible Q J K V) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ (V⁻¹ x),z⟫^2)| ≤
-      (tower t 227349)⁻¹ := by
+      (tower t 226724)⁻¹ := by
   have fit : Fintype.card (Fin 2) ≤ momentOrder t (finrank ℝ E) := by
     rw [Fintype.card_fin]
     exact (by decide : 2 ≤ 6000001).trans (big.trans
@@ -120,7 +120,7 @@ theorem shift_entry (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
 theorem shift_kernel (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nb : ‖B‖ ≤ 1) (v : Admissible Q J K V) :
     law.mean (fun U => ‖B (U⁻¹ (V⁻¹ x))‖^2) - law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      dR E * (tower t 227349)⁻¹ := by
+      dR E * (tower t 226724)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]
@@ -232,10 +232,10 @@ variable [Nontrivial E]
 theorem kernel_loss (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (f : ‖A‖ ≤ 1) (cost : ‖frame (A-1)‖^2 ≤ 1/32)
-    (fee : dR E*(tower t 227349)⁻¹ ≤ 1/32) (hx : x ∈ (forbidden J K Q)ᗮ) :
+    (fee : dR E*(tower t 226724)⁻¹ ≤ 1/32) (hx : x ∈ (forbidden J K Q)ᗮ) :
     ‖x‖^2 ≤ 4 * law.mean (fun U => ‖A (U⁻¹ x)‖^2) := by
   let B := (1/2:ℝ) • (1-A)
-  have b : 2*‖frame B‖^2 + dR E*(tower t 227349)⁻¹ ≤ 1/16 := by
+  have b : 2*‖frame B‖^2 + dR E*(tower t 226724)⁻¹ ≤ 1/16 := by
     unfold B
     rw [frame_half_change]
     linarith only [cost,fee]
@@ -288,9 +288,9 @@ theorem kernel_action (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (p : P = forbidden J K Q)
     (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (f : ‖A‖ ≤ 1) (cost : ‖frame (A-1)‖^2 ≤ 1/32)
-    (fee : dR E*(tower t 227349)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 226724)⁻¹ ≤ 1/32)
     (unit : ‖x‖ ≤ 1) (hit : ∀ i ∈ law.atoms, ‖adjoint A (i.2⁻¹ x)‖ ≤ δ) :
-    ‖Pᗮ.starProjection x‖^2 ≤ 4*(δ^2 + dR E*(tower t 227349)⁻¹) := by
+    ‖Pᗮ.starProjection x‖^2 ≤ 4*(δ^2 + dR E*(tower t 226724)⁻¹) := by
   have g : ‖adjoint A‖ ≤ 1 := (adjoint.norm_map _).le.trans f
   have a : ‖frame (adjoint A-1)‖^2 ≤ 1/32 := by
     rw [← adjoint_one (𝕜 := ℝ) (E := E),← map_sub,ray_frame_adjoint]
@@ -304,15 +304,15 @@ theorem kernel_action (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
       (pow_le_pow_left₀ (norm_nonneg _) (hit i hi) 2) (law.pos _ hi)
   have w := shift_kernel big h unit g v
   have z := kernel_diff law (adjoint A) q
-  linarith only [d,u,w,z,mul_nonneg (dR_nonneg E) (inv_nonneg.mpr (tower_pos t 227349).le)]
+  linarith only [d,u,w,z,mul_nonneg (dR_nonneg E) (inv_nonneg.mpr (tower_pos t 226724).le)]
 
 theorem kernel_restrict (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (p : P = forbidden J K Q)
     (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (f : ‖A‖ ≤ 1) (cost : ‖frame (A-1)‖^2 ≤ 1/32)
-    (fee : dR E*(tower t 227349)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 226724)⁻¹ ≤ 1/32)
     (u : ‖M‖ ≤ 2) (hit : ∀ i ∈ law.atoms, ‖M*op i.2*A‖ ≤ δ)
-    (c : 0 ≤ ε) (r : 16*(δ^2 + dR E*(tower t 227349)⁻¹) ≤ ε^2) :
+    (c : 0 ≤ ε) (r : 16*(δ^2 + dR E*(tower t 226724)⁻¹) ≤ ε^2) :
     ‖M*Pᗮ.starProjection‖ ≤ ε := by
   rw [← adjoint.norm_map (M*Pᗮ.starProjection),transpose_mul,proj_adj]
   refine opNorm_le_of_unit_norm c (fun x nx => ?_)
@@ -373,10 +373,10 @@ variable [Nontrivial E] [DecidableEq (Rot E)] {ρ : ℝ}
 theorem ArcControl.uniform (g : ArcControl E C J K r η δ ρ)
     (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (p : P = forbidden J K Q) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
-    (fee : dR E*(tower t 227349)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 226724)⁻¹ ≤ 1/32)
     (near : NearOn (U⁻¹*V) 1 (r+r) (3*η))
     (inside : ∀ i ∈ law.atoms, (X*i.2)⁻¹*(U⁻¹*V)*(X*i.2) ∈ C)
-    (c : 0 ≤ ε) (a : 16*(δ^2 + dR E*(tower t 227349)⁻¹) ≤ ε^2) :
+    (c : 0 ≤ ε) (a : 16*(δ^2 + dR E*(tower t 226724)⁻¹) ≤ ε^2) :
     ‖(op V-op U)*op X*Pᗮ.starProjection‖ ≤ ε := by
   obtain ⟨A,f,cost,small⟩ := g.stable
   refine kernel_restrict big h g.scalar p dim f cost fee ?_ ?_ c a
@@ -475,7 +475,7 @@ set_option exponentiation.threshold 1500000
 variable {i h e d j N L : ℕ} {big : 6000001 ≤ t}
 
 theorem arc_design_small (big : 6000001 ≤ t) (hi : d ≤ t^300001) :
-    (d:ℝ) * (tower t 227349)⁻¹ ≤ invPower t 1000000 := by
+    (d:ℝ) * (tower t 226724)⁻¹ ≤ invPower t 1000000 := by
   rw [invPower,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (power_pos big _),one_mul]
   have q : (d:ℝ) ≤ power t 300001 := Nat.cast_le.mpr hi
   refine (mul_le_mul_of_nonneg_right q (power_pos big _).le).trans ?_
@@ -483,8 +483,8 @@ theorem arc_design_small (big : 6000001 ≤ t) (hi : d ≤ t^300001) :
   exact polynomial_le_tower big (by decide) _ (by decide)
 
 theorem arc_precision (big : 6000001 ≤ t) (hi : d ≤ t^300001) :
-    (d:ℝ)*(tower t 227349)⁻¹ ≤ 1/32 ∧
-      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 227349)⁻¹) ≤ (invPower t 251609)^2 := by
+    (d:ℝ)*(tower t 226724)⁻¹ ≤ 1/32 ∧
+      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 226724)⁻¹) ≤ (invPower t 250313)^2 := by
   have h := arc_design_small big hi
   have p : ((tower t 40)⁻¹)^2 ≤ invPower t 1000000 := by
     rw [inv_pow,invPower]
@@ -492,8 +492,8 @@ theorem arc_precision (big : 6000001 ≤ t) (hi : d ≤ t^300001) :
       ((polynomial_le_tower big (by decide) _ (by decide)).trans
         (le_self_pow₀ (tower_one _ _) (by decide)))
   refine ⟨h.trans ((invPower_tiny big (by decide)).trans (by norm_num)),?_⟩
-  rw [sq (invPower t 251609),invPower_mul]
-  linarith only [h,p,invPower_gain big (by decide : 251609+251609 < 1000000)
+  rw [sq (invPower t 250313),invPower_mul]
+  linarith only [h,p,invPower_gain big (by decide : 250313+250313 < 1000000)
     (by norm_num : (32:ℝ) ≤ 6000001)]
 
 theorem arc_price (big : 6000001 ≤ t) (lo : 54 ≤ j) {d : ℕ} (dp : 0 < d) :
@@ -777,7 +777,7 @@ variable [Finite I] [DecidableEq (Rot E)]
 
 def ArcRound (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (X Y : Rot E) :=
   separation X Y ≤ invPower t 200 ∧
-    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 251609
+    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 250313
 
 def ArcNet (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (c₀ : Finset (Rot E)) :=
   ∀ X ∈ D^(32*L), ∃ Y ∈ c₀, ArcRound D t L P X Y
@@ -840,8 +840,8 @@ variable [Finite I] [DecidableEq (Rot E)]
 
 theorem Design.arc_window (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 729914 ≤ e+k+m)
-    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^227189)
+    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 726697 ≤ e+k+m)
+    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^226564)
     (b : Early ((relatives S R)^gapSpan t q (z+t^m)) J (arcThreshold t e) θ) :
     ∃ j, z ≤ j ∧ j < z+t^m ∧ ∃ a c : Finset (Rot E),
       Mesh J ((relatives S R)^orbitLength t q j) a ∧
@@ -868,7 +868,7 @@ theorem Design.arc_window (p : Ready big i h S R J K)
       refine (Nat.mul_le_mul (show 16 ≤ t by omega) scale.upto).trans ?_
       rw [← pow_succ']
       exact Nat.pow_le_pow_right (by omega) (by omega)
-    have h : t^729913 ≤ finrank ℝ E*t^(k-1)*t^m := by
+    have h : t^726696 ≤ finrank ℝ E*t^(k-1)*t^m := by
       refine le_trans ?_ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ scale.lower))
       rw [← pow_add,← pow_add]
       exact Nat.pow_le_pow_right (by omega) (by omega)

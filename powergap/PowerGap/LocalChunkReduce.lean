@@ -36,7 +36,7 @@ variable [∀ i, FiniteDimensional ℝ (F' i)] [DecidableEq J]
 
 theorem reduce_cover (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^4 ≤ n)
-    (hi : n ≤ (2^t)^14600000) (dim : finrank ℝ E ≤ n)
+    (hi : n ≤ (2^t)^14800000) (dim : finrank ℝ E ≤ n)
     (sm : η ≤ ((2:ℝ)^(t^8))⁻¹) (fine : k+t^7 ≤ 2^(t^2))
     (gap : CentralGap C l (invPower n 5) η)
     (time : (m+m)*(2^(t^8)+2^(t^8)) ≤ l)

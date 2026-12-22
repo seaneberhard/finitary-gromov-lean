@@ -25,34 +25,34 @@ theorem turn_positive (big : 6000001 ≤ t) (i h : ℕ) : 0 < blockTrack t i h :
   (block_δ big i).trans_le (block_base big i h)
 
 theorem turn_box (big : 6000001 ≤ t) (i h : ℕ) :
-    2+blockTrack t i h ≤ tower t 2185963*blockTrack t i h := by
+    2+blockTrack t i h ≤ tower t 2135963*blockTrack t i h := by
   have p := turn_positive big i h
   have v := stage_total big
-  have e : (tower t 581050)^(reservedStages t+2) ≤ tower t 2185963 := by
+  have e : (tower t 545050)^(reservedStages t+2) ≤ tower t 2135963 := by
     rw [tower,tower,← pow_mul]
     exact pow_le_pow_right₀ (by norm_num) ((Nat.mul_le_mul_left _ v).trans
       ((pow_add _ _ _).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
-  have k : 3 ≤ tower t 2185963*blockTrack t i h := by
+  have k : 3 ≤ tower t 2135963*blockTrack t i h := by
     refine le_trans ?_ (mul_le_mul e (block_base big i h) (block_δ big i).le (tower_pos _ _).le)
-    change 3 ≤ (tower t 581050)^(reservedStages t+2) * gap _ (tower t 581050) i
+    change 3 ≤ (tower t 545050)^(reservedStages t+2) * gap _ (tower t 545050) i
     unfold gap
     rw [mul_div_cancel₀ _ (pow_ne_zero _ (tower_pos _ _).ne')]
     exact le_mul_of_one_le_right (by norm_num) (one_le_pow₀ (tower_one _ _))
-  have w := mul_le_mul_of_nonneg_right (tower_big big 2185963 (by decide)) p.le
+  have w := mul_le_mul_of_nonneg_right (tower_big big 2135963 (by decide)) p.le
   linarith only [k,w]
 
 theorem turn_fee (big : 6000001 ≤ t) (dim : n ≤ t^3000001) :
-    2*(↑(t^2185963*n^2+0+1:ℕ):ℝ) * tower t 580990 ≤ tower t 581010 := by
-  let B := tower t 580990
+    2*(↑(t^2135963*n^2+0+1:ℕ):ℝ) * tower t 544990 ≤ tower t 545010 := by
+  let B := tower t 544990
   have p : 1 ≤ B := tower_one _ _
   have g : 4 ≤ B := le_trans (by norm_num) (tower_big big _ (by decide))
-  have l : (↑(t^2185963:ℕ):ℝ) ≤ B :=
-    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 2185963 ≤ 3000001)) _ (by decide)
+  have l : (↑(t^2135963:ℕ):ℝ) ≤ B :=
+    strong_dim big (Nat.pow_le_pow_right (by omega) (by decide : 2135963 ≤ 3000001)) _ (by decide)
   have n' : (n:ℝ) ≤ B := strong_dim big dim _ (by decide)
   rw [add_zero,Nat.cast_add,Nat.cast_one,Nat.cast_mul,Nat.cast_pow n]
   have k := (mul_le_mul l (pow_le_pow_left₀ (by positivity) n' 2)
     (by positivity) (zero_le_one.trans p)).trans_eq (pow_succ' _ 2).symm
-  change (↑(t^2185963:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
+  change (↑(t^2135963:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
   calc
     _ ≤ B^4*B := by
       apply mul_le_mul_of_nonneg_right _ (tower_pos _ _).le
@@ -72,21 +72,21 @@ theorem turn_integer (p : 0 < ε) (sm : ε ≤ 1) :
   exact ⟨k,by linarith⟩
 
 theorem turn_length (big : 6000001 ≤ t) (dim : n ≤ t^3000001) (i h : ℕ)
-    (step : (q:ℝ)*(blockTrack t i h*tower t 581010) ≤ 2) :
-    let L := t^2185963*n^2+0+1
-    (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 580990)⁻¹ ∧ q*L ≤ 2^(t^2185963) := by
+    (step : (q:ℝ)*(blockTrack t i h*tower t 545010) ≤ 2) :
+    let L := t^2135963*n^2+0+1
+    (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 544990)⁻¹ ∧ q*L ≤ 2^(t^2135963) := by
   intro L
   have p := turn_positive big i h
-  have width : (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 580990)⁻¹ := by
+  have width : (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 544990)⁻¹ := by
     rw [← one_div,le_div_iff₀ (tower_pos _ _)]
-    apply le_of_mul_le_mul_right _ (tower_pos t 581010)
+    apply le_of_mul_le_mul_right _ (tower_pos t 545010)
     calc
-      _ = (q*(blockTrack t i h*tower t 581010))*(L*tower t 580990) := by rw [Nat.cast_mul]; ring
-      _ ≤ 2*(L*tower t 580990) :=
+      _ = (q*(blockTrack t i h*tower t 545010))*(L*tower t 544990) := by rw [Nat.cast_mul]; ring
+      _ ≤ 2*(L*tower t 544990) :=
         mul_le_mul_of_nonneg_right step (mul_nonneg (by positivity) (tower_pos _ _).le)
       _ ≤ _ := by rw [← mul_assoc,one_mul]; exact turn_fee big dim
   refine ⟨width,?_⟩
-  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 2185963 := by
+  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 2135963 := by
     apply le_of_mul_le_mul_right _ p
     exact width.trans ((inv_le_one_of_one_le₀ (tower_one _ _)).trans
       ((by linarith : 1 ≤ 2+blockTrack t i h).trans (turn_box big i h)))
@@ -113,11 +113,11 @@ set_option exponentiation.threshold 25000000
 
 variable {t i n h q : ℕ} {big : 6000001 ≤ t} {ε : ℝ}
 theorem turn_tiny (big : 6000001 ≤ t) (hi : i < stageCount t) (h₀ : h ≤ 2) :
-    blockTrack t i h*tower t 581010 ≤ (tower t 580750)⁻¹ := by
-  let B := tower t 581035
+    blockTrack t i h*tower t 545010 ≤ (tower t 544750)⁻¹ := by
+  let B := tower t 545035
   have bp : 1 ≤ B := tower_one _ _
   have p := (block_δ big i).le.trans (block_base big i h)
-  have a := stepError_hold (le_trans (by norm_num) (tower_big big 581035 (by decide)))
+  have a := stepError_hold (le_trans (by norm_num) (tower_big big 545035 (by decide)))
     (block_δ big i).le (block_limit big i) h₀
   have b : 20*B^6*blockTrack t i h ≤ 1 :=
     a.2.trans ((stageCount_range big hi).2.trans (by norm_num))
@@ -130,23 +130,23 @@ theorem turn_tiny (big : 6000001 ≤ t) (hi : i < stageCount t) (h₀ : h ≤ 2)
     _ ≤ _ := le_mul_of_one_le_left (by positivity) (by norm_num)
 
 theorem turn_short_move (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (bound : (q:ℝ)*blockTrack t i h ≤ (tower t 580990)⁻¹) :
-    (2*(q:ℝ)+1)*(blockTrack t i h*tower t 580975) ≤ (tower t 580750)⁻¹ := by
+    (bound : (q:ℝ)*blockTrack t i h ≤ (tower t 544990)⁻¹) :
+    (2*(q:ℝ)+1)*(blockTrack t i h*tower t 544975) ≤ (tower t 544750)⁻¹ := by
   have p := turn_positive big i h
   have a := turn_tiny big hi st
-  have b : blockTrack t i h ≤ (tower t 580990)⁻¹ := by
+  have b : blockTrack t i h ≤ (tower t 544990)⁻¹ := by
     rw [← one_div,le_div_iff₀ (tower_pos _ _)]
     exact (mul_le_mul_of_nonneg_left (tower_mono big (by decide)) p.le).trans
       (a.trans (inv_le_one_of_one_le₀ (tower_one _ _)))
-  have g : (2*(q:ℝ)+1)*blockTrack t i h ≤ 3*(tower t 580990)⁻¹ := by
+  have g : (2*(q:ℝ)+1)*blockTrack t i h ≤ 3*(tower t 544990)⁻¹ := by
     linarith only [b,bound]
   rw [← mul_assoc]
   refine (mul_le_mul_of_nonneg_right g (tower_pos _ _).le).trans ?_
   rw [mul_right_comm,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
-  have e := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 580975 (by decide))
+  have e := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 544975 (by decide))
   refine (mul_le_mul (mul_le_mul_of_nonneg_right e (tower_pos _ _).le)
-    (tower_mono big (by decide : 580750 ≤ 580975)) (tower_pos _ _).le
+    (tower_mono big (by decide : 544750 ≤ 544975)) (tower_pos _ _).le
     (mul_nonneg (tower_pos _ _).le (tower_pos _ _).le)).trans ?_
   rw [← sq,← pow_succ]
   exact tower_raise big (by decide) (by omega)
@@ -179,7 +179,7 @@ variable {L : Type} [Finite L] [DecidableEq (Rot E)] {t i h q : ℕ} {big : 6000
   {s r : Finset L} {U : L → Rot E} {J K D : E →L[ℝ] E}
 theorem coarse_scalar_cut (a : Ready big i h s U J K)
     (symm : D.toLinearMap.IsSymmetric)
-    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 581035)) :
+    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 545035)) :
     ∃ (θ : ℝ) (P : Submodule ℝ E), |θ| ≤ ‖D‖ ∧ finrank ℝ P < 2*t^(splitSize t (finrank ℝ E)) ∧
       ‖Pᗮ.starProjection * (D-θ • 1)‖ ≤ (tower t 4)⁻¹ := by
   let p := blockStages (splitSize t (finrank ℝ E)) big a.dim a.index
@@ -188,8 +188,8 @@ theorem coarse_scalar_cut (a : Ready big i h s U J K)
   have f : (finrank ℝ E : ℝ)^2*(p.g⁻¹*(2*p.test h)) ≤
       (outer big).τ i-4*blockTrack t i h :=
     le_sub_iff_add_le.mpr (p.fit h a.stage _ le_rfl)
-  have tiny : blockTrack t i h * tower t 581035 ≤ 2*p.test h := by
-    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 581035 ≤ 581035))
+  have tiny : blockTrack t i h * tower t 545035 ≤ 2*p.test h := by
+    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 545035 ≤ 545035))
       ((block_δ big i).le.trans (block_base big i h))).trans ?_
     exact le_mul_of_one_le_left (p.ep _ a.stage) (by norm_num)
   have g (y) (hy : y ∈ s) : ‖D*op ((U x)⁻¹*U y)-op ((U x)⁻¹*U y)*D‖ ≤ 2*p.test h :=
@@ -199,26 +199,26 @@ theorem coarse_scalar_cut (a : Ready big i h s U J K)
 
 theorem turn_law (a : Ready big i h s U J K) :
     ∃ (law : Law E) (q : ℕ), law.Short (relatives s U) q ∧
-      (2*(q:ℝ)+1)*(blockTrack t i h*tower t 580975) ≤ (tower t 580750)⁻¹ ∧
+      (2*(q:ℝ)+1)*(blockTrack t i h*tower t 544975) ≤ (tower t 544750)⁻¹ ∧
       ∀ P : Submodule ℝ E, Fixed (relatives s U) id (law.mean (tilted P))
-        (blockTrack t i h*tower t 581035) := by
+        (blockTrack t i h*tower t 545035) := by
   have p := turn_positive big i h
-  let e := blockTrack t i h*tower t 581010
+  let e := blockTrack t i h*tower t 545010
   have ep : 0 < e := mul_pos p (tower_pos _ _)
   have sm : e ≤ 1 := (turn_tiny big a.index a.stage).trans (inv_le_one_of_one_le₀ (tower_one _ _))
   obtain ⟨j,lo,hi⟩ := turn_integer ep sm
-  obtain ⟨law,short,test⟩ := short_law (a := 0) (l := t^2185963)
+  obtain ⟨law,short,test⟩ := short_law (a := 0) (l := t^2135963)
     (relatives s U) ep p (turn_box big i h) lo le_rfl
   rw [pow_zero,inv_one,mul_one] at test
   refine ⟨law,_,short,turn_short_move big a.index a.stage (turn_length big a.dim i h hi).1,?_⟩
   intro P V hv
   refine (tilted_fix P test p.le ep.le V hv).trans ?_
   have z : blockTrack t i h ≤ e := le_mul_of_one_le_right p.le (tower_one _ _)
-  have u : 8*e ≤ blockTrack t i h*tower t 581035 := by
+  have u : 8*e ≤ blockTrack t i h*tower t 545035 := by
     unfold e
     rw [mul_left_comm]
     apply mul_le_mul_of_nonneg_left _ p.le
-    have r := (by norm_num : (8:ℝ) ≤ 80000).trans (tower_big big 581010 (by decide))
+    have r := (by norm_num : (8:ℝ) ≤ 80000).trans (tower_big big 545010 (by decide))
     exact (mul_le_mul_of_nonneg_right r (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
   linarith only [z,u,mul_le_of_le_one_right p.le sm]
@@ -272,11 +272,11 @@ theorem tilt_price (a : Ready big i h s U J K) (rank : finrank ℝ Q < 2*t^(spli
 
 theorem auxiliary_drops (a : Ready big i h s U J K) (one : 1 ∈ relatives s U)
     (rk : finrank ℝ P * t^508 ≤ finrank ℝ E) :
-    ∃ q : ℕ, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 580975) ≤ (tower t 580750)⁻¹ ∧
+    ∃ q : ℕ, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 544975) ≤ (tower t 544750)⁻¹ ∧
       Drops P ((relatives s U)^q) (power t 507) (turns t (finrank ℝ E)) := by
   obtain ⟨law,q,short,len,fix⟩ := turn_law a
   obtain ⟨θ,Q,p,r,c⟩ := coarse_scalar_cut a (tilted_symmetric law P) (fix P)
-  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 2185996 ≤ (finrank ℝ E:ℝ))
+  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 2135996 ≤ (finrank ℝ E:ℝ))
   refine ⟨q,len,drop_projection d (power_one big _) one short p c ?_ ?_ (tilt_price a r)⟩
   · rw [mul_comm 4,mul_assoc]
     have k : (finrank ℝ P:ℝ)*power t 508 ≤ finrank ℝ E := by unfold power; exact_mod_cast rk
@@ -355,16 +355,16 @@ variable {I L E D M : Type} [Fintype I] [DecidableEq I] [Fintype M] [Fintype D]
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem rotated_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^580730)
-    {samples : ℕ} (ys : samples ≤ 3000001) (fee : Fintype.card I*t^samples ≤ t^2185939)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^544730)
+    {samples : ℕ} (ys : samples ≤ 3000001) (fee : Fintype.card I*t^samples ≤ t^2135939)
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 580960))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 544960))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^samples))) :
-    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 580960) ≤ (tower t 580750)⁻¹ →
+    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 544960) ≤ (tower t 544750)⁻¹ →
     ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
     ∃ z ⊆ r, z.Nonempty ∧
-      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^2185968)*price z U ((weak big).ρ 0) ∧
+      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^2135968)*price z U ((weak big).ρ 0) ∧
       ∀ x ∈ z, ∀ y ∈ z,
         ‖(op (U x*W) - op (U y*W))*mat (sampled u v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
@@ -387,10 +387,10 @@ theorem rotated_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
   have act := test_shift test m hw
   rw [show W⁻¹*((U y)⁻¹*U x)*W = (U y*W)⁻¹*(U x*W) by
     rw [mul_inv_rev]; simp only [mul_assoc]] at act
-  have ep := mul_pos (turn_positive big i h) (tower_pos t 580960)
+  have ep := mul_pos (turn_positive big i h) (tower_pos t 544960)
   have p := padded_motion b (by positivity) act (fix y hy x hx) (pad_cost big d d) (pad_cost big sz d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 580740) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 544740) (by decide)
     bound (by positivity) (array_size big d ord)))
 
 end Sketch

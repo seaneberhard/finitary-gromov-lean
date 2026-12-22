@@ -3,7 +3,7 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{29}{31}.
+0<\alpha\le 2+\frac{61}{64}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -23,12 +23,13 @@ uses a second positive coefficient throughout that same range, chosen in
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 171,732 theorems across 3,589 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 195,322 theorems across 3,900 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The [audit](powergap/scripts/Audit.lean) includes 4,396 individual type and
-axiom reports. A separate pass covers all theorem declarations in the
-local PowerGap proof modules. The only axioms reported by `certified_upto`,
+The [audit](powergap/scripts/Audit.lean) includes 355 individual type and
+axiom reports. This list includes selected reports on the public theorems and
+the packing argument. A separate pass checks the axioms of every local
+declaration, including definitions and private lemmas. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
 `certified_relative_endpoint` and `endpoint_diameter` are `propext`, `Classical.choice`
 and `Quot.sound`. The Vtlean build includes existing deprecation and
@@ -88,9 +89,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-52245f9d40d9e148bf4f8741f1b2856d31f0a087e344c59b349f8fbf3191dc4a  -
-95738c2d60759d9f01453cfc2948ab4e967eda04a8009662e5957bf29d99c9aa  paper/growth-gap.pdf
-ebb27715c89aeaaad11825dcea6f97f9d294df901075eea9894b6e0d3caee4ed  paper/growth-gap.tex
+7b85585e2d845843164bb5a9d6099a498671f853d04170aca403ea110047368a  -
+b32a65c1907fdd5185d7a4f51aad154857a3b144c953b4cc700de6d8a5dc0ca1  paper/growth-gap.pdf
+11f158dc666e1628eb910dab64f07dc85ebbf416c676ad06da8048248b905f3e  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```

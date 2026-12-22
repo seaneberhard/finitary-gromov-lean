@@ -2,13 +2,13 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
+public import PowerGap.PaceGramMean
 public import PowerGap.PaceJetRoom
 public import PowerGap.PaceJetSeparation
 public import PowerGap.PaceJointCluster
 public import PowerGap.PacePowerSieve
 public import PowerGap.PaceProjectionCapture
 public import PowerGap.PacePulseCommutator
-public import PowerGap.PaceQuadMean
 public import PowerGap.PaceSquareCount
 public import PowerGap.PilotPrelude
 public import PowerGap.TraceBlock
@@ -240,17 +240,17 @@ namespace Sketch
 set_option exponentiation.threshold 25000000
 variable {t d e n j i k m l r M L H a : ℕ}
 
-def arcLength (t : ℕ) : ℕ := 2^(t^626361)
+def arcLength (t : ℕ) : ℕ := 2^(t^588361)
 def arcThreshold (t e : ℕ) := invPower t ((e-((Rotations.Pace.splitAt e)+10))/2)
 theorem arcLength_pos (t : ℕ) : 0 < arcLength t := pow_pos (by decide) _
 
-theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 626361 := by
+theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 588361 := by
   rw [arcLength,tower,Nat.cast_pow,Nat.cast_ofNat]
 
 theorem arcThreshold_pos (big : 6000001 ≤ t) (e : ℕ) : 0 < arcThreshold t e :=
   invPower_pos big _
 
-theorem arcThreshold_small (big : 6000001 ≤ t) (lo : 2117995 ≤ e) :
+theorem arcThreshold_small (big : 6000001 ≤ t) (lo : 2081995 ≤ e) :
     arcThreshold t e ≤ 1/100 :=
   (invPower_tiny big (by unfold Rotations.Pace.splitAt; split <;> omega : 1 ≤ (e-((Rotations.Pace.splitAt e)+10))/2)).trans (by norm_num)
 
@@ -289,18 +289,18 @@ set_option exponentiation.threshold 25000000
 variable {t e d f i L : ℕ} {big : 6000001 ≤ t}
 
 structure ArcScale (t e d : ℕ) : Prop where
-  lo : 2117995 ≤ e
+  lo : 2081995 ≤ e
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   max : d ≤ t^3000001
 
-def openingLength (t : ℕ) := t^622362
-def openingPowers (t : ℕ) := t^622363
-def openingTrace (t : ℕ) := invPower t 441016
+def openingLength (t : ℕ) := t^584362
+def openingPowers (t : ℕ) := t^584363
+def openingTrace (t : ℕ) := invPower t 459016
 
-def openDim (e : ℕ) := min 3000001 (max 2120149 (e+1))
-def openIndex (e : ℕ) := min 311500 (max 1000 ((min e 3000001-2378000)/3))
-def openPrice (e v : ℕ) := openIndex e + 2117599 - 2*v
+def openDim (e : ℕ) := min 3000001 (max 2084149 (e+1))
+def openIndex (e : ℕ) := min 311500 (max 1000 ((min e 3000001-2416000)/3))
+def openPrice (e v : ℕ) := openIndex e + 2081599 - 2*v
 def openGain (e v : ℕ) := 2*v + 5 - openIndex e
 def openStart (e : ℕ) := 2*openIndex e+16
 
@@ -309,7 +309,7 @@ theorem openIndex_range (e : ℕ) : 1000 ≤ openIndex e ∧ openIndex e ≤ 311
   omega
 
 theorem openStart_range (e : ℕ) : openStart e ≤ 623116 ∧
-    (2117995 ≤ e → ((Rotations.Pace.splitAt e)+10)+openStart e ≤ e) := by
+    (2081995 ≤ e → ((Rotations.Pace.splitAt e)+10)+openStart e ≤ e) := by
   unfold openStart openIndex Rotations.Pace.splitAt
   split <;> omega
 
@@ -328,7 +328,7 @@ abbrev SafeFamily (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
 
 theorem two_openingLength (big : 6000001 ≤ t) :
     2*openingLength t ≤ openingPowers t := by
-  rw [openingLength,openingPowers,pow_succ' t 622362]
+  rw [openingLength,openingPowers,pow_succ' t 584362]
   exact Nat.mul_le_mul_right _ (by omega)
 
 theorem openingLength_pos (big : 6000001 ≤ t) : 0 < openingLength t :=

@@ -259,7 +259,7 @@ theorem Tangent.weighted (h : Tangent Q J K H) (big : 6000001 ≤ t)
     (l : Thin B ε) (k : ℕ)
     (w : Weight (h.cayley (stride t)) t m D u) (ord : m + (5*k+4) + 1 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => u U * tau (B*insertions X (Sketch.spun Z U) H k))| ≤
-      (tower t 580770)⁻¹ + D*ε := by
+      (tower t 544770)⁻¹ + D*ε := by
   obtain ⟨v,p,c⟩ := w
   have r := (p.mul (h.trace big dim x z b k) big).mean big a
     (h.admissible _) ord
@@ -476,7 +476,7 @@ theorem Tangent.loop_average (h : Tangent Q J K H) (big : 6000001 ≤ t)
     (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum R B X (Sketch.spun Z U) k *
       tau (B*S*insertions X (Sketch.spun Z U) H k))| ≤
-        (tower t 580770)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
+        (tower t 544770)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
   h.weighted big dim a x z (mul_small b s) w k
     (h.loop_weight big dim x z b r e l (by omega)) (by omega)
 

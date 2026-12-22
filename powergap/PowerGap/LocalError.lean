@@ -27,7 +27,7 @@ variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
 set_option exponentiation.threshold 25000000
 variable {t i b : ℕ}
 
-theorem local_accumulate (big : 6000001 ≤ t) (dim : n ≤ (2^t)^14600000)
+theorem local_accumulate (big : 6000001 ≤ t) (dim : n ≤ (2^t)^14800000)
     (x : r ≤ 2^(t^7)) (y : p ≤ 2^(t^7)) :
     10*r*p^6*n^2591 ≤ 2^(t^8) := by
   have z := local_power_size big dim (by decide : 2591 ≤ 6130)
@@ -45,7 +45,7 @@ theorem local_accumulate (big : 6000001 ≤ t) (dim : n ≤ (2^t)^14600000)
     _ ≤ _ := (Nat.mul_le_mul_right (t^7) (show 9 ≤ t by omega)).trans_eq (by ring)
 
 theorem local_meta_small (big : 6000001 ≤ t) (large : 6000001 ≤ n)
-    (dim : n ≤ (2^t)^14600000) (x : r ≤ 2^(t^7)) (y : p ≤ 2^(t^7))
+    (dim : n ≤ (2^t)^14800000) (x : r ≤ 2^(t^7)) (y : p ≤ 2^(t^7))
     (q : η ≤ ((2:ℝ)^(t^8))⁻¹) : metaErr r (p*p) η ≤ invPower n 2591 := by
   have u : metaErr r (p*p) η = ((10*r*p^6:ℕ):ℝ)*η := by
     unfold metaErr

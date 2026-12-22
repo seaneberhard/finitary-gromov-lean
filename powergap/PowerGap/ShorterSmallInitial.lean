@@ -5,15 +5,14 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import PowerGap.Cap
 public import PowerGap.PilotPrelude
 public import PowerGap.RankPacking
-public import PowerGap.ShorterPilotOrbitExclusion
-public import PowerGap.ShorterRapidPrelude
-public import PowerGap.ShorterRapidTwoAscents
+public import PowerGap.ShorterLongerPrelude
+public import PowerGap.ShorterLongerTwoAscents
 public import PowerGap.TightRound
 
 /-! Use successive disjoint intervals of word lengths. Each is long enough to pay for its own net entirely from the covering hypothesis. -/
 
 @[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter.Rapid
+namespace BGT.Gap.Power.Rotations.Shorter.Longer
 open BGT.Gap.Power.Rotations.Sketch
 open Finset Filter Real
 open scoped Pointwise
@@ -28,7 +27,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
@@ -38,19 +37,11 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 40649) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 109964) (by decide) (by decide) (by decide)
 
-/-- An asymmetric packing bound, with no induction on the dimension. -/
-theorem projected_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
-    (mp : 0 < m) (dim : m ≤ T^300001) :
-    CoveredProducts (2^(T^64800)) m (2^(m*u^270899)) (u^570904) := by
-  have b : 6000001 ≤ T := divisorBase_start.trans scale
-  intro F _ _ _ _ W B
-  exact rank_scale mp dim b le
-    (no_ready (b.trans le) (scale.trans le) (fun r => no_design u (design_block r))) W B
 
 end Sketch
-end BGT.Gap.Power.Rotations.Shorter.Rapid
+end BGT.Gap.Power.Rotations.Shorter.Longer
 end
 
 /-! A smaller average gcd loss at an explicit larger starting parameter. -/
@@ -70,9 +61,9 @@ open scoped ComplexConjugate Classical
 
 set_option exponentiation.threshold 25000000
 
-theorem cutoff_exists : ∃ x : ℕ, x = 2^4050 := ⟨_,rfl⟩
+theorem cutoff_exists : ∃ x : ℕ, x = 2^4060 := ⟨_,rfl⟩
 def primeCutoff : ℕ := Classical.choose cutoff_exists
-theorem primeCutoff_eq : primeCutoff = 2^4050 := Classical.choose_spec cutoff_exists
+theorem primeCutoff_eq : primeCutoff = 2^4060 := Classical.choose_spec cutoff_exists
 
 /-- Keep the very large but explicit threshold out of kernel reduction. -/
 theorem base_exists : ∃ x : ℕ, x = 6000001 + 2^primeCutoff := ⟨_,rfl⟩
@@ -88,20 +79,20 @@ theorem divisorBase_start : 6000001 ≤ divisorBase :=
 namespace Spectrum
 
 theorem dividend_factor {p : ℕ} (prime : 2 ≤ p) (a : ℕ) :
-    (a+1)^4050 ≤ (if p < primeCutoff then 2^48600 else 1) * p^a := by
+    (a+1)^4060 ≤ (if p < primeCutoff then 2^48720 else 1) * p^a := by
   split
-  · let r := a/4050
+  · let r := a/4060
     have low : a+1 ≤ 2^12*2^r := by
-      have u : a+1 ≤ 4050 * (r+1) := by unfold r; omega
+      have u : a+1 ≤ 4060 * (r+1) := by unfold r; omega
       exact u.trans (Nat.mul_le_mul (by decide) (Nat.lt_two_pow_self (n := r)))
-    refine (Nat.pow_le_pow_left low 4050).trans ?_
+    refine (Nat.pow_le_pow_left low 4060).trans ?_
     rw [mul_pow,← pow_mul,← pow_mul]
     refine Nat.mul_le_mul (by rfl) ?_
-    exact (Nat.pow_le_pow_right (by decide) (Nat.div_mul_le_self a 4050)).trans
+    exact (Nat.pow_le_pow_right (by decide) (Nat.div_mul_le_self a 4060)).trans
       (Nat.pow_le_pow_left prime a)
   · rename_i big
     rw [one_mul]
-    refine (Nat.pow_le_pow_left (Nat.lt_two_pow_self (n := a) : a+1 ≤ 2^a) 4050).trans ?_
+    refine (Nat.pow_le_pow_left (Nat.lt_two_pow_self (n := a) : a+1 ≤ 2^a) 4060).trans ?_
     rw [← pow_mul,mul_comm,pow_mul]
     exact Nat.pow_le_pow_left (primeCutoff_eq.ge.trans (le_of_not_gt big)) _
 
@@ -115,12 +106,12 @@ private theorem count_minor_primes (S : Finset ℕ) (m a : ℕ) :
     (Nat.mul_le_mul_left _ (by simpa using card_le_card h))
 
 theorem divisor_degree {q : ℕ} (hq : q ≠ 0) :
-    q.divisors.card^4050 ≤ 2^(48600*primeCutoff)*q := by
+    q.divisors.card^4060 ≤ 2^(48720*primeCutoff)*q := by
   rw [Nat.card_divisors hq,← prod_pow]
-  refine (prod_le_prod (f := fun p => (q.factorization p+1)^4050) (s := q.primeFactors)
+  refine (prod_le_prod (f := fun p => (q.factorization p+1)^4060) (s := q.primeFactors)
       (fun p hp => dividend_factor (Nat.prime_of_mem_primeFactors hp).two_le _)).trans ?_
   rw [prod_mul_distrib,← Nat.prod_primeFactors_pow_factorization hq]
-  exact Nat.mul_le_mul_right _ (count_minor_primes q.primeFactors primeCutoff 48600)
+  exact Nat.mul_le_mul_right _ (count_minor_primes q.primeFactors primeCutoff 48720)
 
 theorem divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
     (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^68600) :
@@ -128,16 +119,16 @@ theorem divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
   have big := divisorBase_start.trans base
   have scale : 2^primeCutoff ≤ t :=
     (Nat.le_add_left _ 6000001).trans (divisorBase_eq.ge.trans base)
-  have c : (2:ℕ)^(48600*primeCutoff) ≤ t^745450 := by
+  have c : (2:ℕ)^(48720*primeCutoff) ≤ t^747460 := by
     rw [mul_comm,pow_mul]
-    exact (Nat.pow_le_pow_left scale 48600).trans (Nat.pow_le_pow_right (by omega) (by decide))
-  apply le_of_pow_le_pow_left₀ (by decide : (4050:ℕ) ≠ 0) (Nat.zero_le _)
+    exact (Nat.pow_le_pow_left scale 48720).trans (Nat.pow_le_pow_right (by omega) (by decide))
+  apply le_of_pow_le_pow_left₀ (by decide : (4060:ℕ) ≠ 0) (Nat.zero_le _)
   rw [mul_pow,mul_pow]
   calc
-    _ ≤ (r*q^4049)*(2^(48600*primeCutoff)*q) := Nat.mul_le_mul (by
-      rw [pow_succ' r 4049]
+    _ ≤ (r*q^4059)*(2^(48720*primeCutoff)*q) := Nat.mul_le_mul (by
+      rw [pow_succ' r 4059]
       exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left le _)) (divisor_degree hq.ne')
-    _ ≤ (t^68600*q^4049)*(t^745450*q) := Nat.mul_le_mul
+    _ ≤ (t^68600*q^4059)*(t^747460*q) := Nat.mul_le_mul
       (Nat.mul_le_mul_right _ cap) (Nat.mul_le_mul_right _ c)
     _ = _ := by rw [mul_mul_mul_comm,← pow_add,← pow_succ,← pow_mul]
 
@@ -189,36 +180,7 @@ namespace Sketch
 
 set_option exponentiation.threshold 25000000
 
-def PilotScale (u : ℕ) :=
-  ∀ v ≥ u, ∀ x ≥ v, ∀ m : ℕ, 0 < m → m ≤ v^300001 →
-    CoveredProducts (2^(v^70200)) m (2^(m*x^268199)) (x^568204)
-
 variable {u e d i r b B v x y : ℕ}
-
-theorem pilot_scale (base : divisorBase ≤ u) : PilotScale u := by
-  have c : Pilot.Sketch.primeCutoff ≤ primeCutoff := by
-    rw [Pilot.Sketch.primeCutoff_eq,primeCutoff_eq]
-    exact Nat.pow_le_pow_right (by decide) (by decide)
-  have q : Pilot.Sketch.divisorBase ≤ divisorBase := by
-    rw [Pilot.Sketch.divisorBase_eq,divisorBase_eq]
-    exact Nat.add_le_add_left (Nat.pow_le_pow_right (by decide) c) _
-  intro v h x hx m mp md
-  exact Pilot.Sketch.projected_packing (q.trans (base.trans h)) hx mp md
-
-def RapidScale (u : ℕ) :=
-  ∀ v ≥ u, ∀ x ≥ v, ∀ m : ℕ, 0 < m → m ≤ v^300001 →
-    CoveredProducts (2^(v^64800)) m (2^(m*x^270899)) (x^570904)
-
-theorem rapid_scale (base : divisorBase ≤ u) : RapidScale u := by
-  have c : Rapid.Sketch.primeCutoff ≤ primeCutoff := by
-    rw [Rapid.Sketch.primeCutoff_eq,primeCutoff_eq]
-    exact Nat.pow_le_pow_right (by decide) (by decide)
-  have q : Rapid.Sketch.divisorBase ≤ divisorBase := by
-    rw [Rapid.Sketch.divisorBase_eq,divisorBase_eq]
-    exact Nat.add_le_add_left (Nat.pow_le_pow_right (by decide) c) _
-  intro v h x hx m mp md
-  exact Rapid.Sketch.projected_packing (q.trans (base.trans h)) hx mp md
-
 theorem pilot_compare (up : 0 < u) (top : v^300001 ≤ u^(r+1))
     (line : (r+1)*x ≤ 300001*y) : v^x ≤ u^y := by
   by_contra! h

@@ -50,7 +50,7 @@ theorem order_kernel_cost (big : 6000001 ≤ u) (dim : d ≤ u^3000001) (j₀ : 
       (top.trans (Nat.pow_le_pow_right up.le (by decide : 3000005 ≤ 3000008)))).trans_lt
         (b 3000008)).trans_le (Nat.pow_le_pow_right up.le (by decide))
 
-theorem order_kernel_probe (big : 6000001 ≤ t) (hi : n ≤ (2^t)^14600000) :
+theorem order_kernel_probe (big : 6000001 ≤ t) (hi : n ≤ (2^t)^14800000) :
     4*(n^6130)^(t^4) ≤ 2^(t^8) := by
   have t₀ : 2 ≤ t^7 := (by omega : 2 ≤ t).trans (Nat.le_self_pow (by decide) _)
   have x : 2*t^7 ≤ t^8 := (Nat.mul_le_mul_right _ (by omega : 2 ≤ t)).trans_eq
@@ -60,20 +60,20 @@ theorem order_kernel_probe (big : 6000001 ≤ t) (hi : n ≤ (2^t)^14600000) :
   exact Nat.pow_le_pow_right (by decide) (by omega)
 
 theorem kernel_budget [Nontrivial E] (one : 1 ∈ C) (sym : C⁻¹ = C)
-    (big : 6000001 ≤ t) (lo : t^14600000 ≤ u) (hi : u ≤ 2^t)
+    (big : 6000001 ≤ t) (lo : t^14800000 ≤ u) (hi : u ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
     (sparse : SparseWords C l (invPower (u^3000001) 5) (2^(u^3000004)))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^3000001) 5))
     (many : 2^(u^3000010) ≤ S.card) :
     KernelBudget C S l (2^(t^8)) (2^(u^3000007)) (invPower (u^3000001) 5) := by
   have tp : 0 < t := by omega
-  have j₀ := (Nat.pow_le_pow_right tp (by decide : 4 ≤ 14600000)).trans lo
+  have j₀ := (Nat.pow_le_pow_right tp (by decide : 4 ≤ 14800000)).trans lo
   have tu := (Nat.le_self_pow (by decide : 4 ≠ 0) t).trans j₀
   have ub := big.trans tu
   have un : u ≤ u^3000001 := Nat.le_self_pow (by decide) _
   have nb := ub.trans un
   have top := (Nat.pow_le_pow_left hi 3000001).trans
-    (Nat.pow_le_pow_right (by positivity) (by decide : 3000001 ≤ 14600000))
+    (Nat.pow_le_pow_right (by positivity) (by decide : 3000001 ≤ 14800000))
   have w := order_kernel_probe big top
   have pr := probe_cost_scale (E := E) nb dim (j₀.trans un)
     (local_cost_gain big nb top) (by decide : 0+4 ≤ 990)

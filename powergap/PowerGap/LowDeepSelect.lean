@@ -22,25 +22,25 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
 variable [DecidableEq (Rot F)]
 
 set_option maxHeartbeats 350000 in
-theorem low_deep_select (big : 6000001 ≤ v) (lo : v^267893 ≤ finrank ℝ F)
-    (hi : finrank ℝ F ≤ v^275924)
-    (ex : RankExpansion (LowDeep.outer big) (v^265843) v (LowDeep.stageCount v)
-      LowDeep.blockRank (2^(v^267869)) (v^729913) (v^300001))
-    (seed : 2^(finrank ℝ F*v^267893) ≤ price s A ((LowDeep.outer big).ρ (low_deep_start v))) :
-    ∃ k : ℕ, 0 < k ∧ 2*k ≤ 2^(v^267869) ∧
-      ¬ Cap s A k (2^(v^729913)) (k*(↑(2^(v^204286):ℕ):ℝ)⁻¹) := by
+theorem low_deep_select (big : 6000001 ≤ v) (lo : v^263369 ≤ finrank ℝ F)
+    (hi : finrank ℝ F ≤ v^272531)
+    (ex : RankExpansion (LowDeep.outer big) (v^261319) v (LowDeep.stageCount v)
+      LowDeep.blockRank (2^(v^263345)) (v^726696) (v^300001))
+    (seed : 2^(finrank ℝ F*v^263369) ≤ price s A ((LowDeep.outer big).ρ (low_deep_start v))) :
+    ∃ k : ℕ, 0 < k ∧ 2*k ≤ 2^(v^263345) ∧
+      ¬ Cap s A k (2^(v^726696)) (k*(↑(2^(v^210871):ℕ):ℝ)⁻¹) := by
   classical
   have vp : 0 < v := by omega
   have pos : 0 < finrank ℝ F := lt_of_lt_of_le (pow_pos vp _) lo
   have start := (one_lt_pow₀ (by decide : (1:ℕ) < 2)
-    (Nat.mul_pos pos (pow_pos vp 267893)).ne').trans_le seed
+    (Nat.mul_pos pos (pow_pos vp 263369)).ne').trans_le seed
   have room : Roomy (LowDeep.outer big) := by unfold LowDeep.outer; apply roomy_geometric
   obtain ⟨j,E,b₁,b₂,b₃,u,B,L,R,first,sub,dp,space,idx,tracks,dens,rank,mass,stop⟩ :=
     rank_selection (tighter (LowDeep.outer big) room) (by omega) LowDeep.blockRank_steps
       (fun e => Nat.pow_le_pow_right vp (LowDeep.blockRank_base e))
       (LowDeep.projected_power_room big (by decide))
       (by unfold LowDeep.stageCount;rw [← pow_add])
-      (hi.trans (Nat.pow_le_pow_right vp (by decide : 275924 ≤ 300001))) (low_deep_slots big lo hi)
+      (hi.trans (Nat.pow_le_pow_right vp (by decide : 272531 ≤ 300001))) (low_deep_slots big lo hi)
       start (dense_linear le_rfl (low_deep_dense big _) seed)
   obtain ⟨k,len,f,a,b,apart⟩ := ex j u B dp space space idx rank dens mass stop
   have more : 1 < f.card := (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))).trans_lt b
@@ -52,14 +52,14 @@ theorem low_deep_select (big : 6000001 ≤ v) (lo : v^267893 ≤ finrank ℝ F)
   refine ⟨k,kp,len,?_⟩
   intro cap
   have small := low_deep_delta big first idx
-  have x : 0 < (↑(2^(v^204286):ℕ):ℝ) := by positivity
-  have le : (↑(2^(v^204286):ℕ):ℝ)⁻¹ ≤ (LowDeep.outer big).δ j := by
+  have x : 0 < (↑(2^(v^210871):ℕ):ℝ) := by positivity
+  have le : (↑(2^(v^210871):ℕ):ℝ)⁻¹ ≤ (LowDeep.outer big).δ j := by
     rw [← one_div,div_le_iff₀ x,mul_comm]
     exact le_trans (by norm_num) small
   change Tracks u A B L R (3/4*(LowDeep.outer big).δ j) at tracks
   have cp : 0 ≤ (LowDeep.outer big).δ j := (inv_nonneg.mpr x.le).trans le
   refine b.not_ge (cap.pullback tracks sub (by positivity) (by positivity) ?_ f a apart)
-  have y : (0:ℝ) ≤ ((↑(2^(v^267869):ℕ):ℝ)^100)⁻¹ := by positivity
+  have y : (0:ℝ) ≤ ((↑(2^(v^263345):ℕ):ℝ)^100)⁻¹ := by positivity
   linarith only [mul_le_mul_of_nonneg_left le (Nat.cast_nonneg k),y]
 
 end Sketch

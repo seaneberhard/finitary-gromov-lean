@@ -5,7 +5,7 @@ public import PowerGap.BulkBudget
 public import PowerGap.ClosingDiscComplex
 public import PowerGap.ClosingDiscRegular
 public import PowerGap.ClosingDiscShift
-public import PowerGap.ClosingSampleCost
+public import PowerGap.ClosingProjectionCapture
 public import PowerGap.PilotPrelude
 
 /-! Weighted sums of consecutive shifts have Hilbert–Schmidt norm at most the square root of twice the length. -/

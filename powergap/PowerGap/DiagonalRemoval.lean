@@ -37,11 +37,11 @@ theorem DiagonalLift.removal [Nonempty D] {F : Type} [NormedAddCommGroup F] [Inn
     (tier : Tier b a u ε) (ord : Fintype.card W ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 816360) (tower t 816240)⁻¹ Q)
+      (blockTrack t n h*tower t 796960) (tower t 796840)⁻¹ Q)
     (T : F) (norm : ‖T‖ ≤ 1)
     (fix : ∀ V ∈ relatives l U, ‖T - liftRot b c V T‖ ≤ ε) :
     energy (shadow q (f.contract q (fun x => ⟪T,c x⟫))) ≤ 8*links b J K i (shadow q (f.contract q (fun x => ⟪T,c x⟫)))
-      + (Fintype.card D:ℝ)^2 * (tower t 407800)⁻¹ := by
+      + (Fintype.card D:ℝ)^2 * (tower t 398100)⁻¹ := by
   obtain ⟨pos,sm,size,_⟩ := tier_space tier.bound a ord (f.inc i) rank
   obtain ⟨_,small,_,room⟩ := tier_space tier.bound a
     ((Fintype.card_le_of_injective f.inc f.inj).trans ord) i rank

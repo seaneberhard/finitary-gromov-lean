@@ -4,10 +4,10 @@ module
 public import PowerGap.BulkGrid
 public import PowerGap.FasterBulkCycle
 public import PowerGap.FasterCoreTrace
+public import PowerGap.FasterGramMean
 public import PowerGap.FasterJetSeparation
 public import PowerGap.FasterJointCluster
 public import PowerGap.FasterPlaneCommon
-public import PowerGap.FasterQuadMean
 public import PowerGap.FasterSphericalCode
 public import PowerGap.Labels
 public import PowerGap.PilotPrelude

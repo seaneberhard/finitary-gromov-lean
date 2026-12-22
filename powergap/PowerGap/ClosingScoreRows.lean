@@ -167,10 +167,10 @@ variable [FiniteDimensional ℝ E] {I : Type} [Finite I] {s : Finset I} {R : I �
 theorem spread_jump {x y : ℕ} (p : Ready big i h s R J K) (d : Design law Q q t i h s R J K)
     (one : 1 ∈ H) (sym : H⁻¹ = H) (inside : ∀ j ∈ law.atoms, j.2 ∈ H)
     (inc : S ⊆ H) (diff : relatives S id ⊆ H)
-    (sep : Apart S (invPower t x)) (many : 2^(finrank ℝ E*t^2185989) < S.card)
+    (sep : Apart S (invPower t x)) (many : 2^(finrank ℝ E*t^2135989) < S.card)
     (small : 800 ≤ x) (large : x ≤ 530000) (eq : y = max 800 (x-(x-12)/3)) :
     ∃ A ⊆ H^(coarseBlock t (2^(t^4))), Apart A (invPower t y) ∧
-      2^(finrank ℝ E*t^2185974) < A.card := by
+      2^(finrank ℝ E*t^2135974) < A.card := by
   let := Ready.nontrivial p
   have inv (j) (hj : j ∈ law.atoms) : j.2⁻¹ ∈ H := by
     have e : j.2⁻¹ ∈ H⁻¹ := mem_inv.mpr ⟨_,inside j hj,rfl⟩
@@ -199,16 +199,16 @@ theorem spread_jump {x y : ℕ} (p : Ready big i h s R J K) (d : Design law Q q 
     (scale_span big (by omega) (by omega)) one sym ((by omega : 1 ≤ 2*l+1).trans (block_short big l))
     m short (fun _ lo hi => spread_rise (d := x-y) big (by omega) (by omega) rfl (by omega)
       lo hi rise (by omega)) Subset.rfl far
-    ((pack_cost big finrank_pos (by decide : 2185974+5 ≤ 2185988)).trans_lt bound)
+    ((pack_cost big finrank_pos (by decide : 2135974+5 ≤ 2135988)).trans_lt bound)
 
 theorem spread_finish {x y : ℕ} (p : Ready big i h s R J K) (d : Design law Q q t i h s R J K)
     (one : 1 ∈ H) (sym : H⁻¹ = H) (inside : ∀ j ∈ law.atoms, j.2 ∈ H)
     (inc : S ⊆ H) (diff : relatives S id ⊆ H)
-    (sep : Apart S (invPower t x)) (many : 2^(finrank ℝ E*t^2185989) < S.card)
+    (sep : Apart S (invPower t x)) (many : 2^(finrank ℝ E*t^2135989) < S.card)
     (small : 800 ≤ x) (large : x ≤ 530000) (eq : y = max 800 (x-(x-12)/3))
     (mix : Mixes law (invPower t (y+y/37+10))) :
     ∃ f ⊆ H^(stairLength t (2^(t^4)) 33), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^2185809) < f.card := by
+      2^(finrank ℝ E*t^2135809) < f.card := by
   let := Ready.nontrivial p
   obtain ⟨a,sa,fa,ca⟩ := spread_jump p d one sym inside inc diff sep many small large eq
   let m := coarseBlock t (2^(t^4))
@@ -222,7 +222,7 @@ theorem spread_finish {x y : ℕ} (p : Ready big i h s R J K) (d : Design law Q 
     have g : z.2 ∈ H^1 := by simpa using inside z hz
     simpa using mul_mem_mul (show z.2 ∈ A from pow_subset_pow_right one (by omega : 1 ≤ m+m) g) ha
   have sep₂ : Separated id a (invPower t y) := fa
-  obtain ⟨f,sf,af,cf⟩ := stair_amplify (d := y/37) (j := 32) (k := 2185809) big
+  obtain ⟨f,sf,af,cf⟩ := stair_amplify (d := y/37) (j := 32) (k := 2135809) big
     (by omega) (by omega) (by omega) (by omega) le_rfl (by omega) (by omega)
     finrank_pos ha ia (relatives_block sym sa) v mix Subset.rfl sep₂ ca
   refine ⟨f,sf.trans ?_,af,cf⟩
@@ -402,12 +402,12 @@ set_option exponentiation.threshold 25000000
 variable [FiniteDimensional ℝ E] {I : Type} [Finite I] {s : Finset I} {R : I → Rot E}
   {i h : ℕ} {big : 6000001 ≤ t}
 theorem spread_amplify {U w : Finset I} {x y z : ℕ} (p : Ready big i h U R J K) (d : Design law Q q t i h U R J K)
-    (small : 1200 ≤ x) (large : x ≤ 407301) (eq : y = x-min 184000 ((x-11)/3))
+    (small : 1200 ≤ x) (large : x ≤ 432301) (eq : y = x-min 184000 ((x-11)/3))
     (zeq : z = max 800 (y-(y-12)/3)) (mix : Mixes law (invPower t (z+z/37+10)))
     (sub : w ⊆ U) (sep : Separated R w (invPower t x))
-    (many : 2^(finrank ℝ E*t^2185995) < w.card) (j : ℕ) :
+    (many : 2^(finrank ℝ E*t^2135995) < w.card) (j : ℕ) :
     ∃ f ⊆ (relatives U R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^2185809) < f.card := by
+      2^(finrank ℝ E*t^2135809) < f.card := by
   let := Ready.nontrivial p
   let D := relatives U R
   have one : 1 ∈ D := Ready.has_one p
@@ -428,7 +428,7 @@ theorem spread_amplify {U w : Finset I} {x y z : ℕ} (p : Ready big i h U R J K
     (scale_span big (by omega) (by omega)) one sym (by omega : 1 ≤ m) diff short
     (fun _ lo hi => step_rise (d := min 184000 ((x-11)/3)) big (by omega) (by omega) rfl (by omega)
       lo hi p d frozen (by omega)) Subset.rfl apart
-    ((pack_cost big finrank_pos (by decide : 2185989+5 ≤ 2185994)).trans_lt bound)
+    ((pack_cost big finrank_pos (by decide : 2135989+5 ≤ 2135994)).trans_lt bound)
   let A := D^(m+m)
   have ha : 1 ∈ A := one_mem_pow one
   have ia : A⁻¹ = A := by unfold A; rw [← inv_pow,sym]
@@ -471,12 +471,12 @@ set_option exponentiation.threshold 25000000
 
 variable [FiniteDimensional ℝ E] {I : Type} [Finite I] {s : Finset I} {R : I → Rot E}
   {i h : ℕ} {big : 6000001 ≤ t}
-theorem spread_mix_room {e x y z : ℕ} (l : 2185995 ≤ e) (u : e ≤ 3000001)
-    (a : x = max 1200 ((e-2185995)/2+10))
+theorem spread_mix_room {e x y z : ℕ} (l : 2135995 ≤ e) (u : e ≤ 3000001)
+    (a : x = max 1200 ((e-2135995)/2+10))
     (b : y = x-min 184000 ((x-11)/3))
     (c : z = max 800 (y-(y-12)/3)) :
     Rotations.Closing.splitAt e+2+((z+z/37+10)+(z+z/37+10)) < e := by
-  have v : x ≤ 407301 := by omega
+  have v : x ≤ 432301 := by omega
   have g : (z+z/37+10)+(z+z/37+10) ≤ max 1800 x := by
     clear l u a
     omega
@@ -488,19 +488,19 @@ theorem spread_mix_room {e x y z : ℕ} (l : 2185995 ≤ e) (u : e ≤ 3000001)
 theorem spread_letters (p : Ready big i h s R J K) (d : Design law Q q t i h s R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives s R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^2185809) < f.card := by
+      2^(finrank ℝ E*t^2135809) < f.card := by
   let := Ready.nontrivial p
   obtain ⟨e,sc⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
-  let x := max 1200 ((e-2185995)/2+10)
+  let x := max 1200 ((e-2135995)/2+10)
   have l := sc.lo
   have h := sc.hi
   have low : 1200 ≤ x := by unfold x; omega
-  have high : x ≤ 407301 := by unfold x; omega
-  have u : 2*(invPower t x)^2 ≤ invPower t (e+1-2185989) := by
+  have high : x ≤ 432301 := by unfold x; omega
+  have u : 2*(invPower t x)^2 ≤ invPower t (e+1-2135989) := by
     rw [sq,invPower_mul]
     exact invPower_gain big (by unfold x; omega) (by norm_num)
-  obtain ⟨u,ss,large,far⟩ := Ready.scaled_packing (u := e+1-2185989)
+  obtain ⟨u,ss,large,far⟩ := Ready.scaled_packing (u := e+1-2135989)
     (sc.upto.trans (Nat.pow_le_pow_right (by omega) (by omega))) p (invPower_pos big _) u
   exact spread_amplify p d low (by omega) rfl rfl
     (all_scales p d sc.lower (by rw [sc.split_eq]; exact spread_mix_room l h rfl rfl rfl)) ss far large j
@@ -539,7 +539,7 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
 theorem stair_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^2185809) < f.card := by
+      2^(finrank ℝ E*t^2135809) < f.card := by
   exact spread_letters p d j
 end Sampling
 end Sketch
@@ -576,7 +576,7 @@ theorem coarse_ceiling (p : Ready big i h S R J K) (d : Design law Q q t i h S R
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (ep : 0 < ε) (coarse : ε ≤ invPower t 100)
     (fine : 2*fixedFine t ≤ fixedS t) (gap : 4*fixedFine t ≤ ε)
-    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^2185809) :
+    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^2135809) :
     ε^2/32 < 1-meanScore a := by
   let := Ready.nontrivial p
   by_contra! high
@@ -630,12 +630,12 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem score_path_at (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {r₀ : ℕ} (low' : 1 ≤ r₀) (top : r₀ ≤ 2184799)
+    {r₀ : ℕ} (low' : 1 ≤ r₀) (top : r₀ ≤ 2134799)
     (prec : 64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t r₀)
     (o : LargeOrbit (relatives S R) t q j b c) (seed : u ≤ meanScore b)
     (positive : 10*invPower t r₀ ≤ u) (ep : 0 < ε) (tiny : ε ≤ invPower t 100)
     (gap : 4*fixedFine t ≤ ε) (price : c.card ≤ 2^k*b.card)
-    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^2185809)
+    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^2135809)
     (vp : 0 ≤ v) (low : v ≤ ε^2/32) (slack : 320000*invPower t r₀ ≤ u*v) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k n*f.card ∧ u ≤ meanScore f ∧
       ((15999/8000)^n*u)*(1-meanScore f) ≤ meanScore f := by
@@ -659,7 +659,7 @@ theorem score_path (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
     (o : LargeOrbit (relatives S R) t q j b c) (seed : u ≤ meanScore b)
     (positive : 10*invPower t 2000 ≤ u) (ep : 0 < ε) (tiny : ε ≤ invPower t 100)
     (gap : 4*fixedFine t ≤ ε) (price : c.card ≤ 2^k*b.card)
-    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^2185809)
+    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^2135809)
     (vp : 0 ≤ v) (low : v ≤ ε^2/32) (slack : 320000*invPower t 2000 ≤ u*v) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k n*f.card ∧ u ≤ meanScore f ∧
       ((15999/8000)^n*u)*(1-meanScore f) ≤ meanScore f :=
@@ -670,7 +670,7 @@ theorem score_limit (p : Ready big i h S R J K) (d : Design law Q q t i h S R J 
     (o : LargeOrbit (relatives S R) t q j b c) (seed : u ≤ meanScore b)
     (positive : 10*invPower t 2000 ≤ u) (ep : 0 < ε) (tiny : ε ≤ invPower t 100)
     (gap : 4*fixedFine t ≤ ε) (price : c.card ≤ 2^k*b.card)
-    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^2185809)
+    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^2135809)
     (vp : 0 ≤ v) (low : v ≤ ε^2/32) (slack : 320000*invPower t 2000 ≤ u*v) :
     (15999/8000)^n*(u*v) ≤ 1 := by
   obtain ⟨a,r,h,z,_,g⟩ := score_path p d o seed positive ep tiny gap price budget vp low slack

@@ -1,11 +1,11 @@
 /- Lean proofs for the group growth gap, 21 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.PaceMatFrame
-public import PowerGap.PacePaddedEnergy
+public import PowerGap.PaceGramMean
+public import PowerGap.PaceMatTensor
 public import PowerGap.PaceProjectionCapture
-public import PowerGap.PaceQuadMean
-public import PowerGap.PaceSlotPairs
+public import PowerGap.PaceRowContraction
+public import PowerGap.PaceThreeSlots
 public import PowerGap.PilotPrelude
 
 /-! Applying an operator in the first slot. Estimates for low rank projections and flat complements. -/
@@ -430,22 +430,22 @@ variable {t i h : ℕ} {big : 6000001 ≤ t} {H : Submodule ℝ (E ⊗[ℝ] E)}
 
 theorem Ready.pair_rows (a : Ready big i h s U J K)
     (fixed : Fixed (relatives s U) (fun V => congrIsometry V V)
-      H.starProjection (blockTrack t i h*tower t 627010))
+      H.starProjection (blockTrack t i h*tower t 589010))
     (dim : finrank ℝ H ≤ t^(pairIndex t (finrank ℝ E))) {G : Submodule ℝ (E ⊗[ℝ] E)}
     (inc : G ≤ H) (cols : finrank ℝ G ≤ t^(columnIndex t (finrank ℝ E))) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
       ∀ Y ∈ G, ‖Y‖ = 1 → PairHarmonic J K Y → 1/16 ≤ ‖firstOp Q.starProjection Y‖ := by
   have p := (block_δ big i).le.trans (block_base big i h)
-  have ep := mul_nonneg p (tower_pos t 627010).le
-  have ee := mul_nonneg p (tower_pos t 627025).le
+  have ep := mul_nonneg p (tower_pos t 589010).le
+  have ee := mul_nonneg p (tower_pos t 589025).le
   have m := mass_record big dim cols
   have hom : ∀ z ∈ s, Fixed s (fun x => congrIsometry ((U z)⁻¹*U x) ((U z)⁻¹*U x))
-      H.starProjection (blockTrack t i h*tower t 627010) :=
+      H.starProjection (blockTrack t i h*tower t 589010) :=
     fun z hz x hx => fixed _ (mem_image.mpr ⟨(z,x),mem_product.mpr ⟨hz,hx⟩,rfl⟩)
   obtain ⟨u,V,hard,act⟩ := ScalarCells.pair_rectangle a.cells hom inc (mass_fit big i h) m
   have cap : ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures u V (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 627025) (tower t 626840)⁻¹ Q := by
-    apply CaptureBudget.common (m := 2^(t^626850)) (g := (tower t 626860)⁻¹)
+      Captures u V (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 589025) (tower t 588840)⁻¹ Q := by
+    apply CaptureBudget.common (m := 2^(t^588850)) (g := (tower t 588860)⁻¹)
       (τ := (outer big).τ i-4*blockTrack t i h)
     refine ⟨hard,capture_dim big a.rank,ee,inv_pos.mpr (tower_pos _ _),?_,
       inv_nonneg.mpr (tower_pos _ _).le,?_,?_⟩
@@ -461,16 +461,16 @@ theorem Ready.pair_rows (a : Ready big i h s U J K)
         (mass_record big dim (k := 1) (one_le_pow₀ (by omega : 1 ≤ t)))) ⟨Y,inc hy⟩ yn.le
   have md := mass_dim big a.rank
   have pos : 0 < finrank ℝ E := (pow_pos (by omega : 0 < t) _).trans_le a.rank
-  have ok : blockTrack t i h*tower t 627025 ≤ (outer big).τ i-4*blockTrack t i h := by
+  have ok : blockTrack t i h*tower t 589025 ≤ (outer big).τ i-4*blockTrack t i h := by
     refine le_trans ?_ (mass_capture big a.dim a.stage)
     rw [inv_inv]
-    have z := le_mul_of_one_le_left ee (tower_one t 626850)
-    have w := le_mul_of_one_le_left (ee.trans z) (tower_one t 626860)
+    have z := le_mul_of_one_le_left ee (tower_one t 588850)
+    have w := le_mul_of_one_le_left (ee.trans z) (tower_one t 588860)
     exact (z.trans w).trans (le_mul_of_one_le_left (ee.trans (z.trans w))
       (one_le_pow₀ (by exact_mod_cast pos)))
   have b := mass_peel big a.dim i h
   obtain ⟨P,rk,mv,fl,_⟩ := peel_move yn.le hard pos (by omega) (act Y hy yn) (b.trans ok)
-  have f : Fixed u V P.starProjection (blockTrack t i h*tower t 627025) :=
+  have f : Fixed u V P.starProjection (blockTrack t i h*tower t 589025) :=
     fun x hx => (mv x hx).trans b
   have tiny : threshold t ≤ 1/2 :=
     inv_le_of_inv_le₀ (by norm_num) (by
@@ -711,7 +711,7 @@ variable {A B X : Type} [Fintype A] [Fintype B] [Fintype X]
 
 theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 1)
     (fix : moves (relatives s U) (fun V => congrIsometry V V) (reframe e b v)
-      (blockTrack t i h*tower t 626960))
+      (blockTrack t i h*tower t 588960))
     (kill : ∀ y, PairHarmonic J K (reframe e b v y)) :
     purity e v ≤ (512*(power t (splitSize t (finrank ℝ E))*‖mat (raw v)‖))^2 + 2*(power t (pairIndex t (finrank ℝ E)))⁻¹ := by
   rw [purity_eq e b]
@@ -734,7 +734,7 @@ theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 
     (mul_inv_cancel₀ (power_pos big (pairIndex t (finrank ℝ E))).ne').ge
   obtain ⟨u,k,sep,lo⟩ := cut_top (inv_pos.mpr (tower_pos t 3)) (inv_pos.mpr (power_pos big _)) pay nn tr
   have stab : Fixed (relatives s U) (fun V => congrIsometry V V)
-      (axis f u).starProjection (blockTrack t i h*tower t 627010) := by
+      (axis f u).starProjection (blockTrack t i h*tower t 589010) := by
     intro V hv
     have h := d.cut (X := op (congrIsometry V V)) sep (inv_pos.mpr (tower_pos t 3))
       (fix.comm mass V hv)

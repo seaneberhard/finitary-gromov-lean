@@ -18,21 +18,21 @@ set_option exponentiation.threshold 25000000
 
 variable {t k d j z : ℕ}
 
-theorem ramsey_cost (big : 6000001 ≤ t) (dp : 0 < d) (modest : z ≤ 650000)
-    (budget : k ≤ d*t^1549799) :
-    2^k*(t^(z+1)*(t^(z+1)*(2^(d*t^811888)+1)^(t^(z+1)))) ≤ 2^(d*t^1549809) := by
-  let M := d*t^811888
+theorem ramsey_cost (big : 6000001 ≤ t) (dp : 0 < d) (modest : z ≤ 708000)
+    (budget : k ≤ d*t^1535799) :
+    2^k*(t^(z+1)*(t^(z+1)*(2^(d*t^792488)+1)^(t^(z+1)))) ≤ 2^(d*t^1535809) := by
+  let M := d*t^792488
   let N := t^(z+1)
   have p : 0 < t := by omega
   have mp : 0 < M := Nat.mul_pos dp (pow_pos p _)
   have u : 2^M+1 ≤ 2^(M+1) := Nat.pow_lt_pow_right (by decide : 1 < 2) (by omega)
   have h : N ≤ 2^N := (Nat.lt_two_pow_self (n := N)).le
-  have half : M*N ≤ d*t^1549799 := by
+  have half : M*N ≤ d*t^1535799 := by
     unfold M N
     rw [mul_assoc,← pow_add]
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right p (by omega))
   have m : N ≤ M*N := Nat.le_mul_of_pos_left _ mp
-  have wide : 5*(d*t^1549799) ≤ d*t^1549809 := by
+  have wide : 5*(d*t^1535799) ≤ d*t^1535809 := by
     rw [mul_left_comm]
     apply Nat.mul_le_mul_left
     refine (Nat.mul_le_mul_right _ (by omega : 5 ≤ t)).trans ?_
@@ -50,8 +50,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 theorem bridge_size (p : Ready big i h S R J K) (r : Design law Q q t i h S R J K)
     (o : ArcOrbit (relatives S R) t q j P b c) (price : c.card ≤ 2^k*a.card)
-    (budget : k ≤ finrank ℝ E*t^1549799) (modest : z ≤ 650000) :
-    t^(z+1)*(t^(z+1)*(2^(finrank ℝ E*t^811888)+1)^(t^(z+1))) ≤ a.card := by
+    (budget : k ≤ finrank ℝ E*t^1535799) (modest : z ≤ 708000) :
+    t^(z+1)*(t^(z+1)*(2^(finrank ℝ E*t^792488)+1)^(t^(z+1))) ≤ a.card := by
   let := Ready.nontrivial p
   obtain ⟨s,sub,ap,many⟩ := Sampling.stair_letters p r j
   have cover (V : Rot E) (w : V ∈ s) : ∃ U ∈ c, separation V U ≤ invPower t 200 := by

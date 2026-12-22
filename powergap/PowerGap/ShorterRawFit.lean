@@ -5,8 +5,7 @@ public import PowerGap.PilotPrelude
 public import PowerGap.ShorterPairMass
 public import PowerGap.ShorterProjectionCapture
 public import PowerGap.ShorterRankUpgrade
-public import PowerGap.ShorterSampleCost
-public import PowerGap.ShorterSlotPairs
+public import PowerGap.ShorterThreeSlots
 
 /-! The high mass is squared in the sampling variance. Even a split rank larger than the sample length is affordable. -/
 
@@ -51,29 +50,29 @@ theorem small_cost {j d f r w m k m₀ : ℝ} (dp : 0 < d) (fp : 0 ≤ f) (wp : 
   linarith only [hi,lo,u,v]
 
 theorem small_debit {t d j : ℕ} {f : ℝ} (big : 6000001 ≤ t)
-    (dim : d ≤ t^3000001) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^2150799*d)
+    (dim : d ≤ t^3000001) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^2104799*d)
     (ord : j ≤ t^65) (dp : 0 < (d:ℝ)) (fp : 0 ≤ f) (flat : (d:ℝ)*f ≤ 10) :
-    2*((2/power t 2150864)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t (pairIndex t d))⁻¹))+
-      (2/power t 2150864)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 2150864))^3)
+    2*((2/power t 2104864)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t (pairIndex t d))⁻¹))+
+      (2/power t 2104864)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 2104864))^3)
       ≤ (power t 3000518)⁻¹ * samplingScale (power t 3000001) d := by
   have test := sample_fit big ord
-  have wp := power_pos big 2150799
+  have wp := power_pos big 2104799
   have kp := power_pos big 520
-  have a : (j:ℝ)*(2/power t 2150864) ≤ 1/2 := by
+  have a : (j:ℝ)*(2/power t 2104864) ≤ 1/2 := by
     refine test.trans ?_
     rw [div_le_div_iff₀ wp (by norm_num)]
-    linarith only [power_big big 2150799 (by decide)]
-  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 2150799*d := by
+    linarith only [power_big big 2104799 (by decide)]
+  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 2104799*d := by
     rw [sq,power_mul,mul_comm,power_mul]
     unfold power
     exact_mod_cast sz
-  have low (k : ℕ) (h : 3000521 ≤ 2150799+k) : power t 520*(d:ℝ) ≤ power t 2150799*power t k := by
+  have low (k : ℕ) (h : 3000521 ≤ 2104799+k) : power t 520*(d:ℝ) ≤ power t 2104799*power t k := by
     rw [power_mul]
     refine (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr dim) kp.le).trans ?_
     change power t 520*power t 3000001 ≤ _
     rw [power_mul]
     exact power_mono big h
-  have debit : power t 520*(d:ℝ) ≤ power t 2150799*power t (pairIndex t d) := by
+  have debit : power t 520*(d:ℝ) ≤ power t 2104799*power t (pairIndex t d) := by
     unfold power
     exact_mod_cast pair_room big dim
   have g := small_cost dp fp wp (Nat.cast_nonneg j) (power_pos big _) kp
@@ -116,20 +115,20 @@ theorem mass_lists (a : Ready big i h s U J K) (b : OrthonormalBasis D ℝ E)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
     (fixed : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (blockTrack t i h*tower t 606960))
+        (blockTrack t i h*tower t 564960))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
-    ∃ u : I → Table (Fin (t^2150864)) D,
+    ∃ u : I → Table (Fin (t^2104864)) D,
       ‖sampled u v - raw v‖^2 ≤
         (power t 3000518)⁻¹ * samplingScale (power t 3000001) (finrank ℝ E) ∧
-      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^2150864)) := by
+      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^2104864)) := by
   have tp : 0 < t := by omega
-  have : NeZero (t^2150864) := ⟨by positivity⟩
-  have fit : (Fintype.card I:ℝ)*(2/(Fintype.card (Fin (t^2150864)):ℝ)) ≤ 1/2 := by
+  have : NeZero (t^2104864) := ⟨by positivity⟩
+  have fit : (Fintype.card I:ℝ)*(2/(Fintype.card (Fin (t^2104864)):ℝ)) ≤ 1/2 := by
     rw [Fintype.card_fin]
     refine (sample_fit big ord).trans ?_
     rw [div_le_div_iff₀ (power_pos big _) (by norm_num)]
-    linarith only [power_big big 2150799 (by decide)]
-  have sz : t^((splitSize t (finrank ℝ E))+(splitSize t (finrank ℝ E))+520) ≤ t^2150799*finrank ℝ E := by
+    linarith only [power_big big 2104799 (by decide)]
+  have sz : t^((splitSize t (finrank ℝ E))+(splitSize t (finrank ℝ E))+520) ≤ t^2104799*finrank ℝ E := by
     have h := Nat.le_log_of_pow_le (by omega : 1 < t) a.rank
     have pos := (pow_pos tp _).trans_le a.rank
     refine le_trans ?_ (Nat.mul_le_mul_left _ (Nat.pow_log_le_self t pos.ne'))
@@ -174,7 +173,7 @@ namespace Sketch
 set_option exponentiation.threshold 25000000
 variable {t d : ℕ}
 
-def turns (t d : ℕ) := min 1600 ((Nat.log t d-2150919)/1014+2)
+def turns (t d : ℕ) := min 1600 ((Nat.log t d-2104919)/1014+2)
 def turnRank (t d : ℕ) := 507*turns t d - 8
 def turnError (t d : ℕ) := 507*turns t d + 1
 
@@ -187,18 +186,18 @@ theorem turns_target (t d : ℕ) : turnRank t d+8 ≤ 507*turns t d := by
   unfold turnRank
   omega
 
-theorem turns_fee (big : 6000001 ≤ t) (rank : t^2150996 ≤ d) :
+theorem turns_fee (big : 6000001 ≤ t) (rank : t^2104996 ≤ d) :
     8*power t ((splitSize t d) + turnError t d) ≤ (d:ℝ) := by
   have n := Nat.le_log_of_pow_le (by omega : 1 < t) rank
   have u : (splitSize t d) + turnError t d < Nat.log t d := by
     have h := (rank_lines n).2
     unfold turnError turns
     omega
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 2150996).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 2104996).trans_le rank
   exact (power_gain big u (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
 
 theorem turns_fit (big : 6000001 ≤ t) (dim : d ≤ t^3000001) :
-    d ≤ t^(2150919+(turnRank t d+turnRank t d)) := by
+    d ≤ t^(2104919+(turnRank t d+turnRank t d)) := by
   have v : 1 < t := by omega
   have n := (Nat.log_mono_right dim).trans_eq (Nat.log_pow v _)
   refine (Nat.lt_pow_succ_log_self v d).le.trans (Nat.pow_le_pow_right (by omega) ?_)
@@ -652,18 +651,18 @@ theorem freeze [Nonempty D] (ne : s.Nonempty) (U : L → Rot E)
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^606730)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^564730)
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 606960))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 564960))
     (u : I → Table (Fin (t^624000)) D)
     (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^624000))) :
     ∃ r ⊆ s, r.Nonempty ∧
-      price s U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^2150968)*price r U ((weak big).ρ 0) ∧
+      price s U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^2104968)*price r U ((weak big).ρ 0) ∧
       ∀ x ∈ r, ∀ y ∈ r,
         ‖(op (U x) - op (U y))*mat (sampled u v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
   have : NeZero (t^624000) := ⟨by positivity⟩
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^4301994)).trans_le
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^4209994)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨r,sub,n,keep,fix⟩ := freeze ne U b u (t^9) ((weak big).ρ 0)
   refine ⟨r,sub,n,keep.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)),
@@ -682,7 +681,7 @@ theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
   have p := padded_motion b (mul_nonneg ((block_δ big i).le.trans (block_base big i h))
     (tower_pos _ _).le) (test _ m) (fix y hy x hx) (pad_cost big d d) (pad_cost big sz d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 606740) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 564740) (by decide)
     (test_small big a.index a.stage) (by positivity) (array_size big d ord)))
 
 end Sketch
@@ -775,7 +774,7 @@ variable {E L : Type} [Finite L] [NormedAddCommGroup E] [InnerProductSpace ℝ E
 
 theorem scalar_cut (a : Ready big i h s U J K)
     (symm : D.toLinearMap.IsSymmetric)
-    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 606960)) :
+    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 564960)) :
     ∃ (θ : ℝ) (P : Submodule ℝ E), |θ| ≤ ‖D‖ ∧ finrank ℝ P < 2*t^(splitSize t (finrank ℝ E)) ∧
       ‖Pᗮ.starProjection * (D-θ • 1)‖ ≤ (tower t 4)⁻¹ := by
   let p := blockStages (splitSize t (finrank ℝ E)) big a.dim a.index
@@ -784,8 +783,8 @@ theorem scalar_cut (a : Ready big i h s U J K)
   have f : (finrank ℝ E : ℝ)^2*(p.g⁻¹*(2*p.test h)) ≤
       (outer big).τ i-4*blockTrack t i h :=
     le_sub_iff_add_le.mpr (p.fit h a.stage _ le_rfl)
-  have tiny : blockTrack t i h * tower t 606960 ≤ 2*p.test h := by
-    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 606960 ≤ 607035))
+  have tiny : blockTrack t i h * tower t 564960 ≤ 2*p.test h := by
+    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 564960 ≤ 565035))
       ((block_δ big i).le.trans (block_base big i h))).trans ?_
     exact le_mul_of_one_le_left (p.ep _ a.stage) (by norm_num)
   have g (y) (hy : y ∈ s) : ‖D*op ((U x)⁻¹*U y)-op ((U x)⁻¹*U y)*D‖ ≤ 2*p.test h :=

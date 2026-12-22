@@ -44,18 +44,18 @@ theorem freeze [Nonempty D] (ne : s.Nonempty) (U : L → Rot E)
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^816130)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^796730)
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 816360))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 796960))
     (u : I → Table (Fin (t^624000)) D)
     (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^624000))) :
     ∃ r ⊆ s, r.Nonempty ∧
-      price s U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^1549968)*price r U ((weak big).ρ 0) ∧
+      price s U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^1535968)*price r U ((weak big).ρ 0) ∧
       ∀ x ∈ r, ∀ y ∈ r,
         ‖(op (U x) - op (U y))*mat (sampled u v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
   have : NeZero (t^624000) := ⟨by positivity⟩
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3099994)).trans_le
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3071994)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨r,sub,n,keep,fix⟩ := freeze ne U b u (t^9) ((weak big).ρ 0)
   refine ⟨r,sub,n,keep.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)),
@@ -74,7 +74,7 @@ theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
   have p := padded_motion b (mul_nonneg ((block_δ big i).le.trans (block_base big i h))
     (tower_pos _ _).le) (test _ m) (fix y hy x hx) (pad_cost big d d) (pad_cost big sz d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 816140) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 796740) (by decide)
     (test_small big a.index a.stage) (by positivity) (array_size big d ord)))
 
 end Sketch

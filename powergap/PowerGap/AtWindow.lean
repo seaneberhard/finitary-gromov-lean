@@ -47,58 +47,58 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable [DecidableEq (Rot E)] {i h j : ℕ} {big : 6000001 ≤ t}
 
-theorem final_split_square (e : ℕ) (lo : 1869999 ≤ e) :
-    2*(Rotations.splitAt e)+54 ≤ e+1547999 := by
+theorem final_split_square (e : ℕ) (lo : 1872499 ≤ e) :
+    2*(Rotations.splitAt e)+54 ≤ e+1533999 := by
   rw [splitAt_eq]
   omega
 
-theorem final_flat (e : ℕ) (hi : 2362900 ≤ e) :
-    2*min 407700 (max 1700 ((e-1547199)/2)) = 815400 := by
+theorem final_flat (e : ℕ) (hi : 2329500 ≤ e) :
+    2*min 398000 (max 1700 ((e-1533199)/2)) = 796000 := by
   omega
 
-theorem final_split_cost (e : ℕ) (lo : 2362900 ≤ e) :
-    2*(Rotations.splitAt e)+815400+2 ≤ 2*e ∧
-      2*(Rotations.splitAt e)+2 ≤ e+1547900 := by
+theorem final_split_cost (e : ℕ) (lo : 2329500 ≤ e) :
+    2*(Rotations.splitAt e)+796000+2 ≤ 2*e ∧
+      2*(Rotations.splitAt e)+2 ≤ e+1533900 := by
   rw [splitAt_eq]
   constructor <;> omega
 
 theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 4550005 ≤ 2186100+1547999+r)
-    (room : z+t^r ≤ t^816049) {W : Rot E}
+    {r z : ℕ} (fee : 4536005 ≤ 2205500+1533999+r)
+    (room : z+t^r ≤ t^796649) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (powerLength t (finrank ℝ E)) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
-      c.card ≤ 2^(2*(finrank ℝ E*t^1547999))*b.card ∧
+      c.card ≤ 2^(2*(finrank ℝ E*t^1533999))*b.card ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
   obtain ⟨e,scale⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
   obtain ⟨H,u⟩ := seed.cut big scale
-  have room0 : z+t^r ≤ t^816050 := room.trans (Nat.pow_le_pow_right (by omega) (by decide))
-  have ww : r ≤ 816050 := (Nat.pow_le_pow_iff_right (by omega : 1 < t)).mp
+  have room0 : z+t^r ≤ t^796650 := room.trans (Nat.pow_le_pow_right (by omega) (by decide))
+  have ww : r ≤ 796650 := (Nat.pow_le_pow_iff_right (by omega : 1 < t)).mp
     (le_trans (Nat.le_add_left _ _) room0)
   have el := reserveLevel p scale
   obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.fixed_window p scale
-    (k := 1547999) (by omega) (by rw [scale.split_eq]; exact final_split_square e el) (by decide) ww z room0
+    (k := 1533999) (by omega) (by rw [scale.split_eq]; exact final_split_square e el) (by decide) ww z room0
   have r' := length_mono t q zj
   have l := jw.trans_le room0
   obtain ⟨b,n⟩ := rot_net (a.image (turn W))
     (show 0 ≤ fixedS t from (dyadic_pos _ _).le)
-  have y : a.card ≤ 2^(finrank ℝ E*t^1547999)*b.card := by
-    by_cases top : e < 2362900
+  have y : a.card ≤ 2^(finrank ℝ E*t^1533999)*b.card := by
+    by_cases top : e < 2329500
     · exact u.fixed_orbit big scale top g.apart n
     have light := seed.2
     have hi' := scale.hi
-    have len : powerLength t (finrank ℝ E) = 815400 := by
+    have len : powerLength t (finrank ℝ E) = 796000 := by
       rw [powerLength,scale.log_eq]; exact final_flat e (le_of_not_gt top)
     rw [len] at light
     have size : TerminalSize t (finrank ℝ E) e (splitSize t (finrank ℝ E)) := by
       have b := final_split_cost e (le_of_not_gt top)
       rw [scale.split_eq]
       exact ⟨big,le_of_not_gt top,hi',scale.lower,scale.upto,p.dim,b.1,b.2⟩
-    have span : j+t^806640 ≤ t^816050 := by
-      have a := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 806640 ≤ 816049)
-      have m : 2*t^816049 ≤ t^816050 := by
-        rw [pow_succ' t 816049]
+    have span : j+t^787240 ≤ t^796650 := by
+      have a := Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 787240 ≤ 796649)
+      have m : 2*t^796649 ≤ t^796650 := by
+        rw [pow_succ' t 796649]
         exact Nat.mul_le_mul_right _ (by omega)
       omega
     exact d.terminal_orbit scale p ⟨pilot_scale p.scale,swift_law p.scale⟩ size span

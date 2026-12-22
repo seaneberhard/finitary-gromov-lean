@@ -80,7 +80,7 @@ theorem Tangent.weighted (h : Tangent Q J K H) (big : 6000001 ≤ t)
     (l : Thin B ε) (k : ℕ)
     (w : Weight (h.cayley (stride t)) t m D u) (ord : m + (5*k+4) + 1 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => u U * tau (B*insertions X (Sketch.spun Z U) H k))| ≤
-      (tower t 816170)⁻¹ + D*ε := by
+      (tower t 796770)⁻¹ + D*ε := by
   obtain ⟨v,p,c⟩ := w
   have r := (p.mul (h.trace big dim x z b k) big).mean big a
     (h.admissible _) ord

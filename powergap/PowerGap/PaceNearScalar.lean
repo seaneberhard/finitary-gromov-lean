@@ -550,21 +550,21 @@ variable {t m n : ℕ}
 theorem angle_net {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^3000001)
     (dp : 0 < d) (size : finrank ℝ E ≤ d*t^3000001)
     (h : ∀ i ∈ s, ‖f i‖ = 1) :
-    ∃ r ⊆ s, r.card ≤ 2^(d*t^2117995) ∧
-      ∀ i ∈ s, ∃ j ∈ r, invPower t 441005 ≤ ⟪f j,f i⟫ := by
-  let x := 2-2*invPower t 441005
+    ∃ r ⊆ s, r.card ≤ 2^(d*t^2081995) ∧
+      ∀ i ∈ s, ∃ j ∈ r, invPower t 459005 ≤ ⟪f j,f i⟫ := by
+  let x := 2-2*invPower t 459005
   have p : 0 ≤ x := by
     unfold x
-    linarith only [invPower_tiny big (by decide : 1 ≤ 441005)]
+    linarith only [invPower_tiny big (by decide : 1 ≤ 459005)]
   obtain ⟨r,hr,apart,close⟩ := net_exists s f (Real.sqrt_nonneg x)
-  have code : SmallAngles r f (invPower t 441005) := by
+  have code : SmallAngles r f (invPower t 459005) := by
     refine ⟨fun i hi => h i (hr hi),?_⟩
     intro i hi j hj ne
     have a := pow_le_pow_left₀ (Real.sqrt_nonneg x) (apart i hi j hj ne).le 2
     rw [Real.sq_sqrt p,norm_sub_sq_real,h i (hr hi),h j (hr hj)] at a
     unfold x at a
     linarith
-  refine ⟨r,hr,code.rectangle_price (j := 2117992) big dim dp size (by decide) (by decide) (by decide),?_⟩
+  refine ⟨r,hr,code.rectangle_price (j := 2081992) big dim dp size (by decide) (by decide) (by decide),?_⟩
   intro i hi
   obtain ⟨j,hj,d⟩ := close i hi
   refine ⟨j,hj,?_⟩
@@ -579,11 +579,11 @@ variable [Finite I] {F : Type} [NormedAddCommGroup F]
 theorem angle_cluster {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^3000001)
     (dp : 0 < d) (size : finrank ℝ E ≤ d*t^3000001)
     (h : ∀ i ∈ s, ‖f i‖ = 1) (ne : s.Nonempty) (A : I → F) (ρ : ℝ) :
-    ∃ r ⊆ s, ∃ j ∈ s, cost s A ρ ≤ 2^(d*t^2117995)*cost r A ρ ∧
-      ∀ i ∈ r, invPower t 441005 ≤ ⟪f j,f i⟫ := by
+    ∃ r ⊆ s, ∃ j ∈ s, cost s A ρ ≤ 2^(d*t^2081995)*cost r A ρ ∧
+      ∀ i ∈ r, invPower t 459005 ≤ ⟪f j,f i⟫ := by
   classical
   obtain ⟨b,hb,c,v⟩ := angle_net big dim dp size h
-  have ex (i : I) : ∃ j, i ∈ s → j ∈ b ∧ invPower t 441005 ≤ ⟪f j,f i⟫ := by
+  have ex (i : I) : ∃ j, i ∈ s → j ∈ b ∧ invPower t 459005 ≤ ⟪f j,f i⟫ := by
     by_cases u : i ∈ s
     · obtain ⟨j,hj,w⟩ := v i u
       exact ⟨j,fun _ => ⟨hj,w⟩⟩
@@ -591,7 +591,7 @@ theorem angle_cluster {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^3000001)
   choose g hg using ex
   obtain ⟨l,injl⟩ := number_labels I
   obtain ⟨r,sub,⟨i,hi⟩,p,m⟩ := select_color (fun k => l (g k)) s A ρ ne
-  have k : (s.image (fun k => l (g k))).card ≤ 2^(d*t^2117995) := by
+  have k : (s.image (fun k => l (g k))).card ≤ 2^(d*t^2081995) := by
     refine (card_le_card (t := b.image l) ?_).trans (card_image_le.trans c)
     intro a ha
     obtain ⟨z,hz,rfl⟩ := mem_image.mp ha
@@ -889,11 +889,11 @@ theorem deviation_norm (s : ScalarList J K) (V : Rot E) :
   exact (norm_sub_le _ _).trans ((add_le_add (norm_op V) a).trans_eq (by norm_num))
 
 theorem rank_room {u : ℕ} (big : 6000001 ≤ t) :
-    power t (2117989+u) * (2*invPower t u) ≤ power t 2117994 * (1/100000)^2 := by
-  rw [mul_left_comm,show power t (2117989+u) * invPower t u = power t 2117989 by
+    power t (2081989+u) * (2*invPower t u) ≤ power t 2081994 * (1/100000)^2 := by
+  rw [mul_left_comm,show power t (2081989+u) * invPower t u = power t 2081989 by
     rw [invPower,← div_eq_mul_inv,div_eq_iff (power_pos big _).ne',power_mul]]
-  have a := power_gain big (by decide : 2117989 < 2117990) (by norm_num : (200000:ℝ) ≤ 6000001)
-  have b := power_gain big (by decide : 2117990 < 2117994) (by norm_num : (100000:ℝ) ≤ 6000001)
+  have a := power_gain big (by decide : 2081989 < 2081990) (by norm_num : (200000:ℝ) ≤ 6000001)
+  have b := power_gain big (by decide : 2081990 < 2081994) (by norm_num : (100000:ℝ) ≤ 6000001)
   linarith only [a,b]
 
 variable [Nontrivial E]
@@ -904,12 +904,12 @@ theorem deviation_square (s : ScalarList J K) (V : Rot E) :
     frame_square,ctau_conj_mul (scalar_cases s).1,map_smul,smul_eq_mul,tau_one,bias]
   ring
 
-theorem deviation_trace {u : ℕ} (big : 6000001 ≤ t) (d : finrank ℝ E ≤ t^(2117989+u))
+theorem deviation_trace {u : ℕ} (big : 6000001 ≤ t) (d : finrank ℝ E ≤ t^(2081989+u))
     (s : ScalarList J K) (v : 1-bias J V ≤ invPower t u) :
     realTr (adjoint (deviation J V)*deviation J V) ≤
-      power t 2117994 * (1/100000)^2 := by
+      power t 2081994 * (1/100000)^2 := by
   rw [← vec_square,vec_scale,deviation_square s]
-  have a : dR E ≤ power t (2117989+u) := by unfold dR power; exact_mod_cast d
+  have a : dR E ≤ power t (2081989+u) := by unfold dR power; exact_mod_cast d
   have b : 1-bias J V ^2 ≤ 2*invPower t u := by
     linarith only [v,sq_nonneg (1-bias J V)]
   exact (mul_le_mul_of_nonneg_left b (dR_nonneg E)).trans

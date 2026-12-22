@@ -36,12 +36,12 @@ theorem SafeFamily.gap_rank [DecidableEq (Rot E)] (p : SafeFamily t D J S R)
     (guard : Common t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (fit : i+2 ≤ 311557)
-    (many : 2^(finrank ℝ E*t^1549986) < price S R ((weak big).ρ 0)) :
-    1549979+(i+i) ≤ e+1 := by
+    (many : 2^(finrank ℝ E*t^1535986) < price S R ((weak big).ρ 0)) :
+    1535979+(i+i) ≤ e+1 := by
   by_contra! h
   apply many.not_ge
   have lo := scale.lo
-  refine Common.thin guard (j := 1549981) big scale s b
+  refine Common.thin guard (j := 1535981) big scale s b
     ((inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 4 ≤ 39))).trans
       (gap_initial_width big)) (by unfold Rotations.splitAt; split <;> omega) ?_
   intro T sub thin

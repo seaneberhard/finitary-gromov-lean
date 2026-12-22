@@ -37,22 +37,22 @@ variable [DecidableEq (Rot P)] [Nontrivial P] {Q₀ T₀ e i : ℕ}
 set_option maxHeartbeats 600000 in
 theorem PlaneBounds.no_cluster
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^3000001) 5) (wordEps (t^815300)))
+      (invPower (t^3000001) 5) (wordEps (t^795900)))
     (f : Spectrum.Selection (angleValues N) g (t^(e-h₁)) c)
     (sub : ∀ X ∈ B₀, X ∈ subspaceGroup (axesIn N c))
-    (lift : ∀ X ∈ (addInverses B₀)^(2^(t^815300)),
+    (lift : ∀ X ∈ (addInverses B₀)^(2^(t^795900)),
       ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ)
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i)) (dim : finrank ℝ E ≤ t^3000001)
-    (precision : wordEps (t^815300) ≤ wordEps (101*t^815100))
+    (precision : wordEps (t^795900) ≤ wordEps (101*t^795700))
     (price : (l+3)*2 ≤ t^(e+J₁-i))
     (sep : UDSeparated B₀ (invPower (t^3000001) 5))
     (blocks : c.card ≤ t^(h₁+4-i))
     (code : 1000000*r ≤ finrank ℝ E) (tiny : σ ≤ 1/1000)
-    (fit : 2*σ+1/1000 ≤ 1/2) (ok : wordEps (t^815300) ≤ invPower (t^3000001) 5)
+    (fit : 2*σ+1/1000 ≤ 1/2) (ok : wordEps (t^795900) ≤ invPower (t^3000001) 5)
     (test : 4*(dR E*invPower t (ℓ+3)) ≤ (c.card:ℝ)*(t^(e-h₁):ℕ))
     (cheap : 20*finrank ℝ E+(l+3)*2 ≤ t^3000004)
-    (room : ℓ+8 < 311577) (rank : t^1549996 ≤ finrank ℝ E)
+    (room : ℓ+8 < 311577) (rank : t^1535996 ≤ finrank ℝ E)
     (one : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
     (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t ℓ J L) :
     B₀.card < 2^(t^(e+J₁-i)) := by

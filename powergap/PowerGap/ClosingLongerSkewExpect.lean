@@ -24,7 +24,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m n : ℕ} {C D : ℝ} {f g : Rot E → E →L[ℝ] E}
 
 variable {t : ℕ} {V : Rot E} {u v : Rot E → ℝ} {F G : Rot E → E →L[ℝ] E}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 
 variable [FiniteDimensional ℝ E] {Q : Submodule ℝ E}
   {J K H X Y Z B : E →L[ℝ] E} {k : ℕ} {law : Law E}
@@ -117,7 +117,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m n : ℕ} {C D : ℝ} {f g : Rot E → E →L[ℝ] E}
 
 variable {t : ℕ} {V : Rot E} {u v : Rot E → ℝ} {F G : Rot E → E →L[ℝ] E}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 
 variable [FiniteDimensional ℝ E] {Q : Submodule ℝ E}
   {J K H X Y Z B : E →L[ℝ] E} {k : ℕ} {law : Law E}
@@ -201,7 +201,7 @@ theorem Tangent.loop_average (h : Tangent Q J K H) (big : 6000001 ≤ t)
     (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum R B X (Sketch.spun Z U) k *
       tau (B*S*insertions X (Sketch.spun Z U) H k))| ≤
-        (tower t 108874)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
+        (tower t 105206)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
   h.weighted big dim a x z (mul_small b s) w k
     (h.loop_weight big dim x z b r e l (by omega)) (by omega)
 
@@ -862,7 +862,7 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 
 section
 omit [FiniteDimensional ℝ E] [Fintype I]
@@ -913,7 +913,7 @@ theorem loop_weak (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤ 8*dR E *
-      ((tower t 108874)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
+      ((tower t 105206)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
   apply expect_full
   intro i j
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)

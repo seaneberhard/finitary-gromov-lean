@@ -362,12 +362,12 @@ variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {J K : E →L[ℝ] E} {i : I}
 
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 
 variable {t n h : ℕ} {big : 6000001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
 
-theorem tier_space {u : ℕ} (bound : u ≤ 11642) (a : Ready big n h l U J K)
+theorem tier_space {u : ℕ} (bound : u ≤ 15442) (a : Ready big n h l U J K)
     (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))) :
     0 < finrank ℝ E ∧
     2*(Fintype.card ({j // j ≠ i} × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ) ∧
@@ -427,7 +427,7 @@ variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {J K : E →L[ℝ] E} {i : I}
 
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 2500000
 
 variable {t n h : ℕ} {big : 6000001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
@@ -436,10 +436,10 @@ structure Tier (b : OrthonormalBasis D ℝ E) {l : Finset A}
     {U : A → Rot E} {J K : E →L[ℝ] E} (_a : Ready big n h l U J K)
     (u : ℕ) (ε : ℝ) : Prop where
   low : 3 ≤ u
-  bound : u ≤ 11642
+  bound : u ≤ 15442
   room : t^((splitSize t (finrank ℝ E))+u+50) ≤ finrank ℝ E
   pos : 0 ≤ ε
-  cap : tower t 70000*ε ≤ blockTrack t n h*tower t 115112
+  cap : tower t 70000*ε ≤ blockTrack t n h*tower t 110275
   prev : Reject b l U J K (t^(u+1)) (tower t 70000*ε)
 
 variable {u : ℕ} {ε : ℝ}
@@ -450,11 +450,11 @@ theorem tier_removal [Nonempty D] {F : Type} [NormedAddCommGroup F] [InnerProduc
     (tier : Tier b a u ε) (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 115112) (tower t 114992)⁻¹ Q)
+      (blockTrack t n h*tower t 110275) (tower t 110155)⁻¹ Q)
     (T : F) (norm : ‖T‖ ≤ 1)
     (fix : ∀ V ∈ relatives l U, ‖T - liftRot b c V T‖ ≤ ε) :
     energy (shadow q (fun x => ⟪T,c x⟫)) ≤ 8*links b J K i (shadow q (fun x => ⟪T,c x⟫))
-      + (tower t 11692)⁻¹ := by
+      + (tower t 15492)⁻¹ := by
   obtain ⟨pos,small,size,room⟩ := tier_space tier.bound a ord i rank
   let d := tails i D
   have move : InPlace b d l U (focusAt b c i T) ε := by

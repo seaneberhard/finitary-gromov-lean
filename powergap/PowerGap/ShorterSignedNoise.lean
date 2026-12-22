@@ -439,7 +439,7 @@ theorem spreading {l : ℕ} [Nontrivial E] (high : 100 ≤ n) (eq : n = 2^l)
     (size : finrank ℝ E ≤ n) (one : 1 ∈ H) (letters : ∀ i ∈ law.atoms, i.2⁻¹ ∈ H)
     (big : 6000001 ≤ t) (mom : MomentLaw law t Q J K) (s : ScalarList J K)
     (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E) (p : P = forbidden J K Q)
-    (dust : dR E*(tower t 606810)⁻¹ ≤ ((n:ℝ)^5)⁻¹) :
+    (dust : dR E*(tower t 564810)⁻¹ ≤ ((n:ℝ)^5)⁻¹) :
     ∃ ν : Law E, ν.Short H (n^16) ∧ ∀ U ∈ H, ∀ W ∈ H,
       RecordedPair P U W (n:ℝ)⁻¹ → ∀ b, ‖vector (U⁻¹ * W)‖^2 + 4*(n:ℝ)⁻¹ ≤ b →
         StepMix ν b (U⁻¹ * W) := by
@@ -494,7 +494,7 @@ omit [DecidableEq (Rot E)] in
 theorem step_law [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (sym : Reversible law) (u : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (b : ‖B‖ ≤ 1) (small : ‖frame ((forbidden J K Q).starProjection*C)‖^2 ≤ r^2)
-    (size : ‖frame C‖^2 ≤ r) (dust : dR E*(tower t 606810)⁻¹ ≤ r) :
+    (size : ‖frame C‖^2 ≤ r) (dust : dR E*(tower t 564810)⁻¹ ≤ r) :
     law.mean (fun U => ‖frame (B*op U*C)‖^2) ≤ 4*r*‖frame B‖^2+4*r^2 := by
   let P := forbidden J K Q
   have l := ray_operator (C := Pᗮ.starProjection*C) big h u dim b
@@ -512,7 +512,7 @@ variable [Finite I]
 
 theorem step_good (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (h : ∀ v ∈ forbidden J K Q, ‖X v-v‖ ≤ r*‖v‖)
-    (size : ‖vector X‖^2 ≤ r) (dust : dR E*(tower t 606810)⁻¹ ≤ r) : StepMix law r X := by
+    (size : ‖vector X‖^2 ≤ r) (dust : dR E*(tower t 564810)⁻¹ ≤ r) : StepMix law r X := by
   let := Ready.nontrivial p
   intro Y
   have g : ‖frame (op X⁻¹-1)‖^2 ≤ r := by
@@ -570,7 +570,7 @@ theorem ready_spreading (p : Ready big i h s R J K) (d : Design law Q q t i h s 
   have size : dR E ≤ (n:ℝ) := by
     rw [e]
     exact (Nat.cast_le.mpr p.dim).trans (polynomial_le_tower big (by decide) _ (by decide))
-  have dust : dR E*(tower t 606810)⁻¹ ≤ ((n:ℝ)^5)⁻¹ := by
+  have dust : dR E*(tower t 564810)⁻¹ ≤ ((n:ℝ)^5)⁻¹ := by
     rw [← div_eq_mul_inv,← one_div ((n:ℝ)^5),div_le_div_iff₀ (tower_pos _ _) (pow_pos (by linarith : 0 < (n:ℝ)) 5),
       one_mul]
     refine (mul_le_mul_of_nonneg_right size (by positivity)).trans ?_
@@ -631,26 +631,26 @@ theorem step_partition (g : I → ℕ) (large : (s.image g).card*N < s.card) :
 variable [Finite I]
 
 theorem step_record (p : Ready big i h S R J K) (sub : s ⊆ S)
-    (many : 2^(finrank ℝ E*t^2150995) < s.card)
+    (many : 2^(finrank ℝ E*t^2104995) < s.card)
     (rank : finrank ℝ P ≤ 4*t^(splitSize t (finrank ℝ E)))
-    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 606975)) :
-    ∃ a ⊆ s, 2^(finrank ℝ E*t^2150994) < a.card ∧
+    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 564975)) :
+    ∃ a ⊆ s, 2^(finrank ℝ E*t^2104994) < a.card ∧
       ∀ X ∈ relatives a R, ∀ v ∈ P, ‖X v-v‖ ≤ (tower t 9)⁻¹*‖v‖ := by
   obtain ⟨x,hx⟩ := card_pos.mp ((Nat.zero_le _).trans_lt many)
   let F := fun a => (R x)⁻¹*R a
-  have f : Fixed s F P.starProjection (tower t 606750)⁻¹ := by
+  have f : Fixed s F P.starProjection (tower t 564750)⁻¹ := by
     intro a ha
     have y := stable (F a) (mem_image.mpr ⟨(x,a),mem_product.mpr ⟨sub hx,sub ha⟩,rfl⟩)
-    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 606975 ≤ 607010))
+    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 564975 ≤ 565010))
       (turn_positive big i h).le).trans (turn_tiny big p.index p.stage))
-  have v := stable_charge big (Nat.zero_le (t^2150939)) (stable_square big p.rank rank)
+  have v := stable_charge big (Nat.zero_le (t^2104939)) (stable_square big p.rank rank)
   rw [zero_mul,mul_zero,add_zero] at v
   obtain ⟨g,b,l⟩ := record f (inv_pos.mpr (tower_pos _ _)).le (freeze_precision big) v
-  have u : finrank ℝ E*t^2150968+finrank ℝ E*t^2150994 ≤ finrank ℝ E*t^2150995 := by
+  have u : finrank ℝ E*t^2104968+finrank ℝ E*t^2104994 ≤ finrank ℝ E*t^2104995 := by
     rw [← mul_add]
     exact Nat.mul_le_mul_left _ (power_add (by omega) (by decide) (by decide))
   obtain ⟨a,inc,large,same⟩ := step_partition g
-    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^2150994)) b).trans_lt (by
+    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^2104994)) b).trans_lt (by
       rw [← pow_add]
       exact (Nat.pow_le_pow_right (by decide) u).trans_lt many))
   refine ⟨a,inc,large,?_⟩
@@ -696,24 +696,24 @@ variable [FiniteDimensional ℝ E] {I : Type} [Finite I] {s : Finset I} {R : I �
 theorem compressed_fibre {L : Type} [Finite L] {U : Finset I} {s : Finset L} {V : L → Rot E}
     (p : Ready big i h U R J K)
     (rank : finrank ℝ P ≤ 4*t^(splitSize t (finrank ℝ E)))
-    (many : 2^(finrank ℝ E*t^2150989) < s.card) :
-    ∃ D ⊆ s, 2^(finrank ℝ E*t^2150988) < D.card ∧
+    (many : 2^(finrank ℝ E*t^2104989) < s.card) :
+    ∃ D ⊆ s, 2^(finrank ℝ E*t^2104988) < D.card ∧
       ∀ u ∈ D, ∀ w ∈ D, RecordedPair P (V u) (V w) (tower t 3)⁻¹ := by
   let F := fun a => compression P (V a)
   let δ := (tower t 3)⁻¹
-  have bound : cost s F δ ≤ 2^(finrank ℝ E*t^2150968) := by
-    have u := stable_charge big (Nat.zero_le (t^2150939)) (stable_square big p.rank rank)
+  have bound : cost s F δ ≤ 2^(finrank ℝ E*t^2104968) := by
+    have u := stable_charge big (Nat.zero_le (t^2104939)) (stable_square big p.rank rank)
     rw [zero_mul,mul_zero,add_zero,sq] at u
     apply le_trans (compression_cost P s V (t^3))
     apply Nat.pow_le_pow_right (by decide)
     exact le_trans (Nat.mul_le_mul_right _ (Nat.add_le_add_right
       (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 3 ≤ 10)) _)) u
   obtain ⟨g,B,c⟩ := realization s F δ
-  have u : finrank ℝ E*t^2150968+finrank ℝ E*t^2150988 ≤ finrank ℝ E*t^2150989 := by
+  have u : finrank ℝ E*t^2104968+finrank ℝ E*t^2104988 ≤ finrank ℝ E*t^2104989 := by
     rw [← mul_add]
     exact Nat.mul_le_mul_left _ (power_add (by omega) (by decide) (by decide))
   obtain ⟨D,inc,large,same⟩ := step_partition g
-    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^2150988)) (B.trans bound)).trans_lt (by
+    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^2104988)) (B.trans bound)).trans_lt (by
       rw [← pow_add]
       exact (Nat.pow_le_pow_right (by decide) u).trans_lt many))
   refine ⟨D,inc,large,?_⟩
@@ -726,8 +726,8 @@ theorem compressed_fibre {L : Type} [Finite L] {U : Finset I} {s : Finset L} {V 
   exact ((F a-F b).le_opNorm (⟨x,hx⟩ : P)).trans (mul_le_mul_of_nonneg_right e (norm_nonneg _))
 
 theorem spread_fibre (p : Ready big i h s R J K) (d : Design law Q q t i h s R J K)
-    (many : 2^(finrank ℝ E*t^2150989) < S.card) :
-    ∃ A ⊆ S, 2^(finrank ℝ E*t^2150988) < A.card ∧
+    (many : 2^(finrank ℝ E*t^2104989) < S.card) :
+    ∃ A ⊆ S, 2^(finrank ℝ E*t^2104988) < A.card ∧
       ∀ u ∈ A, ∀ w ∈ A, RecordedPair (forbidden J K Q) u w (tower t 3)⁻¹ := by
   obtain ⟨D,a,b,c⟩ := compressed_fibre (V := fun x : S => x.val) (s := S.attach) p
     ((forbidden_rank J K Q).trans (Nat.mul_le_mul_left _ d.rank)) (by simpa using many)

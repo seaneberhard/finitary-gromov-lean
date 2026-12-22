@@ -30,11 +30,11 @@ structure Design (ν : Law E) (Q : Submodule ℝ E) (q t i h : ℕ) (s : Finset 
     (U : A → Rot E) (J K : E →L[ℝ] E) [FiniteDimensional ℝ E] : Prop where
   rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))
   short : ν.Short (relatives s U) (2*q)
-  length : q ≤ 2^(t^2150963)
-  error : q*blockTrack t i h ≤ (tower t 606925)⁻¹
+  length : q ≤ 2^(t^2104963)
+  error : q*blockTrack t i h ≤ (tower t 564925)⁻¹
   sym : Reversible ν
   moments : MomentLaw ν t Q J K
-  stable : Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 606975)
+  stable : Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 564975)
 
 variable [FiniteDimensional ℝ E] {q : ℕ}
 
@@ -47,7 +47,7 @@ theorem Design.right (d : Design law Q q t i h s U J K) (v : Admissible Q J K V)
     {I : Type} [Fintype I] (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1) :
     |law.mean (fun Y => testProd z w Y⁻¹) - law.mean (fun Y => testProd z w (V*Y⁻¹))| ≤
-      (tower t 606810)⁻¹ := by
+      (tower t 564810)⁻¹ := by
   rw [d.sym (testProd z w),d.sym (fun U => testProd z w (V*U))]
   exact d.moments V v ord z w n m
 
@@ -55,7 +55,7 @@ theorem Design.left (d : Design law Q q t i h s U J K)
     {I : Type} [Fintype I] (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1)
     (v : Admissible Q J K V) :
-    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 606810)⁻¹ :=
+    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 564810)⁻¹ :=
   d.moments V v ord z w n m
 
 end Sketch
@@ -100,7 +100,7 @@ variable [FiniteDimensional ℝ E] [Finite A]
 theorem atom_word (a : Ready big i h s U J K) (d : Design law Q q t i h s U J K)
     {x : Mark E} (m : x ∈ law.atoms) :
     x.2 ∈ (relatives s U)^(2*q) := by
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^4301994)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^4209994)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨y,hy⟩ := ne
   have one : 1 ∈ relatives s U :=
@@ -677,7 +677,7 @@ def changeBy (V : Rot E) : (Rot E → ℝ) →ₗ[ℝ] (Rot E → ℝ) where
 
 theorem MomentLaw.poly (u : MomentLaw law t Q J K) (v : Admissible Q J K V)
     (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f) :
-    |expect law (changeBy V f) - expect law f| ≤ C*(tower t 606810)⁻¹ := by
+    |expect law (changeBy V f) - expect law f| ≤ C*(tower t 564810)⁻¹ := by
   rw [abs_sub_comm]
   apply p (expect law - (expect law).comp (changeBy V)) _ (inv_nonneg.mpr (tower_pos _ _).le)
   intro I _ a x y l r
@@ -695,29 +695,29 @@ theorem Jet.average (b : Jet V s D f g) (law : Law E) (h : 0 ≤ s) :
 
 theorem mean_shift (u : MomentLaw law t Q J K) (v : Admissible Q J K V)
     (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f) (b : Jet V s D f g) (h : 0 ≤ s) :
-    s * |law.mean g| ≤ C*(tower t 606810)⁻¹ + s^2*D :=
+    s * |law.mean g| ≤ C*(tower t 564810)⁻¹ + s^2*D :=
   (b.average law h).trans (add_le_add (u.poly v ord p) le_rfl)
 
-def stride (t : ℕ) := (tower t 606790)⁻¹
+def stride (t : ℕ) := (tower t 564790)⁻¹
 
 theorem stride_pos (t : ℕ) : 0 < stride t := inv_pos.mpr (tower_pos _ _)
 
 theorem stride_le (t : ℕ) : stride t ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
 
-theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 606760) (d : D ≤ tower t 606760) :
-    C*(tower t 606810)⁻¹ + stride t ^2*D ≤ stride t * (tower t 606770)⁻¹ := by
-  have h : (tower t 606810)⁻¹ ≤ stride t ^2 := by
+theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 564760) (d : D ≤ tower t 564760) :
+    C*(tower t 564810)⁻¹ + stride t ^2*D ≤ stride t * (tower t 564770)⁻¹ := by
+  have h : (tower t 564810)⁻¹ ≤ stride t ^2 := by
     rw [stride,inv_pow]
-    apply inv_anti₀ (pow_pos (tower_pos t 606790) 2)
+    apply inv_anti₀ (pow_pos (tower_pos t 564790) 2)
     exact tower_raise big (by decide) (by omega)
-  have e : 2 * tower t 606760 * tower t 606770 ≤ tower t 606790 := by
-    have l : 2 ≤ tower t 606770 :=
+  have e : 2 * tower t 564760 * tower t 564770 ≤ tower t 564790 := by
+    have l : 2 ≤ tower t 564770 :=
       (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
-    refine le_trans ?_ (tower_raise (k := 606770) (j := 606790) (m := 3) big (by decide) (by omega))
+    refine le_trans ?_ (tower_raise (k := 564770) (j := 564790) (m := 3) big (by decide) (by omega))
     rw [pow_succ,sq]
-    exact mul_le_mul_of_nonneg_right (mul_le_mul l (tower_mono big (a := 606760) (b := 606770) (by decide))
+    exact mul_le_mul_of_nonneg_right (mul_le_mul l (tower_mono big (a := 564760) (b := 564770) (by decide))
       (tower_pos _ _).le (tower_pos _ _).le) (tower_pos _ _).le
-  have a : 2 * tower t 606760 * stride t ≤ (tower t 606770)⁻¹ := by
+  have a : 2 * tower t 564760 * stride t ≤ (tower t 564770)⁻¹ := by
     rw [stride,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
     exact e
   refine (add_le_add (mul_le_mul c h (inv_nonneg.mpr (tower_pos _ _).le) (tower_pos _ _).le)
@@ -727,8 +727,8 @@ theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 606760) (d : D �
 
 theorem integral_derivative (big : 6000001 ≤ t) (u : MomentLaw law t Q J K)
     (v : Admissible Q J K V) (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f)
-    (b : Jet V (stride t) D f g) (c : C ≤ tower t 606760) (d : D ≤ tower t 606760) :
-    |law.mean g| ≤ (tower t 606770)⁻¹ :=
+    (b : Jet V (stride t) D f g) (c : C ≤ tower t 564760) (d : D ≤ tower t 564760) :
+    |law.mean g| ≤ (tower t 564770)⁻¹ :=
   le_of_mul_le_mul_left ((mean_shift u v ord p b (stride_pos _).le).trans
     (stride_budget big c d)) (stride_pos _)
 
@@ -859,8 +859,8 @@ theorem real_word_sum {I : Type} (a : Finset I) {x y : I → Rot E → ℝ}
 theorem RealWord.mean {law : Law E} {J K : E →L[ℝ] E} {Q : Submodule ℝ E}
     (p : RealWord V t m u v) (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : Admissible Q J K V) (l : m ≤ momentOrder t (finrank ℝ E)) :
-    |law.mean v| ≤ (tower t 606770)⁻¹ := by
-  have e : wordBudget t m ≤ tower t 606760 := tensor_power big (l.trans (moment_order_le big _)) (by decide)
+    |law.mean v| ≤ (tower t 564770)⁻¹ := by
+  have e : wordBudget t m ≤ tower t 564760 := tensor_power big (l.trans (moment_order_le big _)) (by decide)
   exact integral_derivative big h s l p.test p.jet e e
 end
 end Sketch

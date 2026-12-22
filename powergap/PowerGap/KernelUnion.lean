@@ -32,7 +32,7 @@ set_option exponentiation.threshold 25000000
 set_option maxHeartbeats 850000 in
 theorem kernel_union (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t)
-    (lo : t^14600000 ≤ u) (hi : u ≤ 2^t)
+    (lo : t^14800000 ≤ u) (hi : u ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
     (sm : δ ≤ wordEps (t^8)) (fine : 104*a+t^7 ≤ 2^(t^2))
     (gap : CentralGap C l (invPower (u^3000001) 5) δ)
@@ -46,7 +46,7 @@ theorem kernel_union (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
       Cluster P b V (1/2000+1/2000) ∧ 2^(u^3000004) < V.card := by
   have tp : 0 < t := by omega
   have top := (Nat.pow_le_pow_left hi 3000001).trans
-    (Nat.pow_le_pow_right (by positivity) (by decide : 3000001 ≤ 14600000))
+    (Nat.pow_le_pow_right (by positivity) (by decide : 3000001 ≤ 14800000))
   have up := (pow_pos tp _).trans_le lo
   have h := kernel_budget one sym big lo hi dim sparse inside sa many
   have ne : S.Nonempty := by

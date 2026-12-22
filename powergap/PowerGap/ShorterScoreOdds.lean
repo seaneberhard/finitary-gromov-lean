@@ -3,9 +3,9 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.PilotPrelude
 public import PowerGap.ShorterCountingBlock
+public import PowerGap.ShorterGramMean
 public import PowerGap.ShorterLocalChunkCell
 public import PowerGap.ShorterLocalProbes
-public import PowerGap.ShorterQuadMean
 
 /-! Squared normalized Hilbert–Schmidt norm of the mean of a finite family of orthogonal transformations. -/
 
@@ -748,7 +748,7 @@ theorem score_precision_at {e z u : ℕ} (fit : u+z < e) (big : 6000001 ≤ t) {
   exact (power_gain big fit (by norm_num)).trans h
 
 theorem resolution_cost (big : 6000001 ≤ t) (j : ℕ) :
-    power t 3000001*resolution t (j+1) ≤ invPower t 2149799 := by
+    power t 3000001*resolution t (j+1) ≤ invPower t 2103799 := by
   have a : resolution t (j+1) ≤ (tower t 4)⁻¹ :=
     (inv_le_inv₀ (pow_pos (tower_pos _ _) _) (tower_pos _ _)).mpr
       (le_self_pow₀ (tower_one _ _) (by omega))
@@ -759,7 +759,7 @@ theorem resolution_cost (big : 6000001 ≤ t) (j : ℕ) :
 
 omit [FiniteDimensional ℝ E] [DecidableEq (Rot E)] in
 theorem score_resolution (big : 6000001 ≤ t) (j : ℕ) (dim : finrank ℝ E ≤ t^3000001) :
-    √(dR E)*resolution t (j+1) ≤ invPower t 2149799 := by
+    √(dR E)*resolution t (j+1) ≤ invPower t 2103799 := by
   have h : dR E ≤ power t 3000001 := by unfold dR power; exact_mod_cast dim
   have l : √(dR E) ≤ power t 3000001 := by
     apply le_of_sq_le_sq _ (power_pos big _).le
@@ -768,7 +768,7 @@ theorem score_resolution (big : 6000001 ≤ t) (j : ℕ) (dim : finrank ℝ E �
   exact (mul_le_mul_of_nonneg_right l (dyadic_pos _ _).le).trans (resolution_cost big j)
 
 theorem ascent_pay (big : 6000001 ≤ t) (k : ℕ) :
-    10*((2^(2*k) : ℕ):ℝ)/((2^(2*k+t^4) : ℕ):ℝ) ≤ 10*invPower t 2149799 := by
+    10*((2^(2*k) : ℕ):ℝ)/((2^(2*k+t^4) : ℕ):ℝ) ≤ 10*invPower t 2103799 := by
   rw [pow_add,Nat.cast_mul,div_mul_eq_div_div, mul_div_cancel_right₀ _
     (by positivity : ((2^(2*k) : ℕ):ℝ) ≠ 0),div_eq_mul_inv]
   apply mul_le_mul_of_nonneg_left _ (by norm_num)

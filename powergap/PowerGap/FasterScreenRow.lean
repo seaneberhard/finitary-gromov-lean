@@ -5,7 +5,7 @@ public import PowerGap.BulkBudget
 public import PowerGap.FasterDiscComplex
 public import PowerGap.FasterDiscRegular
 public import PowerGap.FasterDiscShift
-public import PowerGap.FasterSampleCost
+public import PowerGap.FasterProjectionCapture
 public import PowerGap.PilotPrelude
 
 /-! Weighted sums of consecutive shifts have Hilbert–Schmidt norm at most the square root of twice the length. -/

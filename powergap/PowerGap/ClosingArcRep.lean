@@ -4,10 +4,10 @@ module
 public import PowerGap.BulkGrid
 public import PowerGap.ClosingBulkCycle
 public import PowerGap.ClosingCoreTrace
+public import PowerGap.ClosingGramMean
 public import PowerGap.ClosingJetSeparation
 public import PowerGap.ClosingJointCluster
 public import PowerGap.ClosingPlaneCommon
-public import PowerGap.ClosingQuadMean
 public import PowerGap.ClosingSphericalCode
 public import PowerGap.Labels
 public import PowerGap.PilotPrelude

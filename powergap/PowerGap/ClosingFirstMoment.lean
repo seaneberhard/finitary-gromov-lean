@@ -281,7 +281,7 @@ theorem loop_weak (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤ 8*dR E *
-      ((tower t 580770)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
+      ((tower t 544770)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
   apply expect_full
   intro i j
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)
@@ -429,7 +429,7 @@ theorem skew_rule (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     ∃ g : Rot E → ℝ, (∀ U, |g U| ≤ (k+1:ℝ)*(k+2)*16*(dR E)⁻¹ *
         |tau (B*crossGen (b i) (b j)*altWord X (spun Z U) k)|) ∧
       |law.mean (fun U => g U + loopSum (units4 J K) B X (spun Z U) k *
-        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 580770)⁻¹ := by
+        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 544770)⁻¹ := by
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)
   have r := cross_thin (b.orthonormal.1 i) (b.orthonormal.1 j)
   have h := p.tangent s (cross_skew _ _) c
@@ -565,7 +565,7 @@ theorem trace_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (hδ : δ ≤ d�
 variable [Nontrivial E]
 
 theorem stride_dimension (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001) :
-    (tower t 580770)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
+    (tower t 544770)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
   rw [← sq,inv_pow]
   apply inv_anti₀ (pow_pos dR_pos _)
   exact (pow_le_pow_left₀ (dR_nonneg E) (strong_dim big dim 4 (by decide)) 2).trans
@@ -625,7 +625,7 @@ theorem loop_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (cp : 0 < c) (fit : c^2 ≤ dR E) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 580770)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 544770)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   choose g h e using skew_rule b big dim a s p x z y small
   refine collect_double b law _ g e ?_
   intro U
@@ -650,11 +650,11 @@ theorem collected_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (cp : 0 < c)
 
 theorem collected_stride (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (cp : 0 < c) (fit : c ≤ dR E) :
-    (tower t 580770)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ * c⁻¹ := by
+    (tower t 544770)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ * c⁻¹ := by
   rw [← mul_inv,← mul_inv]
   apply inv_anti₀ (by have := dR_pos (E := E); positivity)
   have d := strong_dim big dim 4 (by decide)
-  refine le_trans ?_ (tower_raise big (by decide : 4 < 580770) (by omega : 3 ≤ t))
+  refine le_trans ?_ (tower_raise big (by decide : 4 < 544770) (by omega : 3 ≤ t))
   rw [show 3 = 2+1 by decide,pow_succ,sq]
   have e := dR_pos (E := E)
   exact mul_le_mul (mul_le_mul d d e.le (e.le.trans d)) (fit.trans d) cp.le
@@ -763,7 +763,7 @@ theorem loop_unweighted (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E * (tower t 580770)⁻¹ := by
+      8*dR E * (tower t 544770)⁻¹ := by
   apply expect_double b law (fun i j U =>
     localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))
   intro i j

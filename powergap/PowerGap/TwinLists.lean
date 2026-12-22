@@ -35,26 +35,26 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 omit [DecidableEq (Rot E)] [FiniteDimensional ℝ E] in
 theorem twin_headroom (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001)
     (i h : ℕ) :
-    (finrank ℝ E:ℝ) * (tower t 5 * (blockTrack t i h*tower t 816359)) ≤
-      blockTrack t i h*tower t 816360 := by
+    (finrank ℝ E:ℝ) * (tower t 5 * (blockTrack t i h*tower t 796959)) ≤
+      blockTrack t i h*tower t 796960 := by
   have p := (block_δ big i).le.trans (block_base big i h)
   rw [mul_left_comm (tower t 5),mul_left_comm]
   refine mul_le_mul_of_nonneg_left ?_ p
-  let A := tower t 816359
+  let A := tower t 796959
   have g : 0 ≤ A := (tower_pos _ _).le
-  have k := tower_mono big (by decide : 5 ≤ 816359)
-  refine (mul_le_mul (strong_dim big dim 816359 (by decide))
+  have k := tower_mono big (by decide : 5 ≤ 796959)
+  refine (mul_le_mul (strong_dim big dim 796959 (by decide))
     (mul_le_mul_of_nonneg_right k g) (mul_nonneg (tower_pos _ _).le g) g).trans ?_
   rw [← sq,← pow_succ']
   exact tower_raise big (by decide) (by omega)
 
 theorem twin_lists {l m u : ℕ} (a : Ready big i h s U J K)
     {v : (I → D) → E} (ord : Fintype.card I ≤ t^l) (room : l+u < m)
-    (low : 650000 ≤ u)
+    (low : 708000 ≤ u)
     (budget : (power t (splitSize t (finrank ℝ E)))^2 ≤ (finrank ℝ E:ℝ)*power t (u-600))
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives s U,
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 816359)
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 796959)
     (harm : ∀ j y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
     ∃ w : I → Table (Fin (t^m)) D,
       ‖sampled w v - raw v‖^2 ≤
@@ -80,7 +80,7 @@ theorem twin_lists {l m u : ℕ} (a : Ready big i h s U J K)
     rw [le_div_iff₀ (by positivity : 0 < d^2),mul_comm]
     let f := EuclideanSpace.basisFun (Twin S → D) ℝ
     refine twin_purity b S v a (by omega) norm flat harm f
-      (mul_nonneg ((block_δ big i).le.trans (block_base big i h)) (tower_pos t 816359).le)
+      (mul_nonneg ((block_δ big i).le.trans (block_base big i h)) (tower_pos t 796959).le)
       (fun V hV => (twin_motion b S v c f V norm).trans (fix V hV))
       (twin_headroom big a.dim i h)
   have q := twin_variance (Fin (t^m)) norm (by unfold w; positivity) bound size

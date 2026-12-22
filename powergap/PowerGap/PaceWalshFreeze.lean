@@ -5,10 +5,10 @@ public import PowerGap.PaceAnchoredCover
 public import PowerGap.PaceArrayWords
 public import PowerGap.PaceGramOptionTrace
 public import PowerGap.PaceGramTrace
-public import PowerGap.PaceMatFrame
-public import PowerGap.PacePaddedEnergy
+public import PowerGap.PaceMatTensor
 public import PowerGap.PaceProjectionCapture
-public import PowerGap.PaceSlotPairs
+public import PowerGap.PaceRowContraction
+public import PowerGap.PaceThreeSlots
 public import PowerGap.PaceWalshTags
 public import PowerGap.PilotPrelude
 
@@ -243,7 +243,7 @@ theorem tier_variance (a : Ready big n h l U J K)
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 626960) (tower t 626840)⁻¹ Q)
+      (blockTrack t n h*tower t 588960) (tower t 588840)⁻¹ Q)
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives l U,
       2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ ε)
@@ -311,7 +311,7 @@ theorem tier_lists (a : Ready big n h l U J K)
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 626960) (tower t 626840)⁻¹ Q)
+      (blockTrack t n h*tower t 588960) (tower t 588840)⁻¹ Q)
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives l U,
       2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ ε)
@@ -380,7 +380,7 @@ variable {X L E : Type} [Finite L] [Fintype X] [NormedAddCommGroup E] [InnerProd
 
 theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 626960))
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 588960))
     (near : ‖Y-raw v‖^2 ≤
       (power t 3000521)⁻¹ * samplingScale (power t 3000001) (finrank ℝ E)) :
     ‖vec (defect Y)‖^2 * power t 519 ≤ (finrank ℝ E:ℝ) := by
@@ -401,7 +401,7 @@ theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 
     (power_pos big _).le).trans (combined_fitted_scale big h b)
 
 theorem fitted_rank (big : 6000001 ≤ t) {p q : ℕ}
-    (rank : t^2117996 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^(splitSize t d)) :
+    (rank : t^2081996 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^(splitSize t d)) :
     (p+2*q)*t^508 ≤ d := by
   have a : p*t^509 ≤ d :=
     (Nat.mul_le_mul_left p (Nat.pow_le_pow_right (by omega : 0 < t)
@@ -541,7 +541,7 @@ set_option exponentiation.threshold 25000000
 theorem fitted_cut (a : Ready big i h s R J K) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s R) id v (blockTrack t i h*tower t 626960))
+    (fixed : moves (relatives s R) id v (blockTrack t i h*tower t 588960))
     (near : ‖sampled u (Qᗮ.starProjection ∘ v) - raw (Qᗮ.starProjection ∘ v)‖^2 ≤
       (power t 3000521)⁻¹ * samplingScale (power t 3000001) (finrank ℝ E)) :
     ∃ W : Submodule ℝ E, finrank ℝ W * t^508 ≤ finrank ℝ E ∧
@@ -708,8 +708,8 @@ theorem freeze_relative (ne : r.Nonempty) (inc : r ⊆ s)
   rwa [LinearIsometryEquiv.apply_symm_apply]
 
 theorem freeze_precision (big : 6000001 ≤ t) :
-    ((2:ℝ)^(t^10))⁻¹+2*(tower t 626750)⁻¹ ≤ (tower t 9)⁻¹ := by
-  have a := tower_mono big (by decide : 10 ≤ 626750)
+    ((2:ℝ)^(t^10))⁻¹+2*(tower t 588750)⁻¹ ≤ (tower t 9)⁻¹ := by
+  have a := tower_mono big (by decide : 10 ≤ 588750)
   have p := tower_pos t 10
   have b := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 9 (by decide))
   change (tower t 10)⁻¹+_ ≤ _

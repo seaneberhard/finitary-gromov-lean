@@ -32,24 +32,24 @@ variable {I : Type} [Finite I] {s b : Finset I} {f g' : I → Rot E}
 variable [DecidableEq (Rot E)] {t u w : ℕ}
 set_option exponentiation.threshold 120000000
 
-def frontPrice (u r d : ℕ) := (u^40+3)*(d+r^2)+(u^901000+3)*d
+def frontPrice (u r d : ℕ) := (u^40+3)*(d+r^2)+(u^843840+3)*d
 
 set_option maxHeartbeats 750000 in
 theorem terminal_front
-    (p : TerminalScalar D J P (termE u 904180) (invPower u 72000000))
-    (big : 6000001 ≤ u) (z : Shadows P.subtypeₗᵢ W L (4*termE u 904180))
+    (p : TerminalScalar D J P (termE u 844180) (invPower u 72000000))
+    (big : 6000001 ≤ u) (z : Shadows P.subtypeₗᵢ W L (4*termE u 844180))
     (pair : ∀ i ∈ s, ∀ j ∈ s, (f i)⁻¹*f j ∈ T) (inside : T ⊆ D)
     (turns : ∀ i ∈ s, ∀ j ∈ s, (turn W (f i))⁻¹*turn W (f j) ∈ D)
     (left : ∀ i ∈ s, g' i ∈ halfGroup P) (right : ∀ i ∈ s, g' i ∈ halfGroup Pᗮ)
-    (corr : ∀ i ∈ s, ud (f i) (g' i) ≤ 4*termE u 904180)
+    (corr : ∀ i ∈ s, ud (f i) (g' i) ≤ 4*termE u 844180)
     (ne : s.Nonempty)
     (sep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → fixedR u < ud (f i) (f j))
     (tight : ∀ i ∈ s, ∀ j ∈ s, ud (turn W (f i)) (turn W (f j)) ≤ invPower u 72000000) :
     ∃ b, Shrink s b (2^(frontPrice u (finrank ℝ Pᗮ) (finrank ℝ E))) ∧
       (∀ i ∈ b, ∀ j ∈ b, i ≠ j → invPower (u^17000000) 5 < ud (g' i) (g' j)) ∧
-      ∀ X ∈ relatives b g', MatchWord T P L X (termE u 899000) (termE u 40) := by
+      ∀ X ∈ relatives b g', MatchWord T P L X (termE u 843720) (termE u 40) := by
   obtain ⟨_,_,_,bound,fine,margin,_⟩ := termE_small big
-  have e := (termE_pos u 904180).le
+  have e := (termE_pos u 844180).le
   have r := mul_nonneg (by norm_num : (0:ℝ) ≤ 4) e
   obtain ⟨h,v,y,d⟩ := p.keep (f:=f) e r (fun i x j b => inside (pair i x j b))
     left right corr ne sep (terminal_radius big).2.2.1 fine

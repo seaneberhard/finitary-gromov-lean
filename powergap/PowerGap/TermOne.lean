@@ -33,15 +33,15 @@ set_option maxHeartbeats 120000 in
 theorem Design.boundary_plane
     (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i z S R J K) (d : Design law Q q t i z S R J K)
-    (high : 4620015 ≤ 2*e)
-    (step : j+t^891000 ≤ t^912650) :
+    (high : 4578015 ≤ 2*e)
+    (step : j+t^843240 ≤ t^852650) :
     let T := (relatives S R)^orbitLength t q j
     let L := (T^8)^(lastHorizon t)
-    ∃ P : Submodule ℝ E, ScalarPlane L (termSmall L t) J P (finrank ℝ Q) (termE t 904180) := by
+    ∃ P : Submodule ℝ E, ScalarPlane L (termSmall L t) J P (finrank ℝ Q) (termE t 844180) := by
   intro T L
-  have w : L ⊆ ((relatives S R)^orbitLength t q (j+t^891000))^8 :=
+  have w : L ⊆ ((relatives S R)^orbitLength t q (j+t^843240))^8 :=
     terminal_shift (t:=t) (q:=q) (j:=j) (Ready.has_one p)
-  exact d.slice_common (j:=j+t^891000) (D:=L) (F:=termSmall L t) scale p high step
+  exact d.slice_common (j:=j+t^843240) (D:=L) (F:=termSmall L t) scale p high step
     (by decide : 8 ≤ 32) w (filter_subset _ _) (termSmall_fit (D:=L) (u:=t) big)
 
 end Sketch

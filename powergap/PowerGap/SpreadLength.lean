@@ -25,7 +25,7 @@ set_option exponentiation.threshold 25000000
 
 theorem spread_length (big : 6000001 ≤ t) (q j : ℕ) :
     (coarseBlock t q+coarseBlock t q)*stairLength t (2^(t^4)) 33 ≤ orbitLength t q j := by
-  let k := 742001+34*371001
+  let k := 742001+34*421001
   let L := 2^(t^4)
   have a : stairLength t L 33 ≤ L*stairLength t 1 33 := by
     unfold stairLength

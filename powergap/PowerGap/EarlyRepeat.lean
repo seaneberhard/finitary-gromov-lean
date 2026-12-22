@@ -38,10 +38,10 @@ theorem early_repeat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^65)
     (spread : StableSpread L (power t 920) (t^(splitSize t (finrank ℝ E))))
     (wide : StableSpread L l (t^(splitSize t (finrank ℝ E)))) (lp : 1 ≤ l)
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 912960) (tower t 912840)⁻¹ Q)
+      (blockTrack t i h*tower t 852960) (tower t 852840)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (small : l*(tower t 912840)⁻¹ ≤ 1/20)
-    (q : ℕ) (cost : (tower t 5)^q*ε ≤ blockTrack t i h*tower t 912960) :
+    (small : l*(tower t 852840)⁻¹ ≤ 1/20)
+    (q : ℕ) (cost : (tower t 5)^q*ε ≤ blockTrack t i h*tower t 852960) :
     l * ‖firstOp Qᗮ.starProjection T‖ ≤ l * ‖L.starProjection T‖ + 1 + l*(2/3)^q := by
   have p₀ := zero_le_one.trans lp
   induction q generalizing T ε with

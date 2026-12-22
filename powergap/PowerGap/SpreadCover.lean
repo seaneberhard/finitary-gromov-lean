@@ -57,7 +57,7 @@ theorem spreading {l : ℕ} [Nontrivial E] (high : 100 ≤ n) (eq : n = 2^l)
     (size : finrank ℝ E ≤ n) (one : 1 ∈ H) (letters : ∀ i ∈ law.atoms, i.2⁻¹ ∈ H)
     (big : 6000001 ≤ t) (mom : MomentLaw law t Q J K) (s : ScalarList J K)
     (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E) (p : P = forbidden J K Q)
-    (dust : dR E*(tower t 912810)⁻¹ ≤ ((n:ℝ)^5)⁻¹) :
+    (dust : dR E*(tower t 852810)⁻¹ ≤ ((n:ℝ)^5)⁻¹) :
     ∃ ν : Law E, ν.Short H (n^16) ∧ ∀ U ∈ H, ∀ W ∈ H,
       RecordedPair P U W (n:ℝ)⁻¹ → ∀ b, ‖vector (U⁻¹ * W)‖^2 + 4*(n:ℝ)⁻¹ ≤ b →
         StepMix ν b (U⁻¹ * W) := by

@@ -30,7 +30,7 @@ variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
 theorem stair_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^1619809) < f.card := by
+      2^(finrank ℝ E*t^1577809) < f.card := by
   exact spread_letters p d j
 end Sampling
 end Sketch

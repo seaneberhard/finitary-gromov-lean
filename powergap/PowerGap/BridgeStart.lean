@@ -28,11 +28,11 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem bridge_start (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K) (scale : ArcScale t e (finrank ℝ E))
     (none : NoStart t e ((relatives S R)^openingSpan t q) J)
-    (step : j < n+t^909501) (fit : nextOpening t n ≤ t^909502) (o : ArcOrbit (relatives S R) t q j P b c)
+    (step : j < n+t^849501) (fit : nextOpening t n ≤ t^849502) (o : ArcOrbit (relatives S R) t q j P b c)
     (thin : ∀ U ∈ b, ∀ V ∈ b, U ≠ V → bias J (U⁻¹*V) < 1/50)
     (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k ≤ finrank ℝ E*t^1619799)
-    (hi : invPower t z ≤ meanScore a) (lo : openIndex e+1 ≤ z) (modest : z ≤ 485000) :
+    (price : c.card ≤ 2^k*a.card) (budget : k ≤ finrank ℝ E*t^1577799)
+    (hi : invPower t z ≤ meanScore a) (lo : openIndex e+1 ≤ z) (modest : z ≤ 605000) :
     ∃ W ∈ (relatives S R)^orbitLength t q (nextOpening t n), ∃ v, openIndex e+2 ≤ v ∧
       v ≤ z+1 ∧ OpeningWord t v J W := by
   let := Ready.nontrivial p

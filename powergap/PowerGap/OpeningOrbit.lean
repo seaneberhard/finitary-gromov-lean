@@ -32,11 +32,11 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_edge (e : ℕ) : 2*openIndex e ≤ max 2016 (2*((e-2092000)/3)+30) := by
+theorem opening_edge (e : ℕ) : 2*openIndex e ≤ max 2016 (2*((e-2150000)/3)+30) := by
   unfold openIndex
   omega
 
-theorem opening_mesh_fit (lo : 1619995 ≤ e) :
+theorem opening_mesh_fit (lo : 1577995 ≤ e) :
     (Rotations.splitAt e+25)+(openIndex e+2)+(openIndex e+2) < e := by
   unfold Rotations.splitAt openIndex
   split <;> omega

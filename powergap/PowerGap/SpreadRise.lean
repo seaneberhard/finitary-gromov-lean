@@ -26,7 +26,7 @@ variable [FiniteDimensional ℝ E]
 
 omit [DecidableEq (Rot E)] in
 theorem spread_rise {x H y d : ℕ} {ρ : ℝ} {D : Finset (Rot E)} (big : 6000001 ≤ t) (small : 3*d+12 ≤ x)
-    (large : d ≤ 184000) (heq : H = 2*d+10) (yeq : x = y+d)
+    (large : d ≤ 208000) (heq : H = 2*d+10) (yeq : x = y+d)
     (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (mixer : ∀ X ∈ D, ∀ r, ‖vector X‖^2+4*(tower t 3)⁻¹ ≤ r → StepMix law r X)
     (fit : x+d+10 ≤ 3000001) :

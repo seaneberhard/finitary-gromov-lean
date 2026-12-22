@@ -32,8 +32,8 @@ open CutGram
 def Prepared (b : OrthonormalBasis D ℝ E) (_a : Ready big i h s U J K) : Prop :=
   ∃ (Q : Submodule ℝ E) (q : Finset D), finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
     Aligned b q (forbidden J K Q) ∧ Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 912960) (tower t 912840)⁻¹ Q ∧
-      Fixed (relatives s U) _root_.id (forbidden J K Q).starProjection (blockTrack t i h*tower t 912975)
+      (blockTrack t i h*tower t 852960) (tower t 852840)⁻¹ Q ∧
+      Fixed (relatives s U) _root_.id (forbidden J K Q).starProjection (blockTrack t i h*tower t 852975)
 
 end Sketch
 end BGT.Gap.Power.Rotations

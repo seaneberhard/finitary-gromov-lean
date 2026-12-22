@@ -80,12 +80,12 @@ set_option exponentiation.threshold 1500000
 variable {t i h m : ℕ} {big : 6000001 ≤ t}
 
 theorem scale_floor (big : 6000001 ≤ t) (i : ℕ) :
-    (tower t 272988)⁻¹ ≤ (outer big).δ i := by
-  let z := tower t 203639
+    (tower t 271338)⁻¹ ≤ (outer big).δ i := by
+  let z := tower t 196539
   have p : 1 ≤ z := tower_one _ _
   have tp : 1 ≤ t := by omega
   have cheap := stage_total big
-  have e : z^(stageCount t+2) ≤ tower t 272988 := by
+  have e : z^(stageCount t+2) ≤ tower t 271338 := by
     unfold z tower
     rw [← pow_mul]
     exact pow_le_pow_right₀ (by norm_num)
@@ -97,9 +97,9 @@ theorem scale_floor (big : 6000001 ≤ t) (i : ℕ) :
   linarith only [show 1 ≤ z^i from one_le_pow₀ p]
 
 theorem record_cost (big : 6000001 ≤ t) (dim : m ≤ t^91450) :
-    (t^272988+3)*m ≤ t^543774 := by
+    (t^271338+3)*m ≤ t^540474 := by
   have tp : 0 < t := by omega
-  have a : t^272988+3 ≤ t^272989 :=
+  have a : t^271338+3 ≤ t^271339 :=
     (Nat.add_le_add_left (by simpa only [pow_one] using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans
       (power_add (by omega) (by decide) (by decide))
   refine (Nat.mul_le_mul a dim).trans ?_
@@ -107,15 +107,15 @@ theorem record_cost (big : 6000001 ≤ t) (dim : m ≤ t^91450) :
   exact Nat.pow_le_pow_right tp (by decide)
 
 theorem record_fits (big : 6000001 ≤ t) (i h : ℕ) :
-    (tower t 272988)⁻¹+2*(blockTrack t i h*tower t 203599) ≤
-      blockTrack t i h*tower t 203624 := by
+    (tower t 271338)⁻¹+2*(blockTrack t i h*tower t 196499) ≤
+      blockTrack t i h*tower t 196524 := by
   have a := (scale_floor big i).trans (block_base big i h)
-  have b : 3*tower t 203599 ≤ tower t 203624 := by
-    have e := le_trans (show (3:ℝ) ≤ 80000 by norm_num) (tower_big big 203599 (by decide))
+  have b : 3*tower t 196499 ≤ tower t 196524 := by
+    have e := le_trans (show (3:ℝ) ≤ 80000 by norm_num) (tower_big big 196499 (by decide))
     exact (mul_le_mul_of_nonneg_right e (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
   have p := (block_δ big i).le.trans (block_base big i h)
-  have j := le_mul_of_one_le_right p (tower_one t 203599)
+  have j := le_mul_of_one_le_right p (tower_one t 196499)
   linarith only [a,j,mul_le_mul_of_nonneg_left b p]
 
 variable {I E F : Type} [Finite I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -127,7 +127,7 @@ theorem Ready.matrix_space (a : Ready big i h s B J K)
     (R : Rot E → Rot F) (T : F →L[ℝ] (E →L[ℝ] E))
     (small : ‖T‖ ≤ 1) (action : ∀ U v, T (R U v) = act U (T v))
     (fixed : ∀ U ∈ relatives s B, commError P.starProjection (R U) ≤
-      blockTrack t i h*tower t 203599)
+      blockTrack t i h*tower t 196499)
     (dim : finrank ℝ P ≤ t^91450)
     (v : P) (norm : ‖v‖ ≤ 1) : Fits (T v) J K (t^(splitSize t (finrank ℝ E))) (tower t 4)⁻¹ :=
   a.cells.fixed_vector R T small action
@@ -278,7 +278,7 @@ variable {I : Type} [Finite I] [DecidableEq (Rot E)] {t i h : ℕ} {big : 600000
 
 theorem Ready.pair_space (a : Ready big i h s B J K)
     (fixed : ∀ U ∈ relatives s B, commError P.starProjection (congrIsometry U U) ≤
-      blockTrack t i h*tower t 203599)
+      blockTrack t i h*tower t 196499)
     (dim : finrank ℝ P ≤ t^91450)
     (v : E ⊗[ℝ] E) (mem : v ∈ P) (norm : ‖v‖ ≤ 1) :
     Fits (mat v) J K (t^(splitSize t (finrank ℝ E))) (tower t 4)⁻¹ :=
@@ -664,7 +664,7 @@ theorem polynomial_le_tower (big : 6000001 ≤ t) (l : k ≤ 10000000) (j : ℕ)
   unfold tower
   exact_mod_cast b
 
-theorem pair_rank (big : 6000001 ≤ t) (dim : t^273014 ≤ d) :
+theorem pair_rank (big : 6000001 ≤ t) (dim : t^271364 ≤ d) :
     4*(8*t^(splitSize t d)) ≤ d := by
   rw [← mul_assoc]
   exact (Nat.mul_le_mul_right _ (by omega : 4*8 ≤ t)).trans
@@ -688,10 +688,10 @@ theorem pair_tail (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
   linarith only [hm,mul_le_mul_of_nonneg_right r (by positivity : 0 ≤ (↑(t^91450:ℕ):ℝ))]
 
 theorem pair_stability (big : 6000001 ≤ t) (dim : d ≤ t^300001) (i h : ℕ) :
-    (↑(d*d:ℕ):ℝ)^2 * (((tower t 3)⁻¹)⁻¹*(blockTrack t i h*tower t 203549)) ≤
-      blockTrack t i h*tower t 203599 := by
+    (↑(d*d:ℕ):ℝ)^2 * (((tower t 3)⁻¹)⁻¹*(blockTrack t i h*tower t 196449)) ≤
+      blockTrack t i h*tower t 196499 := by
   have e := (block_δ big i).le.trans (block_base big i h)
-  let M := tower t 203549
+  let M := tower t 196449
   have m : 0 < M := tower_pos _ _
   have a : (↑(d*d:ℕ):ℝ) ≤ M := by
     have x := Nat.mul_le_mul dim dim
@@ -699,7 +699,7 @@ theorem pair_stability (big : 6000001 ≤ t) (dim : d ≤ t^300001) (i h : ℕ) 
     exact le_trans (Nat.cast_le.mpr x) (polynomial_le_tower big (by decide) _ (by decide))
   have b : tower t 3 ≤ M := by
     simpa only [pow_one] using
-      (tower_raise big (by decide : 3 < 203549) (by omega : 1 ≤ t))
+      (tower_raise big (by decide : 3 < 196449) (by omega : 1 ≤ t))
   rw [inv_inv]
   calc
     _ ≤ M^2*(M*(blockTrack t i h*M)) :=

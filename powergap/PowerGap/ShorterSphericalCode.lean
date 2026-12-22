@@ -5,7 +5,7 @@ public import PowerGap.PilotPrelude
 public import PowerGap.ShorterConjugateMoments
 public import PowerGap.ShorterDiscReturnStart
 public import PowerGap.ShorterJoinedRule
-public import PowerGap.ShorterRankStop
+public import PowerGap.ShorterRankUpgrade
 public import PowerGap.ShorterScreenRow
 public import PowerGap.ShorterShieldedRule
 
@@ -134,7 +134,7 @@ variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E]
 
-theorem sample_floor {n : ℕ} (big : 6000001 ≤ t) (rk : t^2309996 ≤ n) :
+theorem sample_floor {n : ℕ} (big : 6000001 ≤ t) (rk : t^2195996 ≤ n) :
     power t (2*powerLength t n+40) ≤ (n:ℝ) := by
   have nh := Nat.le_log_of_pow_le (by omega : 1 < t) rk
   have ne : n ≠ 0 := ((pow_pos (by omega : 0 < t) _).trans_le rk).ne'
@@ -144,7 +144,7 @@ theorem sample_floor {n : ℕ} (big : 6000001 ≤ t) (rk : t^2309996 ≤ n) :
 
 theorem shielded_joint (big : 6000001 ≤ t) {τ : ℕ}
     (cut : τ ≤ 735000) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
-    (dim : finrank ℝ E ≤ t^3000001) (rk : t^2309996 ≤ finrank ℝ E)
+    (dim : finrank ℝ E ≤ t^3000001) (rk : t^2195996 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     {P : E →L[ℝ] E} (p : Shield Q (units4 J K) P ε)
@@ -204,24 +204,24 @@ set_option exponentiation.threshold 25000000
 
 variable {U : Rot E} {m L : ℕ}
 
-theorem prefix_cost {d : ℕ} (big : 6000001 ≤ t) (rank : t^2309996 ≤ d) :
+theorem prefix_cost {d : ℕ} (big : 6000001 ≤ t) (rank : t^2195996 ≤ d) :
     4000*power t (Disc.prefixDegree (powerLength t d)+40)*power t (splitSize t d) ≤ (d:ℝ) := by
   rw [mul_assoc,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 2309996).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 2195996).trans_le rank
   obtain ⟨r₁,r₂⟩ := rank_lines h
   exact (power_gain big (by unfold Disc.prefixDegree powerLength; omega :
       Disc.prefixDegree (powerLength t d)+40+(splitSize t d) < Nat.log t d)
     (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
 
 omit [FiniteDimensional ℝ E] in
-theorem screen_budget (big : 6000001 ≤ t) (rk : t^2309996 ≤ finrank ℝ E)
+theorem screen_budget (big : 6000001 ≤ t) (rk : t^2195996 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))) :
     let f := 4*dR Q*(dR E)⁻¹
     0 ≤ f ∧ (↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f ≤ 1 ∧
       (power t 2)⁻¹ + 96*((↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f) ≤ (power t 1)⁻¹ := by
   intro f
-  have b : power t 2309996 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have b : power t 2195996 ≤ dR E := by unfold power dR; exact_mod_cast rk
   have c : dR Q ≤ power t (splitSize t (finrank ℝ E)) := by unfold power dR; exact_mod_cast q
   have dp := (power_pos big _).trans_le b
   have rp := dR_nonneg Q
@@ -356,7 +356,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Ready.has_one (p : Ready big i h a R J K) : 1 ∈ relatives a R := by
-  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^4619994)).trans_le
+  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^4391994)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   exact mem_image.mpr ⟨(y,y),mem_product.mpr ⟨hy,hy⟩,inv_mul_cancel _⟩
 

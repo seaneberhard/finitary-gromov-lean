@@ -39,8 +39,8 @@ theorem fixed_upper (t : ℕ) : fixedR t ≤ (tower t 36)⁻¹ := by
   exact pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul_left _ (by omega))
 
 theorem fixed_width (big : 6000001 ≤ t) :
-    (tower t 912660)⁻¹ ≤ fixedFine t :=
-  (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 39 ≤ 912660))).trans
+    (tower t 852660)⁻¹ ≤ fixedFine t :=
+  (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 39 ≤ 852660))).trans
     (fixed_floor big _ le_rfl)
 
 theorem fixed_columns (big : 6000001 ≤ t) (p : 0 ≤ x) (dim : x ≤ power t 3000001) :

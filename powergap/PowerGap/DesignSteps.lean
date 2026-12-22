@@ -52,7 +52,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Ready.has_one (p : Ready big i h a R J K) : 1 ∈ relatives a R := by
-  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3239994)).trans_le
+  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3155994)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   exact mem_image.mpr ⟨(y,y),mem_product.mpr ⟨hy,hy⟩,inv_mul_cancel _⟩
 

@@ -47,8 +47,8 @@ theorem freeze_relative (ne : r.Nonempty) (inc : r ⊆ s)
   rwa [LinearIsometryEquiv.apply_symm_apply]
 
 theorem freeze_precision (big : 6000001 ≤ t) :
-    ((2:ℝ)^(t^10))⁻¹+2*(tower t 912750)⁻¹ ≤ (tower t 9)⁻¹ := by
-  have a := tower_mono big (by decide : 10 ≤ 912750)
+    ((2:ℝ)^(t^10))⁻¹+2*(tower t 852750)⁻¹ ≤ (tower t 9)⁻¹ := by
+  have a := tower_mono big (by decide : 10 ≤ 852750)
   have p := tower_pos t 10
   have b := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 9 (by decide))
   change (tower t 10)⁻¹+_ ≤ _

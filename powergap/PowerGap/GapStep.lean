@@ -30,17 +30,17 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 variable {b₀ r₀ z w : ℕ}
 
 theorem gap_sharp (high : b₀ ≤ openStart e) :
-    2*gapIndex b₀ ≤ max 2016 (2*((min e 3000001-2092000)/3)+16) := by
+    2*gapIndex b₀ ≤ max 2016 (2*((min e 3000001-2150000)/3)+16) := by
   unfold openStart openIndex at high
   unfold gapIndex
-  generalize min e 3000001-2092000 = m at high ⊢
+  generalize min e 3000001-2150000 = m at high ⊢
   omega
 
 theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (lo : 400 < b₀) (hi : b₀ ≤ 623116) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e) (high : b₀ ≤ openStart e)
-    (fit : (gapIndex b₀-3)+8 < 311577) (long : 912362 ≤ w)
-    (fee : 4620005 ≤ 2091500+1619499+w) (room : z+t^w ≤ t^912650)
+    (fit : (gapIndex b₀-3)+8 < 311577) (long : 852362 ≤ w)
+    (fee : 4578005 ≤ 2149500+1577499+w) (room : z+t^w ≤ t^852650)
     (m : W ∈ (relatives s₀ R)^orbitLength t q z)
     (seed : BiasedWord t (powerLength t (finrank ℝ E)) J W) (pos : invPower t b₀ ≤ tau (op W)) :
     ∃ V ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),

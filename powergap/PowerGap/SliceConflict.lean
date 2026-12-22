@@ -30,10 +30,10 @@ structure SliceRoom (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   positive : 0 < ζ
   precision : 18*h*(26*ζ)^2 ≤ q
   price : b*q ≤ ζ^2
-  gram : 8*(dR E)^6*(tower t 912810)⁻¹ ≤ q^2
+  gram : 8*(dR E)^6*(tower t 852810)⁻¹ ≤ q^2
   plane : 4*finrank ℝ Q+8+8*n ≤ finrank ℝ E
   slots : 2*(k+2*finrank ℝ (forbidden J K Q)*finrank ℝ E) ≤ n^2
-  moment : dR E^8*(tower t 912810)⁻¹ ≤ ε^2
+  moment : dR E^8*(tower t 852810)⁻¹ ≤ ε^2
   tolerance : 0 ≤ δ
   digits : δ+2*((k*m:ℕ)*(4*h*(26*ζ)))^2 ≤ ε
   entry : √(dR E)*(2*ε) ≤ q

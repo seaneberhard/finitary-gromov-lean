@@ -3,7 +3,7 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{23}{27}.
+0<\alpha\le 2+\frac{237}{263}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -19,14 +19,14 @@ uses a second positive coefficient throughout that same range, chosen in
 [RatioCertified](powergap/PowerGap/RatioCertified.lean). See also the
 [two-radius statements](powergap/PowerGap/RatioBetween.lean).
 
-## Checks on 21 December 2026
+## Checks on 22 December 2026
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 45,954 theorems across 2,053 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 66,644 theorems across 2,309 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The [audit](powergap/scripts/Audit.lean) includes 4,359 individual type and
+The [audit](powergap/scripts/Audit.lean) includes 4,371 individual type and
 axiom reports. A separate pass covers all theorem declarations in the
 local PowerGap proof modules. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
@@ -88,9 +88,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-46d8459e284b929290f89d3d2aaaf3f336cb43383bb57db9d771e0a4575cc921  -
-ef7d67ccc76b7d163e5a686bfd6350d8759ac998d43de363bc64adc8d9126d30  paper/growth-gap.pdf
-beb892cf4e746160f9a4062cc42d82be1019cb59a4f54476c5422288f528d9c3  paper/growth-gap.tex
+c5a9169425f8f13bfd2e8153f32d433698a4de4e1e313d66536c3de506d633ee  -
+08e9833845e6da53a61f0e29abbdb990e889816b69c5a4899b236c731d388401  paper/growth-gap.pdf
+5eba6be77e5b57a243dad85389598337d7e46eefbb656cff507419f67caf364a  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```

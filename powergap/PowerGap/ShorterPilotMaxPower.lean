@@ -52,11 +52,11 @@ variable {V : Rot E} {q : ℕ}
 
 theorem branch_estimate (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 48960) (tower t 48840)⁻¹ Q)
+      (blockTrack t i h*tower t 41560) (tower t 41440)⁻¹ Q)
     (v : Admissible Q J K V) (ord : Fintype.card I ≤ q) (size : q ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) (n : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε)
     (p : 0 ≤ ε) (r : ℕ)
-    (cost : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 48959) :
+    (cost : (tower t 5)^r*ε ≤ blockTrack t i h*tower t 41559) :
     ‖firstOp Qᗮ.starProjection (T-rotateFirst b c V T)‖ ≤
       slotCost (Fintype.card (I × UnitIndex J K))*pathLoss t q r := by
   induction r generalizing T ε with
@@ -114,13 +114,13 @@ variable {A D E : Type} [Fintype D] [DecidableEq D]
 
 theorem path_step [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 48960) (tower t 48840)⁻¹ Q)
+      (blockTrack t i h*tower t 41560) (tower t 41440)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q+1 ≤ momentOrder t (finrank ℝ E))
     (prev : PathMove b s U V t i h q) : PathMove b s U V t i h (q+1) := by
   intro I F _ _ _ _ _ c ord r X n ε ep cost fix
   have size := ord.trans qmax
   apply (telescope_slots b c Q v.fix X).trans
-  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 48740 :=
+  have k : (Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 41340 :=
     (le_mul_of_one_le_left (by positivity) (by norm_num)).trans (unit_count big (size.trans (moment_order_le big _)) J K)
   apply le_trans _ (path_spend big (size.trans (moment_order_le big _)) k q r)
   rw [← nsmul_eq_mul,← card_univ,← sum_const]
@@ -141,7 +141,7 @@ theorem path_step [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
 
 theorem path_move [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 48960) (tower t 48840)⁻¹ Q)
+      (blockTrack t i h*tower t 41560) (tower t 41440)⁻¹ Q)
     (v : Admissible Q J K V) (qmax : q ≤ momentOrder t (finrank ℝ E)) :
     PathMove b s U V t i h q := by
   induction q with
@@ -177,26 +177,26 @@ variable {A D E : Type} [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem path_ready (big : 6000001 ≤ t) {ε : ℝ}
-    (p : 0 ≤ ε) (use : ε ≤ blockTrack t i h*tower t 48950) :
-    (tower t 5)^(4*t^48840)*ε ≤ blockTrack t i h*tower t 48959 := by
-  have d : 4*t^48840 ≤ t^48841 := by
-    rw [pow_succ' t 48840]
+    (p : 0 ≤ ε) (use : ε ≤ blockTrack t i h*tower t 41550) :
+    (tower t 5)^(4*t^41440)*ε ≤ blockTrack t i h*tower t 41559 := by
+  have d : 4*t^41440 ≤ t^41441 := by
+    rw [pow_succ' t 41440]
     exact Nat.mul_le_mul_right _ (by omega)
-  have k := tensor_power (a := 5) (c := 48950) big d (by decide)
+  have k := tensor_power (a := 5) (c := 41550) big d (by decide)
   have l := (block_δ big i).le.trans (block_base big i h)
   refine (mul_le_mul k use p (tower_pos _ _).le).trans ?_
   rw [mul_left_comm,← sq]
   exact mul_le_mul_of_nonneg_left (tower_raise big (by decide) (by omega)) l
 
-theorem path_exact (big : 6000001 ≤ t) (dim : q ≤ t^48730) :
-    pathLoss t q (4*t^48840) ≤ (tower t 48810)⁻¹ := by
-  have a : (5/6:ℝ)^(4*t^48840) ≤ (tower t 48840)⁻¹ := by
+theorem path_exact (big : 6000001 ≤ t) (dim : q ≤ t^41330) :
+    pathLoss t q (4*t^41440) ≤ (tower t 41410)⁻¹ := by
+  have a : (5/6:ℝ)^(4*t^41440) ≤ (tower t 41440)⁻¹ := by
     rw [tower,pow_mul,← inv_pow]
     exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
-  have f := tensor_power (a := 5) (c := 48810) big dim (by decide)
-  have w : 2 ≤ tower t 48810 := le_trans (by norm_num) (tower_big big _ (by decide))
+  have f := tensor_power (a := 5) (c := 41410) big dim (by decide)
+  have w : 2 ≤ tower t 41410 := le_trans (by norm_num) (tower_big big _ (by decide))
   rw [pathLoss]
-  refine (mul_le_mul f (add_le_add le_rfl a) (by have := tower_pos t 48840; positivity)
+  refine (mul_le_mul f (add_le_add le_rfl a) (by have := tower_pos t 41440; positivity)
     (tower_pos _ _).le).trans ?_
   rw [← two_mul,← mul_assoc,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
@@ -205,15 +205,15 @@ theorem path_exact (big : 6000001 ≤ t) (dim : q ≤ t^48730) :
 
 theorem path_invariance [Finite A] (a : Ready big i h s U J K) (prep : Prepared b a)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 48960) (tower t 48840)⁻¹ Q)
+      (blockTrack t i h*tower t 41560) (tower t 41440)⁻¹ Q)
     {I F : Type} [Fintype I] [DecidableEq I]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (c : OrthonormalBasis (I → D) ℝ F) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (X : F) (n : ‖X‖ ≤ 1)
-    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ blockTrack t i h*tower t 48950)
+    (fix : ∀ W ∈ relatives s U, ‖X - liftRot b c W X‖ ≤ blockTrack t i h*tower t 41550)
     (v : Admissible Q J K V) :
-    ‖X - liftRot b c V X‖ ≤ (tower t 48810)⁻¹ := by
-  have ep := mul_nonneg ((block_δ big i).le.trans (block_base big i h)) (tower_pos t 48950).le
+    ‖X - liftRot b c V X‖ ≤ (tower t 41410)⁻¹ := by
+  have ep := mul_nonneg ((block_δ big i).le.trans (block_base big i h)) (tower_pos t 41550).le
   exact (path_move b a prep captures v ord c le_rfl _ X n _ ep
     (path_ready big ep le_rfl) fix).trans (path_exact big (ord.trans (moment_order_le big _)))
 
@@ -248,7 +248,7 @@ def testProd {I : Type} [Fintype I] (z w : I → E) (U : Rot E) :=
 def MomentLaw (law : Law E) (t : ℕ) (Q : Submodule ℝ E) (J K : E →L[ℝ] E) :=
   ∀ V, Admissible Q J K V → ∀ {I : Type} [Fintype I], Fintype.card I ≤ momentOrder t (finrank ℝ E) →
     ∀ z w : I → E, (∀ j, ‖z j‖ ≤ 1) → (∀ j, ‖w j‖ ≤ 1) →
-      |law.mean (testProd z w) - law.mean (fun U => testProd z w (V*U))| ≤ (tower t 48810)⁻¹
+      |law.mean (testProd z w) - law.mean (fun U => testProd z w (V*U))| ≤ (tower t 41410)⁻¹
 
 section
 variable {I D F : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
@@ -281,9 +281,9 @@ variable [Finite A] [FiniteDimensional ℝ E] [DecidableEq (Rot E)] {s : Finset 
 
 theorem design_from_comparison (a : Ready big i h s U J K)
     (captures : Captures (relatives s U) id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 48960) (tower t 48840)⁻¹ Q)
+      (blockTrack t i h*tower t 41560) (tower t 41440)⁻¹ Q)
     (test : law.Compares (relatives s U) (blockTrack t i h)
-      (blockTrack t i h*tower t 48940) (blockTrack t i h*tower t 48940)) :
+      (blockTrack t i h*tower t 41540) (blockTrack t i h*tower t 41540)) :
     MomentLaw law t Q J K := by
   classical
   intro V v I _ ord z w n m
@@ -304,15 +304,15 @@ theorem design_from_comparison (a : Ready big i h s U J K)
 
 theorem short_design (a : Ready big i h s U J K) :
     ∃ (Q : Submodule ℝ E) (law : Law E) (q : ℕ), finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      law.Short (relatives s U) q ∧ q ≤ 2^(t^264863) ∧
-      q*blockTrack t i h ≤ (tower t 48925)⁻¹ ∧ MomentLaw law t Q J K ∧
-      Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 48975) := by
+      law.Short (relatives s U) q ∧ q ≤ 2^(t^270413) ∧
+      q*blockTrack t i h ≤ (tower t 41525)⁻¹ ∧ MomentLaw law t Q J K ∧
+      Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 41575) := by
   obtain ⟨Q,rk,cap,fixed⟩ := stable_cover a
   have p := track_positive big i h
-  have ep := mul_pos p (tower_pos t 48940)
+  have ep := mul_pos p (tower_pos t 41540)
   obtain ⟨j,low,high⟩ := integral_step ep (design_small big a.index a.stage)
   have fee := design_length big a.dim i h high
-  obtain ⟨ν,short,test⟩ := short_law (a := 0) (l := t^264863)
+  obtain ⟨ν,short,test⟩ := short_law (a := 0) (l := t^270413)
     (relatives s U) ep p (track_box big i h) low le_rfl
   rw [pow_zero,inv_one,mul_one] at test
   exact ⟨Q,ν,_,rk,short,fee.2,fee.1,design_from_comparison a cap test,fixed⟩
@@ -462,11 +462,11 @@ structure Design (ν : Law E) (Q : Submodule ℝ E) (q t i h : ℕ) (s : Finset 
     (U : A → Rot E) (J K : E →L[ℝ] E) [FiniteDimensional ℝ E] : Prop where
   rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))
   short : ν.Short (relatives s U) (2*q)
-  length : q ≤ 2^(t^264863)
-  error : q*blockTrack t i h ≤ (tower t 48925)⁻¹
+  length : q ≤ 2^(t^270413)
+  error : q*blockTrack t i h ≤ (tower t 41525)⁻¹
   sym : Reversible ν
   moments : MomentLaw ν t Q J K
-  stable : Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 48975)
+  stable : Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 41575)
 
 variable [FiniteDimensional ℝ E] {q : ℕ}
 
@@ -479,7 +479,7 @@ theorem Design.right (d : Design law Q q t i h s U J K) (v : Admissible Q J K V)
     {I : Type} [Fintype I] (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1) :
     |law.mean (fun Y => testProd z w Y⁻¹) - law.mean (fun Y => testProd z w (V*Y⁻¹))| ≤
-      (tower t 48810)⁻¹ := by
+      (tower t 41410)⁻¹ := by
   rw [d.sym (testProd z w),d.sym (fun U => testProd z w (V*U))]
   exact d.moments V v ord z w n m
 
@@ -487,7 +487,7 @@ theorem Design.left (d : Design law Q q t i h s U J K)
     {I : Type} [Fintype I] (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1)
     (v : Admissible Q J K V) :
-    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 48810)⁻¹ :=
+    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 41410)⁻¹ :=
   d.moments V v ord z w n m
 
 end Sketch
@@ -533,7 +533,7 @@ variable [FiniteDimensional ℝ E] [Finite A]
 theorem atom_word (a : Ready big i h s U J K) (d : Design law Q q t i h s U J K)
     {x : Mark E} (m : x ∈ law.atoms) :
     x.2 ∈ (relatives s U)^(2*q) := by
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^529794)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^540894)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨y,hy⟩ := ne
   have one : 1 ∈ relatives s U :=

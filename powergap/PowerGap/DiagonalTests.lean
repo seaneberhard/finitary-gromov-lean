@@ -32,15 +32,15 @@ theorem diagonal_tests [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U 
     (tier : Tier b a u ε) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 912960) (tower t 912840)⁻¹ Q)
+      (blockTrack t n h*tower t 852960) (tower t 852840)⁻¹ Q)
     {T : (I → D) → ℝ} (norm : energy T ≤ 1)
     (i : I) (fix : ∀ V ∈ relatives l U,
       4*energy (fun x => T x - turn b V T x) ≤ (ε)^2) :
-    Tested b J K q (t^u) ((Fintype.card D:ℝ)^2*(tower t 456100)⁻¹) (slotGate qᶜ i T) := by
+    Tested b J K q (t^u) ((Fintype.card D:ℝ)^2*(tower t 426100)⁻¹) (slotGate qᶜ i T) := by
   intro S hs j
   by_cases z : i ∈ S
   · rw [gate_zero S z]
-    have p := tower_pos t 456100
+    have p := tower_pos t 426100
     exact add_nonneg (mul_nonneg (by norm_num) (sum_nonneg fun _ _ => ep _)) (by positivity)
   have w := tier_diagonal a tier rank good captures norm fix (insert i S) (mem_insert_self _ _)
     (by rw [card_insert_of_notMem z]; omega)

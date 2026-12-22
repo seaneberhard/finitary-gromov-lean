@@ -43,7 +43,7 @@ theorem wide_shell {x h y : ℕ} (big : 6000001 ≤ t) (small : 200 ≤ x)
     (large : x ≤ 450000) (heq : h = (x+x)/3) (yeq : y = h+20)
     (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (mix : Mixes law (invPower t (y+y))) (q : ℕ) :
-    Feasible law q (t^371000*(4*q+1)) ρ (invPower t y) := by
+    Feasible law q (t^421000*(4*q+1)) ρ (invPower t y) := by
   have tp : 0 < t := by omega
   have u := pow_le_pow_left₀ (invPower_pos big _).le low 2
   have v := pow_le_pow_left₀ ((invPower_pos big _).le.trans low) high.le 2

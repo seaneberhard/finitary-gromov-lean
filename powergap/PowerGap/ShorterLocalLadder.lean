@@ -2,364 +2,11 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.PilotPrelude
-public import PowerGap.ShorterLocalQuadratic
+public import PowerGap.ShorterBulkCycle
+public import PowerGap.ShorterLocalProbes
+public import PowerGap.ShorterPowerSieve
+public import PowerGap.ShorterSummandActions
 public import PowerGap.ShorterSymLaw
-
-/-! Displacement on a union of summands, including the empty union. -/
-
-@[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter
-open BGT.Gap.Power.Rotations.Sketch
-open Finset Filter Real
-open scoped Pointwise
-open Module
-open scoped BigOperators RealInnerProductSpace
-namespace Sketch
-
-open ContinuousLinearMap InnerProductSpace
-open scoped Classical
-variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {U V : Rot E} {A B F : E →L[ℝ] E} {x : E} {δ ε a : ℝ} {m l r j : ℕ}
-  [DecidableEq (Rot E)] {C K : Finset (Rot E)}
-
-open scoped commutatorElement
-omit [DecidableEq (Rot E)] [FiniteDimensional ℝ E]
-variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
-
-variable {J : Type} {F' : J → Type}
-  [∀ i, NormedAddCommGroup (F' i)] [∀ i, InnerProductSpace ℝ (F' i)]
-  {H : Subgroup (Rot E)} {P : ∀ i, Rot E → Rot (F' i)} {b c : Finset J} {i : J}
-
-def Motion (P : ∀ i, Rot E → Rot (F' i)) (b : Finset J) (X : Rot E) (δ : ℝ) :=
-  ∀ i ∈ b, ud (P i X) 1 ≤ δ
-
-theorem Motion.mono (v : Motion P b X δ) (a : δ ≤ ε) : Motion P b X ε :=
-  fun _ i => (v _ i).trans a
-
-theorem Actions.zero (act : Actions H P) (pos : 0 ≤ δ) : Motion P b 1 δ := by
-  intro i _
-  simpa [act.unit,ud] using pos
-
-theorem Actions.sum (act : Actions H P) (x : X ∈ H) (y : Y ∈ H)
-    (a : Motion P b X δ) (z : Motion P b Y ε) : Motion P b (X*Y) (δ+ε) := by
-  intro i v
-  rw [act.mul i x y]
-  exact (ud.unit_mul _ _).trans (add_le_add (a i v) (z i v))
-
-theorem Actions.invariant (act : Actions H P) (u : U ∈ H) (x : X ∈ H)
-    (v : Motion P b X δ) : Motion P b (U*X*U⁻¹) δ := by
-  intro i h
-  rw [act.conj i u x,ud.unit_conj]
-  exact v i h
-
-theorem Actions.quad (act : Actions H P) (x : X ∈ H) (y : Y ∈ H)
-    (a : Motion P b X δ) (z : Motion P b Y ε) : Motion P b ⁅X,Y⁆ (2*δ*ε) := by
-  intro i v
-  rw [act.bracket i x y]
-  exact (ud.quad _ _).trans (mul_le_mul (mul_le_mul_of_nonneg_left (a i v) (by norm_num))
-    (z i v) (ud.nonneg _ _) (mul_nonneg (by norm_num) ((ud.nonneg _ _).trans (a i v))))
-
-theorem Actions.short (act : Actions H P) (x : X ∈ H) (y : Y ∈ H)
-    (z : Motion P b Y ε) : Motion P b ⁅X,Y⁆ (ε+ε) := by
-  rw [commutatorElement_def]
-  refine act.sum (H.mul_mem (H.mul_mem x y) (H.inv_mem x)) (H.inv_mem y)
-    (act.invariant x y z) ?_
-  intro i v
-  rw [act.inv i y]
-  simpa only [inv_one] using (ud.inv (P i Y) 1).trans_le (z i v)
-
-end Sketch
-end BGT.Gap.Power.Rotations.Shorter
-end
-
-/-! Two commutator identities in the bi-invariant operator metric. -/
-
-@[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter
-open BGT.Gap.Power.Rotations.Sketch
-open Finset Filter Real
-open scoped Pointwise
-open Module
-open scoped BigOperators RealInnerProductSpace
-namespace Sketch
-
-open ContinuousLinearMap InnerProductSpace
-open scoped Classical
-variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {U V : Rot E} {A B F : E →L[ℝ] E} {x : E} {δ ε a : ℝ} {m l r j : ℕ}
-  [DecidableEq (Rot E)] {C K : Finset (Rot E)}
-
-open scoped commutatorElement
-omit [DecidableEq (Rot E)] [FiniteDimensional ℝ E]
-variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
-
-
-theorem ce.move (U V : Rot E) : ud (U*V*U⁻¹) V = ce U V := by
-  rw [← ud.right U,mul_assoc (U*V),inv_mul_cancel,mul_one,ce]
-
-theorem ce.conj (U V W : Rot E) :
-    ce (U*V*U⁻¹) W = ce V (U⁻¹*W*U) := by
-  rw [ce,← ud.left U⁻¹,← ud.right U,
-    show U⁻¹*(U*V*U⁻¹*W)*U = V*(U⁻¹*W*U) by group,
-    show U⁻¹*(W*(U*V*U⁻¹))*U = U⁻¹*W*U*V by group,ce]
-
-theorem ce.bracket_mul (U V W Z : Rot E) :
-    ce ⁅U*V,W⁆ Z ≤ ce ⁅U,W⁆ Z + ce ⁅V,W⁆ (U⁻¹*Z*U) := by
-  rw [show ⁅U*V,W⁆ = U*⁅V,W⁆*U⁻¹*⁅U,W⁆ by simp only [commutatorElement_def]; group,
-    ← ce.conj,add_comm]
-  apply ce.mul
-
-theorem ud.bracket_shift (U X Y : Rot E) : ud ⁅U*X,Y⁆ ⁅X,Y⁆ = ce U (X*Y*X⁻¹) := by
-  rw [← ud.right Y,← ce.move]
-  congr 1 <;> simp only [commutatorElement_def] <;> group
-
-theorem ce.nested (U X Y : Rot E) :
-    ce U ⁅X,Y⁆ ≤ ce ⁅U,X⁆ (X*(U*Y*U⁻¹)*X⁻¹) + ce ⁅U,Y⁆ (Y*X*Y⁻¹) := by
-  have k := ud.bracket_shift ⁅U,X⁆ X (U*Y*U⁻¹)
-  rw [show ⁅⁅U,X⁆*X,U*Y*U⁻¹⁆ = U*⁅X,Y⁆*U⁻¹ by simp only [commutatorElement_def]; group] at k
-  have l := ud.bracket_shift ⁅U,Y⁆ Y X
-  rw [show ⁅⁅U,Y⁆*Y,X⁆ = ⁅X,U*Y*U⁻¹⁆⁻¹ by simp only [commutatorElement_def]; group,
-    show ⁅Y,X⁆ = ⁅X,Y⁆⁻¹ by simp only [commutatorElement_def]; group,ud.inv] at l
-  rw [← ce.move U ⁅X,Y⁆,← k,← l]
-  apply ud.tri
-
-end Sketch
-end BGT.Gap.Power.Rotations.Shorter
-end
-
-/-! A bound on individual conjugated commutators extends linearly to a word. -/
-
-@[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter
-open BGT.Gap.Power.Rotations.Sketch
-open Finset Filter Real
-open scoped Pointwise
-open Module
-open scoped BigOperators RealInnerProductSpace
-namespace Sketch
-
-open ContinuousLinearMap InnerProductSpace
-open scoped Classical
-variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {U V : Rot E} {A B F : E →L[ℝ] E} {x : E} {δ ε a : ℝ} {m l r j : ℕ}
-  [DecidableEq (Rot E)] {C K : Finset (Rot E)}
-
-open scoped commutatorElement
-omit [DecidableEq (Rot E)] [FiniteDimensional ℝ E]
-variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
-
-
-theorem ce.swap (X Y Z : Rot E) : ce ⁅Y,X⁆ Z = ce ⁅X,Y⁆ Z := by
-  rw [show ⁅Y,X⁆ = ⁅X,Y⁆⁻¹ by simp only [commutatorElement_def]; group,ce.inv]
-
-theorem ce.bracket_word {K : Finset (Rot E)} [DecidableEq (Rot E)] (one : 1 ∈ K)
-    (h : U ∈ K^n) (b : ∀ P ∈ K^n, ∀ W ∈ K, ce ⁅W,V⁆ (P⁻¹*Z*P) ≤ η) :
-    ce ⁅U,V⁆ Z ≤ (n:ℝ)*η := by
-  induction n generalizing U with
-  | zero =>
-    rw [pow_zero,Finset.mem_one] at h
-    simp [h,ce,ud,commutatorElement_def]
-  | succ n ih =>
-    rw [pow_succ] at h
-    obtain ⟨P,p,W,w,rfl⟩ := mem_mul.mp h
-    have sub := pow_subset_pow_right one (Nat.le_succ n)
-    refine (ce.bracket_mul _ _ _ _).trans ?_
-    rw [Nat.cast_succ,add_mul,one_mul]
-    exact add_le_add (ih p (fun A a => b A (sub a))) (b P (sub p) W w)
-
-theorem ce.bracket_pair {K : Finset (Rot E)} [DecidableEq (Rot E)] (one : 1 ∈ K)
-    (x : X ∈ K^n) (y : Y ∈ K^n)
-    (b : ∀ P ∈ K^(n+n), ∀ U ∈ K, ∀ V ∈ K, ce ⁅U,V⁆ (P⁻¹*Z*P) ≤ η) :
-    ce ⁅X,Y⁆ Z ≤ (n:ℝ)*((n:ℝ)*η) := by
-  apply ce.bracket_word one x
-  intro P p U u
-  rw [ce.swap]
-  apply ce.bracket_word one y
-  intro Q q V v
-  rw [ce.swap,show Q⁻¹*(P⁻¹*Z*P)*Q = (P*Q)⁻¹*Z*(P*Q) by group]
-  exact b _ (by rw [pow_add];exact mul_mem_mul p q) U u V v
-
-end Sketch
-end BGT.Gap.Power.Rotations.Shorter
-end
-
-/-! Passing from central commutators with letters to commutation with brackets of words. -/
-
-@[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter
-open BGT.Gap.Power.Rotations.Sketch
-open Finset Filter Real
-open scoped Pointwise
-open Module
-open scoped BigOperators RealInnerProductSpace
-namespace Sketch
-
-open ContinuousLinearMap InnerProductSpace
-open scoped Classical
-variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {U V : Rot E} {A B F : E →L[ℝ] E} {x : E} {δ ε a : ℝ} {m l r j : ℕ}
-  [DecidableEq (Rot E)] {C K : Finset (Rot E)}
-
-open scoped commutatorElement
-omit [DecidableEq (Rot E)] [FiniteDimensional ℝ E]
-variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
-
-variable [DecidableEq (Rot E)] {D T : Finset (Rot E)}
-
-theorem sym_word_inv (sym : D⁻¹ = D) (x : X ∈ D^n) : X⁻¹ ∈ D^n := by
-  have h : X⁻¹ ∈ (D^n)⁻¹ := mem_inv.mpr ⟨X,x,rfl⟩
-  rwa [← inv_pow,sym] at h
-
-theorem sym_word_mul (x : X ∈ D^n) (y : Y ∈ D^m) : X*Y ∈ D^(n+m) := by
-  rw [pow_add]
-  exact mul_mem_mul x y
-
-theorem sym_word_conj (sym : D⁻¹ = D) (one : 1 ∈ D) (x : X ∈ D^n) (y : Y ∈ D^m)
-    (le : n+m+n ≤ l) : X*Y*X⁻¹ ∈ D^l :=
-  pow_subset_pow_right one le (sym_word_mul (sym_word_mul x y) (sym_word_inv sym x))
-
-theorem sym_word_pre (sym : D⁻¹ = D) (one : 1 ∈ D) (x : X ∈ D^n) (y : Y ∈ D^m)
-    (le : n+m+n ≤ l) : X⁻¹*Y*X ∈ D^l := by
-  simpa only [inv_inv] using sym_word_conj sym one (sym_word_inv sym x) y le
-
-theorem ce.central (sym : D⁻¹ = D) (one : 1 ∈ D)
-    (w : W ∈ D^r) (x : X ∈ D^m) (y : Y ∈ D^m)
-    (fit : 5*m+2*r ≤ l)
-    (small : ∀ U ∈ D, ∀ V ∈ D^l, ce ⁅W,U⁆ V ≤ η) :
-    ce W ⁅X,Y⁆ ≤ 2*((m:ℝ)*η) := by
-  rw [two_mul]
-  refine (ce.nested W X Y).trans (add_le_add ?_ ?_)
-  · rw [ce.swap]
-    apply ce.bracket_word one x
-    intro P p U u
-    rw [ce.swap]
-    exact small _ u _ (sym_word_pre sym one p (sym_word_conj sym one x
-      (sym_word_conj sym one w y le_rfl) le_rfl) (by omega))
-  rw [ce.swap]
-  apply ce.bracket_word one y
-  intro P p U u
-  rw [ce.swap]
-  exact small _ u _ (sym_word_pre sym one p (sym_word_conj sym one y x le_rfl) (by omega))
-
-end Sketch
-end BGT.Gap.Power.Rotations.Shorter
-end
-
-/-! Commutators in a short alphabet commute to high accuracy if the next set of commutators is nearly central. -/
-
-@[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter
-open BGT.Gap.Power.Rotations.Sketch
-open Finset Filter Real
-open scoped Pointwise
-open Module
-open scoped BigOperators RealInnerProductSpace
-namespace Sketch
-
-open ContinuousLinearMap InnerProductSpace
-open scoped Classical
-variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {U V : Rot E} {A B F : E →L[ℝ] E} {x : E} {δ ε a : ℝ} {m l r j : ℕ}
-  [DecidableEq (Rot E)] {C K : Finset (Rot E)}
-
-open scoped commutatorElement
-omit [DecidableEq (Rot E)] [FiniteDimensional ℝ E]
-variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
-
-variable [DecidableEq (Rot E)] {D T : Finset (Rot E)}
-
-theorem word_charge (sub : T ⊆ D^r) (x : X ∈ T^n) : X ∈ D^(r*n) := by
-  rw [pow_mul]
-  exact pow_subset_pow_left sub x
-
-theorem bracket_charge (sym : D⁻¹ = D) (x : X ∈ D^r) (y : Y ∈ D^r) : ⁅X,Y⁆ ∈ D^(4*r) := by
-  rw [commutatorElement_def,show 4*r=r+r+r+r by omega]
-  exact sym_word_mul (sym_word_mul (sym_word_mul x y) (sym_word_inv sym x)) (sym_word_inv sym y)
-
-theorem ce.meta (sym : D⁻¹ = D) (one : 1 ∈ D) (e : 1 ∈ T) (sub : T ⊆ D^r)
-    (x : X ∈ T^n) (y : Y ∈ T^n) (u : U ∈ T^n) (v : V ∈ T^n)
-    (fit : 25*(r*n)+8*r ≤ l)
-    (small : ∀ A ∈ T, ∀ B ∈ T, ∀ W ∈ D, ∀ Z ∈ D^l, ce ⁅⁅A,B⁆,W⁆ Z ≤ η) :
-    ce ⁅X,Y⁆ ⁅U,V⁆ ≤ (n:ℝ)*((n:ℝ)*(2*((↑(5*(r*n):ℕ):ℝ)*η))) := by
-  apply ce.bracket_pair e x y
-  intro P p A a B b
-  rw [show P⁻¹*⁅U,V⁆*P = ⁅P⁻¹*U*P,P⁻¹*V*P⁆ by simp only [commutatorElement_def];group]
-  have hp := word_charge sub p
-  have room : r*(n+n)+r*n+r*(n+n) ≤ 5*(r*n) := by ring_nf; exact le_rfl
-  apply ce.central sym one (bracket_charge sym (sub a) (sub b))
-    (sym_word_pre sym one hp (word_charge sub u) room)
-    (sym_word_pre sym one hp (word_charge sub v) room)
-    (l := l) (by omega)
-  exact small _ a _ b
-
-end Sketch
-end BGT.Gap.Power.Rotations.Shorter
-end
-
-/-! A single cell of commutator records controls commutation of every difference with the whole test alphabet. -/
-
-@[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter
-open BGT.Gap.Power.Rotations.Sketch
-open Finset Filter Real
-open scoped Pointwise
-open Module
-open scoped BigOperators RealInnerProductSpace
-namespace Sketch
-
-open ContinuousLinearMap InnerProductSpace
-open scoped Classical
-variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {U V : Rot E} {A B F : E →L[ℝ] E} {x : E} {δ ε a : ℝ} {m l r j : ℕ}
-  [DecidableEq (Rot E)] {C K : Finset (Rot E)}
-
-open scoped commutatorElement
-omit [DecidableEq (Rot E)] [FiniteDimensional ℝ E]
-variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
-
-variable {I : Type} {s b : Finset I} {R : I → Rot E} {N M : ℕ}
-
-def Detects (P D : Finset (Rot E)) (ε δ : ℝ) : Prop :=
-  ∀ U : Rot E, (∀ W ∈ P, ce W U ≤ ε) → ∀ W ∈ D, ce W U ≤ δ
-
-def ProbeCost (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [DecidableEq (Rot E)] (m j : ℕ) (ε δ : ℝ) : Prop :=
-  ∀ D : Finset (Rot E), 1 ∈ D → ∃ P ⊆ D^m, P.card ≤ j ∧ Detects P D ε δ
-
-def AbelCost (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    (η ρ : ℝ) (N : ℕ) : Prop :=
-  ∀ {I : Type} [Finite I] {s : Finset I} {R : I → Rot E}, s.Nonempty →
-    NearComm s R η → ∃ b, Shrink s b N ∧ Tight b R ρ
-
-theorem ud.probe (U V W : Rot E) : ud ⁅U,W⁆ ⁅V,W⁆ = ce W (U⁻¹*V) := by
-  rw [← ud.left U⁻¹,← ud.right (W*V),ce]
-  congr 1 <;> simp only [commutatorElement_def] <;> group
-
-theorem ud.orbit (U V W : Rot E) :
-    ud (U*W*U⁻¹) (V*W*V⁻¹) = ce W (U⁻¹*V) := by
-  rw [← ud.probe,commutatorElement_def,commutatorElement_def,ud.right]
-
-theorem Tight.shift {i : I} (h : Tight b (fun j => (R i)⁻¹*R j) ρ) : Tight b R ρ := by
-  intro x hx y hy
-  exact (ud.left _ _ _).symm.trans_le (h x hx y hy)
-
-variable {P D : Finset (Rot E)}
-
-theorem Detects.differences (test : Detects P D ε δ)
-    (rec : ∀ W ∈ P, Tight b (fun i => ⁅R i,W⁆) ε)
-    {i j : I} (hi : i ∈ b) (hj : j ∈ b) :
-    ∀ W ∈ D, ce W ((R i)⁻¹*R j) ≤ δ :=
-  test _ (fun W w => (ud.probe _ _ _).symm.trans_le (rec W w i hi j hj))
-
-theorem Detects.translates (test : Detects P D ε δ)
-    (rec : ∀ W ∈ P, Tight b (fun i => R i*W*(R i)⁻¹) ε)
-    {i j : I} (hi : i ∈ b) (hj : j ∈ b) :
-    ∀ W ∈ D, ce W ((R i)⁻¹*R j) ≤ δ :=
-  test _ (fun W w => (ud.orbit _ _ _).symm.trans_le (rec W w i hi j hj))
-
-end Sketch
-end BGT.Gap.Power.Rotations.Shorter
-end
 
 /-! Two-stage covering of an almost metabelian family by recording commutators, then one vector per rigid part. -/
 
@@ -674,6 +321,431 @@ end Sketch
 end BGT.Gap.Power.Rotations.Shorter
 end
 
+/-! One step of the descending induction with a fixed test for small commutators. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace
+open scoped Classical
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {U V : Rot E} {A B F : E →L[ℝ] E} {x : E} {δ ε a : ℝ} {m l r j : ℕ}
+  [DecidableEq (Rot E)] {C K : Finset (Rot E)}
+
+open scoped commutatorElement
+omit [FiniteDimensional ℝ E]
+variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
+
+variable {I : Type} {s b : Finset I} {R : I → Rot E} {N M : ℕ}
+variable {D T : Finset (Rot E)}
+variable {f : ℕ → Rot E → Prop} {a₀ : ℕ → ℕ}
+
+def CentralGap (C : Finset (Rot E)) (l : ℕ) (δ η : ℝ) : Prop :=
+  ∀ W ∈ C^l, ud W 1 ≤ δ → ∀ Z ∈ C^l, ce W Z ≤ η
+
+theorem CentralGap.upgrade (gap : CentralGap C l δ η) (sym : D⁻¹ = D) (one : 1 ∈ D)
+    (d : D ⊆ C) (len : 8*r+2 ≤ l) (x : X ∈ D^r) (y : Y ∈ D^r)
+    (w : W ∈ D) (small : ce ⁅X,Y⁆ W ≤ δ) : ∀ Z ∈ D^l, ce ⁅⁅X,Y⁆,W⁆ Z ≤ η := by
+  have u := bracket_charge sym x y
+  have v : W ∈ D^1 := by simpa
+  have z : ⁅⁅X,Y⁆,W⁆ ∈ D^l := by
+    rw [commutatorElement_def ⁅X,Y⁆ W]
+    exact pow_subset_pow_right one (by omega : 4*r+1+4*r+1 ≤ l)
+      (sym_word_mul (sym_word_mul (sym_word_mul u v) (sym_word_inv sym u)) (sym_word_inv sym v))
+  exact fun _ a => gap _ (pow_subset_pow_left d z) ((ce.comm _ _).trans_le small) _
+    (pow_subset_pow_left d a)
+
+theorem ProbeCost.down [Finite I] (pr : ProbeCost E p j ε δ)
+    (mc : MetaCost E m (metaErr r (p*m) η) ε M)
+    (mp : 1 ≤ m) (pos : 0 < M) (len : 8*r+2 ≤ l)
+    (fit : 25*(r*(p*m))+8*r ≤ l) (gap : CentralGap C l δ η)
+    (sh : OrbitDecay C f r h) (i : k < h) (w : a₀ k+2 ≤ r)
+    (next : 4*(a₀ k+2) ≤ a₀ (k+1)) (id : f k 1)
+    (ne : s.Nonempty) (d : relatives s R ⊆ C)
+    (old : Centered (relatives s R) (localLevel f a₀ (relatives s R) (k+1)) δ) :
+    ∃ b, Shrink s b (M^j) ∧ Centered (relatives b R) (localLevel f a₀ (relatives b R) k) δ := by
+  have sym := relatives_inv s R
+  have one := rel_one (R := R) ne
+  have sub := level_orbit (f := f) sym one w
+  have small (X) (x : X ∈ orbitLetters (relatives s R) (localLevel f a₀ (relatives s R) k))
+      (Y) (y : Y ∈ orbitLetters (relatives s R) (localLevel f a₀ (relatives s R) k))
+      (W) (u : W ∈ relatives s R) :=
+    gap.upgrade sym one d len (sub x) (sub y) u
+      (old _ (sh.step d sym one i (by omega) next x y) _ u)
+  obtain ⟨b,c,g⟩ := pr.pass mc mp pos (level_one one id) ne rfl sub fit small
+  exact ⟨b,c,g.sub (level_mono (rel_sub c.1))⟩
+
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
+/-! Transferring the commutator estimate to all short words on the plane. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+variable [DecidableEq (Rot E)] [DecidableEq (Rot P)]
+  {F₀ : Finset (Rot P)} {σ : ℝ}
+
+omit [FiniteDimensional ℝ E] in
+theorem shadows_word (a : ∀ X ∈ F₀, ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ)
+    (k : ℕ) (X : Rot P) (x : X ∈ F₀^k) :
+    ∃ U ∈ D^k, Shadows P.subtypeₗᵢ U X (k*σ) := by
+  induction k generalizing X with
+  | zero =>
+    rw [pow_zero,Finset.mem_one] at x
+    rw [x]
+    refine ⟨1,by simp,?_⟩
+    intro v
+    change ‖P.subtypeₗᵢ v-P.subtypeₗᵢ v‖ ≤ _
+    simp
+  | succ k ih =>
+    rw [pow_succ] at x
+    obtain ⟨Y,y,Z,z,rfl⟩ := mem_mul.mp x
+    obtain ⟨U,u,h⟩ := ih Y y
+    obtain ⟨V,v,g⟩ := a Z z
+    refine ⟨U*V,by rw [pow_succ]; exact mul_mem_mul u v,?_⟩
+    rw [Nat.cast_succ,add_mul,one_mul,add_comm]
+    exact h.mul g
+
+variable [Nontrivial E] {τ d : ℝ}
+
+theorem PlaneBounds.gap (p : PlaneBounds J K D S C P r η ε δ ρ σ d τ)
+    (lift : ∀ X ∈ F₀^k, ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ) :
+    CentralGap F₀ k d τ := by
+  intro X x close Y y
+  obtain ⟨U,u,w⟩ := lift _ x
+  obtain ⟨V,v,t⟩ := lift _ y
+  exact p.move u v w t close
+
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
+/-! Passing to a symmetric alphabet and its corresponding original words. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+variable [DecidableEq (Rot E)] {T₀ : Finset (Rot E)}
+
+def addInverses (C : Finset (Rot E)) := insert 1 (C ∪ C⁻¹)
+
+omit [FiniteDimensional ℝ E] in
+theorem addInverses_properties (C : Finset (Rot E)) :
+    1 ∈ addInverses C ∧ (addInverses C)⁻¹ = addInverses C ∧ C ⊆ addInverses C := by
+  refine ⟨mem_insert_self _ _,?_,fun X h => mem_insert_of_mem
+    (mem_union.mpr (Or.inl h))⟩
+  ext X
+  simp only [addInverses,Finset.mem_inv,mem_insert,mem_union]
+  constructor
+  · rintro ⟨V,h,rfl⟩
+    rcases h with rfl|v|⟨W,w,rfl⟩
+    · exact Or.inl inv_one
+    · exact Or.inr (Or.inr ⟨V,v,rfl⟩)
+    · rw [inv_inv]
+      exact Or.inr (Or.inl w)
+  rintro (rfl|v|⟨V,v,rfl⟩)
+  · exact ⟨1,Or.inl rfl,inv_one⟩
+  · exact ⟨X⁻¹,Or.inr (Or.inr ⟨X,v,rfl⟩),inv_inv _⟩
+  exact ⟨V,Or.inr (Or.inl v),rfl⟩
+
+omit [FiniteDimensional ℝ E] in
+theorem addInverses_inside {H : Subgroup (Rot E)} (sub : ∀ X ∈ C, X ∈ H) :
+    ∀ X ∈ addInverses C, X ∈ H := by
+  intro X x
+  rcases mem_insert.mp x with rfl|x
+  · exact H.one_mem
+  rcases mem_union.mp x with x|x
+  · exact sub _ x
+  obtain ⟨V,v,rfl⟩ := Finset.mem_inv.mp x
+  exact H.inv_mem (sub _ v)
+
+variable [DecidableEq (Rot P)] {C₀ : Finset (Rot P)}
+
+omit [FiniteDimensional ℝ E] in
+theorem addInverses_lift (one : 1 ∈ D) (sym : D⁻¹ = D) (nn : 0 ≤ δ)
+    (a : ∀ X ∈ C₀, ∃ U ∈ D, Shadows P.subtypeₗᵢ U X δ) :
+    ∀ X ∈ addInverses C₀, ∃ U ∈ D, Shadows P.subtypeₗᵢ U X δ := by
+  intro X x
+  rcases mem_insert.mp x with rfl|x
+  · refine ⟨1,one,fun v => ?_⟩
+    change ‖P.subtypeₗᵢ v-P.subtypeₗᵢ v‖ ≤ _
+    rw [sub_self,norm_zero]
+    positivity
+  rcases mem_union.mp x with x|x
+  · exact a _ x
+  obtain ⟨Y,y,rfl⟩ := Finset.mem_inv.mp x
+  obtain ⟨U,u,h⟩ := a Y y
+  have b := Finset.mem_inv.mpr (show ∃ V ∈ D, V⁻¹ = U⁻¹ from ⟨U,u,rfl⟩)
+  rw [sym] at b
+  exact ⟨U⁻¹,b,h.symm⟩
+
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
+/-! Joint bounds on fine packings and on commutators after passage to short products. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+variable [Nontrivial E] [DecidableEq (Rot E)] [DecidableEq (Rot P)]
+  {σ d τ : ℝ} {C₀ : Finset (Rot P)} {L : ℕ}
+
+theorem PlaneBounds.restrictions
+    (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ d τ)
+    (a : ∀ X ∈ C₀^k, ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ)
+    (e : τ ≤ η) (price : (l+3)*2 ≤ L) :
+    CentralGap C₀ k d τ ∧ FineCells (C₀^k) η d (2^L) := by
+  refine ⟨p.gap a,?_⟩
+  intro T sub b X x small
+  refine le_trans ?_ (Nat.pow_le_pow_right (by decide : 0 < 2) price)
+  apply p.fine a T sub _ X x small
+  exact fun U u V v ne => e.trans_lt (b _ u _ v ne)
+
+omit [Nontrivial E] [FiniteDimensional ℝ E] in
+theorem lifted_alphabet (one : 1 ∈ T) (sym : T⁻¹ = T) (nn : 0 ≤ ε)
+    (a : ∀ X ∈ C₀, ∃ U ∈ T, Shadows P.subtypeₗᵢ U X ε)
+    (inside : T^k ⊆ D) (length : (k:ℝ)*ε ≤ σ) :
+    ∀ X ∈ (addInverses C₀)^k, ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ := by
+  intro X x
+  obtain ⟨U,u,f⟩ := shadows_word (addInverses_lift one sym nn a) _ _ x
+  exact ⟨U,inside u,shadows_relax f length⟩
+
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
+/-! Correct the letters of a single cell and lift the locally generated alphabet. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+
+variable [Nontrivial E] [DecidableEq (Rot E)] {a₀ b₀ : Finset (Rot E)}
+
+variable {N : Rot P} {c : Finset (Finset (Spectrum.Axis P))}
+  {B₀ : Finset (Rot P)} {σ τ d : ℝ}
+
+variable [DecidableEq (Rot P)] {ω ξ : ℝ} {B : Finset a₀}
+
+set_option maxHeartbeats 700000 in
+theorem PlaneBounds.alphabet
+    (p : PlaneBounds J K D S C P r η ε δ ρ σ d τ)
+    (f : Spectrum.Selection (angleValues N) g m c)
+    (pos : 0 < g) (sm : ε < 1) (fit : dR P^2 * (g⁻¹ * (9*ε)) ≤ ξ)
+    (small : c.card*(2*ξ) ≤ 1/2) (cost : 2*ε+4*c.card*ξ ≤ ω)
+    (nonneg : 0 ≤ ω) (le : ω ≤ σ) (len : (k:ℝ)*ω ≤ σ)
+    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^k ⊆ D)
+    (y : W ∈ D) (v : Shadows P.subtypeₗᵢ W N (2*ε))
+    (a : Apart a₀ 1) (sub : ∀ Y ∈ a₀, U⁻¹*Y ∈ T)
+    (same : ∀ V ∈ B, NearOn ((W*(U⁻¹*V.val))⁻¹*(U⁻¹*V.val*W)) 1 (r+r) (3*η)) :
+    ∃ F : Finset (Rot P), F.card = B.card ∧ (∀ X ∈ F, X ∈ subspaceGroup (axesIn N c)) ∧
+      (∀ X ∈ (addInverses F)^k, ∃ Z ∈ D, Shadows P.subtypeₗᵢ Z X σ) ∧ UDSeparated F d := by
+  let R := fun X : B => U⁻¹*X.val.val
+  have u (X : B) : R X ∈ T := sub _ X.val.property
+  choose A h s using fun X : B => p.plane.adjust (incl (u X)) v
+    (p.bracket _ (incl (u X)) _ y) (same _ X.property) p.pos sm f pos fit small cost
+  have far (X : B) (_ : X ∈ univ) (Y : B) (_ : Y ∈ univ) (ne : X ≠ Y) :
+      1 < separation (R X) (R Y) := by
+    rw [show R X = U⁻¹*X.val.val from rfl,show R Y = U⁻¹*Y.val.val from rfl,separation_left]
+    exact a _ X.val.property _ Y.val.property (fun z => ne (Subtype.ext (Subtype.ext z)))
+  obtain ⟨b,z⟩ := p.injective (fun X _ => shadows_relax (s X) le) far
+  rw [card_univ,Fintype.card_coe] at b
+  refine ⟨univ.image A,b,?_,lifted_alphabet one sym nonneg ?_ inside len,z⟩
+  · intro X x
+    obtain ⟨Y,_,rfl⟩ := mem_image.mp x
+    exact h Y
+  intro X x
+  obtain ⟨Y,_,rfl⟩ := mem_image.mp x
+  exact ⟨R Y,u Y,s Y⟩
+
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
+/-! Choose a fixed number of separated components for a light word on a common plane. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+
+variable [Nontrivial E] [DecidableEq (Rot E)] {a₀ b₀ : Finset (Rot E)}
+
+variable {N : Rot P} {c : Finset (Finset (Spectrum.Axis P))}
+  {B₀ : Finset (Rot P)} {σ τ d : ℝ}
+
+variable {q : ℕ} {w ξ : ℝ}
+
+theorem PlaneBounds.selection
+    (p : PlaneBounds J K D S C P r η ε δ ρ σ d τ)
+    (y : W ∈ D) (light : Disc.Light k W) (sm : ε < 1)
+    (small : dR E*(k*(2*ε)+k*(2*ε)) + (160:ℝ)*r ≤ ξ)
+    (dim : (k:ℝ)*ξ^2 ≤ dR E^2)
+    (cost : 16*(k:ℝ)^2*w ≤ 1) (cover : 384*finrank ℝ E < m*k)
+    (pos : 0 < g) (size : dR E*g ≤ w) (mp : 0 < m)
+    (many : 4*(160*r) + 8*q*m ≤ 3*finrank ℝ E) :
+    ∃ N : Rot P, Shadows P.subtypeₗᵢ W N (2*ε) ∧
+      ∃ c : Finset (Finset (Spectrum.Axis P)), c.card = q ∧
+        Spectrum.Selection (angleValues N) g m c := by
+  obtain ⟨N,s⟩ := plane_polar (p.plane.invariant _ y) sm
+  have a : dR P ≤ dR E := Nat.cast_le.mpr P.finrank_le
+  have b : dR Pᗮ ≤ 160*(r:ℝ) := by unfold dR; exact_mod_cast p.plane.codim
+  have nn := p.pos
+  have h := Spectrum.shadows_scattered s (by positivity) light
+    ((add_le_add (mul_le_mul_of_nonneg_right a (by positivity)) b).trans small) dim cost cover
+  have z := p.plane.codim
+  have x := P.finrank_add_finrank_orthogonal
+  obtain ⟨c,e,f,_⟩ := h.chunks pos (by
+    rw [Fintype.card_fin]
+    exact (mul_le_mul_of_nonneg_right a pos.le).trans size) mp
+    (s := univ) (q := q) (by intro i _ j hj; exact (hj (mem_univ j)).elim)
+    (by rw [card_univ,Fintype.card_fin];omega)
+  exact ⟨N,s,c,e,f⟩
+
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
+/-! Displacement on a union of summands, including the empty union. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace
+open scoped Classical
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {U V : Rot E} {A B F : E →L[ℝ] E} {x : E} {δ ε a : ℝ} {m l r j : ℕ}
+  [DecidableEq (Rot E)] {C K : Finset (Rot E)}
+
+open scoped commutatorElement
+omit [DecidableEq (Rot E)] [FiniteDimensional ℝ E]
+variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
+
+variable {J : Type} {F' : J → Type}
+  [∀ i, NormedAddCommGroup (F' i)] [∀ i, InnerProductSpace ℝ (F' i)]
+  {H : Subgroup (Rot E)} {P : ∀ i, Rot E → Rot (F' i)} {b c : Finset J} {i : J}
+
+def Motion (P : ∀ i, Rot E → Rot (F' i)) (b : Finset J) (X : Rot E) (δ : ℝ) :=
+  ∀ i ∈ b, ud (P i X) 1 ≤ δ
+
+theorem Motion.mono (v : Motion P b X δ) (a : δ ≤ ε) : Motion P b X ε :=
+  fun _ i => (v _ i).trans a
+
+theorem Actions.zero (act : Actions H P) (pos : 0 ≤ δ) : Motion P b 1 δ := by
+  intro i _
+  simpa [act.unit,ud] using pos
+
+theorem Actions.sum (act : Actions H P) (x : X ∈ H) (y : Y ∈ H)
+    (a : Motion P b X δ) (z : Motion P b Y ε) : Motion P b (X*Y) (δ+ε) := by
+  intro i v
+  rw [act.mul i x y]
+  exact (ud.unit_mul _ _).trans (add_le_add (a i v) (z i v))
+
+theorem Actions.invariant (act : Actions H P) (u : U ∈ H) (x : X ∈ H)
+    (v : Motion P b X δ) : Motion P b (U*X*U⁻¹) δ := by
+  intro i h
+  rw [act.conj i u x,ud.unit_conj]
+  exact v i h
+
+theorem Actions.quad (act : Actions H P) (x : X ∈ H) (y : Y ∈ H)
+    (a : Motion P b X δ) (z : Motion P b Y ε) : Motion P b ⁅X,Y⁆ (2*δ*ε) := by
+  intro i v
+  rw [act.bracket i x y]
+  exact (ud.quad _ _).trans (mul_le_mul (mul_le_mul_of_nonneg_left (a i v) (by norm_num))
+    (z i v) (ud.nonneg _ _) (mul_nonneg (by norm_num) ((ud.nonneg _ _).trans (a i v))))
+
+theorem Actions.short (act : Actions H P) (x : X ∈ H) (y : Y ∈ H)
+    (z : Motion P b Y ε) : Motion P b ⁅X,Y⁆ (ε+ε) := by
+  rw [commutatorElement_def]
+  refine act.sum (H.mul_mem (H.mul_mem x y) (H.inv_mem x)) (H.inv_mem y)
+    (act.invariant x y z) ?_
+  intro i v
+  rw [act.inv i y]
+  simpa only [inv_one] using (ud.inv (P i Y) 1).trans_le (z i v)
+
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
 /-! Lengths, restrictions and displacement for arbitrary products. -/
 
 @[expose] public noncomputable section
@@ -743,70 +815,6 @@ theorem Actions.decay (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H) :
   rw [← motion_next k]
   exact act.quad (H.mul_mem (H.mul_mem s g) (H.inv_mem s))
     (H.mul_mem (H.mul_mem t l) (H.inv_mem t)) (act.invariant s g a) (act.invariant t l d)
-
-end Sketch
-end BGT.Gap.Power.Rotations.Shorter
-end
-
-/-! One step of the descending induction with a fixed test for small commutators. -/
-
-@[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter
-open BGT.Gap.Power.Rotations.Sketch
-open Finset Filter Real
-open scoped Pointwise
-open Module
-open scoped BigOperators RealInnerProductSpace
-namespace Sketch
-
-open ContinuousLinearMap InnerProductSpace
-open scoped Classical
-variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {U V : Rot E} {A B F : E →L[ℝ] E} {x : E} {δ ε a : ℝ} {m l r j : ℕ}
-  [DecidableEq (Rot E)] {C K : Finset (Rot E)}
-
-open scoped commutatorElement
-omit [FiniteDimensional ℝ E]
-variable {W X Y Z : Rot E} {p q k h n : ℕ} {η ρ σ : ℝ}
-
-variable {I : Type} {s b : Finset I} {R : I → Rot E} {N M : ℕ}
-variable {D T : Finset (Rot E)}
-variable {f : ℕ → Rot E → Prop} {a₀ : ℕ → ℕ}
-
-def CentralGap (C : Finset (Rot E)) (l : ℕ) (δ η : ℝ) : Prop :=
-  ∀ W ∈ C^l, ud W 1 ≤ δ → ∀ Z ∈ C^l, ce W Z ≤ η
-
-theorem CentralGap.upgrade (gap : CentralGap C l δ η) (sym : D⁻¹ = D) (one : 1 ∈ D)
-    (d : D ⊆ C) (len : 8*r+2 ≤ l) (x : X ∈ D^r) (y : Y ∈ D^r)
-    (w : W ∈ D) (small : ce ⁅X,Y⁆ W ≤ δ) : ∀ Z ∈ D^l, ce ⁅⁅X,Y⁆,W⁆ Z ≤ η := by
-  have u := bracket_charge sym x y
-  have v : W ∈ D^1 := by simpa
-  have z : ⁅⁅X,Y⁆,W⁆ ∈ D^l := by
-    rw [commutatorElement_def ⁅X,Y⁆ W]
-    exact pow_subset_pow_right one (by omega : 4*r+1+4*r+1 ≤ l)
-      (sym_word_mul (sym_word_mul (sym_word_mul u v) (sym_word_inv sym u)) (sym_word_inv sym v))
-  exact fun _ a => gap _ (pow_subset_pow_left d z) ((ce.comm _ _).trans_le small) _
-    (pow_subset_pow_left d a)
-
-theorem ProbeCost.down [Finite I] (pr : ProbeCost E p j ε δ)
-    (mc : MetaCost E m (metaErr r (p*m) η) ε M)
-    (mp : 1 ≤ m) (pos : 0 < M) (len : 8*r+2 ≤ l)
-    (fit : 25*(r*(p*m))+8*r ≤ l) (gap : CentralGap C l δ η)
-    (sh : OrbitDecay C f r h) (i : k < h) (w : a₀ k+2 ≤ r)
-    (next : 4*(a₀ k+2) ≤ a₀ (k+1)) (id : f k 1)
-    (ne : s.Nonempty) (d : relatives s R ⊆ C)
-    (old : Centered (relatives s R) (localLevel f a₀ (relatives s R) (k+1)) δ) :
-    ∃ b, Shrink s b (M^j) ∧ Centered (relatives b R) (localLevel f a₀ (relatives b R) k) δ := by
-  have sym := relatives_inv s R
-  have one := rel_one (R := R) ne
-  have sub := level_orbit (f := f) sym one w
-  have small (X) (x : X ∈ orbitLetters (relatives s R) (localLevel f a₀ (relatives s R) k))
-      (Y) (y : Y ∈ orbitLetters (relatives s R) (localLevel f a₀ (relatives s R) k))
-      (W) (u : W ∈ relatives s R) :=
-    gap.upgrade sym one d len (sub x) (sub y) u
-      (old _ (sh.step d sym one i (by omega) next x y) _ u)
-  obtain ⟨b,c,g⟩ := pr.pass mc mp pos (level_one one id) ne rfl sub fit small
-  exact ⟨b,c,g.sub (level_mono (rel_sub c.1))⟩
 
 end Sketch
 end BGT.Gap.Power.Rotations.Shorter

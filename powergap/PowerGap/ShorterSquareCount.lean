@@ -1,521 +1,480 @@
 /- Lean proofs for the group growth gap, 21 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.Labels
 public import PowerGap.PilotPrelude
-public import PowerGap.PulseArithmetic
-public import PowerGap.PulseDigits
+public import PowerGap.ShorterAngleSeparation
+public import PowerGap.ShorterDiscReturnStart
+public import PowerGap.ShorterFieldColumn
 public import PowerGap.ShorterJetRoom
-public import PowerGap.ShorterPulseCommutator
-public import PowerGap.ShorterSpectralMinor
-public import PowerGap.ShorterSphericalCode
+public import PowerGap.ShorterJetSeparation
+public import PowerGap.ShorterJointCluster
+public import PowerGap.ShorterNearScalar
+public import PowerGap.ShorterPhaseAverage
 
-/-! Fourth moment obstruction to uniformly small paired entries of the commutator. -/
+/-! A large power of an otherwise separated rotation forces exponential decay in the filter. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.Shorter
 open BGT.Gap.Power.Rotations.Sketch
 open Finset Filter Real
 open scoped Pointwise
+
 open Module
+
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ContinuousLinearMap InnerProductSpace
-open scoped Classical ComplexConjugate
-
+open scoped ComplexConjugate Classical
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
- [FiniteDimensional ℝ E] {U V : Rot E} {M A B J K : E →L[ℝ] E} {x z : E}
+  [FiniteDimensional ℝ E] {U V : Rot E} {X Y J K : E →L[ℝ] E}
+  {A : Type} [Fintype A] {b : OrthonormalBasis A ℝ E} {z : A → ℝ}
 
-variable {h q : ℝ} {Q : Submodule ℝ E} {μ : Law E} {Y : Rot E} {t : ℕ}
+variable {H k j n : ℕ} {ε : ℝ} {w : ℕ → ℂ} {u v : ℂ}
 
-theorem offLine_norm (J K M : E →L[ℝ] E) (n : ‖x‖ = 1) :
-    ‖offLine J K M x‖ ≤ ‖M‖ :=
-  ((fieldLine J K x)ᗮ.norm_starProjection_apply_le _).trans
-    ((M.le_opNorm _).trans_eq (by rw [n,mul_one]))
+variable [Nontrivial E] {x a : ℝ} {q m r : ℕ}
 
-theorem offLine_bounds (J K : E →L[ℝ] E) (n : ‖x‖ = 1) (a : ‖offset Y‖ ≤ h) :
-    ‖offLine J K (offset Y) x‖ ≤ h ∧
-    ‖offLine J K (offset Y) x + offLine J K (adjoint (offset Y)) x‖ ≤ h^2 := by
-  refine ⟨(offLine_norm _ _ _ n).trans a,?_⟩
-  unfold offLine
-  rw [← map_add,← add_apply]
-  exact (offLine_norm _ _ _ n).trans ((offset_adj_error Y).trans
-    (pow_le_pow_left₀ (norm_nonneg _) a 2))
-
-theorem offLine_fourth (s : ScalarList J K) (f : fieldLine J K x ≤ Qᗮ) (n : ‖x‖ = 1)
-    (a : ‖offset Y‖ ≤ h) (b : h ≤ 1) (g : h^3 ≤ q)
-    (l : MomentLaw μ t Q J K) (o : 4 ≤ momentOrder t (finrank ℝ E))
-    (d : 12*(finrank ℝ Q + 20) < finrank ℝ E)
-    (e : 8*(dR E)^6*(tower t 695810)⁻¹ ≤ h^6)
-    (m : ∀ r ∈ μ.atoms, ∀ s ∈ μ.atoms, OnPairs J K Q (offset (pulse Y r.2 s.2)) q) :
-    ‖offLine J K (offset Y) x‖^4 ≤ (finrank ℝ E : ℝ)*
-        (52*((finrank ℝ E:ℝ)^2+1)^4 + 2)*q^2 := by
-  have hp := (norm_nonneg _).trans a
-  have v := pow_le_pow_left₀ (show 0 ≤ h^3 by positivity) g 2
-  rw [← pow_mul] at v
-  change h^6 ≤ q^2 at v
-  have w := pow_le_pow_left₀ (show 0 ≤ q+4*h^3 by
-    have qp := (show 0 ≤ h^3 by positivity).trans g
-    positivity) (show q+4*h^3 ≤ 5*q by linarith only [g]) 2
-  let a₀ := offLine J K (offset Y) x
-  let c₀ := offLine J K (adjoint (offset Y)) x
-  let F (R S : Rot E) := ⟪R.symm a₀,S.symm c₀⟫^2
-  have p : twoDraw μ F ≤ ((finrank ℝ E:ℝ)^2+1)^4*(26*q^2) := by
-    apply bracket_budget _ _ (by positivity)
-    intro r hr u hu
-    obtain ⟨x₀,z₀,U,V,i,j,k,y⟩ := mixed_witness s f n (offset Y) r.2 u.2 d
-    refine ⟨_,_,_,_,y,(shift_bracket l j k o (a.trans b) i.left.le i.right.le).trans ?_⟩
-    have z := pulse_estimate a m i
-    linarith only [z,w,e,v]
-  obtain ⟨i,j⟩ := offLine_bounds J K n a
-  refine (gram_cross μ i j).trans ?_
-  rw [mul_assoc]
-  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-  change 2*twoDraw μ F + 2*h^6 ≤ _
-  linarith only [p,v]
+theorem resonance_kill (s : ScalarList J K) (c : Commute J (op V))
+    (p : 0 < q) (hp : 0 < H) (pos : 0 < x) (tr : x ≤ |tau (op V)|)
+    (low : bias J V ≤ 1/100)
+    (square : bias J (V*V) ≤ 1/100 ∨ 1-bias J (V*V) ≤ x^2/4)
+    (f : FlatPowers J (V^q) (2*H) ε) (nn : 0 ≤ ε) (tiny : ε ≤ 1/100)
+    (few : 3000*(dR E*ε^2) ≤ r)
+    (space : 1024*r ≤ finrank ℝ E) (size : 1024*m ≤ finrank ℝ E)
+    (lo : 0 ≤ a) (hi : a ≤ 1) (room : 8/H ≤ a*(x/100)) :
+    |angleFilter (2*r) q V| ≤ a^(m*r) := by
+  have d : Commute J (op (V^q)) := by rw [map_pow]; exact c.pow_right q
+  obtain ⟨u,X,h⟩ := flat_mean s d f hp nn tiny
+  let bad := badVectors (angleBasis V) X
+  have cnt : bad.card ≤ r := by exact_mod_cast (flat_bad h (angleBasis V)).trans few
+  refine filter_kill (by rw [Fintype.card_fin]; omega) (angleValues_unit V) p
+    (by positivity : 0 < x/100) lo hi bad (by omega) ?_ ?_
+  · intro i good j better
+    have e := cosine_cluster q h i good
+    have g := cosine_cluster q h j better
+    rw [abs_le] at e g
+    apply le_trans _ room
+    rw [show (8:ℝ)/H = 4/H+4/H by ring,abs_le]
+    constructor <;> linarith only [e,g]
+  intro i
+  have b := angles_apart s pos tr low square (angleValues V i)
+  simp_rw [abs_sub_comm (angleValues V i)]
+  omega
 
 end Sketch
 end BGT.Gap.Power.Rotations.Shorter
 end
 
-/-! An off-line column yields another word with a large entry on two orthogonal field lines. -/
+/-! Absence of the two useful kinds of short word forces a gap in the scalar trace, stable under powers. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.Shorter
 open BGT.Gap.Power.Rotations.Sketch
 open Finset Filter Real
 open scoped Pointwise
+
 open Module
+
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 open ContinuousLinearMap InnerProductSpace
-open scoped Classical ComplexConjugate
-
+open scoped ComplexConjugate Classical
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
- [FiniteDimensional ℝ E] {U V : Rot E} {M A B J K : E →L[ℝ] E} {x z : E}
+  [FiniteDimensional ℝ E] {U V : Rot E} {X Y J K : E →L[ℝ] E}
+  {A : Type} [Fintype A] {b : OrthonormalBasis A ℝ E} {z : A → ℝ}
 
-open Submodule
-variable {h B : ℝ} {Q : Submodule ℝ E} {μ : Law E} {Y : Rot E} {t : ℕ}
+variable {H k j n : ℕ} {ε : ℝ} {w : ℕ → ℂ} {u v : ℂ}
 
-def StrongEntry (J K : E →L[ℝ] E) (Q : Submodule ℝ E) (B : ℝ) (Y : Rot E) :=
-  ∃ p w : E, LinePair J K Q p w ∧ B^5 * ‖offset Y‖^5 ≤ |⟪offset Y p,w⟫|^4
+variable {D D' : Finset (Rot E)} {θ x a : ℝ} {q r m L Q : ℕ}
 
-def StrongColumn (J K : E →L[ℝ] E) (Q : Submodule ℝ E) (B : ℝ) (Y : Rot E) :=
-  ∃ x : E, fieldLine J K x ≤ Qᗮ ∧ ‖x‖ = 1 ∧ B^5 * ‖offset Y‖^5 ≤ ‖offLine J K (offset Y) x‖^4
+structure Early (D : Finset (Rot E)) (J : E →L[ℝ] E) (ε θ : ℝ) : Prop where
+  upper : ∀ V ∈ D, 1/100 < bias J V → 1-bias J V ≤ ε^2
+  lower : ∀ V ∈ D, TwoTraces J V → bias J V ≤ θ
 
-theorem StrongEntry.column (v : StrongEntry J K Q B Y) : StrongColumn J K Q B Y := by
-  obtain ⟨x,z,e,l⟩ := v
-  refine ⟨x,e.first,e.left,l.trans (pow_le_pow_left₀ (abs_nonneg _) ?_ 4)⟩
-  have p : z ∈ (fieldLine J K x)ᗮ := perp_symmetry e.apart (fieldLine_self _ _ _)
-  have i := inner_estimate (offLine J K (offset Y) x) e.right.le
-  rwa [offLine,inner_starProjection_left_eq_right,starProjection_eq_self_iff.mpr p] at i
+theorem Early.subset (b : Early D J ε θ) (l : D' ⊆ D) : Early D' J ε θ :=
+  ⟨fun V hv => b.upper V (l hv),fun V hv => b.lower V (l hv)⟩
 
-structure PulseData (μ : Law E) (t : ℕ) (Q : Submodule ℝ E)
-    (J K : E →L[ℝ] E) (B : ℝ) : Prop where
-  scalar : ScalarList J K
-  moment : MomentLaw μ t Q J K
-  order : 4 ≤ momentOrder t (finrank ℝ E)
-  dim : 12*(finrank ℝ Q + 20) < finrank ℝ E
-  base : 32 ≤ B
-  large : (finrank ℝ E : ℝ)*(52*((finrank ℝ E:ℝ)^2+1)^4+2) < B^2
+theorem Early.low (b : Early D J ε θ) (v : V ∈ D)
+    (l : bias J V ≤ 1/100) (h : bias J (V^2) ≤ 1/100) : bias J V ≤ θ := by
+  refine b.lower _ v ⟨l.trans (by norm_num),?_⟩
+  rw [bias,map_pow] at h
+  exact h.trans (by norm_num)
 
-theorem PulseData.propagate (p : PulseData μ t Q J K B)
-    (a : 0 < ‖offset Y‖) (b : ‖offset Y‖ ≤ 1)
-    (e : 8*(dR E)^6*(tower t 695810)⁻¹ ≤ ‖offset Y‖^6)
-    (v : StrongColumn J K Q B Y) :
-    ∃ r ∈ μ.atoms, ∃ s ∈ μ.atoms, ‖offset Y‖^3 ≤ ‖offset (pulse Y r.2 s.2)‖ ∧
-      ‖offset (pulse Y r.2 s.2)‖ ≤ 2*‖offset Y‖^2 ∧ StrongEntry J K Q B (pulse Y r.2 s.2) := by
-  obtain ⟨x,f,n,w⟩ := v
-  let q := ‖offLine J K (offset Y) x‖^2 / B
-  obtain ⟨g,j,i⟩ := pulse_scale p.base a b w (show q = _ from rfl)
-  have z : ∃ r ∈ μ.atoms, ∃ s ∈ μ.atoms,
-      ¬OnPairs J K Q (offset (pulse Y r.2 s.2)) q := by
-    by_contra! m
-    have l := offLine_fourth p.scalar f n le_rfl b g p.moment p.order p.dim e m
-    exact pulse_contradiction a p.base w i l p.large
-  obtain ⟨r,hr,s,hs,y⟩ := z
-  unfold OnPairs at y
-  push Not at y
-  obtain ⟨u,z,m,l⟩ := y
-  have k := (pulse_bounds (Y := Y) le_rfl r.2 s.2).1
-  have t₁ := (inner_estimate (offset (pulse Y r.2 s.2) u) m.right.le).trans
-    ((offset (pulse Y r.2 s.2)).le_opNorm _)
-  rw [m.left,mul_one] at t₁
-  have t₂ : 0 < B := by linarith only [p.base]
-  refine ⟨r,hr,s,hs,g.trans (l.le.trans t₁),k,u,z,m,?_⟩
-  exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) k 5)
-    (by positivity)).trans (j.trans (pow_le_pow_left₀ ((by positivity : 0 ≤ ‖offset Y‖^3).trans g) l.le 4))
-
-end Sketch
-end BGT.Gap.Power.Rotations.Shorter
-end
-
-/-! Iterate the commutator while charging a factor of sixteen in length at each step. -/
-
-@[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter
-open BGT.Gap.Power.Rotations.Sketch
-open Finset Filter Real
-open scoped Pointwise
-open Module
-open scoped BigOperators RealInnerProductSpace
-namespace Sketch
-
-open ContinuousLinearMap InnerProductSpace
-open scoped Classical ComplexConjugate
-
-variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
- [FiniteDimensional ℝ E] {U V : Rot E} {M A B J K : E →L[ℝ] E} {x z : E}
-
-variable [DecidableEq (Rot E)] {D : Finset (Rot E)}
-  {Q : Submodule ℝ E} {μ : Law E} {Y : Rot E} {t j m : ℕ} {B ζ H : ℝ}
-
-omit [FiniteDimensional ℝ E] in
-theorem pulse_word (one : 1 ∈ D) (sym : D⁻¹ = D) (y : Y ∈ D^m) (u : U ∈ D^m) (v : V ∈ D^m) :
-    pulse Y U V ∈ D^(16*m) := by
-  have f {R : Rot E} (r : R ∈ D^m) : R⁻¹*Y*R ∈ D^(m+m+m) := by
-    rw [pow_add,pow_add]
-    exact mul_mem_mul (mul_mem_mul (word_inv sym r) y) r
-  have l := mul_mem_mul (mul_mem_mul (mul_mem_mul (f u) (f v)) (word_inv sym (f u)))
-    (word_inv sym (f v))
-  rw [← pow_add,← pow_add,← pow_add] at l
-  exact pow_subset_pow_right one (by omega) l
-
-theorem PulseData.iterate (p : PulseData μ t Q J K B)
-    (one : 1 ∈ D) (sym : D⁻¹ = D)
-    (a : 0 < ζ) (z : ζ ≤ H)
-    (e : 8*(dR E)^6*(tower t 695810)⁻¹ ≤ ζ^6)
-    (j : ℕ) (step : ‖offset Y‖ ≤ 2^j*H)
-    (small : ‖offset Y‖ ≤ 1/4) (low : ζ ≤ ‖offset Y‖)
-    (w : ∀ r ∈ μ.atoms, r.2 ∈ D^m) (y : Y ∈ D^m) (c : StrongColumn J K Q B Y) :
-    ∃ V ∈ D^(16^(j+1)*m), ζ^3 ≤ ‖offset V‖ ∧ ‖offset V‖ ≤ H ∧ StrongEntry J K Q B V := by
-  induction j generalizing Y m with
-  | zero =>
-    obtain ⟨r,hr,s,hs,k,l,u⟩ := p.propagate (a.trans_le low) (by linarith only [small])
-      (e.trans (pow_le_pow_left₀ a.le low 6)) c
-    rw [pow_zero,one_mul] at step
-    rw [pow_one]
-    refine ⟨_,pulse_word one sym y (w r hr) (w s hs),(pow_le_pow_left₀ a.le low 3).trans k,
-      l.trans ?_,u⟩
-    nlinarith only [step,mul_le_mul_of_nonneg_right small (norm_nonneg (offset Y)),norm_nonneg (offset Y)]
-  | succ j ih =>
-    obtain ⟨r,hr,s,hs,k,l,u⟩ := p.propagate (a.trans_le low) (by linarith only [small])
-      (e.trans (pow_le_pow_left₀ a.le low 6)) c
-    have v := pulse_word one sym y (w r hr) (w s hs)
-    by_cases h : ‖offset (pulse Y r.2 s.2)‖ ≤ H
-    · have r₀ : 16*m ≤ 16^(j+1+1)*m :=
-        Nat.mul_le_mul_right _ (le_self_pow₀ (by decide) (by omega))
-      exact ⟨_,pow_subset_pow_right one r₀ v,(pow_le_pow_left₀ a.le low 3).trans k,h,u⟩
-    have dec : ‖offset (pulse Y r.2 s.2)‖ ≤ ‖offset Y‖/2 := by
-      nlinarith only [l,mul_le_mul_of_nonneg_right small (norm_nonneg (offset Y))]
-    rw [pow_succ,mul_assoc]
-    refine ih (Y := pulse Y r.2 s.2) ?_ ?_ (z.trans (le_of_not_ge h)) ?_ v u.column
-    · rw [pow_succ] at step
-      linarith only [step,dec]
-    · linarith only [small,dec]
-    · exact fun r hr => pow_subset_pow_right one (by omega) (w r hr)
-
-end Sketch
-end BGT.Gap.Power.Rotations.Shorter
-end
-
-/-! A packing cap for longer words controls every good column of a short small displacement. -/
-
-@[expose] public noncomputable section
-namespace BGT.Gap.Power.Rotations.Shorter
-open BGT.Gap.Power.Rotations.Sketch
-open Finset Filter Real
-open scoped Pointwise
-open Module
-open scoped BigOperators RealInnerProductSpace
-namespace Sketch
-
-open ContinuousLinearMap InnerProductSpace
-open scoped Classical ComplexConjugate
-
-variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
- [FiniteDimensional ℝ E] {U V : Rot E} {M A B J K : E →L[ℝ] E} {x z : E}
-
-variable {Q : Submodule ℝ E} {μ : Law E} {Y : Rot E} {t j n m k L : ℕ} {B ζ H δ r : ℝ}
-  [DecidableEq (Rot E)] {D : Finset (Rot E)}
-
-structure PulseCut (t d w j k m n : ℕ) (B ζ H δ : ℝ) : Prop where
-  pos : 0 < ζ
-  range : ζ ≤ H
-  unit : H ≤ 1
-  steps : 1 ≤ 2^j * H
-  delta : 0 ≤ δ
-  finest : 2*δ ≤ ζ^6
-  loss : 8*(d:ℝ)^6*(tower t 695810)⁻¹ ≤ ζ^6
-  error : (d:ℝ)^8*(tower t 695810)⁻¹ ≤ ζ^3
-  fourth : 16*(d:ℝ)^2 < B^5
-  digits : (4*((k*m:ℕ):ℝ)^2)^2 * H ≤ 1
-  dim : 4*w + 8 + 8*n ≤ d
-  rank : 2*k ≤ n^2
+theorem Early.square (b : Early D J ε θ) (v : V^2 ∈ D) (ex : ε^2 ≤ x^2/4) :
+    bias J (V*V) ≤ 1/100 ∨ 1-bias J (V*V) ≤ x^2/4 := by
+  rw [sq] at v
+  exact or_iff_not_imp_left.mpr (fun h => (b.upper _ v (lt_of_not_ge h)).trans ex)
 
 variable [Nontrivial E]
 
-theorem no_strong_entry (p : PulseData μ t Q J K B)
-    (g : PulseCut t (finrank ℝ E) (finrank ℝ Q) j k m n B ζ H δ)
-    (one : 1 ∈ D) (cap : SmallPacking D k m δ)
-    (word : ∀ z ∈ μ.atoms, z.2⁻¹ * Y * (z.2⁻¹)⁻¹ ∈ D)
-    (l : ζ^3 ≤ ‖offset Y‖) (h : ‖offset Y‖ ≤ H) :
-    ¬StrongEntry J K Q B Y := by
-  rintro ⟨x,z,a,v⟩
-  have zp := g.pos
-  have u := (show 0 < ζ^3 by positivity).trans_le l
-  have i : dR E^8 * (tower t 695810)⁻¹ ≤ (√‖offset Y‖)^2 := by
-    rw [Real.sq_sqrt u.le]
-    exact g.error.trans l
-  have b := local_rigidity p.moment p.order p.scalar g.dim g.rank i (sqrt_nonneg _) le_rfl
-    one cap g.delta word u
-    (pulse_digit_room zp l h g.unit g.finest g.digits)
-  exact (pulse_digit_max u (h.trans g.unit) (dR_nonneg E) g.fourth).not_ge
-    (v.trans (pow_le_pow_left₀ (abs_nonneg _) (b _ _ a) 4))
+theorem bias_step (s : ScalarList J K) (nn : 0 ≤ ε) (tiny : ε ≤ 1/100)
+    (a : 1-bias J U ≤ ε^2) (b : 1-bias J V ≤ ε^2) : 1/100 < bias J (U*V) := by
+  have h := near_multiplicative s nn a V
+  rw [norm_sub_rev] at h
+  have g := (norm_sub_norm_le _ _).trans h
+  rw [norm_mul] at g
+  change bias J U*bias J V-bias J (U*V) ≤ _ at g
+  have d : 9/10 ≤ bias J U := by nlinarith only [nn,tiny,a]
+  have e : 9/10 ≤ bias J V := by nlinarith only [nn,tiny,b]
+  linarith only [mul_le_mul d e (by norm_num) (by unfold bias; positivity),tiny,g]
 
-def GoodColumns (J K : E →L[ℝ] E) (Q : Submodule ℝ E) (A : E →L[ℝ] E) (r : ℝ) :=
-  ∀ x : E, fieldLine J K x ≤ Qᗮ → ‖x‖ = 1 → ‖offLine J K A x‖ ≤ r
-
-theorem PulseData.control (p : PulseData μ t Q J K B)
-    (g : PulseCut t (finrank ℝ E) (finrank ℝ Q) j k m n B ζ H δ)
-    (one : 1 ∈ D) (sym : D⁻¹ = D)
-    (cap : SmallPacking (D^(3*(16^(j+1)*L))) k m δ)
-    (w : ∀ r ∈ μ.atoms, r.2 ∈ D^L) (y : Y ∈ D^L)
-    (l : ζ ≤ ‖offset Y‖) (h : ‖offset Y‖ ≤ 1/4)
-    (b : B^5 * ‖offset Y‖ ≤ r^4) (rp : 0 ≤ r) :
-    GoodColumns J K Q (offset Y) (r*‖offset Y‖) := by
-  intro x f u
-  by_contra! j₀
-  have v : StrongColumn J K Q B Y := by
-    refine ⟨x,f,u,le_trans ?_ (pow_le_pow_left₀ (by positivity) j₀.le 4)⟩
-    rw [mul_pow,pow_succ ‖offset Y‖ 4,← mul_assoc]
-    convert mul_le_mul_of_nonneg_right b (show 0 ≤ ‖offset Y‖^4 by positivity) using 1
-    ring
-  obtain ⟨V,i,a,c,z⟩ := p.iterate one sym g.pos g.range g.loss j
-    ((show ‖offset Y‖ ≤ 1 by linarith only [h]).trans g.steps) h l w y v
-  refine no_strong_entry p g (one_mem_pow one) cap ?_ a c z
-  intro s hs
-  have q : L ≤ 16^(j+1)*L := Nat.le_mul_of_pos_left L (by positivity)
-  have o := pow_subset_pow_right one q (w s hs)
-  have t₁ := mul_mem_mul (mul_mem_mul (word_inv sym o) i) (word_inv sym (word_inv sym o))
-  rw [← pow_add,← pow_add] at t₁
-  exact pow_subset_pow_right one (by omega) t₁
+theorem Early.flat (b : Early D J ε θ) (s : ScalarList J K)
+    (nn : 0 ≤ ε) (tiny : ε ≤ 1/100) (p : 0 < H)
+    (mem : ∀ i ≤ H, V^i ∈ D) (hi : 1/100 < bias J V) : FlatPowers J V H ε := by
+  have d := b.upper V (by simpa using mem 1 p) hi
+  intro i le
+  induction i with
+  | zero =>
+    simp [bias,ctau_one (scalar_skew (scalar_cases s).1),sq_nonneg]
+  | succ i ih =>
+    refine b.upper _ (mem _ le) ?_
+    rw [pow_succ]
+    exact bias_step s nn tiny (ih (by omega)) d
 
 end Sketch
 end BGT.Gap.Power.Rotations.Shorter
 end
 
-/-! Choice of starting and stopping radii for the commutator iteration. -/
+/-! A flat orbit differs from a scalar by a short rectangular product and a tiny operator. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.Shorter
 open BGT.Gap.Power.Rotations.Sketch
 open Finset Filter Real
 open scoped Pointwise
+
 open Module
+
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 25000000
+open ContinuousLinearMap InnerProductSpace
+open scoped ComplexConjugate Classical
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V : Rot E} {X Y J K : E →L[ℝ] E}
+  {A : Type} [Fintype A] {b : OrthonormalBasis A ℝ E} {z : A → ℝ}
 
-variable {t e i j k q d w m n : ℕ} {x y : ℝ}
+variable {H k j n : ℕ} {ε : ℝ} {w : ℕ → ℂ} {u v : ℂ}
 
+open Submodule
+variable [Nontrivial E] {r : ℕ} {η : ℝ}
 
-theorem pulse_cut (big : 6000001 ≤ t) (start : 2312995 ≤ e) (scale : BlockScale t d e) (rk : w ≤ t^(splitSize t d))
-    (dim : d ≤ t^3000001) :
-    PulseCut t d w (t^691202) (digitRank t e) (digitBase t e) (t^(e-2))
-      (tower t 12) (tower t 695660)⁻¹ (tower t 691202)⁻¹ (tower t 695910)⁻¹ := by
-  obtain ⟨x,y,u⟩ := pulse_parameters big dim
-  obtain ⟨a,b⟩ := digit_dimensions big scale rk
-  exact ⟨inv_pos.mpr (tower_pos _ _),
-    inv_anti₀ (tower_pos _ _) (tower_mono big (by decide)),
-    inv_le_one_of_one_le₀ (tower_one _ _),(mul_inv_cancel₀ (tower_pos t 691202).ne').symm.le,
-    inv_nonneg.mpr (tower_pos _ _).le,x,y,u,pulse_fourth big dim,
-    pulse_digits big start scale.hi,a,b⟩
+theorem flat_singular (s : ScalarList J K) (p : FlatMean V J H ε u X)
+    (few : 3000*(dR E*ε^2) ≤ r) (nn : 0 ≤ η) (room : 8/H ≤ η^2) :
+    ∃ P : Submodule ℝ E, finrank ℝ P ≤ r ∧
+      ‖(op V-scaleMatrix J u)*Pᗮ.starProjection‖ ≤ η := by
+  let Y := op V-scaleMatrix J u
+  obtain ⟨b,a,g,l⟩ := gram_diagonal (Y := Y)
+  let t := badVectors b X
+  refine ⟨axis b t,?_,tail_op nn ?_⟩
+  · rw [axis_rank]
+    exact_mod_cast (flat_bad p b).trans few
+  apply diagonal_bound b b _ (fun i => if i ∈ t then 0 else a i) _ (sq_nonneg _)
+  · intro i
+    split
+    · exact ⟨le_rfl,sq_nonneg _⟩
+    next z =>
+      refine ⟨l i,(gram_cluster g i z).trans ?_⟩
+      exact (mul_le_mul_of_nonneg_left (p.gram s) (by norm_num : (0:ℝ)≤2)).trans
+        ((by ring : (2:ℝ)*(4/H)=8/H).le.trans room)
+  intro i
+  change (adjoint Y*Y) ((axis b t)ᗮ.starProjection (b i)) = _
+  rw [starProjection_orthogonal_val,axis_proj,map_sub,map_smul,g.eval]
+  split <;> simp
 
-theorem pulse_room (big : 6000001 ≤ t) (scale : BlockScale t d e) (rk : w ≤ t^(splitSize t d)) :
-    12*(w+20) < d := by
-  have h := scale.lo
-  have b := scale.remaining
-  have p : 1 ≤ t^(splitSize t d) := one_le_pow₀ (by omega)
-  refine lt_of_lt_of_le ?_ scale.lower
-  refine (show 12*(w+20) < 300*t^(splitSize t d) by omega).trans_le ?_
-  exact (Nat.mul_le_mul_right _ (by omega : 300 ≤ t)).trans
-    ((pow_succ' t (splitSize t d)).symm.le.trans (Nat.pow_le_pow_right (by omega) (by omega)))
+theorem flat_factors (s : ScalarList J K) (c : Commute J (op V))
+    (f : FlatPowers J V (2*H) ε) (pos : 0 < H) (nn : 0 ≤ ε) (tiny : ε ≤ 1/100)
+    (few : 3000*(dR E*ε^2) ≤ r) (non : 0 ≤ η) (room : 8/H ≤ η^2) :
+    ∃ (u : ℂ) (A : EuclideanSpace ℝ (Fin r) →L[ℝ] E) (B : E →L[ℝ] EuclideanSpace ℝ (Fin r)),
+      ‖u‖ = 1 ∧ ‖A‖ ≤ 2 ∧ ‖B‖ ≤ 1 ∧ ‖op V-scaleMatrix J u-A.comp B‖ ≤ η := by
+  obtain ⟨u,X,g⟩ := flat_mean s c f pos nn tiny
+  obtain ⟨P,h,l⟩ := flat_singular s g few non room
+  obtain ⟨A,B,j,k,e⟩ := project_factors (F := EuclideanSpace ℝ (Fin r))
+    (h.trans_eq finrank_euclideanSpace_fin.symm)
+  let Y := op V-scaleMatrix J u
+  have a : ‖Y‖ ≤ 2 := (norm_sub_le _ _).trans ((add_le_add (norm_op V)
+      ((scale_bound (scalar_cases s).1 _).trans_eq g.unit)).trans_eq (by norm_num))
+  refine ⟨u,Y.comp A,B,g.unit,(opNorm_comp_le _ _).trans
+    ((mul_le_of_le_one_right (norm_nonneg _) j).trans a),k,?_⟩
+  rw [comp_assoc,e]
+  rw [starProjection_orthogonal,mul_sub] at l
+  exact l
 
 end Sketch
 end BGT.Gap.Power.Rotations.Shorter
 end
 
-/-! Include all successive commutator letters in the digit cap. -/
+/-! The cost of two rectangular factors at a prescribed fine scale. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.Shorter
 open BGT.Gap.Power.Rotations.Sketch
 open Finset Filter Real
 open scoped Pointwise
+
 open Module
+
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 25000000
+open ContinuousLinearMap InnerProductSpace
+open scoped ComplexConjugate Classical
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V : Rot E} {X Y J K : E →L[ℝ] E}
+  {A : Type} [Fintype A] {b : OrthonormalBasis A ℝ E} {z : A → ℝ}
 
-variable {t e i j k q d w m n : ℕ} {x y : ℝ}
+variable {H k j n : ℕ} {ε : ℝ} {w : ℕ → ℂ} {u v : ℂ}
 
+variable {I F : Type} [Finite I] {S : Finset I} {R : I → Rot E}
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  {η δ θ x : ℝ} {r l : ℕ}
 
-variable {h : ℕ}
+theorem fine_rectangles (S : Finset I) (A : I → F →L[ℝ] E)
+    (small : ∀ i ∈ S, ‖A i‖ ≤ 2) (pos : 0 < η) (fits : 2+η/4 ≤ 2^l*(η/4)) :
+    cost S A η ≤ 2^(l*(finrank ℝ F * finrank ℝ E)) := by
+  have a := volume_cost S A (by positivity : 0 < η/4) (by linarith : (η/4+η/4)+(η/4+η/4) ≤ η)
+    fits small
+  rwa [← (LinearMap.toContinuousLinearMap : (F →ₗ[ℝ] E) ≃ₗ[ℝ] F →L[ℝ] E).finrank_eq,
+    Module.finrank_linearMap] at a
 
-def pulseLength (t e q j : ℕ) :=
-  3*(16^(t^691202+1)*(2*orbitLength t q j)) * (digitRank t e*digitBase t e)
+theorem fine_products (S : Finset I) (Y : I → E →L[ℝ] E)
+    (A : I → F →L[ℝ] E) (B : I → E →L[ℝ] F)
+    (pos : 0 < η) (fits : 2+η/4 ≤ 2^l*(η/4))
+    (h : ∀ i ∈ S, ‖A i‖ ≤ 2 ∧ ‖B i‖ ≤ 1 ∧ ‖Y i-(A i).comp (B i)‖ ≤ η) :
+    cost S Y (5*η) ≤ 2^(2*l*(finrank ℝ F*finrank ℝ E)) := by
+  have a := fine_rectangles S A (fun i hi => (h i hi).1) pos fits
+  have b := fine_rectangles S B (fun i hi => (h i hi).2.1.trans (by norm_num)) pos fits
+  refine (joint_cost S Y A B (σ := η) ?_).trans ((Nat.mul_le_mul a b).trans_eq ?_)
+  swap
+  · rw [Nat.mul_comm (finrank ℝ E),← pow_add]; congr 1; ring
+  intro i hi j hj u v
+  have k := rectangle_distance (h i hi).1 (h j hj).2.1 v u
+  exact (dist_through _ _ _ _).trans ((add_le_add (add_le_add
+    (h i hi).2.2 k) (h j hj).2.2).trans_eq (by ring))
 
-theorem pulse_factor (big : 6000001 ≤ t) : 16^(t^691202+1) ≤ 2^(t^691203) := by
-  rw [show (16:ℕ)=2^4 by decide,← pow_mul]
-  have v := pow_pos (by omega : 0 < t) 691202
-  rw [pow_succ' t 691202]
-  apply Nat.pow_le_pow_right (by decide)
-  exact le_trans (by omega : 4*(t^691202+1) ≤ 8*t^691202) (Nat.mul_le_mul_right _ (by omega))
-
-theorem pulse_upper (big : 6000001 ≤ t) (a₀ : 2312995 ≤ e) (b₀ : e ≤ 3000001) (q : ℕ)
-    (step : j ≤ t^695650) :
-    pulseLength t e q j ≤ 2^(t^695910)*(q+1) := by
-  have a : 6*(digitRank t e*digitBase t e) ≤ 2^(t^691203) := by
-    have v := tower_times big (tower_up big 3 (by decide) (by norm_num : (6:ℝ) ≤ 80000))
-      (digit_count big b₀) (by decide : 3 < 691203) (by omega) (Nat.cast_nonneg _)
-    unfold tower at v
-    exact_mod_cast v
-  have f : 16^(t^691202+1)*(6*(digitRank t e*digitBase t e)) ≤ 2^(t^691204) := by
-    apply (Nat.mul_le_mul (pulse_factor big) a).trans
-    rw [← pow_add]
-    exact Nat.pow_le_pow_right (by decide) (power_add (by omega) (by decide) (by decide))
-  refine le_trans ?_ ((Nat.mul_le_mul f (orbit_upper big q step)).trans ?_)
-  · unfold pulseLength
-    exact le_of_eq (by ring)
-  rw [← Nat.mul_assoc,← pow_add]
-  exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide)
-    (power_add (by omega) (by decide) (by decide)))
-
-theorem pulse_limit (big : 6000001 ≤ t) (a₀ : 2312995 ≤ e) (b₀ : e ≤ 3000001) (len : q ≤ 2^(t^2309963)) (step : j ≤ t^695650) :
-    2*pulseLength t e q j ≤ 2^(t^2309975) := by
-  have p : 1 ≤ (2:ℕ)^(t^2309963) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^2309963) := by omega
-  refine (Nat.mul_le_mul_left 2 (pulse_upper big a₀ b₀ q step)).trans ?_
-  refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
-  rw [← pow_succ',← pow_add,← pow_succ']
-  apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 695910 < 2309964)
-    (by decide : 2309963 < 2309964)
-  have f : t^2309964 + 2 ≤ t^2309975 := by
-    refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
-    simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 2309964 < 2309975) (by decide : 1 < 2309975)
-  omega
-
-theorem pulse_width (big : 6000001 ≤ t) (a₀ : 2312995 ≤ e) (b₀ : e ≤ 3000001) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 695925)⁻¹) (step : j ≤ t^695650) :
-    adjustedWidth t i h (pulseLength t e q j) ≤ (tower t 695910)⁻¹ := by
-  have r : tower t 695925 ≤ ((↑(2^(t^2309975):ℕ):ℝ)^100) := by
-    rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 695925 ≤ 2309975)).trans
-      (le_self_pow₀ (tower_one _ _) (by decide))
-  have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
-  have k : (↑(pulseLength t e q j):ℝ) ≤ tower t 695910*((q:ℝ)+1) := by
-    unfold tower
-    exact_mod_cast pulse_upper big a₀ b₀ q step
-  have g : pulseLength t e q j * blockTrack t i h ≤ tower t 695910 * (2*(tower t 695925)⁻¹) := by
-    refine (mul_le_mul_of_nonneg_right k (track_positive big _ _).le).trans ?_
-    rw [mul_assoc,add_mul,one_mul,two_mul]
-    exact mul_le_mul_of_nonneg_left (add_le_add error (track_margin big hi st)) (tower_pos _ _).le
-  unfold adjustedWidth
-  rw [mul_assoc (16:ℝ)]
-  refine (add_le_add (mul_le_mul_of_nonneg_left g
-    (by norm_num : (0:ℝ) ≤ 16)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
-  exact small_margin (tower_big big _ (by decide)) (tower_raise big (by decide) (by omega))
+theorem fine_scalars (S : Finset I) (z : I → ℂ) (small : ∀ i ∈ S, ‖z i‖ = 1)
+    (pos : 0 < η) (fits : 2+η/4 ≤ 2^l*(η/4)) :
+    cost S z (5*η) ≤ 2^(l*2) := by
+  have a := volume_cost S z (by positivity : 0 < η/4)
+    (by linarith : (η/4+η/4)+(η/4+η/4) ≤ 5*η) fits
+    (fun i hi => (small i hi).le.trans (by norm_num))
+  rwa [Complex.finrank_real_complex] at a
 
 end Sketch
 end BGT.Gap.Power.Rotations.Shorter
 end
 
-/-! Fixed coarse and fine resolutions through all net comparisons. -/
+/-! A neighbourhood of elements with a nearly scalar orbit admits a fine cover in operator norm. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.Shorter
 open BGT.Gap.Power.Rotations.Sketch
 open Finset Filter Real
 open scoped Pointwise
+
 open Module
+
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 25000000
+open ContinuousLinearMap InnerProductSpace
+open scoped ComplexConjugate Classical
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V : Rot E} {X Y J K : E →L[ℝ] E}
+  {A : Type} [Fintype A] {b : OrthonormalBasis A ℝ E} {z : A → ℝ}
 
-variable {t e i j k q d w m n : ℕ} {x y : ℝ}
+variable {H k j n : ℕ} {ε : ℝ} {w : ℕ → ℂ} {u v : ℂ}
 
+variable {I F : Type} [Finite I] {S : Finset I} {R : I → Rot E}
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  {η δ θ x : ℝ} {r l : ℕ}
 
-def fixedR (t : ℕ) := resolution t (t^32)
-def fixedS (t : ℕ) := intermediate t (t^32)
-def fixedFine (t : ℕ) := resolution t (t^32+1)
+variable [Nontrivial E]
 
-theorem fixed_floor (big : 6000001 ≤ t) (j : ℕ) (a : j ≤ t^32+1) :
-    (tower t 39)⁻¹ ≤ resolution t j := by
-  have p : 1 ≤ t^32 := one_le_pow₀ (by omega)
-  have k : 2*j+1 ≤ t^33 := by
-    rw [pow_succ' t 32]
-    exact le_trans (by omega : 2*j+1 ≤ 5*t^32) (Nat.mul_le_mul_right _ (by omega))
-  exact (inv_le_inv₀ (tower_pos _ _) (pow_pos (tower_pos _ _) _)).mpr
-    (tensor_power big k (by decide))
-
-theorem fixed_upper (t : ℕ) : fixedR t ≤ (tower t 36)⁻¹ := by
-  rw [fixedR,resolution,dyadic]
-  apply inv_anti₀ (tower_pos _ _)
-  unfold tower
-  rw [← pow_mul,show 36 = 4+32 by decide,pow_add]
-  exact pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul_left _ (by omega))
-
-theorem fixed_width (big : 6000001 ≤ t) :
-    (tower t 695660)⁻¹ ≤ fixedFine t :=
-  (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 39 ≤ 695660))).trans
-    (fixed_floor big _ le_rfl)
-
-theorem fixed_columns (big : 6000001 ≤ t) (p : 0 ≤ x) (dim : x ≤ power t 3000001) :
-    √x*(2*fixedR t) ≤ (tower t 25)⁻¹ ∧
-      4*x*(tower t 4)⁻¹ ≤ 1 ∧ √x*fixedR t ≤ (tower t 4)⁻¹ := by
-  obtain ⟨a,b⟩ := dimension_small big p dim
-  have v : √x*(2*fixedR t) ≤ (tower t 25)⁻¹ := by
-    rw [mul_left_comm,← mul_assoc]
-    exact (mul_le_mul_of_nonneg_left (fixed_upper t) (by positivity)).trans
-      (tower_fraction big (by decide) (by decide) b)
-  refine ⟨v,?_,?_⟩
-  · rwa [← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),one_mul]
-  refine le_trans ?_ (v.trans (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide))))
-  exact mul_le_mul_of_nonneg_left (le_mul_of_one_le_left (dyadic_pos _ _).le
-    (by norm_num : (1:ℝ) ≤ 2)) (sqrt_nonneg _)
-
-theorem fixed_pairs (big : 6000001 ≤ t) (b : y ≤ (tower t 25)⁻¹) :
-    y ≤ 1/4 ∧ (tower t 12)^5*y ≤ ((tower t 4)⁻¹)^4 := by
-  refine ⟨b.trans ?_,(mul_le_mul_of_nonneg_left b (pow_nonneg (tower_pos _ _).le _)).trans ?_⟩
-  · rw [← one_div]
-    exact one_div_le_one_div_of_le (by norm_num) (tower_up big _ (by decide) (by norm_num))
-  exact tower_margin big (tower_raise big (by decide : 12 < 13) (by omega)) (by decide)
-    (by decide) (by omega)
-
-theorem fixed_record (big : 6000001 ≤ t) (p : 0 ≤ x) (dim : x ≤ power t 3000001) :
-    1+(tower t 51)⁻¹ ≤ 2^(t^52)*(tower t 51)⁻¹ ∧
-      4*x*(tower t 51)⁻¹ ≤ fixedFine t := by
-  constructor
-  · have a : (tower t 51)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
-    apply le_trans (by linarith only [a] : 1+(tower t 51)⁻¹ ≤ 2)
-    rw [← div_eq_mul_inv,le_div_iff₀ (tower_pos _ _)]
-    exact tower_times big (tower_up big 3 (by decide) (by norm_num))
-      (le_refl (tower t 51)) (by decide : 3 < 52) (by decide) (tower_pos _ _).le
-  exact (tower_fraction big (b := 39) (by decide) (by decide) (dimension_small big p dim).1).trans
-    (fixed_floor big _ le_rfl)
+theorem flat_cover (S : Finset I) (R : I → Rot E) (s : ScalarList J K)
+    (V : Rot E)
+    (c : ∀ i ∈ S, Commute J (op (V⁻¹*R i)))
+    (f : ∀ i ∈ S, FlatPowers J (V⁻¹*R i) (2*H) ε)
+    (ph : 0 < H) (nn : 0 ≤ ε) (tiny : ε ≤ 1/100)
+    (few : 3000*(dR E*ε^2) ≤ r) (pos : 0 < η) (room : 8/H ≤ η^2)
+    (fits : 2+η/4 ≤ 2^l*(η/4)) (le : 10*η ≤ δ) :
+    price S R δ ≤ 2^(l*2 + 2*l*(r*finrank ℝ E)) := by
+  let F := EuclideanSpace ℝ (Fin r)
+  let U := fun i => V⁻¹*R i
+  have ex (i : I) : ∃ (u : ℂ) (A : F →L[ℝ] E) (B : E →L[ℝ] F),
+      i ∈ S → ‖u‖ = 1 ∧ ‖A‖ ≤ 2 ∧ ‖B‖ ≤ 1 ∧ ‖op (U i)-scaleMatrix J u-A.comp B‖ ≤ η := by
+    by_cases h : i ∈ S
+    · obtain ⟨u,A,B,k⟩ := flat_factors s (c i h) (f i h) ph nn tiny few pos.le room
+      exact ⟨u,A,B,fun _ => k⟩
+    exact ⟨0,0,0,fun h' => (h h').elim⟩
+  choose u A B y using ex
+  let Z := fun i => op (U i)-scaleMatrix J (u i)
+  have j := fine_scalars S u (fun i hi => (y i hi).1) pos fits
+  have g := fine_products S Z A B pos fits (fun i hi => (y i hi).2)
+  have dim : finrank ℝ F = r := finrank_euclideanSpace_fin
+  rw [dim] at g
+  rw [pow_add]
+  refine (joint_cost S (fun i => op (R i)) u Z (σ := 5*η) ?_).trans (Nat.mul_le_mul j g)
+  intro i _ k _ za zb
+  have b := (scale_difference (scalar_cases s).1 _ _).trans za
+  have t : ‖op (U i)-op (U k)‖ ≤ δ := by
+    rw [show op (U i)-op (U k) =
+      (scaleMatrix J (u i)-scaleMatrix J (u k)) + (Z i-Z k) by unfold Z; abel]
+    exact (norm_add_le _ _).trans ((add_le_add b zb).trans (by linarith))
+  unfold U at t
+  rwa [map_mul op,map_mul op,← mul_sub,op_left] at t
 
 end Sketch
 end BGT.Gap.Power.Rotations.Shorter
 end
 
-/-! No pair can violate the column estimate, even after allowing every commutator step. -/
+/-! Separate relative products with large trace from scalar clusters before using a polynomial code. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace
+open scoped ComplexConjugate Classical
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V : Rot E} {X Y J K : E →L[ℝ] E}
+  {A : Type} [Fintype A] {b : OrthonormalBasis A ℝ E} {z : A → ℝ}
+
+variable {H k j n : ℕ} {ε : ℝ} {w : ℕ → ℂ} {u v : ℂ}
+
+variable {I F : Type} {S : Finset I} {R : I → Rot E}
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  {η δ θ x : ℝ} {r l : ℕ}
+
+variable {D : Finset (Rot E)} {Q m q : ℕ} {a : ℝ}
+
+def ThinFamily (S : Finset I) (R : I → Rot E) (J : E →L[ℝ] E) : Prop :=
+  ∀ i ∈ S, ∀ j ∈ S, i ≠ j → bias J ((R i)⁻¹*R j) ≤ 1/100
+
+structure EarlyOrbit (D : Finset (Rot E)) (J : E →L[ℝ] E) (H Q : ℕ) (V : Rot E) : Prop where
+  central : Commute J (op V)
+  powers : ∀ j ≤ Q*(2*H), V^j ∈ D
+
+def EarlyFamily (D : Finset (Rot E)) (J : E →L[ℝ] E) (H Q : ℕ)
+    (S : Finset I) (R : I → Rot E) : Prop :=
+  ∀ i ∈ S, ∀ j ∈ S, EarlyOrbit D J H Q ((R i)⁻¹*R j)
+
+omit [FiniteDimensional ℝ E] in
+theorem EarlyOrbit.initial (p : EarlyOrbit D J H Q V) (pos : 0 < Q)
+    (j : ℕ) (le : j ≤ 2*H) : V^j ∈ D :=
+  p.powers _ (le.trans (Nat.le_mul_of_pos_left _ pos))
+
+omit [FiniteDimensional ℝ E] in
+theorem EarlyOrbit.mem (p : EarlyOrbit D J H Q V) (pos : 0 < Q)
+    (ph : 0 < H) : V ∈ D := by simpa using p.initial pos 1 (by omega : 1 ≤ 2*H)
+
+omit [FiniteDimensional ℝ E] in
+theorem EarlyOrbit.lift (p : EarlyOrbit D J H Q V) (b : q ≤ Q)
+    (j : ℕ) (le : j ≤ 2*H) : (V^q)^j ∈ D := by
+  rw [← pow_mul]
+  exact p.powers _ (Nat.mul_le_mul b le)
+
+theorem bias_reverse (s : ScalarList J K) (V : Rot E) : bias J V⁻¹ = bias J V := by
+  change ‖rotTrace J V⁻¹‖ = ‖rotTrace J V‖
+  rw [rotTrace_inv s,Complex.norm_conj]
+
+variable [Nontrivial E]
+
+omit [Nontrivial E] in
+theorem Early.small (b : Early D J ε θ) (v : V ∈ D)
+    (nn : 0 ≤ ε) (tiny : ε ≤ 1/100) (lo : bias J V < 1/50) : bias J V ≤ 1/100 := by
+  by_contra! h
+  nlinarith only [b.upper _ v h,nn,tiny,lo]
+
+theorem EarlyOrbit.kill (p : EarlyOrbit D J H Q V) (s : ScalarList J K)
+    (b : Early D J ε θ) (hi : 1/100 < bias J (V^q)) (lo : bias J V ≤ 1/100)
+    (ph : 0 < H) (pq : 0 < q) (lim : q ≤ Q)
+    (pos : 0 < x) (tr : x ≤ |tau (op V)|)
+    (nn : 0 ≤ ε) (tiny : ε ≤ 1/100) (ex : ε^2 ≤ x^2/4)
+    (few : 3000*(dR E*ε^2) ≤ r) (space : 1024*r ≤ finrank ℝ E)
+    (size : 1024*m ≤ finrank ℝ E)
+    (ap : 0 ≤ a) (ah : a ≤ 1) (room : 8/H ≤ a*(x/100)) :
+    |angleFilter (2*r) q V| ≤ a^(m*r) :=
+  resonance_kill s p.central pq ph pos tr lo
+    (b.square (p.initial (pq.trans_le lim) 2 (by omega)) ex)
+    (b.flat s nn tiny (by omega) (p.lift lim) hi) nn tiny few space size ap ah room
+
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
+/-! The loss from passing to a family with small pairwise scalar traces. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace
+open scoped ComplexConjugate Classical
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V : Rot E} {X Y J K : E →L[ℝ] E}
+  {A : Type} [Fintype A] {b : OrthonormalBasis A ℝ E} {z : A → ℝ}
+
+variable {H k j n : ℕ} {ε : ℝ} {w : ℕ → ℂ} {u v : ℂ}
+
+variable {I F : Type} [Finite I] {S : Finset I} {R : I → Rot E}
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  {η δ θ x : ℝ} {r l : ℕ}
+
+variable {D : Finset (Rot E)} {Q m q : ℕ} {a : ℝ}
+
+variable [Nontrivial E]
+
+theorem EarlyFamily.cluster (p : EarlyFamily D J H Q S R) (s : ScalarList J K)
+    (b : Early D J ε θ) (ph : 0 < H) (pq : 0 < Q) (nn : 0 ≤ ε) (tiny : ε ≤ 1/100)
+    (few : 3000*(dR E*ε^2) ≤ r) (pos : 0 < η) (room : 8/H ≤ η^2)
+    (fits : 2+η/4 ≤ 2^l*(η/4)) (le : 10*η ≤ δ)
+    (cap : ∀ T ⊆ S, ThinFamily T R J → T.card ≤ n) :
+    price S R δ ≤ n * 2^(l*2 + 2*l*(r*finrank ℝ E)) := by
+  rcases eq_empty_or_nonempty S with e|ne
+  · refine (cost_le_card _ _ _).trans ?_
+    rw [e,card_empty]
+    exact Nat.zero_le _
+  let score := fun i j => bias J ((R i)⁻¹*R j)
+  have sym (i j) : score i j = score j i := by
+    rw [show score i j = bias J ((R i)⁻¹*R j) from rfl,← bias_reverse s,
+      mul_inv_rev,inv_inv]
+  have self (i) (_ : i ∈ S) : 1/50 ≤ score i i := by
+    simp only [score,inv_mul_cancel,bias,map_one,ctau_one (scalar_skew (scalar_cases s).1),norm_one]
+    norm_num
+  have bound (T : Finset I) (t : T ⊆ S)
+      (g : ∀ i ∈ T, ∀ j ∈ T, i ≠ j → score i j < 1/50) : T.card ≤ n :=
+    cap T t fun i hi j hj e =>
+      b.small ((p i (t hi) j (t hj)).mem pq ph) nn tiny (g i hi j hj e)
+  obtain ⟨T,h,j,hj,c,u⟩ := score_cluster S ne (fun i => op (R i)) δ score (1/50)
+    sym self bound
+  refine c.trans (Nat.mul_le_mul_left _ (flat_cover _ _ s (R j)
+    (fun i hi => (p j hj i (h hi)).central) ?_ ph nn tiny few pos room fits le))
+  intro i hi
+  exact b.flat s nn tiny (by omega) ((p j hj i (h hi)).initial pq)
+    ((by norm_num : (1:ℝ)/100 < 1/50).trans_le (u i hi))
+
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
+/-! Estimates on a subspace of bounded codimension for rotations and their products. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.Shorter
@@ -533,65 +492,153 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
  [FiniteDimensional ℝ E] {U V : Rot E} {M A B J K : E →L[ℝ] E} {x z : E}
 
 open Submodule
-variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
- {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
+variable {r q : ℕ} {ε δ η : ℝ} {P Q : Submodule ℝ E} {u v : ℂ}
 
+def NearOn (V : Rot E) (A : E →L[ℝ] E) (r : ℕ) (ε : ℝ) :=
+  ∃ P : Submodule ℝ E, finrank ℝ P ≤ r ∧
+    ∀ x ∈ Pᗮ, ‖V x-A x‖ ≤ ε*‖x‖
 
-set_option exponentiation.threshold 25000000
-variable {t i h e j : ℕ} {big : 6000001 ≤ t} {law : Law E}
-  {a b : Finset (Rot E)} [Finite I] [DecidableEq (Rot E)]
+theorem NearOn.mult (a : NearOn U 1 r ε) (b : NearOn V 1 q δ) :
+    NearOn (U*V) 1 (r+q) (ε+δ) := by
+  obtain ⟨P,w,p⟩ := a
+  obtain ⟨Q,z,f⟩ := b
+  refine ⟨P ⊔ Q,(add_rank_bound _ _).trans (Nat.add_le_add w z),?_⟩
+  intro x h
+  have l := p x (orthogonal_le (show P ≤ P ⊔ Q from le_sup_left) h)
+  have g := f x (orthogonal_le (show Q ≤ P ⊔ Q from le_sup_right) h)
+  change ‖U (V x) - x‖ ≤ _
+  rw [add_mul,add_comm (ε*_)]
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (U x) _).trans (add_le_add ?_ l)
+  rw [← map_sub,U.norm_map]
+  exact g
 
-theorem reserveLevel (p : Ready big i h S R J K) (scale : BlockScale t (finrank ℝ E) e) :
-    2312995 ≤ e := by
-  rw [← scale.log_eq]
-  exact Nat.le_log_of_pow_le (by omega) p.reserve
+theorem scalar_norm_on_unit (s : ScalarList J K) (u : ℂ) (n : ‖x‖ = 1) :
+    ‖scaleMatrix J u - 1‖ ≤ ‖scaleMatrix J u x - x‖ := by
+  have h : scaleMatrix J u - 1 = scaleMatrix J (u-1) := by
+    simp [scaleMatrix,sub_smul]
+    abel
+  change ‖scaleMatrix J u - 1‖ ≤ ‖(scaleMatrix J u - 1) x‖
+  rw [h]
+  rcases (scalar_cases s).1 with a|a
+  · rw [a,scaleMatrix,smul_zero,add_zero,norm_smul,smul_apply,norm_smul,
+      one_apply_eq_self,n,mul_one]
+    exact mul_le_of_le_one_right (norm_nonneg _) (by simpa only [map_one] using norm_op (1 : Rot E))
+  refine (scale_bound (Or.inr a) _).trans (le_of_sq_le_sq ?_ (norm_nonneg _))
+  rw [← real_inner_self_eq_norm_sq (x := scaleMatrix J (u-1) x),
+    ← adjoint_inner_left,← mul_apply_eq_comp,scale_gram a,smul_apply,
+    one_apply_eq_self,real_inner_smul_left,real_inner_self_eq_norm_sq,n,one_pow,mul_one]
 
-theorem Design.pulse_cap (scale : BlockScale t (finrank ℝ E) e)
-    (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^695650) :
-    SmallPacking ((relatives S R)^(3*(16^(t^691202+1)*(2*orbitLength t q j))))
-      (digitRank t e) (digitBase t e) (tower t 695910)⁻¹ := by
-  intro F u f
-  rw [← pow_mul] at u
-  refine lt_of_le_of_lt (p.cap _ (pulse_limit big (reserveLevel p scale) scale.hi d.length step) F u ?_)
-    (digit_overflow big scale.lo scale.hi)
-  intro V v W w ne
-  exact (pulse_width big (reserveLevel p scale) scale.hi p.index p.stage d.error step).trans_lt (f V v W w ne)
+theorem NearOn.realign (a : NearOn U 1 q δ) (b : NearOn U (scaleMatrix J u) r η)
+    (s : ScalarList J K) (dim : q+r < finrank ℝ E) :
+    NearOn U 1 r (δ+2*η) := by
+  obtain ⟨Q,w,p⟩ := a
+  obtain ⟨P,z,f⟩ := b
+  obtain ⟨x,h,n⟩ := perp_unit ((add_rank_bound Q P).trans_lt ((Nat.add_le_add w z).trans_lt dim))
+  have k := p x (orthogonal_le (show Q ≤ Q ⊔ P from le_sup_left) h)
+  have t := f x (orthogonal_le (show P ≤ Q ⊔ P from le_sup_right) h)
+  have u₀ : ‖scaleMatrix J u - 1‖ ≤ η+δ := by
+    refine (scalar_norm_on_unit s u n).trans ?_
+    rw [n,mul_one] at k t
+    refine (norm_sub_le_norm_sub_add_norm_sub _ (U x) _).trans ?_
+    rw [norm_sub_rev _ (U x)]
+    exact add_le_add t k
+  refine ⟨P,z,?_⟩
+  intro y hy
+  have i := ((scaleMatrix J u-1).le_opNorm y).trans
+    (mul_le_mul_of_nonneg_right u₀ (norm_nonneg _))
+  rw [sub_apply] at i
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (scaleMatrix J u y) _).trans
+    ((add_le_add (f y hy) i).trans_eq (by ring))
 
-theorem Design.pulse_data (scale : BlockScale t (finrank ℝ E) e)
-    (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K) :
-    PulseData law t Q J K (tower t 12) := by
-  have g : 4 ≤ momentOrder t (finrank ℝ E) :=
-    (show 4 ≤ t by omega).trans ((le_self_pow₀ (by omega) (by decide : 65 ≠ 0)).trans
-      (moment_order_base big _))
-  exact ⟨p.units,d.moments,g,pulse_room big scale d.rank,
-    tower_up big _ (by decide) (by norm_num),pulse_large big p.dim⟩
+theorem NearOn.translate (a : NearOn U (scaleMatrix J u) r η)
+    (b : NearOn V (scaleMatrix J v) r η) (s : ScalarList J K)
+    (close : ‖u-v‖ ≤ η) : NearOn (U⁻¹*V) 1 (r+r) (3*η) := by
+  obtain ⟨P,w,p⟩ := a
+  obtain ⟨Q,z,f⟩ := b
+  refine ⟨P ⊔ Q,(add_rank_bound _ _).trans (Nat.add_le_add w z),?_⟩
+  intro x h
+  have l := p x (orthogonal_le (show P ≤ P ⊔ Q from le_sup_left) h)
+  have g := f x (orthogonal_le (show Q ≤ P ⊔ Q from le_sup_right) h)
+  have i := ((scaleMatrix J u - scaleMatrix J v).le_opNorm x).trans
+    (mul_le_mul_of_nonneg_right ((scale_difference (scalar_cases s).1 _ _).trans close) (norm_nonneg _))
+  rw [sub_apply] at i
+  change ‖U.symm (V x) - x‖ ≤ _
+  rw [← U.norm_map (_ - _),map_sub,U.apply_symm_apply,norm_sub_rev]
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (scaleMatrix J u x) _).trans ?_
+  have e := norm_sub_le_norm_sub_add_norm_sub (scaleMatrix J u x) (scaleMatrix J v x) (V x)
+  rw [norm_sub_rev (scaleMatrix J v x) (V x)] at e
+  exact (add_le_add l (e.trans (add_le_add i g))).trans_eq (by ring)
 
-theorem Design.pulse_pairs (scale : BlockScale t (finrank ℝ E) e)
-    (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^695650)
-    (u : U ∈ (relatives S R)^orbitLength t q j)
-    (v : V ∈ (relatives S R)^orbitLength t q j)
-    (low : fixedFine t < separation U V) (near : separation U V ≤ 2*fixedR t) :
-    GoodColumns J K Q (offset (U⁻¹*V)) ((tower t 4)⁻¹ * ‖offset (U⁻¹*V)‖) := by
-  let := Ready.nontrivial p
-  have ed : dR E ≤ power t 3000001 := Nat.cast_le.mpr p.dim
-  have rr := fixed_columns big (dR_nonneg E) ed
-  have x : ‖offset (U⁻¹*V)‖ = ‖op U-op V‖ := by rw [relative_norm,norm_sub_rev]
-  have w := (fixed_width big).trans (low.le.trans (separation_le _ _))
-  have g := (op_le_separation U V).trans
-    ((mul_le_mul_of_nonneg_left near (sqrt_nonneg _)).trans rr.1)
-  rw [← x] at w g
-  obtain ⟨sm,fit⟩ := fixed_pairs big g
-  refine (d.pulse_data scale p).control (pulse_cut big (reserveLevel p scale) scale d.rank p.dim) (Ready.has_one p)
-    (relatives_inv S R) (d.pulse_cap scale p step) ?_ ?_ w sm fit
-    (inv_nonneg.mpr (tower_pos _ _).le)
-  · intro z hz
-    have m := orbit_poly big q j 0 (by decide)
-    rw [pow_zero,one_mul] at m
-    exact pow_subset_pow_right (Ready.has_one p) (by omega) (atom_word p d hz)
-  rw [two_mul,pow_add]
-  exact mul_mem_mul (word_inv (relatives_inv _ _) u) v
+end Sketch
+end BGT.Gap.Power.Rotations.Shorter
+end
+
+/-! Use the smaller of the ambient volume estimate and the word count for a window. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Shorter
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+ [FiniteDimensional ℝ E] {U V Y : Rot E} {M A B C J K : E →L[ℝ] E} {x y z : E}
+ {P Q : Submodule ℝ E} {w h r : ℝ}
+
+set_option exponentiation.threshold 90000000
+variable {t e i j q z : ℕ} {big : 6000001 ≤ t} 
+  {I : Type} [Finite I] {S : Finset I} {R : I → Rot E} [DecidableEq (Rot E)]
+variable {D F : Finset (Rot E)}
+
+variable {W X : Rot E} {b c : Finset (Rot E)}
+
+omit [DecidableEq (Rot E)] in
+theorem window_volume (big : 6000001 ≤ t) {k m : ℕ}
+    (size : finrank ℝ E ≤ t^(e+1)) (charge : e+55 ≤ k+m)
+    (h : Apart b (fixedR t)) : b.card ≤ 2^(finrank ℝ E*t^(k-1)*t^m) := by
+  classical
+  have w := unit_family_cost (univ : Finset b) (fun Y => op Y.val)
+    (fun _ _ => norm_op _) (t^39)
+  rw [BGT.Walks.end_dim] at w
+  have a : (univ : Finset b).card ≤ 2^((t^39+3)*(finrank ℝ E)^2) := by
+    refine le_trans (card_le_cost ?_) w
+    intro X _ Y _ ne
+    exact (fixed_floor big (t^32) (by omega)).trans_lt
+      ((h _ X.property _ Y.property (fun z => ne (Subtype.ext z))).trans_le
+        (separation_le _ _))
+  rw [card_univ,Fintype.card_coe] at a
+  refine a.trans (Nat.pow_le_pow_right (by decide) ?_)
+  have tp : 0 < t := by omega
+  have p : t^39+3 ≤ t^40 := by
+    have g := Nat.le_self_pow (by decide : (39:ℕ) ≠ 0) t
+    have j := Nat.mul_le_mul_right (t^39) (show 2 ≤ t by omega)
+    rw [pow_succ' t 39]
+    omega
+  rw [sq,Nat.mul_left_comm, Nat.mul_assoc (finrank ℝ E),← pow_add]
+  apply Nat.mul_le_mul_left
+  refine (Nat.mul_le_mul p size).trans ?_
+  rw [← pow_add]
+  exact Nat.pow_le_pow_right tp (by omega)
+
+omit [DecidableEq (Rot E)] in
+theorem local_window_cap (big : 6000001 ≤ t) {k m v : ℕ}
+    (size : finrank ℝ E ≤ t^(e+1)) (low : t^e ≤ finrank ℝ E)
+    (charge : min (2*e+55) (v+1) ≤ e+k+m)
+    (h : Apart b (fixedR t)) (cap : b.card ≤ 2^(t^v)) :
+    b.card ≤ 2^(finrank ℝ E*t^(k-1)*t^m) := by
+  rw [min_le_iff] at charge
+  rcases charge with a|a
+  · exact window_volume big size (by omega) h
+  refine cap.trans (Nat.pow_le_pow_right (by decide) ?_)
+  refine le_trans ?_ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ low))
+  rw [← pow_add,← pow_add]
+  exact Nat.pow_le_pow_right (by omega) (by omega)
 
 end Sketch
 end BGT.Gap.Power.Rotations.Shorter

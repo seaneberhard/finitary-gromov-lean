@@ -39,15 +39,15 @@ set_option exponentiation.threshold 120000000
 set_option maxHeartbeats 1400000 in
 theorem terminal_bundle [Nontrivial E] [Nontrivial P]
     (one : 1 ∈ T) (sym : T⁻¹ = T) (seed : W ∈ T)
-    (p : TerminalScalar ((T^8)^(lastHorizon u)) J P (termE u 904180) (invPower u 72000000))
-    (invariant : ∀ X ∈ T, commError P.starProjection X ≤ termE u 904180)
-    (z : Shadows P.subtypeₗᵢ W L (4*termE u 904180))
+    (p : TerminalScalar ((T^8)^(lastHorizon u)) J P (termE u 844180) (invPower u 72000000))
+    (invariant : ∀ X ∈ T, commError P.starProjection X ≤ termE u 844180)
+    (z : Shadows P.subtypeₗᵢ W L (4*termE u 844180))
     (f : Spectrum.Selection (angleValues L) (invPower u 6000000) m c)
     (first : TermPayment u w (2*m) c.card)
     (second : TermPayment u w (univ \ c.biUnion id).card 1)
-    (big : 6000001 ≤ t) (lo : t^13900000 ≤ u) (hi : u^2 ≤ 2^t)
+    (big : 6000001 ≤ t) (lo : t^14350000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001) (rich : u*u^3000001 ≤ w)
-    (grow : finrank ℝ E*u^901000 ≤ w) (width : (finrank ℝ Pᗮ)^2 ≤ w)
+    (grow : finrank ℝ E*u^843840 ≤ w) (width : (finrank ℝ Pᗮ)^2 ≤ w)
     (sub : C ⊆ T) (h : Apart C (fixedR u))
     (y : ∀ V ∈ C, separation (turn W U) (turn W V) ≤ fixedS u) :
     C.card ≤ 2^(u^43*w) := by
@@ -83,7 +83,7 @@ theorem terminal_bundle [Nontrivial E] [Nontrivial P]
     (fun x _ => left x) (fun x _ => right x) (fun x _ => corr x) en sep tight
   obtain ⟨B,um,s₀,r₀⟩ := terminal_pass p g outer big lo hi dim r.2.1 j
   have price := (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < u)
-    (by decide : 888501 ≤ 901000))).trans grow
+    (by decide : 843091 ≤ 843840))).trans grow
   have o : 1 ∈ (T^8)^(firstTurn t) := one_mem_pow a
   have k : ((T^8)^(firstTurn t))⁻¹ = (T^8)^(firstTurn t) := by rw [← inv_pow,i]
   have stop := terminal_finish p o k (Finset.Subset.refl _) inner pair r₀

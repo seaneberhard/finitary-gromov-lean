@@ -46,11 +46,11 @@ theorem Parameters.count_on (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J�
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i))
     (sym : A₀⁻¹ = A₀) (u : 1 ∈ A₀^2) (v : (A₀^2)⁻¹ = A₀^2) (f : A₀^2 ⊆ D)
-    (inside : (A₀^2)^(2^(t^911900)) ⊆ D) (h : A₀ ⊆ D) (w : 1 ∈ D) (x : D⁻¹ = D)
+    (inside : (A₀^2)^(2^(t^851900)) ⊆ D) (h : A₀ ⊆ D) (w : 1 ∈ D) (x : D⁻¹ = D)
     (l : ∀ U ∈ D^4, Commute J (op U)) (bad : ¬ HigherStart t (i-3) J (D^4))
-    (p : PlaneBounds J K D (D^4) (D^(2^(t^912280))) P (t^b) (tower t 912270)⁻¹
-      (tower t 912200)⁻¹ (tower t 912240)⁻¹ 1 (tower t 912160)⁻¹
-      (invPower (t^3000001) 5) (wordEps (t^911900)))
+    (p : PlaneBounds J K D (D^4) (D^(2^(t^852280))) P (t^b) (tower t 852270)⁻¹
+      (tower t 852200)⁻¹ (tower t 852240)⁻¹ 1 (tower t 852160)⁻¹
+      (invPower (t^3000001) 5) (wordEps (t^851900)))
     (y : W ∈ A₀) (light : PairAllowance (t^K₁) W p₁)
     (mesh : Mesh J A₀ a₀) (msh : Mesh J (a₀.image (turn W)) b₀) :
     a₀.card ≤ 2^(finrank ℝ E*t^(z₁))*b₀.card := by
@@ -76,10 +76,10 @@ theorem Parameters.count (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ 
     a₀.card ≤ 2^(finrank ℝ E*t^(z₁))*b₀.card := by
   have u : 1 ∈ A₀^2 := one_mem_pow one
   have v := symmetric_powers sym 2
-  have f := inclusion u (show 0 < (2:ℕ)^(t^911900) from Nat.pow_pos (by decide))
+  have f := inclusion u (show 0 < (2:ℕ)^(t^851900) from Nat.pow_pos (by decide))
   have h := (inclusion one (by decide : 0 < 2)).trans f
   exact Exists.elim (s.envelope base u v left sc z) (fun P p =>
-    s.count_on (D := (A₀^2)^(2^(t^911900))) big size fund sym u v f
+    s.count_on (D := (A₀^2)^(2^(t^851900))) big size fund sym u v f
       (Subset.refl _) h (one_mem_pow u) (symmetric_powers v _) (commute_powers left _ 4)
       (no_start s.big span u s.start z) p y light mesh msh)
 

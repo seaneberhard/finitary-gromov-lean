@@ -49,7 +49,7 @@ theorem long_purity (a : Ready big i h l U J K) (ord : s.card ≤ 335)
     (harm : ∀ j y, PairHarmonic J K (reframe (splitAt j D) b v y))
     (c : OrthonormalBasis (Twin s → D) ℝ F) {ε : ℝ} (p : 0 ≤ ε)
     (move : InPlace b c l U (pack c (twinRows b s v)) ε)
-    (cost : (finrank ℝ E:ℝ) * (tower t 5 * ε) ≤ blockTrack t i h*tower t 912960) :
+    (cost : (finrank ℝ E:ℝ) * (tower t 5 * ε) ≤ blockTrack t i h*tower t 852960) :
     (finrank ℝ E:ℝ)^2 * purity (splitSet s D) v ≤
       (30*10^9)*(finrank ℝ E:ℝ) + 1800*(power t (splitSize t (finrank ℝ E)))^2 := by
   let T := pack c (twinRows b s v)
@@ -66,7 +66,7 @@ theorem long_purity (a : Ready big i h l U J K) (ord : s.card ≤ 335)
     apply Real.le_sqrt_of_sq_le
     refine (by norm_num : (6000:ℝ)^2 ≤ 6000001^2).trans ?_
     exact_mod_cast (Nat.pow_le_pow_left big 2).trans
-      ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 2 ≤ 1619996)).trans a.rank)
+      ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 2 ≤ 1577996)).trans a.rank)
   rw [← twin_norm b s v c]
   by_cases small : (finrank ℝ E:ℝ) * ‖T‖ ≤ 1
   · have q := pow_le_pow_left₀ (by positivity) small 2
@@ -77,7 +77,7 @@ theorem long_purity (a : Ready big i h l U J K) (ord : s.card ≤ 335)
     by_contra! q
     exact small ((mul_nonpos_of_nonneg_of_nonpos dp.le q).trans zero_le_one)
   have tp := tower_pos t 5
-  have g : tower t 5 * ε ≤ ‖T‖*(blockTrack t i h*tower t 912960) := by
+  have g : tower t 5 * ε ≤ ‖T‖*(blockTrack t i h*tower t 852960) := by
     apply le_of_mul_le_mul_left _ dp
     rw [← mul_assoc _ ‖T‖]
     exact cost.trans (le_mul_of_one_le_left ((by positivity : 0 ≤ (finrank ℝ E:ℝ) *

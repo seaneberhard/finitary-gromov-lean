@@ -33,7 +33,7 @@ set_option exponentiation.threshold 25000000
 
 theorem PlaneBounds.concentration
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ d τ)
-    (fit : ℓ+8 < 311577) (big : 6000001 ≤ t) (rank : t^1619996 ≤ finrank ℝ E)
+    (fit : ℓ+8 < 311577) (big : 6000001 ≤ t) (rank : t^1577996 ≤ finrank ℝ E)
     (one : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
     (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t ℓ J L)
     (sub : A₀ ⊆ D) (ne : A₀.Nonempty) (hi : invPower t (ℓ+3) ≤ meanScore A₀)

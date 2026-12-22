@@ -21,32 +21,32 @@ set_option exponentiation.threshold 25000000
 variable {t d : ℕ}
 
 def powerLength (t d : ℕ) : ℕ :=
-  2*min 456000 (max 1700 ((Nat.log t d-1617199)/2))
+  2*min 426000 (max 1700 ((Nat.log t d-1575199)/2))
 
 def momentOrder (t d : ℕ) : ℕ := t^(powerLength t d + 20)
 def spreadDegree (t d : ℕ) : ℕ := powerLength t d / 2 + 20
-def listOrder (t d : ℕ) : ℕ := 1619919 - powerLength t d
+def listOrder (t d : ℕ) : ℕ := 1577919 - powerLength t d
 
 theorem powerLength_lo (t d : ℕ) : 2000 ≤ powerLength t d := by
   unfold powerLength
   omega
 
-theorem powerLength_hi (t d : ℕ) : powerLength t d ≤ 912000 := by
+theorem powerLength_hi (t d : ℕ) : powerLength t d ≤ 852000 := by
   unfold powerLength
   omega
 
 theorem upper_band (big : 6000001 ≤ t) {e h : ℕ} (lo : t^e ≤ d) (cut : ¬ t^h ≤ d) : e < h :=
   lt_of_not_ge fun w => cut ((Nat.pow_le_pow_right (by omega) w).trans lo)
 
-theorem projected_band (big : 6000001 ≤ t) {e : ℕ} (top : e < 2529500) (lo : t^e ≤ d) :
-    2*e+2-powerLength t d+1 ≤ e+1617799 := by
+theorem projected_band (big : 6000001 ≤ t) {e : ℕ} (top : e < 2427500) (lo : t^e ≤ d) :
+    2*e+2-powerLength t d+1 ≤ e+1575799 := by
   have := Nat.le_log_of_pow_le (by omega : 1 < t) lo
   unfold powerLength
   omega
 
-theorem projected_level (big : 6000001 ≤ t) {e i : ℕ} (top : e < 2092000) (lo : t^e ≤ d)
-    (_fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2092000)/3)+16)) :
-    2*e+2-powerLength t d+1 ≤ e+(1619299-i) := by
+theorem projected_level (big : 6000001 ≤ t) {e i : ℕ} (top : e < 2150000) (lo : t^e ≤ d)
+    (_fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2150000)/3)+16)) :
+    2*e+2-powerLength t d+1 ≤ e+(1577299-i) := by
   have hi : i ≤ 1010 := by omega
   exact (projected_band big (by omega) lo).trans (Nat.add_le_add_left (by omega) _)
 

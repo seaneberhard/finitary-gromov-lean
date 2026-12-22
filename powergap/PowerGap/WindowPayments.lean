@@ -20,28 +20,28 @@ set_option maxHeartbeats 1500000
 
 variable {t d e i v : ℕ}
 
-theorem window_split (lo : 1619995 ≤ e) :
-    2*Rotations.splitAt e ≤ e + 1617004 := by
+theorem window_split (lo : 1577995 ≤ e) :
+    2*Rotations.splitAt e ≤ e + 1575004 := by
   rw [splitAt_eq]
   omega
 
-theorem window_length {K : ℕ} (hi : e ≤ 3000001) (lo : 2092000 ≤ e)
-    (len : K = 2*min 456000 (max 1700 ((e-1617199)/2))) :
-    e ≤ K+2090001 ∧ K+1617199 ≤ e := by
+theorem window_length {K : ℕ} (hi : e ≤ 3000001) (lo : 2150000 ≤ e)
+    (len : K = 2*min 426000 (max 1700 ((e-1575199)/2))) :
+    e ≤ K+2148101 ∧ K+1575199 ≤ e := by
   omega
 
 theorem early_payment {χ : ℕ} (pilot : NestedScale t) (big : 6000001 ≤ t)
     (scale : BlockScale t d e) (cap : d ≤ t^3000001)
-    (lo : openIndex e+2 ≤ v) (hi : v ≤ 690016) (sharp : 2*v+1619999 ≤ e+34)
-    (floor : openIndex e ≤ χ) (enough : min (v-2) 485000 ≤ χ) (capχ : χ ≤ v) :
-    LocalPayment t (e-(min (2*v) 908300-350)) (min (2*v) 908300-350+4-openIndex e)
-      (e+(1619499+openIndex e+χ-2*v)-openIndex e) ∧
-    Summand.Parameters t e (openIndex e) d (Rotations.splitAt e+25) (min (2*v) 908300)
-      (min (2*v) 908300-350) (1619499+openIndex e+χ-2*v) (t^316) (χ+1619599-2*v) := by
+    (lo : openIndex e+2 ≤ v) (hi : v ≤ 711016) (sharp : 2*v+1577999 ≤ e+34)
+    (floor : openIndex e ≤ χ) (enough : min (v-2) 605000 ≤ χ) (capχ : χ ≤ v) :
+    LocalPayment t (e-(min (2*v) 848300-350)) (min (2*v) 848300-350+4-openIndex e)
+      (e+(1577499+openIndex e+χ-2*v)-openIndex e) ∧
+    Summand.Parameters t e (openIndex e) d (Rotations.splitAt e+25) (min (2*v) 848300)
+      (min (2*v) 848300-350) (1577499+openIndex e+χ-2*v) (t^316) (χ+1577599-2*v) := by
   have top := scale.hi
   have first : 1000 ≤ openIndex e := by unfold openIndex; omega
   have last : openIndex e ≤ 311550 := by unfold openIndex; omega
-  have edge : e ≤ 2092003 + 3*openIndex e ∨ 311500 = openIndex e := by unfold openIndex; omega
+  have edge : e ≤ 2150003 + 3*openIndex e ∨ 311500 = openIndex e := by unfold openIndex; omega
   have up := scale.upto
   constructor
   · apply pilot_payment pilot big <;> omega
@@ -55,20 +55,20 @@ theorem early_payment {χ : ℕ} (pilot : NestedScale t) (big : 6000001 ≤ t)
 
 theorem ordinary_payment (pilot : NestedScale t)
     (big : 6000001 ≤ t) (scale : BlockScale t d e) (cap : d ≤ t^3000001)
-    (high : 2092000 ≤ e) (lo : 20 ≤ i) (last : i ≤ 311557)
-    (edge : 2*i ≤ max 2016 (2*((e-2092000)/3)+30)) :
+    (high : 2150000 ≤ e) (lo : 20 ≤ i) (last : i ≤ 311557)
+    (edge : 2*i ≤ max 2016 (2*((e-2150000)/3)+30)) :
     LocalPayment t (e-(powerLength t d-150)) (powerLength t d-150+4-i)
-      (e+(1619489-2*i)-i) ∧
+      (e+(1577489-2*i)-i) ∧
     Summand.Parameters t e i d (Rotations.splitAt e+25) (powerLength t d)
-      (powerLength t d-150) (1619489-2*i) 1 (gapCharge i) := by
+      (powerLength t d-150) (1577489-2*i) 1 (gapCharge i) := by
   have top := scale.hi
   have up := scale.upto
-  have len : powerLength t d = 2*min 456000 (max 1700 ((e-1617199)/2)) := by
+  have len : powerLength t d = 2*min 426000 (max 1700 ((e-1575199)/2)) := by
     rw [powerLength, scale.log_eq]
   generalize powerLength t d = K at len ⊢
   obtain ⟨kmin,kmax⟩ := window_length top high len
-  have ec : 3*i+2088900 ≤ e := by omega
-  have km : K ≤ 912000 := by omega
+  have ec : 3*i+2146900 ≤ e := by omega
+  have km : K ≤ 852000 := by omega
   have reserve : i+1000 ≤ K := by omega
   clear edge len
   constructor
@@ -82,8 +82,8 @@ theorem ordinary_payment (pilot : NestedScale t)
     exact Nat.pow_lt_pow_right (by omega) (by omega)
   · unfold gapCharge; omega
 
-theorem window_edge (scale : BlockScale t d e) (wide : 1621900 ≤ e)
-    (edge : 2*i ≤ max 2016 (2*((e-2092000)/3)+30)) :
+theorem window_edge (scale : BlockScale t d e) (wide : 1579900 ≤ e)
+    (edge : 2*i ≤ max 2016 (2*((e-2150000)/3)+30)) :
     Rotations.splitAt e + 2*i+220 ≤ e := by
   have top := scale.hi
   have base := scale.lo

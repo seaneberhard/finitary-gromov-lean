@@ -28,7 +28,7 @@ set_option exponentiation.threshold 25000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-def coarseBlock (t q : ℕ) := t^371000*(4*q+1)
+def coarseBlock (t q : ℕ) := t^421000*(4*q+1)
 
 theorem block_short (big : 6000001 ≤ t) (q : ℕ) : 2*q+1 ≤ coarseBlock t q := by
   unfold coarseBlock
@@ -37,15 +37,15 @@ theorem block_short (big : 6000001 ≤ t) (q : ℕ) : 2*q+1 ≤ coarseBlock t q 
 
 theorem block_length (big : 6000001 ≤ t) (q j : ℕ) :
     (coarseBlock t q+coarseBlock t q)*t^742001 ≤ orbitLength t q j := by
-  refine le_trans ?_ (orbit_poly big q j 1113002 (by decide))
-  rw [show 1113002=371000+742001+1 by decide,pow_succ t (371000+742001),pow_add t 371000 742001]
+  refine le_trans ?_ (orbit_poly big q j 1163002 (by decide))
+  rw [show 1163002=421000+742001+1 by decide,pow_succ t (421000+742001),pow_add t 421000 742001]
   have b : (4*q+1)+(4*q+1) ≤ t*(q+1) := by
     have f := Nat.mul_le_mul_right (q+1) (by omega : 8 ≤ t)
     omega
   unfold coarseBlock
   calc
-    _ = (t^371000*t^742001)*((4*q+1)+(4*q+1)) := by ring
-    _ ≤ _ := by rw [mul_assoc (t^371000*t^742001) t]; exact Nat.mul_le_mul_left _ b
+    _ = (t^421000*t^742001)*((4*q+1)+(4*q+1)) := by ring
+    _ ≤ _ := by rw [mul_assoc (t^421000*t^742001) t]; exact Nat.mul_le_mul_left _ b
 
 omit [FiniteDimensional ℝ E] in
 theorem relatives_block {a : Finset (Rot E)} (sym : D⁻¹ = D) (sub : a ⊆ D^m) :

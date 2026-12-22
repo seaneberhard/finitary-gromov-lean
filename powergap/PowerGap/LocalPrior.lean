@@ -19,12 +19,12 @@ namespace Sketch
 set_option exponentiation.threshold 25000000
 variable {Q T u m t : ℕ}
 def PackingRange (Q : ℕ) :=
-  ∀ t ≥ Q, ∀ u ≥ t, CoveredProducts (2^(t^1619998)) (t^3000000) (2^(u^4620000)) (u^4620004)
+  ∀ t ≥ Q, ∀ u ≥ t, CoveredProducts (2^(t^1577998)) (t^3000000) (2^(u^4578000)) (u^4578004)
 
 theorem PackingRange.rotation (step : PackingRange Q) (big : 6000003 ≤ Q)
     (large : Q ≤ t) :
-    RotationPacking (2^(t^1620000)) (t^3000000) (2^(t^4620000)) := by
-  apply fixed_upgrade (r := 2310000) (j := 690001) (l := 929996) (by omega) (by decide)
+    RotationPacking (2^(t^1578000)) (t^3000000) (2^(t^4578000)) := by
+  apply fixed_upgrade (r := 2289000) (j := 711001) (l := 866996) (by omega) (by decide)
     (by omega) (by omega) (by decide) (by decide)
   intro i _ u y F _ _ _ _ W B dim size sep _ cover
   exact step t large u y.lower W B dim size sep cover

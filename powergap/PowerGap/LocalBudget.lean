@@ -32,7 +32,7 @@ variable {f : ℕ → Rot E → Prop} {a₀ : ℕ → ℕ}
 
 variable [Finite I] [Nontrivial E]
 
-theorem local_budget (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^13900000)
+theorem local_budget (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^14350000)
     (dim : finrank ℝ E ≤ n) (sm : η ≤ ((2:ℝ)^(t^8))⁻¹)
     (gap : CentralGap C (2^(t^8)) (invPower n 116) η)
     (sh : OrbitDecay C f (2^(t^7)) (t^2)) (unit : ∀ k ≤ t^2, f k 1)

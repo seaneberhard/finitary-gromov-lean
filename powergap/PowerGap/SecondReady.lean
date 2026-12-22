@@ -36,11 +36,11 @@ theorem ScalarCells.widen {m k : ℕ} {τ ε η : ℝ} (a : ScalarCells u B J K 
 variable {big : 6000001 ≤ t} [DecidableEq (Rot F)]
 
 omit [FiniteDimensional ℝ E] in
-theorem SecondBlock.mass (a : SecondBlock big i r ρ s A) (high : t^1856900 < finrank ℝ F)
+theorem SecondBlock.mass (a : SecondBlock big i r ρ s A) (high : t^1866000 < finrank ℝ F)
     (b : Retained s A (t^(cellIndex t (finrank ℝ F))) ρ (blockStages r big a.dim a.index) h u B L R) :
-    2^(finrank ℝ F*t^1619997) ≤ Rotations.price u B ((weak big).ρ 0) := by
+    2^(finrank ℝ F*t^1577997) ≤ Rotations.price u B ((weak big).ρ 0) := by
   have ne : u.Nonempty := by
-    have e := (by positivity : 0 < (2:ℕ)^(2*(finrank ℝ F*t^1619997))).trans_le
+    have e := (by positivity : 0 < (2:ℕ)^(2*(finrank ℝ F*t^1577997))).trans_le
       (a.bits.trans b.price_ok)
     exact card_pos.mp ((Nat.pos_of_mul_pos_left e).trans_le (cost_le_card _ _ _))
   have dp := (block_δ big i).le.trans (block_base big i h)
@@ -60,7 +60,7 @@ theorem SecondBlock.mass (a : SecondBlock big i r ρ s A) (high : t^1856900 < fi
 omit [Finite I] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem Pressure.adjust [DecidableEq (Rot E)] (cap : Pressure big i s A 4)
     (sub : u ⊆ s) (a : Tracks u A B L R (blockTrack t i h))
-    (q : ℕ) (len : 2*q ≤ 2^(t^1619975)) : Cap u B q (2^(t^4620004)) (adjustedWidth t i h q) := by
+    (q : ℕ) (len : 2*q ≤ 2^(t^1577975)) : Cap u B q (2^(t^4578004)) (adjustedWidth t i h q) := by
   have p := block_δ big i
   have d := block_base big i h
   refine (cap q len).pullback a sub (p.le.trans d) (by positivity) ?_

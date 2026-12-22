@@ -25,12 +25,12 @@ theorem pilot_scale {u : ℕ} (base : divisorBase ≤ u) : NestedScale u := by
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by decide)
-  have start : 2*5313004+1 ≤ Shorter.Sketch.divisorBase ∧ Shorter.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5196004+1 ≤ Shorter.Sketch.divisorBase ∧ Shorter.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Shorter.Sketch.divisorBase_eq,divisorBase_eq]
     exact cutoff_power ha hb
   apply nested_scale start.1 (start.2.trans base)
-  intro v h x hx m pos dim
-  exact Shorter.Sketch.shorter_packing h hx pos dim
+  intro v h x hx E _ _ _ _ W B
+  exact Shorter.Sketch.uniform_packing h hx le_rfl W B
 
 variable {u x y r v : ℕ}
 

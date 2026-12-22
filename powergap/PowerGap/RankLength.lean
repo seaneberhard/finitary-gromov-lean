@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.RankSchedule
 
-/-! Bounding the remaining tolerance cost by the 53995/100000 power of the actual dimension. -/
+/-! Bounding the remaining tolerance cost by the 52595/100000 power of the actual dimension. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -17,26 +17,26 @@ set_option exponentiation.threshold 25000000
 variable {u d e : ℕ}
 
 theorem rank_entry (big : 6000001 ≤ u) (d : ℕ)
-    (limit : u^4620000 ≤ 32*u^3000001*d) : u^1619997 ≤ d := by
+    (limit : u^4578000 ≤ 32*u^3000001*d) : u^1577997 ≤ d := by
   have p : 0 < u := by omega
   apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < 32*u^3000001)
   apply le_trans _ limit
   calc
-    _ ≤ u*u^3000001*u^1619997 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
-    _ = u^(3000001+1+1619997) := by rw [← pow_succ',← pow_add]
-    _ ≤ u^4620000 := Nat.pow_le_pow_right p (by decide)
+    _ ≤ u*u^3000001*u^1577997 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
+    _ = u^(3000001+1+1577997) := by rw [← pow_succ',← pow_add]
+    _ ≤ u^4578000 := Nat.pow_le_pow_right p (by decide)
 
 theorem dense_entry (big : 6000001 ≤ u) (d : ℕ)
-    (limit : u^4690000 ≤ 32*u^3000001*d) : u^1689997 ≤ d := by
+    (limit : u^4688000 ≤ 32*u^3000001*d) : u^1687997 ≤ d := by
   have p : 0 < u := by omega
   apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < 32*u^3000001)
   apply le_trans _ limit
   calc
-    _ ≤ u*u^3000001*u^1689997 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
-    _ = u^(3000001+1+1689997) := by rw [← pow_succ',← pow_add]
-    _ ≤ u^4690000 := Nat.pow_le_pow_right p (by decide)
+    _ ≤ u*u^3000001*u^1687997 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
+    _ = u^(3000001+1+1687997) := by rw [← pow_succ',← pow_add]
+    _ ≤ u^4688000 := Nat.pow_le_pow_right p (by decide)
 
-theorem rank_time (big : 6000001 ≤ u) (lo : 1856900 ≤ e) (hi : e ≤ 3000001)
+theorem rank_time (big : 6000001 ≤ u) (lo : 1866000 ≤ e) (hi : e ≤ 3000001)
     (x : Nat.log u d = e) : blockDepth u blockRank d + 2 ≤ u^(e+2-blockRank e) := by
   have room := blockRank_budget lo hi
   have a := depth_digits (a := blockRank) (by omega) x
@@ -48,49 +48,49 @@ theorem rank_time (big : 6000001 ≤ u) (lo : 1856900 ≤ e) (hi : e ≤ 3000001
   rw [show e+4=e+1+3 by omega,add_mul _ 3]
   omega
 
-private theorem rank_length_depth {e : ℕ} (lo : 2643000 ≤ e) :
-    e+2-blockRank e ≤ max (e+2-2306000) ((e-1619999)/2+1506) := by
-  let z := max (e+2-2306000) ((e-1619999)/2+1506)
+private theorem rank_length_depth {e : ℕ} (lo : 2618000 ≤ e) :
+    e+2-blockRank e ≤ max (e+2-2284000) ((e-1577999)/2+1506) := by
+  let z := max (e+2-2284000) ((e-1577999)/2+1506)
   have h : e+2-z ≤ blockRank e := by
     rw [blockRank_agrees (by omega),splitAt_eq]
     apply le_max_of_le_right
     apply le_min
-    · have a : (e-1619999)/2+1506 ≤ z := le_max_right _ _
+    · have a : (e-1577999)/2+1506 ≤ z := le_max_right _ _
       omega
     apply le_min
-    · have a : (e-1619999)/2+1506 ≤ z := le_max_right _ _
+    · have a : (e-1577999)/2+1506 ≤ z := le_max_right _ _
       omega
-    · have b : e+2-2306000 ≤ z := le_max_left _ _
+    · have b : e+2-2284000 ≤ z := le_max_left _ _
       omega
   change e+2-blockRank e ≤ z
   omega
 
-private theorem rank_length_bound {e z v : ℕ} (choice : v = 471000 ∨ v = 656000 ∧ 2910000 ≤ e) (lo : 2643000 ≤ e) (hi : e ≤ 3000001)
-    (bound : z ≤ max (e+2-2306000) ((e-1619999)/2+1506)) :
-    z ≤ 694009 ∧ (max z v+1+913050)*100000 ≤ e*53995 := by
+private theorem rank_length_bound {e z v : ℕ} (choice : v = 501000 ∨ v = 653000 ∧ 2890000 ≤ e) (lo : 2618000 ≤ e) (hi : e ≤ 3000001)
+    (bound : z ≤ max (e+2-2284000) ((e-1577999)/2+1506)) :
+    z ≤ 716009 ∧ (max z v+1+853050)*100000 ≤ e*52595 := by
   rw [le_max_iff] at bound
   rcases bound with a|b <;> omega
 
 theorem rank_cost {v : ℕ} (big : 6000001 ≤ u) (dim : d ≤ u^3000001)
-    (low : u^2643000 ≤ d) (choice : v = 471000 ∨ v = 656000 ∧ u^2910000 ≤ d) :
+    (low : u^2618000 ≤ d) (choice : v = 501000 ∨ v = 653000 ∧ u^2890000 ≤ d) :
     blockDepth u blockRank d + u^v ≤ stageCount u ∧
-    ((blockDepth u blockRank d + 2 + u^v)*u^913050)^100000 ≤ d^53995 := by
+    ((blockDepth u blockRank d + 2 + u^v)*u^853050)^100000 ≤ d^52595 := by
   let e := Nat.log u d
   have p : 1 < u := by omega
-  have lo : 2643000 ≤ e := Nat.le_log_of_pow_le p low
+  have lo : 2618000 ≤ e := Nat.le_log_of_pow_le p low
   have hi : e ≤ 3000001 := (Nat.log_mono_right dim).trans_eq (Nat.log_pow p 3000001)
-  have h := rank_time big (by omega : 1856900 ≤ e) hi (rfl : Nat.log u d = e)
-  have a : e+2-blockRank e ≤ 694009 ∧ (max (e+2-blockRank e) v+1+913050)*100000 ≤ e*53995 := by
-    have bound : e+2-blockRank e ≤ max (e+2-2306000) ((e-1619999)/2+1506) := by
+  have h := rank_time big (by omega : 1866000 ≤ e) hi (rfl : Nat.log u d = e)
+  have a : e+2-blockRank e ≤ 716009 ∧ (max (e+2-blockRank e) v+1+853050)*100000 ≤ e*52595 := by
+    have bound : e+2-blockRank e ≤ max (e+2-2284000) ((e-1577999)/2+1506) := by
       apply rank_length_depth lo
-    have cv : v = 471000 ∨ v = 656000 ∧ 2910000 ≤ e :=
+    have cv : v = 501000 ∨ v = 653000 ∧ 2890000 ≤ e :=
       choice.imp_right (fun h => ⟨h.1,Nat.le_log_of_pow_le p h.2⟩)
     exact rank_length_bound cv lo hi bound
   constructor
   · have bound := ((Nat.le_add_right _ 2).trans h).trans (Nat.pow_le_pow_right (by omega) a.1)
-    have extra := Nat.pow_le_pow_right p.le (show v ≤ 694009 by omega)
+    have extra := Nat.pow_le_pow_right p.le (show v ≤ 716009 by omega)
     refine le_trans (Nat.add_le_add bound extra) ?_
-    rw [← two_mul,stageCount,pow_succ' u 694009]
+    rw [← two_mul,stageCount,pow_succ' u 716009]
     exact Nat.mul_le_mul_right _ (by omega)
   let M := max (e+2-blockRank e) v
   have h' : blockDepth u blockRank d + 2 + u^v ≤ u^(M+1) := by

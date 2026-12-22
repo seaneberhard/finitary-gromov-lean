@@ -21,27 +21,27 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {ρ : ℝ}
 variable [DecidableEq (Rot F)]
 
-theorem denser_slots (big : 6000001 ≤ v) (lo : v^273017 ≤ d) (hi : d ≤ v^300001) :
+theorem denser_slots (big : 6000001 ≤ v) (lo : v^271367 ≤ d) (hi : d ≤ v^300001) :
     0 + blockDepth v MidLong.blockRank d ≤ MidLong.stageCount v := by
   let e := Nat.log v d
   have p : 1 < v := by omega
-  have l : 273017 ≤ e := Nat.le_log_of_pow_le p lo
+  have l : 271367 ≤ e := Nat.le_log_of_pow_le p lo
   have h : e ≤ 300001 := (Nat.log_mono_right hi).trans_eq (Nat.log_pow p 300001)
-  have z := MidLong.rank_time big (by omega : 273015 ≤ e) h (rfl : Nat.log v d = e)
+  have z := MidLong.rank_time big (by omega : 271365 ≤ e) h (rfl : Nat.log v d = e)
   rw [zero_add]
   refine ((Nat.le_add_right _ 2).trans z).trans (Nat.pow_le_pow_right p.le ?_)
   unfold MidLong.blockRank MidLong.splitAt
   split <;> omega
 
 theorem denser_delta (big : 6000001 ≤ v) (hi : j < MidLong.stageCount v) :
-    2 ≤ (↑(2^(v^223138):ℕ):ℝ)*(MidLong.outer big).δ j := by
+    2 ≤ (↑(2^(v^217138):ℕ):ℝ)*(MidLong.outer big).δ j := by
   apply geometric_floor _ hi.le
   refine (Nat.mul_le_mul_right _ ((Nat.add_le_add_right (Nat.sub_le _ _) 2).trans
     (MidLong.stage_total big))).trans ?_
   rw [← pow_add]
 
 theorem denser_dense (_big : 6000001 ≤ v) (d : ℕ) :
-    d*v^573018 ≤ v^300001*(d*v^273017) := by
+    d*v^571368 ≤ v^300001*(d*v^271367) := by
   rw [mul_left_comm,← pow_add]
 
 end Sketch

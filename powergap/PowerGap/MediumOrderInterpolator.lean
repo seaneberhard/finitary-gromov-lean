@@ -295,7 +295,7 @@ theorem tests_small (s : Finset B) (a : A → Finset B) (pos : 0 < k)
 set_option exponentiation.threshold 1500000
 
 theorem sampling_rate {t n x m : ℕ} (big : 6000001 ≤ t) (large : n ≤ 32*x)
-    (cap : m ≤ t^77262) :
+    (cap : m ≤ t^76026) :
     16*m*(n-x)^(32*t^4) ≤ n^(32*t^4) := by
   have tp : 0 < t := by omega
   have a : 32*(n-x) ≤ 31*n := by omega
@@ -312,7 +312,7 @@ theorem sampling_rate {t n x m : ℕ} (big : 6000001 ≤ t) (large : n ≤ 32*x)
     rw [← pow_mul]
     apply Nat.pow_le_pow_right (by decide)
     rw [pow_succ' t 3]
-    exact Nat.mul_le_mul_left _ ((by omega : 77262+1 ≤ t).trans (Nat.le_self_pow (by decide) t))
+    exact Nat.mul_le_mul_left _ ((by omega : 76026+1 ≤ t).trans (Nat.le_self_pow (by decide) t))
   refine (Nat.mul_le_mul_right _ c).trans ?_
   rw [pow_mul,pow_mul,← mul_pow]
   exact Nat.pow_le_pow_left b _
@@ -352,7 +352,7 @@ def Adequate (A : Type) [Fintype A] (p : Fin (8*N) → Fin (width t) → B) : Pr
 set_option exponentiation.threshold 1500000
 
 theorem universal [Nonempty B] (big : 6000001 ≤ t)
-    (cap : Fintype.card A ≤ t^77262)
+    (cap : Fintype.card A ≤ t^76026)
     (size : Fintype.card B * (1+Fintype.card A) ≤ N) :
     ∃ p : Fin (8*N) → Fin (width t) → B, Adequate A p := by
   let C := Finset B × (A → Finset B)

@@ -35,7 +35,7 @@ variable {m k L : ℕ} {T : (I → D) → ℝ}
 
 omit [DecidableEq (Rot E)] in
 theorem discard_rank (big : 6000001 ≤ t) {d p w : ℕ}
-    (rank : t^1619996 ≤ d) (cost : p*t^511 ≤ d) (r : w ≤ 4*t^(splitSize t d)) :
+    (rank : t^1577996 ≤ d) (cost : p*t^511 ≤ d) (r : w ≤ 4*t^(splitSize t d)) :
     (p+2*w)*t^508 ≤ d := by
   have a : p*t^509 ≤ d :=
     (Nat.mul_le_mul_left p (Nat.pow_le_pow_right (by omega : 0 < t)

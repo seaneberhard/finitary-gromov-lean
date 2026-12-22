@@ -30,20 +30,20 @@ theorem mass_lists (a : Ready big i h s U J K) (b : OrthonormalBasis D ℝ E)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
     (fixed : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (blockTrack t i h*tower t 912960))
+        (blockTrack t i h*tower t 852960))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
-    ∃ u : I → Table (Fin (t^1619864)) D,
+    ∃ u : I → Table (Fin (t^1577864)) D,
       ‖sampled u v - raw v‖^2 ≤
         (power t 3000518)⁻¹ * samplingScale (power t 3000001) (finrank ℝ E) ∧
-      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^1619864)) := by
+      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^1577864)) := by
   have tp : 0 < t := by omega
-  have : NeZero (t^1619864) := ⟨by positivity⟩
-  have fit : (Fintype.card I:ℝ)*(2/(Fintype.card (Fin (t^1619864)):ℝ)) ≤ 1/2 := by
+  have : NeZero (t^1577864) := ⟨by positivity⟩
+  have fit : (Fintype.card I:ℝ)*(2/(Fintype.card (Fin (t^1577864)):ℝ)) ≤ 1/2 := by
     rw [Fintype.card_fin]
     refine (sample_fit big ord).trans ?_
     rw [div_le_div_iff₀ (power_pos big _) (by norm_num)]
-    linarith only [power_big big 1619799 (by decide)]
-  have sz : t^((splitSize t (finrank ℝ E))+(splitSize t (finrank ℝ E))+520) ≤ t^1619799*finrank ℝ E := by
+    linarith only [power_big big 1577799 (by decide)]
+  have sz : t^((splitSize t (finrank ℝ E))+(splitSize t (finrank ℝ E))+520) ≤ t^1577799*finrank ℝ E := by
     have h := Nat.le_log_of_pow_le (by omega : 1 < t) a.rank
     have pos := (pow_pos tp _).trans_le a.rank
     refine le_trans ?_ (Nat.mul_le_mul_left _ (Nat.pow_log_le_self t pos.ne'))

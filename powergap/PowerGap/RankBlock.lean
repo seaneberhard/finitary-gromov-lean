@@ -22,7 +22,7 @@ theorem width_quarter {n r : ℕ} (np : 0 < n) (rp : 4 ≤ r) (space : i*r < n) 
   rw [div_le_div_iff₀ (by positivity) (by norm_num),one_mul]
   exact_mod_cast (Nat.mul_le_mul_left _ rp).trans space.le
 
-theorem outer_width (big : 6000001 ≤ t) (space : i*t^2305991 < t^3000001) :
+theorem outer_width (big : 6000001 ≤ t) (space : i*t^2283991 < t^3000001) :
     17/40000 ≤ (outer big).ρ i := by
   have p : 1 ≤ t := by omega
   have z := width_quarter (pow_pos p _) ((by omega : 4 ≤ t).trans
@@ -38,28 +38,28 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
 variable [DecidableEq (Rot F)]
 
 def Pressure (big : 6000001 ≤ t) (i : ℕ) (s : Finset I) (A : I → Rot F) (c : ℝ) :=
-  ∀ q : ℕ, 2*q ≤ 2^(t^1619975) →
-    Cap s A q (2^(t^4620004))
-      (2*(c*(q:ℝ)*(outer big).δ i+(((2^(t^1619975):ℕ):ℝ)^100)⁻¹))
+  ∀ q : ℕ, 2*q ≤ 2^(t^1577975) →
+    Cap s A q (2^(t^4578004))
+      (2*(c*(q:ℝ)*(outer big).δ i+(((2^(t^1577975):ℕ):ℝ)^100)⁻¹))
 
 structure SecondBlock (big : 6000001 ≤ t) (i r : ℕ) (ρ : ℝ) (s : Finset I)
     (A : I → Rot F) : Prop where
   dim : finrank ℝ F ≤ t^3000001
   index : i < stageCount t
-  reserve : i+t^656000 < stageCount t ∨
-    i+t^471000 < stageCount t ∧ t^1689997 ≤ finrank ℝ F ∧
-    2^(2*(finrank ℝ F*t^1689997)) ≤ price s A ρ
-  rank : t^1619997 ≤ finrank ℝ F
+  reserve : i+t^653000 < stageCount t ∨
+    i+t^501000 < stageCount t ∧ t^1687997 ≤ finrank ℝ F ∧
+    2^(2*(finrank ℝ F*t^1687997)) ≤ price s A ρ
+  rank : t^1577997 ≤ finrank ℝ F
   range : r = blockRank (Nat.log t (finrank ℝ F))
   width : 7/20000 ≤ ρ
   wide : 4/10000 ≤ ρ
-  bits : 2^(2*(finrank ℝ F*t^1619997)) ≤ price s A ρ
+  bits : 2^(2*(finrank ℝ F*t^1577997)) ≤ price s A ρ
   stable : NoSplitAfter s A (t^r) (3*t^(cellIndex t (finrank ℝ F))) ρ ((outer big).τ i)
   control : Pressure big i s A 4
 
 omit [DecidableEq (Rot F)] in
-theorem second_stable {p k : ℕ} {plan : Schedule (t^3000001) (t^4620000) p (t^3237030)}
-    (big : 6000001 ≤ t) (stop : ¬ ConvexSplit plan (t^1617949) t blockRank k s A) :
+theorem second_stable {p k : ℕ} {plan : Schedule (t^3000001) (t^4578000) p (t^3153030)}
+    (big : 6000001 ≤ t) (stop : ¬ ConvexSplit plan (t^1575949) t blockRank k s A) :
     NoSplitAfter s A (t^blockRank (Nat.log t (finrank ℝ F))) (3*t^(cellIndex t (finrank ℝ F))) (plan.ρ k) (plan.τ k) := by
   have price := cell_price (d := finrank ℝ F) (g := blockRank (Nat.log t (finrank ℝ F))) big (by
     unfold blockRank
@@ -71,7 +71,7 @@ theorem second_stable {p k : ℕ} {plan : Schedule (t^3000001) (t^4620000) p (t^
 omit [Finite I] [FiniteDimensional ℝ F] in
 theorem Pressure.weaken (ctrl : Pressure big i s A 2) : Pressure big i s A 4 := by
   have p : 0 ≤ (outer big).δ i := by
-    change 0 ≤ gap (reservedStages t) (2^(t^913050)) _
+    change 0 ≤ gap (reservedStages t) (2^(t^853050)) _
     unfold gap
     positivity
   intro q hq v sub sep

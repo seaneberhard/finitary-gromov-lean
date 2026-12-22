@@ -48,9 +48,9 @@ theorem slice_dimension (big : 6000001 ≤ t) {d : ℕ} (dim : d ≤ t^3000001) 
 
 theorem slice_uncertainty (big : 6000001 ≤ t) {x : ℝ} (p : 0 ≤ x)
     (dim : x ≤ tower t 6) :
-    8*x^6*(tower t 912810)⁻¹*(power t 18000000)^2 ≤ ((tower t 912710)⁻¹)^4 ∧
-    x^8*(tower t 912810)⁻¹*(power t 18000000)^4 ≤ ((tower t 912710)⁻¹)^4 ∧
-    2*(tower t 912910)⁻¹*(power t 18000000)^2 ≤ ((tower t 912710)⁻¹)^2 := by
+    8*x^6*(tower t 852810)⁻¹*(power t 18000000)^2 ≤ ((tower t 852710)⁻¹)^4 ∧
+    x^8*(tower t 852810)⁻¹*(power t 18000000)^4 ≤ ((tower t 852710)⁻¹)^4 ∧
+    2*(tower t 852910)⁻¹*(power t 18000000)^2 ≤ ((tower t 852710)⁻¹)^2 := by
   have a : 8*x^6 ≤ tower t 12 := tower_times big (tower_up big 6 (by decide) (by norm_num))
     (tower_steps big dim (by decide : 6 < 8) (by omega) p) (by decide) (by decide)
     (pow_nonneg p _)

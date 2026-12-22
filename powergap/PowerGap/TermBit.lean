@@ -50,11 +50,11 @@ theorem terminal_metric (u k : ℕ) : invPower (u^k) 5 = invPower u (k*5) := by
   rw [invPower,invPower,power,power,pow_mul]
 
 theorem terminal_count (big : 6000001 ≤ u) (h : d ≤ u^3000001) :
-    2*(d:ℝ)*wordEps (u^887700) ≤ invPower (u^18000000) 5 := by
+    2*(d:ℝ)*wordEps (u^843042) ≤ invPower (u^18000000) 5 := by
   rw [terminal_metric]
-  change 2*(d:ℝ)*termE u 887700 ≤ invPower u 90000000
+  change 2*(d:ℝ)*termE u 843042 ≤ invPower u 90000000
   have w : (d:ℝ) ≤ power u 3000001 := Nat.cast_le.mpr h
-  have v := terminal_inter big (by decide : 4 ≤ 10) (by decide : 10 < 887700)
+  have v := terminal_inter big (by decide : 4 ≤ 10) (by decide : 10 < 843042)
     3000001 (by decide)
   have z := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 10)
   refine le_trans (mul_le_mul_of_nonneg_right

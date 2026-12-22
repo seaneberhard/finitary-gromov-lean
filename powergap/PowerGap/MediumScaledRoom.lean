@@ -30,7 +30,7 @@ variable {L : Type} [Finite L] [DecidableEq (Rot E)] {t i h q : ℕ} {big : 6000
   {s r : Finset L} {U : L → Rot E} {J K D : E →L[ℝ] E}
 theorem coarse_scalar_cut (a : Ready big i h s U J K)
     (symm : D.toLinearMap.IsSymmetric)
-    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 104635)) :
+    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 102987)) :
     ∃ (θ : ℝ) (P : Submodule ℝ E), |θ| ≤ ‖D‖ ∧ finrank ℝ P < 2*t^(splitSize t (finrank ℝ E)) ∧
       ‖Pᗮ.starProjection * (D-θ • 1)‖ ≤ (tower t 4)⁻¹ := by
   let p := blockStages (splitSize t (finrank ℝ E)) big a.dim a.index
@@ -39,8 +39,8 @@ theorem coarse_scalar_cut (a : Ready big i h s U J K)
   have f : (finrank ℝ E : ℝ)^2*(p.g⁻¹*(2*p.test h)) ≤
       (outer big).τ i-4*blockTrack t i h :=
     le_sub_iff_add_le.mpr (p.fit h a.stage _ le_rfl)
-  have tiny : blockTrack t i h * tower t 104635 ≤ 2*p.test h := by
-    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 104635 ≤ 104635))
+  have tiny : blockTrack t i h * tower t 102987 ≤ 2*p.test h := by
+    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 102987 ≤ 102987))
       ((block_δ big i).le.trans (block_base big i h))).trans ?_
     exact le_mul_of_one_le_left (p.ep _ a.stage) (by norm_num)
   have g (y) (hy : y ∈ s) : ‖D*op ((U x)⁻¹*U y)-op ((U x)⁻¹*U y)*D‖ ≤ 2*p.test h :=
@@ -50,26 +50,26 @@ theorem coarse_scalar_cut (a : Ready big i h s U J K)
 
 theorem turn_law (a : Ready big i h s U J K) :
     ∃ (law : Law E) (q : ℕ), law.Short (relatives s U) q ∧
-      (2*(q:ℝ)+1)*(blockTrack t i h*tower t 104575) ≤ (tower t 104350)⁻¹ ∧
+      (2*(q:ℝ)+1)*(blockTrack t i h*tower t 102927) ≤ (tower t 102702)⁻¹ ∧
       ∀ P : Submodule ℝ E, Fixed (relatives s U) id (law.mean (tilted P))
-        (blockTrack t i h*tower t 104635) := by
+        (blockTrack t i h*tower t 102987) := by
   have p := turn_positive big i h
-  let e := blockTrack t i h*tower t 104610
+  let e := blockTrack t i h*tower t 102962
   have ep : 0 < e := mul_pos p (tower_pos _ _)
   have sm : e ≤ 1 := (turn_tiny big a.index a.stage).trans (inv_le_one_of_one_le₀ (tower_one _ _))
   obtain ⟨j,lo,hi⟩ := turn_integer ep sm
-  obtain ⟨law,short,test⟩ := short_law (a := 0) (l := t^223163)
+  obtain ⟨law,short,test⟩ := short_law (a := 0) (l := t^224399)
     (relatives s U) ep p (turn_box big i h) lo le_rfl
   rw [pow_zero,inv_one,mul_one] at test
   refine ⟨law,_,short,turn_short_move big a.index a.stage (turn_length big a.dim i h hi).1,?_⟩
   intro P V hv
   refine (tilted_fix P test p.le ep.le V hv).trans ?_
   have z : blockTrack t i h ≤ e := le_mul_of_one_le_right p.le (tower_one _ _)
-  have u : 8*e ≤ blockTrack t i h*tower t 104635 := by
+  have u : 8*e ≤ blockTrack t i h*tower t 102987 := by
     unfold e
     rw [mul_left_comm]
     apply mul_le_mul_of_nonneg_left _ p.le
-    have r := (by norm_num : (8:ℝ) ≤ 80000).trans (tower_big big 104610 (by decide))
+    have r := (by norm_num : (8:ℝ) ≤ 80000).trans (tower_big big 102962 (by decide))
     exact (mul_le_mul_of_nonneg_right r (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
   linarith only [z,u,mul_le_of_le_one_right p.le sm]
@@ -123,11 +123,11 @@ theorem tilt_price (a : Ready big i h s U J K) (rank : finrank ℝ Q < 2*t^(spli
 
 theorem auxiliary_drops (a : Ready big i h s U J K) (one : 1 ∈ relatives s U)
     (rk : finrank ℝ P * t^508 ≤ finrank ℝ E) :
-    ∃ q : ℕ, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 104575) ≤ (tower t 104350)⁻¹ ∧
+    ∃ q : ℕ, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 102927) ≤ (tower t 102702)⁻¹ ∧
       Drops P ((relatives s U)^q) (power t 507) (turns t (finrank ℝ E)) := by
   obtain ⟨law,q,short,len,fix⟩ := turn_law a
   obtain ⟨θ,Q,p,r,c⟩ := coarse_scalar_cut a (tilted_symmetric law P) (fix P)
-  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 223196 ≤ (finrank ℝ E:ℝ))
+  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 224432 ≤ (finrank ℝ E:ℝ))
   refine ⟨q,len,drop_projection d (power_one big _) one short p c ?_ ?_ (tilt_price a r)⟩
   · rw [mul_comm 4,mul_assoc]
     have k : (finrank ℝ P:ℝ)*power t 508 ≤ finrank ℝ E := by unfold power; exact_mod_cast rk
@@ -206,16 +206,16 @@ variable {I L E D M : Type} [Fintype I] [DecidableEq I] [Fintype M] [Fintype D]
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem rotated_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^104330)
-    {samples : ℕ} (ys : samples ≤ 300001) (fee : Fintype.card I*t^samples ≤ t^223139)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^102682)
+    {samples : ℕ} (ys : samples ≤ 300001) (fee : Fintype.card I*t^samples ≤ t^224375)
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 104560))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 102912))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^samples))) :
-    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 104560) ≤ (tower t 104350)⁻¹ →
+    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 102912) ≤ (tower t 102702)⁻¹ →
     ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
     ∃ z ⊆ r, z.Nonempty ∧
-      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^223168)*price z U ((weak big).ρ 0) ∧
+      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^224404)*price z U ((weak big).ρ 0) ∧
       ∀ x ∈ z, ∀ y ∈ z,
         ‖(op (U x*W) - op (U y*W))*mat (sampled u v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
@@ -238,10 +238,10 @@ theorem rotated_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
   have act := test_shift test m hw
   rw [show W⁻¹*((U y)⁻¹*U x)*W = (U y*W)⁻¹*(U x*W) by
     rw [mul_inv_rev]; simp only [mul_assoc]] at act
-  have ep := mul_pos (turn_positive big i h) (tower_pos t 104560)
+  have ep := mul_pos (turn_positive big i h) (tower_pos t 102912)
   have p := padded_motion b (by positivity) act (fix y hy x hx) (pad_cost big d d) (pad_cost big sz d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 104340) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 102692) (by decide)
     bound (by positivity) (array_size big d ord)))
 
 end Sketch
@@ -738,17 +738,17 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
 
 theorem turned_price [Nonempty D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^104330)
-    {samples : ℕ} (ys : samples ≤ 300001) (fee : Fintype.card I*t^samples ≤ t^223139)
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 104560))
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^102682)
+    {samples : ℕ} (ys : samples ≤ 300001) (fee : Fintype.card I*t^samples ≤ t^224375)
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 102912))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^samples)))
     (small : ∃ W : Submodule ℝ E, finrank ℝ W * t^508 ≤ finrank ℝ E ∧
       ‖defect (sampled u v) * Wᗮ.starProjection‖ ≤ (power t 4)⁻¹) :
     ∃ k : ℕ, k*t^(turnRank t (finrank ℝ E)) ≤ finrank ℝ E ∧
-      price s U ((weak big).ρ 0) ≤ 2^((turns t (finrank ℝ E))*(finrank ℝ E*t^223168)+(18+3)*(k*k)) := by
+      price s U ((weak big).ρ 0) ≤ 2^((turns t (finrank ℝ E))*(finrank ℝ E*t^224404)+(18+3)*(k*k)) := by
   have tp : 0 < t := by omega
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^446394)).trans_le
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^448866)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨P,rank,cut⟩ := small
   have one : 1 ∈ relatives s U := by
@@ -756,11 +756,11 @@ theorem turned_price [Nonempty D] (a : Ready big i h s U J K)
     exact mem_image.mpr ⟨(x,x),mem_product.mpr ⟨hx,hx⟩,inv_mul_cancel (U x)⟩
   obtain ⟨q,bd,drop⟩ := auxiliary_drops a one rank
   have bd' := (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-    (tower_mono big (by decide : 104560 ≤ 104575)) (turn_positive big i h).le)
+    (tower_mono big (by decide : 102912 ≤ 102927)) (turn_positive big i h).le)
     (by positivity : (0:ℝ) ≤ 2*(q:ℝ)+1)).trans bd
   have record : ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
       ∃ z ⊆ r, z.Nonempty ∧
-        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^223168)*price z U ((weak big).ρ 0) ∧
+        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^224404)*price z U ((weak big).ρ 0) ∧
           ∀ x ∈ z, ∀ y ∈ z, ‖(op (U x)-op (U y))-(op (U x)-op (U y))*tilted P W‖ ≤
             3/100000000 := by
     intro W hw r inc n

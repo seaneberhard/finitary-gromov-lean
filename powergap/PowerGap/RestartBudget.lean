@@ -49,14 +49,14 @@ theorem charge_budget (big : 6000001 ≤ t) {d w i z u : ℕ} (dp : 0 < d)
   exact (Nat.add_le_add c e).trans ((Nat.left_distrib d _ _).symm.le.trans
     (Nat.mul_le_mul_left _ (power_add (by omega) slack (by omega))))
 
-theorem orbit_budget (big : 6000001 ≤ t) {d w : ℕ} (base : t^1619996 ≤ d)
+theorem orbit_budget (big : 6000001 ≤ t) {d w : ℕ} (base : t^1577996 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*8000 ≤ 1200*7999) :
-    charges t (2*(d*t^1617999)) n+20*d ≤ d*t^1619809 :=
+    charges t (2*(d*t^1575999)) n+20*d ≤ d*t^1577809 :=
   charge_budget big ((pow_pos (by omega : 0 < t) _).trans_le base) (by decide) (by decide) small fit
 
-theorem restart_cost (big : 6000001 ≤ t) {d w : ℕ} (base : t^1619996 ≤ d)
+theorem restart_cost (big : 6000001 ≤ t) {d w : ℕ} (base : t^1577996 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*8000 ≤ 1200*7999) :
-    charges t (2*(d*t^1617999)) n+1 ≤ d*t^1619809 := by
+    charges t (2*(d*t^1575999)) n+1 ≤ d*t^1577809 := by
   have p : 0 < d := (pow_pos (by omega : 0 < t) _).trans_le base
   exact (Nat.add_le_add_left (by omega : 1 ≤ 20*d) _).trans (orbit_budget big base small fit)
 

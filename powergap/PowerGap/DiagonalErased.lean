@@ -33,14 +33,14 @@ theorem tier_diagonal [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J
     (tier : Tier b a u ε) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 912960) (tower t 912840)⁻¹ Q)
+      (blockTrack t n h*tower t 852960) (tower t 852840)⁻¹ Q)
     {T : (I → D) → ℝ} (norm : energy T ≤ 1)
     (fix : ∀ V ∈ relatives l U,
       4*energy (fun x => T x - turn b V T x) ≤ (ε)^2)
     (S : Finset I) (hi : i ∈ S) (g : S.card ≤ t^u+1) (j : ↥(S.erase i)) :
     pureCut q (S.erase i) (slotGate qᶜ i T) ≤
       8*links b J K (.inl j) (doubled q (S.erase i) (slotGate qᶜ i T)) +
-      (Fintype.card D:ℝ)^2*(tower t 456100)⁻¹ := by
+      (Fintype.card D:ℝ)^2*(tower t 426100)⁻¹ := by
   let c := EuclideanSpace.basisFun (S ⊕ S → D) ℝ
   have size : Fintype.card (S ⊕ S) ≤ t^(u+1) := by
     have p : 1 ≤ t^u := one_le_pow₀ (by omega)

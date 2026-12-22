@@ -62,7 +62,7 @@ theorem arc_path (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (eq : P = forbidden J K Q) (o : ArcOrbit (relatives S R) t q j P b c)
     (price : c.card ≤ 2^k*b.card) (lo : 3 ≤ ℓ)
     (small : exceptionalRatio P ≤ invPower t (b₀+4))
-    (fit : b₀+b₀+3 ≤ 1618799) (seed : invPower t (b₀+b₀+1) ≤ rayScore P b) :
+    (fit : b₀+b₀+3 ≤ 1576799) (seed : invPower t (b₀+b₀+1) ≤ rayScore P b) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k n*f.card ∧
       (invPower t ℓ ≤ rayScore P f ∨
        (15999/8000)^n*invPower t (b₀+b₀+1) ≤ rayScore P f) := by
@@ -89,7 +89,7 @@ theorem arc_finish (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
     (eq : P = forbidden J K Q) (o : ArcOrbit (relatives S R) t q j P b c)
     (price : c.card ≤ 2^k*b.card) (lo : 3 ≤ ℓ)
     (small : exceptionalRatio P ≤ invPower t (b₀+4))
-    (fit : b₀+b₀+3 ≤ 1618799) (hi : invPower t b₀ ≤ |tau (rotMean b)|)
+    (fit : b₀+b₀+3 ≤ 1576799) (hi : invPower t b₀ ≤ |tau (rotMean b)|)
     (len : b₀+b₀+1 ≤ r+ℓ) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k (rounds t r)*f.card ∧
       invPower t ℓ ≤ meanScore f := by

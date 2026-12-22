@@ -479,7 +479,7 @@ theorem shielded_rule (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     ∃ g : Rot E → ℝ, (∀ U, |g U| ≤ (k+1:ℝ)*(k+2)*16*(dR E)⁻¹ *
         |tau (B*crossGen (b i) (b j)*altWord X (spun Z U) k)|) ∧
       |law.mean (fun U => g U + loopSum (screen P (units4 J K)) B X (spun Z U) k *
-        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 225979)⁻¹ := by
+        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 208507)⁻¹ := by
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)
   have r := cross_thin (b.orthonormal.1 i) (b.orthonormal.1 j)
   have h := p.tangent s (cross_skew _ _) c
@@ -498,7 +498,7 @@ theorem shielded_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000
     (cp : 0 < c) (fit : c^2 ≤ dR E) :
     |law.mean (fun U => loopSum (screen P (units4 J K)) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 225979)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 208507)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   choose g h e using shielded_rule b big dim a s p x z y small
   refine collect_double b law _ g e ?_
   intro U

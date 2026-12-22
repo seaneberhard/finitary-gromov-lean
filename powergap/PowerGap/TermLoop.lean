@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.LocalRates
+public import PowerGap.FineShadow
 public import PowerGap.LocalChunkVolume
 
 /-! Across all bit scales the alphabet loses one logarithmic factor per step. The same global product count pays at each step. -/
@@ -35,7 +36,7 @@ variable [∀ i, FiniteDimensional ℝ (F' i)] [DecidableEq J]
 
 theorem chunk_loop_actual (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^4 ≤ n)
-    (hi : n ≤ (2^t)^13900000) (dim : finrank ℝ E ≤ n)
+    (hi : n ≤ (2^t)^14350000) (dim : finrank ℝ E ≤ n)
     (sm : η ≤ ((2:ℝ)^(t^8))⁻¹) (fine : k+t^7 ≤ 2^(t^2))
     (gap : CentralGap C l (invPower n 5) η)
     (time : 2*(m*wordRate t^z) ≤ l)
@@ -47,7 +48,7 @@ theorem chunk_loop_actual (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (len : m*wordRate t^z*p ≤ q) (slack : (p:ℝ)*((2:ℝ)^k)⁻¹ ≤ ρ)
     (small : ((2:ℝ)^k)⁻¹ ≤ 1/2000)
     {boundDim : ℕ} (allow : boundDim ≤ v^D)
-    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(boundDim*u^R)) (u^(D+R+4)))
+    (ind : ∀ u ≥ v, CoveredProducts p boundDim (2^(boundDim*u^R)) (fineBits boundDim v R u))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (prec : δ ≤ ((p:ℝ)^100)⁻¹)
     (pr : 0 < R) (start : D < R+z) (first : 2*R+1 ≤ v) (vg : 16 ≤ v)
@@ -86,7 +87,7 @@ theorem chunk_loop_actual (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     have wc : 4*cardRate t^a ≤ 4*cardRate t^z :=
       Nat.mul_le_mul_left _ (Nat.pow_le_pow_right cp (by omega))
     refine ⟨T,w,y,fun i h => ?_,next_payment (by omega : 2 ≤ t) g s
-      (mark_charge (by omega) (wc.trans wage) (shadow_margin vg u₀ allow) h)
+      (mark_charge (by omega) (wc.trans wage) (shadow_fine (m:=boundDim) u₀.left) h)
       ((Nat.mul_le_mul_right _ wc).trans rich)⟩
     obtain ⟨V,hv,b⟩ := a₁ i h
     exact ⟨V,hv.trans (Nat.pow_le_pow_right (by decide) (shadow_done boundDim u₀)),b⟩

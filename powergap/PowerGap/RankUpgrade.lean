@@ -26,32 +26,32 @@ private theorem rank_stretch {t a b c x : ℕ} (pos : 0 < t) (h : a*b ≤ c*x) :
   exact Nat.pow_le_pow_right pos h
 
 theorem rank_floor {b v : ℕ} (big : 6000001 ≤ t) (y : t ≤ u) (dim : d ≤ t^3000001)
-    (low : u^2643000 ≤ d) (choice : v = 471000 ∨ v = 656000 ∧ u^2910000 ≤ d)
+    (low : u^2618000 ≤ d) (choice : v = 501000 ∨ v = 653000 ∧ u^2890000 ≤ d)
     (width : b ≤ u^v) :
     ∃ z, z + blockDepth u blockRank d ≤ stageCount u-b ∧ ∀ i, z ≤ i → i < stageCount u-b →
-      2 ≤ (↑(2^(t^1619998):ℕ):ℝ)*(outer (big.trans y)).δ i := by
+      2 ≤ (↑(2^(t^1577998):ℕ):ℝ)*(outer (big.trans y)).δ i := by
   obtain ⟨h,p⟩ := rank_cost (big.trans y) (dim.trans (Nat.pow_le_pow_left y _)) low choice
   refine ⟨stageCount u - b - blockDepth u blockRank d,by omega,?_⟩
   intro i le hi
   apply geometric_floor _ (by unfold reservedStages; omega)
   refine (Nat.mul_le_mul_right _ (show reservedStages u-i+2 ≤ blockDepth u blockRank d+2+u^v by unfold reservedStages; omega)).trans ?_
   apply (Nat.pow_le_pow_iff_left (by decide : 100000 ≠ 0)).mp
-  refine p.trans ((Nat.pow_le_pow_left dim 53995).trans ?_)
+  refine p.trans ((Nat.pow_le_pow_left dim 52595).trans ?_)
   exact rank_stretch (by omega) (by decide)
 
 theorem rank_scale {m : ℕ} (bound : m ≤ t^3000001) (big : 6000001 ≤ t) (lower : t ≤ u)
-    (small : ∀ d ≤ m, 0 < d → d ≤ u^2643000 →
-      CoveredProducts (2^(t^1619998)) d (2^(u^4620000)) (u^4620004))
-    (test : ReserveExpansion (u^4690000) (u^656000) (u^471000) (outer (big.trans lower)) (u^1617949)
-      u (stageCount u) blockRank (2^(u^1619975)) (u^4620004) m) :
-    CoveredProducts (2^(t^1619998)) m (2^(u^4620000)) (u^4620004) := by
+    (small : ∀ d ≤ m, 0 < d → d ≤ u^2618000 →
+      CoveredProducts (2^(t^1577998)) d (2^(u^4578000)) (u^4578004))
+    (test : ReserveExpansion (u^4688000) (u^653000) (u^501000) (outer (big.trans lower)) (u^1575949)
+      u (stageCount u) blockRank (2^(u^1577975)) (u^4578004) m) :
+    CoveredProducts (2^(t^1577998)) m (2^(u^4578000)) (u^4578004) := by
   intro F _ _ _ _ W B dim
   have p : 0 < t := by omega
   have cap := bound.trans (Nat.pow_le_pow_left lower 3000001)
   have q := big.trans lower
-  have scale := Nat.mul_le_mul_right (u^4620000) cap
+  have scale := Nat.mul_le_mul_right (u^4578000) cap
   have up : 1 < u := by omega
-  have stages : stageCount u * u^2305991 ≤ u^3000001 := by
+  have stages : stageCount u * u^2283991 ≤ u^3000001 := by
     unfold stageCount
     rw [← pow_add]
   have fine : ∀ k, (outer q).ρ k ≤ 1/2000 := by
@@ -63,39 +63,39 @@ theorem rank_scale {m : ℕ} (bound : m ≤ t^3000001) (big : 6000001 ≤ t) (lo
   have room : Roomy (outer q) := by
     unfold outer
     apply roomy_geometric
-  have dense : ∀ f ≤ m, f ≤ u^2910000 →
-      CoveredProducts (2^(t^1619998)) f (2^(u^4620000)) (u^4620004) := by
+  have dense : ∀ f ≤ m, f ≤ u^2890000 →
+      CoveredProducts (2^(t^1577998)) f (2^(u^4578000)) (u^4578004) := by
     intro f sm low D _ _ _ _ U V dimV
-    have raised : u^4620000 ≤ u^4690000 := Nat.pow_le_pow_right up.le (by decide)
-    have total : f * u^4690000 ≤ u^3000001 * u^4620000 := by
+    have raised : u^4578000 ≤ u^4688000 := Nat.pow_le_pow_right up.le (by decide)
+    have total : f * u^4688000 ≤ u^3000001 * u^4578000 := by
       refine (Nat.mul_le_mul_right _ low).trans ?_
       rw [← pow_add,← pow_add]
       exact Nat.pow_le_pow_right up.le (by decide)
-    refine convex_packing (a := enriched (outer q) raised) (p := 2^(t^1619998))
+    refine convex_packing (a := enriched (outer q) raised) (p := 2^(t^1577998))
       (by positivity) total (by positivity) (sm.trans cap) up blockRank_steps
       (fun k => Nat.pow_le_pow_right up.le (blockRank_base k))
       ((main_rank_price q).trans (Nat.mul_le_mul_left _ raised)) ((Nat.mul_le_mul_right _ (Nat.sub_le _ _)).trans stages) fine (fun i hi => room i hi)
       ?_ (test.small raised sm) U V dimV
     intro d hd count
-    rcases le_total d (u^2643000) with x|y
+    rcases le_total d (u^2618000) with x|y
     · have dp : 0 < d := by
         by_contra! n
-        have z : 0 < u^4620000 := by positivity
+        have z : 0 < u^4578000 := by positivity
         rw [show d=0 by omega] at count
         norm_num at count
         omega
       exact Or.inl (small d (hd.trans sm) dp x)
-    exact Or.inr (rank_floor (v := 471000) (b := u^471000) big lower ((hd.trans sm).trans bound) y
+    exact Or.inr (rank_floor (v := 501000) (b := u^501000) big lower ((hd.trans sm).trans bound) y
       (Or.inl rfl) le_rfl)
-  refine convex_packing (a := outer q) (p := 2^(t^1619998)) (by positivity) scale (by positivity)
+  refine convex_packing (a := outer q) (p := 2^(t^1577998)) (by positivity) scale (by positivity)
     cap up blockRank_steps (fun k => Nat.pow_le_pow_right up.le (blockRank_base k))
     (main_rank_price q) ((Nat.mul_le_mul_right _ (Nat.sub_le _ _)).trans stages) fine room
     ?_ test.early W B dim
   intro d hd _
-  rcases le_total d (u^2910000) with low|high
+  rcases le_total d (u^2890000) with low|high
   · exact Or.inl (dense d hd low)
-  exact Or.inr (rank_floor (v := 656000) big lower (hd.trans bound)
-    ((Nat.pow_le_pow_right up.le (by decide : 2643000 ≤ 2910000)).trans high)
+  exact Or.inr (rank_floor (v := 653000) big lower (hd.trans bound)
+    ((Nat.pow_le_pow_right up.le (by decide : 2618000 ≤ 2890000)).trans high)
     (Or.inr ⟨rfl,high⟩) le_rfl)
 
 end Sketch

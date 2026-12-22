@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{23}{27}=2.\overline{851}
+\alpha_{\ast}=2+\frac{237}{263}=2.901140684\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+3000000/1620000>2+113/137$ in
+Lean proves $\alpha_{\ast}=1+3000000/1578000>2+233/267$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The fraction is exact.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
@@ -83,21 +83,28 @@ long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
 The proof uses a second application of the packing argument.
 [ShorterOrbitExclusion](powergap/PowerGap/ShorterOrbitExclusion.lean)
-works over a shorter range of word lengths. [NestedScale](powergap/PowerGap/NestedScale.lean)
-converts its bound to the dimensions needed for conjugacy cells.
+uses shorter words. [FineShadow](powergap/PowerGap/FineShadow.lean)
+keeps that word length fixed as the required precision varies.
+[NestedScale](powergap/PowerGap/NestedScale.lean) converts these
+bounds to the dimensions needed for conjugacy cells.
 [ReserveExpansion](powergap/PowerGap/ReserveExpansion.lean) allows
 more stages for a second selection in large initial dimensions.
 In smaller dimensions the same number of rotations gives a larger
-count per dimension, so fewer stages suffice.
+count per dimension, so fewer stages suffice. On the longer branch,
+[DeepSelect](powergap/PowerGap/DeepSelect.lean) uses the remaining
+precision for a third selection. Its lower bound on the dimension
+pays for the digits in the final packing argument.
 During a split, [ConvexSelection](powergap/PowerGap/ConvexSelection.lean)
 uses the drop in the sum of the squared dimensions to pay for a
 more accurate record. [VariableRecords](powergap/PowerGap/VariableRecords.lean)
 chooses how many columns to record using the current dimension.
 
-At the first trace test, the conjugating rotations are already
-separated. [MeshPacking](powergap/PowerGap/MeshPacking.lean) applies
-a shorter packing theorem to these rotations. This reduces the
-length required by [repeated selection](powergap/PowerGap/BridgeAdvance.lean).
+We now test the final set of conjugating rotations in each preliminary
+interval. If a pair has large trace and avoids resonance,
+[MeshReopen](powergap/PowerGap/MeshReopen.lean) turns it into a better
+starting word. Otherwise [TraceBudget](powergap/PowerGap/TraceBudget.lean)
+bounds the number of rotations directly. Either outcome suffices
+for [repeated selection](powergap/PowerGap/BridgeAdvance.lean).
 At the last interval [TermFees](powergap/PowerGap/TermFees.lean)
 checks a separate length and counting estimate for each of two
 families of subspaces.

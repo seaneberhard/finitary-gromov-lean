@@ -42,18 +42,18 @@ structure SummandBudget (t e i K₁ h₁ J₁ p₁ d r l q : ℕ) (ε σ ω ξ �
   price : 2*ε+4*q*ξ ≤ ω
   nn : 0 ≤ ω
   single : ω ≤ σ
-  length : ((2^(t^911900):ℕ):ℝ)*ω ≤ σ
-  precision : wordEps (t^911900) ≤ wordEps (101*t^911700)
+  length : ((2^(t^851900):ℕ):ℝ)*ω ≤ σ
+  precision : wordEps (t^851900) ≤ wordEps (101*t^851700)
   labels : (l+3)*2 ≤ t^(e+J₁-i)
   blocks : q ≤ t^(h₁+4-i)
   codim : 1000000*r ≤ d
   tiny : σ ≤ 1/1000
   relax : 2*σ+1/1000 ≤ 1/2
-  slack : wordEps (t^911900) ≤ invPower (t^3000001) 5
+  slack : wordEps (t^851900) ≤ invPower (t^3000001) 5
   test : 4*((d:ℝ)*invPower t (i-3+3)) ≤ (q:ℝ)*(t^(e-h₁):ℕ)
   cheap : 20*d+(l+3)*2 ≤ t^3000004
   room : (i-3)+8 < 311577
-  rank : t^1619996 ≤ d
+  rank : t^1577996 ≤ d
   hi : d ≤ t^3000001
 
 end Sketch

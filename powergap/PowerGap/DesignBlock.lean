@@ -40,7 +40,7 @@ variable [FiniteDimensional ℝ E] [Finite A]
 theorem atom_word (a : Ready big i h s U J K) (d : Design law Q q t i h s U J K)
     {x : Mark E} (m : x ∈ law.atoms) :
     x.2 ∈ (relatives s U)^(2*q) := by
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3239994)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3155994)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨y,hy⟩ := ne
   have one : 1 ∈ relatives s U :=

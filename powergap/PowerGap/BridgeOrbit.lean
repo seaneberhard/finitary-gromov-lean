@@ -2,7 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.OpeningOrbit
-public import PowerGap.BridgeLength
+public import PowerGap.MeshReopen
 
 /-! Run one preliminary interval with a chosen mean exponent and length offset. -/
 
@@ -24,17 +24,18 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {i h q j k n e v z : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {I : Type} [Finite I] {S : Finset I} {R : I → Rot E}
 
-def windowPrice (χ v : ℕ) := χ+1619599-2*v
+def windowPrice (χ v : ℕ) := χ+1577599-2*v
 
 theorem Design.preliminary {χ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (none : NoStart t e ((relatives S R)^openingSpan t q) J)
     (w : W ∈ (relatives S R)^orbitLength t q n)
-    (lo : openIndex e+2 ≤ v) (sharp : 2*v+1619999 ≤ e+34) (start : OpeningWord t v J W)
-    (fit : n+t^909501 ≤ t^909502)
-    (floor : openIndex e ≤ χ) (enough : min (v-2) 485000 ≤ χ) (capχ : χ ≤ v)
-    (fee : min (e+2013002) 4620005 ≤ e+windowPrice χ v+909501) :
-    ∃ j < n+t^909501, ∃ b c : Finset (Rot E),
+    (lo : openIndex e+2 ≤ v) (sharp : 2*v+1577999 ≤ e+34) (start : OpeningWord t v J W)
+    (fit : n+t^849501 ≤ t^849502)
+    (floor : openIndex e ≤ χ) (enough : min (v-2) 605000 ≤ χ) (capχ : χ ≤ v)
+    (fee : ∀ a : Finset (Rot E), Mesh J ((relatives S R)^orbitLength t q (n+t^849501)) a →
+      a.card ≤ 2^(finrank ℝ E*t^(windowPrice χ v-1)*t^849501)) :
+    ∃ j < n+t^849501, ∃ b c : Finset (Rot E),
       ArcOrbit (relatives S R) t q j (forbidden J K Q) b c ∧
       (∀ U ∈ b, ∀ V ∈ b, U ≠ V → bias J (U⁻¹*V) < 1/50) ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(windowPrice χ v)))*b.card ∧
@@ -42,11 +43,11 @@ theorem Design.preliminary {χ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
   let := Ready.nontrivial p
   have high := Ready.gap_initial scale p none
   have top := start.hi
-  have room := fit.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 909502 ≤ 912650))
-  have span : gapSpan t q (n+t^909501) ≤ openingSpan t q :=
+  have room := fit.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 849502 ≤ 852650))
+  have span : gapSpan t q (n+t^849501) ≤ openingSpan t q :=
     Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (length_mono _ _ fit))
-  obtain ⟨j,zj,step,a,c,g,f,hi⟩ := d.arc_window p scale fee
-    (by unfold windowPrice; omega) n room
+  obtain ⟨j,zj,step,a,c,g,f,hi⟩ := d.telescope_mesh p scale
+    (by unfold windowPrice; omega) n fee
     (Early.subset none (pow_subset_pow_right (Ready.has_one p) span))
   have l := step.trans_le fit
   obtain ⟨b,n⟩ := mesh_exists p.units (a.image (turn W))

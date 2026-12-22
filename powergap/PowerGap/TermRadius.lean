@@ -18,24 +18,24 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
 theorem terminal_radius (big : 6000001 ≤ u) :
-    4*termE u 889000+4*invPower (u^18000000) 5 ≤ invPower u 72000000 ∧
-    4*termE u 889500+invPower (u^18000000) 5 ≤ invPower (u^17000000) 5 ∧
-    2*(4*termE u 904180)+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
-    termE u 894000+invPower (u^17000000) 5 ≤ invPower u 72000000 := by
+    4*termE u 843120+4*invPower (u^18000000) 5 ≤ invPower u 72000000 ∧
+    4*termE u 843150+invPower (u^18000000) 5 ≤ invPower (u^17000000) 5 ∧
+    2*(4*termE u 844180)+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
+    termE u 843420+invPower (u^17000000) 5 ≤ invPower u 72000000 := by
   rw [terminal_metric,terminal_metric]
-  have a := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 889000)
+  have a := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 843120)
   have b := invPower_gain big (by decide : 85000000 < 90000000)
     (by norm_num : (100:ℝ) ≤ 6000001)
   have c := invPower_gain big (by decide : 72000000 < 85000000)
     (by norm_num : (100:ℝ) ≤ 6000001)
-  have p := termE_pos u 889000
-  have v := termE_mono big (by decide : 889000 ≤ 889500)
-  have w := termE_mono big (by decide : 889000 ≤ 904180)
-  have z := termE_mono big (by decide : 889000 ≤ 894000)
-  change 4*termE u 889000+4*invPower u 90000000 ≤ invPower u 72000000 ∧
-    4*termE u 889500+invPower u 90000000 ≤ invPower u 85000000 ∧
-    2*(4*termE u 904180)+invPower u 85000000 ≤ invPower u 72000000 ∧
-    termE u 894000+invPower u 85000000 ≤ invPower u 72000000
+  have p := termE_pos u 843120
+  have v := termE_mono big (by decide : 843120 ≤ 843150)
+  have w := termE_mono big (by decide : 843120 ≤ 844180)
+  have z := termE_mono big (by decide : 843120 ≤ 843420)
+  change 4*termE u 843120+4*invPower u 90000000 ≤ invPower u 72000000 ∧
+    4*termE u 843150+invPower u 90000000 ≤ invPower u 85000000 ∧
+    2*(4*termE u 844180)+invPower u 85000000 ≤ invPower u 72000000 ∧
+    termE u 843420+invPower u 85000000 ≤ invPower u 72000000
   constructor <;> [skip;constructor <;> [skip;constructor]] <;>
     linarith only [a,b,c,p,v,w,z]
 

@@ -22,9 +22,9 @@ variable {r b₀ B : ℕ}
 def FastPilot (u : ℕ) : Prop := NestedScale u
 
 theorem fast_fee (pilot : NestedScale u) (big : 6000001 ≤ u)
-    (low : 1500000 ≤ r) (high : r ≤ 2545600) (count : b ≤ u^3000001)
+    (low : 1500000 ≤ r) (high : r ≤ 2576100) (count : b ≤ u^3000001)
     (size : u^r*b ≤ u^i) (cost : u^j ≤ B)
-    (line : (r+1)*385530 ≤ 500000*(j-(i+2))) (pay : i+2 ≤ j) :
+    (line : (r+1)*366013 ≤ 500000*(j-(i+2))) (pay : i+2 ≤ j) :
     TermPayment u B (2*u^r) b := by
   have up : 0 < u := by omega
   have uq : 2*500000+1 ≤ u^3 := (by decide : 2*500000+1 ≤ 6000001).trans
@@ -38,40 +38,40 @@ theorem fast_fee (pilot : NestedScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     rw [← Nat.mul_assoc] at c
     exact c.trans (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u))
-  have length : v^174150 ≤ u^887000 :=
-    cover_compare (r:=r) (x:=174150) (y:=887000) up e
+  have length : v^163550 ≤ u^843000 :=
+    cover_compare (r:=r) (x:=163550) (y:=843000) up e
       ((Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide))
-  have cap : v^385530 ≤ u^(j-(i+2)) := cover_compare (r:=r) (x:=385530) (y:=j-(i+2)) up e line
+  have cap : v^366013 ≤ u^(j-(i+2)) := cover_compare (r:=r) (x:=366013) (y:=j-(i+2)) up e line
   have vp : u ≤ v := (Nat.le_self_pow (by decide) _).trans vq
-  refine ⟨count,v,500000,385530,2^(v^174150),2*u^r,by decide,by decide,by decide,f,
-    fun x hx => pilot v vp x hx (2*u^r) (by positivity) f,vq,by positivity,
+  refine ⟨count,v,500000,366013,2^(v^163550),2*u^r,by decide,by decide,by decide,f,
+    fun x hx => pilot v vp (2*u^r) f c x hx,vq,by positivity,
     Nat.pow_le_pow_right (by decide) length,le_refl _,?_⟩
-  rw [show 2*u^r*(2*v^385530)*b = 4*(u^r*b)*v^385530 by ring]
+  rw [show 2*u^r*(2*v^366013)*b = 4*(u^r*b)*v^366013 by ring]
   have p : 4 ≤ u^2 := (by omega : 4 ≤ u).trans (Nat.le_self_pow (by decide) u)
   refine (Nat.mul_le_mul (Nat.mul_le_mul p size) cap).trans ?_
   rw [← pow_add,← pow_add,show 2+i+(j-(i+2)) = j by omega]
   exact cost
 
-theorem first_fee (pilot : FastPilot u) (big : 6000001 ≤ u) (low : 2529500 ≤ e)
+theorem first_fee (pilot : FastPilot u) (big : 6000001 ≤ u) (low : 2427500 ≤ e)
     (high : e ≤ 3000001) (dmin : u^e ≤ d) (dmax : d ≤ u^(e+1)) (cap : d ≤ u^3000001)
-    (cost : b*u^(e-908500) ≤ d) :
-    TermPayment u (d*u^1617900) (2*u^(e-908500)) b := by
-  have p := pow_pos (by omega : 0 < u) (e-908500)
+    (cost : b*u^(e-848500) ≤ d) :
+    TermPayment u (d*u^1575900) (2*u^(e-848500)) b := by
+  have p := pow_pos (by omega : 0 < u) (e-848500)
   have q := (Nat.le_mul_of_pos_right b p).trans (cost.trans cap)
-  have a : u^(e-908500)*b ≤ u^(e+1) := by rw [mul_comm];exact cost.trans dmax
-  have h : u^(e+1617900) ≤ d*u^1617900 := by rw [pow_add];exact Nat.mul_le_mul_right _ dmin
+  have a : u^(e-848500)*b ≤ u^(e+1) := by rw [mul_comm];exact cost.trans dmax
+  have h : u^(e+1575900) ≤ d*u^1575900 := by rw [pow_add];exact Nat.mul_le_mul_right _ dmin
   exact fast_fee pilot big (by omega) (by omega) q a h (by omega) (by omega)
 
-theorem second_fee (pilot : FastPilot u) (big : 6000001 ≤ u) (low : 2529500 ≤ e)
+theorem second_fee (pilot : FastPilot u) (big : 6000001 ≤ u) (low : 2427500 ≤ e)
     (high : e ≤ 3000001) (dmin : u^e ≤ d)
-    (cost : 4*b < u^(e-454500)+4*u^(e-908500)) :
-    TermPayment u (d*u^1617900) b 1 := by
+    (cost : 4*b < u^(e-424000)+4*u^(e-848500)) :
+    TermPayment u (d*u^1575900) b 1 := by
   have up : 0 < u := by omega
-  have a : u^(e-454500)*1 ≤ u^(e-454500) := (mul_one _).le
-  have h : u^(e+1617900) ≤ d*u^1617900 := by rw [pow_add];exact Nat.mul_le_mul_right _ dmin
+  have a : u^(e-424000)*1 ≤ u^(e-424000) := (mul_one _).le
+  have h : u^(e+1575900) ≤ d*u^1575900 := by rw [pow_add];exact Nat.mul_le_mul_right _ dmin
   have f := fast_fee pilot big (by omega) (by omega)
     (one_le_pow₀ (by omega : 1 ≤ u) : 1 ≤ u^3000001) a h (by omega) (by omega)
-  have j := Nat.pow_le_pow_right up (by omega : e-908500 ≤ e-454500)
+  have j := Nat.pow_le_pow_right up (by omega : e-848500 ≤ e-424000)
   exact f.mono le_rfl (by omega) le_rfl
 
 end Sketch

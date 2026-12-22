@@ -21,10 +21,10 @@ set_option exponentiation.threshold 25000000
 variable {t i j h q k e : ℕ} {r x y d : ℝ}
 
 def digitRank (t e : ℕ) : ℕ := t^(2*e-10)
-def digitBase (t e : ℕ) : ℕ := 2^(t^((4620000-2*e)+21))
+def digitBase (t e : ℕ) : ℕ := 2^(t^((4578000-2*e)+21))
 
-theorem digit_overflow (big : 6000001 ≤ t) (u : 1619995 ≤ e) (v : e ≤ 3000001) :
-    2^(t^4620004) < digitBase t e ^ digitRank t e := by
+theorem digit_overflow (big : 6000001 ≤ t) (u : 1577995 ≤ e) (v : e ≤ 3000001) :
+    2^(t^4578004) < digitBase t e ^ digitRank t e := by
   rw [digitBase,digitRank,← pow_mul,← pow_add]
   exact Nat.pow_lt_pow_right (by decide)
     (Nat.pow_lt_pow_right (by omega : 1 < t) (by omega))
@@ -36,10 +36,10 @@ theorem radix_product (big : 6000001 ≤ t) {a b c : ℕ} (p : a < c) (q : b < c
   exact pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (power_add (by omega) p q)
 
 theorem digit_count (big : 6000001 ≤ t) (v : e ≤ 3000001) :
-    (↑(digitRank t e * digitBase t e):ℝ) ≤ tower t ((4620000-2*e)+22) := by
+    (↑(digitRank t e * digitBase t e):ℝ) ≤ tower t ((4578000-2*e)+22) := by
   rw [digitRank,digitBase,Nat.cast_mul,Nat.cast_pow (2:ℕ),Nat.cast_ofNat]
   exact (mul_le_mul_of_nonneg_right (polynomial_le_tower big (by omega) 3 (by decide))
-    (by positivity)).trans (radix_product big (by omega) (by omega : ((4620000-2*e)+21) < ((4620000-2*e)+22)))
+    (by positivity)).trans (radix_product big (by omega) (by omega : ((4578000-2*e)+21) < ((4578000-2*e)+22)))
 
 theorem digit_dimensions (big : 6000001 ≤ t) {d k : ℕ}
     (scale : BlockScale t d e) (rk : k ≤ t^(splitSize t d)) :
@@ -60,7 +60,7 @@ theorem digit_dimensions (big : 6000001 ≤ t) {d k : ℕ}
   exact Nat.pow_le_pow_right tp (by omega)
 
 theorem digit_precision (big : 6000001 ≤ t) (p : 0 ≤ d) (dim : d ≤ power t 3000001) :
-    d^8 * (tower t 912810)⁻¹ ≤ ((tower t 5)⁻¹)^2 := by
+    d^8 * (tower t 852810)⁻¹ ≤ ((tower t 5)⁻¹)^2 := by
   have v : d ≤ tower t 4 := dim.trans (polynomial_le_tower big (by decide) 4 (by decide))
   rw [← div_eq_mul_inv,inv_pow,← one_div,div_le_div_iff₀ (tower_pos _ _)
     (pow_pos (tower_pos _ _) _),one_mul]

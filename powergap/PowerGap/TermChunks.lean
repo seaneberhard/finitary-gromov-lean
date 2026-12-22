@@ -36,19 +36,19 @@ variable {u : ℕ}
 set_option exponentiation.threshold 90000000
 
 theorem terminal_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
-    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^13900000 ≤ u) (hi : u^2 ≤ 2^t)
+    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14350000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^887300)) (invPower (u^18000000) 5) (wordEps (u^887300)))
-    (pay : FineCells (C^(2^(u^887300))) (wordEps (101*u^887000)) (invPower (u^18000000) 5) (2^B))
+    (gap : CentralGap C (2^(u^843018)) (invPower (u^18000000) 5) (wordEps (u^843018)))
+    (pay : FineCells (C^(2^(u^843018))) (wordEps (101*u^843000)) (invPower (u^18000000) 5) (2^B))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^18000000) 5)) (many : 2^B ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
-    (rp : 0 < R) (rmax : R ≤ 3000001) (start : D < R+1380003)
+    (rp : 0 < R) (rmax : R ≤ 3000001) (start : D < R+1422003)
     {boundDim : ℕ} (allow : boundDim ≤ v^D)
-    (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^R)) (x^(D+R+4)))
+    (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^R)) (fineBits boundDim v R x))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (blocks : c.card ≤ u^3000001)
-    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^887000)) (rich : u*u^3000001 ≤ B) :
-    ∃ T ⊆ C^(2^(u^887300)), UDSeparated T (invPower (u^18000000) 5) ∧
+    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^843000)) (rich : u*u^3000001 ≤ B) :
+    ∃ T ⊆ C^(2^(u^843018)), UDSeparated T (invPower (u^18000000) 5) ∧
       (∀ i ∈ c, Shadow P i T (1/2000) (2^(boundDim*(2*v^R)))) ∧ 2^B ≤ T.card^u := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo
@@ -56,7 +56,7 @@ theorem terminal_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
   have vg : 9900001 ≤ v := by
     by_contra! e
     have a := (Nat.pow_le_pow_left big 3).trans ((Nat.pow_le_pow_right tp
-      (by decide : 3 ≤ 13900000)).trans (lo.trans base))
+      (by decide : 3 ≤ 14350000)).trans (lo.trans base))
     have h := a.trans (Nat.pow_le_pow_left e.le 2)
     exact (by decide : ¬ (6000001:ℕ)^3 ≤ 9900001^2) h
   obtain ⟨a,b,d,f,h,j,g⟩ := terminal_inputs big lo hi
@@ -68,7 +68,7 @@ theorem terminal_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
   have en := terminal_endpoint v₀ reach (lt_of_lt_of_le (by positivity) rich)
   obtain ⟨sl,sm,pr⟩ := wordEps_fit g pp cost
   have w := (Nat.mul_le_mul_right (u^3000001) r).trans rich
-  rw [mul_assoc (4*cardRate t^1380003)] at w
+  rw [mul_assoc (4*cardRate t^1422003)] at w
   obtain ⟨T,e₁,e₂,e₃,e₄⟩ := all_chunks_actual act sub one sym big a b (dim.trans (Nat.pow_le_pow_right up (by decide))) (wordEps_mono j) h
     gap pay inside sep many norm (wordEps_pos _).le (wordEps_pos _).le (wordEps_dbl g bx)
     (by positivity) x en y q sl sm allow ind dims pr rp start (by omega) v₀ z ((Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ dim)).trans w)

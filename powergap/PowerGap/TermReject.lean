@@ -33,14 +33,14 @@ theorem terminal_reject
     (f : Spectrum.Selection (angleValues Y) g m c)
     (sub : ∀ X ∈ C, X ∈ subspaceGroup (axesIn Y c))
     (sub' : ∀ X ∈ C, X ∈ subspaceGroup (tailAxes Y c))
-    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^13900000 ≤ u) (hi : u^2 ≤ 2^t)
+    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14350000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^887600)) (invPower (u^18000000) 5) (wordEps (u^887300)))
-    (pay : FineCells (C^(2^(u^887600))) (wordEps (101*u^887000)) (invPower (u^18000000) 5) (2^B₀))
+    (gap : CentralGap C (2^(u^843036)) (invPower (u^18000000) 5) (wordEps (u^843018)))
+    (pay : FineCells (C^(2^(u^843036))) (wordEps (101*u^843000)) (invPower (u^18000000) 5) (2^B₀))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^18000000) 5))
     (many : 2^(u^3*(u^3*B₀)) ≤ S.card)
     (rich : u*u^3000001 ≤ B₀)
-    (tiny : 2*dR E*wordEps (u^887700) ≤ invPower (u^18000000) 5) :
+    (tiny : 2*dR E*wordEps (u^843042) ≤ invPower (u^18000000) 5) :
     False := by
   have a : TermPayment u B₀ (2*m) (univ : Finset c).card := by
     rwa [card_univ,Fintype.card_coe]

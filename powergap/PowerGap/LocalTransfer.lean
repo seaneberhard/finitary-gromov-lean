@@ -33,7 +33,7 @@ variable {t : ℕ} [Nontrivial E]
 set_option exponentiation.threshold 25000000
 
 theorem Actions.transfer (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
-    (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^13900000)
+    (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^14350000)
     (dim : finrank ℝ E ≤ n) (sm : η ≤ ((2:ℝ)^(t^8))⁻¹) (fine : k+t^7 ≤ 2^(t^2))
     (gap : CentralGap C (2^(t^8)+2^(t^8)) (invPower n 5) η)
     (first : ∀ X ∈ C, Motion P b X (1/4))

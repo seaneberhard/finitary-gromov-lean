@@ -111,7 +111,7 @@ The proof uses the integer parameter in
 [ExactPacking](PowerGap/ExactPacking.lean) directly. For $T_*=6000001+2^{2^{4070}}$ and $t\ge T_*$ put
 
 $$
-n=t^{3000000},\qquad m=t^{1620000},\qquad h=t^{4620000}.
+n=t^{3000000},\qquad m=t^{1578000},\qquad h=t^{4578000}.
 $$
 
 Let $W$ be a finite set of orthogonal matrices in dimension at most $n$,
@@ -123,7 +123,7 @@ $1/1000$. The conclusion of `packing_exact` is $|W|<2^h$.
 See [RotationPacking](PowerGap/Rotations.lean).
 
 [DimensionTransfer](PowerGap/DimensionTransfer.lean) converts this to the
-common exponent $1+3000000/1620000$. The
+common exponent $1+3000000/1578000$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
 inequalities and the explicit coefficient.
 
@@ -149,16 +149,16 @@ group action.
 
 ## Comparing product lengths
 
-For $Q=6000001+2^{2^{4070}}$ and $T\ge Q$ set $P=2^{T^{1619998}}$.
+For $Q=6000001+2^{2^{4070}}$ and $T\ge Q$ set $P=2^{T^{1577998}}$.
 In [LocalPrior](PowerGap/LocalPrior.lean) take $u\ge T$.
 Suppose a $1/2000$-separated alphabet in dimension at most
 $T^{3000000}$ has all symmetric products through length $P$ covered
-at operator radius $P^{-100}$ by at most $2^{u^{4620004}}$ balls.
-Then its cardinality is less than $2^{u^{4620000}}$. There is no
+at operator radius $P^{-100}$ by at most $2^{u^{4578004}}$ balls.
+Then its cardinality is less than $2^{u^{4578000}}$. There is no
 separation assumption on these centers.
 
-For $t\ge T_*$ take $T=t$. Set $r=2310000$ and $j=690001$, so that
-$2r=4620000$. Given the separated centers in the outer theorem,
+For $t\ge T_*$ take $T=t$. Set $r=2289000$ and $j=711001$, so that
+$2r=4578000$. Given the separated centers in the outer theorem,
 apply this result at successive cardinality scales
 $u_i$ with $t^{r+i}\le u_i^r\le 2t^{r+i}$, starting at $u_0=t$.
 If the alphabet has at least $2^{u_i^{2r}}$ letters, its words
@@ -166,7 +166,7 @@ of length at most $P$ must occupy more than $2^{u_i^{2r+4}}$
 centers, since the outer radius is smaller. Choose one actual
 word near each occupied center. The new letters are separated
 by more than $1/2000$ and their number suffices for scale $i+1$.
-At the end $r+j>3000000$ and $P^j\le2^{t^{1620000}}$, a
+At the end $r+j>3000000$ and $P^j\le2^{t^{1578000}}$, a
 contradiction. See [PackingScale](PowerGap/PackingScale.lean)
 and [FixedScales](PowerGap/FixedScales.lean).
 
@@ -176,25 +176,27 @@ a further split varies with $e=\lfloor\log_u d\rfloor$.
 [RankLength](PowerGap/RankLength.lean) and
 [RankUpgrade](PowerGap/RankUpgrade.lean) account for all the
 remaining precision changes using the actual starting dimension.
-For dimensions at most $u^{2643000}$,
+For dimensions at most $u^{2618000}$,
 [SmallInitial](PowerGap/SmallInitial.lean) applies the
 [auxiliary packing estimate](PowerGap/MediumOrbitExclusion.lean)
 directly. In higher dimensions the number of subdivisions can be
 bounded using the varying rank threshold in
-[RankSchedule](PowerGap/RankSchedule.lean). If $d>u^{2910000}$ we reserve
-$u^{656000}$ stages for a second selection on a block of dimension
-at most $u^{1856900}$. Otherwise $u^{471000}$ stages are enough.
-The higher density $u^{4690000}$ in [ReserveExpansion](PowerGap/ReserveExpansion.lean)
-raises the density exponent per remaining dimension from $1619997$
-to $1689997$. [LongerChoice](PowerGap/LongerChoice.lean) and
+[RankSchedule](PowerGap/RankSchedule.lean). If $d>u^{2890000}$ we reserve
+$u^{653000}$ stages for a second selection on a block of dimension
+at most $u^{1866000}$. Otherwise $u^{501000}$ stages are enough.
+The higher density $u^{4688000}$ in [ReserveExpansion](PowerGap/ReserveExpansion.lean)
+raises the density exponent per remaining dimension from $1577997$
+to $1687997$. [LongerChoice](PowerGap/LongerChoice.lean) and
 [MidLongChoice](PowerGap/MidLongChoice.lean) implement the two
-selections. The diameter of the rotation group gives a bound on
+selections. In the longer branch [LongerRecord](PowerGap/LongerRecord.lean)
+uses [DeepSelect](PowerGap/DeepSelect.lean) to force dimension at least
+$x^{265259}$ within the second selection. The diameter of the rotation group gives a bound on
 the actual word length in [CapSpan](PowerGap/CapSpan.lean).
 
 ## Amplifying separation
 
 [SpreadLetters](PowerGap/SpreadLetters.lean) produces a family of
-short products whose cardinality exceeds $2^{d u^{1619809}}$ at
+short products whose cardinality exceeds $2^{d u^{1577809}}$ at
 normalized Hilbert–Schmidt separation $u^{-100}$. The starting
 separation can be much smaller. After recording the compression of
 each element to the chosen subspace, [SpreadJump](PowerGap/SpreadJump.lean)
@@ -207,10 +209,10 @@ again at intermediate scales. The bound on word length comes from
 
 The cost of passing from a mesh of conjugators to a mesh of
 conjugates in an ordinary nonterminal interval is at most
-$d u^{1619499-3i}$ bits. Here $d$ is the dimension of the selected
+$d u^{1577499-3i}$ bits. Here $d$ is the dimension of the selected
 block and $i$ indexes the trace bound. Write $e=\lfloor\log_u d\rfloor$.
 [GapWindow](PowerGap/GapWindow.lean) uses a projected rank test
-of dimension at most $d u^{1619299-i}$ when $e<2092000$. This estimate still applies in the range $1856900\le e<2092000$ left by the second selection.
+of dimension at most $d u^{1577299-i}$ when $e<2150000$. This estimate still applies in the range $1866000\le e<2150000$ left by the second selection.
 
 At larger dimensions and also in the preliminary interval,
 a bound on the first few traces locates many small spectral
@@ -223,15 +225,18 @@ values of $h$ and the available budget $u^B$.
 
 | Interval | $h$ | $B$ |
 | --- | --- | --- |
-| Preliminary, with power index $v$ | $\min(2v,908300)-350$ | $e+1619499+\chi-2v$ |
-| Ordinary, with power length exponent $K$ | $K-150$ | $e+1619489-3i$ |
+| Preliminary, with power index $v$ | $\min(2v,848300)-350$ | $e+1577499+\chi-2v$ |
+| Ordinary, with power length exponent $K$ | $K-150$ | $e+1577489-3i$ |
 
 For both rows take $V$ least with $m\le V^{500000}$.
 Use [ShorterOrbitExclusion](PowerGap/ShorterOrbitExclusion.lean)
 and [NestedScale](PowerGap/NestedScale.lean) with length index
-$L=174150$ and density index $G=385530$. We have
-$500000\le r\le2400000$ and $V^{500000}\le u^{r+1}$, so
-$V^L\le u^{911700}$. The product length is $2^{V^L}$.
+$L=163550$ and density index $G=366013$. We have
+$500000\le r\le2450000$ and $V^{500000}\le u^{r+1}$, so
+$V^L\le u^{851700}$. The product length is $2^{V^L}$. When the base $x$ of the fine
+count varies, [FineShadow](PowerGap/FineShadow.lean) gives the required
+$2V^3 m x^G$ bits with this same product length, for a summand of
+dimension at most $m$ with $m\le V^{500000}\le 2m$.
 [WindowPayments](PowerGap/WindowPayments.lean) also proves
 $(r+1)G\le500000(B-r-3)$. Consequently the cost on a single
 summand satisfies
@@ -266,8 +271,8 @@ See the section on the parameters of the Lean proof in the
 ### Repeating the preliminary interval
 
 Let $i$ be the starting index. At a preliminary power index $v\ge i+2$
-take $\chi=\max(i,\min(v-2,485000))$. This is the index used in the first row above. For the conjugacy cell use the larger allowance
-$d u^{1619599+\chi-2v}$. A shorter interval now gives squared mean
+take $\chi=\max(i,\min(v-2,605000))$. This is the index used in the first row above. For the conjugacy cell use the larger allowance
+$d u^{1577599+\chi-2v}$. A shorter interval now gives squared mean
 at least $u^{-\chi}$. [BridgeMean](PowerGap/BridgeMean.lean) and
 [BridgeRamsey](PowerGap/BridgeRamsey.lean) find a large subset with
 pairwise correlation at least $u^{-\chi}/8$. A pair outside the
@@ -276,29 +281,30 @@ trace index at most $\chi+1$. If $v>i+2$, this decreases the index.
 [BridgeAdvance](PowerGap/BridgeAdvance.lean) budgets enough length
 for every decrease before the ordinary intervals begin.
 
-The conjugators have pairwise operator distance greater than one.
-For $d\le u^{2610000}$, take $V$ least with $V^{500000}\ge u^{2610000}$.
-The cardinality bound follows by applying the shorter theorem to
-the conjugators in [MeshPacking](PowerGap/MeshPacking.lean).
-The inequalities $V^{385530}\le u^{2013000}$,
-$u^{4620004}\le V^{885534}$ and $V^{174150}\le u^{912810}$
-give the required cost, number of fine covering balls and word length.
-For larger $d$ the original fine count suffices.
+For $z=1577599+\chi-2v$, the terminal mesh of the interval
+needs a bound of $d u^{z-1+849501}$ bits. Try volume or the given
+fine count first. If $\min(2e+55,4578005)>e+z+849501$ then $v>i+2$.
+[MeshReopen](PowerGap/MeshReopen.lean) tests the relative words
+of this mesh for a trace of absolute value at least $u^{-(v-1)}$.
+A pair avoiding the resonance test gives a new starting word.
+If there is no such improvement, [TraceBudget](PowerGap/TraceBudget.lean)
+bounds the mesh at $d u^{e-2v+44}$ bits by the polynomial test,
+and $e-2v+44\le z-1+849501$ in this case.
 
 ### The last interval
 
 At trace index at most $400$, [AtWindow](PowerGap/AtWindow.lean)
-needs a bound of $d u^{1617999}$ bits. For $e<2529500$ the
+needs a bound of $d u^{1575999}$ bits. For $e<2427500$ the
 adjusted rank estimate in [FixedOrbit](PowerGap/FixedOrbit.lean)
 suffices. Above that threshold the trace estimate runs to
-$u^\lambda$ with $\lambda=912000$. Put
+$u^\lambda$ with $\lambda=852000$. Put
 
 $$
-m=u^{e-908500},\qquad D'=u^{e-454500},\qquad W=d u^{1617900}.
+m=u^{e-848500},\qquad D'=u^{e-424000},\qquad W=d u^{1575900}.
 $$
 
 [BulkIndependent](PowerGap/BulkIndependent.lean) uses
-$908500+3\le\lambda$ and $454500+\lfloor\lambda/2\rfloor+17\le\lambda$.
+$848500+3\le\lambda$ and $424000+\lfloor\lambda/2\rfloor+17\le\lambda$.
 The first inequality bounds the size of a small component. The second
 bounds the total dimension in the large ones. To see why the second
 estimate is possible, correct the compression on the orthogonal
@@ -311,7 +317,7 @@ For $b$ groups we have $bm\le d$. Thus the dimension bounds
 $2m$ for the first family and $2D'$ for a single remaining subspace
 give two [estimates](PowerGap/TermFees.lean) of at most $W$ bits each.
 Both use [NestedDirect](PowerGap/NestedDirect.lean) with length index
-$174150$, density index $385530$ and dimension index $500000$.
+$163550$, density index $366013$ and dimension index $500000$.
 In [TermChain](PowerGap/TermChain.lean) the second
 step uses words that act almost trivially on the entire first family.
 [TermOrbit](PowerGap/TermOrbit.lean) proves the desired bound, including

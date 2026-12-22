@@ -71,7 +71,7 @@ variable {I : Type} [Finite I] [DecidableEq (Rot E)] {t i h : ℕ} {big : 600000
 
 theorem Ready.pair_space (a : Ready big i h s B J K)
     (fixed : ∀ U ∈ relatives s B, commError P.starProjection (congrIsometry U U) ≤
-      blockTrack t i h*tower t 853010)
+      blockTrack t i h*tower t 816410)
     (dim : finrank ℝ P ≤ t^890000)
     (v : E ⊗[ℝ] E) (mem : v ∈ P) (norm : ‖v‖ ≤ 1) :
     Fits (mat v) J K (t^(splitSize t (finrank ℝ E))) (tower t 4)⁻¹ :=

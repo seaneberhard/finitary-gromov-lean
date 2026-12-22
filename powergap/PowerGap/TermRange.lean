@@ -19,11 +19,11 @@ set_option exponentiation.threshold 120000000
 variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
-def lastHorizon (u : ℕ) := (2:ℕ)^(u^843240)
+def lastHorizon (u : ℕ) := (2:ℕ)^(u^806640)
 
-theorem terminal_lengths (big : 6000001 ≤ t) (lo : t^14350000 ≤ u) :
+theorem terminal_lengths (big : 6000001 ≤ t) (lo : t^14600000 ≤ u) :
     bothTurns t ≤ lastHorizon u ∧
-    firstTurn t * 2^(u^843036) + firstTurn t * 2^(u^843036) ≤ lastHorizon u := by
+    firstTurn t * 2^(u^806436) + firstTurn t * 2^(u^806436) ≤ lastHorizon u := by
   have tp : 0 < t := by omega
   have b := big.trans ((Nat.le_self_pow (by decide) _).trans lo)
   have up : 0 < u := by omega
@@ -31,21 +31,21 @@ theorem terminal_lengths (big : 6000001 ≤ t) (lo : t^14350000 ≤ u) :
     (Nat.pow_le_pow_right (by decide) (Nat.pow_le_pow_right up (by decide))),?_⟩
   rw [firstTurn,← two_mul,← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have e := ((Nat.pow_le_pow_right tp (by decide : 8 ≤ 14350000)).trans lo).trans
-    (Nat.le_self_pow (by decide : (843036:ℕ) ≠ 0) u)
-  have p : 1 ≤ u^843036 := one_le_pow₀ (by omega)
-  have j := Summand.step b (by decide : 843036 < 843240) (by decide : 3 ≤ 6000001)
+  have e := ((Nat.pow_le_pow_right tp (by decide : 8 ≤ 14600000)).trans lo).trans
+    (Nat.le_self_pow (by decide : (806436:ℕ) ≠ 0) u)
+  have p : 1 ≤ u^806436 := one_le_pow₀ (by omega)
+  have j := Summand.step b (by decide : 806436 < 806640) (by decide : 3 ≤ 6000001)
   omega
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [DecidableEq (Rot E)] {T : Finset (Rot E)} {U V W : Rot E}
 
 theorem terminal_range (one : 1 ∈ T) (sym : T⁻¹ = T)
-    (big : 6000001 ≤ t) (lo : t^14350000 ≤ u) :
+    (big : 6000001 ≤ t) (lo : t^14600000 ≤ u) :
     T ⊆ T^(lastHorizon u) ∧ T^(bothTurns t) ⊆ T^(lastHorizon u) ∧
-      (T^(firstTurn t))^(2^(u^843036)) ⊆ T^(lastHorizon u) ∧
-      ∀ U ∈ (T^(firstTurn t))^(2^(u^843036)),
-      ∀ V ∈ (T^(firstTurn t))^(2^(u^843036)), U⁻¹*V ∈ T^(lastHorizon u) := by
+      (T^(firstTurn t))^(2^(u^806436)) ⊆ T^(lastHorizon u) ∧
+      ∀ U ∈ (T^(firstTurn t))^(2^(u^806436)),
+      ∀ V ∈ (T^(firstTurn t))^(2^(u^806436)), U⁻¹*V ∈ T^(lastHorizon u) := by
   obtain ⟨a,b'⟩ := terminal_lengths big lo
   rw [← pow_mul]
   refine ⟨?_,pow_subset_pow_right one a,pow_subset_pow_right one ((Nat.le_add_right _ _).trans b'),

@@ -202,7 +202,7 @@ theorem Tangent.loop_average (h : Tangent Q J K H) (big : 6000001 ≤ t)
     (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum R B X (Sketch.spun Z U) k *
       tau (B*S*insertions X (Sketch.spun Z U) H k))| ≤
-        (tower t 41370)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
+        (tower t 44370)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
   h.weighted big dim a x z (mul_small b s) w k
     (h.loop_weight big dim x z b r e l (by omega)) (by omega)
 
@@ -923,7 +923,7 @@ theorem loop_weak (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤ 8*dR E *
-      ((tower t 41370)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
+      ((tower t 44370)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
   apply expect_full
   intro i j
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)

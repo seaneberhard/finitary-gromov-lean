@@ -39,7 +39,7 @@ theorem tier_lists (a : Ready big n h l U J K)
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 852960) (tower t 852840)⁻¹ Q)
+      (blockTrack t n h*tower t 816360) (tower t 816240)⁻¹ Q)
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives l U,
       2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ ε)

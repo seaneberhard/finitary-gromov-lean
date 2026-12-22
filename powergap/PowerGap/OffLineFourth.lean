@@ -41,7 +41,7 @@ theorem offLine_fourth (s : ScalarList J K) (f : fieldLine J K x ≤ Qᗮ) (n : 
     (a : ‖offset Y‖ ≤ h) (b : h ≤ 1) (g : h^3 ≤ q)
     (l : MomentLaw μ t Q J K) (o : 4 ≤ momentOrder t (finrank ℝ E))
     (d : 12*(finrank ℝ Q + 20) < finrank ℝ E)
-    (e : 8*(dR E)^6*(tower t 852810)⁻¹ ≤ h^6)
+    (e : 8*(dR E)^6*(tower t 816210)⁻¹ ≤ h^6)
     (m : ∀ r ∈ μ.atoms, ∀ s ∈ μ.atoms, OnPairs J K Q (offset (pulse Y r.2 s.2)) q) :
     ‖offLine J K (offset Y) x‖^4 ≤ (finrank ℝ E : ℝ)*
         (52*((finrank ℝ E:ℝ)^2+1)^4 + 2)*q^2 := by

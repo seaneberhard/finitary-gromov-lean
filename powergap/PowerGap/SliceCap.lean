@@ -25,14 +25,14 @@ set_option exponentiation.threshold 90000000
 variable {t e i j q z : ℕ} {big : 6000001 ≤ t} {law : Law E}
   {I : Type} [Finite I] {S : Finset I} {R : I → Rot E} [DecidableEq (Rot E)]
 theorem slice_digit_window (big : 6000001 ≤ t) (e q j : ℕ) :
-    orbitLength t q j * (16*(16^(t^844202))) * (digitRank t e*2) ≤ pulseLength t e q j := by
+    orbitLength t q j * (16*(16^(t^807602))) * (digitRank t e*2) ≤ pulseLength t e q j := by
   have h : 2 ≤ digitBase t e := by
     unfold digitBase
     apply le_self_pow₀ (by decide)
     exact (pow_pos (by omega : 0 < t) _).ne'
   unfold pulseLength
-  rw [pow_succ' 16 (t^848202)]
-  have b : (16:ℕ)^(t^844202) ≤ 16^(t^848202) :=
+  rw [pow_succ' 16 (t^811602)]
+  have b : (16:ℕ)^(t^807602) ≤ 16^(t^811602) :=
     Nat.pow_le_pow_right (by decide) (Nat.pow_le_pow_right (by omega) (by decide))
   refine Nat.mul_le_mul ?_ (Nat.mul_le_mul_left _ h)
   rw [show ∀ a b : ℕ, 3*(a*(2*b)) = 6*(b*a) by intros; ring]
@@ -40,9 +40,9 @@ theorem slice_digit_window (big : 6000001 ≤ t) (e q j : ℕ) :
 
 theorem Design.slice_cap (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i z S R J K) (d : Design law Q q t i z S R J K)
-    (high : 4578015 ≤ 2*e) (step : j ≤ t^852650) :
-    SmallPacking (((relatives S R)^orbitLength t q j)^(16*(16^(t^844202))))
-      (digitRank t e) 2 (tower t 852910)⁻¹ := by
+    (high : 4550015 ≤ 2*e) (step : j ≤ t^816050) :
+    SmallPacking (((relatives S R)^orbitLength t q j)^(16*(16^(t^807602))))
+      (digitRank t e) 2 (tower t 816310)⁻¹ := by
   intro F u f
   rw [← pow_mul (relatives S R),← pow_mul] at u
   have w := u.trans (pow_subset_pow_right (Ready.has_one p) (slice_digit_window big e q j))

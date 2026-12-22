@@ -42,7 +42,7 @@ theorem ready_spreading (p : Ready big i h s R J K) (d : Design law Q q t i h s 
   have size : dR E ≤ (n:ℝ) := by
     rw [e]
     exact (Nat.cast_le.mpr p.dim).trans (polynomial_le_tower big (by decide) _ (by decide))
-  have dust : dR E*(tower t 852810)⁻¹ ≤ ((n:ℝ)^5)⁻¹ := by
+  have dust : dR E*(tower t 816210)⁻¹ ≤ ((n:ℝ)^5)⁻¹ := by
     rw [← div_eq_mul_inv,← one_div ((n:ℝ)^5),div_le_div_iff₀ (tower_pos _ _) (pow_pos (by linarith : 0 < (n:ℝ)) 5),
       one_mul]
     refine (mul_le_mul_of_nonneg_right size (by positivity)).trans ?_

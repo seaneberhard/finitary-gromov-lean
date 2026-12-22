@@ -28,11 +28,11 @@ variable {D F : Finset (Rot E)}
 
 theorem Design.slice_common (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i z S R J K) (d : Design law Q q t i z S R J K)
-    (high : 4578015 ≤ 2*e) (step : j ≤ t^852650)
+    (high : 4550015 ≤ 2*e) (step : j ≤ t^816050)
     {r : ℕ} (rr : r ≤ 32)
     (words : D ⊆ ((relatives S R)^orbitLength t q j)^r) (sub : F ⊆ D)
     (limit : ∀ V ∈ F, ‖offset V‖*(power t 18000000)^4 ≤ 1) :
-    ∃ P : Submodule ℝ E, ScalarPlane D F J P (finrank ℝ Q) (tower t 844180)⁻¹ := by
+    ∃ P : Submodule ℝ E, ScalarPlane D F J P (finrank ℝ Q) (tower t 807580)⁻¹ := by
   let := Ready.nontrivial p
   obtain ⟨a,b,c,u,v⟩ := slice_smoothing_charge big p.dim
   have rk := forbidden_rank J K Q
@@ -44,12 +44,12 @@ theorem Design.slice_common (scale : BlockScale t (finrank ℝ E) e)
     exact slice_central p.left words hu
   intro k km U hu V hv
   have w := slice_conj_charge (D:=(relatives S R)^orbitLength t q j) (F:=D)
-    (r:=r) (m:=2^(t^844195)) (U:=U) (V:=V) (L:=k) (one_mem_pow (Ready.has_one p))
+    (r:=r) (m:=2^(t^807595)) (U:=U) (V:=V) (L:=k) (one_mem_pow (Ready.has_one p))
     (by rw [← inv_pow,relatives_inv]) words km hu (sub hv)
   have t' := (mul_le_mul_of_nonneg_right (slice_offset_shift U V)
     (pow_nonneg (power_pos big _).le 4)).trans (limit V hv)
   have size := (Nat.add_le_add_right (Nat.add_le_add_right
-    (Nat.mul_le_mul_right (2^(t^844195)+2^(t^844195)+1) rr) (4*t^852710)) 2)
+    (Nat.mul_le_mul_right (2^(t^807595)+2^(t^807595)+1) rr) (4*t^816110)) 2)
   exact d.slice_word scale p high step (size.trans (slice_span_bound big)) w t'
 
 end Sketch

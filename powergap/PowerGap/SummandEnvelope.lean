@@ -42,17 +42,17 @@ theorem inclusion (one : 1 ∈ T) (p : 0 < k) : T ⊆ T^k := by
   exact pow_subset_pow_right one (show 1 ≤ k from p) (by rwa [pow_one])
 
 omit [Nontrivial E] [FiniteDimensional ℝ E] in
-theorem six (big : 6000001 ≤ t) : 6 ≤ (2:ℕ)^(t^852280) := by
-  have h := grow big (show 1 ≤ (2:ℕ)^(t^852260) from one_le_pow₀ (by decide))
+theorem six (big : 6000001 ≤ t) : 6 ≤ (2:ℕ)^(t^815680) := by
+  have h := grow big (show 1 ≤ (2:ℕ)^(t^815660) from one_le_pow₀ (by decide))
   omega
 
 theorem Parameters.plane_of_control (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
-    (arc : ArcControl E (D^(2^(t^852280))) J K (t^b) (tower t 852270)⁻¹ (tower t 852240)⁻¹ 1)
+    (arc : ArcControl E (D^(2^(t^815680))) J K (t^b) (tower t 815670)⁻¹ (tower t 815640)⁻¹ 1)
     (u : 1 ∈ D) (v : D⁻¹ = D) (left : ∀ V ∈ D, Commute J (op V)) :
     ∃ P : Submodule ℝ E,
-      PlaneBounds J K D (D^4) (D^(2^(t^852280))) P (t^b) (tower t 852270)⁻¹ (tower t 852200)⁻¹
-        (tower t 852240)⁻¹ 1 (tower t 852160)⁻¹ (invPower (t^3000001) 5)
-          (wordEps (t^851900)) := by
+      PlaneBounds J K D (D^4) (D^(2^(t^815680))) P (t^b) (tower t 815670)⁻¹ (tower t 815600)⁻¹
+        (tower t 815640)⁻¹ 1 (tower t 815560)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^815300)) := by
   have h := six s.big
   exact s.plane (D := D) (S := D^4) arc
     (fun _ j _ a _ w => conjugates s.big u v j a w)
@@ -69,12 +69,12 @@ theorem Parameters.envelope (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J�
     (base : Rotations.splitAt e+20 ≤ b)
     (one : 1 ∈ T) (sym : T⁻¹ = T) (left : ∀ j, ∀ V ∈ T^j, Commute J (op V))
     (sc : ScalarList J K) (z : GapAt t e i (T^horizon t) J) :
-    let F := T^(2^(t^851900))
+    let F := T^(2^(t^815300))
     ∃ P : Submodule ℝ E,
-      PlaneBounds J K F (F^4) (F^(2^(t^852280))) P (t^b) (tower t 852270)⁻¹ (tower t 852200)⁻¹
-        (tower t 852240)⁻¹ 1 (tower t 852160)⁻¹ (invPower (t^3000001) 5)
-          (wordEps (t^851900)) := by
-  exact s.plane_of_control (D := T^(2^(t^851900)))
+      PlaneBounds J K F (F^4) (F^(2^(t^815680))) P (t^b) (tower t 815670)⁻¹ (tower t 815600)⁻¹
+        (tower t 815640)⁻¹ 1 (tower t 815560)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^815300)) := by
+  exact s.plane_of_control (D := T^(2^(t^815300)))
     (s.control base sc z (access s.big one left)) (one_mem_pow one)
     (symmetric_powers sym _) (left _)
 

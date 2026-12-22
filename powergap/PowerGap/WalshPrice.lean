@@ -27,20 +27,20 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
 
 theorem tagged_price [Nonempty D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^852730)
-    {samples : ℕ} (ys : samples ≤ 3000001) (fee : Fintype.card I*t^samples ≤ t^1577939)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^816130)
+    {samples : ℕ} (ys : samples ≤ 3000001) (fee : Fintype.card I*t^samples ≤ t^1549939)
     {z : Finset D} {f : D → WalshBits D → Bool} (tag : GoodTag z f) {R : Submodule ℝ E}
-    (bad : ∀ x ∉ z, b x ∈ R) (rankR : (finrank ℝ R)^2 ≤ finrank ℝ E*t^1577939)
-    (stable : Fixed (relatives s U) id R.starProjection (blockTrack t i h*tower t 852975))
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 852960))
+    (bad : ∀ x ∉ z, b x ∈ R) (rankR : (finrank ℝ R)^2 ≤ finrank ℝ E*t^1549939)
+    (stable : Fixed (relatives s U) id R.starProjection (blockTrack t i h*tower t 816375))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 816360))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy (taggedRows f u) v ≤ 4*Fintype.card (I → Fin (t^samples) × (WalshBits D → Bool)))
     (small : ∃ W : Submodule ℝ E, finrank ℝ W * t^508 ≤ finrank ℝ E ∧
       ‖defect (sampled (taggedRows f u) v) * Wᗮ.starProjection‖ ≤ (power t 4)⁻¹) :
     ∃ k : ℕ, k*t^(turnRank t (finrank ℝ E)) ≤ finrank ℝ E ∧
-      price s U ((weak big).ρ 0) ≤ 2^((turns t (finrank ℝ E))*(finrank ℝ E*t^1577968)+(18+3)*(k*k)) := by
+      price s U ((weak big).ρ 0) ≤ 2^((turns t (finrank ℝ E))*(finrank ℝ E*t^1549968)+(18+3)*(k*k)) := by
   have tp : 0 < t := by omega
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3155994)).trans_le
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3099994)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨P,rank,cut⟩ := small
   have one : 1 ∈ relatives s U := by
@@ -49,7 +49,7 @@ theorem tagged_price [Nonempty D] (a : Ready big i h s U J K)
   obtain ⟨q,bd,drop⟩ := auxiliary_drops a one rank
   have record : ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
       ∃ z ⊆ r, z.Nonempty ∧
-        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^1577968)*price z U ((weak big).ρ 0) ∧
+        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^1549968)*price z U ((weak big).ρ 0) ∧
           ∀ x ∈ z, ∀ y ∈ z, ‖(op (U x)-op (U y))-(op (U x)-op (U y))*tilted P W‖ ≤
             3/100000000 := by
     intro W hw r inc n

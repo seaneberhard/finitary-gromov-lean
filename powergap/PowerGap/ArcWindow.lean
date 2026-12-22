@@ -32,12 +32,12 @@ variable [Finite I] [DecidableEq (Rot E)]
 
 theorem Design.terminal_crude (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 4578005 ≤ e+k+m)
-    (room : j ≤ t^852650) (mesh : Mesh J ((relatives S R)^orbitLength t q j) b₀) :
+    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 4550005 ≤ e+k+m)
+    (room : j ≤ t^816050) (mesh : Mesh J ((relatives S R)^orbitLength t q j) b₀) :
     b₀.card ≤ 2^(finrank ℝ E*t^(k-1)*t^m) := by
   let := Ready.nontrivial p
   have low : fixedR t ≤ 1 := dyadic_small _ _
-  refine local_window_cap (v:=4578004) big scale.upto scale.lower fee
+  refine local_window_cap (v:=4550004) big scale.upto scale.lower fee
     (fun U x V y uv => low.trans_lt (mesh.apart U x V y uv)) ?_
   refine p.cap _ (orbit_limit big d.length room) _ mesh.subset ?_
   intro U x V y uv
@@ -80,8 +80,8 @@ theorem Design.telescope_mesh (p : Ready big i h S R J K)
 
 theorem Design.arc_window (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 4578005 ≤ e+k+m)
-    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^852650)
+    (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 4550005 ≤ e+k+m)
+    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^816050)
     (b : Early ((relatives S R)^gapSpan t q (z+t^m)) J (arcThreshold t e) θ) :
     ∃ j, z ≤ j ∧ j < z+t^m ∧ ∃ a c : Finset (Rot E),
       Mesh J ((relatives S R)^orbitLength t q j) a ∧

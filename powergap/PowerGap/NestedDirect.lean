@@ -2,7 +2,13 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.NestedScale
+public import PowerGap.PaceOrbitExclusion
+public import PowerGap.RangeTwoScale
 public import PowerGap.ShorterOrbitExclusion
+public import PowerGap.RangeThreeScale
+public import PowerGap.ClosingOrbitExclusion
+public import PowerGap.SwiftScale
+public import PowerGap.FasterOrbitExclusion
 public import PowerGap.SmallInitial
 
 /-! A packing estimate on a second scale, proved independently using the
@@ -17,6 +23,22 @@ namespace Sketch
 set_option exponentiation.threshold 25000000
 
 theorem pilot_scale {u : ℕ} (base : divisorBase ≤ u) : NestedScale u := by
+  have ha : 24 ≤ Pace.Sketch.primeCutoff := by
+    rw [Pace.Sketch.primeCutoff_eq]
+    exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
+  have hb : 14*Pace.Sketch.primeCutoff ≤ primeCutoff := by
+    rw [Pace.Sketch.primeCutoff_eq,primeCutoff_eq]
+    refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
+    rw [← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by decide)
+  have start : 2*5118004+1 ≤ Pace.Sketch.divisorBase ∧ Pace.Sketch.divisorBase^7 ≤ divisorBase := by
+    rw [Pace.Sketch.divisorBase_eq,divisorBase_eq]
+    exact cutoff_power ha hb
+  apply nested_scale start.1 (start.2.trans base)
+  intro v h x hx E _ _ _ _ W B
+  exact Pace.Sketch.uniform_packing h hx le_rfl W B
+
+theorem range_two_law {u : ℕ} (base : divisorBase ≤ u) : RangeTwoScale u := by
   have ha : 24 ≤ Shorter.Sketch.primeCutoff := by
     rw [Shorter.Sketch.primeCutoff_eq]
     exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
@@ -25,12 +47,44 @@ theorem pilot_scale {u : ℕ} (base : divisorBase ≤ u) : NestedScale u := by
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by decide)
-  have start : 2*5196004+1 ≤ Shorter.Sketch.divisorBase ∧ Shorter.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5151004+1 ≤ Shorter.Sketch.divisorBase ∧ Shorter.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Shorter.Sketch.divisorBase_eq,divisorBase_eq]
-    exact cutoff_power ha hb
-  apply nested_scale start.1 (start.2.trans base)
+    exact range_two_cutoff_power ha hb
+  apply range_two_scale start.1 (start.2.trans base)
   intro v h x hx E _ _ _ _ W B
   exact Shorter.Sketch.uniform_packing h hx le_rfl W B
+
+theorem range_three_law {u : ℕ} (base : divisorBase ≤ u) : RangeThreeScale u := by
+  have ha : 24 ≤ Closing.Sketch.primeCutoff := by
+    rw [Closing.Sketch.primeCutoff_eq]
+    exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
+  have hb : 14*Closing.Sketch.primeCutoff ≤ primeCutoff := by
+    rw [Closing.Sketch.primeCutoff_eq,primeCutoff_eq]
+    refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
+    rw [← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by decide)
+  have start : 2*5186004+1 ≤ Closing.Sketch.divisorBase ∧ Closing.Sketch.divisorBase^7 ≤ divisorBase := by
+    rw [Closing.Sketch.divisorBase_eq,divisorBase_eq]
+    exact range_three_cutoff_power ha hb
+  apply range_three_scale start.1 (start.2.trans base)
+  intro v h x hx E _ _ _ _ W B
+  exact Closing.Sketch.uniform_packing h hx le_rfl W B
+
+theorem swift_law {u : ℕ} (base : divisorBase ≤ u) : SwiftScale u := by
+  have ha : 24 ≤ Faster.Sketch.primeCutoff := by
+    rw [Faster.Sketch.primeCutoff_eq]
+    exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
+  have hb : 14*Faster.Sketch.primeCutoff ≤ primeCutoff := by
+    rw [Faster.Sketch.primeCutoff_eq,primeCutoff_eq]
+    refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
+    rw [← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by decide)
+  have start : 2*5247004+1 ≤ Faster.Sketch.divisorBase ∧ Faster.Sketch.divisorBase^7 ≤ divisorBase := by
+    rw [Faster.Sketch.divisorBase_eq,divisorBase_eq]
+    exact swift_cutoff_power ha hb
+  apply swift_scale start.1 (start.2.trans base)
+  intro v h x hx E _ _ _ _ W B
+  exact Faster.Sketch.uniform_packing h hx le_rfl W B
 
 variable {u x y r v : ℕ}
 

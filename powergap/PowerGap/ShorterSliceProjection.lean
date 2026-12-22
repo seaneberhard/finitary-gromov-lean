@@ -46,15 +46,15 @@ set_option exponentiation.threshold 120000000
 set_option maxHeartbeats 1400000 in
 theorem terminal_bundle [Nontrivial E] [Nontrivial P]
     (one : 1 ∈ T) (sym : T⁻¹ = T) (seed : W ∈ T)
-    (p : TerminalScalar ((T^8)^(lastHorizon u)) J P (termE u 562180) (invPower u 72000000))
-    (invariant : ∀ X ∈ T, commError P.starProjection X ≤ termE u 562180)
-    (z : Shadows P.subtypeₗᵢ W L (4*termE u 562180))
+    (p : TerminalScalar ((T^8)^(lastHorizon u)) J P (termE u 598180) (invPower u 72000000))
+    (invariant : ∀ X ∈ T, commError P.starProjection X ≤ termE u 598180)
+    (z : Shadows P.subtypeₗᵢ W L (4*termE u 598180))
     (f : Spectrum.Selection (angleValues L) (invPower u 6000000) m c)
     (first : TermPayment u w (2*m) c.card)
     (second : TermPayment u w (univ \ c.biUnion id).card 1)
     (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001) (rich : u*u^3000001 ≤ w)
-    (grow : finrank ℝ E*u^561840 ≤ w) (width : (finrank ℝ Pᗮ)^2 ≤ w)
+    (grow : finrank ℝ E*u^597840 ≤ w) (width : (finrank ℝ Pᗮ)^2 ≤ w)
     (sub : C ⊆ T) (h : Apart C (fixedR u))
     (y : ∀ V ∈ C, separation (turn W U) (turn W V) ≤ fixedS u) :
     C.card ≤ 2^(u^43*w) := by
@@ -90,7 +90,7 @@ theorem terminal_bundle [Nontrivial E] [Nontrivial P]
     (fun x _ => left x) (fun x _ => right x) (fun x _ => corr x) en sep tight
   obtain ⟨B,um,s₀,r₀⟩ := terminal_pass p g outer big lo hi dim r.2.1 j
   have price := (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < u)
-    (by decide : 561091 ≤ 561840))).trans grow
+    (by decide : 597091 ≤ 597840))).trans grow
   have o : 1 ∈ (T^8)^(firstTurn t) := one_mem_pow a
   have k : ((T^8)^(firstTurn t))⁻¹ = (T^8)^(firstTurn t) := by rw [← inv_pow,i]
   have stop := terminal_finish p o k (Finset.Subset.refl _) inner pair r₀
@@ -144,15 +144,15 @@ theorem terminal_cell [Nontrivial E]
     (p : TerminalSize u (finrank ℝ E) e h)
     (pilot : FastPilot u) (base : divisorBase ≤ u)
     (one : 1 ∈ T) (sym : T⁻¹ = T) (seed : W ∈ T)
-    (light : Disc.AtLevel u 570000 W)
+    (light : Disc.AtLevel u 606000 W)
     (s : ScalarList J K)
     (centr : ∀ Y ∈ (T^8)^(lastHorizon u), J*op Y = op Y*J)
     (pl : ScalarPlane ((T^8)^(lastHorizon u)) (termSmall ((T^8)^(lastHorizon u)) u)
-      J P r (termE u 562180))
+      J P r (termE u 598180))
     (small : r ≤ u^h)
     (sub : C ⊆ T) (a : Apart C (fixedR u))
     (y : ∀ V ∈ C, separation (turn W U) (turn W V) ≤ fixedS u) :
-    C.card ≤ 2^(finrank ℝ E*u^2193999) := by
+    C.card ≤ 2^(finrank ℝ E*u^2148999) := by
   classical
   have b := p.big
   have bound := pl.codim.trans (Nat.mul_le_mul_left 160 small)
@@ -160,12 +160,12 @@ theorem terminal_cell [Nontrivial E]
   have z := P.finrank_add_finrank_orthogonal
   let : Nontrivial P := finrank_pos_iff.mp (by omega : 0 < finrank ℝ P)
   have v := pl.terminal s centr low
-  have a' : ∀ X ∈ T, commError P.starProjection X ≤ termE u 562180 :=
+  have a' : ∀ X ∈ T, commError P.starProjection X ≤ termE u 598180 :=
     fun _ x => pl.invariant _ (term_sublength one u x)
   have e := (termE_small b).2.2.1
-  have q := termE_pos u 562180
+  have q := termE_pos u 598180
   obtain ⟨L,l⟩ := plane_polar (a' _ seed) (by linarith only [e])
-  have m := shadows_relax l (show 2*termE u 562180 ≤ 4*termE u 562180 by linarith only [q])
+  have m := shadows_relax l (show 2*termE u 598180 ≤ 4*termE u 598180 by linarith only [q])
   obtain ⟨c,f,x,h⟩ := p.choose m light (a' _ seed) (by linarith only [e]) pilot
   obtain ⟨t,bt,lo,hi⟩ := terminal_log (divisorBase_log.trans base) primeCutoff_large
   have d := terminal_bundle one sym seed v a' m f x h bt lo hi p.dim rich grow width sub a y
@@ -223,9 +223,9 @@ theorem slice_dimension (big : 6000001 ≤ t) {d : ℕ} (dim : d ≤ t^3000001) 
 
 theorem slice_uncertainty (big : 6000001 ≤ t) {x : ℝ} (p : 0 ≤ x)
     (dim : x ≤ tower t 6) :
-    8*x^6*(tower t 570810)⁻¹*(power t 18000000)^2 ≤ ((tower t 570710)⁻¹)^4 ∧
-    x^8*(tower t 570810)⁻¹*(power t 18000000)^4 ≤ ((tower t 570710)⁻¹)^4 ∧
-    2*(tower t 570910)⁻¹*(power t 18000000)^2 ≤ ((tower t 570710)⁻¹)^2 := by
+    8*x^6*(tower t 606810)⁻¹*(power t 18000000)^2 ≤ ((tower t 606710)⁻¹)^4 ∧
+    x^8*(tower t 606810)⁻¹*(power t 18000000)^4 ≤ ((tower t 606710)⁻¹)^4 ∧
+    2*(tower t 606910)⁻¹*(power t 18000000)^2 ≤ ((tower t 606710)⁻¹)^2 := by
   have a : 8*x^6 ≤ tower t 12 := tower_times big (tower_up big 6 (by decide) (by norm_num))
     (tower_steps big dim (by decide : 6 < 8) (by omega) p) (by decide) (by decide)
     (pow_nonneg p _)

@@ -27,19 +27,19 @@ variable {t i h : ℕ} {big : 6000001 ≤ t} [Finite I] [DecidableEq (Rot E)]
 
 theorem stable_common (a : Ready big i h s F J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 852960)
-        (tower t 852870)⁻¹ Q ∧
-      Fixed (relatives s F) id Q.starProjection (blockTrack t i h*tower t 852965) := by
+      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 816360)
+        (tower t 816270)⁻¹ Q ∧
+      Fixed (relatives s F) id Q.starProjection (blockTrack t i h*tower t 816365) := by
   have p := (block_δ big i).le.trans (block_base big i h)
-  have w : (finrank ℝ E:ℝ)^2 * (((tower t 852890)⁻¹)⁻¹*
-      (((2^(t^852880):ℕ):ℝ)*(blockTrack t i h*tower t 852960))) ≤
-      blockTrack t i h*tower t 852965 := by
+  have w : (finrank ℝ E:ℝ)^2 * (((tower t 816290)⁻¹)⁻¹*
+      (((2^(t^816280):ℕ):ℝ)*(blockTrack t i h*tower t 816360))) ≤
+      blockTrack t i h*tower t 816365 := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact stable_fee big a.dim (by decide) (by decide) (tower_pos t 852880).le
+    exact stable_fee big a.dim (by decide) (by decide) (tower_pos t 816280).le
       (tower_mono big (by decide))
-  have b : CaptureBudget (relatives s F) id (t^(splitSize t (finrank ℝ E))) (2^(t^852880))
-      ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 852960)
-      (tower t 852890)⁻¹ (tower t 852870)⁻¹ := by
+  have b : CaptureBudget (relatives s F) id (t^(splitSize t (finrank ℝ E))) (2^(t^816280))
+      ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 816360)
+      (tower t 816290)⁻¹ (tower t 816270)⁻¹ := by
     refine ⟨rigid_rel a,capture_dim big a.rank,mul_nonneg p (tower_pos _ _).le,
       inv_pos.mpr (tower_pos _ _),w.trans ((mul_le_mul_of_nonneg_left
         (tower_mono big (by decide)) p).trans (stable_limit big a.stage)),
@@ -52,20 +52,20 @@ theorem stable_common (a : Ready big i h s F J K) :
 
 theorem stable_cover (a : Ready big i h s F J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 852960)
-        (tower t 852840)⁻¹ Q ∧
-      Fixed (relatives s F) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 852975) := by
+      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 816360)
+        (tower t 816240)⁻¹ Q ∧
+      Fixed (relatives s F) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 816375) := by
   obtain ⟨Q,rk,capt,fix⟩ := stable_common a
-  have fee := stable_fee (i := i) (h := h) (m := 852965) (n := 852975) big a.dim
+  have fee := stable_fee (i := i) (h := h) (m := 816365) (n := 816375) big a.dim
     (by decide) (by decide) (by norm_num : (0:ℝ) ≤ 4)
     (le_trans (by norm_num) (tower_big big _ (by decide)))
   obtain ⟨P,rP,eq,fixed,low⟩ := StableRefine a.units (fun _ hu => central_rel a.left hu)
     (fun _ hu => central_rel a.right hu) (rigid_rel a) (stable_dim big a.rank)
     rk fix (inv_pos.mpr (tower_pos _ _)) (fee.trans (stable_limit big a.stage))
-  have u : 0+(finrank ℝ E:ℝ)*(tower t 852890)⁻¹ ≤ ((tower t 852870)⁻¹)^2 := by
+  have u : 0+(finrank ℝ E:ℝ)*(tower t 816290)⁻¹ ≤ ((tower t 816270)⁻¹)^2 := by
     rw [zero_add]
     exact (le_mul_of_one_le_left (mul_nonneg (by positivity) (inv_pos.mpr (tower_pos _ _)).le)
-      (tower_one t 852880)).trans ((stable_small big a.dim).trans
+      (tower_one t 816280)).trans ((stable_small big a.dim).trans
         (div_le_self (sq_nonneg _) (by norm_num)))
   refine ⟨P,rP,fun R r v x hx n =>
     (capt.pull (inv_pos.mpr (tower_pos _ _)).le low u R r v x hx n).trans

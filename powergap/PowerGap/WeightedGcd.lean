@@ -24,12 +24,12 @@ namespace Spectrum
 set_option exponentiation.threshold 25000000
 
 theorem weighted_divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
-    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^848362) :
+    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^811762) :
     r*q.divisors.card ≤ t^311*q := by
   have big := divisorBase_start.trans base
   have scale : 2^primeCutoff ≤ t :=
     (Nat.le_add_left _ 6000001).trans (divisorBase_eq.ge.trans base)
-  have c : (2:ℕ)^(48840*primeCutoff) ≤ t^417408 := by
+  have c : (2:ℕ)^(48840*primeCutoff) ≤ t^454008 := by
     rw [mul_comm,pow_mul]
     exact (Nat.pow_le_pow_left scale 48840).trans (Nat.pow_le_pow_right (by omega) (by decide))
   apply le_of_pow_le_pow_left₀ (by decide : (4070:ℕ) ≠ 0) (Nat.zero_le _)
@@ -38,7 +38,7 @@ theorem weighted_divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
     _ ≤ (r*q^4069)*(2^(48840*primeCutoff)*q) := Nat.mul_le_mul (by
       rw [pow_succ' r 4069]
       exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left le _)) (divisor_degree hq.ne')
-    _ ≤ (t^848362*q^4069)*(t^417408*q) := Nat.mul_le_mul
+    _ ≤ (t^811762*q^4069)*(t^454008*q) := Nat.mul_le_mul
       (Nat.mul_le_mul_right _ cap) (Nat.mul_le_mul_right _ c)
     _ = _ := by rw [mul_mul_mul_comm,← pow_add,← pow_succ,← pow_mul]
 
@@ -70,7 +70,7 @@ private theorem weighted_step {j s : ℕ}
 set_option exponentiation.threshold 25000000
 
 theorem weighted_total {L : ℕ} {W : ℕ → ℝ} {S : ℕ → ℕ} (big : 6000001 ≤ t) (scale : divisorBase ≤ t)
-    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^848362)
+    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^811762)
     (hp : 0 ≤ a) (wp : ∀ j ∈ range L, 0 ≤ W j)
     (sp : ∀ j ∈ range L, 0 < S j)
     (order : ∀ j ∈ range L, q ∣ (j+1)*S j ∨ S j = M)

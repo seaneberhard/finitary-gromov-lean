@@ -44,7 +44,7 @@ theorem Ready.common (p : Ready big i h s R J K)
   refine pow_subset_pow_right (Ready.has_one p) (le_trans ?_ fits) x
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
-  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 852361)
+  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 815761)
   rw [Nat.sub_add_cancel (show 1 ≤ openingPowers t from le_trans (by decide : 1 ≤ 2)
     (openingPowers_two big))] at v
   exact (Nat.mul_le_mul hk hn).trans v

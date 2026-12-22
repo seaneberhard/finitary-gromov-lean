@@ -29,7 +29,7 @@ theorem relative_fourth (s : ScalarList J K) (f : fieldLine J K x ≤ Qᗮ) (n :
     (g : 18*h*w^2 ≤ q) (na : ‖offLine J K (offset Y) x‖ ≤ w)
     (l : MomentLaw μ t Q J K) (o : 4 ≤ momentOrder t (finrank ℝ E))
     (d : 12*(finrank ℝ Q+20) < finrank ℝ E)
-    (e : 8*(dR E)^6*(tower t 852810)⁻¹ ≤ q^2)
+    (e : 8*(dR E)^6*(tower t 816210)⁻¹ ≤ q^2)
     (m : ∀ r ∈ μ.atoms, ∀ s ∈ μ.atoms, OnPairs J K Q (offset (pulse Y r.2 s.2)) q) :
     ‖offLine J K (offset Y) x‖^4 ≤ (finrank ℝ E:ℝ)*
        (10*((finrank ℝ E:ℝ)^2+1)^4 + 2)*q^2 := by

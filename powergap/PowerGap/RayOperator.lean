@@ -28,7 +28,7 @@ theorem ray_input (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nb : ‖B‖ ≤ 1) (fx : x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      ‖x‖^2 * (2*‖frame B‖^2 + dR E * (tower t 852810)⁻¹) := by
+      ‖x‖^2 * (2*‖frame B‖^2 + dR E * (tower t 816210)⁻¹) := by
   by_cases z : x = 0
   · simp [z,Law.mean_const]
   have p := norm_pos_iff.mpr z
@@ -50,7 +50,7 @@ theorem ray_operator (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nb : ‖B‖ ≤ 1) (fc : ∀ x, C x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖frame (B*op U⁻¹*C)‖^2) ≤
-      ‖frame C‖^2 * (2*‖frame B‖^2 + dR E * (tower t 852810)⁻¹) := by
+      ‖frame C‖^2 * (2*‖frame B‖^2 + dR E * (tower t 816210)⁻¹) := by
   apply le_of_mul_le_mul_left _ (dR_pos (E := E))
   rw [← expect_scale,← mul_assoc,← vec_scale]
   let b := stdOrthonormalBasis ℝ E

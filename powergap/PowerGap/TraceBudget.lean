@@ -38,8 +38,8 @@ open TensorProduct BGT.Gap.Power.Rotations.Sketch.Spectrum
 theorem terminal_trace_budget (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : NoStart t e D J) (T : Finset (Rot E)) (safe : SafeFamily t D J T id)
     (thin : ThinFamily T id J)
-    (hlo : 3 ≤ k) (hhi : k ≤ 2000000) (fit : 2+(k+848363+19) ≤ j)
-    (cap : j+5 ≤ 852360+k) (lim : j ≤ min (e+1) 3000001) (top : i+2 ≤ 711016)
+    (hlo : 3 ≤ k) (hhi : k ≤ 2000000) (fit : 2+(k+811763+19) ≤ j)
+    (cap : j+5 ≤ 815760+k) (lim : j ≤ min (e+1) 3000001) (top : i+2 ≤ 725016)
     (ang : min (e+1) 3000001 < j+(i+i))
     (bad : ∀ x ∈ T, ∀ y ∈ T, invPower t (i+2) ≤ |tau (op (x⁻¹*y))| → ¬ RawOpening t J (x⁻¹*y)) :
     T.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
@@ -54,12 +54,12 @@ theorem terminal_trace_budget (big : 6000001 ≤ t) (scale : ArcScale t e (finra
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (lt_of_lt_of_le
     (by decide : 0 < 2) (openingPowers_two big))
-    (show openingPowers t ≤ t^848461 from Nat.pow_le_pow_right (by omega) (by decide))
+    (show openingPowers t ≤ t^811861 from Nat.pow_le_pow_right (by omega) (by decide))
     hlo hhi
-    (screen_arithmetic_OpeningFamily scale.lo) (by decide : 3 < 852360)
-    (by decide : 852360 < 852361)
-  have deg := degree_price big (show openingPowers t ≤ t^848363 from le_rfl) (finrank ℝ E) k
-  have decay : (tower t 852360)⁻¹^(finrank ℝ E*t^k) ≤
+    (screen_arithmetic_OpeningFamily scale.lo) (by decide : 3 < 815760)
+    (by decide : 815760 < 815761)
+  have deg := degree_price big (show openingPowers t ≤ t^811763 from le_rfl) (finrank ℝ E) k
+  have decay : (tower t 815760)⁻¹^(finrank ℝ E*t^k) ≤
       invPower t (i+1)^(finrank ℝ E*t^j) := by
     refine le_trans ?_ (resonance_decay_at (a := k) big (scale.large big) cap (by omega))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le

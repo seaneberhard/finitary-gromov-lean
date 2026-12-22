@@ -22,24 +22,24 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
 variable [DecidableEq (Rot F)]
 
 set_option maxHeartbeats 350000 in
-theorem denser_select (big : 6000001 ≤ v) (lo : v^271367 ≤ finrank ℝ F)
+theorem denser_select (big : 6000001 ≤ v) (lo : v^252815 ≤ finrank ℝ F)
     (hi : finrank ℝ F ≤ v^300001)
-    (ex : RankExpansion (MidLong.outer big) (v^269317) v (MidLong.stageCount v)
-      MidLong.blockRank (2^(v^271343)) (v^735979) (v^300001))
-    (seed : 2^(finrank ℝ F*v^271367) ≤ price s A ((MidLong.outer big).ρ 0)) :
-    ∃ k : ℕ, 0 < k ∧ 2*k ≤ 2^(v^271343) ∧
-      ¬ Cap s A k (2^(v^735979)) (k*(↑(2^(v^217138):ℕ):ℝ)⁻¹) := by
+    (ex : RankExpansion (MidLong.outer big) (v^250765) v (MidLong.stageCount v-v^32952)
+      MidLong.blockRank (2^(v^252791)) (v^729913) (v^300001))
+    (seed : 2^(finrank ℝ F*v^252815) ≤ price s A ((MidLong.outer big).ρ 0)) :
+    ∃ k : ℕ, 0 < k ∧ 2*k ≤ 2^(v^252791) ∧
+      ¬ Cap s A k (2^(v^729913)) (k*(↑(2^(v^236984):ℕ):ℝ)⁻¹) := by
   classical
   have vp : 0 < v := by omega
   have pos : 0 < finrank ℝ F := lt_of_lt_of_le (pow_pos vp _) lo
   have start := (one_lt_pow₀ (by decide : (1:ℕ) < 2)
-    (Nat.mul_pos pos (pow_pos vp 271367)).ne').trans_le seed
+    (Nat.mul_pos pos (pow_pos vp 252815)).ne').trans_le seed
   have room : Roomy (MidLong.outer big) := by unfold MidLong.outer; apply roomy_geometric
   obtain ⟨j,E,b₁,b₂,b₃,u,B,L,R,_,sub,dp,space,idx,tracks,dens,rank,mass,stop⟩ :=
     rank_selection (tighter (MidLong.outer big) room) (by omega) MidLong.blockRank_steps
       (fun e => Nat.pow_le_pow_right vp (MidLong.blockRank_base e))
       (MidLong.projected_power_room big (by decide))
-      (by unfold MidLong.stageCount;rw [← pow_add]) hi (denser_slots big lo hi)
+      (by refine (Nat.mul_le_mul_right _ (Nat.sub_le _ _)).trans ?_; unfold MidLong.stageCount;rw [← pow_add]) hi (denser_slots big lo hi)
       start (dense_linear le_rfl (denser_dense big _) seed)
   obtain ⟨k,len,f,a,b,apart⟩ := ex j u B dp space space idx rank dens mass stop
   have more : 1 < f.card := (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))).trans_lt b
@@ -50,15 +50,15 @@ theorem denser_select (big : 6000001 ≤ v) (lo : v^271367 ≤ finrank ℝ F)
     exact more.not_ge (g.trans_eq (by simp))
   refine ⟨k,kp,len,?_⟩
   intro cap
-  have small := denser_delta big idx
-  have x : 0 < (↑(2^(v^217138):ℕ):ℝ) := by positivity
-  have le : (↑(2^(v^217138):ℕ):ℝ)⁻¹ ≤ (MidLong.outer big).δ j := by
+  have small := denser_delta big (lt_of_lt_of_le idx (Nat.sub_le _ _))
+  have x : 0 < (↑(2^(v^236984):ℕ):ℝ) := by positivity
+  have le : (↑(2^(v^236984):ℕ):ℝ)⁻¹ ≤ (MidLong.outer big).δ j := by
     rw [← one_div,div_le_iff₀ x,mul_comm]
     exact le_trans (by norm_num) small
   change Tracks u A B L R (3/4*(MidLong.outer big).δ j) at tracks
   have cp : 0 ≤ (MidLong.outer big).δ j := (inv_nonneg.mpr x.le).trans le
   refine b.not_ge (cap.pullback tracks sub (by positivity) (by positivity) ?_ f a apart)
-  have y : (0:ℝ) ≤ ((↑(2^(v^271343):ℕ):ℝ)^100)⁻¹ := by positivity
+  have y : (0:ℝ) ≤ ((↑(2^(v^252791):ℕ):ℝ)^100)⁻¹ := by positivity
   linarith only [mul_le_mul_of_nonneg_left le (Nat.cast_nonneg k),y]
 
 end Sketch

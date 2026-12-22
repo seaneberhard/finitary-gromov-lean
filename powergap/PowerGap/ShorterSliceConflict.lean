@@ -301,7 +301,7 @@ variable [Nontrivial E] {μ : Law E} {t k n m : ℕ} {ε δ : ℝ}
 theorem restricted_displacement (d : MomentLaw μ t Q J K) (ord : 4 ≤ momentOrder t (finrank ℝ E))
     (units : ScalarList J K)
     (dim : 4*finrank ℝ Q + 8 + 8*n ≤ finrank ℝ E)
-    (err : dR E^8 * (tower t 570810)⁻¹ ≤ ε^2)
+    (err : dR E^8 * (tower t 606810)⁻¹ ≤ ε^2)
     (p : 0 ≤ ε) (norm : ‖A‖ ≤ 1) (rank : 2*finrank ℝ H < n^2)
     (tube : ∀ z ∈ μ.atoms, ∃ D ∈ H, ‖act z.2⁻¹ A - D‖ ≤ ε) :
     OnPairs J K Q A (√(dR E)*(2*ε)) := by
@@ -322,7 +322,7 @@ theorem relative_slice_rigidity (d : MomentLaw μ t Q J K) (ord : 4 ≤ momentOr
     (units : ScalarList J K)
     (dim : 4*finrank ℝ Q + 8 + 8*n ≤ finrank ℝ E)
     (fee : 2*(k+2*finrank ℝ Pᗮ*finrank ℝ E) ≤ n^2)
-    (err : dR E^8 * (tower t 570810)⁻¹ ≤ ε^2) (p : 0 ≤ ε)
+    (err : dR E^8 * (tower t 606810)⁻¹ ≤ ε^2) (p : 0 ≤ ε)
     (one : 1 ∈ S) (cap : SmallPacking S k m δ) (dn : 0 ≤ δ)
     (word : ∀ z ∈ μ.atoms, z.2⁻¹ * U * z.2 ∈ S)
     (small : ∀ z ∈ μ.atoms, SliceNorm P (offset (z.2⁻¹*U*z.2)) r)
@@ -698,7 +698,7 @@ theorem relative_fourth (s : ScalarList J K) (f : fieldLine J K x ≤ Qᗮ) (n :
     (g : 18*h*w^2 ≤ q) (na : ‖offLine J K (offset Y) x‖ ≤ w)
     (l : MomentLaw μ t Q J K) (o : 4 ≤ momentOrder t (finrank ℝ E))
     (d : 12*(finrank ℝ Q+20) < finrank ℝ E)
-    (e : 8*(dR E)^6*(tower t 570810)⁻¹ ≤ q^2)
+    (e : 8*(dR E)^6*(tower t 606810)⁻¹ ≤ q^2)
     (m : ∀ r ∈ μ.atoms, ∀ s ∈ μ.atoms, OnPairs J K Q (offset (pulse Y r.2 s.2)) q) :
     ‖offLine J K (offset Y) x‖^4 ≤ (finrank ℝ E:ℝ)*
        (10*((finrank ℝ E:ℝ)^2+1)^4 + 2)*q^2 := by
@@ -822,10 +822,10 @@ structure SliceRoom (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   positive : 0 < ζ
   precision : 18*h*(26*ζ)^2 ≤ q
   price : b*q ≤ ζ^2
-  gram : 8*(dR E)^6*(tower t 570810)⁻¹ ≤ q^2
+  gram : 8*(dR E)^6*(tower t 606810)⁻¹ ≤ q^2
   plane : 4*finrank ℝ Q+8+8*n ≤ finrank ℝ E
   slots : 2*(k+2*finrank ℝ (forbidden J K Q)*finrank ℝ E) ≤ n^2
-  moment : dR E^8*(tower t 570810)⁻¹ ≤ ε^2
+  moment : dR E^8*(tower t 606810)⁻¹ ≤ ε^2
   tolerance : 0 ≤ δ
   digits : δ+2*((k*m:ℕ)*(4*h*(26*ζ)))^2 ≤ ε
   entry : √(dR E)*(2*ε) ≤ q

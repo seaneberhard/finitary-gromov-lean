@@ -32,7 +32,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 196138) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 203616) (by decide) (by decide) (by decide)
 
 
 end Sketch

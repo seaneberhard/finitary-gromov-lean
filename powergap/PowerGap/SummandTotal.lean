@@ -35,11 +35,11 @@ variable {L : Finset (Rot E)}
 set_option maxHeartbeats 900000 in
 theorem PlaneBounds.total
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^3000001) 5) (wordEps (t^851900)))
+      (invPower (t^3000001) 5) (wordEps (t^815300)))
     (pay : SummandBudget t e i K₁ h₁ J₁ p₁ (finrank ℝ E) r l q ε σ ω ξ χ g w)
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i))
-    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^(2^(t^851900)) ⊆ D)
+    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^(2^(t^815300)) ⊆ D)
     (has : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
     (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t (i-3) J L)
     (y : W ∈ D) (light : PairAllowance (t^K₁) W p₁)

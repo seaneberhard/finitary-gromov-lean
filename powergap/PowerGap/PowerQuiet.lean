@@ -20,7 +20,7 @@ set_option exponentiation.threshold 25000000
 
 
 theorem quiet_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M)
-    (ms : M ≤ t^848362) (le : L ≤ M)
+    (ms : M ≤ t^811762) (le : L ≤ M)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
     (step : ∀ i ≤ M*M, ∀ j < i, A (1*i) → A (1*j) → A (1*(i-j)))
     (gain : ∀ j, 0 < j → j ≤ M → quality A W M j ≤ (t:ℝ)^3) :
@@ -48,10 +48,10 @@ theorem quiet_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 <
   rw [e,one_mul]
   exact gain _ (by omega) ((mem_range.mp hj).trans_le le)
 
-theorem loud_quality (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^848361)
+theorem loud_quality (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^811761)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (high : ∃ j, 0 < j ∧ j ≤ M ∧ (t:ℝ)^3 ≤ quality A W M j) :
-    ∃ k, 0 < k ∧ k ≤ M^848362 ∧ quality A W M 1 ≤ quality A W M k ∧
+    ∃ k, 0 < k ∧ k ≤ M^811762 ∧ quality A W M 1 ≤ quality A W M k ∧
       (t:ℝ)^3 ≤ quality A W M k ∧
       ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k := by
   obtain ⟨j,h,d,m⟩ := high
@@ -64,7 +64,7 @@ theorem loud_quality (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^848361)
     unfold g
     rw [mul_one]
     exact m.trans (f j (mem_Icc.mpr ⟨h,d⟩))
-  have cap (k : ℕ) : g k ≤ (t:ℝ)^848361 :=
+  have cap (k : ℕ) : g k ≤ (t:ℝ)^811761 :=
     (quality_le _ _ _ _ (unit _).1 (unit _).2).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,l,z⟩ := local_maximum (by omega : 2 ≤ t) mp
     ((one_lt_pow₀ tp (by decide : (3:ℕ) ≠ 0)).trans_le good) cap

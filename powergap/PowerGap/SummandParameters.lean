@@ -26,14 +26,14 @@ variable {t e i l d q k a b c r j u h : ℕ} {x y z : ℝ}
 
 structure Parameters (t e i d a K₁ h₁ J₁ p₁ z₁ : ℕ) : Prop where
   big : 6000001 ≤ t
-  lo : 1577996 ≤ e
+  lo : 1549996 ≤ e
   low : t^e ≤ d
   high : d ≤ t^(e+1)
   hi : d ≤ t^3000001
   start : 20 ≤ i
   stop : i ≤ 311557
   span : 2*a+K₁+2 ≤ 2*e
-  ranges : i ≤ h₁ ∧ h₁ ≤ K₁ ∧ K₁ ≤ 852000
+  ranges : i ≤ h₁ ∧ h₁ ≤ K₁ ∧ K₁ ≤ 815400
   mass : 384*d*p₁ < t^(e-h₁)*t^K₁
   reserve : 3000013 ≤ e+J₁-i
   fee : e+J₁-i < e+z₁

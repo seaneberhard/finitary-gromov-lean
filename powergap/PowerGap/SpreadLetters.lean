@@ -25,12 +25,12 @@ set_option exponentiation.threshold 25000000
 
 variable [FiniteDimensional ℝ E] {I : Type} [Finite I] {s : Finset I} {R : I → Rot E}
   {i h : ℕ} {big : 6000001 ≤ t}
-theorem spread_mix_room {e x y z : ℕ} (l : 1577995 ≤ e) (u : e ≤ 3000001)
-    (a : x = max 1200 ((e-1577995)/2+10))
+theorem spread_mix_room {e x y z : ℕ} (l : 1549995 ≤ e) (u : e ≤ 3000001)
+    (a : x = max 1200 ((e-1549995)/2+10))
     (b : y = x-min 208000 ((x-11)/3))
     (c : z = max 800 (y-(y-12)/3)) :
     Rotations.splitAt e+2+((z+z/37+10)+(z+z/37+10)) < e := by
-  have v : x ≤ 711301 := by omega
+  have v : x ≤ 725301 := by omega
   have g : (z+z/37+10)+(z+z/37+10) ≤ max 1800 x := by
     clear l u a
     omega
@@ -42,19 +42,19 @@ theorem spread_mix_room {e x y z : ℕ} (l : 1577995 ≤ e) (u : e ≤ 3000001)
 theorem spread_letters (p : Ready big i h s R J K) (d : Design law Q q t i h s R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives s R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^1577809) < f.card := by
+      2^(finrank ℝ E*t^1549809) < f.card := by
   let := Ready.nontrivial p
   obtain ⟨e,sc⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
-  let x := max 1200 ((e-1577995)/2+10)
+  let x := max 1200 ((e-1549995)/2+10)
   have l := sc.lo
   have h := sc.hi
   have low : 1200 ≤ x := by unfold x; omega
-  have high : x ≤ 711301 := by unfold x; omega
-  have u : 2*(invPower t x)^2 ≤ invPower t (e+1-1577989) := by
+  have high : x ≤ 725301 := by unfold x; omega
+  have u : 2*(invPower t x)^2 ≤ invPower t (e+1-1549989) := by
     rw [sq,invPower_mul]
     exact invPower_gain big (by unfold x; omega) (by norm_num)
-  obtain ⟨u,ss,large,far⟩ := Ready.scaled_packing (u := e+1-1577989)
+  obtain ⟨u,ss,large,far⟩ := Ready.scaled_packing (u := e+1-1549989)
     (sc.upto.trans (Nat.pow_le_pow_right (by omega) (by omega))) p (invPower_pos big _) u
   exact spread_amplify p d low (by omega) rfl rfl
     (all_scales p d sc.lower (by rw [sc.split_eq]; exact spread_mix_room l h rfl rfl rfl)) ss far large j

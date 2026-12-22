@@ -62,9 +62,9 @@ theorem rigid_rel (a : Ready big i h s U J K) :
 
 theorem common (a : Ready big i h s U J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures (relatives s U) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 852960)
-        (tower t 852840)⁻¹ Q := by
-  apply CaptureBudget.common (m := 2^(t^852850)) (g := (tower t 852860)⁻¹)
+      Captures (relatives s U) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 816360)
+        (tower t 816240)⁻¹ Q := by
+  apply CaptureBudget.common (m := 2^(t^816250)) (g := (tower t 816260)⁻¹)
     (τ := (outer big).τ i-4*blockTrack t i h)
   have p := (block_δ big i).le.trans (block_base big i h)
   refine ⟨rigid_rel a,capture_dim big a.rank,mul_nonneg p (tower_pos _ _).le,

@@ -31,7 +31,7 @@ variable {W X : Rot E} {b c : Finset (Rot E)}
 omit [FiniteDimensional ℝ E] in
 theorem terminal_shift (one : 1 ∈ D) :
     (((D^orbitLength t q j)^8)^(lastHorizon t)) ⊆
-      (D^orbitLength t q (j+t^843240))^8 := by
+      (D^orbitLength t q (j+t^806640))^8 := by
   rw [← pow_mul,← pow_mul,← pow_mul]
   apply pow_subset_pow_right one
   unfold orbitLength lastHorizon

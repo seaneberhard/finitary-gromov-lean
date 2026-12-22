@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{237}{263}=2.901140684\ldots
+\alpha_{\ast}=2+\frac{29}{31}=2.935483870\ldots
 $$
 
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+3000000/1578000>2+233/267$ in
+Lean proves $\alpha_{\ast}=1+3000000/1550000$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The fraction is exact.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
@@ -81,19 +81,19 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The proof uses a second application of the packing argument.
-[ShorterOrbitExclusion](powergap/PowerGap/ShorterOrbitExclusion.lean)
-uses shorter words. [FineShadow](powergap/PowerGap/FineShadow.lean)
-keeps that word length fixed as the required precision varies.
-[NestedScale](powergap/PowerGap/NestedScale.lean) converts these
-bounds to the dimensions needed for conjugacy cells.
-[ReserveExpansion](powergap/PowerGap/ReserveExpansion.lean) allows
-more stages for a second selection in large initial dimensions.
-In smaller dimensions the same number of rotations gives a larger
-count per dimension, so fewer stages suffice. On the longer branch,
-[DeepSelect](powergap/PowerGap/DeepSelect.lean) uses the remaining
-precision for a third selection. Its lower bound on the dimension
-pays for the digits in the final packing argument.
+The proof uses four versions of a shorter packing estimate.
+[Pace](powergap/PowerGap/PaceOrbitExclusion.lean),
+[Shorter](powergap/PowerGap/ShorterOrbitExclusion.lean) and
+[Closing](powergap/PowerGap/ClosingOrbitExclusion.lean) cover successive ranges of dimensions.
+[Faster](powergap/PowerGap/FasterOrbitExclusion.lean) handles the large remaining subspace in the last interval.
+[FineShadow](powergap/PowerGap/FineShadow.lean) keeps the word length fixed as the required precision varies.
+
+[ReserveExpansion](powergap/PowerGap/ReserveExpansion.lean) sets aside some stages for a second selection.
+A smaller initial dimension gives more rotations per dimension, so fewer stages suffice.
+[DeepSelect](powergap/PowerGap/DeepSelect.lean),
+[MidDeepSelect](powergap/PowerGap/MidDeepSelect.lean) and
+[LowDeepSelect](powergap/PowerGap/LowDeepSelect.lean) use the remaining precision in each range for a third selection.
+The resulting lower bound on the dimension pays for the digits in the final packing argument.
 During a split, [ConvexSelection](powergap/PowerGap/ConvexSelection.lean)
 uses the drop in the sum of the squared dimensions to pay for a
 more accurate record. [VariableRecords](powergap/PowerGap/VariableRecords.lean)

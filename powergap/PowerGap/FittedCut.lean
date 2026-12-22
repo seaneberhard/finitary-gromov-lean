@@ -31,7 +31,7 @@ set_option exponentiation.threshold 25000000
 theorem fitted_cut (a : Ready big i h s R J K) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s R) id v (blockTrack t i h*tower t 852960))
+    (fixed : moves (relatives s R) id v (blockTrack t i h*tower t 816360))
     (near : ‖sampled u (Qᗮ.starProjection ∘ v) - raw (Qᗮ.starProjection ∘ v)‖^2 ≤
       (power t 3000521)⁻¹ * samplingScale (power t 3000001) (finrank ℝ E)) :
     ∃ W : Submodule ℝ E, finrank ℝ W * t^508 ≤ finrank ℝ E ∧

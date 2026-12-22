@@ -39,29 +39,29 @@ theorem terminal_endpoint (vg : 16 ≤ v) (reach : u^3 ≤ v) (b : 0 < B) :
   exact lt_of_le_of_lt p ((Nat.pow_lt_pow_right (by omega : 1 < v/2)
     (by decide : 2*18000000 < 40000000)).trans_le (Nat.le_mul_of_pos_right _ b))
 
-theorem terminal_inputs (big : 6000001 ≤ t) (lo : t^14350000 ≤ u) (hi : u^2 ≤ 2^t) :
-    t^4 ≤ u^18000000 ∧ u^18000000 ≤ (2^t)^14350000 ∧ t^12 ≤ u^843000 ∧
-    120000000*u^843000 ≤ u^843018 ∧ 104*u^843000+t^7 ≤ 2^(t^2) ∧
-    t^8 ≤ u^843018 ∧ 0 < u^843000 := by
+theorem terminal_inputs (big : 6000001 ≤ t) (lo : t^14600000 ≤ u) (hi : u^2 ≤ 2^t) :
+    t^4 ≤ u^18000000 ∧ u^18000000 ≤ (2^t)^14600000 ∧ t^12 ≤ u^806400 ∧
+    120000000*u^806400 ≤ u^806418 ∧ 104*u^806400+t^7 ≤ 2^(t^2) ∧
+    t^8 ≤ u^806418 ∧ 0 < u^806400 := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo
   have weak := (Nat.le_self_pow (by decide : (2:ℕ) ≠ 0) u).trans hi
-  have b : t^12 ≤ u^843000 := (Nat.pow_le_pow_right tp
-    (by decide : 12 ≤ 14350000)).trans (lo.trans (Nat.le_self_pow
-      (by decide : (843000:ℕ) ≠ 0) u))
+  have b : t^12 ≤ u^806400 := (Nat.pow_le_pow_right tp
+    (by decide : 12 ≤ 14600000)).trans (lo.trans (Nat.le_self_pow
+      (by decide : (806400:ℕ) ≠ 0) u))
   have q : 120000000 ≤ u := (by decide : 120000000 ≤ 6000001^2).trans ((Nat.pow_le_pow_left
-    big 2).trans ((Nat.pow_le_pow_right tp (by decide : 2 ≤ 14350000)).trans lo))
-  have c : 120000000*u^843000 ≤ u^843018 :=
-    (Nat.mul_le_mul_right (u^843000) q).trans ((pow_succ' u 843000).symm.trans_le
-      (Nat.pow_le_pow_right up (by decide : 843000+1 ≤ 843018)))
-  refine ⟨(Nat.pow_le_pow_right tp (by decide : 4 ≤ 14350000)).trans (lo.trans
+    big 2).trans ((Nat.pow_le_pow_right tp (by decide : 2 ≤ 14600000)).trans lo))
+  have c : 120000000*u^806400 ≤ u^806418 :=
+    (Nat.mul_le_mul_right (u^806400) q).trans ((pow_succ' u 806400).symm.trans_le
+      (Nat.pow_le_pow_right up (by decide : 806400+1 ≤ 806418)))
+  refine ⟨(Nat.pow_le_pow_right tp (by decide : 4 ≤ 14600000)).trans (lo.trans
       (Nat.le_self_pow (by decide : (18000000:ℕ) ≠ 0) u)),
     ?_, b,c,?_,(Nat.pow_le_pow_right tp (by decide : 8 ≤ 12)).trans (b.trans
       (Nat.pow_le_pow_right up (by decide))),by positivity⟩
   · rw [show 18000000 = 2*9000000 by decide,pow_mul]
     exact (Nat.pow_le_pow_left hi _).trans (Nat.pow_le_pow_right (by positivity) (by decide))
   have w := (Nat.pow_le_pow_right tp (by decide : 7 ≤ 12)).trans b
-  refine le_trans (by omega : 104*u^843000+t^7 ≤ u^843018) ((Nat.pow_le_pow_left weak _).trans ?_)
+  refine le_trans (by omega : 104*u^806400+t^7 ≤ u^806418) ((Nat.pow_le_pow_left weak _).trans ?_)
   rw [← pow_mul,sq t]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 

@@ -28,11 +28,11 @@ structure Design (ν : Law E) (Q : Submodule ℝ E) (q t i h : ℕ) (s : Finset 
     (U : A → Rot E) (J K : E →L[ℝ] E) [FiniteDimensional ℝ E] : Prop where
   rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))
   short : ν.Short (relatives s U) (2*q)
-  length : q ≤ 2^(t^1577963)
-  error : q*blockTrack t i h ≤ (tower t 852925)⁻¹
+  length : q ≤ 2^(t^1549963)
+  error : q*blockTrack t i h ≤ (tower t 816325)⁻¹
   sym : Reversible ν
   moments : MomentLaw ν t Q J K
-  stable : Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 852975)
+  stable : Fixed (relatives s U) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 816375)
 
 variable [FiniteDimensional ℝ E] {q : ℕ}
 
@@ -45,7 +45,7 @@ theorem Design.right (d : Design law Q q t i h s U J K) (v : Admissible Q J K V)
     {I : Type} [Fintype I] (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1) :
     |law.mean (fun Y => testProd z w Y⁻¹) - law.mean (fun Y => testProd z w (V*Y⁻¹))| ≤
-      (tower t 852810)⁻¹ := by
+      (tower t 816210)⁻¹ := by
   rw [d.sym (testProd z w),d.sym (fun U => testProd z w (V*U))]
   exact d.moments V v ord z w n m
 
@@ -53,7 +53,7 @@ theorem Design.left (d : Design law Q q t i h s U J K)
     {I : Type} [Fintype I] (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (z w : I → E) (n : ∀ i, ‖z i‖ ≤ 1) (m : ∀ i, ‖w i‖ ≤ 1)
     (v : Admissible Q J K V) :
-    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 852810)⁻¹ :=
+    |law.mean (testProd z w) - law.mean (fun Y => testProd z w (V*Y))| ≤ (tower t 816210)⁻¹ :=
   d.moments V v ord z w n m
 
 end Sketch

@@ -921,7 +921,7 @@ def deep (j : {a // a ≠ i}) (X : Tail j D) (x : I → D) :=
   tailEntry j X ((splitAt i D x).2)
 
 omit [DecidableEq D] in
-theorem deep_ignores (j : {a // a ≠ i}) (X : Tail j D) :
+theorem inner_deep_ignores (j : {a // a ≠ i}) (X : Tail j D) :
     Ignores i (deep j X) ∧ Ignores j.val (deep j X) := by
   have e (x : I → D) : deep j X x = ⟪X,tails j D (fun k => x k.val.val)⟫ := rfl
   constructor
@@ -939,7 +939,7 @@ theorem deep_ignores (j : {a // a ≠ i}) (X : Tail j D) :
   rw [p]
 
 omit [DecidableEq D] in
-theorem deep_energy (j : {a // a ≠ i}) (X : Tail j D) :
+theorem inner_deep_energy (j : {a // a ≠ i}) (X : Tail j D) :
     energy (deep j X) = (Fintype.card D:ℝ)^2*‖X‖^2 := by
   rw [energy,← (splitAt i D).symm.sum_comp,Fintype.sum_prod_type]
   simp only [deep,Equiv.apply_symm_apply,sum_const,card_univ,nsmul_eq_mul]

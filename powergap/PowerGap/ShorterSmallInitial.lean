@@ -38,12 +38,12 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 38649) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 40649) (by decide) (by decide) (by decide)
 
 /-- An asymmetric packing bound, with no induction on the dimension. -/
 theorem projected_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
     (mp : 0 < m) (dim : m ≤ T^300001) :
-    CoveredProducts (2^(T^61800)) m (2^(m*u^272399)) (u^572404) := by
+    CoveredProducts (2^(T^64800)) m (2^(m*u^270899)) (u^570904) := by
   have b : 6000001 ≤ T := divisorBase_start.trans scale
   intro F _ _ _ _ W B
   exact rank_scale mp dim b le
@@ -191,7 +191,7 @@ set_option exponentiation.threshold 25000000
 
 def PilotScale (u : ℕ) :=
   ∀ v ≥ u, ∀ x ≥ v, ∀ m : ℕ, 0 < m → m ≤ v^300001 →
-    CoveredProducts (2^(v^65700)) m (2^(m*x^270449)) (x^570454)
+    CoveredProducts (2^(v^70200)) m (2^(m*x^268199)) (x^568204)
 
 variable {u e d i r b B v x y : ℕ}
 
@@ -207,7 +207,7 @@ theorem pilot_scale (base : divisorBase ≤ u) : PilotScale u := by
 
 def RapidScale (u : ℕ) :=
   ∀ v ≥ u, ∀ x ≥ v, ∀ m : ℕ, 0 < m → m ≤ v^300001 →
-    CoveredProducts (2^(v^61800)) m (2^(m*x^272399)) (x^572404)
+    CoveredProducts (2^(v^64800)) m (2^(m*x^270899)) (x^570904)
 
 theorem rapid_scale (base : divisorBase ≤ u) : RapidScale u := by
   have c : Rapid.Sketch.primeCutoff ≤ primeCutoff := by

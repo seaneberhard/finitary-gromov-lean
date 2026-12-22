@@ -1,0 +1,818 @@
+/- Lean proofs for the group growth gap, 21 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.PaceRapidCappedLoss
+public import PowerGap.PaceRapidPenaltyRotation
+public import PowerGap.PaceRapidPrelude
+public import PowerGap.PilotPrelude
+
+/-! Reserve a common subspace for all small approximately invariant projections. The choice depends only on the weak alphabet. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Pace.Rapid
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+set_option exponentiation.threshold 2800000
+variable {t k m j q d : ℕ} {big : 6000001 ≤ t}
+
+theorem weak_space (big : 6000001 ≤ t) (large : t^293598 ≤ d) :
+    3*(2*t^280668) ≤ d := by
+  have p : 0 < t := by omega
+  rw [← mul_assoc]
+  exact (Nat.mul_le_mul_right _ (by omega : 6 ≤ t)).trans
+    ((pow_succ' t 280668).symm.le.trans ((Nat.pow_le_pow_right p (by decide)).trans large))
+
+theorem weak_capture_cost (big : 6000001 ≤ t) (k : ℕ) (dim : d ≤ t^300000) :
+    (d:ℝ)^2 * (((tower t 40)⁻¹)⁻¹*(tower t 30*slack big k 110)) ≤ (weak big).τ k := by
+  rw [inv_inv,← mul_assoc (tower t 40),← mul_assoc]
+  refine (slack_grows big k (by decide : 110 < 111) ?_).trans
+    (slack_bound big k (by decide))
+  have c := tower_pos t 40
+  have y := tower_pos t 30
+  calc
+    _ ≤ (tower t 40)^2 * (tower t 40*tower t 40) := by
+      gcongr
+      · exact weak_dim big dim _ (by decide)
+      · exact tower_mono big (by decide)
+    _ = (tower t 40)^4 := by ring
+    _ ≤ _ := tower_raise big (by decide) (by omega)
+
+theorem weak_capture_small (big : 6000001 ≤ t) (dim : d ≤ t^300000) :
+    tower t 30*((d:ℝ)*(tower t 40)⁻¹) ≤ ((tower t 10)⁻¹)^2/4 := by
+  let B := tower t 30
+  have bp : 0 < B := tower_pos _ _
+  have c : 4 ≤ B := le_trans (by norm_num) (tower_big big 30 (by decide))
+  have d' : (d:ℝ) ≤ B := weak_dim big dim 30 (by decide)
+  have a : tower t 10 ≤ B := tower_mono big (by decide)
+  rw [inv_pow,← mul_assoc,← div_eq_mul_inv,← one_div,div_div,
+    div_le_div_iff₀ (tower_pos _ _) (mul_pos (pow_pos (tower_pos _ _) _) (by norm_num)),one_mul]
+  have p := tower_pos t 10
+  calc
+    _ ≤ B*B*(B^2*B) := by gcongr
+    _ = B^5 := by ring
+    _ ≤ _ := tower_raise big (by decide) (by omega)
+
+theorem weak_capture_large (big : 6000001 ≤ t) (dim : d ≤ t^300000) :
+    (d:ℝ) < tower t 30*(((tower t 10)⁻¹)^2/4) := by
+  let B := tower t 10
+  have bp : 0 < B := tower_pos _ _
+  have c : 4 < B := lt_of_lt_of_le (by norm_num) (tower_big big 10 (by decide))
+  have d' : (d:ℝ) ≤ B := weak_dim big dim 10 (by decide)
+  rw [inv_pow,← one_div,div_div,← mul_div_assoc,mul_one,
+    lt_div_iff₀ (mul_pos (pow_pos bp _) (by norm_num))]
+  calc
+    _ ≤ B*(B^2*4) := by gcongr
+    _ < B*(B^2*B) := by gcongr
+    _ = B^4 := by ring
+    _ ≤ _ := tower_raise big (by decide) (by omega)
+
+end Sketch
+end BGT.Gap.Power.Rotations.Pace.Rapid
+end
+
+/-! A common subspace captures every small projection that is approximately fixed by the weak letters. This uses no Gaussian hypothesis. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Pace.Rapid
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ProbabilityTheory MeasureTheory InnerProductSpace
+set_option exponentiation.threshold 2800000
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {a b r : ℝ} {x y z w g h : F}
+
+variable {t k q : ℕ} {big : 6000001 ≤ t}
+
+variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
+
+variable {W Z : Rot F → ℝ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {δ : ℝ}
+
+open TensorProduct
+variable {M N : F ⊗[ℝ] F} {U V R : Rot F} {s L : ℝ}
+
+variable [DecidableEq (Rot F)]
+
+variable [FiniteDimensional ℝ F]
+
+variable [MeasurableSpace F] [BorelSpace F] {I : Type} [Fintype I] [Nonempty I]
+  {e : OrthonormalBasis I ℝ F}
+
+open Submodule
+variable {A : Type} [Finite A] {u s₀ : Finset A} {B : A → Rot F} {Q T : Submodule ℝ F}
+
+omit [MeasurableSpace F] [BorelSpace F] [DecidableEq (Rot F)] in
+theorem WeakFamily.dim (a : WeakFamily big k u B) : finrank ℝ F ≤ t^300000 :=
+  (Nat.le_add_right _ _).trans a.room
+
+omit [MeasurableSpace F] [BorelSpace F] in
+theorem WeakFamily.rotation_rigid (a : WeakFamily big k u B) :
+    Rigid (relatives u B) (fun V => op V) (t^280668) ((weak big).τ k) := by
+  obtain ⟨b,h⟩ := a.ne
+  have rig : Rigid u (fun i => op ((B b)⁻¹*B i)) (t^280668) ((weak big).τ k) :=
+    a.rigid.rigid (Subset.rfl) (Nat.le_mul_of_pos_left _ (by positivity)) h
+  intro Q p
+  exact rig Q (fun i hi => p _ (mem_image.mpr ⟨(b,i),mem_product.mpr ⟨h,hi⟩,rfl⟩))
+
+omit [MeasurableSpace F] [BorelSpace F] in
+theorem WeakFamily.large_rigid (a : WeakFamily big k u B) :
+    Rigid (relatives u B) (fun V => op V) (2*t^280668) ((weak big).τ k) := by
+  intro Q p
+  rcases a.rotation_rigid Q p with e|e
+  · exact .inl (e.trans_le (Nat.le_mul_of_pos_left _ (by decide)))
+  · exact .inr (e.trans_le (Nat.le_mul_of_pos_left _ (by decide)))
+
+omit [MeasurableSpace F] [BorelSpace F] in
+theorem WeakFamily.common (a : WeakFamily big k u B) :
+    ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ 2*t^280668 ∧
+      Captures (relatives u B) id (2*t^280668) (slack big k 110) (tower t 10)⁻¹ Q := by
+  apply CaptureBudget.common (m := 2^(t^30)) (g := (tower t 40)⁻¹)
+    (τ := (weak big).τ k)
+  refine ⟨a.large_rigid,weak_space big a.rank,(slack_pos _ _ _).le,
+    inv_pos.mpr (tower_pos _ _),?_,inv_nonneg.mpr (tower_pos _ _).le,?_,?_⟩
+  all_goals rw [Nat.cast_pow,Nat.cast_ofNat]
+  · exact weak_capture_cost big k a.dim
+  · exact weak_capture_small big a.dim
+  · exact weak_capture_large big a.dim
+
+end Sketch
+end BGT.Gap.Power.Rotations.Pace.Rapid
+end
+
+/-! For each input direction cut the covariance of the transverse residual at its median, away from an exceptional subspace. Every exceptional subspace is captured by the same projection. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Pace.Rapid
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ProbabilityTheory MeasureTheory InnerProductSpace
+set_option exponentiation.threshold 2800000
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {a b r : ℝ} {x y z w g h : F}
+
+variable {t k q : ℕ} {big : 6000001 ≤ t}
+
+variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
+
+variable {W Z : Rot F → ℝ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {δ : ℝ}
+
+open TensorProduct
+variable {M N : F ⊗[ℝ] F} {U V R : Rot F} {s L : ℝ}
+
+variable [DecidableEq (Rot F)]
+
+variable [FiniteDimensional ℝ F]
+
+variable [MeasurableSpace F] [BorelSpace F] {I : Type} [Fintype I] [Nonempty I]
+  {e : OrthonormalBasis I ℝ F}
+
+open Submodule
+variable {A : Type} [Finite A] {u s₀ : Finset A} {B : A → Rot F} {Q T : Submodule ℝ F}
+
+theorem median_gap (big : 6000001 ≤ t) (k : ℕ) {d : ℕ} (dim : d ≤ t^300000) :
+    (d:ℝ)^2 * (((tower t 5)⁻¹)⁻¹ * slack big k 102) ≤ slack big k 103 := by
+  rw [inv_inv,← mul_assoc]
+  refine slack_grows big k (by decide) ?_
+  refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _)
+    (weak_dim big dim 5 (by decide)) 2) (tower_pos t 5).le).trans ?_
+  rw [← pow_succ]
+  exact tower_raise big (by decide) (by omega)
+
+theorem median_width (big : 6000001 ≤ t) {d : ℕ} (dim : d ≤ t^300000) :
+    (d:ℝ)*(tower t 5)⁻¹ ≤ (tower t 4)⁻¹ := by
+  rw [← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
+  refine (mul_le_mul_of_nonneg_right (weak_dim big dim 4 (by decide))
+    (tower_pos t 4).le).trans ?_
+  rw [← sq]
+  exact tower_raise big (by decide) (by omega)
+
+structure MedianCut (big : 6000001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (f : F → F)
+    (T : Submodule ℝ F) : Prop where
+  rank : finrank ℝ T ≤ 2*t^280668
+  stable : Fixed P id T.starProjection (slack big k 103)
+  scalar : ∃ θ : ℝ, ‖Tᗮ.starProjection * (mat (moment f) - θ • 1)‖ ≤ (tower t 4)⁻¹
+
+theorem WeakFamily.cut [Nontrivial F] (a : WeakFamily big k u B)
+    (law : WeakLaw big k (relatives u B) ν) (p : ‖x‖ ≤ 1)
+    (fix : correction e ν (temp t) M = M) :
+    ∃ T, MedianCut big k (relatives u B) (transverse ν (temp t) x M) T := by
+  have space := weak_space big a.rank
+  have rp : 0 < t^280668 := pow_pos (by omega) _
+  have symm := moment_symmetric (transverse_cont ν (temp_pos big) p M)
+    (transverse_le ν (temp t) p M)
+  have near := median_gap big k a.dim
+  obtain ⟨θ,T,_,rank,c,res⟩ := a.rotation_rigid.median rp (by omega) symm
+    (law.fixed_residual p fix) (inv_pos.mpr (tower_pos _ _))
+    (near.trans (slack_bound big k (by decide)))
+  exact ⟨T,rank.le,fun V h => (c V h).trans near,θ,res.trans (median_width big a.dim)⟩
+
+omit [MeasurableSpace F] [BorelSpace F] [DecidableEq (Rot F)] in
+theorem capture_sq {m : ℕ} (a : Captures P id m s δ Q) (rank : finrank ℝ T ≤ m)
+    (c : Fixed P id T.starProjection s) (dp : 0 ≤ δ) (p : ‖y‖ ≤ 1) :
+    ‖T.starProjection y‖^2 ≤ 2*‖Q.starProjection y‖^2 + 2*δ^2 := by
+  have l := a.unit rank c (Qᗮ.starProjection_apply_mem y)
+  have d := l.trans (mul_le_of_le_one_right dp ((Qᗮ.norm_starProjection_apply_le y).trans p))
+  have b : ‖T.starProjection y‖ ≤ ‖Q.starProjection y‖ + δ := by
+    nth_rw 1 [← starProjection_add_starProjection_orthogonal (K := Q) y]
+    rw [map_add]
+    exact (norm_add_le _ _).trans (add_le_add (T.norm_starProjection_apply_le _) d)
+  exact (pow_le_pow_left₀ (norm_nonneg _) b _).trans (by
+    linarith only [sq_nonneg (‖Q.starProjection y‖-δ)])
+
+end Sketch
+end BGT.Gap.Power.Rotations.Pace.Rapid
+end
+
+/-! Discard the basis vectors for which the projection onto the common exceptional space is too large on average. The discarded fraction fits the cap-counting budget. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Pace.Rapid
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+set_option exponentiation.threshold 2800000
+variable {t : ℕ}
+
+theorem few_large {I : Type} [Fintype I] [Nonempty I] {m : I → ℝ}
+    {a b : ℝ} (p : 0 < a) (n : ∀ i, 0 ≤ m i) (c : univ.expect m ≤ b*a) :
+    ∃ s : Finset I, (s.card:ℝ) ≤ (Fintype.card I:ℝ)*b ∧ ∀ i ∉ s, m i ≤ a := by
+  classical
+  let s := univ.filter fun i => a < m i
+  refine ⟨s,?_,fun i hi => le_of_not_gt fun h => hi (mem_filter.mpr ⟨mem_univ _,h⟩)⟩
+  rw [Fintype.expect_eq_sum_div_card,div_le_iff₀ (by positivity)] at c
+  have u : (s.card:ℝ)*a = ∑ _j ∈ s, a := by rw [sum_const,nsmul_eq_mul]
+  apply le_of_mul_le_mul_right _ p
+  rw [u]
+  refine le_trans ?_ (c.trans_eq (by ring))
+  exact (sum_le_sum (fun j hj => (mem_filter.mp hj).2.le)).trans
+    (sum_le_sum_of_subset_of_nonneg (subset_univ _) fun i _ _ => n _)
+
+theorem few_budget (big : 6000001 ≤ t) {m d : ℕ}
+    (r : m ≤ 2*t^280668) (dim : t^293598 ≤ d) :
+    (m:ℝ)*(8/(d:ℝ)) ≤ 1/16*invPower t 12922 := by
+  have rp : 0 < (d:ℝ) := lt_of_lt_of_le (power_pos big 293598) (Nat.cast_le.mpr dim)
+  have z : (m:ℝ) ≤ 2*power t 280668 := by unfold power; exact_mod_cast r
+  have w := invPower_pos big 12922
+  rw [← mul_div_assoc,div_le_iff₀ rp]
+  refine (mul_le_mul_of_nonneg_right z (by norm_num : (0:ℝ) ≤ 8)).trans ?_
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left
+    (show power t 293598 ≤ (d:ℝ) from Nat.cast_le.mpr dim)
+    (show 0 ≤ 1/16*invPower t 12922 by positivity))
+  rw [div_mul_eq_mul_div,one_mul,invPower,div_mul_eq_mul_div,
+    le_div_iff₀ (by norm_num),← div_eq_inv_mul,le_div_iff₀ (power_pos big _)]
+  rw [show 2*power t 280668*8*16*power t 12922 =
+    256*(power t 280668*power t 12922) by ring,power_mul]
+  exact power_gain big (by decide) (by norm_num)
+
+theorem few_removed (big : 6000001 ≤ t) :
+    2*invPower t 12922 + 2*((tower t 10)⁻¹)^2 ≤ invPower t 12920 := by
+  have p := tower_pos t 10
+  have v := inv_pos.mpr p
+  have g : ((tower t 10)⁻¹)^2 ≤ invPower t 12922 := by
+    refine (sq_le v.le ((inv_le_one₀ p).mpr (tower_one _ _))).trans ?_
+    exact (inv_le_inv₀ p (power_pos big _)).mpr (polynomial_le_tower big (by decide) _ (by decide))
+  linarith only [g,invPower_gain big (by decide : 12920 < 12922)
+    (by norm_num : (4:ℝ) ≤ 6000001)]
+
+end Sketch
+end BGT.Gap.Power.Rotations.Pace.Rapid
+end
+
+/-! After projecting off the median exception the mean square loss fits the budget for every input apart from a small list. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Pace.Rapid
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ProbabilityTheory MeasureTheory InnerProductSpace
+set_option exponentiation.threshold 2800000
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {a b r : ℝ} {x y z w g h : F}
+
+variable {t k q : ℕ} {big : 6000001 ≤ t}
+
+variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
+
+variable {W Z : Rot F → ℝ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {δ : ℝ}
+
+open TensorProduct
+variable {M N : F ⊗[ℝ] F} {U V R : Rot F} {s L : ℝ}
+
+variable [DecidableEq (Rot F)]
+
+variable [FiniteDimensional ℝ F]
+
+variable [MeasurableSpace F] [BorelSpace F] {I : Type} [Fintype I] [Nonempty I]
+  {e : OrthonormalBasis I ℝ F}
+
+open Submodule
+variable {A : Type} [Finite A] {u s₀ : Finset A} {B : A → Rot F} {Q T : Submodule ℝ F}
+
+def meanSq (f : F → F) : ℝ := ∫ g, ‖f g‖^2 ∂stdGaussian F
+
+def projected (T : Submodule ℝ F) (f : F → F) (g : F) := T.starProjection (f g)
+
+omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] in
+theorem projected_cont (T : Submodule ℝ F) (c : Continuous f) : Continuous (projected T f) :=
+  T.starProjection.continuous.comp c
+
+omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] in
+theorem projected_le (T : Submodule ℝ F) (b : ∀ g, ‖f g‖ ≤ 1) (g : F) :
+    ‖projected T f g‖ ≤ 1 := (T.norm_starProjection_apply_le _).trans (b g)
+
+omit [DecidableEq (Rot F)] in
+theorem meanSq_int (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) :
+    Integrable (fun g => ‖f g‖^2) (stdGaussian F) :=
+  unit_integrable (c.norm.pow 2).aestronglyMeasurable (c := 1)
+    fun g => (Real.norm_of_nonneg (sq_nonneg _)).le.trans (pow_le_one₀ (norm_nonneg _) (b g))
+
+omit [DecidableEq (Rot F)] in
+theorem MedianCut.removed (a : MedianCut big k P f T)
+    (h : Captures P id (2*t^280668) (slack big k 110) (tower t 10)⁻¹ Q)
+    (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (ok : meanSq (projected Q f) ≤ invPower t 12922) :
+    meanSq (projected T f) ≤ invPower t 12920 := by
+  have v := (meanSq_int (projected_cont Q c) (projected_le Q b)).const_mul 2
+  have z := integrable_const (μ := stdGaussian F) (2*((tower t 10)⁻¹)^2)
+  have stable : Fixed P id T.starProjection (slack big k 110) :=
+    fun V p => (a.stable V p).trans (slack_mono _ _ (by decide))
+  refine (integral_mono_of_nonneg (.of_forall fun _ => sq_nonneg _) (v.add z)
+    (.of_forall fun g => capture_sq h a.rank stable (inv_pos.mpr (tower_pos _ _)).le
+      (b g))).trans ?_
+  simp only [Pi.add_apply]
+  rw [integral_add v z,integral_const_mul,integral_const,probReal_univ,one_smul]
+  exact (add_le_add (mul_le_mul_of_nonneg_left ok (by norm_num)) le_rfl).trans (few_removed big)
+
+theorem WeakFamily.good_inputs [Nontrivial F] (a : WeakFamily big k u B)
+    (law : WeakLaw big k (relatives u B) ν) (fix : correction e ν (temp t) M = M) :
+    ∃ s : Finset I, (s.card:ℝ) ≤ (Fintype.card I:ℝ)*(1/16) ∧
+      ∀ i ∉ s, ∃ T, MedianCut big k (relatives u B) (transverse ν (temp t) (e i) M) T ∧
+        meanSq (projected T (transverse ν (temp t) (e i) M)) ≤ invPower t 12920 := by
+  obtain ⟨Q,r,h⟩ := a.common
+  let m (i : I) := meanSq (projected Q (transverse ν (temp t) (e i) M))
+  have p (i : I) : 0 ≤ m i := integral_nonneg (fun _ => sq_nonneg _)
+  have u := (residual_subspace e (temp_pos big) (temp_dim a.dim) fix Q).trans
+    (few_budget big r a.rank)
+  obtain ⟨s,z,d⟩ := few_large (invPower_pos big _) p u
+  refine ⟨s,z,fun i hi => ?_⟩
+  have q := (e.orthonormal.norm_eq_one i).le
+  obtain ⟨T,b⟩ := a.cut law q fix
+  exact ⟨T,b,b.removed h (transverse_cont ν (temp_pos big) q M)
+    (transverse_le ν _ q M) (d i hi)⟩
+
+end Sketch
+end BGT.Gap.Power.Rotations.Pace.Rapid
+end
+
+/-! Uniform control of the projected field at all Gaussian inputs. The commutator error is used just at the letters. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Pace.Rapid
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ProbabilityTheory MeasureTheory InnerProductSpace
+set_option exponentiation.threshold 2800000
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {a b r : ℝ} {x y z w g h : F}
+
+variable {t k q : ℕ} {big : 6000001 ≤ t}
+
+variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
+
+variable {W Z : Rot F → ℝ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {δ : ℝ}
+
+open TensorProduct
+variable {M N : F ⊗[ℝ] F} {U V R : Rot F} {s L : ℝ}
+
+variable [DecidableEq (Rot F)]
+
+variable [FiniteDimensional ℝ F]
+
+variable [MeasurableSpace F] [BorelSpace F] {I : Type} [Fintype I] [Nonempty I]
+  {e : OrthonormalBasis I ℝ F}
+
+open Submodule
+variable {A : Type} [Finite A] {u s₀ : Finset A} {B : A → Rot F} {Q T : Submodule ℝ F}
+
+omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] in
+theorem transverse_move [Nontrivial F] (ν : Law F) (lp : 1 ≤ L) (p : ‖x‖ ≤ 1)
+    (M : F ⊗[ℝ] F) (g h : F) :
+    ‖transverse ν L x M g-transverse ν L x M h‖ ≤ 12*L*‖g-h‖ := by
+  have d : 1 ≤ √(dR F) := Real.one_le_sqrt.mpr dR_one
+  have y := zero_lt_one.trans_le d
+  have z := (le_mul_of_one_le_left (norm_nonneg _) d).trans (radial_move y g h)
+  refine (away_move (radial_small y g) (radial_small y h)
+    (response_le ν L M (reward L h) p) (fieldAt ν L x M g)).trans ?_
+  have c := field_move ν (zero_lt_one.trans_le lp) p M g h
+  change ‖fieldAt ν L x M g-fieldAt ν L x M h‖ + 2*_ ≤ _
+  linarith only [c,z,le_mul_of_one_le_left (norm_nonneg (g-h)) lp]
+
+omit [DecidableEq (Rot F)] [MeasurableSpace F] [BorelSpace F] in
+theorem projected_rot (p : ‖f g‖ ≤ 1) (c : commError T.starProjection V ≤ a)
+    (b : ‖V (f g)-f (V g)‖ ≤ r) :
+    ‖V (projected Tᗮ f g)-projected Tᗮ f (V g)‖ ≤ a+r := by
+  have d : ‖Tᗮ.starProjection * op V-op V*Tᗮ.starProjection‖ ≤ a := by
+    rw [opposite,norm_sub_rev]
+    exact c
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (Tᗮ.starProjection (V (f g))) _).trans
+    (add_le_add ?_ ?_)
+  · rw [norm_sub_rev]
+    exact (ContinuousLinearMap.le_opNorm _ _).trans
+      ((mul_le_of_le_one_right (norm_nonneg _) p).trans d)
+  · rw [projected,← map_sub]
+    exact (Tᗮ.norm_starProjection_apply_le _).trans b
+
+structure SmoothField (big : 6000001 ≤ t) (k : ℕ) (P : Finset (Rot F)) (f : F → F) : Prop where
+  cont : Continuous f
+  bound : ∀ g, ‖f g‖ ≤ 1
+  move : ∀ g h, ‖f g-f h‖ ≤ 12*power t 910000*‖g-h‖
+  rot : ∀ V ∈ P, ∀ g, ‖V (f g)-f (V g)‖ ≤ slack big k 104
+
+theorem MedianCut.smooth [Nontrivial F] (law : WeakLaw big k P ν)
+    (p : ‖x‖ ≤ 1) (fix : correction e ν (temp t) M = M)
+    (a : MedianCut big k P (transverse ν (temp t) x M) T) :
+    SmoothField big k P (projected Tᗮ (transverse ν (temp t) x M)) := by
+  have b := transverse_le ν (temp t) p M
+  refine ⟨projected_cont _ (transverse_cont ν (temp_pos big) p M),
+    projected_le _ b,fun g h => ?_,fun V hv g => ?_⟩
+  · rw [projected,projected,← map_sub]
+    refine (Tᗮ.norm_starProjection_apply_le _).trans
+      ((transverse_move ν (temp_one big) p M g h).trans ?_)
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (power_mono big (by decide : 900000 ≤ 910000)) (by norm_num))
+      (norm_nonneg _)
+  · refine (projected_rot (b g) (a.stable _ hv) (law.transverse_rot p fix g hv)).trans ?_
+    have l : 2 ≤ tower t 103 := le_trans (by norm_num) (tower_big big _ (by decide))
+    linarith only [slack_grows big k (by decide : 103 < 104) l,
+      slack_mono big k (by decide : 101 ≤ 103)]
+
+end Sketch
+end BGT.Gap.Power.Rotations.Pace.Rapid
+end
+
+/-! Radial truncation of the transverse field and quantitative control of its modulus of continuity and its covariance. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Pace.Rapid
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ProbabilityTheory MeasureTheory InnerProductSpace
+set_option exponentiation.threshold 2800000
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {a b r : ℝ} {x y z w g h : F}
+
+variable {t k q : ℕ} {big : 6000001 ≤ t}
+
+variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
+
+variable {W Z : Rot F → ℝ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {δ : ℝ}
+
+open TensorProduct
+variable {M N : F ⊗[ℝ] F} {U V R : Rot F} {s L : ℝ}
+
+def boosted (t : ℕ) (f : F → F) (g : F) := radial (invPower t 6440) (f g)
+
+theorem boost_cont (big : 6000001 ≤ t) (c : Continuous f) : Continuous (boosted t f) :=
+  (radial_cont (invPower_pos big _)).comp c
+
+theorem boost_le (big : 6000001 ≤ t) (f : F → F) (g : F) : ‖boosted t f g‖ ≤ 1 :=
+  radial_small (invPower_pos big _) _
+
+omit [InnerProductSpace ℝ F] in
+theorem boost_scale (big : 6000001 ≤ t) (x : F) :
+    (max (invPower t 6440) ‖x‖)⁻¹ ≤ power t 6440 := by
+  refine ((inv_le_inv₀ (radial_pos (invPower_pos big _) x) (invPower_pos big _)).mpr
+    (le_max_left _ _)).trans_eq ?_
+  rw [invPower,inv_inv]
+
+theorem boost_axis (big : 6000001 ≤ t) (f : F → F) (g z : F) :
+    ⟪boosted t f g,z⟫^2 ≤ power t 12880*⟪f g,z⟫^2 := by
+  rw [boosted,radial,real_inner_smul_left,mul_pow]
+  refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+  exact (pow_le_pow_left₀ (inv_pos.mpr (radial_pos (invPower_pos big _) _)).le
+    (boost_scale big _) 2).trans_eq (by rw [sq,power_mul])
+
+theorem boost_move (big : 6000001 ≤ t) (g h : F) :
+    2*‖radial (invPower t 6440) g-radial (invPower t 6440) h‖ ≤ power t 6441*‖g-h‖ := by
+  have a := radial_move (invPower_pos big 6440) g h
+  rw [invPower,inv_mul_le_iff₀ (power_pos big _)] at a
+  refine (mul_le_mul_of_nonneg_left a (by norm_num : (0:ℝ) ≤ 2)).trans ?_
+  have p := mul_le_mul_of_nonneg_right (power_gain big (by decide : 6440 < 6441)
+    (by norm_num : (4:ℝ) ≤ 6000001)) (norm_nonneg (g-h))
+  linarith only [p]
+
+variable [Nontrivial F] [FiniteDimensional ℝ F]
+
+theorem boost_transverse_move (big : 6000001 ≤ t) (ν : Law F) (p : ‖x‖ ≤ 1)
+    (M : F ⊗[ℝ] F) (g h : F) :
+    ‖boosted t (transverse ν (temp t) x M) g-boosted t (transverse ν (temp t) x M) h‖ ≤
+      12*power t 910000*‖g-h‖ := by
+  have a := transverse_move ν (temp_one big) p M g h
+  refine (le_mul_of_one_le_left (norm_nonneg _) (by norm_num : (1:ℝ) ≤ 2)).trans
+    ((boost_move big _ _).trans
+      ((mul_le_mul_of_nonneg_left a (power_pos big _).le).trans ?_))
+  rw [← mul_assoc,mul_left_comm (power t 6441) 12,temp,power_mul]
+  exact mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (power_mono big (by decide)) (by norm_num)) (norm_nonneg _)
+
+variable [DecidableEq (Rot F)]
+  [MeasurableSpace F] [BorelSpace F] {I : Type} [Fintype I] [Nonempty I]
+  {e : OrthonormalBasis I ℝ F}
+
+theorem WeakLaw.boost_rot (a : WeakLaw big k P ν) (p : ‖x‖ ≤ 1)
+    (fix : correction e ν (temp t) M = M) (g : F) (v : V ∈ P) :
+    ‖V (boosted t (transverse ν (temp t) x M) g)-
+      boosted t (transverse ν (temp t) x M) (V g)‖ ≤ slack big k 102/2 := by
+  rw [le_div_iff₀ (by norm_num : (0:ℝ) < 2),mul_comm,boosted,boosted,← radial_rot]
+  refine (boost_move big _ _).trans ((mul_le_mul_of_nonneg_left (a.transverse_rot p fix g v)
+    (power_pos big _).le).trans ?_)
+  exact slack_grows big k (by decide) (polynomial_le_tower big (by decide) _ (by decide))
+
+theorem WeakLaw.fixed_boost (a : WeakLaw big k P ν) (p : ‖x‖ ≤ 1)
+    (fix : correction e ν (temp t) M = M) :
+    Fixed P id (mat (moment (boosted t (transverse ν (temp t) x M)))) (slack big k 102) := by
+  intro V v
+  exact (moment_fixed (boost_cont big (transverse_cont ν (temp_pos big) p M))
+    (boost_le big _) (fun g => a.boost_rot p fix g v)).trans_eq (by ring)
+
+end Sketch
+end BGT.Gap.Power.Rotations.Pace.Rapid
+end
+
+/-! Make the cut on the rescaled field. The common exceptional space controls the unscaled field for the same inputs. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Pace.Rapid
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ProbabilityTheory MeasureTheory InnerProductSpace
+set_option exponentiation.threshold 2800000
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {a b r : ℝ} {x y z w g h : F}
+
+variable {t k q : ℕ} {big : 6000001 ≤ t}
+
+variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
+
+variable {W Z : Rot F → ℝ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {δ : ℝ}
+
+open TensorProduct
+variable {M N : F ⊗[ℝ] F} {U V R : Rot F} {s L : ℝ}
+
+variable [DecidableEq (Rot F)]
+
+variable [FiniteDimensional ℝ F]
+
+variable [MeasurableSpace F] [BorelSpace F] {I : Type} [Fintype I] [Nonempty I]
+  {e : OrthonormalBasis I ℝ F}
+
+open Submodule
+variable {A : Type} [Finite A] {u s₀ : Finset A} {B : A → Rot F} {Q T : Submodule ℝ F}
+
+theorem WeakFamily.boost_cut [Nontrivial F] (a : WeakFamily big k u B)
+    (law : WeakLaw big k (relatives u B) ν) (p : ‖x‖ ≤ 1)
+    (fix : correction e ν (temp t) M = M) :
+    ∃ T, MedianCut big k (relatives u B) (boosted t (transverse ν (temp t) x M)) T := by
+  have space := weak_space big a.rank
+  have rp : 0 < t^280668 := pow_pos (by omega) _
+  have symm := moment_symmetric (boost_cont big (transverse_cont ν (temp_pos big) p M))
+    (boost_le big _)
+  have near := median_gap big k a.dim
+  obtain ⟨θ,T,_,rank,c,res⟩ := a.rotation_rigid.median rp (by omega) symm
+    (law.fixed_boost p fix) (inv_pos.mpr (tower_pos _ _))
+    (near.trans (slack_bound big k (by decide)))
+  exact ⟨T,rank.le,fun V h => (c V h).trans near,θ,res.trans (median_width big a.dim)⟩
+
+omit [DecidableEq (Rot F)] in
+theorem MedianCut.removed_other {v : F → F} (a : MedianCut big k P v T)
+    (h : Captures P id (2*t^280668) (slack big k 110) (tower t 10)⁻¹ Q)
+    (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) (ok : meanSq (projected Q f) ≤ invPower t 12922) :
+    meanSq (projected T f) ≤ invPower t 12920 := by
+  have v := (meanSq_int (projected_cont Q c) (projected_le Q b)).const_mul 2
+  have z := integrable_const (μ := stdGaussian F) (2*((tower t 10)⁻¹)^2)
+  have stable : Fixed P id T.starProjection (slack big k 110) :=
+    fun V p => (a.stable V p).trans (slack_mono _ _ (by decide))
+  refine (integral_mono_of_nonneg (.of_forall fun _ => sq_nonneg _) (v.add z)
+    (.of_forall fun g => capture_sq h a.rank stable (inv_pos.mpr (tower_pos _ _)).le
+      (b g))).trans ?_
+  simp only [Pi.add_apply]
+  rw [integral_add v z,integral_const_mul,integral_const,probReal_univ,one_smul]
+  exact (add_le_add (mul_le_mul_of_nonneg_left ok (by norm_num)) le_rfl).trans (few_removed big)
+
+theorem WeakFamily.boost_inputs [Nontrivial F] (a : WeakFamily big k u B)
+    (law : WeakLaw big k (relatives u B) ν) (fix : correction e ν (temp t) M = M) :
+    ∃ s : Finset I, (s.card:ℝ) ≤ (Fintype.card I:ℝ)*(1/16) ∧
+      ∀ i ∉ s, ∃ T, MedianCut big k (relatives u B) (boosted t (transverse ν (temp t) (e i) M)) T ∧
+        meanSq (projected T (transverse ν (temp t) (e i) M)) ≤ invPower t 12920 := by
+  obtain ⟨Q,r,h⟩ := a.common
+  let m (i : I) := meanSq (projected Q (transverse ν (temp t) (e i) M))
+  have p (i : I) : 0 ≤ m i := integral_nonneg (fun _ => sq_nonneg _)
+  have u := (residual_subspace e (temp_pos big) (temp_dim a.dim) fix Q).trans
+    (few_budget big r a.rank)
+  obtain ⟨s,z,d⟩ := few_large (invPower_pos big _) p u
+  refine ⟨s,z,fun i hi => ?_⟩
+  have q := (e.orthonormal.norm_eq_one i).le
+  obtain ⟨T,b⟩ := a.boost_cut law q fix
+  exact ⟨T,b,b.removed_other h (transverse_cont ν (temp_pos big) q M)
+    (transverse_le ν _ q M) (d i hi)⟩
+
+omit [DecidableEq (Rot F)] in
+theorem boost_projected (big : 6000001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1)
+    (T : Submodule ℝ F) :
+    meanSq (projected T (boosted t f)) ≤ power t 12880*meanSq (projected T f) := by
+  have d := (meanSq_int (projected_cont T c) (projected_le T b)).const_mul (power t 12880)
+  refine (integral_mono_of_nonneg (.of_forall fun _ => sq_nonneg _) d
+    (.of_forall fun g => ?_)).trans_eq (integral_const_mul _ _)
+  rw [projected,boosted,radial,map_smul,norm_smul,Real.norm_eq_abs,
+    abs_of_pos (inv_pos.mpr (radial_pos (invPower_pos big _) _)),mul_pow]
+  refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+  exact (pow_le_pow_left₀ (inv_pos.mpr (radial_pos (invPower_pos big _) _)).le
+    (boost_scale big _) 2).trans_eq (by rw [sq,power_mul])
+
+omit [DecidableEq (Rot F)] in
+theorem capped_total [Nontrivial F] (big : 6000001 ≤ t) (c : Continuous f) (b : ∀ g, ‖f g‖ ≤ 1) :
+    (∫ g, cappedLoss t g (f g) ∂stdGaussian F) =
+      power t 12880*(1-meanSq f)+meanSq (boosted t (fun g => offAxis g (f g))) := by
+  have m := meanSq_int c b
+  have n := meanSq_int (boost_cont big (offAxis_cont c)) (boost_le big _)
+  have j : Integrable (fun g => 1-‖f g‖^2) (stdGaussian F) := (integrable_const (1:ℝ)).sub m
+  unfold cappedLoss
+  change (∫ g, power t 12880*(1-‖f g‖^2)+‖boosted t (fun g => offAxis g (f g)) g‖^2 ∂stdGaussian F) = _
+  rw [integral_add (j.const_mul _) n,integral_const_mul,
+    integral_sub (integrable_const (1:ℝ)) m,integral_const,probReal_univ,one_smul]
+  rfl
+
+theorem MedianCut.smooth_boost [Nontrivial F] (law : WeakLaw big k P ν)
+    (p : ‖x‖ ≤ 1) (fix : correction e ν (temp t) M = M)
+    (a : MedianCut big k P (boosted t (transverse ν (temp t) x M)) T) :
+    SmoothField big k P (projected Tᗮ (boosted t (transverse ν (temp t) x M))) := by
+  have b := boost_le big (transverse ν (temp t) x M)
+  refine ⟨projected_cont _ (boost_cont big (transverse_cont ν (temp_pos big) p M)),
+    projected_le _ b,fun g h => ?_,fun V hv g => ?_⟩
+  · rw [projected,projected,← map_sub]
+    exact (Tᗮ.norm_starProjection_apply_le _).trans (boost_transverse_move big ν p M g h)
+  · refine (projected_rot (b g) (a.stable _ hv) (law.boost_rot p fix g hv)).trans ?_
+    have l : 2 ≤ tower t 103 := le_trans (by norm_num) (tower_big big _ (by decide))
+    linarith only [slack_grows big k (by decide : 103 < 104) l,
+      slack_mono big k (by decide : 102 ≤ 103),slack_pos big k 102]
+
+theorem capped_negligible (big : 6000001 ≤ t) {j : ℕ} (u : 12880+3 ≤ j) :
+    power t 12880*invPower t j ≤ invPower t 3 := by
+  rw [invPower,invPower,← div_eq_mul_inv,← one_div,
+    div_le_div_iff₀ (power_pos big _) (power_pos big _),one_mul,power_mul]
+  exact power_mono big u
+
+end Sketch
+end BGT.Gap.Power.Rotations.Pace.Rapid
+end
+
+/-! Every remaining obstruction can be witnessed by one unit input. The radius budget, mixing assertions and cardinality constraints have already been accounted for. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Pace.Rapid
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ProbabilityTheory MeasureTheory InnerProductSpace
+set_option exponentiation.threshold 2800000
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {a b r : ℝ} {x y z w g h : F}
+
+variable {t k q : ℕ} {big : 6000001 ≤ t}
+
+variable {ν μ : Law F} {f : F → F} {P : Finset (Rot F)}
+
+variable {W Z : Rot F → ℝ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {δ : ℝ}
+
+open TensorProduct
+variable {M N : F ⊗[ℝ] F} {U V R : Rot F} {s L : ℝ}
+
+variable [DecidableEq (Rot F)]
+
+variable [FiniteDimensional ℝ F]
+
+variable [MeasurableSpace F] [BorelSpace F] {I : Type} [Fintype I] [Nonempty I]
+  {e : OrthonormalBasis I ℝ F}
+
+open Submodule
+variable {A : Type} [Finite A] {u s₀ : Finset A} {B : A → Rot F} {Q T : Submodule ℝ F}
+
+def kept (ν : Law F) (t : ℕ) (x : F) (M : F ⊗[ℝ] F) (T : Submodule ℝ F) :=
+  projected Tᗮ (boosted t (transverse ν (temp t) x M))
+
+structure Selected (big : 6000001 ≤ t) (k : ℕ) (u : Finset A) (B : A → Rot F)
+    (ν : Law F) (x : F) (M : F ⊗[ℝ] F) (T : Submodule ℝ F) : Prop where
+  family : WeakFamily big k u B
+  law : WeakLaw big k (relatives u B) ν
+  unit : ‖x‖ = 1
+  cut : MedianCut big k (relatives u B) (boosted t (transverse ν (temp t) x M)) T
+  removed : meanSq (projected T (transverse ν (temp t) x M)) ≤ invPower t 12920
+  smooth : SmoothField big k (relatives u B) (kept ν t x M T)
+  loss : invPower t 2 < ∫ g, cappedLoss t g (fieldAt ν (temp t) x M g) ∂stdGaussian F
+
+theorem WeakFamily.select [Nontrivial F] (a : WeakFamily big k u B)
+    (law : WeakLaw big k (relatives u B) ν) (bad : ¬ FitsBasis t ν) :
+    ∃ x M T, Selected big k u B ν x M T := by
+  by_contra no
+  apply bad
+  intro e
+  let : NeZero (finrank ℝ F) := ⟨(finrank_pos (R := ℝ) (M := F)).ne'⟩
+  obtain ⟨M,fix⟩ := penalty_exists e ν (temp_pos big)
+  obtain ⟨s,z,y⟩ := a.boost_inputs law fix
+  rw [Fintype.card_fin] at z
+  refine ⟨s,z,fun i hi => ?_⟩
+  have p := e.orthonormal.norm_eq_one i
+  obtain ⟨T,h,m⟩ := y i hi
+  refine ⟨_,field_fit ν (temp_pos big) p.le M,le_of_not_gt fun l => ?_⟩
+  exact no ⟨_,_,_,a,law,p,h,m,h.smooth_boost law p.le fix,l⟩
+
+def SingleObstruction (t : ℕ) : Prop :=
+  ∃ (big : 6000001 ≤ t) (A F : Type) (_ : Finite A) (_ : NormedAddCommGroup F)
+    (_ : InnerProductSpace ℝ F) (_ : FiniteDimensional ℝ F) (_ : Nontrivial F)
+    (_ : MeasurableSpace F) (_ : BorelSpace F) (_ : DecidableEq (Rot F))
+    (k : ℕ) (u : Finset A) (B : A → Rot F) (ν : Law F) (x : F) (M : F ⊗[ℝ] F)
+    (T : Submodule ℝ F), Selected big k u B ν x M T
+
+theorem single_obstruction (p : MeanObstruction t) : SingleObstruction t := by
+  obtain ⟨big,A,F,a,b,c,d,e,f,g,h,k,u,B,ν,family,law,bad⟩ := p
+  obtain ⟨x,M,T,m⟩ := family.select law bad
+  exact ⟨big,A,F,a,b,c,d,e,f,g,h,k,u,B,ν,x,M,T,m⟩
+
+theorem from_single (h : ∀ᶠ t : ℕ in atTop, ¬ SingleObstruction t) :
+    ∀ᶠ t : ℕ in atTop, ¬ RichDesignBlock t :=
+  from_means (h.mono fun _ v r => v (single_obstruction r))
+
+theorem single_necessary
+    (bad : ∃ᶠ t : ℕ in atTop, RichDesignBlock t) :
+    ∃ᶠ t : ℕ in atTop, SingleObstruction t :=
+  fun h => bad (from_single h)
+
+end Sketch
+end BGT.Gap.Power.Rotations.Pace.Rapid
+end

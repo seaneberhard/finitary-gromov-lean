@@ -47,7 +47,7 @@ structure PulseData (μ : Law E) (t : ℕ) (Q : Submodule ℝ E)
 
 theorem PulseData.propagate (p : PulseData μ t Q J K B)
     (a : 0 < ‖offset Y‖) (b : ‖offset Y‖ ≤ 1)
-    (e : 8*(dR E)^6*(tower t 852810)⁻¹ ≤ ‖offset Y‖^6)
+    (e : 8*(dR E)^6*(tower t 816210)⁻¹ ≤ ‖offset Y‖^6)
     (v : StrongColumn J K Q B Y) :
     ∃ r ∈ μ.atoms, ∃ s ∈ μ.atoms, ‖offset Y‖^3 ≤ ‖offset (pulse Y r.2 s.2)‖ ∧
       ‖offset (pulse Y r.2 s.2)‖ ≤ 2*‖offset Y‖^2 ∧ StrongEntry J K Q B (pulse Y r.2 s.2) := by

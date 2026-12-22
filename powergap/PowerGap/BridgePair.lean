@@ -26,8 +26,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem bridge_pair (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
     (s : ScalarList J K) (b : NoStart t e D J)
     (safe : SafeFamily t D J f id) (low : ∀ U ∈ f, ∀ V ∈ f, U ≠ V → bias J (U⁻¹*V) < 1/50)
-    (ne : f.Nonempty) (hi : invPower t i ≤ meanScore f) (cap : i+1 ≤ 711016)
-    (size : t^(i+1)*(t^(i+1)*(2^(finrank ℝ E*t^848488)+1)^(t^(i+1))) ≤ f.card) :
+    (ne : f.Nonempty) (hi : invPower t i ≤ meanScore f) (cap : i+1 ≤ 725016)
+    (size : t^(i+1)*(t^(i+1)*(2^(finrank ℝ E*t^811888)+1)^(t^(i+1))) ≤ f.card) :
     ∃ U ∈ f, ∃ V ∈ f, invPower t (i+1) ≤ |tau (op (U⁻¹*V))| ∧ RawOpening t J (U⁻¹*V) := by
   have fwd := invPower_gain big (show i < i+1 by omega) (by norm_num : (9:ℝ) ≤ 6000001)
   have eps : 8*(((t^(i+1):ℕ):ℝ))⁻¹ < meanScore f := by

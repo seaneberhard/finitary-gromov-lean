@@ -48,11 +48,11 @@ theorem Parameters.test (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
     (power_gain s.big (by omega) (by norm_num))
 
 theorem Parameters.labels (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
-    (t^852270+3)*2 ≤ t^(e+J₁-i) ∧ 20*d+(t^852270+3)*2 ≤ t^3000004 := by
+    (t^815670+3)*2 ≤ t^(e+J₁-i) ∧ 20*d+(t^815670+3)*2 ≤ t^3000004 := by
   have z := s.big
   have y := s.stop
-  have h := step z (by decide : 852270 < 3000001) (by decide : 8 ≤ 6000001)
-  have u : 0 < t^852270 := pow_pos (by omega : 0 < t) _
+  have h := step z (by decide : 815670 < 3000001) (by decide : 8 ≤ 6000001)
+  have u : 0 < t^815670 := pow_pos (by omega : 0 < t) _
   have v := s.hi
   have w := step z (by decide : 3000001 < 3000004) (by decide : 21 ≤ 6000001)
   have p := s.lo
@@ -63,7 +63,7 @@ theorem Parameters.labels (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
   omega
 
 theorem Parameters.charge (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
-    t^(e+J₁-i)+(t^852270+3)*2 ≤ d*t^(z₁) := by
+    t^(e+J₁-i)+(t^815670+3)*2 ≤ d*t^(z₁) := by
   have p := s.lo
   have caps := s.ranges
   have rich := s.reserve

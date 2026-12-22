@@ -5,6 +5,7 @@ public import PowerGap.LongerWidth
 public import PowerGap.CapSpan
 public import PowerGap.LongerSelect
 public import PowerGap.MidLongChoice
+public import PowerGap.LowLongChoice
 public import PowerGap.LongerOrbitExclusion
 public import PowerGap.SmallInitial
 
@@ -28,9 +29,9 @@ variable [DecidableEq (Rot F)]
 variable {big : 6000001 ≤ t} {r : ℕ}
 
 theorem longer_seed (a : SecondBlock big i r ρ s A)
-    (bits : 2^(2*(finrank ℝ F*t^1577997)) ≤ price s A ρ) (b : 6000001 ≤ v)
-    (le : v^253679 ≤ t^1577997) :
-    2^(finrank ℝ F*v^253679) ≤ price s A ((Longer.outer b).ρ 0) := by
+    (bits : 2^(2*(finrank ℝ F*t^1549997)) ≤ price s A ρ) (b : 6000001 ≤ v)
+    (le : v^248645 ≤ t^1549997) :
+    2^(finrank ℝ F*v^248645) ≤ price s A ((Longer.outer b).ρ 0) := by
   have f : (Longer.outer b).ρ 0 ≤ ρ := by
     apply le_trans _ a.wide
     change widthAt (v^300001) 4 0 ≤ _
@@ -42,31 +43,31 @@ theorem longer_seed (a : SecondBlock big i r ρ s A)
   exact cells.bound ⟨g,card,fun x h y h' ne eq => (col x h y h' ne eq).trans f⟩
 
 theorem longer_case (a : SecondBlock big i r ρ s A)
-    (base : divisorBase ≤ t) (buffer : i+t^653000 < stageCount t)
-    (rank : t^1577997 ≤ finrank ℝ F)
-    (bits : 2^(2*(finrank ℝ F*t^1577997)) ≤ price s A ρ) : t^1866000 < finrank ℝ F := by
+    (base : divisorBase ≤ t) (buffer : i+t^718000 < stageCount t)
+    (rank : t^1549997 ≤ finrank ℝ F)
+    (bits : 2^(2*(finrank ℝ F*t^1549997)) ≤ price s A ρ) : t^1870000 < finrank ℝ F := by
   by_contra! dim
   have b : 0 < t := by omega
-  obtain ⟨v,l,x,y⟩ := Fractional.round (T:=t) (D:=300001) (n:=t^1866100)
+  obtain ⟨v,l,x,y⟩ := Fractional.round (T:=t) (D:=300001) (n:=t^1870100)
     (by decide) ((by decide : 2*300001+1 ≤ 6000001).trans big)
       (Nat.pow_le_pow_right b (by decide))
-  have upper : v^300001 ≤ t^(1866100+1) := by
-    rw [pow_succ' t 1866100]
-    exact y.trans (Nat.mul_le_mul_right (t^1866100) (by omega : 2 ≤ t))
-  have price : v^253679 ≤ t^1577997 :=
-    pilot_compare (r:=1866100) b upper (by decide)
-  have short : v^241178 ≤ t^1502000 :=
-    pilot_compare (r:=1866100) b upper (by decide)
-  have span : v^241178+2 ≤ t^1577975 := by
-    have n : 1 ≤ t^1502000 := one_le_pow₀ b
-    refine le_trans ?_ (Nat.pow_le_pow_right b (by decide : 1502000+1 ≤ 1577975))
-    rw [pow_succ' t 1502000]
-    exact (by omega : v^241178+2 ≤ 3*t^1502000).trans
+  have upper : v^300001 ≤ t^(1870100+1) := by
+    rw [pow_succ' t 1870100]
+    exact y.trans (Nat.mul_le_mul_right (t^1870100) (by omega : 2 ≤ t))
+  have price : v^248645 ≤ t^1549997 :=
+    pilot_compare (r:=1870100) b upper (by decide)
+  have short : v^246018 ≤ t^1534000 :=
+    pilot_compare (r:=1870100) b upper (by decide)
+  have span : v^246018+2 ≤ t^1549975 := by
+    have n : 1 ≤ t^1534000 := one_le_pow₀ b
+    refine le_trans ?_ (Nat.pow_le_pow_right b (by decide : 1534000+1 ≤ 1549975))
+    rw [pow_succ' t 1534000]
+    exact (by omega : v^246018+2 ≤ 3*t^1534000).trans
       (Nat.mul_le_mul_right _ (by omega))
-  have high : t^4578004 ≤ v^735979 :=
-    pilot_fine (r:=1866100) b x (by decide)
+  have high : t^4550004 ≤ v^729913 :=
+    pilot_fine (r:=1870100) b x (by decide)
   have below : finrank ℝ F ≤ v^300001 :=
-    dim.trans ((Nat.pow_le_pow_right b (by decide : 1866000 ≤ 1866100)).trans x)
+    dim.trans ((Nat.pow_le_pow_right b (by decide : 1870000 ≤ 1870100)).trans x)
   have low : Longer.Sketch.primeCutoff ≤ primeCutoff := by
     rw [Longer.Sketch.primeCutoff_eq,primeCutoff_eq]
     exact Nat.pow_le_pow_right (by decide) (by decide)
@@ -80,10 +81,11 @@ theorem longer_case (a : SecondBlock big i r ρ s A)
   exact bad (pressure_saved big buffer a.control qp (cap_span bad span) short high)
 
 theorem longer_eliminate (a : SecondBlock big i r ρ s A)
-    (base : divisorBase ≤ t) : t^1866000 < finrank ℝ F := by
-  rcases a.reserve with first|⟨second,rank,bits⟩
+    (base : divisorBase ≤ t) : t^1870000 < finrank ℝ F := by
+  rcases a.reserve with first|⟨second,rank,bits⟩|⟨last,rank,bits⟩
   · exact longer_case a base first a.rank a.bits
-  exact denser_case a base second rank bits
+  · exact denser_case a base second rank bits
+  exact affluent_case a base last rank bits
 
 end Sketch
 end BGT.Gap.Power.Rotations

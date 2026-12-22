@@ -792,21 +792,21 @@ variable {t m n : ℕ}
 theorem angle_net {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^300001)
     (dp : 0 < d) (size : finrank ℝ E ≤ d*t^300001)
     (h : ∀ i ∈ s, ‖f i‖ = 1) :
-    ∃ r ⊆ s, r.card ≤ 2^(d*t^253669) ∧
-      ∀ i ∈ s, ∃ j ∈ r, invPower t 23168 ≤ ⟪f j,f i⟫ := by
-  let x := 2-2*invPower t 23168
+    ∃ r ⊆ s, r.card ≤ 2^(d*t^248635) ∧
+      ∀ i ∈ s, ∃ j ∈ r, invPower t 25685 ≤ ⟪f j,f i⟫ := by
+  let x := 2-2*invPower t 25685
   have p : 0 ≤ x := by
     unfold x
-    linarith only [invPower_tiny big (by decide : 1 ≤ 23168)]
+    linarith only [invPower_tiny big (by decide : 1 ≤ 25685)]
   obtain ⟨r,hr,apart,close⟩ := net_exists s f (Real.sqrt_nonneg x)
-  have code : SmallAngles r f (invPower t 23168) := by
+  have code : SmallAngles r f (invPower t 25685) := by
     refine ⟨fun i hi => h i (hr hi),?_⟩
     intro i hi j hj ne
     have a := pow_le_pow_left₀ (Real.sqrt_nonneg x) (apart i hi j hj ne).le 2
     rw [Real.sq_sqrt p,norm_sub_sq_real,h i (hr hi),h j (hr hj)] at a
     unfold x at a
     linarith
-  refine ⟨r,hr,code.rectangle_price (j := 253666) big dim dp size (by decide) (by decide) (by decide),?_⟩
+  refine ⟨r,hr,code.rectangle_price (j := 248632) big dim dp size (by decide) (by decide) (by decide),?_⟩
   intro i hi
   obtain ⟨j,hj,d⟩ := close i hi
   refine ⟨j,hj,?_⟩
@@ -821,11 +821,11 @@ variable [Finite I] {F : Type} [NormedAddCommGroup F]
 theorem angle_cluster {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^300001)
     (dp : 0 < d) (size : finrank ℝ E ≤ d*t^300001)
     (h : ∀ i ∈ s, ‖f i‖ = 1) (ne : s.Nonempty) (A : I → F) (ρ : ℝ) :
-    ∃ r ⊆ s, ∃ j ∈ s, cost s A ρ ≤ 2^(d*t^253669)*cost r A ρ ∧
-      ∀ i ∈ r, invPower t 23168 ≤ ⟪f j,f i⟫ := by
+    ∃ r ⊆ s, ∃ j ∈ s, cost s A ρ ≤ 2^(d*t^248635)*cost r A ρ ∧
+      ∀ i ∈ r, invPower t 25685 ≤ ⟪f j,f i⟫ := by
   classical
   obtain ⟨b,hb,c,v⟩ := angle_net big dim dp size h
-  have ex (i : I) : ∃ j, i ∈ s → j ∈ b ∧ invPower t 23168 ≤ ⟪f j,f i⟫ := by
+  have ex (i : I) : ∃ j, i ∈ s → j ∈ b ∧ invPower t 25685 ≤ ⟪f j,f i⟫ := by
     by_cases u : i ∈ s
     · obtain ⟨j,hj,w⟩ := v i u
       exact ⟨j,fun _ => ⟨hj,w⟩⟩
@@ -833,7 +833,7 @@ theorem angle_cluster {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^300001)
   choose g hg using ex
   obtain ⟨l,injl⟩ := number_labels I
   obtain ⟨r,sub,⟨i,hi⟩,p,m⟩ := select_color (fun k => l (g k)) s A ρ ne
-  have k : (s.image (fun k => l (g k))).card ≤ 2^(d*t^253669) := by
+  have k : (s.image (fun k => l (g k))).card ≤ 2^(d*t^248635) := by
     refine (card_le_card (t := b.image l) ?_).trans (card_image_le.trans c)
     intro a ha
     obtain ⟨z,hz,rfl⟩ := mem_image.mp ha

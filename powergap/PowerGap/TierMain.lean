@@ -36,7 +36,7 @@ theorem tier_purity [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J K
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 852960) (tower t 852840)⁻¹ Q)
+      (blockTrack t n h*tower t 816360) (tower t 816240)⁻¹ Q)
     (norm : energy T ≤ 1)
     (budget : energy (slotGate qᶜ i T) ≤ 10*qᶜ.card*(finrank ℝ E:ℝ)⁻¹) (harm : HarmAt b J K T i)
     (fix : ∀ V ∈ relatives l U,

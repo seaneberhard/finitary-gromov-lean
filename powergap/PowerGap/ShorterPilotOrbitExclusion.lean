@@ -33,12 +33,12 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 41249) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 44249) (by decide) (by decide) (by decide)
 
 /-- An asymmetric packing bound, with no induction on the dimension. -/
 theorem projected_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
     (mp : 0 < m) (dim : m ≤ T^300001) :
-    CoveredProducts (2^(T^65700)) m (2^(m*u^270449)) (u^570454) := by
+    CoveredProducts (2^(T^70200)) m (2^(m*u^268199)) (u^568204) := by
   have b : 6000001 ≤ T := divisorBase_start.trans scale
   intro F _ _ _ _ W B
   exact rank_scale mp dim b le

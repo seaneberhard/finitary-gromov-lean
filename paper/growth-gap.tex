@@ -106,7 +106,7 @@ be the ball in the undirected word metric. If $G$ is not virtually
 nilpotent, we prove
 \[
     \log\frac{|B_A(R)|}{|B_A(r)|}
-       > c\bigl(\log(R/r)\bigr)^{2+237/263}
+       > c\bigl(\log(R/r)\bigr)^{2+29/31}
        \qquad (r\ge1,\ R\ge 2r)
 \]
 with an absolute constant $c>0$. For a nonabelian finite simple group
@@ -140,7 +140,7 @@ in $K\cap\ball(u)$.
 Put
 \[
        q=10000,\qquad
-       \gm=.526,\qquad \alpha_*=1+\frac{1}{\gm}=2+\frac{237}{263}.
+       \gm=31/60,\qquad \alpha_*=1+\frac{1}{\gm}=2+\frac{29}{31}.
 \]
 \begin{theorem}\label{cert}
 There is an absolute $c>0$ such that for every $0<\alpha\le\alpha_*$,
@@ -322,7 +322,7 @@ for integers $t\ge T$, increasing $T$ to at least $2D+1$ if necessary.
 Take $N=2\cdot10^9+T^D$, $M=4N^2$, and $K=q^{D/E}$. We claim
 $\Pack(M,K)$. Theorem~\ref{rotation} uses
 $(D,E,H)=(D_0,G_0,G_0)$. In the certificate one takes
-$(D,E,H)=(3000000,1578000,1578000)$ and $T=T_*$
+$(D,E,H)=(3000000,1550000,1550000)$ and $T=T_*$
 as in Section~\ref{intro}, by Section~\ref{budgets}.
 
 Fix $i$ and put $k=k_{i+1}$. Since
@@ -5786,36 +5786,36 @@ stages we reserve to rule out small dimensions after selection. We iterate the p
 using a clipped range of powers and improving the starting
 trace at each pass. In the terminal interval we
 use all remaining summands. These changes give the same
-endpoint $\alpha_*=2+237/263$ with explicit thresholds.
+endpoint $\alpha_*=2+29/31$ with explicit thresholds.
 All bit counts in this section use logarithms to base two.
 Subtraction on integer indices is truncated at zero.
 
 \subsection{Length, dimension and density}
 Set $Q=6000001+2^{2^{4070}}$. In \file{ExactPacking} the outer
-dimension and horizon exponents are $3000000$ and $1578000$.
+dimension and horizon exponents are $3000000$ and $1550000$.
 The starting parameter is $T_*=Q$. The assertion
 \texttt{PackingRange} in \file{LocalPrior} uses $T\ge Q$,
 $u\ge T$, and an initial dimension $d\le T^{3000000}$.
-The coarse and fine counts are $u^{4578000}$ and $u^{4578004}$
-bits, respectively. The word length is $2^{T^{1577998}}$.
-For $d\le u^{2618000}$, \file{SmallInitial} applies the auxiliary
-estimate below. It takes $x$ least with $x^{300001}\ge u^{2619300}$
+The coarse and fine counts are $u^{4550000}$ and $u^{4550004}$
+bits, respectively. The word length is $2^{T^{1549998}}$.
+For $d\le u^{2594000}$, \file{SmallInitial} applies the auxiliary
+estimate below. It takes $x$ least with $x^{300001}\ge u^{2595600}$
 and $V=\min(T^{10},x)$. Then
 \[
- d\le V^{300001},\quad V^{157728}\le T^{1577998},\quad
- d x^{224435}\le u^{4578000},\quad u^{4578004}\le x^{524440}.
+ d\le V^{300001},\quad V^{154800}\le T^{1549998},\quad
+ d x^{225899}\le u^{4550000},\quad u^{4550004}\le x^{525904}.
 \]
-These follow from $x^{300001}\le u^{2619301}$ and the two
+These follow from $x^{300001}\le u^{2595601}$ and the two
 bounds on $d$. Thus for the first selection it suffices to
-handle $d\ge u^{2618000}$.
+handle $d\ge u^{2594000}$.
 
 Put $E_h=2^{u^h}$ in this section. The schedule in
-\file{RankSchedule} has ratio $E_{853050}$ and $u^{716010}$
+\file{RankSchedule} has ratio $E_{816450}$ and $u^{730010}$
 stages in all. The number reserved depends on the initial dimension.
 For $e=\floor{\log_u d}$, $1\le d\le u^{3000001}$, use
 \[
- A(e)=\max\big(1575949,\min(e-2050,1576499+
-                              \floor{(e-1577999)_+/2},2284000)\big),
+ A(e)=\max\big(1547949,\min(e-2050,1548499+
+                              \floor{(e-1549999)_+/2},2270000)\big),
 \]
 and put $B(e)=A((e-1)_+)$. The rank threshold in the first
 selection is $u^{B(e)}$.
@@ -5824,34 +5824,44 @@ The remaining number of splits is controlled by
    V(d)=(e+1)u^{e+1-B(e)}+\floor{d/u^{B(e)}}.
 \]
 The function decreases strictly at each split. At the initial
-dimension $d$ we have $2618000\le e\le3000001$.
-Put $(v,M)=(653000,u^{653000})$ if $d>u^{2890000}$, and
-$(v,M)=(501000,u^{501000})$ otherwise. Then
+dimension $d$ we have $2594000\le e\le3000001$.
+Choose the reserve $M=u^v$ and the price parameter $H=u^q$
+from this table, using the initial dimension $d$.
 \[
- e+2-B(e)\le716009,\qquad
- 100000\big(\max(e+2-B(e),v)+1+853050\big)\le52595e .
+\begin{array}{c|rr}
+  \text{range of } d & v & q\\ \hline
+ u^{2973000}< d & 718000 &4550000\\
+ u^{2870000}<d\le u^{2973000}& 662000 &4576000\\
+ d\le u^{2870000}&460000&4670000
+\end{array}
+\]
+Then
+\[
+ e+2-B(e)\le730009,\qquad
+ 100000\big(\max(e+2-B(e),v)+1+816450\big)\le51661e .
 \]
 For the second bound one uses
-$e+2-B(e)\le\max(e+2-2284000,\floor{(e-1577999)/2}+1506)$
-and $e\ge2890000$ if $v=653000$ and $e\ge2618000$ otherwise.
-As $e+4\le u$, we have $V(d)+M\le u^{716010}$ and
+$e+2-B(e)\le\max(e+2-2270000,\floor{(e-1549999)/2}+1506)$
+and the respective lower bounds $2973000,2870000,2594000$
+on $e$ in the three rows.
+As $e+4\le u$, we have $V(d)+M\le u^{730010}$ and
 \[
- \big((V(d)+2+M)u^{853050}\big)^{100000}
-   \le d^{52595}
-   \le T^{3000001\cdot52595}\le T^{1577998\cdot100000}.
+ \big((V(d)+2+M)u^{816450}\big)^{100000}
+   \le d^{51661}
+   \le T^{3000001\cdot51661}\le T^{1549998\cdot100000}.
 \]
-Thus we may start at stage $u^{716010}-V(d)-M$ at the
+Thus we may start at stage $u^{730010}-V(d)-M$ at the
 required precision even if $u$ is larger than $T$.
 
-Write $n=u^{3000001}$ and take $H=u^{4578000}$ if $v=653000$
-and $H=u^{4688000}$ otherwise. Put
-$\ell=u^{1575949}$ and $w=u^{3153030}$. For a block of
+Write $n=u^{3000001}$ and use $H$ as in the table.
+Put $\ell=u^{1547949}$ and $w=u^{3097030}$. For a block of
 dimension $d$ let $p_d$ denote the current log price. Maintain
 \[
      4n^2p_d\ge H(2nd+n(d-\ell)_++d^2).
 \]
-Initially $p_d\ge u^{4578000}$ and $dH\le n u^{4578000}$.
-For the second choice this uses $2890000+4688000\le3000001+4578000$.
+Initially $p_d\ge u^{4550000}$ and $dH\le n u^{4550000}$.
+The two smaller ranges use $2973000+4576000$ and
+$2870000+4670000$, both at most $3000001+4550000$.
 Thus the displayed condition holds, since its right side is at
 most $4ndH$.
 If $d=a+b$ with $a,b\ge r=u^{B(e)}\ge\ell$, the right side
@@ -5864,15 +5874,15 @@ bits before passing to a child. At least one child therefore
 retains the displayed lower bound. The first term $2ndH$
 on the right suffices for the terminal lower bound on price.
 The volume bound $p_d\le16d^2$ forces $H\le32nd$ at each stage.
-If $v=501000$ we retain the extra price and dimension at
-the stopping block. We can still lower $H$ back to $u^{4578000}$
+If $v<718000$ we retain the extra price and dimension at
+the stopping block. We can still lower $H$ back to $u^{4550000}$
 for the stopping property, since the allowed loss at a split
-only decreases. This gives the two cases of \file{ReserveExpansion}.
-The expansion test uses a length parameter $E_{1577975}$
+only decreases. This gives the three cases of \file{ReserveExpansion}.
+The expansion test uses a length parameter $E_{1549975}$
 and the same fine count as above.
 An alleged surplus of separated words at the test precision
 would give words in the original space of length at most
-$2^{T^{1577998}}$. The separation inequality itself bounds
+$2^{T^{1549998}}$. The separation inequality itself bounds
 the length after multiplying by the current error.
 
 \checkref{\file{RankDepth}, \file{RankLength}, \file{ConvexAllowance}, \file{ConvexSelection},
@@ -5880,119 +5890,137 @@ the length after multiplying by the current error.
 
 \subsection{A second lower bound on the dimension}
 Write $d'$ for the dimension at the end of the first selection.
-The reserve $M=u^v$ gives $i+M<u^{716010}$ at the stopping
+The reserve $M=u^v$ gives $i+M<u^{730010}$ at the stopping
 index $i$. The log price at diameter at least $4/10000$ is
 at least $2d'u^g$ with $d'\ge u^g$, for $g$ as in the table.
 This follows from $H\le32nd'$ and $p_{d'}\ge d'H/(2n)$.
-Suppose $d'\le u^{1866000}$. Choose $x$ least with
-$x^{300001}\ge u^{1866100}$, so that $x^{300001}\le u^{1866101}$.
+Suppose $d'\le u^{1870000}$. Choose $x$ least with
+$x^{300001}\ge u^{1870100}$, so that $x^{300001}\le u^{1870101}$.
 We apply a second selection on this block.
 \[
 \begin{array}{c|r|r|r|r}
  v & g & a & f & h\\ \hline
- 653000 & 1577997 & 253679 & 241178 & 1502000 \\
- 501000 & 1687997 & 271367 & 217138 & 1353000
+ 718000 &1549997&248645&246018&1534000\\
+ 662000 &1575997&252815&236984&1478000\\
+ 460000 &1669997&267899&204302&1276000
 \end{array}
 \]
-In both rows
+In each row
 \[
        x^a\le u^g\le d'\le x^{300001},\qquad
-       u^{4578004}\le x^{735979},\qquad x^f\le u^h .
+       u^{4550004}\le x^{729913},\qquad x^f\le u^h .
 \]
 These are the dimension, fine count and precision comparisons
-in \file{LongerChoice} and \file{MidLongChoice}. In this
-auxiliary argument a mesh with mutual distances greater than one
-on a block of dimension $b$ has size at most $2^{16b^2}$ by volume.
-Thus \file{LongerArcWindow} and \file{MidLongArcWindow} can use
-the smaller of this and the fine count, with exponent comparison
-$\min(2\floor{\log_x b}+55,735980)$. This saves the loss in the
-low range of the ordinary windows.
+in \file{LongerChoice}, \file{MidLongChoice} and \file{LowLongChoice}.
+A mesh with mutual distances greater than one on a block of dimension
+$b$ has size at most $2^{16b^2}$ by volume. In the ordinary windows
+we may use the better of this and the fine count, with exponent
+comparison $\min(2\floor{\log_x b}+55,729914)$.
+This is the saving of \file{LongerArcWindow}, \file{MidLongArcWindow}
+and \file{LowLongArcWindow} in the low range.
 
-Here is how the first row attains its precision. At base $x$
-the selection has ratio $2^{x^{208787}}$ and $x^{32390}$
-stages. The depth plus two is at most $x^{32389}$, leaving
-$x^{32376}$ stages in reserve. Thus $208787+32390<241178$
-pays for the initial precision. At the stopping block of
-dimension $b$ we have $b\ge x^{253677}$, and the price is at
-least $2b x^{253677}$ bits. In fact $b\ge x^{265259}$.
-Otherwise start a third selection at the same base with
-only $x^{9234}$ stages remaining, ratio $2^{x^{231927}}$
-and density exponent $253673$. The necessary starting diameter
-is at most $15/40000$, within that of the stopping block.
-For $a'=\floor{\log_x b}$ the exponent bounding the depth
-plus two is at most
+Each row uses one further selection. In the same order let
+$Z,S,U$ be the exponents for the stages, the logarithm of the
+ratio and the reserve at the second selection. The aim is to
+force $b\ge x^Y$ at the stopping block. The last two columns
+give the stage and log ratio exponents for the third selection.
 \[
- \max\big(2053,\,a'+2-252173-
-           \floor{(a'-253674)_+/3}\big)
- \le9227<9234.
+\begin{array}{c|rrr|r|rr}
+ a & Z&S&U &Y& Z'& S'\\\hline
+248645&35746&210271&35734&261484&10074&235929\\
+252815&32966&204017&32952&264611&9378&227589\\
+267899&22910&181391&22896&275924&6864&197421
+\end{array}
 \]
-This is the depth comparison of \file{DeepStop}. The third
-selection uses the same fine count $x^{735979}$ and gives
-a packing at some length $k$ with
-$2k\le2^{x^{253649}}$ and separation greater than
-$k/2^{x^{241162}}$, since $231927+9234+1=241162$.
+Indeed, for $e=\floor{\log_x d'}$ one has
+\[
+  \max\big(2053,e+2-a+1500-\floor{(e-a-1)_+/3}\big)
+            \le Z-1 .
+\]
+Thus the depth plus two is at most $x^{Z-1}$, leaving
+$x^U$ stages in reserve, and $S+Z+1=f$ pays for precision.
+The stopping block satisfies $b\ge x^{a-2}$ and the price
+is at least $2b x^{a-2}$ bits. If $b\le x^Y$, start a third
+selection at the same base with density exponent $a-6$.
+The necessary starting diameter is at most $15/40000$, within
+that of the stopping block. For $e'=\floor{\log_x b}$ the
+exponent bounding depth plus two is at most
+\[
+ \max\big(2053,e'+2-a+1506-\floor{(e'-a+5)_+/3}\big)< Z' .
+\]
+The expression increases with $e'$ in the weak sense, so
+substitution of $Y$ proves this for all three rows. This is
+the comparison of \file{DeepStop}, \file{MidDeepStop} and
+\file{LowDeepStop}. The third selection uses the fine count
+$x^{729913}$ and gives a packing at some length $k$ with
+\[
+  2k\le2^{x^{a-30}},\qquad
+  \text{separation greater than } k/2^{x^{S'+Z'+1}}.
+\]
 But the second selection already bounds the size at this
-separation. Its length allowance uses $253655>253649$, and
-$208787+32376>241162$ pays for the accumulated error, by
-\file{LongerRecord}. This proves the stronger bound on $b$.
-Even after the scalar cuts at least $x^{265258}$ dimensions
-remain. In particular
-$735979-2\cdot265258+22\le208787$, as required by
-\file{LongerMixedEntry} and \file{LongerFieldSquareRecord}.
+separation. Its length allowance uses $a-24>a-30$, and
+$S+U>S'+Z'+1$ pays for the accumulated error, by
+\file{LongerRecord}, \file{MidLongRecord} and \file{LowLongRecord}.
+This proves the stronger bound on $b$. Even after the scalar
+cuts at least $x^{Y-1}$ dimensions remain. In particular
+$729913-2(Y-1)+22\le S$, as required by \file{LongerMixedEntry}
+and \file{LongerFieldSquareRecord} and the corresponding estimates
+in the other two cases.
 
-In both rows the auxiliary argument produces more than $2^{x^{735979}}$
+In each case the auxiliary argument produces more than $2^{x^{729913}}$
 words at some length $q$ separated by more than $q/2^{x^f}$.
-Since the operator diameter is two, $2q\le 2^{x^f+2}\le E_{1577975}$
+Since the operator diameter is two, $2q\le 2^{x^f+2}\le E_{1549975}$
 by \file{CapSpan}.
 The reserved stages give $16\delta_i\le E_h^{-1}$, where
 $\delta_i$ is the current error. The separation therefore exceeds
 twice the error in the words plus twice the fine radius, so
 the current cover gives a contradiction. This proves
-$d'>u^{1866000}$. The scalar cuts remove at most
+$d'>u^{1870000}$. The scalar cuts remove at most
 $2u^{B(\floor{\log_u d'})}$ dimensions, leaving at least
-$u^{1865999}$ by \file{RankExpense}.
+$u^{1869999}$ by \file{RankExpense}.
 
 \checkref{\file{LongerSelect}, \file{LongerWidth}, \file{LongerChoice},
 \file{MidLongSelect}, \file{MidLongWidth}, \file{MidLongChoice},
+\file{LowLongSelect}, \file{LowLongWidth}, \file{LowLongChoice},
 \file{DeepSelect}, \file{DeepStop}, \file{DeepOrbitExclusion},
 \file{SecondReady}, \file{ObtainReady}.}
 
 \subsection{Sampling and the first trace}
 Write $d$ for the final dimension and put $e=\floor{\log_u d}$.
-The price now has at least $\max\{u^{3155994},d u^{1577997}\}$
-bits, with $u^{1865999}\le d\le u^{3000001}$. Use
+The price now has at least $\max\{u^{3099994},d u^{1549997}\}$
+bits, with $u^{1869999}\le d\le u^{3000001}$. Use
 \[
- \lambda=2\min\left(426000,\max\left(1700,
-                 \floor{(e-1575199)_+/2}\right)\right).
+ \lambda=2\min\left(407700,\max\left(1700,
+                 \floor{(e-1547199)_+/2}\right)\right).
 \]
 In \file{SamplingBands} the moment order is $u^{\lambda+20}$
-and the lists have $u^{1577919-\lambda}$ entries. The two
+and the lists have $u^{1549919-\lambda}$ entries. The two
 bounds on the rank parameter $a=A(e)$ used in the tensor
-estimates are $a+2047\le e$ and $2a\le e+1574999$.
+estimates are $a+2047\le e$ and $2a\le e+1546999$.
 In \file{RecordBounds}
 we record the image of one vector with logarithmic precision
-$u^{1577970}$. For two slots use the indices
+$u^{1549970}$. For two slots use the indices
 \[
- j=\floor{(e+999-1578000)_+/2},\qquad
- Y=\max(3153000,1572001+3j).
+ j=\floor{(e+999-1550000)_+/2},\qquad
+ Y=\max(3097000,1546701+3j).
 \]
 They are nondecreasing. For the block before the scalar cuts,
 write $e'$ for the dimension index, $j',Y'$ for the corresponding
 indices and $g=B(e')$. The available loss covers $3u^{Y'}$.
-Indeed use $w$ if $Y'=3153000$. Otherwise $e'\ge2610000$ and
-$2g\ge e'+1564000$, by the formula for $B$. Substitution gives
+Indeed use $w$ if $Y'=3097000$. Otherwise $e'\ge2570000$ and
+$2g\ge e'+1536000$, by the formula for $B$. Substitution gives
 \[
-       Y'+2\cdot3000001+1\le e'+g+4578000.
+       Y'+2\cdot3000001+1\le e'+g+4550000.
 \]
 The second entry in the maximum defining the split budget
 therefore suffices, including the factor four in its denominator.
-After the cuts $Y\le Y'$ and $Y+1\le e+1577997$.
+After the cuts $Y\le Y'$ and $Y+1\le e+1549997$.
 The spectral space can have dimension $u^{2j}$. We record up to
-$u^j$ columns there with logarithmic precision $u^{1572000}$,
-which suffices since $853050+716011<1572000$. The required
+$u^j$ columns there with logarithmic precision $u^{1546700}$,
+which suffices since $816450+730011<1546700$. The required
 comparisons are
 \[
-   e+521\le1577799+2j,\qquad 1572001+3j\le Y .
+   e+521\le1549799+2j,\qquad 1546701+3j\le Y .
 \]
 See \file{VariableRecords}.
 The estimate for a few columns suffices to bound the sum
@@ -6002,16 +6030,16 @@ is at most $w^2$. For the others use the trace bound one and
 $w/k\le w^2+1/k^2$. Here $k=u^j$, and the low
 spectral cutoff has order $u^{-2j}$.
 
-The initial polynomial test uses $8d u^{727200}$ tuples of
-length $32u^4$ and tests powers through $u^{848363}$. Its
-degree estimate uses $727200+848363+19=1575582$. The power on
-the raw inner product is $d u^{1577981}$. Put
+The initial polynomial test uses $8d u^{735800}$ tuples of
+length $32u^4$ and tests powers through $u^{811763}$. Its
+degree estimate uses $735800+811763+19=1547582$. The power on
+the raw inner product is $d u^{1549981}$. Put
 \[
- i_0=\min\left(311500,\max\left(1000,\floor{(\min(e,3000001)-2150000)_+/3}\right)\right).
+ i_0=\min\left(311500,\max\left(1000,\floor{(\min(e,3000001)-2186600)_+/3}\right)\right).
 \]
 Thus $i_0\le311550$ and $2i_0+16\le623116$. The length in
-the weighted maximization is $M=u^{848361}$, and the
-initial trace has absolute value at least $u^{-711016}$.
+the weighted maximization is $M=u^{811761}$, and the
+initial trace has absolute value at least $u^{-725016}$.
 Its square can be smaller than $1/M$. In this case the
 procedure of Lemma~\ref{balancedword} is useful even if the
 initial trace times its weight gives a small score. The
@@ -6022,69 +6050,69 @@ sufficiently large first return.
 For the divisor bound, write $\mathfrak d(q)$ for the number
 of divisors of a positive integer $q$. We have
 \[
-  \mathfrak d(q)^{4070}\le 2^{48840\cdot2^{4070}}q\le u^{417408}q.
+  \mathfrak d(q)^{4070}\le 2^{48840\cdot2^{4070}}q\le u^{454008}q.
 \]
 Indeed for a prime $p\ge2^{4070}$ use $(j+1)^{4070}\le p^j$.
 For each of the at most $2^{4070}$ smaller primes use
 $j+1\le2^{12}\,2^{\floor{j/4070}}$.
 If $r\le\min(M,q)$ this gives
-$(r\mathfrak d(q))^{4070}\le u^{848362+417408}q^{4070}$,
+$(r\mathfrak d(q))^{4070}\le u^{811762+454008}q^{4070}$,
 so $r\mathfrak d(q)\le u^{311}q$. The resulting sum of
-squared traces up to $u^{\min(2v,848300)}$ for the selected word is at
+squared traces up to $u^{\min(2v,811700)}$ for the selected word is at
 most $u^{315}$, and the absolute trace is at least $u^{-v}$.
 In the small-score branch take
-$v=\min(711014,\floor{(e+30-1577999)/2})+2$, the index provided
+$v=\min(725014,\floor{(e+30-1549999)/2})+2$, the index provided
 by the initial test. There is no need for an upper bound
 $u^{1-v}$ in this branch. In both branches
 \[
- i_0+2\le v\le711016,\qquad 2v+1577999\le e+34 .
+ i_0+2\le v\le725016,\qquad 2v+1549999\le e+34 .
 \]
 When the starting gap has not yet occurred, we can now make
 successive improvements to $v$. Put
 \[
-  \chi=\max(i_0,\min(v-2,605000)),\qquad
-  z=\chi+1577599-2v,\qquad w=2v+5-\chi .
+  \chi=\max(i_0,\min(v-2,650000)),\qquad
+  z=\chi+1549599-2v,\qquad w=2v+5-\chi .
 \]
 The allowance $d u^z$ covers a conjugacy cell, since
 $\chi\ge i_0$. The gain $w$ is chosen for a squared mean of
-at least $u^{-\chi}$. Each preliminary interval has $u^{849501}$
+at least $u^{-\chi}$. Each preliminary interval has $u^{812901}$
 steps. We test its final mesh of conjugators before
-choosing a step. A bound of $d u^{z-1+849501}$ bits for this
+choosing a step. A bound of $d u^{z-1+812901}$ bits for this
 mesh suffices by telescoping. By volume or the fine count
 this holds if
 \[
- \min(2e+55,4578005)\le e+z+849501.
+ \min(2e+55,4550005)\le e+z+812901.
 \]
 At $v=i_0+2$ this follows by substitution, using the first
-entry for $e\le2289000$ and the second above that point.
+entry for $e\le2275000$ and the second above that point.
 
 Suppose the comparison fails. Then $v>i_0+2$ and
 \[
-   e-2v\le2670000,\qquad e-2v+44\le z-1+849501 .
+   e-2v\le2670000,\qquad e-2v+44\le z-1+812901 .
 \]
 Indeed failure for the second entry gives
-$e-2v+\chi<2150905$. If $\chi=v-2$ this implies the second
-bound too. If $\chi=605000$ use $e\le3000001$ instead.
+$e-2v+\chi<2187505$. If $\chi=v-2$ this implies the second
+bound too. If $\chi=650000$ use $e\le3000001$ instead.
 For distinct points of the mesh, the relative word has bias
 at most $1/100$ by separation and the absence of a starting
 gap. Suppose one such word has normalized trace of absolute
-value at least $u^{-(v-1)}$ and no power through $u^{848363}$
+value at least $u^{-(v-1)}$ and no power through $u^{811763}$
 has bias greater than $1/100$. Then \file{OpeningWord} gives
 the initial test conditions, so the same weighted maximization
 gives a new admissible index between $i_0+2$ and $v-1$.
 This is an immediate improvement. If the interval starts at
-index $n$, twice the word length at $n+u^{849501}$ times the
-tested length fits at $n+2u^{849501}$, by \file{MeshReopen}.
+index $n$, twice the word length at $n+u^{812901}$ times the
+tested length fits at $n+2u^{812901}$, by \file{MeshReopen}.
 
 Otherwise apply the polynomial test to the points of the mesh
 itself. Put
 \[
-    i=v-3,\qquad j=e-2v+40,\qquad k=j+2000-852000 .
+    i=v-3,\qquad j=e-2v+40,\qquad k=j+2000-815400 .
 \]
 Use $8d u^k$ tuples and the power $d u^j$ on the normalized
 inner product. We have $3\le k\le2000000$ and
 \[
- k+848363+21\le j,\quad j+5\le852360+k,\quad
+ k+811763+21\le j,\quad j+5\le815760+k,\quad
  j\le\min(e+1,3000001)<j+2i .
 \]
 The first inequality covers the polynomial degree. The second
@@ -6102,11 +6130,11 @@ From the count by conditional means take the subset $f$ of
 the conjugate mesh and write $a$ for the squared norm of its
 normalized matrix mean. We have $a\ge u^{-\chi}$. With
 \[
-         m=u^{\chi+1},\qquad R_0=2^{d u^{848488}},
+         m=u^{\chi+1},\qquad R_0=2^{d u^{811888}},
 \]
-the amplified packing, even after the cost $d u^{1577799}$
+the amplified packing, even after the cost $d u^{1549799}$
 of conditioning, gives $|f|\ge m^2(R_0+1)^m$. In particular
-$\chi+1+848488\le1453489$ suffices in this comparison.
+$\chi+1+811888\le1476489$ suffices in this comparison.
 
 Let $x_U$ be the unit vectors representing the rotations in the
 normalized Hilbert--Schmidt space and let $\mu$ be their mean.
@@ -6127,8 +6155,8 @@ mesh property and the assumed absence of the starting gap. If all
 pairs had a resonance, the trace test on a cap with the
 constant unit vector in $\mathbb R$ would give at most $R_0$
 members. In \file{BridgeResonance} the tuple exponent is $100$,
-the test degree allowance is $d u^{848484}$ and
-$2+100+848363+19=848484$. Hence there is a relative product
+the test degree allowance is $d u^{811884}$ and
+$2+100+811763+19=811884$. Hence there is a relative product
 with trace at least $a/8\ge u^{-\chi-1}$ and the required
 bounds on biases of powers. Apply the weighted choice once
 more. This yields a new exponent in $[i_0+2,\chi+1]$,
@@ -6138,10 +6166,10 @@ is preserved.
 For the length calculation choose the least admissible $v$ for
 which a suitable word exists at an index $n$ satisfying
 \[
-       n+(2v+1)u^{849501}\le u^{849502}.
+       n+(2v+1)u^{812901}\le u^{812902}.
 \]
 The first word works at $n=0$. Passing to the relative product
-and taking the chosen power costs at most $2u^{849501}$ in the
+and taking the chosen power costs at most $2u^{812901}$ in the
 index. Thus the least admissible $v$ equals $i_0+2$.
 At this value $\chi=i_0$ and the final preliminary interval
 gives the gap contradiction by the restart argument. The cost
@@ -6157,160 +6185,212 @@ each interval. Only the new word is passed on.
 \file{BridgeSecond}, \file{OpeningAscent}.}
 
 \subsection{Paying for a conjugacy cell}
-The proof uses three instances of the smaller dimension calculation
+The proof uses eight distinct instances of the smaller dimension calculation
 of Section~\ref{auxcalibration}. For $V$ above its stated threshold,
 $x\ge V$ and $1\le m\le V^{300001}$, they give
 \[
 \renewcommand{\arraystretch}{1.48}
 \begin{array}{c|r|r|r|r}
 &h&g&\text{stages at }x&\text{ratio at }x\\\hline
-\text{initial test}&157728&224435&x^{51886}&2^{x^{103002}}\\
-\text{first interior test}&65700&270449&x^{21210}&2^{x^{41650}}\\
-\text{second interior test}&61800&272399&x^{19910}&2^{x^{39050}}
+\text{initial test}&154800&225899&x^{50910}&2^{x^{101050}}\\
+\text{interior A}&73500&266549&x^{23810}&2^{x^{46850}}\\
+\text{interior B}&68400&269099&x^{22110}&2^{x^{43450}}\\
+\text{interior C}&70200&268199&x^{22710}&2^{x^{44650}}\\
+\text{interior D}&64800&270899&x^{20910}&2^{x^{41050}}\\
+\text{interior E}&66600&269999&x^{21510}&2^{x^{42250}}\\
+\text{interior F}&62400&272099&x^{20110}&2^{x^{39450}}\\
+\text{interior G}&57600&274499&x^{18510}&2^{x^{36250}}
 \end{array}
 \]
 \[
  \mathsf{CP}(2^{V^h},m,m x^g,x^{300005+g}).
 \]
-The first test is \file{MediumOrbitExclusion}. The two interior
-tests in \file{ShorterSmallInitial} are used in an intermediate calculation.
-We give that calculation before returning to the outer window.
+The first test is \file{MediumOrbitExclusion}. For the intermediate estimates below
+use the ordered pairs of interior tests A and B, C and D,
+E and F, F and G, respectively. They appear in
+\file{PaceSmallInitial}, \file{ShorterSmallInitial},
+\file{ClosingSmallInitial} and \file{FasterSmallInitial}.
 
 Set $a=6000001+2^{2^{4050}}$. For $w\ge a$, $y\ge w$,
-$1\le m\le w^{2999941}$, \file{ShorterOrbitExclusion} gives
+$1\le m\le w^{2999941}$, the four columns below give
 \[
-  \mathsf{CP}(2^{w^{981000}},m,y^{5195940},y^{5196004}).
+  \mathsf{CP}(2^{w^F},m,y^{P-60},y^{P+4}),\qquad P=3000000+p.
 \]
-We give the intermediate calculation since the word length
-must be uniform as $y$ varies. Write $H_0=y^{5195940}$.
-The schedule has $y^{407010}$ stages with ratio
-$2^{y^{571050}}$. The rank rule is
+We give the intermediate calculation since the word length must
+be uniform as $y$ varies.
 \[
- A(e)=\max\big(2193949,\min(e-2050,2194499+
-             \floor{(e-2195999)_+/2},2593000)\big).
+\begin{array}{c|rrrr}
+ &\mathrm{I}&\mathrm{II}&\mathrm{III}&\mathrm{IV}\\\hline
+ p&2118000&2151000&2186000&2247000\\
+ F&1078000&1038000&994000&927000\\
+ l&626000&606000&580000&540000\\
+ J&446010&429510&412010&381510\\
+ W&384000&376000&357000&331000\\
+ T_0&2862000&2870000&2875000&2881000\\
+ P'&5255000&5280000&5310000&5365000\\
+ Z&2252000&2276000&2307000&2358000\\
+ k&35928&34595&33128&30895
+\end{array}
 \]
-If the initial dimension $d$ exceeds $y^{2876000}$, use
-$H=y^{5196000}$ and reserve $y^{352000}$ stages. Otherwise
-use $H=y^{5319500}$ with no reserve. In both cases
-$dH\le y^{3000001} H_0$, so the same convex allowance works.
-The volume bound $H_0\le16d^2$ gives $e\ge2597900$.
-Write $j=e+2-A(e-1)$ and let $v=352000$ or $0$, respectively.
-Then $j\le407009$ and
+The schedule has $y^J$ stages with ratio $2^{y^{l+1050}}$.
+The rank rule is
 \[
- 100000\big(\max(j,v)+1+571050\big)\le32695e,
- \qquad 3000001\cdot32695\le981000\cdot100000.
+ A(e)=\max\Big(p-2051,\min\big(e-2050,p-1501+
+             \floor{(e-p+1)_+/2},P/2-5000\big)\Big).
 \]
-This proves the starting precision bound of \file{ShorterRankUpgrade}.
+If the initial dimension $d$ exceeds $y^{T_0}$, use $H=y^P$
+and reserve $y^W$ stages. Otherwise use $H=y^{P'}$ with no
+reserve. In both cases $dH\le y^{3000001}y^{P-60}$, so the
+same convex allowance works. Volume gives $e\ge P/2-100$.
+Write $j=e+2-A(e-1)$ and let $s=W$ or $0$, respectively.
+Then $j\le J-1$ and
+\[
+ 100000\big(\max(j,s)+1+l+1050\big)\le k e,
+ \qquad 3000001 k\le F\cdot100000.
+\]
+To see this, use $j\le\max(e+2-P/2+5000,
+\floor{(e-p+1)/2}+1506)$ and $e\ge T_0$ when $s=W$.
+This proves the starting precision bounds of \file{PaceRankUpgrade},
+\file{ShorterRankUpgrade}, \file{ClosingRankUpgrade}
+and \file{FasterRankUpgrade}.
 
-At the stopping block the price is at least $2d' y^{2195997}$
-bits in dimension $d'\ge y^{2195997}$. With no reserve
-$H\le32y^{3000001}d'$ already gives $d'>y^{2316500}$.
-Otherwise, if $d'\le y^{2316500}$, choose $z$ least with
-$z^{300001}\ge y^{2316600}$ and apply the second selection
-of \file{ShorterMatFrame}. It uses $z^{11922}$ stages with
-ratio $2^{z^{107420}}$. Here
+At the stopping block the price is at least $2d' y^{p-3}$
+bits in dimension $d'\ge y^{p-3}$. With no reserve
+$H\le32y^{3000001}d'$ gives $d'>y^Z$. Otherwise, if
+$d'\le y^Z$, choose $z$ least with $z^{300001}\ge y^{Z+100}$
+and apply the second selection of \file{PaceMatFrame},
+\file{ShorterMatFrame}, \file{ClosingMatFrame} or
+\file{FasterMatFrame}. It uses $z^j$ stages with ratio $2^{z^b}$
+for the following entries.
 \[
- z^{284381}\le y^{2195997},\quad y^{5196004}\le z^{672888},
- \quad z^{284357}\le y^{2195975},\quad z^{119343}\le y^{922500}.
+\begin{array}{c|rrrr}
+ &j&b&m_0&C_0\\\hline
+ \mathrm{I}&13422&120801&282131&681769\\
+ \mathrm{II}&12502&115202&283511&678930\\
+ \mathrm{III}&12010&109154&284249&674358\\
+ \mathrm{IV}&10934&99102&285863&667534
+\end{array}
 \]
-Since $571050+352000>922500$, the reserved stages give the
-required separation, a contradiction. Thus the index is
-at least $2316499$ even after the scalar cuts, and
-$5196004-2\cdot2316499+22<570000-3808$ pays for the digits.
+In each case
+\[
+ z^{m_0}\le y^{p-3},\quad y^{P+4}\le z^{C_0},
+ \quad z^{m_0-24}\le y^{p-25},\quad z^{j+b+1}\le y^{l+W+500}.
+\]
+Since $l+1050+W>l+W+500$, the reserve gives the required
+separation, a contradiction. Thus the index is at least $Z-1$
+even after the scalar cuts, and $P+4-2(Z-1)+22<l-3808$
+pays for the digits.
 
 In the preliminary intervals use
-$i_0=\max(1000,\floor{(\min(e,3000001)-2434000)_+/3})$
-and $\chi=\max(i_0,\min(v-2,330000))$.
-The trace index satisfies $v\le402016$ and $2v+2195999\le e+34$.
-We test the final mesh as above. Here $z=\chi+2195599-2v$
-and the interval has $y^{567501}$ steps. If
-$\min(2e+55,5196005)>e+z+567501$, then $v>i_0+2$
-and $e-2v+44\le z-1+567501$, as in \file{ShorterAdaptiveWord}.
-The preliminary power index is $\min(2v,566300)$.
-The ordinary index is
+$i_0=\max(1000,\floor{(\min(e,3000001)-3004000+l)_+/3})$
+and $\chi=\max(i_0,\min(v-2,330000))$. The trace index
+satisfies $v\le(3000000-p)/2+16$ and $2v+p-1\le e+34$.
+Test the final mesh as above. Here $z=\chi+p-401-2v$
+and each interval has $y^{l-2499}$ steps. If
+$\min(2e+55,P+5)>e+z+l-2499$, then $v>i_0+2$
+and $e-2v+44\le z-1+l-2499$, as in \file{ShorterAdaptiveStop}
+and \file{FasterAdaptiveStop}. The preliminary power index is
+$\min(2v,l-3700)$. The ordinary index is
 \[
-   2\min(285000,\max(1700,\floor{(e-2193199)_+/2})).
+   2\min(l/2,\max(1700,\floor{(e-p+2801)_+/2})).
 \]
 For the conjugacy cells use the rows of the outer calculation
-below, with $2195499$ and $2195489$ in place of $1577499$ and
-$1577489$. Use the first interior test if $r\le2600700$, the
-second otherwise. In the latter case the interval is preliminary
-and $r\le2623200$. In both cases the selected pair $(h,g)$ satisfies
+below, with $p-501$ and $p-511$ in place of $1549499$ and
+$1549489$. Use the first test of the pair for $r\le r_0$, the second
+otherwise. In the latter case the interval is preliminary and
+$r\le r_1$. Here are the cutoffs.
 \[
-  300001\le r,\quad(r+1)h\le300001\cdot569700,\quad
+\begin{array}{c|rrrr}
+ &\mathrm{I}&\mathrm{II}&\mathrm{III}&\mathrm{IV}\\\hline
+ r_0&2545000&2575000&2585000&2580000\\
+ r_1&2587434&2600767&2618100&2644767
+\end{array}
+\]
+In all four columns the selected pair $(h,g)$ satisfies
+\[
+  300001\le r,\quad(r+1)h\le300001(l-300),\quad
   (r+1)g\le300001(B-r-3).
 \]
-These are the comparisons of \file{ShorterGcdCost}.
-At termination use direct projection if $e<2763500$.
-For larger $e$ take $r=e-566500$ with the first interior
-test and $r=e-283000$ with the second. In these two counts
-$(r+1)h\le300001\cdot561000$. The price indices per dimension
-are bounded by $2193900-3$ and $2193900+283000-2$, respectively,
-by multiplying $r+1$ by $g/300001$. This is \file{ShorterTermLabels}.
+These are the comparisons of \file{ShorterGcdCost} and
+\file{FasterGcdCost}. At termination use direct projection
+if $e<p+l-2500$. For larger $e$ take $r=e-l+3500$ with
+the first test and $r=e-l/2+2000$ with the second. In
+these two counts $(r+1)h\le300001(l-9000)$. The price indices
+per dimension are bounded by $p-2100-3$ and
+$p-2100+l/2-2000-2$, respectively, by multiplying $r+1$ by
+$g/300001$. This is \file{ShorterTermLabels} and \file{FasterTermLabels}.
 
-Return now to $V\ge u\ge Q$, $1\le m\le V^{500000}$. Let $w$
-be the least integer with $w^{5196004}\ge V^{866018}$. Since
-$a^7\le Q$ and $2\cdot5196004+1\le a$, we have $w\ge a$ and
-$w^{5196004}\le V^{866019}$. In particular
+Return now to $V\ge u\ge Q$, $1\le m\le V^{500000}$.
+Use the four rows in the same order.
 \[
- V^{500000}\le w^{2999941},\qquad w^{981000}\le V^{163550}.
+\begin{array}{c|rrr}
+ & A & H & G\\\hline
+ \mathrm{I}&853018&179673&353010\\
+ \mathrm{II}&858518&173006&358510\\
+ \mathrm{III}&864351&165673&364343\\
+ \mathrm{IV}&874518&154506&374510
+\end{array}
 \]
-For $Y\ge V$, choose $y$ by the same rule using $Y$ in place
-of $V$. Then $y\ge w$, $y^{5195940}\le Y^{866012}$
-and $Y^{866016}\le y^{5196004}$. Thus we have
-$\mathsf{CP}(2^{V^{163550}},m,Y^{866012},Y^{866016})$.
-
+Let $w$ be least with $w^{P+4}\ge V^A$. Since $a^7\le Q$ and
+$2(P+4)+1\le a$, we have $w\ge a$ and $w^{P+4}\le V^{A+1}$.
+Then $V^{500000}\le w^{2999941}$ and $w^F\le V^H$.
+For $Y\ge V$, choose $y$ by the same rule using $Y$ in place of $V$.
+Then $y\ge w$. Since $A=500000+G+8$ and
+$(A+1)(P-60)\le(P+4)(A-9)$, we have
+\[
+   y^{P-60}\le Y^{500000+G-1},\qquad Y^{500000+G+3}\le y^{P+4}.
+\]
 For restriction to a summand suppose also $V^{500000}\le2m$.
-Set $R=366013$ and $L=m x^R$ for $x\ge V$. Choose $Y$ least
-with $Y^{866012}\ge\floor{L/2}$. Then $Y\ge V$ and
-$Y^{866012}\le L\le3Y^{866012}$. Consequently
-$2V^3 L\le6Y^3Y^{866012}\le Y^{866016}$, giving
+Set $L=m x^G$ for $x\ge V$. Choose $Y$ least
+with $Y^{500000+G-1}\ge\floor{L/2}$. Then $Y\ge V$ and
+$Y^{500000+G-1}\le L\le3Y^{500000+G-1}$.
+Consequently $2V^3 L\le6Y^3Y^{500000+G-1}\le y^{P+4}$, giving
 \[
-     \mathsf{CP}(2^{V^{163550}},m,m x^R,2V^3 m x^R).
+     \mathsf{CP}(2^{V^H},m,m x^G,2V^3 m x^G).
 \]
-This last count suffices for the local transfer. Indeed,
-whenever $V^{R+i}\le x^R$, it pays the full cost
-$m(2V^{R+i+1})V^2$ of the fine cover. This explains the
-extra factor $2V^3$ and the increase of the density exponent by one.
-\checkref{\file{FineShadow}, \file{NestedScale}, \file{NestedDirect}.}
+This suffices for the local transfer. Indeed, whenever
+$V^{G+i}\le x^G$, it pays the full cost $m(2V^{G+i+1})V^2$
+of the fine cover.
+\checkref{\file{FineShadow}, \file{NestedScale}, \file{RangeTwoScale},
+\file{RangeThreeScale}, \file{SwiftScale}, \file{NestedDirect}.}
 
 In subsequent intervals, with $400<b\le2i_0+16$, put
 \[
- i=\floor{(b-6)/2},\qquad c_i=1577499-3i,\qquad w=2b+2-i .
+ i=\floor{(b-6)/2},\qquad c_i=1549499-3i,\qquad w=2b+2-i .
 \]
 Then $i\ge20$, $i+2\le311557$ and
 \[
-  2i\le\max(2016,2\floor{(e-2150000)_+/3}+16).
+  2i\le\max(2016,2\floor{(e-2186600)_+/3}+16).
 \]
-The interval has $u^{852648}$ steps. When $i>1008$
-these bounds give $e-3i\ge2149500$ and hence
-$e+c_i+852648>4578005$. Otherwise $i\le1008$ and
-$c_i+852648>2289055$. In this case use the volume estimate
-for $e\le2289000$ and the fine count above that point.
-For an ordinary interval with $e<2150000$ we have
+The interval has $u^{816048}$ steps. When $i>1008$
+these bounds give $e-3i\ge2186100$ and hence
+$e+c_i+816048>4550005$. Otherwise $i\le1008$ and
+$c_i+816048>2275055$. In this case use the volume estimate
+for $e\le2275000$ and the fine count above that point.
+For an ordinary interval with $e<2186600$ we have
 $i_0=1000$ and $i\le1008$. In this case the ordinary estimate
 in \file{GapWindow} uses a projection directly. The part where
 the average adjoint action has singular value at least $1/2$
 has rank at most
 \[
-         8u^{2e+2-\lambda}\le d u^{1577299-i}
+         8u^{2e+2-\lambda}\le d u^{1549299-i}
 \]
 by the sum of squared traces and the formula for $\lambda$.
 With this rank the projected inner product test of
 \file{GapImages} gives the required cost $d u^{c_i}$, using
-power $d u^{1577399-3i}$. No estimate on smaller summands is
+power $d u^{1549399-3i}$. No estimate on smaller summands is
 needed for these ordinary intervals.
 
 Use the summand argument for every preliminary interval and
-for ordinary intervals with $e\ge2150000$.
+for ordinary intervals with $e\ge2186600$.
 Here are the length index $K$ for the power sums, the
 codimension exponent $h$ for the summands and the exponent
 $B$ of the cell budget. In the first row set $i=i_0$.
 \[
 \begin{array}{c|ccc}
  & K&h&B\\ \hline
- \text{preliminary}&\min(2v,848300)&K-350&e+1577499+\chi-2v\\
- \text{ordinary}&\lambda&\lambda-150&e+1577489-3i
+ \text{preliminary}&\min(2v,811700)&K-350&e+1549499+\chi-2v\\
+ \text{ordinary}&\lambda&\lambda-150&e+1549489-3i
 \end{array}
 \]
 Take $r=e-h$, $m=2u^r$, $q=u^{h+4-i}$. There are $q$
@@ -6321,18 +6401,21 @@ $2(A(e)+25)+K+2\le2e$, which bounds the error from passing
 to the large plane.
 
 Take $V$ least with $m\le V^{500000}$. Then $u\le V$ and
-$V^{500000}\le4u^r\le u^{r+1}$. Put $(H,G)=(163550,366013)$.
-In \file{WindowPayments}, $500000\le r\le2450000$ and
+$V^{500000}\le4u^r\le u^{r+1}$. Choose column I for $r\le2265000$,
+column II for $2265000<r\le2353400$ and column III for larger
+$r$. The last two cases occur only in preliminary intervals, where
+$r\le2459800$. In each case
+\file{WindowPayments} gives $500000\le r$ and
 \[
- (r+1)H\le500000\cdot851700,\qquad
+ (r+1)H\le500000\cdot815100,\qquad
  (r+1)G\le500000(B-r-3).
 \]
 For example, in an ordinary interval
-$e-\lambda\le2148101$ and $3i\le e-2146900$.
+$e-\lambda\le2184701$ and $3i\le e-2183500$.
 In the preliminary case substitute the lower bound on
 $\chi$ and separate the two cases for $K$.
-The descent through at most $1422003$ scales uses products of length at
-most $E_{851875}$. The whole argument fits in $E_{851900}$.
+The descent through at most $1450003$ scales uses products of length at
+most $E_{815275}$. The whole argument fits in $E_{815300}$.
 As in \eqref{fullcharge} the inequalities just given imply
 \[
               u(2m V^G+u^{3000009})<u^B .
@@ -6365,25 +6448,27 @@ of the chosen word the ordinary estimate is
 In the preliminary estimate replace $c_i$ by $z$. These
 estimates assume the gap at the longer length.
 
-\checkref{\file{ShorterOrbitExclusion}, \file{MediumOrbitExclusion}, \file{GapImages},
+\checkref{\file{PaceOrbitExclusion}, \file{ShorterOrbitExclusion},
+\file{ClosingOrbitExclusion}, \file{FasterOrbitExclusion},
+\file{MediumOrbitExclusion}, \file{GapImages},
 \file{PowerCorrelation}, \file{PowerSummands}, \file{KernelLeaf}, \file{KernelBudget},
 \file{LocalChunkAll}, \file{PlaneInduction}, \file{SummandBudget},
 \file{SummandTotal}, \file{SummandHigh}, \file{SummandWindow},
 \file{WindowPayments}, \file{GapWindow}.}
 
 \subsection{The two counts at termination}
-At $b\le400$ use the charge $d u^{1575999}$. For
-$e<2427500$ the direct estimate suffices, since the definition
-of $\lambda$ gives $e-\lambda\le1575499$ and the remaining
+At $b\le400$ use the charge $d u^{1547999}$. For
+$e<2362900$ the direct estimate suffices, since the definition
+of $\lambda$ gives $e-\lambda\le1547499$ and the remaining
 powers of $u$ cover the cost of the fine net. For
-$2427500\le e\le3000001$ we have $\lambda=852000$.
+$2362900\le e\le3000001$ we have $\lambda=815400$.
 Use the spectral estimate \eqref{light} and the common plane
 from Section~\ref{near}. The exceptional dimension is at most
 $160u^{A(e)}$. On the plane use the corrected rotation, with
 a cosine gap $u^{-6000000}$, and set
 \[
-      m=u^{e-848500},\qquad D'=u^{e-424000},
-                   \qquad W=d u^{1575900}.
+      m=u^{e-811900},\qquad D'=u^{e-405700},
+                   \qquad W=d u^{1547900}.
 \]
 We give the extra estimate used to control the number of large
 components in this range. It is important to be able to choose
@@ -6446,7 +6531,7 @@ Indeed include the conjugate phases and both polar corrections
 on the plane and on its orthogonal complement. This only adds
 nonnegative terms. Their joint power sums are twice the traces
 of powers of the corrected direct sum. On either summand the
-one-step error is at most $\epsilon=4/E_{844180}$, so the total
+one-step error is at most $\epsilon=4/E_{807580}$, so the total
 normalized error in a polynomial sum is at most $p^2\epsilon\le1$.
 The comparison with $2d(1+\Re Z_k)$ gives the stated inequality.
 
@@ -6467,8 +6552,8 @@ Sum this over $k$ and use the two moment identities to get
 $|A|K\le256dL$. Since $1024dL<D'K$, fewer than $D'/4$
 labels are crowded. The two inequalities used here follow from
 \[
-          848500+3\le\lambda,\qquad
-          424000+\floor{\lambda/2}+17\le\lambda .
+          811900+3\le\lambda,\qquad
+          405700+\floor{\lambda/2}+17\le\lambda .
 \]
 Components formed using gaps of size $u^{-6000000}$ have
 cosine diameter at most $d u^{-6000000}\le w_0$. Thus a
@@ -6479,20 +6564,21 @@ There are $b'$ selected groups of dimension at most $2m$
 with $b'm\le d$. The remaining dimension $b''$ satisfies
 $4b''<D'+4m$.
 
-Use the nested estimate with $(H,G)=(163550,366013)$ in both cases.
+Use column I for the groups and column IV for the remainder.
 \[
 \begin{array}{c|r|r|r}
  &r&i&q'\\ \hline
- \text{groups}&e-848500&e+1&b'\\
- \text{remainder}&e-424000&e-424000&1
+ \text{groups}&e-811900&e+1&b'\\
+ \text{remainder}&e-405700&e-405700&1
 \end{array}
 \]
 In each row let $V$ be least with $2u^r\le V^{500000}$.
 Then $V\ge u^3$, $V^{500000}\le u^{r+1}$,
-$V^H\le u^{843000}$ and $u^r q'\le u^i$. Indeed
-$1500000\le r\le2576100$ and substitution gives
+$V^H\le u^{806400}$ and $u^r q'\le u^i$. Indeed
+$1500000\le r$ with $r\le2188500$ or $r\le2594400$,
+respectively, and substitution gives
 \[
-       (r+1)G\le500000(e+1575900-i-2),\qquad 4u^r q'V^G\le W .
+       (r+1)G\le500000(e+1547900-i-2),\qquad 4u^r q'V^G\le W .
 \]
 The second dimension allowance $2u^r$ covers $b''$ since
 $m\le D'$. Thus the total charge for each use of the
@@ -6503,9 +6589,9 @@ then on their complement. As in Section~\ref{nearprice}, the
 transfer preserves the previously obtained small displacements
 to the precision needed at the end. With the initial records
 and the losses in both applications the cost is bounded by
-$u^{43}W\le d u^{1575999}$. The enlarged word length is
-covered by a further $u^{843240}$ indices. The comparison of
-successive lengths uses $2149500+1575999+852648>4578005$.
+$u^{43}W\le d u^{1547999}$. The enlarged word length is
+covered by a further $u^{806640}$ indices. The comparison of
+successive lengths uses $2186100+1547999+816048>4550005$.
 
 \checkref{\file{BulkCharge}, \file{BulkBudget}, \file{BulkStrong},
 \file{BulkEnergy}, \file{BulkUpper}, \file{BulkScatter},
@@ -6517,31 +6603,31 @@ successive lengths uses $2149500+1575999+852648>4578005$.
 \subsection{Completion}
 The gain in the conditioning argument is governed by $w$.
 In a preliminary interval use
-$w=2v+5-\chi$. The bound $v\le711016$ and the definition of
-$\chi$ give $w<867996$. Therefore
-$(w+42)8000\le7999(w+191)$ and $z+1+w+191<1577799$.
+$w=2v+5-\chi$. The bound $v\le725016$ and the definition of
+$\chi$ give $w<824996$. Therefore
+$(w+42)8000\le7999(w+191)$ and $z+1+w+191<1549799$.
 In ordinary intervals
 $(w+42)8000\le7999(w+200)$ and
-$c_i+1+w+200<1577809$. The total charge for conditioning,
+$c_i+1+w+200<1549809$. The total charge for conditioning,
 including the final concentration argument, is at most
-$d u^{1577809}$ bits. The amplified packing has strictly
+$d u^{1549809}$ bits. The amplified packing has strictly
 more than this many bits.
 
 In \file{LengthScales} the length at index $j$ is
 $2^{5j+u^{20200}}(q'+1)$, where $q'$ bounds the lengths
 of the averaging words. The preliminary argument ends by
-index $u^{852410}$. Every ordinary nonterminal interval replaces
+index $u^{815810}$. Every ordinary nonterminal interval replaces
 the starting word by a new one with exponent $b-1$,
 keeping the bound on the sum of squared traces.
 One more interval suffices for the contradiction. The
 whole argument fits since
 \[
-     u^{852410}+(2\cdot623116+1)u^{852648}\le u^{852649},
- \qquad u^{852649}+u^{843240}\le u^{852650}.
+     u^{815810}+(2\cdot623116+1)u^{816048}\le u^{816049},
+ \qquad u^{816049}+u^{806640}\le u^{816050}.
 \]
 This rules out the selected block and proves the packing bound. The change of scale then gives the outer rotation
 estimate. The final dimension and horizon exponents yield
-$1+3000000/1578000=2+237/263$.
+$1+3000000/1550000=2+29/31$.
 
 \checkref{\file{StepAmplify}, \file{GapBudget}, \file{GapStep},
 \file{RayConflict}, \file{TwoAscents}, \file{OrbitExclusion},
@@ -7194,7 +7280,7 @@ The argument in Section~\ref{nearprice} uses a different count.
 It records the large components where the weighted moment estimate
 is least effective, then uses the shorter packing estimate on all
 the remaining blocks. In the certificate the maximum value of
-$\lambda$ in these units is $852000/3000000<1-.526$.
+$\lambda$ in these units is $815400/3000000<1-31/60$.
 
 This removes the direct restriction at $8/3$. It leaves other
 losses. For instance at $e=1$ the first inner product may have size

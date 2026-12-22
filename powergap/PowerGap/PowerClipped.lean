@@ -19,26 +19,26 @@ variable {t M B I L : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 25000000
 
 theorem clipped_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : 2*t^L < M) (ms : M ≤ t^848361)
+    (room : 2*t^L < M) (ms : M ≤ t^811761)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^848362 →
+    (step : ∀ k, 0 < k → k ≤ M^811762 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^848362 → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^811762 → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^848362 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^811762 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(min (2*v) L) < localOrder A M k ∧
       ∑ j ∈ range (t^(min (2*v) L)), W (k*(j+1))^2 ≤ (t:ℝ)^315 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
   have tp' : 1 ≤ (t:ℝ) := one_le_two.trans tp.le
   have p : 0 < t := by omega
   have mp : 0 < M := by omega
-  have top := ms.trans (Nat.pow_le_pow_right p (by decide : 848361 ≤ 848362))
+  have top := ms.trans (Nat.pow_le_pow_right p (by decide : 811761 ≤ 811762))
   by_cases high : ∃ j, 0 < j ∧ j ≤ M ∧ (t:ℝ)^3 ≤ quality A W M j
   case neg =>
     have l := Nat.pow_le_pow_right p (min_le_right (2*B) L)
-    have one : 1 ≤ M^848362 := one_le_pow₀ mp
+    have one : 1 ≤ M^811762 := one_le_pow₀ mp
     refine ⟨1,by decide,one,B,ib,le_rfl,start,?_,?_⟩
     · rw [initial_order clear]
       omega

@@ -10,11 +10,11 @@ namespace BGT.Gap.Power.Rotations
 
 set_option exponentiation.threshold 25000000
 
-def columnIndex (t d : ℕ) := (min 3000001 (Nat.log t d)+999-1578000)/2
+def columnIndex (t d : ℕ) := (min 3000001 (Nat.log t d)+999-1550000)/2
 
 def pairIndex (t d : ℕ) := 2*columnIndex t d
 
-def cellIndex (t d : ℕ) := max 3153000 (1572001 + 3*columnIndex t d)
+def cellIndex (t d : ℕ) := max 3097000 (1546701 + 3*columnIndex t d)
 
 variable {t d g e h : ℕ}
 
@@ -23,26 +23,26 @@ theorem cell_mono (le : e ≤ d) : cellIndex t e ≤ cellIndex t d := by
   unfold cellIndex columnIndex
   omega
 
-theorem cell_base (t d : ℕ) : 3153000 ≤ cellIndex t d := le_max_left _ _
+theorem cell_base (t d : ℕ) : 3097000 ≤ cellIndex t d := le_max_left _ _
 
-theorem pair_limit (t d : ℕ) : pairIndex t d ≤ 1423000 := by
+theorem pair_limit (t d : ℕ) : pairIndex t d ≤ 1451000 := by
   unfold pairIndex columnIndex
   omega
 
-theorem record_index (t d : ℕ) : 1572001+(columnIndex t d+pairIndex t d) ≤ cellIndex t d := by
+theorem record_index (t d : ℕ) : 1546701+(columnIndex t d+pairIndex t d) ≤ cellIndex t d := by
   unfold pairIndex cellIndex
   omega
 
 theorem pair_room (big : 6000001 ≤ t) (dim : d ≤ t^3000001) :
-    t^520*d ≤ t^1577799*t^(pairIndex t d) := by
+    t^520*d ≤ t^1549799*t^(pairIndex t d) := by
   have tp : 1 < t := by omega
   have h := (Nat.log_mono_right (b := t) dim).trans_eq (Nat.log_pow tp 3000001)
   refine (Nat.mul_le_mul_left (t^520) (Nat.lt_pow_succ_log_self tp d).le).trans ?_
   rw [← pow_add,← pow_add]
   exact Nat.pow_le_pow_right (by omega) (by unfold pairIndex columnIndex; omega)
 
-theorem cell_payment (big : 6000001 ≤ t) (rank : t^1577996 ≤ d)
-    (low : h ≤ 2) : 2*(h*t^(cellIndex t d)) ≤ d*t^1577997 := by
+theorem cell_payment (big : 6000001 ≤ t) (rank : t^1549996 ≤ d)
+    (low : h ≤ 2) : 2*(h*t^(cellIndex t d)) ≤ d*t^1549997 := by
   rw [← mul_assoc]
   refine (Nat.mul_le_mul_right _ (by omega : 2*h ≤ t)).trans ?_
   rw [← pow_succ']
@@ -54,30 +54,30 @@ theorem cell_payment (big : 6000001 ≤ t) (rank : t^1577996 ≤ d)
   exact Nat.pow_le_pow_right (by omega) (by unfold cellIndex columnIndex; omega)
 
 theorem column_allowance (e g : ℕ)
-    (floor : 3153000 < max 3153000 (1572001 + 3*((min 3000001 e+999-1578000)/2)))
-    (threshold : min (e-2051) (min (1576499+(e-1578000)/2) 2284000) ≤ g) :
-    max 3153000 (1572001 + 3*((min 3000001 e+999-1578000)/2)) + 3000001*2 + 1 ≤
-      e+g+4578000 := by
-  have y := lt_of_not_ge (show ¬ 1572001 + 3*((min 3000001 e+999-1578000)/2) ≤ 3153000 by omega)
+    (floor : 3097000 < max 3097000 (1546701 + 3*((min 3000001 e+999-1550000)/2)))
+    (threshold : min (e-2051) (min (1548499+(e-1550000)/2) 2270000) ≤ g) :
+    max 3097000 (1546701 + 3*((min 3000001 e+999-1550000)/2)) + 3000001*2 + 1 ≤
+      e+g+4550000 := by
+  have y := lt_of_not_ge (show ¬ 1546701 + 3*((min 3000001 e+999-1550000)/2) ≤ 3097000 by omega)
   rw [max_eq_right y.le]
   by_cases large : 3000001 ≤ e
   · rw [min_eq_left large]
     omega
   rw [min_eq_right (by omega : e ≤ 3000001)]
-  have large' : 2610000 ≤ e := by clear threshold; omega
+  have large' : 2570000 ≤ e := by clear threshold; omega
   clear floor y
-  have lower : e + 1564000 ≤ 2*g := by
+  have lower : e + 1536000 ≤ 2*g := by
     rw [min_le_iff,min_le_iff] at threshold
     rcases threshold with p|p|p <;> omega
   clear threshold
   omega
 
 theorem cell_price (big : 6000001 ≤ t)
-    (threshold : min (Nat.log t d-2051) (min (1576499+(Nat.log t d-1578000)/2) 2284000) ≤ g) :
-    3*t^(cellIndex t d) ≤ variablePrice (t^3000001) (t^4578000) (t^3153030) d (t^g) := by
+    (threshold : min (Nat.log t d-2051) (min (1548499+(Nat.log t d-1550000)/2) 2270000) ≤ g) :
+    3*t^(cellIndex t d) ≤ variablePrice (t^3000001) (t^4550000) (t^3097030) d (t^g) := by
   unfold variablePrice
   have tp : 0 < t := by omega
-  by_cases low : cellIndex t d ≤ 3153000
+  by_cases low : cellIndex t d ≤ 3097000
   · refine le_trans ?_ (le_max_left _ _)
     exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans
       ((pow_succ' _ _).symm.le.trans (Nat.pow_le_pow_right tp (by omega)))
@@ -95,7 +95,7 @@ theorem cell_price (big : 6000001 ≤ t)
   exact Nat.pow_le_pow_right tp (column_allowance _ _ (not_le.mp low) threshold)
 
 theorem main_rank_price (big : 6000001 ≤ t) :
-    4*t^3000001*t^3153030 ≤ t^1575949*t^4578000 := by
+    4*t^3000001*t^3097030 ≤ t^1547949*t^4550000 := by
   refine (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega : 4 ≤ t))).trans ?_
   rw [← pow_succ',← pow_add,← pow_add]
   exact Nat.pow_le_pow_right (by omega) (by decide)

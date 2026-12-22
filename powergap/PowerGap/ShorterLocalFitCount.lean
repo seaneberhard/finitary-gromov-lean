@@ -793,10 +793,10 @@ set_option exponentiation.threshold 50000000
 variable {v u d B L R A : ℕ}
 
 theorem local_wage (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (base : u ≤ v^2) :
-    4*cardRate t^804003 ≤ v ∧
-    4*cardRate t^804003*t^16 ≤ u := by
+    4*cardRate t^849003 ≤ v ∧
+    4*cardRate t^849003*t^16 ≤ u := by
   have pp : 0 < t := by omega
-  have a : 4*cardRate t^804003 ≤ t^4020016 := by
+  have a : 4*cardRate t^849003 ≤ t^4245016 := by
     unfold cardRate
     rw [← pow_mul]
     exact (Nat.mul_le_mul_right _ (by omega : 4 ≤ t)).trans_eq (by rw [← pow_succ'])
@@ -805,11 +805,11 @@ theorem local_wage (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (base : u ≤ v
     rw [← pow_mul] at h
     by_contra! e
     exact (Nat.pow_lt_pow_left e (by decide : (2:ℕ) ≠ 0)).not_ge
-      (h.trans ((Nat.pow_le_pow_right pp (by decide : 4020016*2 ≤ 13700000)).trans
+      (h.trans ((Nat.pow_le_pow_right pp (by decide : 4245016*2 ≤ 13700000)).trans
         (lo.trans base)))
   refine (Nat.mul_le_mul_right _ a).trans ?_
   rw [← pow_add]
-  exact (Nat.pow_le_pow_right pp (by decide : 4020016+16 ≤ 13700000)).trans lo
+  exact (Nat.pow_le_pow_right pp (by decide : 4245016+16 ≤ 13700000)).trans lo
 
 theorem local_endpoint (vg : 16 ≤ v) (base : u ≤ v^2) (b : 0 < B) :
     (u^3000001)^3 < (v/2)^40000000*B := by

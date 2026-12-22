@@ -41,16 +41,16 @@ theorem removal_factor {n : ℕ} (big : 6000001 ≤ t) (dim : n ≤ t^3000001) :
   linarith only [k,one_le_pow₀ p (n := 4),mul_le_mul_of_nonneg_right q (show 0 ≤ B^4 by positivity)]
 
 theorem removal_limit (big : 6000001 ≤ t) (st : h ≤ 2) (i : ℕ) :
-    blockTrack t i h*tower t 852960 ≤ (outer big).τ i-4*blockTrack t i h := by
-  let B := tower t 853035
+    blockTrack t i h*tower t 816360 ≤ (outer big).τ i-4*blockTrack t i h := by
+  let B := tower t 816435
   have a := (block_δ big i).le.trans (block_base big i h)
   have p : 1 ≤ B := tower_one _ _
   have e : 20*B^6*blockTrack t i h ≤ (outer big).τ i :=
-    (stepError_hold (le_trans (by norm_num) (tower_big big 853035 (by decide)))
+    (stepError_hold (le_trans (by norm_num) (tower_big big 816435 (by decide)))
       (block_δ big i).le (block_limit big i) st).2
   rw [le_sub_iff_add_le,mul_comm,← add_mul]
   refine (mul_le_mul_of_nonneg_right ?_ a).trans e
-  have k : tower t 852960 ≤ B := tower_mono big (by decide)
+  have k : tower t 816360 ≤ B := tower_mono big (by decide)
   linarith only [k,one_le_pow₀ p (n := 6),le_self_pow₀ p (by decide : 6 ≠ 0)]
 
 end Sketch

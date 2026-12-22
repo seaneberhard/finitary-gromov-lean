@@ -30,27 +30,27 @@ theorem Design.slice_limit (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i z S R J K) (d : Design law Q q t i z S R J K)
     (hp : 0 ≤ h) (hs : h*(power t 18000000)^4 ≤ 1) :
     SliceLimit E Q J K t (t^(e-2)) (digitRank t e) 2 h
-      (tower t 852710)⁻¹ (power t 18000000) (tower t 852910)⁻¹ := by
+      (tower t 816110)⁻¹ (power t 18000000) (tower t 816310)⁻¹ := by
   obtain ⟨a,b,c⟩ := slice_uncertainty big (dR_nonneg E) (strong_dim big p.dim _ (by decide))
   exact ⟨hp,(d.slice_data scale p).base,slice_dimension big p.dim,slice_size big scale.hi,hs,
     inv_pos.mpr (tower_pos _ _),(digit_dimensions big scale d.rank).1,
     slice_slots big scale d.rank _ _,a,b,inv_nonneg.mpr (tower_pos _ _).le,c⟩
 
 theorem slice_horizon (big : 6000001 ≤ t) :
-    1+4*(t^852710)+2 ≤ 16^(t^844202) := by
-  have a : t^852710 ≤ (2:ℕ)^(t^3) := by
-    have u := polynomial_le_tower big (by decide : 852710 ≤ 10000000) 3 (by decide)
+    1+4*(t^816110)+2 ≤ 16^(t^807602) := by
+  have a : t^816110 ≤ (2:ℕ)^(t^3) := by
+    have u := polynomial_le_tower big (by decide : 816110 ≤ 10000000) 3 (by decide)
     unfold tower at u
     exact_mod_cast u
-  have p : 1 ≤ t^852710 := one_le_pow₀ (by omega)
-  refine (show 1+4*(t^852710)+2 ≤ 8*(2:ℕ)^(t^3) by omega).trans ?_
+  have p : 1 ≤ t^816110 := one_le_pow₀ (by omega)
+  refine (show 1+4*(t^816110)+2 ≤ 8*(2:ℕ)^(t^3) by omega).trans ?_
   refine (Nat.mul_le_mul (show 8 ≤ (2:ℕ)^3 by decide) le_rfl).trans ?_
   rw [← pow_add]
   apply le_trans _ (Nat.pow_le_pow_left (show 2 ≤ 16 by decide) _)
   apply Nat.pow_le_pow_right (by decide)
   refine (Nat.add_le_add_right (by omega : 3 ≤ t) _).trans ?_
   simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-    (by decide : 1 < 844202) (by decide : 3 < 844202)
+    (by decide : 1 < 807602) (by decide : 3 < 807602)
 
 end Sketch
 end BGT.Gap.Power.Rotations

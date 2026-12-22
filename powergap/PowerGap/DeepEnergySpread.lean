@@ -186,9 +186,9 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-theorem rank_lines {t d : ℕ} (h : 253670 ≤ Nat.log t d) :
+theorem rank_lines {t d : ℕ} (h : 248636 ≤ Nat.log t d) :
     splitSize t d + 2047 ≤ Nat.log t d ∧
-    3 * splitSize t d ≤ Nat.log t d + 502846 := by
+    3 * splitSize t d ≤ Nat.log t d + 492778 := by
   unfold splitSize Rotations.Deep.splitAt
   generalize Nat.log t d = e at h ⊢
   split <;> omega
@@ -216,17 +216,17 @@ set_option exponentiation.threshold 1500000
 variable {t d : ℕ}
 
 def powerLength (t d : ℕ) : ℕ :=
-  2*min 31484 (max 1700 (2*(Nat.log t d-252273)/3))
+  2*min 34840 (max 1700 (2*(Nat.log t d-247239)/3))
 
 def momentOrder (t d : ℕ) : ℕ := t^(powerLength t d + 20)
 def spreadDegree (t d : ℕ) : ℕ := powerLength t d / 2 + 20
-def listOrder (t d : ℕ) : ℕ := 253593 - powerLength t d
+def listOrder (t d : ℕ) : ℕ := 248559 - powerLength t d
 
 theorem powerLength_lo (t d : ℕ) : 2000 ≤ powerLength t d := by
   unfold powerLength
   omega
 
-theorem powerLength_hi (t d : ℕ) : powerLength t d ≤ 62968 := by
+theorem powerLength_hi (t d : ℕ) : powerLength t d ≤ 69680 := by
   unfold powerLength
   omega
 
@@ -234,17 +234,17 @@ theorem upper_band (big : 6000001 ≤ t) {e h : ℕ} (lo : t^e ≤ d) (cut : ¬ 
   lt_of_not_ge fun w => cut ((Nat.pow_le_pow_right (by omega) w).trans lo)
 
 theorem projected_band (big : 6000001 ≤ t) {e : ℕ} (top : e ≤ 300001) (lo : t^e ≤ d) :
-    2*e+2-powerLength t d+1 ≤ e+251473 := by
+    2*e+2-powerLength t d+1 ≤ e+246439 := by
   have := Nat.le_log_of_pow_le (by omega : 1 < t) lo
   unfold powerLength
   omega
 
 theorem projected_level (big : 6000001 ≤ t) {e i : ℕ} (top : e < 300002) (lo : t^e ≤ d)
-    (fit : i+2 ≤ 15732) (rank : 253673+3*i ≤ max 256703 (e+900)) :
-    2*e+2-powerLength t d+1 ≤ e+(252973-i) := by
+    (fit : i+2 ≤ 17410) (rank : 248639+3*i ≤ max 251669 (e+900)) :
+    2*e+2-powerLength t d+1 ≤ e+(247939-i) := by
   by_cases hi : i ≤ 1010
   · exact (projected_band big (by omega) lo).trans (Nat.add_le_add_left (by omega) _)
-  have h : 253673+3*i ≤ e+900 := (le_max_iff.mp rank).resolve_left (by omega)
+  have h : 248639+3*i ≤ e+900 := (le_max_iff.mp rank).resolve_left (by omega)
   clear rank
   have := Nat.le_log_of_pow_le (by omega : 1 < t) lo
   unfold powerLength
@@ -273,7 +273,7 @@ set_option exponentiation.threshold 1500000
 variable {t d : ℕ}
 
 theorem moment_order_le (big : 6000001 ≤ t) (d : ℕ) :
-    momentOrder t d ≤ t^231607 :=
+    momentOrder t d ≤ t^235609 :=
   Nat.pow_le_pow_right (by omega) (by have := powerLength_hi t d; omega)
 
 theorem moment_order_base (big : 6000001 ≤ t) (d : ℕ) :
@@ -288,7 +288,7 @@ theorem spread_degree_sq (t d : ℕ) :
   omega
 
 theorem wide_fee (big : 6000001 ≤ t) {j : ℕ} (ord : j ≤ momentOrder t d) :
-    j*t^(listOrder t d) ≤ t^253613 := by
+    j*t^(listOrder t d) ≤ t^248579 := by
   refine (Nat.mul_le_mul_right _ ord).trans ?_
   unfold momentOrder listOrder
   rw [← pow_add]
@@ -315,23 +315,23 @@ variable {t d : ℕ}
 
 def halfDegree (t d : ℕ) := powerLength t d / 4 + 20
 
-theorem twice_price (big : 6000001 ≤ t) (rank : t^253670 ≤ d) :
+theorem twice_price (big : 6000001 ≤ t) (rank : t^248636 ≤ d) :
     4000*(power t (halfDegree t d))^2*power t (splitSize t d) ≤ (d:ℝ) := by
   rw [mul_assoc,sq,power_mul,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 253670).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 248636).trans_le rank
   refine (power_gain big ?_ (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
   unfold halfDegree powerLength
   obtain ⟨s₁,s₂⟩ := rank_lines h
   have lo := splitSize_lo t d
   omega
 
-theorem twice_room (big : 6000001 ≤ t) (rank : t^253670 ≤ d) :
+theorem twice_room (big : 6000001 ≤ t) (rank : t^248636 ≤ d) :
     (power t (spreadDegree t d))^2 ≤ √(d:ℝ) := by
   apply Real.le_sqrt_of_sq_le
   rw [spread_degree_sq,sq,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 253670).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 248636).trans_le rank
   refine (power_mono big ?_).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
   unfold powerLength
   omega

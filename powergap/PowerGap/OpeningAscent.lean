@@ -35,7 +35,7 @@ theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
   intro none
   let := Ready.nontrivial p
   obtain ⟨v,low,top,tight,j,step,b,c,o,card,y⟩ := d.second_advance scale p none
-  have room : finrank ℝ E*t^1577799 ≤ finrank ℝ E*t^1577809 :=
+  have room : finrank ℝ E*t^1549799 ≤ finrank ℝ E*t^1549809 :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by decide))
   have hv : power t e ≤ dR E := Nat.cast_le.mpr scale.lower
   have sz : dR Q ≤ power t (Rotations.splitAt e) := by
@@ -53,18 +53,18 @@ theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
   have h := arc_restart (ℓ := openIndex e-3) (by omega) p d o r n cost
     ((opening_budget big p.rank low top tight le_rfl).trans room)
     (by rwa [Nat.sub_add_cancel (by omega : 3 ≤ openIndex e)])
-  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^849502) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
+  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^812902) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
 
 theorem Design.after_opening (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K)
     (d : Design law Q q t i h s₀ R J K) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^852410),
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^815810),
       invPower t (openStart e) ≤ tau (op W) ∧ Disc.AtLevel t (powerLength t (finrank ℝ E)) W := by
   exact d.adaptive_word scale p (d.arc_not_early scale p)
 
-theorem opening_windows_fit (big : 6000001 ≤ t) {w : ℕ} (lo : 852410 ≤ w) (hi : w < 852649) :
-    t^852410+(2*623116+1)*t^w ≤ t^852649 := by
+theorem opening_windows_fit (big : 6000001 ≤ t) {w : ℕ} (lo : 815810 ≤ w) (hi : w < 816049) :
+    t^815810+(2*623116+1)*t^w ≤ t^816049 := by
   have a := Nat.pow_le_pow_right (by omega : 0 < t) lo
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 852649 from hi)
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 816049 from hi)
   rw [pow_succ'] at k
   refine le_trans ?_ ((Nat.mul_le_mul_right _ (by omega : 1500000 ≤ t)).trans k)
   omega

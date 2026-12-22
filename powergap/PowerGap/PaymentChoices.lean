@@ -20,13 +20,13 @@ set_option exponentiation.threshold 25000000
 variable {u e d i r b B v x y : ℕ}
 
 theorem pilot_payment (pilot : NestedScale u) (big : 6000001 ≤ u)
-    (low : 500000 ≤ r) (high : r ≤ 2450000)
+    (low : 500000 ≤ r) (high : r ≤ 2265000)
     (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
-    (amount : (r+1)*366013 ≤ 500000*(B-(r+3))) :
+    (amount : (r+1)*353010 ≤ 500000*(B-(r+3))) :
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*163550 ≤ 500000*851700 :=
+  have span : (r+1)*179673 ≤ 500000*815100 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -35,10 +35,58 @@ theorem pilot_payment (pilot : NestedScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 163550) (y := 851700) up e span
-  have p := cover_compare (r := r) (x := 366013) (y := B-(r+3)) up e amount
+  have q := cover_compare (r := r) (x := 179673) (y := 815100) up e span
+  have p := cover_compare (r := r) (x := 353010) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^163550)) (D := 500000) (R := 366013) big sz ct
+  exact make_payment (p := 2^(v^179673)) (D := 500000) (R := 353010) big sz ct
+    (by decide) (by decide) (by decide) vp (by positivity)
+    (Nat.pow_le_pow_right (by decide) q) a
+    (fun x y => pilot v vq _ a c x y) p (by omega)
+
+theorem range_two_payment (pilot : RangeTwoScale u) (big : 6000001 ≤ u)
+    (low : 500000 ≤ r) (high : r ≤ 2353400)
+    (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
+    (amount : (r+1)*358510 ≤ 500000*(B-(r+3))) :
+    LocalPayment u r b B := by
+  have up : 0 < u := by omega
+  have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
+  have span : (r+1)*173006 ≤ 500000*815100 :=
+    (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
+  have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
+    (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
+  obtain ⟨v,vq,a,c⟩ := Fractional.round (n := 2*u^r) (T := u) (D := 500000) (by decide) size fit
+  have e : v^500000 ≤ u^(r+1) := by
+    rw [pow_succ' u r]
+    exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
+      (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
+  have q := cover_compare (r := r) (x := 173006) (y := 815100) up e span
+  have p := cover_compare (r := r) (x := 358510) (y := B-(r+3)) up e amount
+  have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
+  exact make_payment (p := 2^(v^173006)) (D := 500000) (R := 358510) big sz ct
+    (by decide) (by decide) (by decide) vp (by positivity)
+    (Nat.pow_le_pow_right (by decide) q) a
+    (fun x y => pilot v vq _ a c x y) p (by omega)
+
+theorem range_three_payment (pilot : RangeThreeScale u) (big : 6000001 ≤ u)
+    (low : 500000 ≤ r) (high : r ≤ 2459800)
+    (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
+    (amount : (r+1)*364343 ≤ 500000*(B-(r+3))) :
+    LocalPayment u r b B := by
+  have up : 0 < u := by omega
+  have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
+  have span : (r+1)*165673 ≤ 500000*815100 :=
+    (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
+  have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
+    (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
+  obtain ⟨v,vq,a,c⟩ := Fractional.round (n := 2*u^r) (T := u) (D := 500000) (by decide) size fit
+  have e : v^500000 ≤ u^(r+1) := by
+    rw [pow_succ' u r]
+    exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
+      (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
+  have q := cover_compare (r := r) (x := 165673) (y := 815100) up e span
+  have p := cover_compare (r := r) (x := 364343) (y := B-(r+3)) up e amount
+  have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
+  exact make_payment (p := 2^(v^165673)) (D := 500000) (R := 364343) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)

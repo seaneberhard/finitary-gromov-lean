@@ -38,29 +38,29 @@ set_option exponentiation.threshold 90000000
 
 set_option maxHeartbeats 600000 in
 theorem terminal_transfer (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
-    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14350000 ≤ u) (hi : u^2 ≤ 2^t)
+    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14600000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^843030)) (invPower (u^18000000) 5) (wordEps (u^843018)))
-    (pay : FineCells (C^(2^(u^843018))) (wordEps (101*u^843000)) (invPower (u^18000000) 5) (2^(u^3*B)))
+    (gap : CentralGap C (2^(u^806430)) (invPower (u^18000000) 5) (wordEps (u^806418)))
+    (pay : FineCells (C^(2^(u^806418))) (wordEps (101*u^806400)) (invPower (u^18000000) 5) (2^(u^3*B)))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^18000000) 5)) (many : 2^(u^3*B) ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
-    (rp : 0 < R) (rmax : R ≤ 3000001) (start : D < R+844003)
+    (rp : 0 < R) (rmax : R ≤ 3000001) (start : D < R+807403)
     {boundDim : ℕ} (allow : boundDim ≤ v^D)
     (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^R)) (fineBits boundDim v R x))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (blocks : c.card ≤ u^3000001)
-    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^843000)) 
+    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^806400)) 
     (rich : u*u^3000001 ≤ B) (price : boundDim*(2*v^R)*c.card ≤ B) :
-    ∃ W ⊆ C^(2^(u^843030)), UDSeparated W (invPower (u^18000000) 5) ∧
-      (∀ X ∈ W, Motion P c X (wordEps (u^843048))) ∧ 2^B ≤ W.card := by
+    ∃ W ⊆ C^(2^(u^806430)), UDSeparated W (invPower (u^18000000) 5) ∧
+      (∀ X ∈ W, Motion P c X (wordEps (u^806448))) ∧ 2^B ≤ W.card := by
   have tp : 0 < t := by omega
-  have tu := (Nat.le_self_pow (by decide : (14350000:ℕ) ≠ 0) t).trans lo
+  have tu := (Nat.le_self_pow (by decide : (14600000:ℕ) ≠ 0) t).trans lo
   have up : 4 ≤ u := by omega
   have uu : 0 < u := by omega
   have bp : 0 < B := (by positivity : 0 < u*u^3000001).trans_le rich
-  have limit : 2^(u^843018) ≤ (2:ℕ)^(u^843030) :=
+  have limit : 2^(u^806418) ≤ (2:ℕ)^(u^806430) :=
     Nat.pow_le_pow_right (by decide) (Nat.pow_le_pow_right uu (by decide))
-  have g : CentralGap C (2^(u^843018)) (invPower (u^18000000) 5) (wordEps (u^843018)) :=
+  have g : CentralGap C (2^(u^806418)) (invPower (u^18000000) 5) (wordEps (u^806418)) :=
     fun _ x h _ y => gap _ (pow_subset_pow_right one limit x) h _ (pow_subset_pow_right one limit y)
   obtain ⟨A,s,f,h,r⟩ := terminal_chunks act sub one sym big lo hi dim g pay inside sep many
     norm rp rmax (by omega) allow ind dims blocks reach pp cost
@@ -77,13 +77,13 @@ theorem terminal_transfer (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (dim.trans (Nat.pow_le_pow_right uu (by decide))) (wordEps_mono w)
     fine gap time pY.2.1 (pY.1.trans s)
     (fun _ x _ y ne => f _ (pY.1 x) _ (pY.1 y) ne) gY
-  have time' := (Nat.mul_le_mul_left (2^(u^843018)+2^(u^843018))
+  have time' := (Nat.mul_le_mul_left (2^(u^806418)+2^(u^806418))
     (Nat.le_add_right (2^(t^8)) (2^(t^8)))).trans time
   refine ⟨W,(l.trans (filter_subset _ _)).trans (pow_subset_pow_right one time'),v',
     fun _ x => (mem_filter.mp (l x)).2,?_⟩
-  refine terminal_price up bp ((Nat.pow_le_pow_right tp (by decide : 4 ≤ 14350000)).trans lo)
+  refine terminal_price up bp ((Nat.pow_le_pow_right tp (by decide : 4 ≤ 14600000)).trans lo)
     ?_ price r (pY.2.2.trans_eq (mul_comm _ _)) b'
-  exact (Nat.mul_le_mul ((Nat.pow_le_pow_right tp (by decide : 16 ≤ 14350000)).trans lo)
+  exact (Nat.mul_le_mul ((Nat.pow_le_pow_right tp (by decide : 16 ≤ 14600000)).trans lo)
     dim).trans rich
 
 end Sketch

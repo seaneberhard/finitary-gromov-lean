@@ -3,7 +3,7 @@
 **Release candidate for the common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{237}{263}.
+0<\alpha\le 2+\frac{29}{31}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -23,10 +23,10 @@ uses a second positive coefficient throughout that same range, chosen in
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 66,644 theorems across 2,309 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 171,732 theorems across 3,589 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The [audit](powergap/scripts/Audit.lean) includes 4,371 individual type and
+The [audit](powergap/scripts/Audit.lean) includes 4,396 individual type and
 axiom reports. A separate pass covers all theorem declarations in the
 local PowerGap proof modules. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
@@ -88,9 +88,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-c5a9169425f8f13bfd2e8153f32d433698a4de4e1e313d66536c3de506d633ee  -
-08e9833845e6da53a61f0e29abbdb990e889816b69c5a4899b236c731d388401  paper/growth-gap.pdf
-5eba6be77e5b57a243dad85389598337d7e46eefbb656cff507419f67caf364a  paper/growth-gap.tex
+52245f9d40d9e148bf4f8741f1b2856d31f0a087e344c59b349f8fbf3191dc4a  -
+95738c2d60759d9f01453cfc2948ab4e967eda04a8009662e5957bf29d99c9aa  paper/growth-gap.pdf
+ebb27715c89aeaaad11825dcea6f97f9d294df901075eea9894b6e0d3caee4ed  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```

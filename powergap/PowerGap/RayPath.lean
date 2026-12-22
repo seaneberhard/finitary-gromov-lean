@@ -27,11 +27,11 @@ variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600000
 
 variable {a b c : Finset (Rot E)} {j k n e b₀ r ℓ : ℕ}
 
-theorem ray_start_cost (big : 6000001 ≤ t) (fit : b₀+b₀+3 ≤ 1576799) :
-    10^6 * invPower t 1576799 ≤ invPower t (b₀+b₀+1) := by
+theorem ray_start_cost (big : 6000001 ≤ t) (fit : b₀+b₀+3 ≤ 1548799) :
+    10^6 * invPower t 1548799 ≤ invPower t (b₀+b₀+1) := by
   rw [show (10:ℝ)^6 = 1000*1000 by norm_num,mul_assoc]
   exact (mul_le_mul_of_nonneg_left (invPower_gain big
-    (by omega : b₀+b₀+2 < 1576799) (by norm_num)) (by norm_num : (0:ℝ) ≤ 1000)).trans
+    (by omega : b₀+b₀+2 < 1548799) (by norm_num)) (by norm_num : (0:ℝ) ≤ 1000)).trans
       (invPower_gain big (by omega) (by norm_num))
 
 end Sketch

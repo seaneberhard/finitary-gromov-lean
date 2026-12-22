@@ -25,27 +25,27 @@ theorem resonant_limit (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ 
     (s : ScalarList J K) (b : NoStart t e D J)
     (safe : SafeFamily t D J f id) (thin : ThinFamily f id J)
     (pairs : ∀ U ∈ f, ∀ V ∈ f, U ≠ V → Resonance J (openingPowers t) (U⁻¹*V)) :
-    f.card ≤ 2^(finrank ℝ E*t^848488) := by
+    f.card ≤ 2^(finrank ℝ E*t^811888) := by
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (lt_of_lt_of_le
     (by decide : 0 < 2) (openingPowers_two big))
-    (show openingPowers t ≤ t^848461 from Nat.pow_le_pow_right (by omega) (by decide))
+    (show openingPowers t ≤ t^811861 from Nat.pow_le_pow_right (by omega) (by decide))
     (by decide : 3 ≤ 100) (by decide)
-    (screen_arithmetic_OpeningFamily scale.lo) (by decide : 3 < 852360)
-    (by decide : 852360 < 852361)
-  have deg := degree_price big (show openingPowers t ≤ t^848363 from le_rfl) (finrank ℝ E) 100
-  have decay : (tower t 852360)⁻¹^(finrank ℝ E*t^100) ≤
-      invPower t (10+1)^(finrank ℝ E*t^848484) := by
+    (screen_arithmetic_OpeningFamily scale.lo) (by decide : 3 < 815760)
+    (by decide : 815760 < 815761)
+  have deg := degree_price big (show openingPowers t ≤ t^811763 from le_rfl) (finrank ℝ E) 100
+  have decay : (tower t 815760)⁻¹^(finrank ℝ E*t^100) ≤
+      invPower t (10+1)^(finrank ℝ E*t^811884) := by
     refine le_trans ?_ (resonance_decay_at (a := 100) big (scale.large big) (by decide) (by decide))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
-  have size : finrank ℝ ℝ ≤ finrank ℝ E*t^848484 := by
+  have size : finrank ℝ ℝ ≤ finrank ℝ E*t^811884 := by
     rw [Module.finrank_self]
     exact Nat.mul_pos dp (pow_pos (by omega) _)
-  exact w.card (i := 10) (j := 848484) big s b (arcThreshold_pos big e).le
+  exact w.card (i := 10) (j := 811884) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) f id safe thin (fun _ => (1:ℝ))
     (fun _ _ => norm_one) scale.max size
-    (by decide : 2+(100+848363+19) ≤ 848484) (by decide) (by decide)
+    (by decide : 2+(100+811763+19) ≤ 811884) (by decide) (by decide)
     (by decide) deg decay (fun U u V v ne => Or.inr (pairs U u V v ne))
 
 end Sketch

@@ -19,6 +19,17 @@ uses a second positive coefficient throughout that same range, chosen in
 [RatioCertified](powergap/PowerGap/RatioCertified.lean). See also the
 [two-radius statements](powergap/PowerGap/RatioBetween.lean).
 
+## Relative diameter revision on 23 December 2026
+
+Corollary 1.3 in the PDF spells out the relative diameter consequence
+of [`Ratio.RelativeCertificate.diameter`](powergap/PowerGap/RatioBetween.lean#L47-L66)
+for diameter greater than two. The formal statement uses
+$S=B_A(1)$. Replacing $|S|$ by $|A|$ weakens the upper bound since
+$A\subseteq S$. The comparison with Breuillard–Tointon and the
+all-diameters formulation are explained in the paper. The Lean inputs
+and checks are unchanged from the [verified theorem snapshot](https://github.com/seaneberhard/finitary-gromov-lean/commit/f59e7c13d73183350ca244ac1139dfdcf2e50a86).
+The PDF and TeX digests below identify the revised exposition.
+
 ## Checks on 22 December 2026
 
 | Project | Toolchain | Checks passed |
@@ -90,8 +101,8 @@ PDF, source and lock files.
 
 ```text
 7b85585e2d845843164bb5a9d6099a498671f853d04170aca403ea110047368a  -
-b32a65c1907fdd5185d7a4f51aad154857a3b144c953b4cc700de6d8a5dc0ca1  paper/growth-gap.pdf
-11f158dc666e1628eb910dab64f07dc85ebbf416c676ad06da8048248b905f3e  paper/growth-gap.tex
+3081a1813be460f8c14263bd3e3da2dfb6294c4aa64c45933983172db7aefbe8  paper/growth-gap.pdf
+7035db7c6f9dae8b8809c53b7655e474fad433ada097fe6cebc5bde2b77c0947  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```

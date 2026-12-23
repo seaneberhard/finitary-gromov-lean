@@ -6,7 +6,7 @@ $$
 \alpha_{\ast}=2+\frac{61}{64}=2.953125
 $$
 
-[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (82 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
+[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (83 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
 Lean proves $\alpha_{\ast}=1+3000000/1536000$ in
@@ -46,12 +46,30 @@ $$
 This holds for every $R\ge1$ in the first case and for
 $1\le R\le\mathrm{diam}(G,A)$ in the second.
 
-**Diameter.** For a nonabelian finite simple group, the ball at the
-undirected Cayley diameter is all of $G$. Taking $\alpha=\alpha_{\ast}$ gives
+**Relative diameter of finite simple groups.** Let $G$ be nonabelian finite simple,
+$\Delta=\mathrm{diam}(G,A)$ and $S=B_A(1)=\lbrace 1\rbrace\cup A\cup A^{-1}$.
+Taking $r=1$ and $R=\Delta$ gives the
+[relative diameter bound](powergap/PowerGap/RatioBetween.lean#L47-L66)
+for $\Delta>2$ and every $0<\alpha\le\alpha_{\ast}$.
 
 $$
-\log\mathrm{diam}(G,A)\le \left(\frac{\log |G|}{c}\right)^{1/\alpha_{\ast}}.
+\log\Delta
+< \left(c_{\rm rel}^{-1}\log\frac{|G|}{|S|}\right)^{1/\alpha}
+\le \left(c_{\rm rel}^{-1}\log\frac{|G|}{|A|}\right)^{1/\alpha}.
 $$
+
+For all diameters, with $X=|G|/|S|$ or $X=|G|/|A|$, this gives
+
+$$
+\Delta\le\max\left\lbrace 2,\exp\left((c_{\rm rel}^{-1}\log X)^{1/\alpha_{\ast}}\right)\right\rbrace.
+$$
+
+This sharpens [Breuillard–Tointon, Corollary 1.4](https://arxiv.org/pdf/1506.00886#page=3),
+which gives $\Delta\le\max\lbrace C_{\varepsilon},X^{\varepsilon}\rbrace$ for
+every $\varepsilon>0$ with $X=|G|/|S|$. Since $\alpha_{\ast}>1$, the new bound
+grows more slowly than every positive power of $X$. The cutoff at two is
+necessary. Removing one involution from the full marking of an alternating
+group gives diameter two with $X$ tending to one as the degree grows.
 
 ## The common short series
 
@@ -150,6 +168,8 @@ open BGT.Gap.Power
 #check certified_relative_endpoint
 #check Ratio.RelativeCertificate.growth_between
 #check Ratio.RelativeCertificate.simple_between
+#check Ratio.RelativeCertificate.diameter
+#print axioms Ratio.RelativeCertificate.diameter
 #print axioms certified_relative_upto
 #print axioms certified_upto
 #print axioms endpoint_diameter

@@ -48,11 +48,11 @@ theorem tilt_price (a : Ready big i h s U J K) (rank : finrank ℝ Q < 2*t^(spli
 
 theorem auxiliary_drops (a : Ready big i h s U J K) (one : 1 ∈ relatives s U)
     (rk : finrank ℝ P * t^508 ≤ finrank ℝ E) :
-    ∃ q : ℕ, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 796975) ≤ (tower t 796750)⁻¹ ∧
-      Drops P ((relatives s U)^q) (power t 507) (turns t (finrank ℝ E)) := by
+    ∃ q : ℕ, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 766785) ≤ (tower t 766648)⁻¹ ∧
+      Drops P ((relatives s U)^q) (power t 390) (turns t (finrank ℝ E)) := by
   obtain ⟨law,q,short,len,fix⟩ := turn_law a
   obtain ⟨θ,Q,p,r,c⟩ := coarse_scalar_cut a (tilted_symmetric law P) (fix P)
-  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 1535996 ≤ (finrank ℝ E:ℝ))
+  have d := (power_pos big _).trans_le (Nat.cast_le.mpr a.rank : power t 1512396 ≤ (finrank ℝ E:ℝ))
   refine ⟨q,len,drop_projection d (power_one big _) one short p c ?_ ?_ (tilt_price a r)⟩
   · rw [mul_comm 4,mul_assoc]
     have k : (finrank ℝ P:ℝ)*power t 508 ≤ finrank ℝ E := by unfold power; exact_mod_cast rk

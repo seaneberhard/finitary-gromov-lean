@@ -44,14 +44,15 @@ theorem Design.precise (scale : BlockScale t (finrank ℝ E) e)
     rw [← scale.split_eq]
     exact Nat.cast_le.mpr d.rank
   have allowance := rank_allowance (s := (2*(Rotations.splitAt e)+1)-e) big hi rk (dR_nonneg Q) (by omega)
-  have lo : 1535995 ≤ e := le_trans (by decide) scale.lo
+  have splitLo := splitSize_lo t (finrank ℝ E)
+  rw [scale.split_eq] at splitLo
   have top := scale.hi
   have hr := scale.remaining
   rw [scale.split_eq] at hr
   have ab := relaxed_errors (h := 0) (l := e-((Rotations.splitAt e)+3)) big p.dim d.moments d.sym
     p.units (norm_op V) (show ‖adjoint (op V)‖ ≤ 1 by rw [adj_op_inv]; exact norm_op _)
     (by rw [pow_zero]; exact le_trans (by omega : 10*1+17 ≤ t) ((Nat.le_self_pow (by decide : 65 ≠ 0) _).trans (moment_order_base big _)))
-    hi allowance (by unfold Rotations.splitAt; split <;> omega)
+    hi allowance (by clear * - top splitLo hr; omega)
   obtain ⟨u,hu,err,_⟩ := one_atom_pair (fun _ => scaledErrors_nonneg big _ _)
     (fun _ => scaledErrors_nonneg big _ _) ab ab
   have c : Commute J (op u.2) := (atom_central p d hu).1
@@ -62,15 +63,15 @@ theorem Design.adaptive_square (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (v : V ∈ (relatives s₀ R)^n) (high : 1/100 < bias J V) :
     ∃ W ∈ (relatives s₀ R)^(2*n+4*q),
-      invPower t 100 ≤ tau (op W) ∧
+      invPower t 1 ≤ tau (op W) ∧
       bias J W ≤ (bias J V)^2 + 2*invPower t (e-((Rotations.splitAt e)+3)) := by
   obtain ⟨U,u,h⟩ := d.precise scale p v
   have sqr : SquaresBias 0 (2*invPower t (e-((Rotations.splitAt e)+3))) J V ⁅V,U⁆ :=
     ⟨h,fun l => False.elim (high.not_ge l),fun _ => by simp [Disc.Light]⟩
   refine ⟨_,word_commutator (relatives_inv _ _) v u,?_,sqr.upper⟩
-  have lo : 1535995 ≤ e := le_trans (by decide) scale.lo
+  have lo : 1512395 ≤ e := le_trans (by decide) scale.lo
   linarith only [sqr.real,pow_le_pow_left₀ (by norm_num) high.le 2,
-    invPower_tiny big (by decide : 1 ≤ 100),invPower_tiny big (by unfold Rotations.splitAt; split <;> omega : 1 ≤ e-((Rotations.splitAt e)+3))]
+    invPower_tiny big (by decide : 1 ≤ 1),invPower_tiny big (by clear * - lo; rw [Rotations.splitAt_eq]; omega : 1 ≤ e-((Rotations.splitAt e)+3))]
 
 end Sketch
 end BGT.Gap.Power.Rotations

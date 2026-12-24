@@ -47,7 +47,7 @@ def changeBy (V : Rot E) : (Rot E → ℝ) →ₗ[ℝ] (Rot E → ℝ) where
 
 theorem MomentLaw.poly (u : MomentLaw law t Q J K) (v : Admissible Q J K V)
     (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f) :
-    |expect law (changeBy V f) - expect law f| ≤ C*(tower t 796810)⁻¹ := by
+    |expect law (changeBy V f) - expect law f| ≤ C*(tower t 766684)⁻¹ := by
   rw [abs_sub_comm]
   apply p (expect law - (expect law).comp (changeBy V)) _ (inv_nonneg.mpr (tower_pos _ _).le)
   intro I _ a x y l r
@@ -65,29 +65,29 @@ theorem Jet.average (b : Jet V s D f g) (law : Law E) (h : 0 ≤ s) :
 
 theorem mean_shift (u : MomentLaw law t Q J K) (v : Admissible Q J K V)
     (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f) (b : Jet V s D f g) (h : 0 ≤ s) :
-    s * |law.mean g| ≤ C*(tower t 796810)⁻¹ + s^2*D :=
+    s * |law.mean g| ≤ C*(tower t 766684)⁻¹ + s^2*D :=
   (b.average law h).trans (add_le_add (u.poly v ord p) le_rfl)
 
-def stride (t : ℕ) := (tower t 796790)⁻¹
+def stride (t : ℕ) := (tower t 766672)⁻¹
 
 theorem stride_pos (t : ℕ) : 0 < stride t := inv_pos.mpr (tower_pos _ _)
 
 theorem stride_le (t : ℕ) : stride t ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
 
-theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 796760) (d : D ≤ tower t 796760) :
-    C*(tower t 796810)⁻¹ + stride t ^2*D ≤ stride t * (tower t 796770)⁻¹ := by
-  have h : (tower t 796810)⁻¹ ≤ stride t ^2 := by
+theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 766654) (d : D ≤ tower t 766654) :
+    C*(tower t 766684)⁻¹ + stride t ^2*D ≤ stride t * (tower t 766660)⁻¹ := by
+  have h : (tower t 766684)⁻¹ ≤ stride t ^2 := by
     rw [stride,inv_pow]
-    apply inv_anti₀ (pow_pos (tower_pos t 796790) 2)
+    apply inv_anti₀ (pow_pos (tower_pos t 766672) 2)
     exact tower_raise big (by decide) (by omega)
-  have e : 2 * tower t 796760 * tower t 796770 ≤ tower t 796790 := by
-    have l : 2 ≤ tower t 796770 :=
+  have e : 2 * tower t 766654 * tower t 766660 ≤ tower t 766672 := by
+    have l : 2 ≤ tower t 766660 :=
       (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
-    refine le_trans ?_ (tower_raise (k := 796770) (j := 796790) (m := 3) big (by decide) (by omega))
+    refine le_trans ?_ (tower_raise (k := 766660) (j := 766672) (m := 3) big (by decide) (by omega))
     rw [pow_succ,sq]
-    exact mul_le_mul_of_nonneg_right (mul_le_mul l (tower_mono big (a := 796760) (b := 796770) (by decide))
+    exact mul_le_mul_of_nonneg_right (mul_le_mul l (tower_mono big (a := 766654) (b := 766660) (by decide))
       (tower_pos _ _).le (tower_pos _ _).le) (tower_pos _ _).le
-  have a : 2 * tower t 796760 * stride t ≤ (tower t 796770)⁻¹ := by
+  have a : 2 * tower t 766654 * stride t ≤ (tower t 766660)⁻¹ := by
     rw [stride,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
     exact e
   refine (add_le_add (mul_le_mul c h (inv_nonneg.mpr (tower_pos _ _).le) (tower_pos _ _).le)
@@ -97,8 +97,8 @@ theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 796760) (d : D �
 
 theorem integral_derivative (big : 6000001 ≤ t) (u : MomentLaw law t Q J K)
     (v : Admissible Q J K V) (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f)
-    (b : Jet V (stride t) D f g) (c : C ≤ tower t 796760) (d : D ≤ tower t 796760) :
-    |law.mean g| ≤ (tower t 796770)⁻¹ :=
+    (b : Jet V (stride t) D f g) (c : C ≤ tower t 766654) (d : D ≤ tower t 766654) :
+    |law.mean g| ≤ (tower t 766660)⁻¹ :=
   le_of_mul_le_mul_left ((mean_shift u v ord p b (stride_pos _).le).trans
     (stride_budget big c d)) (stride_pos _)
 

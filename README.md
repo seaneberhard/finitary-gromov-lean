@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{61}{64}=2.953125
+\alpha_{\ast}=2+\frac{3719}{3781}\approx2.98360222
 $$
 
-[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (83 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
+[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (88 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+3000000/1536000$ in
+Lean proves $\alpha_{\ast}=1+3000000/1512400$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The fraction is exact.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
@@ -50,7 +50,8 @@ $1\le R\le\mathrm{diam}(G,A)$ in the second.
 $\Delta=\mathrm{diam}(G,A)$ and $S=B_A(1)=\lbrace 1\rbrace\cup A\cup A^{-1}$.
 Taking $r=1$ and $R=\Delta$ gives the
 [relative diameter bound](powergap/PowerGap/RatioBetween.lean#L47-L66)
-for $\Delta>2$ and every $0<\alpha\le\alpha_{\ast}$.
+for $\Delta>2$ and every $0<\alpha\le\alpha_{\ast}$. Since $A\subseteq S$,
+[the same conclusion holds with the original generators](powergap/PowerGap/RatioDiameterConsequences.lean).
 
 $$
 \log\Delta
@@ -99,36 +100,32 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The proof uses five shorter packing estimates.
-[Pace](powergap/PowerGap/PaceOrbitExclusion.lean),
-[Shorter](powergap/PowerGap/ShorterOrbitExclusion.lean),
-[Closing](powergap/PowerGap/ClosingOrbitExclusion.lean) and
-[Narrow](powergap/PowerGap/NarrowOrbitExclusion.lean) cover successive ranges of dimensions.
-[Faster](powergap/PowerGap/FasterOrbitExclusion.lean) handles the large remaining subspace in the last interval.
-All five use the same [inner estimate](powergap/PowerGap/IntervalOrbitExclusion.lean).
-[FineShadow](powergap/PowerGap/FineShadow.lean) keeps the word length fixed as the required precision varies.
+The rotation estimate uses sixteen [shorter packing estimates](powergap/README.md#the-rotation-bound).
+Each supplies a bound for smaller subspaces at a word length that
+is independent of the precision parameter. This lets us
+[combine restrictions to several subspaces](powergap/PowerGap/KernelUnion.lean)
+without spending the full length again on each one.
 
-[ReserveExpansion](powergap/PowerGap/ReserveExpansion.lean) sets aside some stages for a second selection.
-A smaller initial dimension gives more rotations per dimension, so fewer stages suffice.
-[DeepSelect](powergap/PowerGap/DeepSelect.lean),
-[MidDeepSelect](powergap/PowerGap/MidDeepSelect.lean) and
-[LowDeepSelect](powergap/PowerGap/LowDeepSelect.lean) use the remaining precision in each range for a third selection.
-In the largest range, [LastPassSelect](powergap/PowerGap/LastPassSelect.lean) provides a fourth selection.
-The resulting lower bound on the dimension pays for the digits in the final packing argument.
-During a split, [ConvexSelection](powergap/PowerGap/ConvexSelection.lean)
-uses the drop in the sum of the squared dimensions to pay for a
-more accurate record. [VariableRecords](powergap/PowerGap/VariableRecords.lean)
-chooses how many columns to record using the current dimension.
+[ConvexSelection](powergap/PowerGap/ConvexSelection.lean) chooses a block
+with many separated words per dimension. The loss in the sum of squared
+dimensions at a split pays for a more accurate record.
+[VariableRecords](powergap/PowerGap/VariableRecords.lean) chooses how many columns to record.
+A smaller initial dimension gives a higher density of words and needs
+fewer stages. [ReserveExpansion](powergap/PowerGap/ReserveExpansion.lean)
+divides the initial dimensions into four ranges. The two largest ranges
+allow up to five selections in all, ending with
+[LastPassSelect](powergap/PowerGap/LastPassSelect.lean) or
+[NearLastSelect](powergap/PowerGap/NearLastSelect.lean).
+This raises the lower bound on the dimension available for the digit count.
 
-We now test the final set of conjugating rotations in each preliminary
-interval. If a pair has large trace and avoids resonance,
-[MeshReopen](powergap/PowerGap/MeshReopen.lean) turns it into a better
-starting word. Otherwise [TraceBudget](powergap/PowerGap/TraceBudget.lean)
-bounds the number of rotations directly. Either outcome suffices
-for [repeated selection](powergap/PowerGap/BridgeAdvance.lean).
-At the last interval [TermFees](powergap/PowerGap/TermFees.lean)
-checks a separate length and counting estimate for each of two
-families of subspaces.
+[TurnBands](powergap/PowerGap/TurnBands.lean) adjusts the number of
+orientations used in the tensor estimate to the selected dimension.
+In each preliminary interval we either find a word with a better
+trace or [bound the number of rotations](powergap/PowerGap/TraceBudget.lean).
+[AscentCost](powergap/PowerGap/AscentCost.lean) accounts for rounding the
+number of averaging steps to an integer. At termination
+[TermFees](powergap/PowerGap/TermFees.lean) checks separate length and
+counting estimates for the groups of spectral components and the remainder.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is
@@ -169,7 +166,14 @@ open BGT.Gap.Power
 #check Ratio.RelativeCertificate.growth_between
 #check Ratio.RelativeCertificate.simple_between
 #check Ratio.RelativeCertificate.diameter
+#check endpoint_relative_diameter
+#check Ratio.RelativeCertificate.diameter_generators
+#check Ratio.RelativeCertificate.diameter_all
+#check Ratio.RelativeCertificate.diameter_generators_all
+#check Ratio.RelativeCertificate.diameter_subpower
 #print axioms Ratio.RelativeCertificate.diameter
+#print axioms endpoint_relative_diameter
+#print axioms Ratio.RelativeCertificate.diameter_subpower
 #print axioms certified_relative_upto
 #print axioms certified_upto
 #print axioms endpoint_diameter

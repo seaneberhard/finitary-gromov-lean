@@ -32,7 +32,7 @@ theorem ray_flip_test (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ y,z⟫^2)| ≤
-      (tower t 796810)⁻¹ := by
+      (tower t 766684)⁻¹ := by
   let V := negateOn (fieldLine J K (x-y))
   have v := field_sign s (field_sub fx fy)
   have flip : V⁻¹ x = y := by
@@ -61,7 +61,7 @@ theorem ray_compare (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) - law.mean (fun U => ‖B (U⁻¹ y)‖^2) ≤
-      dR E * (tower t 796810)⁻¹ := by
+      dR E * (tower t 766684)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]

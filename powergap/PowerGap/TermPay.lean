@@ -35,22 +35,22 @@ variable {u : ℕ}
 set_option exponentiation.threshold 90000000
 
 def TermPayment (u B a q : ℕ) : Prop :=
-  q ≤ u^3000001 ∧ ∃ v D R p m : ℕ, 0 < R ∧ R ≤ 3000001 ∧ D < R+788003 ∧
+  q ≤ u^3000001 ∧ ∃ v D R p m : ℕ, 0 < R ∧ R ≤ 3000001 ∧ D < R+765760 ∧
     m ≤ v^D ∧ (∀ x ≥ v, CoveredProducts p m (2^(m*x^R)) (fineBits m v R x)) ∧
-    u^3 ≤ v ∧ 0 < p ∧ p ≤ 2^(u^787000) ∧ a ≤ m ∧ m*(2*v^R)*q ≤ B
+    u^3 ≤ v ∧ 0 < p ∧ p ≤ 2^(u^765580) ∧ a ≤ m ∧ m*(2*v^R)*q ≤ B
 
 theorem TermPayment.transfer
     (price : TermPayment u B n c.card)
     (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
-    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14800000 ≤ u) (hi : u^2 ≤ 2^t)
+    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^787030)) (invPower (u^18000000) 5) (wordEps (u^787018)))
-    (pay : FineCells (C^(2^(u^787018))) (wordEps (101*u^787000)) (invPower (u^18000000) 5) (2^(u^3*B)))
+    (gap : CentralGap C (2^(u^765610)) (invPower (u^18000000) 5) (wordEps (u^765598)))
+    (pay : FineCells (C^(2^(u^765598))) (wordEps (101*u^765580)) (invPower (u^18000000) 5) (2^(u^3*B)))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^18000000) 5)) (many : 2^(u^3*B) ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ n)
     (rich : u*u^3000001 ≤ B) :
-    ∃ W ⊆ nearby P c C (2^(u^787030)) (wordEps (u^787048)),
+    ∃ W ⊆ nearby P c C (2^(u^765610)) (wordEps (u^765628)),
       UDSeparated W (invPower (u^18000000) 5) ∧ 2^B ≤ W.card := by
   obtain ⟨blocks,v,D,R,p,m,rp,rmax,start,allow,ind,reach,pp,cost,a,b⟩ := price
   obtain ⟨W,l,f,e,s⟩ := terminal_transfer act sub one sym big lo hi dim gap pay inside sep

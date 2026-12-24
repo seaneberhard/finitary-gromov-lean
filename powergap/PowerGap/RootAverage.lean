@@ -41,15 +41,15 @@ theorem bounded_orders (mp : 0 < M)
 
 set_option exponentiation.threshold 25000000
 
-theorem root_average (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^792462)
+theorem root_average (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^762492)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (wp : 0 ≤ W k)
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :
     ∑ j ∈ range L, W (k*(j+1)) ≤ (L:ℝ)*((t:ℝ)^993*W k) := by
   obtain ⟨q,qp,lim,rq,div⟩ := bounded_orders (A := fun i => A (k*i)) mp step
-  have bound : q ≤ t^1584924 := by
-    rw [show 1584924 = 792462+792462 from rfl,pow_add]
+  have bound : q ≤ t^1524984 := by
+    rw [show 1524984 = 762492+762492 from rfl,pow_add]
     exact lim.trans (Nat.mul_le_mul ms ms)
   have tp : 1 ≤ (t:ℝ) := by exact_mod_cast (by omega : 1 ≤ t)
   calc

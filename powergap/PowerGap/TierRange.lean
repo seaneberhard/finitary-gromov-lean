@@ -23,9 +23,9 @@ set_option exponentiation.threshold 25000000
 variable {t d j k l m a u : ℕ}
 
 structure TierRange (l m k u a : ℕ) : Prop where
-  grade : 1533949 ≤ a
-  dim : 1535996 ≤ k
-  order : l ≤ 796730
+  grade : 1510349 ≤ a
+  dim : 1512396 ≤ k
+  order : l ≤ 766636
   samples : m ≤ 3000001
   cutoff : l < (u-1)+m
   two : l+1500 < m+m
@@ -58,7 +58,7 @@ theorem tier_pay (big : 6000001 ≤ t) {r : ℕ} (ex : r ≤ 4*t^a)
   have p : 0 < t := by omega
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
   have v := count.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right p
-    (rg.order.trans (by have := rg.grade; omega : 796730 ≤ a))))
+    (rg.order.trans (by have := rg.grade; omega : 766636 ≤ a))))
   have x : (r:ℝ)+j ≤ 8*power t a := by
     unfold power
     exact_mod_cast (by omega : r+j ≤ 8*t^a)

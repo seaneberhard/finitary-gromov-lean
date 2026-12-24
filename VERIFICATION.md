@@ -1,9 +1,9 @@
 # Verification of the growth milestone
 
-**Release candidate for the common logarithmic exponent**
+**Common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{61}{64}.
+0<\alpha\le 2+\frac{3719}{3781}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -19,30 +19,31 @@ uses a second positive coefficient throughout that same range, chosen in
 [RatioCertified](powergap/PowerGap/RatioCertified.lean). See also the
 [two-radius statements](powergap/PowerGap/RatioBetween.lean).
 
-## Relative diameter revision on 23 December 2026
+## Relative diameter of finite simple groups
 
-Corollary 1.3 in the PDF spells out the relative diameter consequence
-of [`Ratio.RelativeCertificate.diameter`](powergap/PowerGap/RatioBetween.lean#L47-L66)
-for diameter greater than two. The formal statement uses
-$S=B_A(1)$. Replacing $|S|$ by $|A|$ weakens the upper bound since
-$A\subseteq S$. The comparison with Breuillard–Tointon and the
-all-diameters formulation are explained in the paper. The Lean inputs
-and checks are unchanged from the [verified theorem snapshot](https://github.com/seaneberhard/finitary-gromov-lean/commit/f59e7c13d73183350ca244ac1139dfdcf2e50a86).
-The PDF and TeX digests below identify the revised exposition.
+Corollary 1.3 of the PDF uses the unit ball $S=B_A(1)$ and the original
+generating set $A$. [RatioBetween](powergap/PowerGap/RatioBetween.lean)
+bounds the logarithm of the diameter with denominator $|S|$ when
+the diameter exceeds two. [RatioDiameterConsequences](powergap/PowerGap/RatioDiameterConsequences.lean)
+proves the version with $|A|$, the two statements for all diameters
+with a cutoff of two, and the comparison with
+[Breuillard–Tointon, Corollary 1.4](https://arxiv.org/pdf/1506.00886#page=3).
+`endpoint_relative_diameter` in [Main](powergap/PowerGap/Main.lean)
+specializes the $|A|$ bound to the endpoint.
 
-## Checks on 22 December 2026
+## Checks completed on 24 December 2026
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 195,322 theorems across 3,900 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 462,196 theorems across 7,201 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The [audit](powergap/scripts/Audit.lean) includes 355 individual type and
+The [audit](powergap/scripts/Audit.lean) includes 1,034 individual type and
 axiom reports. This list includes selected reports on the public theorems and
 the packing argument. A separate pass checks the axioms of every local
 declaration, including definitions and private lemmas. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
-`certified_relative_endpoint` and `endpoint_diameter` are `propext`, `Classical.choice`
+`certified_relative_endpoint`, `endpoint_diameter` and `endpoint_relative_diameter` are `propext`, `Classical.choice`
 and `Quot.sound`. The Vtlean build includes existing deprecation and
 linter warnings. The fresh replay applies to PowerGap and its imports.
 It checks the formal proof. The accompanying PDF is a mathematical
@@ -50,7 +51,7 @@ exposition, with a section relating its estimates to the exact Lean
 parameters.
 
 PowerGap was rebuilt and replayed for this snapshot. The independent
-Vtlean checks ran on 21 December 2026. Before and after this PowerGap
+Vtlean checks ran on 24 December 2026. Before and after this PowerGap
 run, all 101 files used by Vtlean were compared byte for byte with
 the inputs to that successful run. They include the toolchain pin,
 manifest, Lake configuration, scripts, examples and Lean sources.
@@ -100,9 +101,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-7b85585e2d845843164bb5a9d6099a498671f853d04170aca403ea110047368a  -
-3081a1813be460f8c14263bd3e3da2dfb6294c4aa64c45933983172db7aefbe8  paper/growth-gap.pdf
-7035db7c6f9dae8b8809c53b7655e474fad433ada097fe6cebc5bde2b77c0947  paper/growth-gap.tex
+c8d7e7312b357193e1636669ee82c97e62c23762eda15e9bae6af627c9063506  -
+1631ec89ca2ee0908a6933e549e91e9a7d4e0fe8ba4980273f0942864b3cc875  paper/growth-gap.pdf
+4fc681301498b50abe3a5e248fcda2b5e4b88b4084b898348b6d31c99dfd37ae  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -111,7 +112,6 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-An [earlier milestone](https://github.com/seaneberhard/finitary-gromov-lean/commit/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318)
-proved the common bound through $2+11/19$. Its
-[verification record](https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/VERIFICATION.md)
-includes the proof input and manuscript hashes.
+The [preceding public snapshot](https://github.com/seaneberhard/finitary-gromov-lean/blob/5f4cf6c4e894e12da8f1a11ad36b05d580599483/VERIFICATION.md)
+records the verification of the common exponent $2+61/64$ and
+the relative diameter revision of 23 December 2026.

@@ -44,7 +44,7 @@ theorem quality_le (A : ℕ → Prop) (W : ℕ → ℝ) (M k : ℕ)
   exact (mul_le_of_le_one_right (Nat.cast_nonneg _) u).trans
     (by exact_mod_cast local_bound A M k)
 
-theorem stable_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^792362)
+theorem stable_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^762392)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :

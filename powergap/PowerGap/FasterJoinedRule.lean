@@ -795,7 +795,7 @@ theorem joined_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300000
     (cp : 0 < c) (fit : c ≤ dR E) :
     |law.mean (fun U => loopSum (screen P (units4 J K)) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 506770)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 487770)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   let T (i j : I) := crossGen (b i) (b j)
   let H (i j : I) := tiltGen (units4 J K) P (T i j)
   let A (i j : I) (U : Rot E) := tau (B*T i j*altWord X (spun Z U) k)

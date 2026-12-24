@@ -1,0 +1,62 @@
+/- Lean proofs for the group growth gap, 21 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.PilotPrelude
+public import PowerGap.SwiftDeepRecord
+
+/-! The auxiliary rank selection fits into the precision saved on the main pass. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Swift
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+set_option exponentiation.threshold 25000000
+variable {t u v d i j q : ℕ}
+variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {s y : Finset I} {A : I → Rot F} {B : I → Rot E}
+  {L R : E →ₗᵢ[ℝ] F} {ρ : ℝ}
+variable [DecidableEq (Rot F)]
+
+def deep_start (v : ℕ) := Deep.stageCount v-v^2932
+
+theorem deep_slots (big : 6000001 ≤ v) (lo : v^291491 ≤ d) (hi : d ≤ v^293623) :
+    deep_start v + blockDepth v Deep.blockRank d ≤ Deep.stageCount v := by
+  let e := Nat.log v d
+  have p : 1 < v := by omega
+  have l : 291491 ≤ e := Nat.le_log_of_pow_le p lo
+  have h : e ≤ 293623 := (Nat.log_mono_right hi).trans_eq (Nat.log_pow p _)
+  have z := Deep.rank_time big (by omega : 291489 ≤ e) (by omega : e ≤ 300001)
+    (rfl : Nat.log v d = e)
+  have cost : blockDepth v Deep.blockRank d + 2 ≤ v^2932 := by
+    refine z.trans (Nat.pow_le_pow_right p.le ?_)
+    unfold Deep.blockRank Deep.splitAt
+    split <;> omega
+  have space : v^2932 ≤ Deep.stageCount v := Nat.pow_le_pow_right p.le (by decide : 2932 ≤ 2932)
+  unfold deep_start
+  omega
+
+theorem deep_delta (big : 6000001 ≤ v) (start : deep_start v ≤ j) (hi : j < Deep.stageCount v) :
+    2 ≤ (↑(2^(v^51758):ℕ):ℝ)*(Deep.outer big).δ j := by
+  apply geometric_floor _ hi.le
+  have room : Deep.stageCount v - j + 2 ≤ v^2933 := by
+    unfold deep_start at start
+    have p := Nat.le_self_pow (by decide : (2932:ℕ) ≠ 0) v
+    have m := Nat.mul_le_mul_right (v^2932) (show 2 ≤ v by omega)
+    rw [pow_succ' v 2932]
+    omega
+  refine (Nat.mul_le_mul_right _ room).trans ?_
+  rw [← pow_add]
+
+theorem deep_dense (_big : 6000001 ≤ v) (d : ℕ) :
+    d*v^591492 ≤ v^300001*(d*v^291491) := by
+  rw [mul_left_comm,← pow_add]
+
+end Sketch
+end BGT.Gap.Power.Rotations.Swift
+end

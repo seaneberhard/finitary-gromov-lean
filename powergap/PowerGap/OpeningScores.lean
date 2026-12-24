@@ -35,9 +35,9 @@ theorem opening_fee {v e : ℕ} (terminal : openIndex e+2 = v) :
   unfold openGain
   omega
 
-theorem opening_budget (big : 6000001 ≤ t) {d v : ℕ} (base : t^1535996 ≤ d)
+theorem opening_budget (big : 6000001 ≤ t) {d v : ℕ} (base : t^1512396 ≤ d)
     (terminal : openIndex e+2 = v) (small : n ≤ rounds t (openGain e v)) :
-    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^1535799 := by
+    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^1512199 := by
   have dp := (pow_pos (by omega : 0 < t) _).trans_le base
   have := openIndex_range e
   exact charge_budget big dp (by unfold openPrice; omega)

@@ -430,22 +430,22 @@ variable {t i h : ℕ} {big : 6000001 ≤ t} {H : Submodule ℝ (E ⊗[ℝ] E)}
 
 theorem Ready.pair_rows (a : Ready big i h s U J K)
     (fixed : Fixed (relatives s U) (fun V => congrIsometry V V)
-      H.starProjection (blockTrack t i h*tower t 110983))
+      H.starProjection (blockTrack t i h*tower t 116913))
     (dim : finrank ℝ H ≤ t^114000) {G : Submodule ℝ (E ⊗[ℝ] E)}
     (inc : G ≤ H) (cols : finrank ℝ G ≤ t^57000) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
       ∀ Y ∈ G, ‖Y‖ = 1 → PairHarmonic J K Y → 1/16 ≤ ‖firstOp Q.starProjection Y‖ := by
   have p := (block_δ big i).le.trans (block_base big i h)
-  have ep := mul_nonneg p (tower_pos t 110983).le
-  have ee := mul_nonneg p (tower_pos t 110998).le
+  have ep := mul_nonneg p (tower_pos t 116913).le
+  have ee := mul_nonneg p (tower_pos t 116928).le
   have m := mass_record big dim cols
   have hom : ∀ z ∈ s, Fixed s (fun x => congrIsometry ((U z)⁻¹*U x) ((U z)⁻¹*U x))
-      H.starProjection (blockTrack t i h*tower t 110983) :=
+      H.starProjection (blockTrack t i h*tower t 116913) :=
     fun z hz x hx => fixed _ (mem_image.mpr ⟨(z,x),mem_product.mpr ⟨hz,hx⟩,rfl⟩)
   obtain ⟨u,V,hard,act⟩ := ScalarCells.pair_rectangle a.cells hom inc (mass_fit big i h) m
   have cap : ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures u V (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 110998) (tower t 110813)⁻¹ Q := by
-    apply CaptureBudget.common (m := 2^(t^110823)) (g := (tower t 110833)⁻¹)
+      Captures u V (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 116928) (tower t 116743)⁻¹ Q := by
+    apply CaptureBudget.common (m := 2^(t^116753)) (g := (tower t 116763)⁻¹)
       (τ := (outer big).τ i-4*blockTrack t i h)
     refine ⟨hard,capture_dim big a.rank,ee,inv_pos.mpr (tower_pos _ _),?_,
       inv_nonneg.mpr (tower_pos _ _).le,?_,?_⟩
@@ -461,16 +461,16 @@ theorem Ready.pair_rows (a : Ready big i h s U J K)
         (mass_record big dim (k := 1) (one_le_pow₀ (by omega : 1 ≤ t)))) ⟨Y,inc hy⟩ yn.le
   have md := mass_dim big a.rank
   have pos : 0 < finrank ℝ E := (pow_pos (by omega : 0 < t) _).trans_le a.rank
-  have ok : blockTrack t i h*tower t 110998 ≤ (outer big).τ i-4*blockTrack t i h := by
+  have ok : blockTrack t i h*tower t 116928 ≤ (outer big).τ i-4*blockTrack t i h := by
     refine le_trans ?_ (mass_capture big a.dim a.stage)
     rw [inv_inv]
-    have z := le_mul_of_one_le_left ee (tower_one t 110823)
-    have w := le_mul_of_one_le_left (ee.trans z) (tower_one t 110833)
+    have z := le_mul_of_one_le_left ee (tower_one t 116753)
+    have w := le_mul_of_one_le_left (ee.trans z) (tower_one t 116763)
     exact (z.trans w).trans (le_mul_of_one_le_left (ee.trans (z.trans w))
       (one_le_pow₀ (by exact_mod_cast pos)))
   have b := mass_peel big a.dim i h
   obtain ⟨P,rk,mv,fl,_⟩ := peel_move yn.le hard pos (by omega) (act Y hy yn) (b.trans ok)
-  have f : Fixed u V P.starProjection (blockTrack t i h*tower t 110998) :=
+  have f : Fixed u V P.starProjection (blockTrack t i h*tower t 116928) :=
     fun x hx => (mv x hx).trans b
   have tiny : threshold t ≤ 1/2 :=
     inv_le_of_inv_le₀ (by norm_num) (by
@@ -711,7 +711,7 @@ variable {A B X : Type} [Fintype A] [Fintype B] [Fintype X]
 
 theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 1)
     (fix : moves (relatives s U) (fun V => congrIsometry V V) (reframe e b v)
-      (blockTrack t i h*tower t 110933))
+      (blockTrack t i h*tower t 116863))
     (kill : ∀ y, PairHarmonic J K (reframe e b v y)) :
     purity e v ≤ (512*(power t (splitSize t (finrank ℝ E))*‖mat (raw v)‖))^2 + 2*(power t 114000)⁻¹ := by
   rw [purity_eq e b]
@@ -734,7 +734,7 @@ theorem Ready.pair_mass (p : Ready big i h s U J K) (n : ∑ x, ‖v x‖^2 ≤ 
     (mul_inv_cancel₀ (power_pos big 114000).ne').ge
   obtain ⟨u,k,sep,lo⟩ := cut_top (inv_pos.mpr (tower_pos t 3)) (inv_pos.mpr (power_pos big _)) pay nn tr
   have stab : Fixed (relatives s U) (fun V => congrIsometry V V)
-      (axis f u).starProjection (blockTrack t i h*tower t 110983) := by
+      (axis f u).starProjection (blockTrack t i h*tower t 116913) := by
     intro V hv
     have h := d.cut (X := op (congrIsometry V V)) sep (inv_pos.mpr (tower_pos t 3))
       (fix.comm mass V hv)
@@ -821,30 +821,30 @@ theorem small_cost {j d f r w m k m₀ : ℝ} (dp : 0 < d) (fp : 0 ≤ f) (wp : 
   linarith only [hi,lo,u,v]
 
 theorem small_debit {t d j : ℕ} {f : ℝ} (big : 6000001 ≤ t)
-    (dim : d ≤ t^300001) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^279501*d)
+    (dim : d ≤ t^300001) (sz : t^((splitSize t d)+(splitSize t d)+520) ≤ t^272091*d)
     (ord : j ≤ t^65) (dp : 0 < (d:ℝ)) (fp : 0 ≤ f) (flat : (d:ℝ)*f ≤ 10) :
-    2*((2/power t 279566)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t 114000)⁻¹))+
-      (2/power t 279566)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 279566))^3)
+    2*((2/power t 272156)*((j:ℝ)*((512*(power t (splitSize t d)*f))^2+2*(power t 114000)⁻¹))+
+      (2/power t 272156)^2*(j:ℝ)^2+2*((j:ℝ)*(2/power t 272156))^3)
       ≤ (power t 300518)⁻¹ * samplingScale (power t 300001) d := by
   have test := sample_fit big ord
-  have wp := power_pos big 279501
+  have wp := power_pos big 272091
   have kp := power_pos big 520
-  have a : (j:ℝ)*(2/power t 279566) ≤ 1/2 := by
+  have a : (j:ℝ)*(2/power t 272156) ≤ 1/2 := by
     refine test.trans ?_
     rw [div_le_div_iff₀ wp (by norm_num)]
-    linarith only [power_big big 279501 (by decide)]
-  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 279501*d := by
+    linarith only [power_big big 272091 (by decide)]
+  have high : power t 520*(power t (splitSize t d))^2 ≤ power t 272091*d := by
     rw [sq,power_mul,mul_comm,power_mul]
     unfold power
     exact_mod_cast sz
-  have low (k : ℕ) (h : 300521 ≤ 279501+k) : power t 520*(d:ℝ) ≤ power t 279501*power t k := by
+  have low (k : ℕ) (h : 300521 ≤ 272091+k) : power t 520*(d:ℝ) ≤ power t 272091*power t k := by
     rw [power_mul]
     refine (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr dim) kp.le).trans ?_
     change power t 520*power t 300001 ≤ _
     rw [power_mul]
     exact power_mono big h
   have g := small_cost dp fp wp (Nat.cast_nonneg j) (power_pos big _) kp
-    flat test a high (low _ (by decide : 300521 ≤ 279501+114000)) (low _ (by decide)) (power_pos big _)
+    flat test a high (low _ (by decide : 300521 ≤ 272091+114000)) (low _ (by decide)) (power_pos big _)
   refine le_of_mul_le_mul_left (g.trans ?_) (mul_pos kp dp)
   unfold samplingScale
   have bp := power_pos big 300518

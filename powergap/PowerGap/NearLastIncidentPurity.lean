@@ -1,0 +1,765 @@
+/- Lean proofs for the group growth gap, 20 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.NearLastFifthRemainder
+public import PowerGap.NearLastPrelude
+public import PowerGap.NearLastScaledOverlap
+public import PowerGap.NearLastTransposeBlocks
+
+/-! Apply the triple overlap estimate with one common dimension factor to cover all three contributions. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+theorem triple_square {j d n δ : ℝ} (q : 0 < d) (r : 0 ≤ n)
+    (flat : d*n ≤ 10) (fit : 100*j^6 ≤ d*δ^2) :
+    j^6*(d*n^2) ≤ δ^2 := by
+  apply le_of_mul_le_mul_left _ q
+  calc
+    d*(j^6*(d*n^2)) = (d*n)^2*j^6 := by ring
+    _ ≤ 10^2*j^6 := mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ (by positivity) flat 2) (by positivity)
+    _ ≤ d*δ^2 := by norm_num; exact fit
+
+theorem triple_adjusted (b : OrthonormalBasis D ℝ E)
+    (norm : ∑ x, ‖v x‖^2 ≤ 1)
+    (cap : ∀ i, ‖mat (raw (reframe (splitAt i D) b v))‖ ≤ θ)
+    (dp : 0 < (finrank ℝ E:ℝ)) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
+    {w : ℝ} (tp : 0 ≤ θ) (p : 0 ≤ w) (u : θ ≤ w^2) (extra : 0 ≤ δ)
+    (fit : 100*(Fintype.card I:ℝ)^6 ≤ (finrank ℝ E:ℝ)*δ^2)
+    (low : (Fintype.card I:ℝ) ≤ δ)
+    (mid : w*(Fintype.card I:ℝ)^2 ≤ δ) :
+    ∑ s ∈ (univ : Finset I).powersetCard 3, purity (splitSet s D) v ≤ 7*δ := by
+  have g := purity_three_sharp b norm cap tp p u extra
+    (triple_square dp (norm_nonneg _) flat fit)
+  linarith only [low,mid,g]
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! Use a finer bound on the largest pair eigenvalue than the scale paid for the sum of purities. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D U A B C E : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype U] [Fintype A] [Fintype B] [Fintype C]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {s t : Finset I} {v : (I → D) → E} {θ δ : ℝ}
+
+theorem separate_lists [DecidableEq D] (M : Type) [Fintype M] [Nonempty M] [DecidableEq M]
+    (b : OrthonormalBasis D ℝ E) (norm : ∑ x, ‖v x‖^2 ≤ 1)
+    (cap : ∀ i, ‖mat (raw (reframe (splitAt i D) b v))‖ ≤ 2*θ)
+    (dp : 0 < (finrank ℝ E:ℝ)) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
+    {θ₀ : ℝ} (tp : 0 ≤ θ) (raise : θ ≤ θ₀)
+    (fit₁ : 100000*(Fintype.card I:ℝ)^5 ≤ (finrank ℝ E:ℝ)^4*θ₀^5)
+    {w c : ℝ} (wp : 0 ≤ w) (cp : 0 ≤ c) (f₀ : 2*θ ≤ w^2)
+    (fit₂ : 100000*((Fintype.card I:ℝ)^2)^5 ≤ (finrank ℝ E:ℝ)^4*c^5)
+    (fit₃ : 100*(Fintype.card I:ℝ)^2 ≤ finrank ℝ E)
+    {q : ℝ} (fit₄ : 100*(Fintype.card I:ℝ)^6 ≤ (finrank ℝ E:ℝ)*q^2)
+    (lo : (Fintype.card I:ℝ) ≤ q) (mid : w*(Fintype.card I:ℝ)^2 ≤ q)
+    (size : (Fintype.card I:ℝ)*(2 / Fintype.card M) ≤ 1/2)
+    {a : ℝ} (ap : 0 < a)
+    (cost : 2*((2 / (Fintype.card M:ℝ))*(10^20*(2*θ₀)+100*θ₀) +
+      (2 / (Fintype.card M:ℝ))^2*(10^20*(1+w*(2*(Fintype.card I:ℝ)))+100*c) +
+      (2 / (Fintype.card M:ℝ))^3*(7*q) +
+      (2 / (Fintype.card M:ℝ))^4*(5*(Fintype.card I:ℝ)^3) +
+      2*((Fintype.card I:ℝ)*(2 / Fintype.card M))^5) ≤ a) :
+    ∃ u : I → Table M D, ‖sampled u v - raw v‖^2 ≤ a ∧
+      padEnergy u v ≤ 4*Fintype.card (I → M) := by
+  have hi := tp.trans raise
+  have s := purity_one_fifth b norm
+    (fun i => (cap i).trans (mul_le_mul_of_nonneg_left raise (by norm_num))) (by positivity) hi
+    (fifth_room (by positivity) dp (norm_nonneg _) flat fit₁)
+  have t := purity_two_fifth b norm cap (by positivity) wp f₀ cp
+    (fifth_room (sq_nonneg _) dp (norm_nonneg _) flat fit₂)
+  have g := triple_adjusted b norm cap dp flat (by positivity) wp f₀
+    (le_trans (by positivity) lo) fit₄ lo mid
+  have r := purity_four_estimate b norm dp flat fit₃
+  have q := fifth_variance M norm s t g r size
+  obtain ⟨u,h,e⟩ := joint_budget _ _ (half_pos ap) (by positivity)
+    (fun _ => sq_nonneg _) (fun u => padEnergy_nonneg u v)
+    (q.trans (by linarith only [cost])) (pad_bound M norm size)
+  exact ⟨u,h.trans_eq (mul_div_cancel₀ _ (by norm_num)), e.trans_eq (by ring)⟩
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! The energy of a flipped block is bounded by the first covariance weighted against the input. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+def marginalInputWeight (v : X → E) (f : Rows X E) := ∑ x, ∑ z, ⟪v z,f x⟫^2
+
+omit [FiniteDimensional ℝ E] in
+theorem expand_weight (e : X ≃ U × V) (v : X → E) (f : Rows X E) :
+    marginalInputWeight v f = ∑ y, ∑ a, ∑ b, ∑ z, ⟪v (e.symm (b,z)),f (e.symm (a,y))⟫^2 := by
+  rw [marginalInputWeight,← e.symm.sum_comp,Fintype.sum_prod_type,sum_comm]
+  exact sum_congr rfl fun y _ => sum_congr rfl fun a _ => by
+    rw [← e.symm.sum_comp,Fintype.sum_prod_type]
+
+theorem flipped_test (h : Cooperates s e) (v : (I → D) → E) (f g : Rows (I → D) E)
+    (a : ℝ) :
+    2*a*⟪flippedBlock v s f,g⟫ ≤ a^2*marginalInputWeight v f+marginalInputWeight v g := by
+  rw [PiLp.inner_apply,← e.symm.sum_comp,Fintype.sum_prod_type,sum_comm]
+  simp only [flipped_row h,sum_inner,real_inner_smul_left]
+  rw [expand_weight e,expand_weight e]
+  conv_rhs =>
+    arg 1; arg 2; arg 2; ext y; rw [sum_comm]
+  simp only [mul_sum,← sum_add_distrib]
+  exact sum_le_sum fun y _ => sum_le_sum fun a' _ => sum_le_sum fun m _ =>
+    sum_le_sum fun z _ => by
+      nlinarith only [sq_nonneg (a*⟪v (e.symm (a',z)),f (e.symm (m,y))⟫-
+        ⟪v (e.symm (m,z)),g (e.symm (a',y))⟫)]
+
+theorem flipped_weight (s : Finset I) (v : (I → D) → E) (f : Rows (I → D) E) :
+    ‖flippedBlock v s f‖^2 ≤ ‖mat (raw v)‖*marginalInputWeight v f := by
+  have d : 0 ≤ ‖mat (raw v)‖ := norm_nonneg _
+  let y := flippedBlock v s f
+  have a := flipped_test (split_cooperates s) v f y ‖mat (raw v)‖
+  have b := sum_first (splitSet s D) (v := v) le_rfl y
+  rw [← expand_weight] at b
+  change 2*‖mat (raw v)‖*⟪y,y⟫ ≤ _ at a
+  rw [real_inner_self_eq_norm_sq] at a
+  rcases d.eq_or_lt with u|u
+  · have k := (flipped_cap v s).trans u.ge
+    have z := (flippedBlock v s).le_opNorm f
+    have w := z.trans (mul_nonpos_of_nonpos_of_nonneg k (norm_nonneg _))
+    rw [w.antisymm (norm_nonneg _),← u]
+    simp
+  exact le_of_mul_le_mul_left (by nlinarith only [a,b]) u
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! Sum the endpoint weights in orthonormal coordinates. Only the trace of the common marginal remains. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+theorem flipped_symmetric (h : Cooperates s e) (v : (I → D) → E) (f g : Rows (I → D) E) :
+    ⟪flippedBlock v s f,g⟫ = ⟪f,flippedBlock v s g⟫ := by
+  rw [real_inner_comm _ f,PiLp.inner_apply,PiLp.inner_apply,← e.symm.sum_comp,
+    ← e.symm.sum_comp (fun x => ⟪flippedBlock v s g x,f x⟫),
+    Fintype.sum_prod_type,Fintype.sum_prod_type]
+  simp only [flipped_row h,sum_inner,real_inner_smul_left]
+  rw [sum_comm]
+  conv_rhs => rw [sum_comm]
+  refine sum_congr rfl fun y _ => ?_
+  rw [sum_comm]
+  exact sum_congr rfl fun a _ => sum_congr rfl fun m _ => sum_congr rfl fun z _ =>
+    mul_comm _ _
+
+omit [FiniteDimensional ℝ E] in
+theorem end_weight {K : Type} [Fintype K] (b : OrthonormalBasis K ℝ E)
+    (v : X → E) (f : Rows X E) :
+    ∑ i, ∑ j, marginalInputWeight v (place (coord b f i) (b j)) =
+      ‖f‖^2 * (∑ z, ‖v z‖^2) := by
+  have u (r : X → ℝ) :
+      ∑ j, marginalInputWeight v (place r (b j)) = (∑ x, (r x)^2)*(∑ z, ‖v z‖^2) := by
+    simp only [marginalInputWeight,place_apply,real_inner_smul_right,mul_pow]
+    rw [sum_comm,sum_mul]
+    refine sum_congr rfl fun x _ => ?_
+    rw [sum_comm,mul_sum]
+    refine sum_congr rfl fun z _ => ?_
+    simp only [← mul_sum, b.sum_sq_inner_left]
+  simp only [u,← sum_mul,coord]
+  rw [sum_comm, PiLp.norm_sq_eq_of_L2]
+  simp only [b.sum_sq_inner_right]
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! Use the common covariance for the two end factors of a product after partial transpose. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+variable {A B : Rows (I → D) E →L[ℝ] Rows (I → D) E}
+
+theorem flipped_sandwich (v : (I → D) → E) (s t : Finset I) (B : Rows (I → D) E →L[ℝ] Rows (I → D) E)
+    (f g : Rows (I → D) E) :
+    2*⟪(flippedBlock v t * (B * flippedBlock v s)) f,g⟫ ≤
+      (‖B‖ * ‖mat (raw v)‖)*(marginalInputWeight v f + marginalInputWeight v g) := by
+  rw [mul_apply_eq_comp,mul_apply_eq_comp,flipped_symmetric (split_cooperates t)]
+  have h (x y : Rows (I → D) E) : 2*⟪B x,y⟫ ≤ ‖B‖*(‖x‖^2+‖y‖^2) := by
+    have z := (real_inner_le_norm _ y).trans (mul_le_mul_of_nonneg_right (B.le_opNorm x) (norm_nonneg _))
+    linarith only [z,mul_nonneg (norm_nonneg B) (sq_nonneg (‖x‖-‖y‖))]
+  refine (h _ _).trans ?_
+  rw [mul_assoc,mul_add ‖mat (raw v)‖]
+  exact mul_le_mul_of_nonneg_left (add_le_add (flipped_weight s v f)
+    (flipped_weight t v g)) (norm_nonneg B)
+
+theorem Reverses.weighted (norm : ∑ x, ‖v x‖^2 ≤ 1)
+    (h : Reverses A (flippedBlock v t * (B * flippedBlock v s))) :
+    ‖A‖ ≤ ‖B‖ * ‖mat (raw v)‖ := by
+  let b := stdOrthonormalBasis ℝ E
+  refine bilinear_cap _ (by positivity) fun f g => ?_
+  conv_lhs => rw [← place_expand b f,← place_expand b g]
+  simp only [map_sum,sum_inner,inner_sum,h _ _ _ _,mul_sum]
+  refine (sum_le_sum fun i _ => sum_le_sum fun j _ =>
+    flipped_sandwich v s t B _ _).trans ?_
+  simp only [← mul_sum,sum_add_distrib]
+  conv_lhs =>
+    arg 2
+    arg 1
+    rw [sum_comm]
+  rw [end_weight,end_weight]
+  exact mul_le_mul_of_nonneg_left (add_le_add
+    (mul_le_of_le_one_right (sq_nonneg _) norm) (mul_le_of_le_one_right (sq_nonneg _) norm))
+    (by positivity)
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! A dimension-free estimate for a product of five disjoint marginals and the sum over singleton marginals. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+set_option maxHeartbeats 800000 in
+theorem five_weighted {p q : Finset I} (norm : ∑ x, ‖v x‖^2 ≤ 1)
+    (a : Disjoint s t) (d : Disjoint s r) (c : Disjoint t r)
+    (h : Disjoint s p) (y : Disjoint t p) (z : Disjoint r p)
+    (i : Disjoint s q) (j : Disjoint t q) (k : Disjoint r q) (l : Disjoint p q) :
+    ‖block v s * (block v t * (block v r * (block v p * block v q)))‖ ≤
+      ‖mat (raw v)‖^4 := by
+  have rev := reverse_five v a d c h y z i j k l
+  rw [← mul_assoc (flippedBlock v r) (flippedBlock v t),
+    ← mul_assoc (flippedBlock v p) (flippedBlock v r * flippedBlock v t)] at rev
+  refine (rev.weighted norm).trans ?_
+  rw [pow_succ,pow_succ',sq]
+  refine mul_le_mul_of_nonneg_right ((norm_mul_le (flippedBlock v p) (flippedBlock v r * flippedBlock v t)).trans (mul_le_mul
+    (flipped_cap v p) ?_ (norm_nonneg (flippedBlock v r * flippedBlock v t))
+      (norm_nonneg (mat (raw v))))) (norm_nonneg (mat (raw v)))
+  exact (norm_mul_le (flippedBlock v r) (flippedBlock v t)).trans (mul_le_mul
+    (flipped_cap v r) (flipped_cap v t) (norm_nonneg (flippedBlock v t)) (norm_nonneg (mat (raw v))))
+
+theorem five_single (norm : ∑ x, ‖v x‖^2 ≤ 1)
+    (extra : 0 ≤ δ)
+    (fit : (Fintype.card I:ℝ)^5*‖mat (raw v)‖^4 ≤ δ^5) :
+    ‖∑ i, block v {i}‖ ≤ 10^20*1+100*δ := by
+  have p := block_family (fun i : I => {i}) norm
+  refine paint_sum (A := fun i => block v {i}) (S := fun i => {i}) p
+    zero_le_one (by positivity) extra fit (fun i => card_singleton i) (by decide)
+    (fun _ a e => paint_single p a e) ?_
+  exact fun _ _ _ _ _ => five_weighted norm
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! Move a fixed common slot into the distinguished factor before acting in another slot. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+omit [Fintype I] [Fintype D] in
+theorem exchange_pair (i : I) (j : {a // a ≠ i}) (a b : D)
+    (x y : {a // a ≠ i} → D) :
+    exchange {i,j.val} ((splitAt i D).symm (a,x)) ((splitAt i D).symm (b,y)) =
+      (splitAt i D).symm (b,exchange {j} x y) := by
+  have right (c : D) (z : {a // a ≠ i} → D) (l : {a // a ≠ i}) :
+      (splitAt i D).symm (c,z) l.val = z l :=
+    congrFun (congrArg Prod.snd ((splitAt i D).apply_symm_apply (c,z))) l
+  have left (c : D) (z : {a // a ≠ i} → D) :
+      (splitAt i D).symm (c,z) i = c :=
+    congrArg Prod.fst ((splitAt i D).apply_symm_apply (c,z))
+  apply (splitAt i D).injective
+  rw [Equiv.apply_symm_apply]
+  apply Prod.ext
+  · change exchange _ _ _ i = b
+    rw [exchange,ite_eq_left (mem_insert_self _ _),left]
+  funext l
+  change exchange _ _ _ l.val = exchange {j} x y l
+  have q : l.val = j.val ↔ l = j := Subtype.val_inj
+  simp only [exchange,mem_insert,mem_singleton,l.property,false_or,q,right]
+
+set_option maxHeartbeats 800000 in
+theorem pair_frame (i : I) (b : OrthonormalBasis D ℝ E) (j : {a // a ≠ i})
+    (v : (I → D) → E) (f : Rows (I → D) E) (y : {a // a ≠ i} → D) :
+    reframe (splitAt i D) b (block v {i,j.val} f).ofLp y =
+      block (reframe (splitAt i D) b v) {j} (WithLp.toLp 2
+        (reframe (splitAt i D) b f.ofLp)) y := by
+  rw [block_apply]
+  simp only [reframe,pack_inner]
+  unfold pack
+  have u (a : D) : block v {i,j.val} f ((splitAt i D).symm (a,y)) =
+        ∑ z : {a // a ≠ i} → D, ∑ b : D,
+          ⟪v ((splitAt i D).symm (b,z)),f ((splitAt i D).symm (b,exchange {j} y z))⟫ •
+            v ((splitAt i D).symm (a,exchange {j} z y)) := by
+    rw [block_apply,← (splitAt i D).symm.sum_comp,Fintype.sum_prod_type,sum_comm]
+    simp only [exchange_pair]
+  simp only [u,sum_tmul,smul_tmul',smul_sum,Finset.sum_smul]
+  rw [sum_comm]
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! Transport the sum of the pair operators through the regrouping of a single slot. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+def pairList (i : I) (v : (I → D) → E) :=
+  ∑ j : {a // a ≠ i}, block v {i,j.val}
+
+def pairRows (i : I) (b : OrthonormalBasis D ℝ E) (x : Rows (I → D) E) :=
+  WithLp.toLp 2 (reframe (splitAt i D) b x.ofLp)
+
+theorem pairRows_inner (i : I) (b : OrthonormalBasis D ℝ E) (x y : Rows (I → D) E) :
+    ⟪x,y⟫ = ⟪pairRows i b x,pairRows i b y⟫ := by
+  rw [PiLp.inner_apply (pairRows i b x)]
+  exact reframe_pair (splitAt i D) b x y
+
+set_option maxHeartbeats 800000 in
+theorem pairRows_action (i : I) (b : OrthonormalBasis D ℝ E)
+    (v : (I → D) → E) (x : Rows (I → D) E) :
+    pairRows i b (pairList i v x) =
+      (∑ j, block (reframe (splitAt i D) b v) {j}) (pairRows i b x) := by
+  ext y
+  simp only [pairRows,pairList,sum_apply,WithLp.ofLp_sum,Finset.sum_apply]
+  simp_rw [← pair_frame]
+  simp only [reframe,pack,Finset.sum_apply,sum_tmul]
+  exact sum_comm
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! A norm bound on a sum of positive operators controls the squared norm of its action. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {P : E →L[ℝ] E} {x : E} {c θ δ : ℝ}
+  {I : Type} [Fintype I] {A : I → E →L[ℝ] E}
+
+variable {J : Type} [Fintype J] [DecidableEq J] {h : ℕ} {S : I → Finset J}
+
+omit [FiniteDimensional ℝ E] in
+theorem PosFamily.sum_energy (p : PosFamily A θ) (cp : 0 < c)
+    (fit : ‖∑ i, A i‖ ≤ c) (x : E) :
+    ‖(∑ i, A i) x‖^2 ≤ c*⟪(∑ i, A i) x,x⟫ := by
+  let T := ∑ i, A i
+  have pos (z : E) : 0 ≤ ⟪T z,z⟫ := by
+    simp only [T,sum_apply,sum_inner]
+    exact sum_nonneg fun i _ => (p i).2.1 z
+  have upper (z : E) : ⟪T z,z⟫ ≤ c*‖z‖^2 := by
+    rw [sq,← mul_assoc]
+    exact (real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right
+      ((T.le_opNorm z).trans (mul_le_mul_of_nonneg_right fit (norm_nonneg _))) (norm_nonneg _))
+  have sym : ⟪T (T x),x⟫ = ⟪T x,T x⟫ := p.symm (T x) x
+  have u := pos (c • x - T x)
+  rw [map_sub,map_smul,inner_sub_left,inner_sub_right,inner_sub_right,
+    real_inner_smul_left,real_inner_smul_right,real_inner_smul_left,real_inner_smul_right,
+    sym,real_inner_self_eq_norm_sq] at u
+  change ‖T x‖^2 ≤ c*⟪T x,x⟫
+  exact le_of_mul_le_mul_left (by linarith only [u,upper (T x)]) cp
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! Bound the sum of all the pair marginals involving one fixed position. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+set_option maxHeartbeats 1200000 in
+theorem common_bound (i : I) (b : OrthonormalBasis D ℝ E)
+    (norm : ∑ x, ‖v x‖^2 ≤ 1)
+    (cap : ‖mat (raw (reframe (splitAt i D) b v))‖ ≤ θ)
+    (cp : 0 ≤ δ) (fit : (Fintype.card I:ℝ)^5*θ^4 ≤ δ^5)
+    (x : Rows (I → D) E) :
+    ‖pairList i v x‖^2 ≤ (10^20*1+100*δ)*⟪pairList i v x,x⟫ := by
+  let w := reframe (splitAt i D) b v
+  have small : ∑ z, ‖w z‖^2 ≤ 1 := (reframe_total _ _ _).le.trans norm
+  have c : (Fintype.card {a // a ≠ i}:ℝ) ≤ Fintype.card I := by
+    exact_mod_cast (Fintype.card_subtype_le (fun a : I => a ≠ i))
+  have allowance : (Fintype.card {a // a ≠ i}:ℝ)^5*‖mat (raw w)‖^4 ≤ δ^5 :=
+    le_trans (mul_le_mul (pow_le_pow_left₀ (by positivity) c 5)
+      (pow_le_pow_left₀ (norm_nonneg (mat (raw w))) cap 4) (by positivity) (by positivity)) fit
+  have high := five_single small cp allowance
+  rw [← real_inner_self_eq_norm_sq,pairRows_inner i b,pairRows_inner i b (pairList i v x) x,
+    pairRows_action,real_inner_self_eq_norm_sq]
+  have p := block_family (fun j : {a // a ≠ i} => {j}) small
+  exact p.sum_energy (by positivity) high _
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! Identify a sum over pairs containing a given position and count each pair twice. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+def incident (i : I) : Finset (SlotPair I) := univ.filter fun p => i ∈ p.val
+
+theorem incident_eq (v : (I → D) → E) (i : I) :
+    pairList i v = ∑ p ∈ incident i, block v p.val := by
+  have pair (j : {a // a ≠ i}) : ({i,j.val} : Finset I) ∈ univ.powersetCard 2 :=
+    mem_powersetCard.mpr ⟨subset_univ _,card_eq_two.mpr ⟨i,j.val,j.property.symm,rfl⟩⟩
+  refine sum_bij (fun j _ => ⟨_,pair j⟩) (fun _ _ => mem_filter.mpr
+    ⟨mem_univ _,mem_insert_self _ _⟩) ?_ ?_ (fun _ _ => rfl)
+  · intro a _ b _ eq
+    have p : ({i,a.val} : Finset I) = {i,b.val} := congrArg Subtype.val eq
+    have u := (mem_insert.mp (p ▸ (show a.val ∈ ({i,a.val} : Finset I) by simp) :
+      a.val ∈ ({i,b.val} : Finset I))).resolve_left a.property
+    exact Subtype.ext (mem_singleton.mp u)
+  intro p h
+  have hi := (mem_filter.mp h).2
+  have c : (p.val.erase i).card = 1 := by
+    rw [card_erase_of_mem hi,(mem_powersetCard.mp p.property).2]
+  obtain ⟨j,hj⟩ := card_eq_one.mp c
+  have ne : j ≠ i := (mem_erase.mp (hj.symm ▸ mem_singleton_self j : j ∈ p.val.erase i)).1
+  exact ⟨⟨j,ne⟩,mem_univ _,Subtype.ext (show ({i,j} : Finset I) = p.val by
+    rw [← hj,insert_erase hi])⟩
+
+theorem incident_sum (a : SlotPair I → ℝ) : ∑ i, ∑ p ∈ incident i, a p = 2*∑ p, a p := by
+  simp only [incident,sum_filter]
+  rw [sum_comm,mul_sum]
+  refine sum_congr rfl fun p _ => ?_
+  rw [sum_ite_mem,univ_inter,sum_const,(mem_powersetCard.mp p.property).2,nsmul_eq_mul]
+  norm_num
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! The sum of the squares of the incident sums counts ordered pairs with their intersection multiplicities. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+omit [FiniteDimensional ℝ E] in
+theorem incident_square (v : SlotPair I → E) :
+    (∑ p, ∑ q, ((p.val ∩ q.val).card:ℝ)*⟪v p,v q⟫) =
+      ∑ i, ‖∑ p ∈ incident i, v p‖^2 := by
+  have each (p q : SlotPair I) :
+      ((p.val ∩ q.val).card:ℝ)*⟪v p,v q⟫ =
+      ∑ i, if i ∈ p.val then if i ∈ q.val then ⟪v p,v q⟫ else 0 else 0 := by
+    rw [sum_ite_mem,univ_inter,sum_ite_mem,sum_const,nsmul_eq_mul]
+  simp only [each,← real_inner_self_eq_norm_sq]
+  simp only [sum_inner]
+  simp only [inner_sum]
+  simp only [incident,sum_filter]
+  conv_lhs =>
+    arg 2
+    ext p
+    rw [sum_comm]
+  rw [sum_comm]
+  simp only [sum_ite_irrel,sum_const_zero]
+
+theorem incident_cov (p q : SlotPair I) : 625*paintCov p.val q.val =
+    4*((p.val ∩ q.val).card:ℝ) + if p = q then 16 else 0 := by
+  have a := (mem_powersetCard.mp p.property).2
+  have b := (mem_powersetCard.mp q.property).2
+  by_cases e : p = q
+  · subst q
+    simp only [paintCov,paintMean,union_idempotent,inter_self,a,ite_true]
+    norm_num
+  rw [ite_eq_right e]
+  by_cases h : Disjoint p.val q.val
+  · rw [paint_zero h,disjoint_iff_inter_eq_empty.mp h]
+    simp
+  obtain ⟨i,m⟩ := meet_eq_one (a := p) (b := q) (mem_filter.mpr ⟨mem_univ _,h⟩) e
+  have c := card_union_add_card_inter p.val q.val
+  rw [m,card_singleton,a,b] at c
+  rw [paintCov,paintMean,paintMean,paintMean,m,card_singleton,a,b,
+    show (p.val ∪ q.val).card = 3 by omega]
+  norm_num
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! Expand the covariance for a pair index as a sum of squared incident sums plus a diagonal term. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+omit [FiniteDimensional ℝ E] in
+theorem pair_covariance (v : SlotPair I → E) :
+    625*(∑ p, ∑ q, paintCov p.val q.val*⟪v p,v q⟫) =
+      4*(∑ i, ‖∑ p ∈ incident i, v p‖^2) + 16*∑ p, ‖v p‖^2 := by
+  rw [← incident_square,mul_sum,mul_sum,mul_sum,← sum_add_distrib]
+  refine sum_congr rfl fun p _ => ?_
+  simp only [mul_sum,← mul_assoc,incident_cov,add_mul,sum_add_distrib,ite_mul,zero_mul]
+  rw [sum_ite_eq,ite_eq_left (mem_univ p),real_inner_self_eq_norm_sq]
+
+omit [FiniteDimensional ℝ E] in
+theorem incident_variance {B : SlotPair I → E →L[ℝ] E} (p : PosFamily B 1)
+    (x : E) (one : ‖x‖ = 1) (e : (∑ i, B i) x = δ • x) (dp : 0 ≤ δ) (tp : 1 ≤ θ)
+    (cap : ∀ i, ‖∑ a ∈ incident i, B a x‖^2 ≤ θ*∑ a ∈ incident i, ⟪B a x,x⟫) :
+    ∑ a, ∑ b, paintCov a.val b.val*⟪B a x,B b x⟫ ≤ θ*δ := by
+  have a := sum_le_sum (s := univ) fun i _ => cap i
+  rw [← mul_sum,incident_sum,← sum_inner,← sum_apply,e,real_inner_smul_left,
+    real_inner_self_eq_norm_sq,one,one_pow,mul_one] at a
+  have b := p.energy one e
+  have c := pair_covariance (fun a => B a x)
+  linarith only [c,a,b,mul_le_mul_of_nonneg_right tp dp,dp]
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end
+
+/-! Control the second purity sum using the covariance identity for pairs and the norm bounds at common positions. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.NearLast
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace TensorProduct
+variable {I D X U V E F : Type} [Fintype I] [DecidableEq I] [Fintype D]
+  [Fintype X] [Fintype U] [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {θ δ : ℝ}
+
+variable {s t r : Finset I} {v : (I → D) → E} {e : (I → D) ≃ U × V}
+
+set_option maxHeartbeats 1400000 in
+theorem purity_two_incident (b : OrthonormalBasis D ℝ E)
+    (norm : ∑ x, ‖v x‖^2 ≤ 1)
+    (cap : ∀ i, ‖mat (raw (reframe (splitAt i D) b v))‖ ≤ θ)
+    (extra : 0 ≤ δ) (small : (Fintype.card I:ℝ)^5*θ^4 ≤ δ^5)
+    (fit : ((Fintype.card I:ℝ)^2)^5*((finrank ℝ E:ℝ)*‖mat (raw v)‖^5) ≤ δ^5) :
+    ∑ s ∈ (univ : Finset I).powersetCard 2, purity (splitSet s D) v ≤
+      10^20*(10^20*1+100*δ)+100*δ := by
+  let S := (univ : Finset I).powersetCard 2
+  rw [sum_subtype S (p := fun s => s ∈ S) (fun _ => Iff.rfl)]
+  simp_rw [block_purity (split_cooperates _)]
+  have c : (Fintype.card (SlotPair I):ℝ) ≤ (Fintype.card I:ℝ)^2 := by
+    exact_mod_cast (slot_pair_count (I := I))
+  have h := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) c 5)
+    (show 0 ≤ (finrank ℝ E:ℝ)*‖mat (raw v)‖^5 by positivity)
+  have q := block_family (fun s : SlotPair I => s.val) norm
+  refine (tested_sum (fun s : SlotPair I => block v s.val) _ (rows_small norm)).trans
+    (paint_sum (I := SlotPair I) (J := I) (S := fun i : SlotPair I => i.val) (h := 2)
+      (A := fun s : SlotPair I => block v s.val) (b := 10^20*1+100*δ)
+      (δ := (finrank ℝ E:ℝ)*‖mat (raw v)‖^5) q (by positivity) (by positivity) extra
+      (h.trans fit) (fun i => (mem_powersetCard.mp i.property).2) le_rfl
+      ?_ ?_)
+  · intro x a e
+    refine incident_variance q x a e (by positivity) (by linarith only [extra]) ?_
+    intro i
+    have z := common_bound i b norm (cap i) extra small x
+    rw [incident_eq,sum_apply,sum_inner] at z
+    exact z
+  exact fun a z r p q => five_cap (s := a.val) (t := z.val) (r := r.val)
+    (p := p.val) (q := q.val) b v
+
+end Sketch
+end BGT.Gap.Power.Rotations.NearLast
+end

@@ -33,7 +33,7 @@ variable [Finite I] [DecidableEq (Rot E)]
 
 def ArcRound (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (X Y : Rot E) :=
   separation X Y ≤ invPower t 200 ∧
-    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 1534799
+    ∀ V ∈ D^(3*L), ‖(op X - op Y)*op V*Pᗮ.starProjection‖ ≤ invPower t 1511199
 
 def ArcNet (D : Finset (Rot E)) (t L : ℕ) (P : Submodule ℝ E) (c₀ : Finset (Rot E)) :=
   ∀ X ∈ D^(32*L), ∃ Y ∈ c₀, ArcRound D t L P X Y
@@ -46,7 +46,7 @@ theorem Design.arc_net (p : Ready big i h S R J K) (a : Design law Q q t i h S R
       c₀.card ≤ 2^((t^50+3)*2)*b₀.card := by
   let := Ready.nontrivial p
   have lo := g.lo
-  have u := g.control big p.units (Ready.arc_access p q room) b (j := 200) (by unfold Rotations.splitAt; split <;> omega)
+  have u := g.control big p.units (Ready.arc_access p q room) b (j := 200) (by clear * - lo; rw [Rotations.splitAt_eq]; omega)
   have one := Ready.has_one p
   have sym := relatives_inv S R
   obtain ⟨c,hc,z,h⟩ := m.refine u (fun _ x _ y => arc_diff big one sym le_rfl x y)

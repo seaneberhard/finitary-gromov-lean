@@ -3,7 +3,7 @@ Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.ExactPacking
 public import PowerGap.RatioCertified
-public import PowerGap.RatioBetween
+public import PowerGap.RatioDiameterConsequences
 
 /-! The common rational endpoint and all positive exponents below it.
 The absolute bounds have an explicit coefficient. The relative bounds use
@@ -18,7 +18,7 @@ universe u
 
 /-- The common short series and both growth bounds at the rational endpoint. -/
 theorem certified_endpoint :
-    Certificate.{u} (1 + (3000000:ℝ)/1536000) commonCoefficient :=
+    Certificate.{u} (1 + (3000000:ℝ)/1512400) commonCoefficient :=
   endpoint_certificate
 
 /-- The full range, with a single explicit coefficient independent of α. -/
@@ -37,13 +37,22 @@ theorem endpoint_diameter {G : Type u} [Group G] [Finite G] [IsSimpleGroup G]
 growth bounds. The coefficient is chosen independently of the exponent,
 marking and group. See RatioComplete and RatioBetween for the ranges. -/
 theorem certified_relative_endpoint :
-    Ratio.CompleteCertificate.{u} (1 + (3000000:ℝ)/1536000) Ratio.relativeCoefficient :=
+    Ratio.CompleteCertificate.{u} (1 + (3000000:ℝ)/1512400) Ratio.relativeCoefficient :=
   Ratio.certified_upto (by linarith only [endpoint_gt]) le_rfl
 
 /-- The same coefficient works throughout the positive interval. -/
 theorem certified_relative_upto {α : ℝ} (ha : 0 < α) (le : α ≤ endpoint) :
     Ratio.CompleteCertificate.{u} α Ratio.relativeCoefficient :=
   Ratio.certified_upto ha le
+
+/-- Relative diameter with the original generating set in the denominator. -/
+theorem endpoint_relative_diameter {G : Type u} [Group G] [Finite G] [IsSimpleGroup G]
+    (A : Finset G) (top : Subgroup.closure (A:Set G) = ⊤) (na : ¬ IsMulCommutative G)
+    (big : 2 < ((SimpleGraph.mulCayley (A:Set G)).diam:ℝ)) :
+    log ((SimpleGraph.mulCayley (A:Set G)).diam:ℝ) <
+      (log ((Nat.card G:ℝ)/A.card) / Ratio.relativeCoefficient)^(1/endpoint) :=
+  certified_relative_endpoint.toRelativeCertificate.diameter_generators
+    (by linarith only [endpoint_gt]) A top na big
 
 /-! ## Other transfer results -/
 

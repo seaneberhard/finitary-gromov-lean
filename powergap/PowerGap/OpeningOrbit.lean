@@ -32,14 +32,16 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_edge (e : ℕ) : 2*openIndex e ≤ max 2016 (2*((e-2206000)/3)+30) := by
+theorem opening_edge (e : ℕ) : 2*openIndex e ≤ min 510030 (max 2016 (e-2234500+30)) := by
   unfold openIndex
   omega
 
-theorem opening_mesh_fit (lo : 1535995 ≤ e) :
+theorem opening_mesh_fit (lo : 1512395 ≤ e) :
     (Rotations.splitAt e+25)+(openIndex e+2)+(openIndex e+2) < e := by
-  unfold Rotations.splitAt openIndex
-  split <;> omega
+  have r : 2*Rotations.splitAt e ≤ e+1511504 := by rw [splitAt_eq]; omega
+  have h : Rotations.splitAt e+2046 ≤ e := by rw [splitAt_eq]; omega
+  unfold openIndex
+  omega
 
 end Sketch
 end BGT.Gap.Power.Rotations

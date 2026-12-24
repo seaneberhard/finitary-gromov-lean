@@ -24,29 +24,29 @@ set_option exponentiation.threshold 90000000
 variable {t e i j q z : ℕ} {big : 6000001 ≤ t} {law : Law E}
   {I : Type} [Finite I] {S : Finset I} {R : I → Rot E} [DecidableEq (Rot E)]
 theorem slice_span_bound (big : 6000001 ≤ t) :
-    32*(2^(t^788195)+2^(t^788195)+1)+4*t^796710+2 ≤ 16^(t^788202) := by
-  have a : t^796710 ≤ (2:ℕ)^(t^788195) := by
-    have u := polynomial_le_tower big (by decide : 796710 ≤ 10000000) 788195 (by decide)
+    32*(2^(t^765785)+2^(t^765785)+1)+4*t^766624+2 ≤ 16^(t^765815) := by
+  have a : t^766624 ≤ (2:ℕ)^(t^765785) := by
+    have u := polynomial_le_tower big (by decide : 766624 ≤ 10000000) 765785 (by decide)
     unfold tower at u
     exact_mod_cast u
-  have p : 1 ≤ t^796710 := one_le_pow₀ (by omega)
-  refine le_trans (b := 128*(2:ℕ)^(t^788195)) (by omega) ?_
+  have p : 1 ≤ t^766624 := one_le_pow₀ (by omega)
+  refine le_trans (b := 128*(2:ℕ)^(t^765785)) (by omega) ?_
   refine (Nat.mul_le_mul (show 128 ≤ (2:ℕ)^7 by decide) le_rfl).trans ?_
   rw [← pow_add]
   apply le_trans _ (Nat.pow_le_pow_left (show 2 ≤ 16 by decide) _)
   apply Nat.pow_le_pow_right (by decide)
   refine (Nat.add_le_add_right (by omega : 7 ≤ t) _).trans ?_
   simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-    (by decide : 1 < 788202) (by decide : 788195 < 788202)
+    (by decide : 1 < 765815) (by decide : 765785 < 765815)
 
 theorem Design.slice_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i z S R J K) (d : Design law Q q t i z S R J K)
-    (high : 4536015 ≤ 2*e) (step : j ≤ t^796650)
-    {L : ℕ} (size : L+4*t^796710+2 ≤ 16^(t^788202))
+    (high : 4512415 ≤ 2*e) (step : j ≤ t^766580)
+    {L : ℕ} (size : L+4*t^766624+2 ≤ 16^(t^765815))
     (w : Y ∈ ((relatives S R)^orbitLength t q j)^L)
     (limit : ‖offset Y‖*(power t 18000000)^4 ≤ 1) :
     ∃ u : ℂ, SliceNorm (forbidden J K Q)ᗮ (op Y-scaleMatrix J u)
-      (13*(tower t 796710)⁻¹) := by
+      (13*(tower t 766624)⁻¹) := by
   let := Ready.nontrivial p
   have a := d.slice_data scale p
   have b := d.slice_limit scale p (norm_nonneg _) limit
@@ -55,8 +55,8 @@ theorem Design.slice_word (scale : BlockScale t (finrank ℝ E) e)
       (le_trans (by norm_num) a.base).trans
         (le_self_pow₀ (le_trans (by norm_num) a.base) (by decide))
     linarith only [limit,mul_le_mul_of_nonneg_left v (norm_nonneg (offset Y))]
-  have rise : ‖offset Y‖ < 2^(t^796710)*(tower t 796710)⁻¹ := by
-    rw [show (2:ℝ)^(t^796710) = tower t 796710 from rfl,
+  have rise : ‖offset Y‖ < 2^(t^766624)*(tower t 766624)⁻¹ := by
+    rw [show (2:ℝ)^(t^766624) = tower t 766624 from rfl,
       mul_inv_cancel₀ (tower_pos _ _).ne']
     exact hn
   have short : ∀ r ∈ law.atoms, r.2 ∈ (relatives S R)^orbitLength t q j := by
@@ -70,7 +70,7 @@ theorem Design.slice_word (scale : BlockScale t (finrank ℝ E) e)
     rw [← pow_mul] at u
     exact word_central p.left u
   obtain ⟨u,y⟩ := a.relative_fit (Y:=Y) (L:=L)
-    (S:=(relatives S R)^orbitLength t q j) (j:=t^796710) (N:=16^(t^788202)) b (one_mem_pow (Ready.has_one p))
+    (S:=(relatives S R)^orbitLength t q j) (j:=t^766624) (N:=16^(t^765815)) b (one_mem_pow (Ready.has_one p))
     (by rw [← inv_pow,relatives_inv]) short f (d.slice_cap scale p high step)
     size rise w le_rfl
   refine ⟨1+u,?_⟩

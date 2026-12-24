@@ -454,7 +454,7 @@ theorem score_precision_at {e z u : ℕ} (fit : u+z < e) (big : 6000001 ≤ t) {
   exact (power_gain big fit (by norm_num)).trans h
 
 theorem resolution_cost (big : 6000001 ≤ t) (j : ℕ) :
-    power t 300001*resolution t (j+1) ≤ invPower t 281177 := by
+    power t 300001*resolution t (j+1) ≤ invPower t 272333 := by
   have a : resolution t (j+1) ≤ (tower t 4)⁻¹ :=
     (inv_le_inv₀ (pow_pos (tower_pos _ _) _) (tower_pos _ _)).mpr
       (le_self_pow₀ (tower_one _ _) (by omega))
@@ -465,7 +465,7 @@ theorem resolution_cost (big : 6000001 ≤ t) (j : ℕ) :
 
 omit [FiniteDimensional ℝ E] [DecidableEq (Rot E)] in
 theorem score_resolution (big : 6000001 ≤ t) (j : ℕ) (dim : finrank ℝ E ≤ t^300001) :
-    √(dR E)*resolution t (j+1) ≤ invPower t 281177 := by
+    √(dR E)*resolution t (j+1) ≤ invPower t 272333 := by
   have h : dR E ≤ power t 300001 := by unfold dR power; exact_mod_cast dim
   have l : √(dR E) ≤ power t 300001 := by
     apply le_of_sq_le_sq _ (power_pos big _).le
@@ -474,7 +474,7 @@ theorem score_resolution (big : 6000001 ≤ t) (j : ℕ) (dim : finrank ℝ E �
   exact (mul_le_mul_of_nonneg_right l (dyadic_pos _ _).le).trans (resolution_cost big j)
 
 theorem ascent_pay (big : 6000001 ≤ t) (k : ℕ) :
-    10*((2^(2*k) : ℕ):ℝ)/((2^(2*k+t^4) : ℕ):ℝ) ≤ 10*invPower t 281177 := by
+    10*((2^(2*k) : ℕ):ℝ)/((2^(2*k+t^4) : ℕ):ℝ) ≤ 10*invPower t 272333 := by
   rw [pow_add,Nat.cast_mul,div_mul_eq_div_div, mul_div_cancel_right₀ _
     (by positivity : ((2^(2*k) : ℕ):ℝ) ≠ 0),div_eq_mul_inv]
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
@@ -572,12 +572,12 @@ theorem close_bias [Nontrivial E] (J : E →L[ℝ] E) (X Y : Rot E)
   rw [separation,norm_sub_sq_real,point_unit,point_unit,point,point,frame_pair] at y
   linarith only [y,real_le_bias J (X⁻¹*Y)]
 
-theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ E ≤ t^(282367+u)) (p : Ready big i h S R J K) (l : 0 < ε)
+theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ E ≤ t^(273523+u)) (p : Ready big i h S R J K) (l : 0 < ε)
     (v : 2*ε^2 ≤ invPower t u) :
-    ∃ s ⊆ S, 2^(finrank ℝ E*t^282373) < s.card ∧
+    ∃ s ⊆ S, 2^(finrank ℝ E*t^273529) < s.card ∧
       ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε < separation (R x) (R y) := by
   let := Ready.nontrivial p
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^564750)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^547062)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   obtain ⟨s,sub,ap,net⟩ := net_exists S (fun x => point (R x)) l.le
   refine ⟨s,sub,?_,ap⟩
@@ -593,10 +593,10 @@ theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ 
   exact (Nat.pow_lt_pow_right (by decide : 1 < 2) (scalar_price_loss big finrank_pos)).not_ge r
 
 theorem Ready.letter_packing [DecidableEq (Rot E)] (p : Ready big i h S R J K) (l : 0 < ε)
-    (v : 2*ε^2 ≤ invPower t 17634) :
-    ∃ s ⊆ S, 2^(finrank ℝ E*t^282373) < s.card ∧
+    (v : 2*ε^2 ≤ invPower t 26478) :
+    ∃ s ⊆ S, 2^(finrank ℝ E*t^273529) < s.card ∧
       ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε < separation (R x) (R y) :=
-  Ready.scaled_packing (u := 17634) p.dim p l v
+  Ready.scaled_packing (u := 26478) p.dim p l v
 
 end Sketch
 end BGT.Gap.Power.Rotations.Faster.Deep
@@ -756,15 +756,15 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem mean_ceiling (p : Ready big i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
-    (ne : a.Nonempty) (ep : 0 < ε) (tiny : 2*ε^2 ≤ invPower t 17634)
+    (ne : a.Nonempty) (ep : 0 < ε) (tiny : 2*ε^2 ≤ invPower t 26478)
     (fine : 2*fixedFine t ≤ fixedS t) (gap : 4*fixedFine t ≤ ε)
-    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^282373) :
+    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^273529) :
     ε^2/32 < 1-meanScore a := by
   let := Ready.nontrivial p
   by_contra! high
   obtain ⟨f,sf,large,diam⟩ := half_diameter ne ep high
   obtain ⟨s,ss,more,ap⟩ := Ready.letter_packing p ep tiny
-  obtain ⟨x,w⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(finrank ℝ E*t^282373)).trans more)
+  obtain ⟨x,w⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(finrank ℝ E*t^273529)).trans more)
   let T (y : A) := (R x)⁻¹ * R y
   have sep : ∀ y ∈ s, ∀ z ∈ s, y ≠ z → ε < separation (T y) (T z) := by
     intro y hy z hz d
@@ -821,7 +821,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem Design.ascend_at (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {r₀ : ℕ} (low : 1 ≤ r₀) (top : r₀ ≤ 281177)
+    {r₀ : ℕ} (low : 1 ≤ r₀) (top : r₀ ≤ 272333)
     (prec : 64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t r₀)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card) (start : 10*invPower t r₀ ≤ meanScore a) :

@@ -173,12 +173,12 @@ theorem test_coordinate [Nonempty D] (b : OrthonormalBasis D ℝ E) (v : UnitInd
   let M := colours b J K v
   let d : ℝ := Fintype.card D
   have a : 0 < d := by unfold d; positivity
-  obtain ⟨u,w⟩ := last_pass_ignores j X
+  obtain ⟨u,w⟩ := next_pass_ignores j X
   have z := trace_dual (Ne.symm j.prop) u w T M
   have q := sum_mul_sq_le_sq_mul_sq univ (traceAt M i j.val T) (deep j X)
   rw [← z] at q
   change (d^2*_)^2 ≤ energy (traceAt M i j.val T)*energy (deep j X) at q
-  rw [mul_pow,last_pass_energy] at q
+  rw [mul_pow,next_pass_energy] at q
   simp only [insert_coordinates,compress_energy]
   apply le_of_mul_le_mul_left _ (show 0 < (d^2)^2 by positivity)
   refine q.trans_eq ?_
@@ -366,7 +366,7 @@ set_option exponentiation.threshold 1500000
 variable {t n h : ℕ} {big : 6000001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
 
-theorem tier_space {u : ℕ} (bound : u ≤ 36606) (a : Ready big n h l U J K)
+theorem tier_space {u : ℕ} (bound : u ≤ 39362) (a : Ready big n h l U J K)
     (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))) :
     0 < finrank ℝ E ∧
     2*(Fintype.card ({j // j ≠ i} × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ) ∧
@@ -435,10 +435,10 @@ structure Tier (b : OrthonormalBasis D ℝ E) {l : Finset A}
     {U : A → Rot E} {J K : E →L[ℝ] E} (_a : Ready big n h l U J K)
     (u : ℕ) (ε : ℝ) : Prop where
   low : 3 ≤ u
-  bound : u ≤ 36606
+  bound : u ≤ 39362
   room : t^((splitSize t (finrank ℝ E))+u+50) ≤ finrank ℝ E
   pos : 0 ≤ ε
-  cap : tower t 70000*ε ≤ blockTrack t n h*tower t 229554
+  cap : tower t 70000*ε ≤ blockTrack t n h*tower t 226867
   prev : Reject b l U J K (t^(u+1)) (tower t 70000*ε)
 
 variable {u : ℕ} {ε : ℝ}
@@ -449,11 +449,11 @@ theorem tier_removal [Nonempty D] {F : Type} [NormedAddCommGroup F] [InnerProduc
     (tier : Tier b a u ε) (ord : Fintype.card I ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 229554) (tower t 229434)⁻¹ Q)
+      (blockTrack t n h*tower t 226867) (tower t 226747)⁻¹ Q)
     (T : F) (norm : ‖T‖ ≤ 1)
     (fix : ∀ V ∈ relatives l U, ‖T - liftRot b c V T‖ ≤ ε) :
     energy (shadow q (fun x => ⟪T,c x⟫)) ≤ 8*links b J K i (shadow q (fun x => ⟪T,c x⟫))
-      + (tower t 36656)⁻¹ := by
+      + (tower t 39412)⁻¹ := by
   obtain ⟨pos,small,size,room⟩ := tier_space tier.bound a ord i rank
   let d := tails i D
   have move : InPlace b d l U (focusAt b c i T) ε := by

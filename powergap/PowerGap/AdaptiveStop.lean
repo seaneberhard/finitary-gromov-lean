@@ -31,9 +31,9 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 theorem Design.adaptive_advance (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (v : V ∈ (relatives s₀ R)^n)
-    (start : invPower t 100 ≤ tau (op V)) (deficit : invPower t (e-((Rotations.splitAt e)+10)) ≤ 1-bias J V)
+    (start : invPower t 1 ≤ tau (op V)) (deficit : invPower t (e-((Rotations.splitAt e)+10)) ≤ 1-bias J V)
     (k : ℕ) :
-    ∃ m, m+4*q ≤ 2^k*(n+4*q) ∧ ∃ W ∈ (relatives s₀ R)^m, invPower t 100 ≤ tau (op W) ∧
+    ∃ m, m+4*q ≤ 2^k*(n+4*q) ∧ ∃ W ∈ (relatives s₀ R)^m, invPower t 1 ≤ tau (op W) ∧
       (bias J W ≤ 1/100 ∨ (1+1/200)^k*invPower t (e-((Rotations.splitAt e)+10)) ≤ 1-bias J W) := by
   induction k with
   | zero => exact ⟨n,by simp,V,v,start,Or.inr (by simpa using deficit)⟩
@@ -56,7 +56,7 @@ theorem Design.adaptive_stop (scale : BlockScale t (finrank ℝ E) e)
     (v : V ∈ (relatives s₀ R)^n)
     (b : 1/100 < bias J V) (deficit : arcThreshold t e ^ 2 ≤ 1-bias J V) :
     ∃ m, m+4*q ≤ 2^arcSteps t*(2*n+4*q+4*q) ∧ ∃ W ∈ (relatives s₀ R)^m,
-      invPower t 100 ≤ tau (op W) ∧ bias J W ≤ 1/100 := by
+      invPower t 1 ≤ tau (op W) ∧ bias J W ≤ 1/100 := by
   have g := (initial_deficit big e).trans deficit
   obtain ⟨Z,z,kz,up⟩ := d.adaptive_square scale p v b
   have hi : invPower t (e-((Rotations.splitAt e)+10)) ≤ 1-bias J Z :=
@@ -67,8 +67,10 @@ theorem Design.adaptive_stop (scale : BlockScale t (finrank ℝ E) e)
   refine ⟨m,c,W,w,a,f.resolve_right ?_⟩
   have y := (invPower_pos big _).trans_le (a.trans (real_le_bias J _))
   have dim := scale.hi
+  have splitLo := splitSize_lo t (finrank ℝ E)
+  rw [scale.split_eq] at splitLo
   have l := (enough_arc big).trans (mul_le_mul_of_nonneg_left
-    (invPower_mono big (by unfold Rotations.splitAt; split <;> omega : e-((Rotations.splitAt e)+10) ≤ 1500000)) (by positivity))
+    (invPower_mono big (by clear * - dim splitLo; omega : e-((Rotations.splitAt e)+10) ≤ 1500000)) (by positivity))
   linarith only [l,y]
 
 end Sketch

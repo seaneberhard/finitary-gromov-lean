@@ -29,14 +29,14 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 25000000
 
 theorem orbit_projected_rank (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
-    (top : e < 2206000) (fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2206000)/3)+16)) (h : SparseAd t e W H) :
-    finrank ℝ H ≤ finrank ℝ E*t^(1535299-i) := by
+    (top : e < 2234500) (fit : i+2 ≤ 311557) (rank : 2*i ≤ min 510016 (max 2016 (min e 3000001-2234500+16))) (h : SparseAd t e W H) :
+    finrank ℝ H ≤ finrank ℝ E*t^(1511699-i) := by
   have room := projected_level big top scale.lower fit rank
   refine h.2.1.trans ?_
   calc
     _ ≤ t*t^(2*e+2-(powerLength t (finrank ℝ E))) := Nat.mul_le_mul_right _ (by omega)
     _ = t^(2*e+2-(powerLength t (finrank ℝ E))+1) := (pow_succ' t _).symm
-    _ ≤ t^(e+(1535299-i)) := Nat.pow_le_pow_right (by omega) (by omega)
+    _ ≤ t^(e+(1511699-i)) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ _ := by rw [pow_add]; exact Nat.mul_le_mul_right _ scale.lower
 
 variable [Nontrivial E]
@@ -44,17 +44,17 @@ variable [Nontrivial E]
 theorem SafeFamily.projected (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
-    (fit : i+2 ≤ 311557) (lo : 741222 ≤ j) (hi : j ≤ 1535399)
-    (pos : 1 ≤ i) (angle : max j (1535299-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
-    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(1535299-i))
+    (fit : i+2 ≤ 311557) (lo : 748222 ≤ j) (hi : j ≤ 1511799)
+    (pos : 1 ≤ i) (angle : max j (1511699-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
+    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(1511699-i))
     (moved : ∀ x ∈ S, ‖Y (point (R x))-point (R x)‖ ≤ invPower t (i+2)) :
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   obtain ⟨Q,r,v,unit,u⟩ := fixed_images (v := fun x => point (R x)) cut
     (fun _ _ => point_unit _) (gap_tiny big i) moved
   refine p.cheap_count big scale s b thin pos (by omega) (by omega) (by omega)
     (r.trans (rank.trans
-      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (1535299-i))))))
-    (le_max_left j (1535299-i)) (by omega)
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (1511699-i))))))
+    (le_max_left j (1511699-i)) (by omega)
     angle v unit ?_
   intro x hx y hy
   have a := u x hx y hy

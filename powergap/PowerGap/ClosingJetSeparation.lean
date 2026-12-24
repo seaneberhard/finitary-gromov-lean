@@ -337,14 +337,14 @@ variable {t e d : ℕ}
 
 /-- An integer exponent locating the dimension to within a factor of t. -/
 structure BlockScale (t d e : ℕ) : Prop where
-  lo : 2135995 ≤ e
+  lo : 2063995 ≤ e
   hi : e ≤ 3000001
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   log_eq : Nat.log t d = e
 
 theorem locate_block (big : 6000001 ≤ t)
-    (small : t^2135995 ≤ d) (large : d ≤ t^3000001) :
+    (small : t^2063995 ≤ d) (large : d ≤ t^3000001) :
     ∃ e, BlockScale t d e := by
   have h : 1 < t := by omega
   have p : 0 < d := lt_of_lt_of_le (pow_pos (by omega : 0 < t) _) small
@@ -361,10 +361,10 @@ theorem BlockScale.remaining (s : BlockScale t d e) : splitSize t d + 2046 ≤ e
   unfold Rotations.Closing.splitAt
   split <;> omega
 
-theorem scale_sum (a : 2135995 ≤ e) (b : e ≤ 3000001) :
+theorem scale_sum (a : 2063995 ≤ e) (b : e ≤ 3000001) :
     (3000042-e)+(2*e+2-70200)+1 = e+2929845 := by omega
 
-theorem scale_power (big : 6000001 ≤ t) (a : 2135995 ≤ e) (b : e ≤ 3000001) :
+theorem scale_power (big : 6000001 ≤ t) (a : 2063995 ≤ e) (b : e ≤ 3000001) :
     t^(3000042-e)*(8*t^(2*e+2-70200)) ≤ t^(e+2929845) := by
   rw [Nat.mul_left_comm,← pow_add,← scale_sum a b,pow_succ']
   exact Nat.mul_le_mul_right _ (by omega)
@@ -404,7 +404,7 @@ variable {P Q : Submodule ℝ E}
 set_option exponentiation.threshold 25000000
 variable {n t : ℕ}
 
-theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 2135995 ≤ e) (n : ℕ)
+theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 2063995 ≤ e) (n : ℕ)
     {d : ℝ} (p : 0 ≤ d) (u : d ≤ power t (e+1)) :
     2*d^2 / power t (powerLength t n) ≤ (↑(8*t^(2*e+2-(powerLength t n)):ℕ):ℝ)*(1/2)^2 := by
   have := powerLength_hi t n

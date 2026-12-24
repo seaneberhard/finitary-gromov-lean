@@ -43,12 +43,12 @@ theorem close_bias [Nontrivial E] (J : E →L[ℝ] E) (X Y : Rot E)
   rw [separation,norm_sub_sq_real,point_unit,point_unit,point,point,frame_pair] at y
   linarith only [y,real_le_bias J (X⁻¹*Y)]
 
-theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ E ≤ t^(2081989+u)) (p : Ready big i h S R J K) (l : 0 < ε)
+theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ E ≤ t^(2029989+u)) (p : Ready big i h S R J K) (l : 0 < ε)
     (v : 2*ε^2 ≤ invPower t u) :
-    ∃ s ⊆ S, 2^(finrank ℝ E*t^2081995) < s.card ∧
+    ∃ s ⊆ S, 2^(finrank ℝ E*t^2029995) < s.card ∧
       ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε < separation (R x) (R y) := by
   let := Ready.nontrivial p
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^4163994)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^4059994)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   obtain ⟨s,sub,ap,net⟩ := net_exists S (fun x => point (R x)) l.le
   refine ⟨s,sub,?_,ap⟩
@@ -64,10 +64,10 @@ theorem Ready.scaled_packing [DecidableEq (Rot E)] {u : ℕ} (dim : finrank ℝ 
   exact (Nat.pow_lt_pow_right (by decide : 1 < 2) (scalar_price_loss big finrank_pos)).not_ge r
 
 theorem Ready.letter_packing [DecidableEq (Rot E)] (p : Ready big i h S R J K) (l : 0 < ε)
-    (v : 2*ε^2 ≤ invPower t 918012) :
-    ∃ s ⊆ S, 2^(finrank ℝ E*t^2081995) < s.card ∧
+    (v : 2*ε^2 ≤ invPower t 970012) :
+    ∃ s ⊆ S, 2^(finrank ℝ E*t^2029995) < s.card ∧
       ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε < separation (R x) (R y) :=
-  Ready.scaled_packing (u := 918012) p.dim p l v
+  Ready.scaled_packing (u := 970012) p.dim p l v
 
 end Sketch
 end BGT.Gap.Power.Rotations.Pace
@@ -227,15 +227,15 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem mean_ceiling (p : Ready big i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
-    (ne : a.Nonempty) (ep : 0 < ε) (tiny : 2*ε^2 ≤ invPower t 918012)
+    (ne : a.Nonempty) (ep : 0 < ε) (tiny : 2*ε^2 ≤ invPower t 970012)
     (fine : 2*fixedFine t ≤ fixedS t) (gap : 4*fixedFine t ≤ ε)
-    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^2081995) :
+    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^2029995) :
     ε^2/32 < 1-meanScore a := by
   let := Ready.nontrivial p
   by_contra! high
   obtain ⟨f,sf,large,diam⟩ := half_diameter ne ep high
   obtain ⟨s,ss,more,ap⟩ := Ready.letter_packing p ep tiny
-  obtain ⟨x,w⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(finrank ℝ E*t^2081995)).trans more)
+  obtain ⟨x,w⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(finrank ℝ E*t^2029995)).trans more)
   let T (y : A) := (R x)⁻¹ * R y
   have sep : ∀ y ∈ s, ∀ z ∈ s, y ≠ z → ε < separation (T y) (T z) := by
     intro y hy z hz d
@@ -292,7 +292,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem Design.ascend_at (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {r₀ : ℕ} (low : 1 ≤ r₀) (top : r₀ ≤ 2080799)
+    {r₀ : ℕ} (low : 1 ≤ r₀) (top : r₀ ≤ 2028799)
     (prec : 64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t r₀)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card) (start : 10*invPower t r₀ ≤ meanScore a) :
@@ -543,7 +543,7 @@ theorem ray_flip_test (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ y,z⟫^2)| ≤
-      (tower t 588810)⁻¹ := by
+      (tower t 528810)⁻¹ := by
   let V := negateOn (fieldLine J K (x-y))
   have v := field_sign s (field_sub fx fy)
   have flip : V⁻¹ x = y := by
@@ -572,7 +572,7 @@ theorem ray_compare (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) - law.mean (fun U => ‖B (U⁻¹ y)‖^2) ≤
-      dR E * (tower t 588810)⁻¹ := by
+      dR E * (tower t 528810)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]
@@ -641,7 +641,7 @@ theorem ray_unit [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nx : ‖x‖ = 1) (nb : ‖B‖ ≤ 1) (fx : x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      2*‖frame B‖^2 + dR E * (tower t 588810)⁻¹ := by
+      2*‖frame B‖^2 + dR E * (tower t 528810)⁻¹ := by
   let F := forbidden J K Q
   let P := (F ⊔ fieldLine J K x : Submodule ℝ E)ᗮ
   let b := stdOrthonormalBasis ℝ P
@@ -653,7 +653,7 @@ theorem ray_unit [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K
     unfold dR P
     exact_mod_cast (by omega : finrank ℝ E ≤ 2*finrank ℝ ↥(F ⊔ fieldLine J K x : Submodule ℝ E)ᗮ)
   have e (i) :
-      law.mean (fun U => ‖B (U⁻¹ x)‖^2) - dR E * (tower t 588810)⁻¹ ≤
+      law.mean (fun U => ‖B (U⁻¹ x)‖^2) - dR E * (tower t 528810)⁻¹ ≤
       law.mean (fun U => ‖B (U⁻¹ (b i:E))‖^2) := by
     have m : (b i:E) ∈ (forbidden J K Q)ᗮ :=
       orthogonal_le (show F ≤ F ⊔ fieldLine J K x from le_sup_left) (b i).prop
@@ -698,7 +698,7 @@ theorem ray_input (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nb : ‖B‖ ≤ 1) (fx : x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      ‖x‖^2 * (2*‖frame B‖^2 + dR E * (tower t 588810)⁻¹) := by
+      ‖x‖^2 * (2*‖frame B‖^2 + dR E * (tower t 528810)⁻¹) := by
   by_cases z : x = 0
   · simp [z,Law.mean_const]
   have p := norm_pos_iff.mpr z
@@ -720,7 +720,7 @@ theorem ray_operator (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nb : ‖B‖ ≤ 1) (fc : ∀ x, C x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖frame (B*op U⁻¹*C)‖^2) ≤
-      ‖frame C‖^2 * (2*‖frame B‖^2 + dR E * (tower t 588810)⁻¹) := by
+      ‖frame C‖^2 * (2*‖frame B‖^2 + dR E * (tower t 528810)⁻¹) := by
   apply le_of_mul_le_mul_left _ (dR_pos (E := E))
   rw [← expect_scale,← mul_assoc,← vec_scale]
   let b := stdOrthonormalBasis ℝ E
@@ -766,7 +766,7 @@ set_option exponentiation.threshold 25000000
 theorem shift_entry (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nz : ‖z‖ ≤ 1) (v : Admissible Q J K V) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ (V⁻¹ x),z⟫^2)| ≤
-      (tower t 588810)⁻¹ := by
+      (tower t 528810)⁻¹ := by
   have fit : Fintype.card (Fin 2) ≤ momentOrder t (finrank ℝ E) := by
     rw [Fintype.card_fin]
     exact (by decide : 2 ≤ 6000001).trans (big.trans
@@ -782,7 +782,7 @@ theorem shift_entry (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
 theorem shift_kernel (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nb : ‖B‖ ≤ 1) (v : Admissible Q J K V) :
     law.mean (fun U => ‖B (U⁻¹ (V⁻¹ x))‖^2) - law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      dR E * (tower t 588810)⁻¹ := by
+      dR E * (tower t 528810)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]

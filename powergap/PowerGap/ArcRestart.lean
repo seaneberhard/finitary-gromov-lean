@@ -1,6 +1,7 @@
 /- Lean proofs for the group growth gap, 19 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.DensityArc
 public import PowerGap.ArcSample
 public import PowerGap.OrbitRestart
 
@@ -24,9 +25,10 @@ set_option exponentiation.threshold 25000000
 variable {i h q j k n : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E}
 
-theorem arc_restart {ℓ : ℕ} (fit : ℓ+8 < 311577) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (o : ArcOrbit (relatives S R) t q j P b c) (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^1535809)
+theorem observed_restart {s₁ : ℕ} {ℓ : ℕ} (fit : ℓ+8 < 311577) (p : Ready big i h S R J K)
+    (o : ArcOrbit (relatives S R) t q j P b c)
+    (reserve : WindowReserve (relatives S R) t q j s₁) (sub : a ⊆ b) (ne : a.Nonempty)
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^(1512209+s₁))
     (hi : invPower t (ℓ+3) ≤ meanScore a) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p
@@ -37,7 +39,7 @@ theorem arc_restart {ℓ : ℕ} (fit : ℓ+8 < 311577) (p : Ready big i h S R J 
     exact mul_mem_mul (word_inv (relatives_inv _ _) (o.words (sub u))) (o.words (sub v))
   obtain ⟨f,sf,fn,large,diam⟩ := concentrated_rows fit big p.rank p.units ne hi
     (one_mem_pow (Ready.has_one p)) mem (fun _ v => word_central p.left v) bad
-  obtain ⟨s,ss,ap,more⟩ := Sampling.stair_letters p d j
+  obtain ⟨s,ss,ap,more⟩ := reserve
   have gap : 4*invPower t 200 ≤ invPower t 100 := invPower_gain big (by decide) (by norm_num)
   have cost : s.card*f.card ≤ c.card := by
     refine translate_count (A := id) ap (o.apart.restrict (sf.trans sub))

@@ -40,7 +40,7 @@ variable [FiniteDimensional ℝ E] [Finite A]
 theorem atom_word (a : Ready big i h s U J K) (d : Design law Q q t i h s U J K)
     {x : Mark E} (m : x ∈ law.atoms) :
     x.2 ∈ (relatives s U)^(2*q) := by
-  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3071994)).trans_le
+  have ne := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3024794)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨y,hy⟩ := ne
   have one : 1 ∈ relatives s U :=
@@ -63,16 +63,6 @@ def DesignBlock (t : ℕ) : Prop :=
 theorem design_block (h : ReadyBlock t) : DesignBlock t := by
   obtain ⟨big,I,F,f,e₁,e₂,e₃,d,i,h,s,B,J,K,r⟩ := h
   exact ⟨big,I,F,f,e₁,e₂,e₃,d,i,h,s,B,J,K,r,design r⟩
-
-theorem from_design (h : ∀ᶠ t : ℕ in atTop, ¬ DesignBlock t) : RotationSaving :=
-  from_ready (h.mono fun _ v r => v (design_block r))
-
-universe u
-
-theorem design_obstruction
-    (bad : ¬∃ c : ℝ, ∀ α : ℝ, 0 < α → α ≤ gain → Certificate.{u} α c) :
-    ∃ᶠ t : ℕ in atTop, DesignBlock t :=
-  fun h => bad (gain_of_rotations (from_design h))
 
 end Sketch
 end BGT.Gap.Power.Rotations

@@ -163,22 +163,22 @@ theorem last_room (big : 6000001 ≤ t) (j : ℕ) :
   exact mul_le_mul_of_nonneg_right ((by norm_num : (2:ℝ) ≤ 80000).trans
     (tower_big big _ (by decide))) (dyadic_pos _ _).le
 
-theorem resolution_floor (big : 6000001 ≤ t) (a : j ≤ t^110623) :
-    (tower t 110633)⁻¹ ≤ resolution t j := by
-  have p : 1 ≤ t^110623 := Nat.one_le_pow _ _ (by omega)
-  have k : 2*j+1 ≤ t^110624 := by
-    rw [pow_succ' t 110623]
-    exact le_trans (by omega : 2*j+1 ≤ 3*t^110623) (Nat.mul_le_mul_right _ (by omega))
+theorem resolution_floor (big : 6000001 ≤ t) (a : j ≤ t^116553) :
+    (tower t 116563)⁻¹ ≤ resolution t j := by
+  have p : 1 ≤ t^116553 := Nat.one_le_pow _ _ (by omega)
+  have k : 2*j+1 ≤ t^116554 := by
+    rw [pow_succ' t 116553]
+    exact le_trans (by omega : 2*j+1 ≤ 3*t^116553) (Nat.mul_le_mul_right _ (by omega))
   exact (inv_le_inv₀ (tower_pos _ _) (pow_pos (tower_pos _ _) _)).mpr
     (tensor_power big k (by decide))
 
-theorem orbit_fit (big : 6000001 ≤ t) (a : j ≤ t^110623) :
-    1+resolution t j/8 ≤ 2^(t^110643)*(resolution t j/8) := by
-  have m : 9*tower t 110633 ≤ tower t 110643 := by
-    have b := (by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 110633 (by decide))
+theorem orbit_fit (big : 6000001 ≤ t) (a : j ≤ t^116553) :
+    1+resolution t j/8 ≤ 2^(t^116573)*(resolution t j/8) := by
+  have m : 9*tower t 116563 ≤ tower t 116573 := by
+    have b := (by norm_num : (9:ℝ) ≤ 80000).trans (tower_big big 116563 (by decide))
     exact (mul_le_mul_of_nonneg_right b (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
-  have w : (9:ℝ) ≤ tower t 110643 * resolution t j := by
+  have w : (9:ℝ) ≤ tower t 116573 * resolution t j := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_left (resolution_floor big a) (tower_pos _ _).le)
     rw [← div_eq_mul_inv,le_div_iff₀ (tower_pos _ _)]
     exact m
@@ -207,23 +207,23 @@ set_option exponentiation.threshold 2500000
 variable {t q i j h k n N l : ℕ}
 
 theorem track_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2) :
-    blockTrack t i h ≤ (tower t 110898)⁻¹ := by
-  have b := tower_big big 111008 (by decide)
+    blockTrack t i h ≤ (tower t 116828)⁻¹ := by
+  have b := tower_big big 116938 (by decide)
   have a := (stepError_hold (le_trans (by norm_num) b) (block_δ big i).le
     (block_limit big i) st).2
   have g := ((stageCount_range big hi).2.trans_lt (by norm_num : (1:ℝ)/80000 < 1))
-  change 20*tower t 111008^6*blockTrack t i h ≤ _ at a
-  have m : tower t 110898 ≤ 20*tower t 111008^6 := by
-    refine (tower_mono big (by decide : 110898 ≤ 111008)).trans ?_
-    have k := le_self_pow₀ (tower_one t 111008) (by decide : (6:ℕ) ≠ 0)
+  change 20*tower t 116938^6*blockTrack t i h ≤ _ at a
+  have m : tower t 116828 ≤ 20*tower t 116938^6 := by
+    refine (tower_mono big (by decide : 116828 ≤ 116938)).trans ?_
+    have k := le_self_pow₀ (tower_one t 116938) (by decide : (6:ℕ) ≠ 0)
     exact k.trans (le_mul_of_one_le_left (pow_nonneg (tower_pos _ _).le _) (by norm_num))
   rw [← one_div,le_div_iff₀ (tower_pos _ _),mul_comm]
   exact (mul_le_mul_of_nonneg_right m (track_positive big _ _).le).trans (a.trans g.le)
 
 theorem length_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 110898)⁻¹) (step : j ≤ t^110623) :
-    orbitLength t q j * blockTrack t i h ≤ tower t 110783 * (2*(tower t 110898)⁻¹) := by
-  have a : (↑(orbitLength t q j):ℝ) ≤ tower t 110783*((q:ℝ)+1) := by
+    (error : q*blockTrack t i h ≤ (tower t 116828)⁻¹) (step : j ≤ t^116553) :
+    orbitLength t q j * blockTrack t i h ≤ tower t 116713 * (2*(tower t 116828)⁻¹) := by
+  have a : (↑(orbitLength t q j):ℝ) ≤ tower t 116713*((q:ℝ)+1) := by
     unfold tower
     exact_mod_cast orbit_upper big q step
   refine (mul_le_mul_of_nonneg_right a (track_positive big _ _).le).trans ?_
@@ -240,11 +240,11 @@ theorem small_margin {x y : ℝ} (p : 80000 ≤ x) (b : x^3 ≤ y) :
   nlinarith only [mul_le_mul_of_nonneg_right p (sq_nonneg x),mul_le_mul_of_nonneg_right p a.le,a]
 
 theorem width_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 110898)⁻¹) (step : j ≤ t^110623) :
+    (error : q*blockTrack t i h ≤ (tower t 116828)⁻¹) (step : j ≤ t^116553) :
     adjustedWidth t i h (orbitLength t q j) ≤ resolution t j := by
-  have r : tower t 110898 ≤ ((↑(2^(t^279677):ℕ):ℝ)^100) := by
+  have r : tower t 116828 ≤ ((↑(2^(t^272267):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 110898 ≤ 279677)).trans
+    exact (tower_mono big (by decide : 116828 ≤ 272267)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
   unfold adjustedWidth
@@ -253,13 +253,13 @@ theorem width_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2
     (by norm_num : (0:ℝ) ≤ 16)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
   exact (small_margin (tower_big big _ (by decide)) (tower_raise big (by decide)
     (by omega))).trans (((inv_le_inv₀ (tower_pos _ _) (tower_pos _ _)).mpr
-      (tower_mono big (by decide : 110633 ≤ 110783))).trans (resolution_floor big step))
+      (tower_mono big (by decide : 116563 ≤ 116713))).trans (resolution_floor big step))
 
 end Sketch
 end BGT.Gap.Power.Rotations.Narrow.Deep
 end
 
-/-! Telescope exactly t^110623 steps. The endpoint bound equals the product of the allowable factors, so a strict excess at every step is impossible. -/
+/-! Telescope exactly t^116553 steps. The endpoint bound equals the product of the allowable factors, so a strict excess at every step is impossible. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.Narrow.Deep
@@ -335,10 +335,10 @@ set_option exponentiation.threshold 2500000
 variable {t i j h q k e : ℕ} {r x y d : ℝ}
 
 def digitRank (t e : ℕ) : ℕ := t^(2*e-10)
-def digitBase (t e : ℕ) : ℕ := 2^(t^((667127-2*e)+21))
+def digitBase (t e : ℕ) : ℕ := 2^(t^((665039-2*e)+21))
 
-theorem digit_overflow (big : 6000001 ≤ t) (u : 279697 ≤ e) (v : e ≤ 300001) :
-    2^(t^667131) < digitBase t e ^ digitRank t e := by
+theorem digit_overflow (big : 6000001 ≤ t) (u : 272287 ≤ e) (v : e ≤ 300001) :
+    2^(t^665043) < digitBase t e ^ digitRank t e := by
   rw [digitBase,digitRank,← pow_mul,← pow_add]
   exact Nat.pow_lt_pow_right (by decide)
     (Nat.pow_lt_pow_right (by omega : 1 < t) (by omega))
@@ -350,10 +350,10 @@ theorem radix_product (big : 6000001 ≤ t) {a b c : ℕ} (p : a < c) (q : b < c
   exact pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (power_add (by omega) p q)
 
 theorem digit_count (big : 6000001 ≤ t) (v : e ≤ 300001) :
-    (↑(digitRank t e * digitBase t e):ℝ) ≤ tower t ((667127-2*e)+22) := by
+    (↑(digitRank t e * digitBase t e):ℝ) ≤ tower t ((665039-2*e)+22) := by
   rw [digitRank,digitBase,Nat.cast_mul,Nat.cast_pow (2:ℕ),Nat.cast_ofNat]
   exact (mul_le_mul_of_nonneg_right (polynomial_le_tower big (by omega) 3 (by decide))
-    (by positivity)).trans (radix_product big (by omega) (by omega : ((667127-2*e)+21) < ((667127-2*e)+22)))
+    (by positivity)).trans (radix_product big (by omega) (by omega : ((665039-2*e)+21) < ((665039-2*e)+22)))
 
 theorem digit_dimensions (big : 6000001 ≤ t) {d k : ℕ}
     (scale : BlockScale t d e) (rk : k ≤ t^(splitSize t d)) :
@@ -374,7 +374,7 @@ theorem digit_dimensions (big : 6000001 ≤ t) {d k : ℕ}
   exact Nat.pow_le_pow_right tp (by omega)
 
 theorem digit_precision (big : 6000001 ≤ t) (p : 0 ≤ d) (dim : d ≤ power t 300001) :
-    d^8 * (tower t 110783)⁻¹ ≤ ((tower t 5)⁻¹)^2 := by
+    d^8 * (tower t 116713)⁻¹ ≤ ((tower t 5)⁻¹)^2 := by
   have v : d ≤ tower t 4 := dim.trans (polynomial_le_tower big (by decide) 4 (by decide))
   rw [← div_eq_mul_inv,inv_pow,← one_div,div_le_div_iff₀ (tower_pos _ _)
     (pow_pos (tower_pos _ _) _),one_mul]
@@ -403,17 +403,17 @@ namespace Sketch
 set_option exponentiation.threshold 2500000
 variable {t d e n j i k m l r M L H a : ℕ}
 
-def arcLength (t : ℕ) : ℕ := 2^(t^110334)
+def arcLength (t : ℕ) : ℕ := 2^(t^116264)
 def arcThreshold (t e : ℕ) := invPower t ((e-((Rotations.Narrow.Deep.splitAt e)+10))/2)
 theorem arcLength_pos (t : ℕ) : 0 < arcLength t := pow_pos (by decide) _
 
-theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 110334 := by
+theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 116264 := by
   rw [arcLength,tower,Nat.cast_pow,Nat.cast_ofNat]
 
 theorem arcThreshold_pos (big : 6000001 ≤ t) (e : ℕ) : 0 < arcThreshold t e :=
   invPower_pos big _
 
-theorem arcThreshold_small (big : 6000001 ≤ t) (lo : 279697 ≤ e) :
+theorem arcThreshold_small (big : 6000001 ≤ t) (lo : 272287 ≤ e) :
     arcThreshold t e ≤ 1/100 :=
   (invPower_tiny big (by unfold Rotations.Narrow.Deep.splitAt; split <;> omega : 1 ≤ (e-((Rotations.Narrow.Deep.splitAt e)+10))/2)).trans (by norm_num)
 
@@ -452,27 +452,27 @@ set_option exponentiation.threshold 2500000
 variable {t e d f i L : ℕ} {big : 6000001 ≤ t}
 
 structure ArcScale (t e d : ℕ) : Prop where
-  lo : 279697 ≤ e
+  lo : 272287 ≤ e
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   max : d ≤ t^300001
 
-def openingLength (t : ℕ) := t^20660
-def openingPowers (t : ℕ) := t^20661
-def openingTrace (t : ℕ) := invPower t 10165
+def openingLength (t : ℕ) := t^28070
+def openingPowers (t : ℕ) := t^28071
+def openingTrace (t : ℕ) := invPower t 13870
 
-def openDim (e : ℕ) := min 300001 (max 281851 (e+1))
-def openIndex (e : ℕ) := max 1000 ((openDim e + 849 - 279701)/3)
-def openPrice (e v : ℕ) := openIndex e + 279301 - 2*v
+def openDim (e : ℕ) := min 300001 (max 274441 (e+1))
+def openIndex (e : ℕ) := max 1000 ((openDim e + 849 - 272291)/3)
+def openPrice (e v : ℕ) := openIndex e + 271891 - 2*v
 def openGain (e v : ℕ) := 2*v + 5 - openIndex e
 def openStart (e : ℕ) := 2*openIndex e+16
 
-theorem openIndex_range (e : ℕ) : 1000 ≤ openIndex e ∧ openIndex e ≤ 7049 := by
+theorem openIndex_range (e : ℕ) : 1000 ≤ openIndex e ∧ openIndex e ≤ 9519 := by
   unfold openIndex openDim
   omega
 
-theorem openStart_range (e : ℕ) : openStart e ≤ 14114 ∧
-    (279697 ≤ e → ((Rotations.Narrow.Deep.splitAt e)+10)+openStart e ≤ e) := by
+theorem openStart_range (e : ℕ) : openStart e ≤ 19054 ∧
+    (272287 ≤ e → ((Rotations.Narrow.Deep.splitAt e)+10)+openStart e ≤ e) := by
   unfold openStart openIndex openDim Rotations.Narrow.Deep.splitAt
   split <;> omega
 
@@ -491,7 +491,7 @@ abbrev SafeFamily (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
 
 theorem two_openingLength (big : 6000001 ≤ t) :
     2*openingLength t ≤ openingPowers t := by
-  rw [openingLength,openingPowers,pow_succ' t 20660]
+  rw [openingLength,openingPowers,pow_succ' t 28070]
   exact Nat.mul_le_mul_right _ (by omega)
 
 theorem openingLength_pos (big : 6000001 ≤ t) : 0 < openingLength t :=
@@ -531,9 +531,9 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 2500000
 
 omit [FiniteDimensional ℝ E] in
-theorem opening_size (lo : 1002 ≤ v) (hi : v ≤ 10165) (big : 6000001 ≤ t) (h : finrank ℝ E ≤ t^(openDim e)) :
+theorem opening_size (lo : 1002 ≤ v) (hi : v ≤ 13870) (big : 6000001 ≤ t) (h : finrank ℝ E ≤ t^(openDim e)) :
     2*dR E^2 / power t (2*v-316) ≤ (↑(finrank ℝ E*t^(openDim e+317-2*v):ℕ):ℝ)*(1/2)^2 := by
-  have low : 281851 ≤ openDim e := by unfold openDim; omega
+  have low : 274441 ≤ openDim e := by unfold openDim; omega
   have r : dR E ≤ power t (openDim e) := Nat.cast_le.mpr h
   have w : 8*power t (openDim e) ≤ power t (openDim e+317-2*v)*power t (2*v-316) := by
     rw [power_mul]

@@ -28,7 +28,7 @@ variable [Nontrivial E] {μ : Law E} {t k n m : ℕ} {ε δ : ℝ}
 theorem restricted_displacement (d : MomentLaw μ t Q J K) (ord : 4 ≤ momentOrder t (finrank ℝ E))
     (units : ScalarList J K)
     (dim : 4*finrank ℝ Q + 8 + 8*n ≤ finrank ℝ E)
-    (err : dR E^8 * (tower t 796810)⁻¹ ≤ ε^2)
+    (err : dR E^8 * (tower t 766684)⁻¹ ≤ ε^2)
     (p : 0 ≤ ε) (norm : ‖A‖ ≤ 1) (rank : 2*finrank ℝ H < n^2)
     (tube : ∀ z ∈ μ.atoms, ∃ D ∈ H, ‖act z.2⁻¹ A - D‖ ≤ ε) :
     OnPairs J K Q A (√(dR E)*(2*ε)) := by
@@ -49,7 +49,7 @@ theorem relative_slice_rigidity (d : MomentLaw μ t Q J K) (ord : 4 ≤ momentOr
     (units : ScalarList J K)
     (dim : 4*finrank ℝ Q + 8 + 8*n ≤ finrank ℝ E)
     (fee : 2*(k+2*finrank ℝ Pᗮ*finrank ℝ E) ≤ n^2)
-    (err : dR E^8 * (tower t 796810)⁻¹ ≤ ε^2) (p : 0 ≤ ε)
+    (err : dR E^8 * (tower t 766684)⁻¹ ≤ ε^2) (p : 0 ≤ ε)
     (one : 1 ∈ S) (cap : SmallPacking S k m δ) (dn : 0 ≤ δ)
     (word : ∀ z ∈ μ.atoms, z.2⁻¹ * U * z.2 ∈ S)
     (small : ∀ z ∈ μ.atoms, SliceNorm P (offset (z.2⁻¹*U*z.2)) r)

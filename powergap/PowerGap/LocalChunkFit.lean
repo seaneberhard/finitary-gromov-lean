@@ -36,26 +36,26 @@ variable {u : ℕ}
 set_option exponentiation.threshold 25000000
 
 theorem all_small_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
-    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14800000 ≤ u) (hi : u ≤ 2^t)
+    (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) (hi : u ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^795875)) (invPower (u^3000001) 5) (wordEps (u^795875)))
-    (pay : FineCells (C^(2^(u^795875))) (wordEps (101*u^795700)) (invPower (u^3000001) 5) (2^B))
+    (gap : CentralGap C (2^(u^765905)) (invPower (u^3000001) 5) (wordEps (u^765905)))
+    (pay : FineCells (C^(2^(u^765905))) (wordEps (101*u^765730)) (invPower (u^3000001) 5) (2^B))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^3000001) 5)) (many : 2^B ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
-    (rp : 0 < R) (rmax : R ≤ 3000001) (start : D < R+1464003)
+    (rp : 0 < R) (rmax : R ≤ 3000001) (start : D < R+1485003)
     {boundDim : ℕ} (allow : boundDim ≤ v^D)
     (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^R)) (fineBits boundDim v R x))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (blocks : c.card ≤ u^3000001)
-    (base : u ≤ v^2) (pp : 0 < p) (cost : p ≤ 2^(u^795700)) (rich : u*u^3000001 ≤ B) :
-    ∃ T ⊆ C^(2^(u^795875)), UDSeparated T (invPower (u^3000001) 5) ∧
+    (base : u ≤ v^2) (pp : 0 < p) (cost : p ≤ 2^(u^765730)) (rich : u*u^3000001 ≤ B) :
+    ∃ T ⊆ C^(2^(u^765905)), UDSeparated T (invPower (u^3000001) 5) ∧
       (∀ i ∈ c, Shadow P i T (1/2000) (2^(boundDim*(2*v^R)))) ∧ 2^B ≤ T.card^u := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo
   have vg : 9900001 ≤ v := by
     by_contra! e
     have a := (Nat.pow_le_pow_left big 3).trans ((Nat.pow_le_pow_right tp
-      (by decide : 3 ≤ 14800000)).trans (lo.trans base))
+      (by decide : 3 ≤ 14900000)).trans (lo.trans base))
     have h := a.trans (Nat.pow_le_pow_left e.le 2)
     exact (by decide : ¬ (6000001:ℕ)^3 ≤ 9900001^2) h
   obtain ⟨a,b,d,f,h,j,g⟩ := local_inputs big lo hi
@@ -66,7 +66,7 @@ theorem all_small_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
   have en := local_endpoint v₀ base (lt_of_lt_of_le (by positivity) rich)
   obtain ⟨sl,sm,pr⟩ := wordEps_fit g pp cost
   have w := (Nat.mul_le_mul_right (u^3000001) r).trans rich
-  rw [mul_assoc (4*cardRate t^1464003)] at w
+  rw [mul_assoc (4*cardRate t^1485003)] at w
   obtain ⟨T,e₁,e₂,e₃,e₄⟩ := all_chunks act sub one sym big a b dim (wordEps_mono j) h
     gap pay inside sep many norm (wordEps_pos _).le (wordEps_pos _).le (wordEps_dbl g bx)
     (by positivity) x en y q sl sm allow ind dims pr rp start (by omega) v₀ z w

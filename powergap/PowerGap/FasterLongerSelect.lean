@@ -24,18 +24,18 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
 variable [DecidableEq (Rot F)]
 
 set_option maxHeartbeats 350000 in
-theorem longer_select (big : 6000001 ≤ v) (lo : v^282383 ≤ finrank ℝ F)
+theorem longer_select (big : 6000001 ≤ v) (lo : v^273539 ≤ finrank ℝ F)
     (hi : finrank ℝ F ≤ v^300001)
-    (ex : RankExpansion (Longer.outer big) (v^280333) v (Longer.stageCount v-v^13240)
-      Longer.blockRank (2^(v^282359)) (v^663650) (v^300001))
-    (seed : 2^(finrank ℝ F*v^282383) ≤ price s A ((Longer.outer big).ρ 0)) :
-    ∃ k : ℕ, 0 < k ∧ 2*k ≤ 2^(v^282359) ∧
-      ¬ Cap s A k (2^(v^663650)) (k*(↑(2^(v^106657):ℕ):ℝ)⁻¹) := by
+    (ex : RankExpansion (Longer.outer big) (v^271489) v (Longer.stageCount v-v^19098)
+      Longer.blockRank (2^(v^273515)) (v^662466) (v^300001))
+    (seed : 2^(finrank ℝ F*v^273539) ≤ price s A ((Longer.outer big).ρ 0)) :
+    ∃ k : ℕ, 0 < k ∧ 2*k ≤ 2^(v^273515) ∧
+      ¬ Cap s A k (2^(v^662466)) (k*(↑(2^(v^119081):ℕ):ℝ)⁻¹) := by
   classical
   have vp : 0 < v := by omega
   have pos : 0 < finrank ℝ F := lt_of_lt_of_le (pow_pos vp _) lo
   have start := (one_lt_pow₀ (by decide : (1:ℕ) < 2)
-    (Nat.mul_pos pos (pow_pos vp 282383)).ne').trans_le seed
+    (Nat.mul_pos pos (pow_pos vp 273539)).ne').trans_le seed
   have room : Roomy (Longer.outer big) := by unfold Longer.outer; apply roomy_geometric
   obtain ⟨j,E,b₁,b₂,b₃,u,B,L,R,_,sub,dp,space,idx,tracks,dens,rank,mass,stop⟩ :=
     rank_selection (tighter (Longer.outer big) room) (by omega) Longer.blockRank_steps
@@ -53,14 +53,14 @@ theorem longer_select (big : 6000001 ≤ v) (lo : v^282383 ≤ finrank ℝ F)
   refine ⟨k,kp,len,?_⟩
   intro cap
   have small := longer_delta big (lt_of_lt_of_le idx (Nat.sub_le _ _))
-  have x : 0 < (↑(2^(v^106657):ℕ):ℝ) := by positivity
-  have le : (↑(2^(v^106657):ℕ):ℝ)⁻¹ ≤ (Longer.outer big).δ j := by
+  have x : 0 < (↑(2^(v^119081):ℕ):ℝ) := by positivity
+  have le : (↑(2^(v^119081):ℕ):ℝ)⁻¹ ≤ (Longer.outer big).δ j := by
     rw [← one_div,div_le_iff₀ x,mul_comm]
     exact le_trans (by norm_num) small
   change Tracks u A B L R (3/4*(Longer.outer big).δ j) at tracks
   have cp : 0 ≤ (Longer.outer big).δ j := (inv_nonneg.mpr x.le).trans le
   refine b.not_ge (cap.pullback tracks sub (by positivity) (by positivity) ?_ f a apart)
-  have y : (0:ℝ) ≤ ((↑(2^(v^282359):ℕ):ℝ)^100)⁻¹ := by positivity
+  have y : (0:ℝ) ≤ ((↑(2^(v^273515):ℕ):ℝ)^100)⁻¹ := by positivity
   linarith only [mul_le_mul_of_nonneg_left le (Nat.cast_nonneg k),y]
 
 end Sketch

@@ -33,7 +33,7 @@ variable {P Q : Submodule ℝ E}
 set_option exponentiation.threshold 25000000
 variable {n t : ℕ}
 
-theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 1535995 ≤ e) (n : ℕ)
+theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 1512395 ≤ e) (n : ℕ)
     {d : ℝ} (p : 0 ≤ d) (u : d ≤ power t (e+1)) :
     2*d^2 / power t (powerLength t n) ≤ (↑(8*t^(2*e+2-(powerLength t n)):ℕ):ℝ)*(1/2)^2 := by
   have := powerLength_hi t n

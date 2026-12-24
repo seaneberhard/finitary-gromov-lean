@@ -21,32 +21,32 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {ρ : ℝ}
 variable [DecidableEq (Rot F)]
 
-theorem deep_slots (big : 6000001 ≤ v) (lo : v^246065 ≤ d) (hi : d ≤ v^262664) :
-    0 + blockDepth v Deep.blockRank d ≤ Deep.stageCount v-v^12514 := by
+theorem deep_slots (big : 6000001 ≤ v) (lo : v^241931 ≤ d) (hi : d ≤ v^260807) :
+    0 + blockDepth v Deep.blockRank d ≤ Deep.stageCount v-v^14071 := by
   let e := Nat.log v d
   have p : 1 < v := by omega
-  have l : 246065 ≤ e := Nat.le_log_of_pow_le p lo
-  have h : e ≤ 262664 := (Nat.log_mono_right hi).trans_eq (Nat.log_pow p 262664)
-  have z := Deep.rank_time big (by omega : 246063 ≤ e) (by omega : e ≤ 300001) (rfl : Nat.log v d = e)
-  have cost : blockDepth v Deep.blockRank d + 2 ≤ v^12575 := by
+  have l : 241931 ≤ e := Nat.le_log_of_pow_le p lo
+  have h : e ≤ 260807 := (Nat.log_mono_right hi).trans_eq (Nat.log_pow p 260807)
+  have z := Deep.rank_time big (by omega : 241929 ≤ e) (by omega : e ≤ 300001) (rfl : Nat.log v d = e)
+  have cost : blockDepth v Deep.blockRank d + 2 ≤ v^14093 := by
     refine z.trans (Nat.pow_le_pow_right p.le ?_)
     unfold Deep.blockRank Deep.splitAt
     split <;> omega
-  have fit : v^12514 ≤ v^12575 := Nat.pow_le_pow_right p.le (by decide)
-  have w := Nat.mul_le_mul_right (v^12575) (show 2 ≤ v by omega)
+  have fit : v^14071 ≤ v^14093 := Nat.pow_le_pow_right p.le (by decide)
+  have w := Nat.mul_le_mul_right (v^14093) (show 2 ≤ v by omega)
   unfold Deep.stageCount
-  rw [pow_succ' v 12575]
+  rw [pow_succ' v 14093]
   omega
 
 theorem deep_delta (big : 6000001 ≤ v) (hi : j < Deep.stageCount v) :
-    2 ≤ (↑(2^(v^242221):ℕ):ℝ)*(Deep.outer big).δ j := by
+    2 ≤ (↑(2^(v^241052):ℕ):ℝ)*(Deep.outer big).δ j := by
   apply geometric_floor _ hi.le
   refine (Nat.mul_le_mul_right _ ((Nat.add_le_add_right (Nat.sub_le _ _) 2).trans
     (Deep.stage_total big))).trans ?_
   rw [← pow_add]
 
 theorem deep_dense (_big : 6000001 ≤ v) (d : ℕ) :
-    d*v^546066 ≤ v^300001*(d*v^246065) := by
+    d*v^541932 ≤ v^300001*(d*v^241931) := by
   rw [mul_left_comm,← pow_add]
 
 end Sketch

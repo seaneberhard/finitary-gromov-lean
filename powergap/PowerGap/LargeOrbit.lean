@@ -52,7 +52,7 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^796650
+  step : j < t^766580
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b (fixedS t)
   net : Net (D^(32*orbitLength t q j)) (fixedFine t) c

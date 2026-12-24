@@ -38,23 +38,23 @@ theorem opening_poly (big : 6000001 ≤ t) {k : ℕ} (h : k ≤ 6000001^2) :
   simpa only [orbitLength,mul_zero,zero_add,mul_one] using orbit_poly big 0 0 k h
 
 theorem span_room (big : 6000001 ≤ t) (q : ℕ) :
-    t^450000001*openingSpan t q ≤ orbitLength t q (t^796410) := by
+    t^450000001*openingSpan t q ≤ orbitLength t q (t^766440) := by
   have p : 0 < t := by omega
-  have poly := opening_poly big (by decide : 450792364 ≤ (6000001:ℕ)^2)
-  have room : t^20200+1+(5*t^793502+t^20200)+(1+t^796361) ≤ 5*t^796410+t^20200 := by
-    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 796361)
-    have b := Nat.pow_le_pow_right p (by decide : 793502 ≤ 796361)
-    have c : 8*t^796361 ≤ t^796410 :=
+  have poly := opening_poly big (by decide : 450762394 ≤ (6000001:ℕ)^2)
+  have room : t^20200+1+(5*t^763532+t^20200)+(1+t^766391) ≤ 5*t^766440+t^20200 := by
+    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 766391)
+    have b := Nat.pow_le_pow_right p (by decide : 763532 ≤ 766391)
+    have c : 8*t^766391 ≤ t^766440 :=
       (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
-      ((pow_succ' t 796361).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
-    have r : 1 ≤ t^796361 := Nat.one_le_pow _ _ p
+      ((pow_succ' t 766391).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
+    have r : 1 ≤ t^766391 := Nat.one_le_pow _ _ p
     omega
   rw [openingSpan,orbitLength,orbitLength,openingPowers,arcLength]
   calc
-    _ = ((t^450792364*2)*2^(5*t^793502+t^20200)*(2*2^(t^796361)))*(q+1) := by
-        rw [show 450792364 = 450000001+792363 by decide,pow_add t]
+    _ = ((t^450762394*2)*2^(5*t^763532+t^20200)*(2*2^(t^766391)))*(q+1) := by
+        rw [show 450762394 = 450000001+762393 by decide,pow_add t]
         ac_rfl
-    _ ≤ ((2^(t^20200)*2)*2^(5*t^793502+t^20200)*(2*2^(t^796361)))*(q+1) :=
+    _ ≤ ((2^(t^20200)*2)*2^(5*t^763532+t^20200)*(2*2^(t^766391)))*(q+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
           (Nat.mul_le_mul_right _ poly)))
     _ ≤ _ := by

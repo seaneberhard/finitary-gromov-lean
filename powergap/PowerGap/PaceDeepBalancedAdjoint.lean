@@ -340,14 +340,14 @@ variable {t e d : ℕ}
 
 /-- An integer exponent locating the dimension to within a factor of t. -/
 structure BlockScale (t d e : ℕ) : Prop where
-  lo : 277639 ≤ e
+  lo : 270223 ≤ e
   hi : e ≤ 300001
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   log_eq : Nat.log t d = e
 
 theorem locate_block (big : 6000001 ≤ t)
-    (small : t^277639 ≤ d) (large : d ≤ t^300001) :
+    (small : t^270223 ≤ d) (large : d ≤ t^300001) :
     ∃ e, BlockScale t d e := by
   have h : 1 < t := by omega
   have p : 0 < d := lt_of_lt_of_le (pow_pos (by omega : 0 < t) _) small
@@ -364,10 +364,10 @@ theorem BlockScale.remaining (s : BlockScale t d e) : splitSize t d + 2046 ≤ e
   unfold Rotations.Pace.Deep.splitAt
   split <;> omega
 
-theorem scale_sum (a : 277639 ≤ e) (b : e ≤ 300001) :
+theorem scale_sum (a : 270223 ≤ e) (b : e ≤ 300001) :
     (300042-e)+(2*e+2-70200)+1 = e+229845 := by omega
 
-theorem scale_power (big : 6000001 ≤ t) (a : 277639 ≤ e) (b : e ≤ 300001) :
+theorem scale_power (big : 6000001 ≤ t) (a : 270223 ≤ e) (b : e ≤ 300001) :
     t^(300042-e)*(8*t^(2*e+2-70200)) ≤ t^(e+229845) := by
   rw [Nat.mul_left_comm,← pow_add,← scale_sum a b,pow_succ']
   exact Nat.mul_le_mul_right _ (by omega)
@@ -407,7 +407,7 @@ variable {P Q : Submodule ℝ E}
 set_option exponentiation.threshold 2500000
 variable {n t : ℕ}
 
-theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 277639 ≤ e) (n : ℕ)
+theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 270223 ≤ e) (n : ℕ)
     {d : ℝ} (p : 0 ≤ d) (u : d ≤ power t (e+1)) :
     2*d^2 / power t (powerLength t n) ≤ (↑(8*t^(2*e+2-(powerLength t n)):ℕ):ℝ)*(1/2)^2 := by
   have := powerLength_hi t n
@@ -421,7 +421,7 @@ theorem ad_size (big : 6000001 ≤ t) {e : ℕ} (a : 277639 ≤ e) (n : ℕ)
   ring
 
 def SparseAd (t e : ℕ) (W : Rot E) (P : Submodule ℝ (E ⊗[ℝ] E)) : Prop :=
-  invPower t 15494 ≤ tau (op W) ∧ finrank ℝ P ≤ 8*t^(2*e+2-(powerLength t (finrank ℝ E))) ∧
+  invPower t 20438 ≤ tau (op W) ∧ finrank ℝ P ≤ 8*t^(2*e+2-(powerLength t (finrank ℝ E))) ∧
     ‖adAverage W (t^(powerLength t (finrank ℝ E)))*Pᗮ.starProjection‖ ≤ 1/2
 
 theorem BiasedWord.cut [Nontrivial E] (big : 6000001 ≤ t) {e : ℕ} (d : BlockScale t (finrank ℝ E) e)
@@ -815,29 +815,29 @@ theorem orbit_poly (big : 6000001 ≤ t) (q j : ℕ) (k : ℕ) (p : k ≤ 600000
   exact Nat.pow_le_pow_right (by decide) ((Nat.mul_le_mul_left _ room).trans
     ((pow_succ' t 2).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
 
-theorem orbit_upper (big : 6000001 ≤ t) (q : ℕ) (step : j ≤ t^125334) :
-    orbitLength t q j ≤ 2^(t^125494)*(q+1) := by
+theorem orbit_upper (big : 6000001 ≤ t) (q : ℕ) (step : j ≤ t^124923) :
+    orbitLength t q j ≤ 2^(t^125083)*(q+1) := by
   have p : 0 < t := by omega
-  have u : 5*j ≤ t^125335 := by
-    rw [pow_succ' t 125334]
+  have u : 5*j ≤ t^124924 := by
+    rw [pow_succ' t 124923]
     exact Nat.mul_le_mul (by omega) step
   refine Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)
   exact (Nat.add_le_add_right u _).trans (power_add (by omega) (by decide) (by decide))
 
-theorem orbit_limit (big : 6000001 ≤ t) (len : q ≤ 2^(t^277607)) (step : j ≤ t^125334) :
-    2*orbitLength t q j ≤ 2^(t^277619) := by
-  have p : 1 ≤ (2:ℕ)^(t^277607) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^277607) := by omega
+theorem orbit_limit (big : 6000001 ≤ t) (len : q ≤ 2^(t^270191)) (step : j ≤ t^124923) :
+    2*orbitLength t q j ≤ 2^(t^270203) := by
+  have p : 1 ≤ (2:ℕ)^(t^270191) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^270191) := by omega
   refine (Nat.mul_le_mul_left 2 (orbit_upper big q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 125494 < 277608)
-    (by decide : 277607 < 277608)
-  have f : t^277608 + 2 ≤ t^277619 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 125083 < 270192)
+    (by decide : 270191 < 270192)
+  have f : t^270192 + 2 ≤ t^270203 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 277608 < 277619) (by decide : 1 < 277619)
+      (by decide : 270192 < 270203) (by decide : 1 < 270203)
   omega
 
 end Sketch
@@ -876,12 +876,12 @@ theorem balancedLength_pos (big : 6000001 ≤ t) (v : ℕ) : 0 < balancedLength 
 
 structure OpeningWord (t v : ℕ) (J : E →L[ℝ] E) (W : Rot E) : Prop where
   lo : 1002 ≤ v
-  hi : v ≤ 11194
+  hi : v ≤ 14902
   trace : invPower t v ≤ |tau (op W)|
   powers : ∀ j, 0 < j → j ≤ balancedLength t v → bias J (W^j) ≤ invPower t 1002
   squares : ∑ j ∈ range (balancedLength t v), tau (op (W^(j+1)))^2 ≤ (t:ℝ)^315
 
-def testedLength (t : ℕ) := (t^22718)^22718 * (t^22718*t^22718)
+def testedLength (t : ℕ) := (t^30134)^30134 * (t^30134*t^30134)
 
 theorem tested_fit (big : 6000001 ≤ t) (q j : ℕ) :
     testedLength t ≤ orbitLength t q j := by
@@ -906,23 +906,23 @@ theorem high_difference {idx : ℕ} (s : ScalarList J K) (a : Early D J ε (invP
 theorem weighted_word {idx : ℕ} (ul : 1002 ≤ idx) (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (s : ScalarList J K)
     (a : Early D J ε (invPower t idx)) (np : 0 ≤ ε) (tiny : ε ≤ 1/100)
     (mem : ∀ j ≤ testedLength t, W^j ∈ D)
-    {B : ℕ} (blo : idx ≤ B) (bhi : B ≤ 11194)
+    {B : ℕ} (blo : idx ≤ B) (bhi : B ≤ 14902)
     (trace : invPower t B ≤ |tau (op W)|)
-    (clear : ∀ j, 0 < j → j ≤ t^22718 → bias J (W^j) ≤ invPower t 1002) :
+    (clear : ∀ j, 0 < j → j ≤ t^30134 → bias J (W^j) ≤ invPower t 1002) :
     ∃ k ≤ testedLength t, ∃ v, v ≤ B ∧ idx ≤ v ∧ OpeningWord t v J (W^k) := by
-  let M := t^22718
+  let M := t^30134
   let A := fun i : ℕ => 1/100 < bias J (W^i)
   let f := fun i : ℕ => |tau (op (W^i))|
   have mp : 0 < M := pow_pos (by omega) _
   have pos : 0 < M*M := Nat.mul_pos mp mp
-  have word (k i : ℕ) (h : k ≤ M^22718) (u : i ≤ M*M) : W^(k*i) ∈ D :=
+  have word (k i : ℕ) (h : k ≤ M^30134) (u : i ≤ M*M) : W^(k*i) ∈ D :=
     mem _ (Nat.mul_le_mul h u)
-  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^22718) (i : ℕ) (u : i ≤ M*M)
+  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^30134) (i : ℕ) (u : i ≤ M*M)
       (j : ℕ) (l : j < i) (x : A (k*i)) (y : A (k*j)) : A (k*(i-j)) := by
     rw [Nat.mul_sub]
     exact high_difference s a np tiny (Nat.mul_lt_mul_of_pos_left l kp)
       (word k i h u) (word k j h (by omega)) x y
-  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^22718*(M*M)) (x : ¬ A k) (y : ¬ A (k*2)) :
+  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^30134*(M*M)) (x : ¬ A k) (y : ¬ A (k*2)) :
       f k ≤ ((t:ℝ)^idx)⁻¹ := by
     have b : bias J ((W^k)^2) ≤ 1/100 := by rw [← pow_mul]; exact le_of_not_gt y
     have g := a.low (mem k h) (le_of_not_gt x) b
@@ -936,7 +936,7 @@ theorem weighted_word {idx : ℕ} (ul : 1002 ≤ idx) (big : 6000001 ≤ t) (sca
       (by norm_num)))
   obtain ⟨k,_,km,v,vl,vh,tr,r,c⟩ := balanced_trace (A := A) (W := f)
     big scale (by omega : 0 < idx) blo
-    (Nat.pow_le_pow_right (by omega : 0 < t) (by omega : 2*B+3 ≤ 22718))
+    (Nat.pow_le_pow_right (by omega : 0 < t) (by omega : 2*B+3 ≤ 30134))
     (le_refl M) (fun _ => ⟨abs_nonneg _,(tau_bound _).trans (norm_op _)⟩)
     start first order (fun k kp km => low k kp (km.trans (Nat.le_mul_of_pos_right _ pos)))
   refine ⟨k,km.trans (Nat.le_mul_of_pos_right _ pos),v,vh,vl,ul.trans vl,vh.trans bhi,?_,?_,?_⟩

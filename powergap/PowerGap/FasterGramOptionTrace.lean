@@ -147,9 +147,9 @@ set_option exponentiation.threshold 25000000
 
 variable {t d u : ℕ}
 
-theorem diagonal_dust (lo : 3 ≤ u) (hi : u ≤ 253050) (big : 6000001 ≤ t)
+theorem diagonal_dust (lo : 3 ≤ u) (hi : u ≤ 243550) (big : 6000001 ≤ t)
     (dim : d ≤ t^3000001) :
-    2*((d:ℝ)^2*(tower t 253100)⁻¹) ≤ ((2:ℝ)^(t^u))⁻¹ := by
+    2*((d:ℝ)^2*(tower t 243600)⁻¹) ≤ ((2:ℝ)^(t^u))⁻¹ := by
   have m : 2 ≤ tower t u := (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by omega))
   have h := tower_pos t u
   change _ ≤ (tower t u)⁻¹
@@ -185,9 +185,9 @@ set_option exponentiation.threshold 25000000
 variable {t d j k l m a u : ℕ}
 
 structure TierRange (l m k u a : ℕ) : Prop where
-  grade : 2219949 ≤ a
-  dim : 2221996 ≤ k
-  order : l ≤ 506730
+  grade : 2107949 ≤ a
+  dim : 2109996 ≤ k
+  order : l ≤ 487730
   samples : m ≤ 3000001
   cutoff : l < (u-1)+m
   two : l+1500 < m+m
@@ -220,7 +220,7 @@ theorem tier_pay (big : 6000001 ≤ t) {r : ℕ} (ex : r ≤ 4*t^a)
   have p : 0 < t := by omega
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
   have v := count.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right p
-    (rg.order.trans (by have := rg.grade; omega : 506730 ≤ a))))
+    (rg.order.trans (by have := rg.grade; omega : 487730 ≤ a))))
   have x : (r:ℝ)+j ≤ 8*power t a := by
     unfold power
     exact_mod_cast (by omega : r+j ≤ 8*t^a)
@@ -265,7 +265,7 @@ theorem tier_purity [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J K
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 506960) (tower t 506840)⁻¹ Q)
+      (blockTrack t n h*tower t 487960) (tower t 487840)⁻¹ Q)
     (norm : energy T ≤ 1)
     (budget : energy (slotGate qᶜ i T) ≤ 10*qᶜ.card*(finrank ℝ E:ℝ)⁻¹) (harm : HarmAt b J K T i)
     (fix : ∀ V ∈ relatives l U,

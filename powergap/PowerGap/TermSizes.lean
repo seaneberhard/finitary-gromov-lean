@@ -20,23 +20,23 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 structure TerminalSize (u d e a : ℕ) : Prop where
   big : 6000001 ≤ u
-  high : 2329500 ≤ e
+  high : 2276000 ≤ e
   stop : e ≤ 3000001
   floor : u^e ≤ d
   ceil : d ≤ u^(e+1)
   dim : d ≤ u^3000001
-  pulse : 2*a+796000+2 ≤ 2*e
-  cost : 2*a+2 ≤ e+1533900
+  pulse : 2*a+766030+2 ≤ 2*e
+  cost : 2*a+2 ≤ e+1511791
 
 theorem TerminalSize.prices (p : TerminalSize u d e a) (h : n ≤ 160*u^a) :
-    u*u^3000001 ≤ d*u^1533900 ∧ d*u^787840 ≤ d*u^1533900 ∧
-    n^2 ≤ d*u^1533900 ∧ n < d := by
+    u*u^3000001 ≤ d*u^1511791 ∧ d*u^765750 ≤ d*u^1511791 ∧
+    n^2 ≤ d*u^1511791 ∧ n < d := by
   have b := p.big
   have up : 0 < u := by omega
   have f := p.high
   have c := p.cost
   have g := p.pulse
-  have l := Nat.mul_le_mul_right (u^1533900) p.floor
+  have l := Nat.mul_le_mul_right (u^1511791) p.floor
   rw [← pow_add] at l
   have m := h.trans (Summand.step b (show a < a+1 by omega) (by decide))
   refine ⟨?_,Nat.mul_le_mul_left _ (Nat.pow_le_pow_right up (by decide)),?_,?_⟩

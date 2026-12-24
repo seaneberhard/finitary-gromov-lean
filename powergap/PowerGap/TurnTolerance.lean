@@ -19,11 +19,11 @@ set_option exponentiation.threshold 25000000
 
 variable {t i n h q : ℕ} {big : 6000001 ≤ t} {ε : ℝ}
 theorem turn_tiny (big : 6000001 ≤ t) (hi : i < stageCount t) (h₀ : h ≤ 2) :
-    blockTrack t i h*tower t 797010 ≤ (tower t 796750)⁻¹ := by
-  let B := tower t 797035
+    blockTrack t i h*tower t 766806 ≤ (tower t 766648)⁻¹ := by
+  let B := tower t 766821
   have bp : 1 ≤ B := tower_one _ _
   have p := (block_δ big i).le.trans (block_base big i h)
-  have a := stepError_hold (le_trans (by norm_num) (tower_big big 797035 (by decide)))
+  have a := stepError_hold (le_trans (by norm_num) (tower_big big 766821 (by decide)))
     (block_δ big i).le (block_limit big i) h₀
   have b : 20*B^6*blockTrack t i h ≤ 1 :=
     a.2.trans ((stageCount_range big hi).2.trans (by norm_num))
@@ -36,23 +36,23 @@ theorem turn_tiny (big : 6000001 ≤ t) (hi : i < stageCount t) (h₀ : h ≤ 2)
     _ ≤ _ := le_mul_of_one_le_left (by positivity) (by norm_num)
 
 theorem turn_short_move (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (bound : (q:ℝ)*blockTrack t i h ≤ (tower t 796990)⁻¹) :
-    (2*(q:ℝ)+1)*(blockTrack t i h*tower t 796975) ≤ (tower t 796750)⁻¹ := by
+    (bound : (q:ℝ)*blockTrack t i h ≤ (tower t 766794)⁻¹) :
+    (2*(q:ℝ)+1)*(blockTrack t i h*tower t 766785) ≤ (tower t 766648)⁻¹ := by
   have p := turn_positive big i h
   have a := turn_tiny big hi st
-  have b : blockTrack t i h ≤ (tower t 796990)⁻¹ := by
+  have b : blockTrack t i h ≤ (tower t 766794)⁻¹ := by
     rw [← one_div,le_div_iff₀ (tower_pos _ _)]
     exact (mul_le_mul_of_nonneg_left (tower_mono big (by decide)) p.le).trans
       (a.trans (inv_le_one_of_one_le₀ (tower_one _ _)))
-  have g : (2*(q:ℝ)+1)*blockTrack t i h ≤ 3*(tower t 796990)⁻¹ := by
+  have g : (2*(q:ℝ)+1)*blockTrack t i h ≤ 3*(tower t 766794)⁻¹ := by
     linarith only [b,bound]
   rw [← mul_assoc]
   refine (mul_le_mul_of_nonneg_right g (tower_pos _ _).le).trans ?_
   rw [mul_right_comm,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
-  have e := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 796975 (by decide))
+  have e := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 766785 (by decide))
   refine (mul_le_mul (mul_le_mul_of_nonneg_right e (tower_pos _ _).le)
-    (tower_mono big (by decide : 796750 ≤ 796975)) (tower_pos _ _).le
+    (tower_mono big (by decide : 766648 ≤ 766785)) (tower_pos _ _).le
     (mul_nonneg (tower_pos _ _).le (tower_pos _ _).le)).trans ?_
   rw [← sq,← pow_succ]
   exact tower_raise big (by decide) (by omega)

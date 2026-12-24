@@ -240,17 +240,17 @@ namespace Sketch
 set_option exponentiation.threshold 25000000
 variable {t d e n j i k m l r M L H a : ℕ}
 
-def arcLength (t : ℕ) : ℕ := 2^(t^544361)
+def arcLength (t : ℕ) : ℕ := 2^(t^509861)
 def arcThreshold (t e : ℕ) := invPower t ((e-((Rotations.Closing.splitAt e)+10))/2)
 theorem arcLength_pos (t : ℕ) : 0 < arcLength t := pow_pos (by decide) _
 
-theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 544361 := by
+theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 509861 := by
   rw [arcLength,tower,Nat.cast_pow,Nat.cast_ofNat]
 
 theorem arcThreshold_pos (big : 6000001 ≤ t) (e : ℕ) : 0 < arcThreshold t e :=
   invPower_pos big _
 
-theorem arcThreshold_small (big : 6000001 ≤ t) (lo : 2135995 ≤ e) :
+theorem arcThreshold_small (big : 6000001 ≤ t) (lo : 2063995 ≤ e) :
     arcThreshold t e ≤ 1/100 :=
   (invPower_tiny big (by unfold Rotations.Closing.splitAt; split <;> omega : 1 ≤ (e-((Rotations.Closing.splitAt e)+10))/2)).trans (by norm_num)
 
@@ -289,18 +289,18 @@ set_option exponentiation.threshold 25000000
 variable {t e d f i L : ℕ} {big : 6000001 ≤ t}
 
 structure ArcScale (t e d : ℕ) : Prop where
-  lo : 2135995 ≤ e
+  lo : 2063995 ≤ e
   lower : t^e ≤ d
   upto : d ≤ t^(e+1)
   max : d ≤ t^3000001
 
-def openingLength (t : ℕ) := t^540362
-def openingPowers (t : ℕ) := t^540363
-def openingTrace (t : ℕ) := invPower t 432016
+def openingLength (t : ℕ) := t^505862
+def openingPowers (t : ℕ) := t^505863
+def openingTrace (t : ℕ) := invPower t 468016
 
-def openDim (e : ℕ) := min 3000001 (max 2138149 (e+1))
-def openIndex (e : ℕ) := min 311500 (max 1000 ((min e 3000001-2460000)/3))
-def openPrice (e v : ℕ) := openIndex e + 2135599 - 2*v
+def openDim (e : ℕ) := min 3000001 (max 2066149 (e+1))
+def openIndex (e : ℕ) := min 311500 (max 1000 ((min e 3000001-2491000)/3))
+def openPrice (e v : ℕ) := openIndex e + 2063599 - 2*v
 def openGain (e v : ℕ) := 2*v + 5 - openIndex e
 def openStart (e : ℕ) := 2*openIndex e+16
 
@@ -309,7 +309,7 @@ theorem openIndex_range (e : ℕ) : 1000 ≤ openIndex e ∧ openIndex e ≤ 311
   omega
 
 theorem openStart_range (e : ℕ) : openStart e ≤ 623116 ∧
-    (2135995 ≤ e → ((Rotations.Closing.splitAt e)+10)+openStart e ≤ e) := by
+    (2063995 ≤ e → ((Rotations.Closing.splitAt e)+10)+openStart e ≤ e) := by
   unfold openStart openIndex Rotations.Closing.splitAt
   split <;> omega
 
@@ -328,7 +328,7 @@ abbrev SafeFamily (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
 
 theorem two_openingLength (big : 6000001 ≤ t) :
     2*openingLength t ≤ openingPowers t := by
-  rw [openingLength,openingPowers,pow_succ' t 540362]
+  rw [openingLength,openingPowers,pow_succ' t 505862]
   exact Nat.mul_le_mul_right _ (by omega)
 
 theorem openingLength_pos (big : 6000001 ≤ t) : 0 < openingLength t :=

@@ -548,11 +548,11 @@ theorem DiagonalLift.removal [Nonempty D] {F : Type} [NormedAddCommGroup F] [Inn
     (tier : Tier b a u ε) (ord : Fintype.card W ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 525960) (tower t 525840)⁻¹ Q)
+      (blockTrack t n h*tower t 502960) (tower t 502840)⁻¹ Q)
     (T : F) (norm : ‖T‖ ≤ 1)
     (fix : ∀ V ∈ relatives l U, ‖T - liftRot b c V T‖ ≤ ε) :
     energy (shadow q (f.contract q (fun x => ⟪T,c x⟫))) ≤ 8*links b J K i (shadow q (f.contract q (fun x => ⟪T,c x⟫)))
-      + (Fintype.card D:ℝ)^2 * (tower t 262600)⁻¹ := by
+      + (Fintype.card D:ℝ)^2 * (tower t 251100)⁻¹ := by
   obtain ⟨pos,sm,size,_⟩ := tier_space tier.bound a ord (f.inc i) rank
   obtain ⟨_,small,_,room⟩ := tier_space tier.bound a
     ((Fintype.card_le_of_injective f.inc f.inj).trans ord) i rank
@@ -606,14 +606,14 @@ theorem tier_diagonal [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J
     (tier : Tier b a u ε) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 525960) (tower t 525840)⁻¹ Q)
+      (blockTrack t n h*tower t 502960) (tower t 502840)⁻¹ Q)
     {T : (I → D) → ℝ} (norm : energy T ≤ 1)
     (fix : ∀ V ∈ relatives l U,
       4*energy (fun x => T x - turn b V T x) ≤ (ε)^2)
     (S : Finset I) (hi : i ∈ S) (g : S.card ≤ t^u+1) (j : ↥(S.erase i)) :
     pureCut q (S.erase i) (slotGate qᶜ i T) ≤
       8*links b J K (.inl j) (doubled q (S.erase i) (slotGate qᶜ i T)) +
-      (Fintype.card D:ℝ)^2*(tower t 262600)⁻¹ := by
+      (Fintype.card D:ℝ)^2*(tower t 251100)⁻¹ := by
   let c := EuclideanSpace.basisFun (S ⊕ S → D) ℝ
   have size : Fintype.card (S ⊕ S) ≤ t^(u+1) := by
     have p : 1 ≤ t^u := one_le_pow₀ (by omega)
@@ -715,15 +715,15 @@ theorem diagonal_tests [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U 
     (tier : Tier b a u ε) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 525960) (tower t 525840)⁻¹ Q)
+      (blockTrack t n h*tower t 502960) (tower t 502840)⁻¹ Q)
     {T : (I → D) → ℝ} (norm : energy T ≤ 1)
     (i : I) (fix : ∀ V ∈ relatives l U,
       4*energy (fun x => T x - turn b V T x) ≤ (ε)^2) :
-    Tested b J K q (t^u) ((Fintype.card D:ℝ)^2*(tower t 262600)⁻¹) (slotGate qᶜ i T) := by
+    Tested b J K q (t^u) ((Fintype.card D:ℝ)^2*(tower t 251100)⁻¹) (slotGate qᶜ i T) := by
   intro S hs j
   by_cases z : i ∈ S
   · rw [gate_zero S z]
-    have p := tower_pos t 262600
+    have p := tower_pos t 251100
     exact add_nonneg (mul_nonneg (by norm_num) (sum_nonneg fun _ _ => ep _)) (by positivity)
   have w := tier_diagonal a tier rank good captures norm fix (insert i S) (mem_insert_self _ _)
     (by rw [card_insert_of_notMem z]; omega)

@@ -146,11 +146,11 @@ theorem deviation_norm (s : ScalarList J K) (V : Rot E) :
   exact (norm_sub_le _ _).trans ((add_le_add (norm_op V) a).trans_eq (by norm_num))
 
 theorem rank_room {u : ℕ} (big : 6000001 ≤ t) :
-    power t (279691+u) * (2*invPower t u) ≤ power t 279696 * (1/100000)^2 := by
-  rw [mul_left_comm,show power t (279691+u) * invPower t u = power t 279691 by
+    power t (272281+u) * (2*invPower t u) ≤ power t 272286 * (1/100000)^2 := by
+  rw [mul_left_comm,show power t (272281+u) * invPower t u = power t 272281 by
     rw [invPower,← div_eq_mul_inv,div_eq_iff (power_pos big _).ne',power_mul]]
-  have a := power_gain big (by decide : 279691 < 279692) (by norm_num : (200000:ℝ) ≤ 6000001)
-  have b := power_gain big (by decide : 279692 < 279696) (by norm_num : (100000:ℝ) ≤ 6000001)
+  have a := power_gain big (by decide : 272281 < 272282) (by norm_num : (200000:ℝ) ≤ 6000001)
+  have b := power_gain big (by decide : 272282 < 272286) (by norm_num : (100000:ℝ) ≤ 6000001)
   linarith only [a,b]
 
 variable [Nontrivial E]
@@ -161,12 +161,12 @@ theorem deviation_square (s : ScalarList J K) (V : Rot E) :
     frame_square,ctau_conj_mul (scalar_cases s).1,map_smul,smul_eq_mul,tau_one,bias]
   ring
 
-theorem deviation_trace {u : ℕ} (big : 6000001 ≤ t) (d : finrank ℝ E ≤ t^(279691+u))
+theorem deviation_trace {u : ℕ} (big : 6000001 ≤ t) (d : finrank ℝ E ≤ t^(272281+u))
     (s : ScalarList J K) (v : 1-bias J V ≤ invPower t u) :
     realTr (adjoint (deviation J V)*deviation J V) ≤
-      power t 279696 * (1/100000)^2 := by
+      power t 272286 * (1/100000)^2 := by
   rw [← vec_square,vec_scale,deviation_square s]
-  have a : dR E ≤ power t (279691+u) := by unfold dR power; exact_mod_cast d
+  have a : dR E ≤ power t (272281+u) := by unfold dR power; exact_mod_cast d
   have b : 1-bias J V ^2 ≤ 2*invPower t u := by
     linarith only [v,sq_nonneg (1-bias J V)]
   exact (mul_le_mul_of_nonneg_left b (dR_nonneg E)).trans
@@ -229,12 +229,12 @@ theorem coordinate_price (a : Finset I) (R : I → Rot E) (s : ScalarList J K) :
   rw [Complex.finrank_real_complex] at m
   exact m
 
-theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 6000001 ≤ t) (d : finrank ℝ E ≤ t^(279691+u))
+theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 6000001 ≤ t) (d : finrank ℝ E ≤ t^(272281+u))
     (s : ScalarList J K) (U : Rot E) (e : ∀ x ∈ a, 1-bias J (U⁻¹*R x) ≤ invPower t u) :
-    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^279696*finrank ℝ E)) := by
+    price a R ((weak big).ρ 0) ≤ 2^(32+40*(t^272286*finrank ℝ E)) := by
   let V := fun x => U⁻¹*R x
   have h := coordinate_price a V s
-  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^279696)
+  have k := factor_cost (T := fun x => deviation J (V x)) (u := a) (r := t^272286)
     (fun x _ => deviation_norm s (V x)) (fun x hx => deviation_trace (u := u) big d s (e x hx))
   rw [pow_add]
   refine (joint_cost a (fun x => op (R x)) (fun x => ctau J (op (V x)))
@@ -248,16 +248,16 @@ theorem near_scalar_price [Nontrivial E] {u : ℕ} (big : 6000001 ≤ t) (d : fi
   norm_num [widthAt]
 
 theorem scalar_price_loss (big : 6000001 ≤ t) {d : ℕ} (dp : 0 < d) :
-    d*t^279697+(32+40*(t^279696*d)) < d*t^279699 := by
+    d*t^272287+(32+40*(t^272286*d)) < d*t^272289 := by
   have tp : 0 < t := by omega
-  have one : 1 ≤ d*t^279697 := Nat.mul_pos dp (pow_pos tp _)
-  have small : t^279696*d ≤ d*t^279697 := by
+  have one : 1 ≤ d*t^272287 := Nat.mul_pos dp (pow_pos tp _)
+  have small : t^272286*d ≤ d*t^272287 := by
     rw [mul_comm]
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide))
-  have a : 74*(d*t^279697) ≤ d*t^279698 := by
-    rw [mul_left_comm,pow_succ' t 279697]
+  have a : 74*(d*t^272287) ≤ d*t^272288 := by
+    rw [mul_left_comm,pow_succ' t 272287]
     exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
-  exact lt_of_lt_of_le (by omega : d*t^279697+(32+40*(t^279696*d)) < d*t^279698)
+  exact lt_of_lt_of_le (by omega : d*t^272287+(32+40*(t^272286*d)) < d*t^272288)
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp (by decide)))
 
 end Sketch

@@ -202,7 +202,7 @@ theorem offLine_fourth (s : ScalarList J K) (f : fieldLine J K x ≤ Qᗮ) (n : 
     (a : ‖offset Y‖ ≤ h) (b : h ≤ 1) (g : h^3 ≤ q)
     (l : MomentLaw μ t Q J K) (o : 4 ≤ momentOrder t (finrank ℝ E))
     (d : 12*(finrank ℝ Q + 20) < finrank ℝ E)
-    (e : 8*(dR E)^6*(tower t 203012)⁻¹ ≤ h^6)
+    (e : 8*(dR E)^6*(tower t 204714)⁻¹ ≤ h^6)
     (m : ∀ r ∈ μ.atoms, ∀ s ∈ μ.atoms, OnPairs J K Q (offset (pulse Y r.2 s.2)) q) :
     ‖offLine J K (offset Y) x‖^4 ≤ (finrank ℝ E : ℝ)*
         (52*((finrank ℝ E:ℝ)^2+1)^4 + 2)*q^2 := by
@@ -278,7 +278,7 @@ structure PulseData (μ : Law E) (t : ℕ) (Q : Submodule ℝ E)
 
 theorem PulseData.propagate (p : PulseData μ t Q J K B)
     (a : 0 < ‖offset Y‖) (b : ‖offset Y‖ ≤ 1)
-    (e : 8*(dR E)^6*(tower t 203012)⁻¹ ≤ ‖offset Y‖^6)
+    (e : 8*(dR E)^6*(tower t 204714)⁻¹ ≤ ‖offset Y‖^6)
     (v : StrongColumn J K Q B Y) :
     ∃ r ∈ μ.atoms, ∃ s ∈ μ.atoms, ‖offset Y‖^3 ≤ ‖offset (pulse Y r.2 s.2)‖ ∧
       ‖offset (pulse Y r.2 s.2)‖ ≤ 2*‖offset Y‖^2 ∧ StrongEntry J K Q B (pulse Y r.2 s.2) := by
@@ -341,7 +341,7 @@ theorem pulse_word (one : 1 ∈ D) (sym : D⁻¹ = D) (y : Y ∈ D^m) (u : U ∈
 theorem PulseData.iterate (p : PulseData μ t Q J K B)
     (one : 1 ∈ D) (sym : D⁻¹ = D)
     (a : 0 < ζ) (z : ζ ≤ H)
-    (e : 8*(dR E)^6*(tower t 203012)⁻¹ ≤ ζ^6)
+    (e : 8*(dR E)^6*(tower t 204714)⁻¹ ≤ ζ^6)
     (j : ℕ) (step : ‖offset Y‖ ≤ 2^j*H)
     (small : ‖offset Y‖ ≤ 1/4) (low : ζ ≤ ‖offset Y‖)
     (w : ∀ r ∈ μ.atoms, r.2 ∈ D^m) (y : Y ∈ D^m) (c : StrongColumn J K Q B Y) :
@@ -403,8 +403,8 @@ structure PulseCut (t d w j k m n : ℕ) (B ζ H δ : ℝ) : Prop where
   steps : 1 ≤ 2^j * H
   delta : 0 ≤ δ
   finest : 2*δ ≤ ζ^6
-  loss : 8*(d:ℝ)^6*(tower t 203012)⁻¹ ≤ ζ^6
-  error : (d:ℝ)^8*(tower t 203012)⁻¹ ≤ ζ^3
+  loss : 8*(d:ℝ)^6*(tower t 204714)⁻¹ ≤ ζ^6
+  error : (d:ℝ)^8*(tower t 204714)⁻¹ ≤ ζ^3
   fourth : 16*(d:ℝ)^2 < B^5
   digits : (4*((k*m:ℕ):ℝ)^2)^2 * H ≤ 1
   dim : 4*w + 8 + 8*n ≤ d
@@ -421,7 +421,7 @@ theorem no_strong_entry (p : PulseData μ t Q J K B)
   rintro ⟨x,z,a,v⟩
   have zp := g.pos
   have u := (show 0 < ζ^3 by positivity).trans_le l
-  have i : dR E^8 * (tower t 203012)⁻¹ ≤ (√‖offset Y‖)^2 := by
+  have i : dR E^8 * (tower t 204714)⁻¹ ≤ (√‖offset Y‖)^2 := by
     rw [Real.sq_sqrt u.le]
     exact g.error.trans l
   have b := local_rigidity p.moment p.order p.scalar g.dim g.rank i (sqrt_nonneg _) le_rfl
@@ -480,13 +480,13 @@ variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 
 theorem pulse_cut (big : 6000001 ≤ t) (scale : BlockScale t d e) (rk : w ≤ t^(splitSize t d))
     (dim : d ≤ t^300001) :
-    PulseCut t d w (t^200154) (digitRank t e) (digitBase t e) (t^(e-2))
-      (tower t 12) (tower t 202862)⁻¹ (tower t 200154)⁻¹ (tower t 203112)⁻¹ := by
+    PulseCut t d w (t^204556) (digitRank t e) (digitBase t e) (t^(e-2))
+      (tower t 12) (tower t 204564)⁻¹ (tower t 204556)⁻¹ (tower t 204814)⁻¹ := by
   obtain ⟨x,y,u⟩ := pulse_parameters big dim
   obtain ⟨a,b⟩ := digit_dimensions big scale rk
   exact ⟨inv_pos.mpr (tower_pos _ _),
     inv_anti₀ (tower_pos _ _) (tower_mono big (by decide)),
-    inv_le_one_of_one_le₀ (tower_one _ _),(mul_inv_cancel₀ (tower_pos t 200154).ne').symm.le,
+    inv_le_one_of_one_le₀ (tower_one _ _),(mul_inv_cancel₀ (tower_pos t 204556).ne').symm.le,
     inv_nonneg.mpr (tower_pos _ _).le,x,y,u,pulse_fourth big dim,
     pulse_digits big scale.lo scale.hi,a,b⟩
 
@@ -523,24 +523,24 @@ variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 variable {h : ℕ}
 
 def pulseLength (t e q j : ℕ) :=
-  3*(16^(t^200154+1)*(2*orbitLength t q j)) * (digitRank t e*digitBase t e)
+  3*(16^(t^204556+1)*(2*orbitLength t q j)) * (digitRank t e*digitBase t e)
 
-theorem pulse_factor (big : 6000001 ≤ t) : 16^(t^200154+1) ≤ 2^(t^200155) := by
+theorem pulse_factor (big : 6000001 ≤ t) : 16^(t^204556+1) ≤ 2^(t^204557) := by
   rw [show (16:ℕ)=2^4 by decide,← pow_mul]
-  have v := pow_pos (by omega : 0 < t) 200154
-  rw [pow_succ' t 200154]
+  have v := pow_pos (by omega : 0 < t) 204556
+  rw [pow_succ' t 204556]
   apply Nat.pow_le_pow_right (by decide)
-  exact le_trans (by omega : 4*(t^200154+1) ≤ 8*t^200154) (Nat.mul_le_mul_right _ (by omega))
+  exact le_trans (by omega : 4*(t^204556+1) ≤ 8*t^204556) (Nat.mul_le_mul_right _ (by omega))
 
-theorem pulse_upper (big : 6000001 ≤ t) (a₀ : 263365 ≤ e) (b₀ : e ≤ 300001) (q : ℕ)
-    (step : j ≤ t^202852) :
-    pulseLength t e q j ≤ 2^(t^203112)*(q+1) := by
-  have a : 6*(digitRank t e*digitBase t e) ≤ 2^(t^200155) := by
+theorem pulse_upper (big : 6000001 ≤ t) (a₀ : 258697 ≤ e) (b₀ : e ≤ 300001) (q : ℕ)
+    (step : j ≤ t^204554) :
+    pulseLength t e q j ≤ 2^(t^204814)*(q+1) := by
+  have a : 6*(digitRank t e*digitBase t e) ≤ 2^(t^204557) := by
     have v := tower_times big (tower_up big 3 (by decide) (by norm_num : (6:ℝ) ≤ 80000))
-      (digit_count big b₀) (by decide : 3 < 200155) (by omega) (Nat.cast_nonneg _)
+      (digit_count big b₀) (by decide : 3 < 204557) (by omega) (Nat.cast_nonneg _)
     unfold tower at v
     exact_mod_cast v
-  have f : 16^(t^200154+1)*(6*(digitRank t e*digitBase t e)) ≤ 2^(t^200156) := by
+  have f : 16^(t^204556+1)*(6*(digitRank t e*digitBase t e)) ≤ 2^(t^204558) := by
     apply (Nat.mul_le_mul (pulse_factor big) a).trans
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (power_add (by omega) (by decide) (by decide))
@@ -551,34 +551,34 @@ theorem pulse_upper (big : 6000001 ≤ t) (a₀ : 263365 ≤ e) (b₀ : e ≤ 30
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide)
     (power_add (by omega) (by decide) (by decide)))
 
-theorem pulse_limit (big : 6000001 ≤ t) (a₀ : 263365 ≤ e) (b₀ : e ≤ 300001) (len : q ≤ 2^(t^263333)) (step : j ≤ t^202852) :
-    2*pulseLength t e q j ≤ 2^(t^263345) := by
-  have p : 1 ≤ (2:ℕ)^(t^263333) := one_le_pow₀ (by decide)
-  have a : q+1 ≤ 2*2^(t^263333) := by omega
+theorem pulse_limit (big : 6000001 ≤ t) (a₀ : 258697 ≤ e) (b₀ : e ≤ 300001) (len : q ≤ 2^(t^258665)) (step : j ≤ t^204554) :
+    2*pulseLength t e q j ≤ 2^(t^258677) := by
+  have p : 1 ≤ (2:ℕ)^(t^258665) := one_le_pow₀ (by decide)
+  have a : q+1 ≤ 2*2^(t^258665) := by omega
   refine (Nat.mul_le_mul_left 2 (pulse_upper big a₀ b₀ q step)).trans ?_
   refine (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ a)).trans ?_
   rw [← pow_succ',← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
-  have g := power_add (by omega : 2 ≤ t) (by decide : 203112 < 263334)
-    (by decide : 263333 < 263334)
-  have f : t^263334 + 2 ≤ t^263345 := by
+  have g := power_add (by omega : 2 ≤ t) (by decide : 204814 < 258666)
+    (by decide : 258665 < 258666)
+  have f : t^258666 + 2 ≤ t^258677 := by
     refine (Nat.add_le_add_left (by omega : 2 ≤ t) _).trans ?_
     simpa only [pow_one] using power_add (by omega : 2 ≤ t)
-      (by decide : 263334 < 263345) (by decide : 1 < 263345)
+      (by decide : 258666 < 258677) (by decide : 1 < 258677)
   omega
 
-theorem pulse_width (big : 6000001 ≤ t) (a₀ : 263365 ≤ e) (b₀ : e ≤ 300001) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 203127)⁻¹) (step : j ≤ t^202852) :
-    adjustedWidth t i h (pulseLength t e q j) ≤ (tower t 203112)⁻¹ := by
-  have r : tower t 203127 ≤ ((↑(2^(t^263345):ℕ):ℝ)^100) := by
+theorem pulse_width (big : 6000001 ≤ t) (a₀ : 258697 ≤ e) (b₀ : e ≤ 300001) (hi : i < stageCount t) (st : h ≤ 2)
+    (error : q*blockTrack t i h ≤ (tower t 204829)⁻¹) (step : j ≤ t^204554) :
+    adjustedWidth t i h (pulseLength t e q j) ≤ (tower t 204814)⁻¹ := by
+  have r : tower t 204829 ≤ ((↑(2^(t^258677):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 203127 ≤ 263345)).trans
+    exact (tower_mono big (by decide : 204829 ≤ 258677)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
-  have k : (↑(pulseLength t e q j):ℝ) ≤ tower t 203112*((q:ℝ)+1) := by
+  have k : (↑(pulseLength t e q j):ℝ) ≤ tower t 204814*((q:ℝ)+1) := by
     unfold tower
     exact_mod_cast pulse_upper big a₀ b₀ q step
-  have g : pulseLength t e q j * blockTrack t i h ≤ tower t 203112 * (2*(tower t 203127)⁻¹) := by
+  have g : pulseLength t e q j * blockTrack t i h ≤ tower t 204814 * (2*(tower t 204829)⁻¹) := by
     refine (mul_le_mul_of_nonneg_right k (track_positive big _ _).le).trans ?_
     rw [mul_assoc,add_mul,one_mul,two_mul]
     exact mul_le_mul_of_nonneg_left (add_le_add error (track_margin big hi st)) (tower_pos _ _).le
@@ -629,8 +629,8 @@ theorem fixed_upper (t : ℕ) : fixedR t ≤ (tower t 36)⁻¹ := by
   exact pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul_left _ (by omega))
 
 theorem fixed_width (big : 6000001 ≤ t) :
-    (tower t 202862)⁻¹ ≤ fixedFine t :=
-  (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 39 ≤ 202862))).trans
+    (tower t 204564)⁻¹ ≤ fixedFine t :=
+  (inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 39 ≤ 204564))).trans
     (fixed_floor big _ le_rfl)
 
 theorem fixed_columns (big : 6000001 ≤ t) (p : 0 ≤ x) (dim : x ≤ power t 300001) :
@@ -699,9 +699,9 @@ variable {t i h e j : ℕ} {big : 6000001 ≤ t} {law : Law E}
 
 theorem Design.pulse_cap (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^202852) :
-    SmallPacking ((relatives S R)^(3*(16^(t^200154+1)*(2*orbitLength t q j))))
-      (digitRank t e) (digitBase t e) (tower t 203112)⁻¹ := by
+    (step : j ≤ t^204554) :
+    SmallPacking ((relatives S R)^(3*(16^(t^204556+1)*(2*orbitLength t q j))))
+      (digitRank t e) (digitBase t e) (tower t 204814)⁻¹ := by
   intro F u f
   rw [← pow_mul] at u
   refine lt_of_le_of_lt (p.cap _ (pulse_limit big scale.lo scale.hi d.length step) F u ?_)
@@ -720,7 +720,7 @@ theorem Design.pulse_data (scale : BlockScale t (finrank ℝ E) e)
 
 theorem Design.pulse_pairs (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^202852)
+    (step : j ≤ t^204554)
     (u : U ∈ (relatives S R)^orbitLength t q j)
     (v : V ∈ (relatives S R)^orbitLength t q j)
     (low : fixedFine t < separation U V) (near : separation U V ≤ 2*fixedR t) :

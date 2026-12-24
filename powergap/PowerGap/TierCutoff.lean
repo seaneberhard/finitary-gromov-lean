@@ -23,23 +23,24 @@ variable {t d j k l m a u : ℕ}
 
 variable {N : ℕ}
 
-theorem tier_ranges (big : 6000001 ≤ t) (y : t^1535996 ≤ d)
+theorem tier_ranges (big : 6000001 ≤ t) (y : t^1512396 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     TierRange N (listOrder t d) (Nat.log t d) (N/2) (splitSize t d) := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
   have a := powerLength_hi t d
-  have b : powerLength t d ≤ max 3400 (Nat.log t d - 1533199) := by
+  have b : powerLength t d ≤ max 3400 (Nat.log t d - 1509599) := by
     unfold powerLength
     omega
   unfold listOrder
   obtain ⟨s₁,s₂⟩ := rank_lines h
+  have alt := rank_alternative t d
   have lo := splitSize_lo t d
   generalize powerLength t d = L at a b ok ⊢
-  generalize splitSize t d = r at lo s₁ s₂ ⊢
-  generalize Nat.log t d = e at h s₁ s₂ b ⊢
+  generalize splitSize t d = r at lo s₁ s₂ alt ⊢
+  generalize Nat.log t d = e at h s₁ s₂ b alt ⊢
   constructor <;> omega
 
-theorem tier_room (big : 6000001 ≤ t) (y : t^1535996 ≤ d)
+theorem tier_room (big : 6000001 ≤ t) (y : t^1512396 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     t^((splitSize t d)+N/2+50) ≤ d := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
@@ -47,6 +48,7 @@ theorem tier_room (big : 6000001 ≤ t) (y : t^1535996 ≤ d)
   refine (Nat.pow_le_pow_right (by omega : 0 < t) ?_).trans (Nat.pow_log_le_self t p.ne')
   unfold powerLength at ok
   obtain ⟨s₁,s₂⟩ := rank_lines h
+  have alt := rank_alternative t d
   have lo := splitSize_lo t d
   omega
 

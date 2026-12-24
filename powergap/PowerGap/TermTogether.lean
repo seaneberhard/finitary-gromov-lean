@@ -46,15 +46,15 @@ theorem terminal_cell [Nontrivial E]
     (p : TerminalSize u (finrank ℝ E) e h)
     (pilot : FastPilot u) (base : divisorBase ≤ u)
     (one : 1 ∈ T) (sym : T⁻¹ = T) (seed : W ∈ T)
-    (light : Disc.AtLevel u 796000 W)
+    (light : Disc.AtLevel u 766030 W)
     (s : ScalarList J K)
     (centr : ∀ Y ∈ (T^8)^(lastHorizon u), J*op Y = op Y*J)
     (pl : ScalarPlane ((T^8)^(lastHorizon u)) (termSmall ((T^8)^(lastHorizon u)) u)
-      J P r (termE u 788180))
+      J P r (termE u 765770))
     (small : r ≤ u^h)
     (sub : C ⊆ T) (a : Apart C (fixedR u))
     (y : ∀ V ∈ C, separation (turn W U) (turn W V) ≤ fixedS u) :
-    C.card ≤ 2^(finrank ℝ E*u^1533999) := by
+    C.card ≤ 2^(finrank ℝ E*u^1511845) := by
   classical
   have b := p.big
   have bound := pl.codim.trans (Nat.mul_le_mul_left 160 small)
@@ -62,12 +62,12 @@ theorem terminal_cell [Nontrivial E]
   have z := P.finrank_add_finrank_orthogonal
   let : Nontrivial P := finrank_pos_iff.mp (by omega : 0 < finrank ℝ P)
   have v := pl.terminal s centr low
-  have a' : ∀ X ∈ T, commError P.starProjection X ≤ termE u 788180 :=
+  have a' : ∀ X ∈ T, commError P.starProjection X ≤ termE u 765770 :=
     fun _ x => pl.invariant _ (term_sublength one u x)
   have e := (termE_small b).2.2.1
-  have q := termE_pos u 788180
+  have q := termE_pos u 765770
   obtain ⟨L,l⟩ := plane_polar (a' _ seed) (by linarith only [e])
-  have m := shadows_relax l (show 2*termE u 788180 ≤ 4*termE u 788180 by linarith only [q])
+  have m := shadows_relax l (show 2*termE u 765770 ≤ 4*termE u 765770 by linarith only [q])
   obtain ⟨c,f,x,h⟩ := p.choose m light (a' _ seed) (by linarith only [e]) pilot
   obtain ⟨t,bt,lo,hi⟩ := terminal_log (divisorBase_log.trans base) primeCutoff_large
   have d := terminal_bundle one sym seed v a' m f x h bt lo hi p.dim rich grow width sub a y

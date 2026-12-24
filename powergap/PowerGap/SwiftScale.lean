@@ -21,12 +21,12 @@ variable {a b i j u v x y : ℕ}
 /-- A shorter dimension scale for the local counting argument. -/
 def SwiftScale (u : ℕ) : Prop :=
   ∀ v ≥ u, ∀ m : ℕ, m ≤ v^500000 → v^500000 ≤ 2*m → ∀ x ≥ v,
-      CoveredProducts (2^(v^150672)) m (2^(m*x^370344)) (fineBits m v 370344 x)
+      CoveredProducts (2^(v^146172)) m (2^(m*x^361843)) (fineBits m v 361843 x)
 
 theorem swift_cutoff_power (ha : 24 ≤ a) (hb : 14*a ≤ b) :
-    2*5222004+1 ≤ 6000001+2^a ∧ (6000001+2^a)^7 ≤ 6000001+2^b := by
-  have h : 2*5222004+1 ≤ 2^a :=
-    (by decide : 2*5222004+1 ≤ (2:ℕ)^24).trans (Nat.pow_le_pow_right (by decide) ha)
+    2*5171004+1 ≤ 6000001+2^a ∧ (6000001+2^a)^7 ≤ 6000001+2^b := by
+  have h : 2*5171004+1 ≤ 2^a :=
+    (by decide : 2*5171004+1 ≤ (2:ℕ)^24).trans (Nat.pow_le_pow_right (by decide) ha)
   have t : 6000001+2^a ≤ (2^a)^2 := by
     rw [sq]
     exact (show 6000001+2^a ≤ 2*2^a by omega).trans (Nat.mul_le_mul_right _ (by omega))
@@ -34,59 +34,59 @@ theorem swift_cutoff_power (ha : 24 ≤ a) (hb : 14*a ≤ b) :
   rw [← pow_mul,← pow_mul,show a*(2*7) = 14*a by omega]
   exact (Nat.pow_le_pow_right (by decide : 0 < 2) hb).trans (Nat.le_add_left _ _)
 
-theorem swift_round (big : 2*5222004+1 ≤ a) (lower : a^7 ≤ v) :
-    ∃ w : ℕ, a ≤ w ∧ v^870352 ≤ w^5222004 ∧ w^5222004 ≤ v^870353 := by
+theorem swift_round (big : 2*5171004+1 ≤ a) (lower : a^7 ≤ v) :
+    ∃ w : ℕ, a ≤ w ∧ v^861851 ≤ w^5171004 ∧ w^5171004 ≤ v^861852 := by
   have ap : 0 < a := by omega
   have av : a ≤ v := (Nat.le_self_pow (by decide) a).trans lower
-  have high : a^5222004 ≤ v^870352 := by
-    refine le_trans ?_ (Nat.pow_le_pow_left lower 870352)
+  have high : a^5171004 ≤ v^861851 := by
+    refine le_trans ?_ (Nat.pow_le_pow_left lower 861851)
     rw [← pow_mul]
     exact Nat.pow_le_pow_right ap (by decide)
   obtain ⟨w,hw,lo,hi⟩ := Fractional.round (by decide) big high
   refine ⟨w,hw,lo,hi.trans ?_⟩
-  rw [show 870353=870352+1 by decide,pow_succ' v 870352]
+  rw [show 861852=861851+1 by decide,pow_succ' v 861851]
   exact Nat.mul_le_mul_right _ (by omega)
 
-theorem swift_compare (p : 0 < v) (bound : a^5222004 ≤ v^870353)
-    (fit : 870353*i ≤ 5222004*j) : a^i ≤ v^j := by
-  apply (Nat.pow_le_pow_iff_left (by decide : (5222004:ℕ) ≠ 0)).mp
+theorem swift_compare (p : 0 < v) (bound : a^5171004 ≤ v^861852)
+    (fit : 861852*i ≤ 5171004*j) : a^i ≤ v^j := by
+  apply (Nat.pow_le_pow_iff_left (by decide : (5171004:ℕ) ≠ 0)).mp
   rw [← pow_mul,← pow_mul,mul_comm i,mul_comm j,pow_mul a]
   exact (Nat.pow_le_pow_left bound i).trans
     ((pow_mul _ _ _).symm.trans_le (Nat.pow_le_pow_right p fit))
 
-theorem swift_dim (p : 0 < v) (low : v^870352 ≤ a^5222004)
-    (fit : i*5222004 ≤ 870352*j) : v^i ≤ a^j := by
-  apply (Nat.pow_le_pow_iff_left (by decide : (5222004:ℕ) ≠ 0)).mp
+theorem swift_dim (p : 0 < v) (low : v^861851 ≤ a^5171004)
+    (fit : i*5171004 ≤ 861851*j) : v^i ≤ a^j := by
+  apply (Nat.pow_le_pow_iff_left (by decide : (5171004:ℕ) ≠ 0)).mp
   rw [← pow_mul,← pow_mul,mul_comm j,pow_mul a]
   exact (Nat.pow_le_pow_right p fit).trans
-    ((pow_mul v 870352 j).le.trans (Nat.pow_le_pow_left low j))
+    ((pow_mul v 861851 j).le.trans (Nat.pow_le_pow_left low j))
 
-theorem swift_scale (big : 2*5222004+1 ≤ a) (lower : a^7 ≤ u)
-    (h' : ∀ w ≥ a, ∀ z ≥ w, CoveredProducts (2^(w^904000)) (w^2999941)
-      (2^(z^5221940)) (z^5222004)) :
+theorem swift_scale (big : 2*5171004+1 ≤ a) (lower : a^7 ≤ u)
+    (h' : ∀ w ≥ a, ∀ z ≥ w, CoveredProducts (2^(w^877000)) (w^2999941)
+      (2^(z^5170943)) (z^5171004)) :
     SwiftScale u := by
   intro v le
   have up : 0 < u := lt_of_lt_of_le (pow_pos (by omega : 0 < a) 7) lower
   have vp : 0 < v := up.trans_le le
   have av : a ≤ v := (Nat.le_self_pow (by decide) a).trans (lower.trans le)
   obtain ⟨w,aw,wlo,whi⟩ := swift_round big (lower.trans le)
-  have height : 2^(w^904000) ≤ 2^(v^150672) :=
+  have height : 2^(w^877000) ≤ 2^(v^146172) :=
     Nat.pow_le_pow_right (by decide) (swift_compare vp whi (by decide))
   have size : v^500000 ≤ w^2999941 := swift_dim vp wlo (by decide)
   intro m dim wide
-  refine fineBits_cover (G:=370343) (by omega) (by omega) (by decide) wide ?_ dim
+  refine fineBits_cover (G:=361842) (by omega) (by omega) (by decide) wide ?_ dim
   intro x vx
   have xp : 0 < x := vp.trans_le vx
   obtain ⟨z,_,zlo,zhi⟩ := swift_round big (lower.trans (le.trans vx))
-  have hi : (max w z)^5222004 ≤ x^870353 := by
+  have hi : (max w z)^5171004 ≤ x^861852 := by
     rcases le_total w z with b|b
     · rwa [max_eq_right b]
     rw [max_eq_left b]
     exact whi.trans (Nat.pow_le_pow_left vx _)
-  have cost : (max w z)^5221940 ≤ x^(500000+370343) :=
+  have cost : (max w z)^5170943 ≤ x^(500000+361842) :=
     swift_compare xp hi (by decide)
-  have fine : x^(500000+370343+4) ≤ (max w z)^5222004 :=
-    (Nat.pow_le_pow_right xp (by decide : 500000+370343+4 ≤ 870352)).trans
+  have fine : x^(500000+361842+4) ≤ (max w z)^5171004 :=
+    (Nat.pow_le_pow_right xp (by decide : 500000+361842+4 ≤ 861851)).trans
       (zlo.trans (Nat.pow_le_pow_left (le_max_right _ _) _))
   intro F _ _ _ _ W B sz card sep cover
   apply lt_of_lt_of_le _ (Nat.pow_le_pow_right (by decide : 0 < 2) cost)
@@ -97,7 +97,7 @@ theorem swift_scale (big : 2*5222004+1 ≤ a) (lower : a^7 ≤ u)
   refine ⟨Y,mem,err.trans ?_⟩
   rw [← one_div,← one_div]
   exact one_div_le_one_div_of_le (by positivity)
-    (pow_le_pow_left₀ (by positivity : 0 ≤ (↑(2^(w^904000):ℕ):ℝ)) (Nat.cast_le.mpr height) _)
+    (pow_le_pow_left₀ (by positivity : 0 ≤ (↑(2^(w^877000):ℕ):ℝ)) (Nat.cast_le.mpr height) _)
 
 end Sketch
 end BGT.Gap.Power.Rotations

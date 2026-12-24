@@ -29,12 +29,12 @@ variable {t d j k l m a u : ℕ}
 
 variable {N : ℕ}
 
-theorem tier_ranges (big : 6000001 ≤ t) (y : t^2104996 ≤ d)
+theorem tier_ranges (big : 6000001 ≤ t) (y : t^2046996 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     TierRange N (listOrder t d) (Nat.log t d) (N/2) (splitSize t d) := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
   have a := powerLength_hi t d
-  have b : powerLength t d ≤ max 3400 (Nat.log t d - 2102199) := by
+  have b : powerLength t d ≤ max 3400 (Nat.log t d - 2044199) := by
     unfold powerLength
     omega
   unfold listOrder
@@ -45,7 +45,7 @@ theorem tier_ranges (big : 6000001 ≤ t) (y : t^2104996 ≤ d)
   generalize Nat.log t d = e at h s₁ s₂ b ⊢
   constructor <;> omega
 
-theorem tier_room (big : 6000001 ≤ t) (y : t^2104996 ≤ d)
+theorem tier_room (big : 6000001 ≤ t) (y : t^2046996 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     t^((splitSize t d)+N/2+50) ≤ d := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
@@ -91,8 +91,8 @@ open CutGram
 def Prepared (b : OrthonormalBasis D ℝ E) (_a : Ready big i h s U J K) : Prop :=
   ∃ (Q : Submodule ℝ E) (q : Finset D), finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
     Aligned b q (forbidden J K Q) ∧ Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q ∧
-      Fixed (relatives s U) _root_.id (forbidden J K Q).starProjection (blockTrack t i h*tower t 564975)
+      (blockTrack t i h*tower t 519460) (tower t 519340)⁻¹ Q ∧
+      Fixed (relatives s U) _root_.id (forbidden J K Q).starProjection (blockTrack t i h*tower t 519475)
 
 end Sketch
 end BGT.Gap.Power.Rotations.Shorter
@@ -141,7 +141,7 @@ theorem tier_step {N : ℕ} (a : Ready big i h s U J K) (prep : Prepared b a)
     exact fixed V hV
   rw [← p,pack_cov] at flat
   have tp : 0 < t := by omega
-  have dp := (by positivity : 0 < t^2104996).trans_le a.rank
+  have dp := (by positivity : 0 < t^2046996).trans_le a.rank
   have : Nonempty D := Fintype.card_pos_iff.mp
     (dp.trans_eq (Module.finrank_eq_card_basis b.toBasis))
   obtain ⟨Q,q,rQ,good,cQ,stable⟩ := prep
@@ -150,7 +150,7 @@ theorem tier_step {N : ℕ} (a : Ready big i h s U J K) (prep : Prepared b a)
   have d := Nat.pow_log_le_self t dp.ne'
   obtain ⟨u,near,en⟩ := tier_lists c a tier rg d ord rQ good cQ m.le flat f harm tag
   have large (V) (hV : V ∈ relatives s U) :
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 564960 :=
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 519460 :=
     (f V hV).trans ((le_mul_of_one_le_left tier.pos (tower_one t _)).trans tier.cap)
   have ord' : Fintype.card I ≤ momentOrder t (finrank ℝ E) :=
     ord.trans (Nat.pow_le_pow_right tp ok)
@@ -203,9 +203,9 @@ open CutGram
 
 theorem tier_induction (a : Ready big i h s U J K) (prep : Prepared b a)
     {N : ℕ} (ok : N ≤ powerLength t (finrank ℝ E)+20) (p : 0 ≤ ε)
-    (cost : (tower t 540000)^N*ε ≤ blockTrack t i h*tower t 564960) :
+    (cost : (tower t 380000)^N*ε ≤ blockTrack t i h*tower t 519460) :
     Reject b s U J K (t^N) ε := by
-  have w := tower_one t 540000
+  have w := tower_one t 380000
   have tp : 0 < t := by omega
   induction N using Nat.strong_induction_on generalizing ε with
   | ind N ih =>
@@ -215,11 +215,11 @@ theorem tier_induction (a : Ready big i h s U J K) (prep : Prepared b a)
         (Nat.pow_le_pow_right tp (by omega))) norm flat harm
       exact ⟨V,hV,lt_of_le_of_lt ((le_mul_of_one_le_left p (one_le_pow₀ w)).trans cost) z⟩
     have small : N/2+1 < N := by omega
-    have cap : (tower t 540000)^(N/2+1)*(tower t 540000*ε) ≤ blockTrack t i h*tower t 564960 := by
+    have cap : (tower t 380000)^(N/2+1)*(tower t 380000*ε) ≤ blockTrack t i h*tower t 519460 := by
       rw [← mul_assoc,← pow_succ]
       exact (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ w small) p).trans cost
     have v := mul_nonneg (zero_le_one.trans w) p
-    have prev : Reject b s U J K (t^(N/2+1)) (tower t 540000*ε) :=
+    have prev : Reject b s U J K (t^(N/2+1)) (tower t 380000*ε) :=
       ih _ small (small.le.trans ok) v cap
     have lim := powerLength_hi t (finrank ℝ E)
     have tier : Tier b a (N/2) ε :=
@@ -232,14 +232,14 @@ theorem tier_flat (a : Ready big i h s U J K) (prep : Prepared b a)
     (norm : ‖T‖ = 1) (flat : (finrank ℝ E : ℝ)*‖marginal T‖ ≤ 10)
     (harm : FirstHarmonic b c J K T) :
     ∃ V ∈ relatives s U,
-      blockTrack t i h*tower t 564959 < 2*‖T-rotateFirst b c V T‖ := by
+      blockTrack t i h*tower t 519459 < 2*‖T-rotateFirst b c V T‖ := by
   have m := powerLength_hi t (finrank ℝ E)
   have p := (block_δ big i).le.trans (block_base big i h)
-  have cost : (tower t 540000)^(powerLength t (finrank ℝ E)+20)*
-      (blockTrack t i h*tower t 564959) ≤ blockTrack t i h*tower t 564960 := by
+  have cost : (tower t 380000)^(powerLength t (finrank ℝ E)+20)*
+      (blockTrack t i h*tower t 519459) ≤ blockTrack t i h*tower t 519460 := by
     rw [mul_left_comm]
     refine mul_le_mul_of_nonneg_left ?_ p
-    have cap : (tower t 540000)^(powerLength t (finrank ℝ E)+20) ≤ tower t 564959 :=
+    have cap : (tower t 380000)^(powerLength t (finrank ℝ E)+20) ≤ tower t 519459 :=
       tower_raise big (by decide) (by omega)
     exact (mul_le_mul_of_nonneg_right cap (tower_pos t _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
@@ -281,15 +281,15 @@ theorem twice_return (a : Ready big i h s U J K) (prep : Prepared b a)
     (rank : finrank ℝ P ≤ t^(splitSize t (finrank ℝ E))) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
     (fixed : InPlace b c s U W ε) (p : 0 ≤ ε)
-    (cost : 4*(1+8*(finrank ℝ E:ℝ)^4)*ε ≤ blockTrack t i h*tower t 564959) :
+    (cost : 4*(1+8*(finrank ℝ E:ℝ)^4)*ε ≤ blockTrack t i h*tower t 519459) :
     ‖W‖ ≤ 2/3 := by
   let B := 1+8*(finrank ℝ E:ℝ)^4
   let X := Lᗮ.starProjection W
   have xn : ‖X‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans
     (hw.symm ▸ (first_contract Pᗮ Z).trans norm)
   have xf : InPlace b c s U X ε := (stable.orth b c).project b c fixed
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 564960 := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 564959 ≤ 564960))
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 519460 := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 519459 ≤ 519460))
       ((block_δ big i).le.trans (block_base big i h)))
     linarith only [cost,p,mul_nonneg (by positivity : 0 ≤ (finrank ℝ E:ℝ)^4) p]
   have room := capture_dim big a.rank
@@ -353,25 +353,25 @@ theorem one_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fin
     (spread : TwiceSpread L (power t (spreadDegree t (finrank ℝ E)))
       (power t (halfDegree t (finrank ℝ E))) (t^(splitSize t (finrank ℝ E))))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
+      (blockTrack t i h*tower t 519460) (tower t 519340)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 564959) :
+    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 519459) :
     ∃ H W, H ∈ L ∧ ‖H‖ ≤ 1 ∧ InPlace b c s U H ε ∧ ‖W‖ ≤ 2/3 ∧
       InPlace b c s U W (tower t 5*ε/4) ∧
-      ‖firstOp Qᗮ.starProjection (T-H-W)‖ ≤ (tower t 564840)⁻¹ := by
+      ‖firstOp Qᗮ.starProjection (T-H-W)‖ ≤ (tower t 519340)⁻¹ := by
   let Z := Lᗮ.starProjection T
   have zn : ‖Z‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans norm
   have zf : InPlace b c s U Z ε := (stable.orth b c).project b c fix
   have sm := mul_le_mul_of_nonneg_right (removal_factor big a.dim) p
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 564960 := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 564959 ≤ 564960))
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 519460 := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 519459 ≤ 519460))
       ((block_δ big i).le.trans (block_base big i h)))
     have w := tower_pos t 5
     nlinarith only [sm,cost,p,mul_nonneg w.le p]
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^2104996).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^2046996).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z
@@ -386,7 +386,7 @@ theorem one_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fin
     (L.norm_starProjection_apply_le T).trans norm,stable.project b c fix,wn,w,?_⟩
   have eq : T-L.starProjection T = Z := by unfold Z; rw [L.starProjection_orthogonal]; rfl
   rw [eq,show W = Z-firstOp P.starProjection Z from first_orth _ _,sub_sub_cancel]
-  have dp := inv_nonneg.mpr (tower_pos t 564840).le
+  have dp := inv_nonneg.mpr (tower_pos t 519340).le
   exact (first_capture captures rank.le (fun v hv => (pf v hv).trans ok) dp Z).trans
     (mul_le_of_le_one_right dp zn)
 
@@ -432,11 +432,11 @@ theorem repeat_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : 
     (spread : TwiceSpread L (power t (spreadDegree t (finrank ℝ E)))
       (power t (halfDegree t (finrank ℝ E))) (t^(splitSize t (finrank ℝ E))))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
+      (blockTrack t i h*tower t 519460) (tower t 519340)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (q : ℕ) (cost : (tower t 5)^q*ε ≤ blockTrack t i h*tower t 564959) :
+    (q : ℕ) (cost : (tower t 5)^q*ε ≤ blockTrack t i h*tower t 519459) :
     ∃ H ∈ L, ‖H‖ ≤ 3 ∧ InPlace b c s U H ((tower t 5)^q*ε) ∧
-      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 3*(tower t 564840)⁻¹ + (2/3)^q := by
+      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 3*(tower t 519340)⁻¹ + (2/3)^q := by
   induction q generalizing T ε with
   | zero =>
     refine ⟨0,L.zero_mem,by simp,fun V _ => by simpa using p,?_⟩
@@ -449,7 +449,7 @@ theorem repeat_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : 
     have bp : 1 ≤ B := tower_one _ _
     have pos : 0 < B := tower_pos _ _
     rw [pow_succ,mul_assoc] at cost
-    have dp := inv_nonneg.mpr (tower_pos t 564840).le
+    have dp := inv_nonneg.mpr (tower_pos t 519340).le
     have ep := mul_nonneg pos.le p
     have le : B*ε ≤ B^q*(B*ε) := le_mul_of_one_le_left ep (one_le_pow₀ bp)
     obtain ⟨H,W,h,n,f,k,w,y⟩ := one_removal b c a prep ord stable kill spread captures
@@ -483,14 +483,14 @@ theorem repeat_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : 
       linarith only [z,y,dp,pow_nonneg (by norm_num : (0:ℝ) ≤ 2/3) q]
 
 theorem removal_total (big : 6000001 ≤ t) :
-    (tower t 5)^(2*t^564840) ≤ tower t 564846 := by
+    (tower t 5)^(2*t^519340) ≤ tower t 519346 := by
   have pos : 1 ≤ t := by omega
   unfold tower
   rw [← pow_mul,mul_left_comm,← pow_add]
   exact pow_le_pow_right₀ (by norm_num) ((Nat.mul_le_mul_right _ (by omega : 2 ≤ t)).trans
-    (pow_succ' t (5+564840)).symm.le)
+    (pow_succ' t (5+519340)).symm.le)
 
-theorem removal_rem (t : ℕ) : (2/3:ℝ)^(2*t^564840) ≤ (tower t 564840)⁻¹ := by
+theorem removal_rem (t : ℕ) : (2/3:ℝ)^(2*t^519340) ≤ (tower t 519340)⁻¹ := by
   unfold tower
   rw [pow_mul,← inv_pow]
   exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
@@ -500,11 +500,11 @@ theorem approximation (a : Ready big i h s U J K) (prep : Prepared b a) (ord : F
     (spread : TwiceSpread L (power t (spreadDegree t (finrank ℝ E)))
       (power t (halfDegree t (finrank ℝ E))) (t^(splitSize t (finrank ℝ E))))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
+      (blockTrack t i h*tower t 519460) (tower t 519340)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 564846 * ε ≤ blockTrack t i h*tower t 564959) :
-    ∃ H ∈ L, ‖H‖ ≤ 3 ∧ InPlace b c s U H (tower t 564846*ε) ∧
-      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 4*(tower t 564840)⁻¹ := by
+    (cost : tower t 519346 * ε ≤ blockTrack t i h*tower t 519459) :
+    ∃ H ∈ L, ‖H‖ ≤ 3 ∧ InPlace b c s U H (tower t 519346*ε) ∧
+      ‖firstOp Qᗮ.starProjection (T-H)‖ ≤ 4*(tower t 519340)⁻¹ := by
   have f := mul_le_mul_of_nonneg_right (removal_total big) p
   obtain ⟨H,m,n,u,w⟩ := repeat_removal b c a prep ord stable kill spread captures norm fix p _ (f.trans cost)
   exact ⟨H,m,n,fun V hV => (u V hV).trans f,by linarith only [w,removal_rem t]⟩
@@ -540,15 +540,15 @@ variable {A I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {s : Finset A} {U : A → Rot E} {J K : E →L[ℝ] E}
 
 omit [DecidableEq I] [DecidableEq (Rot E)] in
-theorem unit_count (big : 6000001 ≤ t) (ord : Fintype.card I ≤ t^564730)
+theorem unit_count (big : 6000001 ≤ t) (ord : Fintype.card I ≤ t^519230)
     (J K : E →L[ℝ] E) :
-    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 564740 := by
+    2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ power t 519240 := by
   rw [Fintype.card_prod,Nat.cast_mul]
   have u : (Fintype.card (UnitIndex J K):ℝ) ≤ 4 := by
     simpa only [UnitIndex,Fintype.card_fin] using
       (show (finrank ℝ (pairSpace J K):ℝ) ≤ 4 by exact_mod_cast pair_dim J K)
-  have q : (Fintype.card I:ℝ) ≤ power t 564730 := Nat.cast_le.mpr ord
-  refine le_trans ?_ (power_gain big (by decide : 564730 < 564740) (by norm_num : (8:ℝ) ≤ 6000001))
+  have q : (Fintype.card I:ℝ) ≤ power t 519230 := Nat.cast_le.mpr ord
+  refine le_trans ?_ (power_gain big (by decide : 519230 < 519240) (by norm_num : (8:ℝ) ≤ 6000001))
   linarith only [q,mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α := ℝ) (Fintype.card I))]
 
 omit [DecidableEq I] [DecidableEq (Rot E)] in
@@ -566,16 +566,16 @@ theorem unit_wide (big : 6000001 ≤ t) (ord : Fintype.card I ≤ momentOrder t 
 
 theorem pair_resolution (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fintype.card I ≤ momentOrder t (finrank ℝ E))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 564960) (tower t 564840)⁻¹ Q)
+      (blockTrack t i h*tower t 519460) (tower t 519340)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 564846*ε ≤ blockTrack t i h*tower t 564959) :
+    (cost : tower t 519346*ε ≤ blockTrack t i h*tower t 519459) :
     ∃ X : Pieces I D J K,
-      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 564840)⁻¹ ∧
+      ‖firstOp Qᗮ.starProjection (T-assemble b c J K X)‖ ≤ 4*(tower t 519340)⁻¹ ∧
       ∀ q, ‖X q‖ ≤ 6 ∧ ∀ V ∈ relatives s U,
-        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 564846*ε) := by
+        ‖X q - liftRot b (tails q.1 D) V (X q)‖ ≤ 2*(tower t 519346*ε) := by
   have small := (unit_wide big ord J K).trans (twice_room big a.rank)
   have tp : 0 < t := by omega
-  have pos := (by positivity : 0 < t^2104996).trans_le a.rank
+  have pos := (by positivity : 0 < t^2046996).trans_le a.rank
   have sp := assembly_twice b c a.units pos small big a.rank (unit_wide big ord J K)
   obtain ⟨H,⟨X,rfl⟩,bound,move,error⟩ := approximation b c a prep ord
     (inserts_stable b c a.left a.right) (fun _ => inserts_orth b c) sp captures norm fix p cost

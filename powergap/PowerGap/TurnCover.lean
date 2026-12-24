@@ -56,7 +56,7 @@ theorem turned_square {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
 
 theorem turn_cover {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
     (U : L → Rot E) (big : 6000001 ≤ t) (h : ‖D‖ ≤ 1)
-    (size : ‖vec D‖^2*(power t 507)^(turns t (finrank ℝ E)) ≤ finrank ℝ E)
+    (size : ‖vec D‖^2*(power t 390)^(turns t (finrank ℝ E)) ≤ finrank ℝ E)
     (test : ∀ x ∈ r, ∀ y ∈ r, ‖(op (U x)-op (U y))-(op (U x)-op (U y))*D‖ ≤
       (↑((turns t (finrank ℝ E)):ℕ):ℝ)*(3/100000000)) :
     ∃ k : ℕ, k*t^(turnRank t (finrank ℝ E)) ≤ finrank ℝ E ∧ price r U ((weak big).ρ 0) ≤ 2^((18+3)*(k*k)) := by
@@ -73,7 +73,7 @@ theorem turn_cover {L : Type} [Finite L] (r : Finset L) (ne : r.Nonempty)
   refine (norm_add_le _ _).trans ((add_le_add ((norm_mul_le _ _).trans
     ((mul_le_of_le_one_right (norm_nonneg _) Qᗮ.starProjection_norm_le).trans (test x hx y hy)))
     ((norm_mul_le _ _).trans (mul_le_mul g cut (norm_nonneg _) (by norm_num)))).trans ?_)
-  have f : ((turns t (finrank ℝ E):ℕ):ℝ) ≤ 1600 := by exact_mod_cast (turns_bound t (finrank ℝ E)).2
+  have f : ((turns t (finrank ℝ E):ℕ):ℝ) ≤ 1960 := by exact_mod_cast (turns_bound t (finrank ℝ E)).2
   linarith only [f]
 
 end Sketch

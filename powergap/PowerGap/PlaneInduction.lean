@@ -35,16 +35,16 @@ set_option exponentiation.threshold 25000000
 
 theorem PlaneBounds.induct
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^3000001) 5) (wordEps (t^795900)))
+      (invPower (t^3000001) 5) (wordEps (t^765930)))
     (act : Actions H₀ R) (sub : ∀ X ∈ C₀, X ∈ H₀)
-    (lift : ∀ X ∈ (addInverses C₀)^(2^(t^795900)),
+    (lift : ∀ X ∈ (addInverses C₀)^(2^(t^765930)),
       ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ)
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i)) (dim : finrank ℝ E ≤ t^3000001)
-    (precision : wordEps (t^795900) ≤ wordEps (101*t^795700))
+    (precision : wordEps (t^765930) ≤ wordEps (101*t^765730))
     (price : (l+3)*2 ≤ t^(e+J₁-i))
     (b₁ : 500*dR Pᗮ ≤ dR P) (sm : σ ≤ 1/1000)
-    (ok : wordEps (t^795900) ≤ invPower (t^3000001) 5)
+    (ok : wordEps (t^765930) ≤ invPower (t^3000001) 5)
     (cheap : (l+3)*2+8 ≤ t^3000004)
     (sep : UDSeparated C₀ (invPower (t^3000001) 5))
     (many : 2^(t^(e+J₁-i)) ≤ C₀.card)

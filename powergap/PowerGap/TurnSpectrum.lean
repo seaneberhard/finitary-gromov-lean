@@ -39,7 +39,7 @@ theorem tilt_gram_symm (D : E →L[ℝ] E) :
   rw [adjoint_inner_left,adjoint_inner_right]
 
 theorem turn_spectrum (big : 6000001 ≤ t) (h : ‖D‖ ≤ 1)
-    (size : ‖vec D‖^2*(power t 507)^(turns t (finrank ℝ E)) ≤ finrank ℝ E) :
+    (size : ‖vec D‖^2*(power t 390)^(turns t (finrank ℝ E)) ≤ finrank ℝ E) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q * t^(turnRank t (finrank ℝ E)) ≤ finrank ℝ E ∧
       ‖D * Qᗮ.starProjection‖ ≤ 1/100000000 := by
   have y : ‖vec (adjoint D * D)‖^2 * power t ((turnRank t (finrank ℝ E))+8) ≤ finrank ℝ E := by

@@ -703,7 +703,7 @@ set_option exponentiation.threshold 25000000
 
 theorem assembly_protected {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
-    (big : 6000001 ≤ t) (dim : t^2221996 ≤ finrank ℝ E)
+    (big : 6000001 ≤ t) (dim : t^2109996 ≤ finrank ℝ E)
     (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t 920)^2) :
     StableSpread (inserts b c J K) (power t 920) (t^(splitSize t (finrank ℝ E))) := by
   refine ⟨assembly_energy_spread b c jk pos small (power_pos big _) size,?_⟩
@@ -758,7 +758,7 @@ set_option exponentiation.threshold 25000000
 
 theorem assembly_twice {t : ℕ} (jk : ScalarList J K) (pos : 0 < finrank ℝ E)
     (small : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ √(finrank ℝ E:ℝ))
-    (big : 6000001 ≤ t) (dim : t^2221996 ≤ finrank ℝ E)
+    (big : 6000001 ≤ t) (dim : t^2109996 ≤ finrank ℝ E)
     (size : 2*(Fintype.card (I × UnitIndex J K):ℝ) ≤ (power t (spreadDegree t (finrank ℝ E)))^2) :
     TwiceSpread (inserts b c J K) (power t (spreadDegree t (finrank ℝ E)))
       (power t (halfDegree t (finrank ℝ E))) (t^(splitSize t (finrank ℝ E))) := by

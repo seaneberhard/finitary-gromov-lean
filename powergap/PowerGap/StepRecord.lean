@@ -42,26 +42,26 @@ theorem step_partition (g : I → ℕ) (large : (s.image g).card*N < s.card) :
 variable [Finite I]
 
 theorem step_record (p : Ready big i h S R J K) (sub : s ⊆ S)
-    (many : 2^(finrank ℝ E*t^1535995) < s.card)
+    (many : 2^(finrank ℝ E*t^1512395) < s.card)
     (rank : finrank ℝ P ≤ 4*t^(splitSize t (finrank ℝ E)))
-    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 796975)) :
-    ∃ a ⊆ s, 2^(finrank ℝ E*t^1535994) < a.card ∧
+    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 766785)) :
+    ∃ a ⊆ s, 2^(finrank ℝ E*t^1512394) < a.card ∧
       ∀ X ∈ relatives a R, ∀ v ∈ P, ‖X v-v‖ ≤ (tower t 9)⁻¹*‖v‖ := by
   obtain ⟨x,hx⟩ := card_pos.mp ((Nat.zero_le _).trans_lt many)
   let F := fun a => (R x)⁻¹*R a
-  have f : Fixed s F P.starProjection (tower t 796750)⁻¹ := by
+  have f : Fixed s F P.starProjection (tower t 766648)⁻¹ := by
     intro a ha
     have y := stable (F a) (mem_image.mpr ⟨(x,a),mem_product.mpr ⟨sub hx,sub ha⟩,rfl⟩)
-    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 796975 ≤ 797010))
+    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 766785 ≤ 766806))
       (turn_positive big i h).le).trans (turn_tiny big p.index p.stage))
-  have v := stable_charge big (Nat.zero_le (t^1535939)) (stable_square big p.rank rank)
+  have v := stable_charge big (Nat.zero_le (t^1512339)) (stable_square big p.rank rank)
   rw [zero_mul,mul_zero,add_zero] at v
   obtain ⟨g,b,l⟩ := record f (inv_pos.mpr (tower_pos _ _)).le (freeze_precision big) v
-  have u : finrank ℝ E*t^1535968+finrank ℝ E*t^1535994 ≤ finrank ℝ E*t^1535995 := by
+  have u : finrank ℝ E*t^1512368+finrank ℝ E*t^1512394 ≤ finrank ℝ E*t^1512395 := by
     rw [← mul_add]
     exact Nat.mul_le_mul_left _ (power_add (by omega) (by decide) (by decide))
   obtain ⟨a,inc,large,same⟩ := step_partition g
-    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^1535994)) b).trans_lt (by
+    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^1512394)) b).trans_lt (by
       rw [← pow_add]
       exact (Nat.pow_le_pow_right (by decide) u).trans_lt many))
   refine ⟨a,inc,large,?_⟩

@@ -138,11 +138,11 @@ theorem DiagonalLift.removal [Nonempty D] {F : Type} [NormedAddCommGroup F] [Inn
     (tier : Tier b a u ε) (ord : Fintype.card W ≤ t^(u+1)) (i : I) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 110933) (tower t 110813)⁻¹ Q)
+      (blockTrack t n h*tower t 116863) (tower t 116743)⁻¹ Q)
     (T : F) (norm : ‖T‖ ≤ 1)
     (fix : ∀ V ∈ relatives l U, ‖T - liftRot b c V T‖ ≤ ε) :
     energy (shadow q (f.contract q (fun x => ⟪T,c x⟫))) ≤ 8*links b J K i (shadow q (f.contract q (fun x => ⟪T,c x⟫)))
-      + (Fintype.card D:ℝ)^2 * (tower t 14232)⁻¹ := by
+      + (Fintype.card D:ℝ)^2 * (tower t 19172)⁻¹ := by
   obtain ⟨pos,sm,size,_⟩ := tier_space tier.bound a ord (f.inc i) rank
   obtain ⟨_,small,_,room⟩ := tier_space tier.bound a
     ((Fintype.card_le_of_injective f.inc f.inj).trans ord) i rank
@@ -196,14 +196,14 @@ theorem tier_diagonal [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J
     (tier : Tier b a u ε) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 110933) (tower t 110813)⁻¹ Q)
+      (blockTrack t n h*tower t 116863) (tower t 116743)⁻¹ Q)
     {T : (I → D) → ℝ} (norm : energy T ≤ 1)
     (fix : ∀ V ∈ relatives l U,
       4*energy (fun x => T x - turn b V T x) ≤ (ε)^2)
     (S : Finset I) (hi : i ∈ S) (g : S.card ≤ t^u+1) (j : ↥(S.erase i)) :
     pureCut q (S.erase i) (slotGate qᶜ i T) ≤
       8*links b J K (.inl j) (doubled q (S.erase i) (slotGate qᶜ i T)) +
-      (Fintype.card D:ℝ)^2*(tower t 14232)⁻¹ := by
+      (Fintype.card D:ℝ)^2*(tower t 19172)⁻¹ := by
   let c := EuclideanSpace.basisFun (S ⊕ S → D) ℝ
   have size : Fintype.card (S ⊕ S) ≤ t^(u+1) := by
     have p : 1 ≤ t^u := one_le_pow₀ (by omega)
@@ -305,15 +305,15 @@ theorem diagonal_tests [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U 
     (tier : Tier b a u ε) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 110933) (tower t 110813)⁻¹ Q)
+      (blockTrack t n h*tower t 116863) (tower t 116743)⁻¹ Q)
     {T : (I → D) → ℝ} (norm : energy T ≤ 1)
     (i : I) (fix : ∀ V ∈ relatives l U,
       4*energy (fun x => T x - turn b V T x) ≤ (ε)^2) :
-    Tested b J K q (t^u) ((Fintype.card D:ℝ)^2*(tower t 14232)⁻¹) (slotGate qᶜ i T) := by
+    Tested b J K q (t^u) ((Fintype.card D:ℝ)^2*(tower t 19172)⁻¹) (slotGate qᶜ i T) := by
   intro S hs j
   by_cases z : i ∈ S
   · rw [gate_zero S z]
-    have p := tower_pos t 14232
+    have p := tower_pos t 19172
     exact add_nonneg (mul_nonneg (by norm_num) (sum_nonneg fun _ _ => ep _)) (by positivity)
   have w := tier_diagonal a tier rank good captures norm fix (insert i S) (mem_insert_self _ _)
     (by rw [card_insert_of_notMem z]; omega)
@@ -513,9 +513,9 @@ set_option exponentiation.threshold 2500000
 
 variable {t d u : ℕ}
 
-theorem diagonal_dust (lo : 3 ≤ u) (hi : u ≤ 14182) (big : 6000001 ≤ t)
+theorem diagonal_dust (lo : 3 ≤ u) (hi : u ≤ 19122) (big : 6000001 ≤ t)
     (dim : d ≤ t^300001) :
-    2*((d:ℝ)^2*(tower t 14232)⁻¹) ≤ ((2:ℝ)^(t^u))⁻¹ := by
+    2*((d:ℝ)^2*(tower t 19172)⁻¹) ≤ ((2:ℝ)^(t^u))⁻¹ := by
   have m : 2 ≤ tower t u := (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by omega))
   have h := tower_pos t u
   change _ ≤ (tower t u)⁻¹
@@ -551,9 +551,9 @@ set_option exponentiation.threshold 2500000
 variable {t d j k l m a u : ℕ}
 
 structure TierRange (l m k u a : ℕ) : Prop where
-  grade : 277651 ≤ a
-  dim : 279698 ≤ k
-  order : l ≤ 110703
+  grade : 270241 ≤ a
+  dim : 272288 ≤ k
+  order : l ≤ 116633
   samples : m ≤ 300001
   cutoff : l < (u-1)+m
   two : l+1500 < m+m
@@ -586,7 +586,7 @@ theorem tier_pay (big : 6000001 ≤ t) {r : ℕ} (ex : r ≤ 4*t^a)
   have p : 0 < t := by omega
   have g : power t k ≤ (d:ℝ) := Nat.cast_le.mpr dim
   have v := count.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right p
-    (rg.order.trans (by have := rg.grade; omega : 110703 ≤ a))))
+    (rg.order.trans (by have := rg.grade; omega : 116633 ≤ a))))
   have x : (r:ℝ)+j ≤ 8*power t a := by
     unfold power
     exact_mod_cast (by omega : r+j ≤ 8*t^a)
@@ -631,7 +631,7 @@ theorem tier_purity [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J K
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 110933) (tower t 110813)⁻¹ Q)
+      (blockTrack t n h*tower t 116863) (tower t 116743)⁻¹ Q)
     (norm : energy T ≤ 1)
     (budget : energy (slotGate qᶜ i T) ≤ 10*qᶜ.card*(finrank ℝ E:ℝ)⁻¹) (harm : HarmAt b J K T i)
     (fix : ∀ V ∈ relatives l U,

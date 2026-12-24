@@ -28,15 +28,15 @@ variable {t M B I : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 2500000
 
 theorem fourth_trace (big : 6000001 ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : t^(2*(2*B-I)+3) ≤ M) (ms : M ≤ t^22712)
+    (room : t^(2*(2*B-I)+3) ≤ M) (ms : M ≤ t^30128)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^22712 →
+    (step : ∀ k, 0 < k → k ≤ M^30128 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^22712*(M*M) → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^30128*(M*M) → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^22712 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^30128 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(2*v) < localOrder A M k ∧
       ∑ j ∈ range (t^(2*v)), W (k*(j+1))^2 ≤ (t:ℝ)^195 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
@@ -52,7 +52,7 @@ theorem fourth_trace (big : 6000001 ≤ t) (lo : 0 < I) (ib : I ≤ B)
     exact score_lower big room entry
   have two : (2:ℝ) < (t:ℝ)^3 :=
     tp.trans_le (by simpa only [pow_one] using pow_le_pow_right₀ tp' (show (1:ℕ) ≤ 3 by decide))
-  have cap (i : ℕ) : quality A Z M i ≤ (t:ℝ)^22712 :=
+  have cap (i : ℕ) : quality A Z M i ≤ (t:ℝ)^30128 :=
     (quality_le _ _ _ _ (clip i).1 ((clip i).2.trans (unit i).2)).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,h,gain⟩ := local_maximum (by omega : 2 ≤ t) mp
     (one_lt_two.trans (two.trans_le init)) cap
@@ -81,7 +81,7 @@ theorem fourth_trace (big : 6000001 ≤ t) (lo : 0 < I) (ib : I ≤ B)
   have b := score_room big vp (clip k).1 ((clip k).2.trans vhi) a
   refine ⟨k,kp,km,v,iv,vb,vlo,b,?_⟩
   have rm := local_bound A M k
-  have u := root_average big mp (ms.trans (Nat.pow_le_pow_right p (by decide : 22712 ≤ 22812)))
+  have u := root_average big mp (ms.trans (Nat.pow_le_pow_right p (by decide : 30128 ≤ 30228)))
     (by omega : t^(2*v) ≤ M) (step k kp km) (clip k).1 gain
   apply le_of_mul_le_mul_left _ (pow_pos tp₀ I)
   rw [mul_sum]
@@ -123,15 +123,15 @@ variable {t M B I : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 2500000
 
 theorem balanced_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : t^(2*B+3) ≤ M) (ms : M ≤ t^22712)
+    (room : t^(2*B+3) ≤ M) (ms : M ≤ t^30128)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^22712 →
+    (step : ∀ k, 0 < k → k ≤ M^30128 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^22712 → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^30128 → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^22712 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^30128 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(2*v) < localOrder A M k ∧
       ∑ j ∈ range (t^(2*v)), W (k*(j+1))^2 ≤ (t:ℝ)^315 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
@@ -143,7 +143,7 @@ theorem balanced_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0
     exact score_lower big room start
   have two : (2:ℝ) < (t:ℝ)^3 :=
     tp.trans_le (by simpa only [pow_one] using pow_le_pow_right₀ tp' (show (1:ℕ) ≤ 3 by decide))
-  have cap (i : ℕ) : quality A W M i ≤ (t:ℝ)^22712 :=
+  have cap (i : ℕ) : quality A W M i ≤ (t:ℝ)^30128 :=
     (quality_le _ _ _ _ (unit i).1 (unit i).2).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,h,gain⟩ := local_maximum (by omega : 2 ≤ t) mp
     (one_lt_two.trans (two.trans_le init)) cap
@@ -398,7 +398,7 @@ def changeBy (V : Rot E) : (Rot E → ℝ) →ₗ[ℝ] (Rot E → ℝ) where
 
 theorem MomentLaw.poly (u : MomentLaw law t Q J K) (v : Admissible Q J K V)
     (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f) :
-    |expect law (changeBy V f) - expect law f| ≤ C*(tower t 114338)⁻¹ := by
+    |expect law (changeBy V f) - expect law f| ≤ C*(tower t 111403)⁻¹ := by
   rw [abs_sub_comm]
   apply p (expect law - (expect law).comp (changeBy V)) _ (inv_nonneg.mpr (tower_pos _ _).le)
   intro I _ a x y l r
@@ -416,29 +416,29 @@ theorem Jet.average (b : Jet V s D f g) (law : Law E) (h : 0 ≤ s) :
 
 theorem mean_shift (u : MomentLaw law t Q J K) (v : Admissible Q J K V)
     (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f) (b : Jet V s D f g) (h : 0 ≤ s) :
-    s * |law.mean g| ≤ C*(tower t 114338)⁻¹ + s^2*D :=
+    s * |law.mean g| ≤ C*(tower t 111403)⁻¹ + s^2*D :=
   (b.average law h).trans (add_le_add (u.poly v ord p) le_rfl)
 
-def stride (t : ℕ) := (tower t 114318)⁻¹
+def stride (t : ℕ) := (tower t 111383)⁻¹
 
 theorem stride_pos (t : ℕ) : 0 < stride t := inv_pos.mpr (tower_pos _ _)
 
 theorem stride_le (t : ℕ) : stride t ≤ 1 := inv_le_one_of_one_le₀ (tower_one _ _)
 
-theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 114288) (d : D ≤ tower t 114288) :
-    C*(tower t 114338)⁻¹ + stride t ^2*D ≤ stride t * (tower t 114298)⁻¹ := by
-  have h : (tower t 114338)⁻¹ ≤ stride t ^2 := by
+theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 111353) (d : D ≤ tower t 111353) :
+    C*(tower t 111403)⁻¹ + stride t ^2*D ≤ stride t * (tower t 111363)⁻¹ := by
+  have h : (tower t 111403)⁻¹ ≤ stride t ^2 := by
     rw [stride,inv_pow]
-    apply inv_anti₀ (pow_pos (tower_pos t 114318) 2)
+    apply inv_anti₀ (pow_pos (tower_pos t 111383) 2)
     exact tower_raise big (by decide) (by omega)
-  have e : 2 * tower t 114288 * tower t 114298 ≤ tower t 114318 := by
-    have l : 2 ≤ tower t 114298 :=
+  have e : 2 * tower t 111353 * tower t 111363 ≤ tower t 111383 := by
+    have l : 2 ≤ tower t 111363 :=
       (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
-    refine le_trans ?_ (tower_raise (k := 114298) (j := 114318) (m := 3) big (by decide) (by omega))
+    refine le_trans ?_ (tower_raise (k := 111363) (j := 111383) (m := 3) big (by decide) (by omega))
     rw [pow_succ,sq]
-    exact mul_le_mul_of_nonneg_right (mul_le_mul l (tower_mono big (a := 114288) (b := 114298) (by decide))
+    exact mul_le_mul_of_nonneg_right (mul_le_mul l (tower_mono big (a := 111353) (b := 111363) (by decide))
       (tower_pos _ _).le (tower_pos _ _).le) (tower_pos _ _).le
-  have a : 2 * tower t 114288 * stride t ≤ (tower t 114298)⁻¹ := by
+  have a : 2 * tower t 111353 * stride t ≤ (tower t 111363)⁻¹ := by
     rw [stride,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
     exact e
   refine (add_le_add (mul_le_mul c h (inv_nonneg.mpr (tower_pos _ _).le) (tower_pos _ _).le)
@@ -448,8 +448,8 @@ theorem stride_budget (big : 6000001 ≤ t) (c : C ≤ tower t 114288) (d : D �
 
 theorem integral_derivative (big : 6000001 ≤ t) (u : MomentLaw law t Q J K)
     (v : Admissible Q J K V) (ord : m ≤ momentOrder t (finrank ℝ E)) (p : PolyTest m C f)
-    (b : Jet V (stride t) D f g) (c : C ≤ tower t 114288) (d : D ≤ tower t 114288) :
-    |law.mean g| ≤ (tower t 114298)⁻¹ :=
+    (b : Jet V (stride t) D f g) (c : C ≤ tower t 111353) (d : D ≤ tower t 111353) :
+    |law.mean g| ≤ (tower t 111363)⁻¹ :=
   le_of_mul_le_mul_left ((mean_shift u v ord p b (stride_pos _).le).trans
     (stride_budget big c d)) (stride_pos _)
 
@@ -580,8 +580,8 @@ theorem real_word_sum {I : Type} (a : Finset I) {x y : I → Rot E → ℝ}
 theorem RealWord.mean {law : Law E} {J K : E →L[ℝ] E} {Q : Submodule ℝ E}
     (p : RealWord V t m u v) (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : Admissible Q J K V) (l : m ≤ momentOrder t (finrank ℝ E)) :
-    |law.mean v| ≤ (tower t 114298)⁻¹ := by
-  have e : wordBudget t m ≤ tower t 114288 := tensor_power big (l.trans (moment_order_le big _)) (by decide)
+    |law.mean v| ≤ (tower t 111363)⁻¹ := by
+  have e : wordBudget t m ≤ tower t 111353 := tensor_power big (l.trans (moment_order_le big _)) (by decide)
   exact integral_derivative big h s l p.test p.jet e e
 end
 end Sketch
@@ -843,7 +843,7 @@ theorem Tangent.weighted (h : Tangent Q J K H) (big : 6000001 ≤ t)
     (l : Thin B ε) (k : ℕ)
     (w : Weight (h.cayley (stride t)) t m D u) (ord : m + (5*k+4) + 1 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => u U * tau (B*insertions X (Sketch.spun Z U) H k))| ≤
-      (tower t 114298)⁻¹ + D*ε := by
+      (tower t 111363)⁻¹ + D*ε := by
   obtain ⟨v,p,c⟩ := w
   have r := (p.mul (h.trace big dim x z b k) big).mean big a
     (h.admissible _) ord

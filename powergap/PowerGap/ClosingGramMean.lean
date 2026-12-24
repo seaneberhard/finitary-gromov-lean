@@ -73,7 +73,7 @@ variable {I : Type} [Finite I] [DecidableEq (Rot E)] {t i h : ℕ} {big : 600000
 
 theorem Ready.pair_space (a : Ready big i h s B J K)
     (fixed : ∀ U ∈ relatives s B, commError P.starProjection (congrIsometry U U) ≤
-      blockTrack t i h*tower t 545010)
+      blockTrack t i h*tower t 510510)
     (dim : finrank ℝ P ≤ t^890000)
     (v : E ⊗[ℝ] E) (mem : v ∈ P) (norm : ‖v‖ ≤ 1) :
     Fits (mat v) J K (t^(splitSize t (finrank ℝ E))) (tower t 4)⁻¹ :=
@@ -459,7 +459,7 @@ theorem polynomial_le_tower (big : 6000001 ≤ t) (l : k ≤ 10000000) (j : ℕ)
   unfold tower
   exact_mod_cast b
 
-theorem pair_rank (big : 6000001 ≤ t) (dim : t^2135996 ≤ d) :
+theorem pair_rank (big : 6000001 ≤ t) (dim : t^2063996 ≤ d) :
     4*(8*t^(splitSize t d)) ≤ d := by
   rw [← mul_assoc]
   exact (Nat.mul_le_mul_right _ (by omega : 4*8 ≤ t)).trans
@@ -483,10 +483,10 @@ theorem pair_tail (big : 6000001 ≤ t) (dim : d ≤ t^3000001) :
   linarith only [hm,mul_le_mul_of_nonneg_right r (by positivity : 0 ≤ (↑(t^890000:ℕ):ℝ))]
 
 theorem pair_stability (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (i h : ℕ) :
-    (↑(d*d:ℕ):ℝ)^2 * (((tower t 3)⁻¹)⁻¹*(blockTrack t i h*tower t 544960)) ≤
-      blockTrack t i h*tower t 545010 := by
+    (↑(d*d:ℕ):ℝ)^2 * (((tower t 3)⁻¹)⁻¹*(blockTrack t i h*tower t 510460)) ≤
+      blockTrack t i h*tower t 510510 := by
   have e := (block_δ big i).le.trans (block_base big i h)
-  let M := tower t 544960
+  let M := tower t 510460
   have m : 0 < M := tower_pos _ _
   have a : (↑(d*d:ℕ):ℝ) ≤ M := by
     have x := Nat.mul_le_mul dim dim
@@ -494,7 +494,7 @@ theorem pair_stability (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (i h : ℕ)
     exact le_trans (Nat.cast_le.mpr x) (polynomial_le_tower big (by decide) _ (by decide))
   have b : tower t 3 ≤ M := by
     simpa only [pow_one] using
-      (tower_raise big (by decide : 3 < 544960) (by omega : 1 ≤ t))
+      (tower_raise big (by decide : 3 < 510460) (by omega : 1 ≤ t))
   rw [inv_inv]
   calc
     _ ≤ M^2*(M*(blockTrack t i h*M)) :=

@@ -9,8 +9,14 @@ public import PowerGap.RangeThreeScale
 public import PowerGap.ClosingOrbitExclusion
 public import PowerGap.RangeFourScale
 public import PowerGap.NarrowOrbitExclusion
-public import PowerGap.SwiftScale
+public import PowerGap.RangeFiveScale
+public import PowerGap.TightEndOrbitExclusion
+public import PowerGap.RangeSixScale
 public import PowerGap.FasterOrbitExclusion
+public import PowerGap.RangeSevenScale
+public import PowerGap.SuccinctOrbitExclusion
+public import PowerGap.SwiftScale
+public import PowerGap.ShiftedOrbitExclusion
 public import PowerGap.SmallInitial
 
 /-! A packing estimate on a second scale, proved independently using the
@@ -32,8 +38,7 @@ theorem pilot_scale {u : ℕ} (base : divisorBase ≤ u) : NestedScale u := by
     rw [Pace.Sketch.primeCutoff_eq,primeCutoff_eq]
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
-    exact Nat.pow_le_pow_right (by decide) (by decide)
-  have start : 2*5082004+1 ≤ Pace.Sketch.divisorBase ∧ Pace.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5030004+1 ≤ Pace.Sketch.divisorBase ∧ Pace.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Pace.Sketch.divisorBase_eq,divisorBase_eq]
     exact cutoff_power ha hb
   apply nested_scale start.1 (start.2.trans base)
@@ -49,7 +54,7 @@ theorem range_two_law {u : ℕ} (base : divisorBase ≤ u) : RangeTwoScale u := 
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by decide)
-  have start : 2*5105004+1 ≤ Shorter.Sketch.divisorBase ∧ Shorter.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5047004+1 ≤ Shorter.Sketch.divisorBase ∧ Shorter.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Shorter.Sketch.divisorBase_eq,divisorBase_eq]
     exact range_two_cutoff_power ha hb
   apply range_two_scale start.1 (start.2.trans base)
@@ -65,7 +70,7 @@ theorem range_three_law {u : ℕ} (base : divisorBase ≤ u) : RangeThreeScale u
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by decide)
-  have start : 2*5136004+1 ≤ Closing.Sketch.divisorBase ∧ Closing.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5064004+1 ≤ Closing.Sketch.divisorBase ∧ Closing.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Closing.Sketch.divisorBase_eq,divisorBase_eq]
     exact range_three_cutoff_power ha hb
   apply range_three_scale start.1 (start.2.trans base)
@@ -81,14 +86,30 @@ theorem range_four_law {u : ℕ} (base : divisorBase ≤ u) : RangeFourScale u :
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by decide)
-  have start : 2*5166004+1 ≤ Narrow.Sketch.divisorBase ∧ Narrow.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5080004+1 ≤ Narrow.Sketch.divisorBase ∧ Narrow.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Narrow.Sketch.divisorBase_eq,divisorBase_eq]
     exact range_four_cutoff_power ha hb
   apply range_four_scale start.1 (start.2.trans base)
   intro v h x hx E _ _ _ _ W B
   exact Narrow.Sketch.uniform_packing h hx le_rfl W B
 
-theorem swift_law {u : ℕ} (base : divisorBase ≤ u) : SwiftScale u := by
+theorem range_five_law {u : ℕ} (base : divisorBase ≤ u) : RangeFiveScale u := by
+  have ha : 24 ≤ TightEnd.Sketch.primeCutoff := by
+    rw [TightEnd.Sketch.primeCutoff_eq]
+    exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
+  have hb : 14*TightEnd.Sketch.primeCutoff ≤ primeCutoff := by
+    rw [TightEnd.Sketch.primeCutoff_eq,primeCutoff_eq]
+    refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
+    rw [← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by decide)
+  have start : 2*5095004+1 ≤ TightEnd.Sketch.divisorBase ∧ TightEnd.Sketch.divisorBase^7 ≤ divisorBase := by
+    rw [TightEnd.Sketch.divisorBase_eq,divisorBase_eq]
+    exact range_five_cutoff_power ha hb
+  apply range_five_scale start.1 (start.2.trans base)
+  intro v h x hx E _ _ _ _ W B
+  exact TightEnd.Sketch.uniform_packing h hx le_rfl W B
+
+theorem range_six_law {u : ℕ} (base : divisorBase ≤ u) : RangeSixScale u := by
   have ha : 24 ≤ Faster.Sketch.primeCutoff := by
     rw [Faster.Sketch.primeCutoff_eq]
     exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
@@ -97,29 +118,44 @@ theorem swift_law {u : ℕ} (base : divisorBase ≤ u) : SwiftScale u := by
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by decide)
-  have start : 2*5222004+1 ≤ Faster.Sketch.divisorBase ∧ Faster.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5110004+1 ≤ Faster.Sketch.divisorBase ∧ Faster.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Faster.Sketch.divisorBase_eq,divisorBase_eq]
-    exact swift_cutoff_power ha hb
-  apply swift_scale start.1 (start.2.trans base)
+    exact range_six_cutoff_power ha hb
+  apply range_six_scale start.1 (start.2.trans base)
   intro v h x hx E _ _ _ _ W B
   exact Faster.Sketch.uniform_packing h hx le_rfl W B
 
-variable {u x y r v : ℕ}
+theorem range_seven_law {u : ℕ} (base : divisorBase ≤ u) : RangeSevenScale u := by
+  have ha : 24 ≤ Succinct.Sketch.primeCutoff := by
+    rw [Succinct.Sketch.primeCutoff_eq]
+    exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
+  have hb : 14*Succinct.Sketch.primeCutoff ≤ primeCutoff := by
+    rw [Succinct.Sketch.primeCutoff_eq,primeCutoff_eq]
+    refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
+    rw [← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by decide)
+  have start : 2*5123004+1 ≤ Succinct.Sketch.divisorBase ∧ Succinct.Sketch.divisorBase^7 ≤ divisorBase := by
+    rw [Succinct.Sketch.divisorBase_eq,divisorBase_eq]
+    exact range_seven_cutoff_power ha hb
+  apply range_seven_scale start.1 (start.2.trans base)
+  intro v h x hx E _ _ _ _ W B
+  exact Succinct.Sketch.uniform_packing h hx le_rfl W B
 
-theorem cover_compare (up : 0 < u) (top : v^500000 ≤ u^(r+1))
-    (line : (r+1)*x ≤ 500000*y) : v^x ≤ u^y := by
-  by_contra! h
-  have z := Nat.pow_lt_pow_left h (by decide : (500000:ℕ) ≠ 0)
-  rw [← pow_mul,← pow_mul,mul_comm x,mul_comm y,pow_mul v] at z
-  exact z.not_ge ((Nat.pow_le_pow_left top x).trans
-    ((pow_mul _ _ _).symm.trans_le (Nat.pow_le_pow_right up line)))
-
-theorem cover_fine (up : 0 < u) (xf : u^r ≤ v^500000)
-    (line : x*500000 ≤ r*y) : u^x ≤ v^y := by
-  apply (Nat.pow_le_pow_iff_left (by decide : (500000:ℕ) ≠ 0)).mp
-  rw [← pow_mul,← pow_mul,mul_comm y,pow_mul v]
-  exact (Nat.pow_le_pow_right up line).trans
-    ((pow_mul u r y).le.trans (Nat.pow_le_pow_left xf y))
+theorem swift_law {u : ℕ} (base : divisorBase ≤ u) : SwiftScale u := by
+  have ha : 24 ≤ Shifted.Sketch.primeCutoff := by
+    rw [Shifted.Sketch.primeCutoff_eq]
+    exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
+  have hb : 14*Shifted.Sketch.primeCutoff ≤ primeCutoff := by
+    rw [Shifted.Sketch.primeCutoff_eq,primeCutoff_eq]
+    refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
+    rw [← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by decide)
+  have start : 2*5171004+1 ≤ Shifted.Sketch.divisorBase ∧ Shifted.Sketch.divisorBase^7 ≤ divisorBase := by
+    rw [Shifted.Sketch.divisorBase_eq,divisorBase_eq]
+    exact swift_cutoff_power ha hb
+  apply swift_scale start.1 (start.2.trans base)
+  intro v h x hx E _ _ _ _ W B
+  exact Shifted.Sketch.uniform_packing h hx le_rfl W B
 
 end Sketch
 end BGT.Gap.Power.Rotations

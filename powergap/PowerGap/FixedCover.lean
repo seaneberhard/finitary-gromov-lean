@@ -33,7 +33,7 @@ def squareFee (t w d : ℕ) := t^52*((4*w)^2+4*d)
 
 theorem Design.fine_compare (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^796650)
+    (step : j ≤ t^766580)
     (coarse : Net ((relatives S R)^orbitLength t q j) (fixedR t) a)
     (fine : Net ((relatives S R)^orbitLength t q j) (fixedFine t) b) :
     b.card ≤ 2^(squareFee t (finrank ℝ Q) (finrank ℝ E))*a.card := by

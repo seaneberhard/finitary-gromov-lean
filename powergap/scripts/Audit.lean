@@ -640,6 +640,7 @@ import all PowerGap.RatioOrderUniform
 import all PowerGap.RatioComplete
 import all PowerGap.RatioRemark
 import all PowerGap.RatioBetween
+import all PowerGap.RatioDiameterConsequences
 import all PowerGap.PositiveSum
 import all PowerGap.RepeatedSlots
 import all PowerGap.TripleSum
@@ -1511,7 +1512,6 @@ import all PowerGap.LongerArcWindow
 import all PowerGap.LongerBalancedAdjoint
 import all PowerGap.LongerBalancedPieces
 import all PowerGap.LongerBiasedWord
-import all PowerGap.LongerCappedLoss
 import all PowerGap.LongerCheapScreen
 import all PowerGap.LongerChoice
 import all PowerGap.LongerCircleKernel
@@ -1531,7 +1531,6 @@ import all PowerGap.LongerFieldSquareRecord
 import all PowerGap.LongerFifthRemainder
 import all PowerGap.LongerFittedScale
 import all PowerGap.LongerFlatPair
-import all PowerGap.LongerGaussianDeviation
 import all PowerGap.LongerGramDisplacement
 import all PowerGap.LongerGramTail
 import all PowerGap.LongerGramTarget
@@ -1542,11 +1541,9 @@ import all PowerGap.LongerKernelBase
 import all PowerGap.LongerKernelCost
 import all PowerGap.LongerLocalRigidity
 import all PowerGap.LongerMaxPower
-import all PowerGap.LongerMeanPenalty
 import all PowerGap.LongerMeetingPairs
 import all PowerGap.LongerMixedDiagonal
 import all PowerGap.LongerMixedEntry
-import all PowerGap.LongerOneInput
 import all PowerGap.LongerOneRemoval
 import all PowerGap.LongerOrbitExclusion
 import all PowerGap.LongerOrderInterpolator
@@ -1554,12 +1551,10 @@ import all PowerGap.LongerPairBranch
 import all PowerGap.LongerPairSmallCost
 import all PowerGap.LongerPairedErrors
 import all PowerGap.LongerPartOrbit
-import all PowerGap.LongerPenaltyRotation
 import all PowerGap.LongerPhaseCluster
 import all PowerGap.LongerPowerFilter
 import all PowerGap.LongerPrelude
 import all PowerGap.LongerProjectionCapture
-import all PowerGap.LongerRadiusVariation
 import all PowerGap.LongerRayScore
 import all PowerGap.LongerRealPhase
 import all PowerGap.LongerRecord
@@ -1585,7 +1580,6 @@ import all PowerGap.LongerTransposeBlocks
 import all PowerGap.LongerTripleTerms
 import all PowerGap.LongerTurnTolerance
 import all PowerGap.LongerTwoAscents
-import all PowerGap.LongerWeakObstruction
 import all PowerGap.LongerWeightedDerivative
 import all PowerGap.LongerWidth
 import all PowerGap.PowerClipped
@@ -1679,85 +1673,6 @@ import all PowerGap.TermTolls
 import all PowerGap.TermTransfer
 import all PowerGap.TermTurn
 import all PowerGap.WindowCap
-import all PowerGap.MediumAdaptiveWord
-import all PowerGap.MediumArcStep
-import all PowerGap.MediumArcWindow
-import all PowerGap.MediumBalancedAdjoint
-import all PowerGap.MediumBalancedPieces
-import all PowerGap.MediumBiasedWord
-import all PowerGap.MediumCappedLoss
-import all PowerGap.MediumCheapScreen
-import all PowerGap.MediumCircleKernel
-import all PowerGap.MediumCoreCluster
-import all PowerGap.MediumDesignAscent
-import all PowerGap.MediumDiagonalNorm
-import all PowerGap.MediumDiscAdvance
-import all PowerGap.MediumDiscOrders
-import all PowerGap.MediumDiscParseval
-import all PowerGap.MediumDiscReturnTail
-import all PowerGap.MediumDiscSlopes
-import all PowerGap.MediumDisjointProduct
-import all PowerGap.MediumEnergySpread
-import all PowerGap.MediumFieldLine
-import all PowerGap.MediumFieldReflection
-import all PowerGap.MediumFieldSquareRecord
-import all PowerGap.MediumFifthRemainder
-import all PowerGap.MediumFittedScale
-import all PowerGap.MediumFlatPair
-import all PowerGap.MediumGaussianDeviation
-import all PowerGap.MediumGramDisplacement
-import all PowerGap.MediumGramTail
-import all PowerGap.MediumGramTarget
-import all PowerGap.MediumGramWeight
-import all PowerGap.MediumIncidentPurity
-import all PowerGap.MediumJoinedWeight
-import all PowerGap.MediumKernelBase
-import all PowerGap.MediumKernelCost
-import all PowerGap.MediumLocalRigidity
-import all PowerGap.MediumMaxPower
-import all PowerGap.MediumMeanPenalty
-import all PowerGap.MediumMeetingPairs
-import all PowerGap.MediumMixedDiagonal
-import all PowerGap.MediumMixedEntry
-import all PowerGap.MediumOneInput
-import all PowerGap.MediumOneRemoval
-import all PowerGap.MediumOrbitExclusion
-import all PowerGap.MediumOrderInterpolator
-import all PowerGap.MediumPairBranch
-import all PowerGap.MediumPairSmallCost
-import all PowerGap.MediumPairedErrors
-import all PowerGap.MediumPartOrbit
-import all PowerGap.MediumPenaltyRotation
-import all PowerGap.MediumPhaseCluster
-import all PowerGap.MediumPowerFilter
-import all PowerGap.MediumPrelude
-import all PowerGap.MediumProjectionCapture
-import all PowerGap.MediumRadiusVariation
-import all PowerGap.MediumRayScore
-import all PowerGap.MediumRealPhase
-import all PowerGap.MediumRecord
-import all PowerGap.MediumRectangularFactors
-import all PowerGap.MediumRegroupSlot
-import all PowerGap.MediumResponse
-import all PowerGap.MediumRootAverage
-import all PowerGap.MediumRotationMean
-import all PowerGap.MediumSampleSelection
-import all PowerGap.MediumScaledOverlap
-import all PowerGap.MediumScaledRoom
-import all PowerGap.MediumScreenTerm
-import all PowerGap.MediumShellCost
-import all PowerGap.MediumSkewExpect
-import all PowerGap.MediumStableSum
-import all PowerGap.MediumSymmetricDegree
-import all PowerGap.MediumTierFit
-import all PowerGap.MediumTierSchedule
-import all PowerGap.MediumTraceCost
-import all PowerGap.MediumTransposeBlocks
-import all PowerGap.MediumTripleTerms
-import all PowerGap.MediumTurnTolerance
-import all PowerGap.MediumTwoAscents
-import all PowerGap.MediumWeakObstruction
-import all PowerGap.MediumWeightedDerivative
 import all PowerGap.BridgeAdvance
 import all PowerGap.BridgeCount
 import all PowerGap.BridgeLength
@@ -1803,7 +1718,6 @@ import all PowerGap.MidLongArcWindow
 import all PowerGap.MidLongBalancedAdjoint
 import all PowerGap.MidLongBalancedPieces
 import all PowerGap.MidLongBiasedWord
-import all PowerGap.MidLongCappedLoss
 import all PowerGap.MidLongCheapScreen
 import all PowerGap.MidLongChoice
 import all PowerGap.MidLongCircleKernel
@@ -1823,7 +1737,6 @@ import all PowerGap.MidLongFieldSquareRecord
 import all PowerGap.MidLongFifthRemainder
 import all PowerGap.MidLongFittedScale
 import all PowerGap.MidLongFlatPair
-import all PowerGap.MidLongGaussianDeviation
 import all PowerGap.MidLongGramDisplacement
 import all PowerGap.MidLongGramTail
 import all PowerGap.MidLongGramTarget
@@ -1834,11 +1747,9 @@ import all PowerGap.MidLongKernelBase
 import all PowerGap.MidLongKernelCost
 import all PowerGap.MidLongLocalRigidity
 import all PowerGap.MidLongMaxPower
-import all PowerGap.MidLongMeanPenalty
 import all PowerGap.MidLongMeetingPairs
 import all PowerGap.MidLongMixedDiagonal
 import all PowerGap.MidLongMixedEntry
-import all PowerGap.MidLongOneInput
 import all PowerGap.MidLongOneRemoval
 import all PowerGap.MidLongOrbitExclusion
 import all PowerGap.MidLongOrderInterpolator
@@ -1846,12 +1757,10 @@ import all PowerGap.MidLongPairBranch
 import all PowerGap.MidLongPairSmallCost
 import all PowerGap.MidLongPairedErrors
 import all PowerGap.MidLongPartOrbit
-import all PowerGap.MidLongPenaltyRotation
 import all PowerGap.MidLongPhaseCluster
 import all PowerGap.MidLongPowerFilter
 import all PowerGap.MidLongPrelude
 import all PowerGap.MidLongProjectionCapture
-import all PowerGap.MidLongRadiusVariation
 import all PowerGap.MidLongRayScore
 import all PowerGap.MidLongRealPhase
 import all PowerGap.MidLongRecord
@@ -1877,7 +1786,6 @@ import all PowerGap.MidLongTransposeBlocks
 import all PowerGap.MidLongTripleTerms
 import all PowerGap.MidLongTurnTolerance
 import all PowerGap.MidLongTwoAscents
-import all PowerGap.MidLongWeakObstruction
 import all PowerGap.MidLongWeightedDerivative
 import all PowerGap.MidLongWidth
 import all PowerGap.NestedDirect
@@ -1940,7 +1848,6 @@ import all PowerGap.DeepArcWindow
 import all PowerGap.DeepBalancedAdjoint
 import all PowerGap.DeepBalancedPieces
 import all PowerGap.DeepBiasedWord
-import all PowerGap.DeepCappedLoss
 import all PowerGap.DeepCheapScreen
 import all PowerGap.DeepCircleKernel
 import all PowerGap.DeepCoreCluster
@@ -1959,7 +1866,6 @@ import all PowerGap.DeepFieldSquareRecord
 import all PowerGap.DeepFifthRemainder
 import all PowerGap.DeepFittedScale
 import all PowerGap.DeepFlatPair
-import all PowerGap.DeepGaussianDeviation
 import all PowerGap.DeepGramDisplacement
 import all PowerGap.DeepGramTail
 import all PowerGap.DeepGramTarget
@@ -1970,11 +1876,9 @@ import all PowerGap.DeepKernelBase
 import all PowerGap.DeepKernelCost
 import all PowerGap.DeepLocalRigidity
 import all PowerGap.DeepMaxPower
-import all PowerGap.DeepMeanPenalty
 import all PowerGap.DeepMeetingPairs
 import all PowerGap.DeepMixedDiagonal
 import all PowerGap.DeepMixedEntry
-import all PowerGap.DeepOneInput
 import all PowerGap.DeepOneRemoval
 import all PowerGap.DeepOrbitExclusion
 import all PowerGap.DeepOrderInterpolator
@@ -1982,12 +1886,10 @@ import all PowerGap.DeepPairBranch
 import all PowerGap.DeepPairSmallCost
 import all PowerGap.DeepPairedErrors
 import all PowerGap.DeepPartOrbit
-import all PowerGap.DeepPenaltyRotation
 import all PowerGap.DeepPhaseCluster
 import all PowerGap.DeepPowerFilter
 import all PowerGap.DeepPrelude
 import all PowerGap.DeepProjectionCapture
-import all PowerGap.DeepRadiusVariation
 import all PowerGap.DeepRayScore
 import all PowerGap.DeepRealPhase
 import all PowerGap.DeepRecord
@@ -2013,7 +1915,6 @@ import all PowerGap.DeepTransposeBlocks
 import all PowerGap.DeepTripleTerms
 import all PowerGap.DeepTurnTolerance
 import all PowerGap.DeepTwoAscents
-import all PowerGap.DeepWeakObstruction
 import all PowerGap.DeepWeightedDerivative
 import all PowerGap.FineShadow
 import all PowerGap.ShorterAbelianScale
@@ -2035,7 +1936,6 @@ import all PowerGap.ShorterLongerArcWindow
 import all PowerGap.ShorterLongerBalancedAdjoint
 import all PowerGap.ShorterLongerBalancedPieces
 import all PowerGap.ShorterLongerBiasedWord
-import all PowerGap.ShorterLongerCappedLoss
 import all PowerGap.ShorterLongerCheapScreen
 import all PowerGap.ShorterLongerCircleKernel
 import all PowerGap.ShorterLongerCoreCluster
@@ -2054,7 +1954,6 @@ import all PowerGap.ShorterLongerFieldSquareRecord
 import all PowerGap.ShorterLongerFifthRemainder
 import all PowerGap.ShorterLongerFittedScale
 import all PowerGap.ShorterLongerFlatPair
-import all PowerGap.ShorterLongerGaussianDeviation
 import all PowerGap.ShorterLongerGramDisplacement
 import all PowerGap.ShorterLongerGramTail
 import all PowerGap.ShorterLongerGramTarget
@@ -2065,23 +1964,19 @@ import all PowerGap.ShorterLongerKernelBase
 import all PowerGap.ShorterLongerKernelCost
 import all PowerGap.ShorterLongerLocalRigidity
 import all PowerGap.ShorterLongerMaxPower
-import all PowerGap.ShorterLongerMeanPenalty
 import all PowerGap.ShorterLongerMeetingPairs
 import all PowerGap.ShorterLongerMixedDiagonal
 import all PowerGap.ShorterLongerMixedEntry
-import all PowerGap.ShorterLongerOneInput
 import all PowerGap.ShorterLongerOneRemoval
 import all PowerGap.ShorterLongerOrderInterpolator
 import all PowerGap.ShorterLongerPairBranch
 import all PowerGap.ShorterLongerPairSmallCost
 import all PowerGap.ShorterLongerPairedErrors
 import all PowerGap.ShorterLongerPartOrbit
-import all PowerGap.ShorterLongerPenaltyRotation
 import all PowerGap.ShorterLongerPhaseCluster
 import all PowerGap.ShorterLongerPowerFilter
 import all PowerGap.ShorterLongerPrelude
 import all PowerGap.ShorterLongerProjectionCapture
-import all PowerGap.ShorterLongerRadiusVariation
 import all PowerGap.ShorterLongerRayScore
 import all PowerGap.ShorterLongerRealPhase
 import all PowerGap.ShorterLongerRecord
@@ -2107,7 +2002,6 @@ import all PowerGap.ShorterLongerTransposeBlocks
 import all PowerGap.ShorterLongerTripleTerms
 import all PowerGap.ShorterLongerTurnTolerance
 import all PowerGap.ShorterLongerTwoAscents
-import all PowerGap.ShorterLongerWeakObstruction
 import all PowerGap.ShorterLongerWeightedDerivative
 import all PowerGap.ShorterLongerWidth
 import all PowerGap.ShorterOrderInterpolator
@@ -2123,22 +2017,14 @@ import all PowerGap.ShorterSymmetricDegree
 import all PowerGap.ShorterTermPrice
 import all PowerGap.ShorterWeakScale
 import all PowerGap.MeshReopen
-import all PowerGap.ShorterAdaptiveStop
-import all PowerGap.ShorterArcPath
-import all PowerGap.ShorterArcWindow
-import all PowerGap.ShorterBridgeRamsey
 import all PowerGap.ShorterRankUpgrade
 import all PowerGap.ShorterSquareCount
 import all PowerGap.TraceBudget
 import all PowerGap.FasterAbelianScale
-import all PowerGap.FasterAdaptiveStop
 import all PowerGap.FasterAnchoredCover
 import all PowerGap.FasterAngleSeparation
-import all PowerGap.FasterArcPath
 import all PowerGap.FasterArcRep
-import all PowerGap.FasterArcWindow
 import all PowerGap.FasterArrayWords
-import all PowerGap.FasterBridgeRamsey
 import all PowerGap.FasterBulkCycle
 import all PowerGap.FasterCappedLoss
 import all PowerGap.FasterCircleDeficit
@@ -2176,7 +2062,6 @@ import all PowerGap.FasterLongerArcWindow
 import all PowerGap.FasterLongerBalancedAdjoint
 import all PowerGap.FasterLongerBalancedPieces
 import all PowerGap.FasterLongerBiasedWord
-import all PowerGap.FasterLongerCappedLoss
 import all PowerGap.FasterLongerCheapScreen
 import all PowerGap.FasterLongerCircleKernel
 import all PowerGap.FasterLongerCoreCluster
@@ -2195,7 +2080,6 @@ import all PowerGap.FasterLongerFieldSquareRecord
 import all PowerGap.FasterLongerFifthRemainder
 import all PowerGap.FasterLongerFittedScale
 import all PowerGap.FasterLongerFlatPair
-import all PowerGap.FasterLongerGaussianDeviation
 import all PowerGap.FasterLongerGramDisplacement
 import all PowerGap.FasterLongerGramTail
 import all PowerGap.FasterLongerGramTarget
@@ -2206,23 +2090,19 @@ import all PowerGap.FasterLongerKernelBase
 import all PowerGap.FasterLongerKernelCost
 import all PowerGap.FasterLongerLocalRigidity
 import all PowerGap.FasterLongerMaxPower
-import all PowerGap.FasterLongerMeanPenalty
 import all PowerGap.FasterLongerMeetingPairs
 import all PowerGap.FasterLongerMixedDiagonal
 import all PowerGap.FasterLongerMixedEntry
-import all PowerGap.FasterLongerOneInput
 import all PowerGap.FasterLongerOneRemoval
 import all PowerGap.FasterLongerOrderInterpolator
 import all PowerGap.FasterLongerPairBranch
 import all PowerGap.FasterLongerPairSmallCost
 import all PowerGap.FasterLongerPairedErrors
 import all PowerGap.FasterLongerPartOrbit
-import all PowerGap.FasterLongerPenaltyRotation
 import all PowerGap.FasterLongerPhaseCluster
 import all PowerGap.FasterLongerPowerFilter
 import all PowerGap.FasterLongerPrelude
 import all PowerGap.FasterLongerProjectionCapture
-import all PowerGap.FasterLongerRadiusVariation
 import all PowerGap.FasterLongerRayScore
 import all PowerGap.FasterLongerRealPhase
 import all PowerGap.FasterLongerRecord
@@ -2248,7 +2128,6 @@ import all PowerGap.FasterLongerTransposeBlocks
 import all PowerGap.FasterLongerTripleTerms
 import all PowerGap.FasterLongerTurnTolerance
 import all PowerGap.FasterLongerTwoAscents
-import all PowerGap.FasterLongerWeakObstruction
 import all PowerGap.FasterLongerWeightedDerivative
 import all PowerGap.FasterLongerWidth
 import all PowerGap.FasterNearScalar
@@ -2300,7 +2179,6 @@ import all PowerGap.MidDeepArcWindow
 import all PowerGap.MidDeepBalancedAdjoint
 import all PowerGap.MidDeepBalancedPieces
 import all PowerGap.MidDeepBiasedWord
-import all PowerGap.MidDeepCappedLoss
 import all PowerGap.MidDeepCheapScreen
 import all PowerGap.MidDeepCircleKernel
 import all PowerGap.MidDeepCoreCluster
@@ -2319,7 +2197,6 @@ import all PowerGap.MidDeepFieldSquareRecord
 import all PowerGap.MidDeepFifthRemainder
 import all PowerGap.MidDeepFittedScale
 import all PowerGap.MidDeepFlatPair
-import all PowerGap.MidDeepGaussianDeviation
 import all PowerGap.MidDeepGramDisplacement
 import all PowerGap.MidDeepGramTail
 import all PowerGap.MidDeepGramTarget
@@ -2330,11 +2207,9 @@ import all PowerGap.MidDeepKernelBase
 import all PowerGap.MidDeepKernelCost
 import all PowerGap.MidDeepLocalRigidity
 import all PowerGap.MidDeepMaxPower
-import all PowerGap.MidDeepMeanPenalty
 import all PowerGap.MidDeepMeetingPairs
 import all PowerGap.MidDeepMixedDiagonal
 import all PowerGap.MidDeepMixedEntry
-import all PowerGap.MidDeepOneInput
 import all PowerGap.MidDeepOneRemoval
 import all PowerGap.MidDeepOrbitExclusion
 import all PowerGap.MidDeepOrderInterpolator
@@ -2342,12 +2217,10 @@ import all PowerGap.MidDeepPairBranch
 import all PowerGap.MidDeepPairSmallCost
 import all PowerGap.MidDeepPairedErrors
 import all PowerGap.MidDeepPartOrbit
-import all PowerGap.MidDeepPenaltyRotation
 import all PowerGap.MidDeepPhaseCluster
 import all PowerGap.MidDeepPowerFilter
 import all PowerGap.MidDeepPrelude
 import all PowerGap.MidDeepProjectionCapture
-import all PowerGap.MidDeepRadiusVariation
 import all PowerGap.MidDeepRayScore
 import all PowerGap.MidDeepRealPhase
 import all PowerGap.MidDeepRecord
@@ -2373,18 +2246,13 @@ import all PowerGap.MidDeepTransposeBlocks
 import all PowerGap.MidDeepTripleTerms
 import all PowerGap.MidDeepTurnTolerance
 import all PowerGap.MidDeepTwoAscents
-import all PowerGap.MidDeepWeakObstruction
 import all PowerGap.MidDeepWeightedDerivative
 import all PowerGap.SwiftScale
 import all PowerGap.ClosingAbelianScale
-import all PowerGap.ClosingAdaptiveStop
 import all PowerGap.ClosingAnchoredCover
 import all PowerGap.ClosingAngleSeparation
-import all PowerGap.ClosingArcPath
 import all PowerGap.ClosingArcRep
-import all PowerGap.ClosingArcWindow
 import all PowerGap.ClosingArrayWords
-import all PowerGap.ClosingBridgeRamsey
 import all PowerGap.ClosingBulkCycle
 import all PowerGap.ClosingCappedLoss
 import all PowerGap.ClosingCircleDeficit
@@ -2422,7 +2290,6 @@ import all PowerGap.ClosingLongerArcWindow
 import all PowerGap.ClosingLongerBalancedAdjoint
 import all PowerGap.ClosingLongerBalancedPieces
 import all PowerGap.ClosingLongerBiasedWord
-import all PowerGap.ClosingLongerCappedLoss
 import all PowerGap.ClosingLongerCheapScreen
 import all PowerGap.ClosingLongerCircleKernel
 import all PowerGap.ClosingLongerCoreCluster
@@ -2441,7 +2308,6 @@ import all PowerGap.ClosingLongerFieldSquareRecord
 import all PowerGap.ClosingLongerFifthRemainder
 import all PowerGap.ClosingLongerFittedScale
 import all PowerGap.ClosingLongerFlatPair
-import all PowerGap.ClosingLongerGaussianDeviation
 import all PowerGap.ClosingLongerGramDisplacement
 import all PowerGap.ClosingLongerGramTail
 import all PowerGap.ClosingLongerGramTarget
@@ -2452,23 +2318,19 @@ import all PowerGap.ClosingLongerKernelBase
 import all PowerGap.ClosingLongerKernelCost
 import all PowerGap.ClosingLongerLocalRigidity
 import all PowerGap.ClosingLongerMaxPower
-import all PowerGap.ClosingLongerMeanPenalty
 import all PowerGap.ClosingLongerMeetingPairs
 import all PowerGap.ClosingLongerMixedDiagonal
 import all PowerGap.ClosingLongerMixedEntry
-import all PowerGap.ClosingLongerOneInput
 import all PowerGap.ClosingLongerOneRemoval
 import all PowerGap.ClosingLongerOrderInterpolator
 import all PowerGap.ClosingLongerPairBranch
 import all PowerGap.ClosingLongerPairSmallCost
 import all PowerGap.ClosingLongerPairedErrors
 import all PowerGap.ClosingLongerPartOrbit
-import all PowerGap.ClosingLongerPenaltyRotation
 import all PowerGap.ClosingLongerPhaseCluster
 import all PowerGap.ClosingLongerPowerFilter
 import all PowerGap.ClosingLongerPrelude
 import all PowerGap.ClosingLongerProjectionCapture
-import all PowerGap.ClosingLongerRadiusVariation
 import all PowerGap.ClosingLongerRayScore
 import all PowerGap.ClosingLongerRealPhase
 import all PowerGap.ClosingLongerRecord
@@ -2494,7 +2356,6 @@ import all PowerGap.ClosingLongerTransposeBlocks
 import all PowerGap.ClosingLongerTripleTerms
 import all PowerGap.ClosingLongerTurnTolerance
 import all PowerGap.ClosingLongerTwoAscents
-import all PowerGap.ClosingLongerWeakObstruction
 import all PowerGap.ClosingLongerWeightedDerivative
 import all PowerGap.ClosingLongerWidth
 import all PowerGap.ClosingNearScalar
@@ -2546,7 +2407,6 @@ import all PowerGap.LowDeepArcWindow
 import all PowerGap.LowDeepBalancedAdjoint
 import all PowerGap.LowDeepBalancedPieces
 import all PowerGap.LowDeepBiasedWord
-import all PowerGap.LowDeepCappedLoss
 import all PowerGap.LowDeepCheapScreen
 import all PowerGap.LowDeepCircleKernel
 import all PowerGap.LowDeepCoreCluster
@@ -2565,7 +2425,6 @@ import all PowerGap.LowDeepFieldSquareRecord
 import all PowerGap.LowDeepFifthRemainder
 import all PowerGap.LowDeepFittedScale
 import all PowerGap.LowDeepFlatPair
-import all PowerGap.LowDeepGaussianDeviation
 import all PowerGap.LowDeepGramDisplacement
 import all PowerGap.LowDeepGramTail
 import all PowerGap.LowDeepGramTarget
@@ -2576,11 +2435,9 @@ import all PowerGap.LowDeepKernelBase
 import all PowerGap.LowDeepKernelCost
 import all PowerGap.LowDeepLocalRigidity
 import all PowerGap.LowDeepMaxPower
-import all PowerGap.LowDeepMeanPenalty
 import all PowerGap.LowDeepMeetingPairs
 import all PowerGap.LowDeepMixedDiagonal
 import all PowerGap.LowDeepMixedEntry
-import all PowerGap.LowDeepOneInput
 import all PowerGap.LowDeepOneRemoval
 import all PowerGap.LowDeepOrbitExclusion
 import all PowerGap.LowDeepOrderInterpolator
@@ -2588,12 +2445,10 @@ import all PowerGap.LowDeepPairBranch
 import all PowerGap.LowDeepPairSmallCost
 import all PowerGap.LowDeepPairedErrors
 import all PowerGap.LowDeepPartOrbit
-import all PowerGap.LowDeepPenaltyRotation
 import all PowerGap.LowDeepPhaseCluster
 import all PowerGap.LowDeepPowerFilter
 import all PowerGap.LowDeepPrelude
 import all PowerGap.LowDeepProjectionCapture
-import all PowerGap.LowDeepRadiusVariation
 import all PowerGap.LowDeepRayScore
 import all PowerGap.LowDeepRealPhase
 import all PowerGap.LowDeepRecord
@@ -2619,7 +2474,6 @@ import all PowerGap.LowDeepTransposeBlocks
 import all PowerGap.LowDeepTripleTerms
 import all PowerGap.LowDeepTurnTolerance
 import all PowerGap.LowDeepTwoAscents
-import all PowerGap.LowDeepWeakObstruction
 import all PowerGap.LowDeepWeightedDerivative
 import all PowerGap.LowLongAdaptiveWord
 import all PowerGap.LowLongArcStep
@@ -2627,7 +2481,6 @@ import all PowerGap.LowLongArcWindow
 import all PowerGap.LowLongBalancedAdjoint
 import all PowerGap.LowLongBalancedPieces
 import all PowerGap.LowLongBiasedWord
-import all PowerGap.LowLongCappedLoss
 import all PowerGap.LowLongCheapScreen
 import all PowerGap.LowLongChoice
 import all PowerGap.LowLongCircleKernel
@@ -2647,7 +2500,6 @@ import all PowerGap.LowLongFieldSquareRecord
 import all PowerGap.LowLongFifthRemainder
 import all PowerGap.LowLongFittedScale
 import all PowerGap.LowLongFlatPair
-import all PowerGap.LowLongGaussianDeviation
 import all PowerGap.LowLongGramDisplacement
 import all PowerGap.LowLongGramTail
 import all PowerGap.LowLongGramTarget
@@ -2658,11 +2510,9 @@ import all PowerGap.LowLongKernelBase
 import all PowerGap.LowLongKernelCost
 import all PowerGap.LowLongLocalRigidity
 import all PowerGap.LowLongMaxPower
-import all PowerGap.LowLongMeanPenalty
 import all PowerGap.LowLongMeetingPairs
 import all PowerGap.LowLongMixedDiagonal
 import all PowerGap.LowLongMixedEntry
-import all PowerGap.LowLongOneInput
 import all PowerGap.LowLongOneRemoval
 import all PowerGap.LowLongOrbitExclusion
 import all PowerGap.LowLongOrderInterpolator
@@ -2670,12 +2520,10 @@ import all PowerGap.LowLongPairBranch
 import all PowerGap.LowLongPairSmallCost
 import all PowerGap.LowLongPairedErrors
 import all PowerGap.LowLongPartOrbit
-import all PowerGap.LowLongPenaltyRotation
 import all PowerGap.LowLongPhaseCluster
 import all PowerGap.LowLongPowerFilter
 import all PowerGap.LowLongPrelude
 import all PowerGap.LowLongProjectionCapture
-import all PowerGap.LowLongRadiusVariation
 import all PowerGap.LowLongRayScore
 import all PowerGap.LowLongRealPhase
 import all PowerGap.LowLongRecord
@@ -2701,18 +2549,13 @@ import all PowerGap.LowLongTransposeBlocks
 import all PowerGap.LowLongTripleTerms
 import all PowerGap.LowLongTurnTolerance
 import all PowerGap.LowLongTwoAscents
-import all PowerGap.LowLongWeakObstruction
 import all PowerGap.LowLongWeightedDerivative
 import all PowerGap.LowLongWidth
 import all PowerGap.PaceAbelianScale
-import all PowerGap.PaceAdaptiveStop
 import all PowerGap.PaceAnchoredCover
 import all PowerGap.PaceAngleSeparation
-import all PowerGap.PaceArcPath
 import all PowerGap.PaceArcRep
-import all PowerGap.PaceArcWindow
 import all PowerGap.PaceArrayWords
-import all PowerGap.PaceBridgeRamsey
 import all PowerGap.PaceBulkCycle
 import all PowerGap.PaceCappedLoss
 import all PowerGap.PaceCircleDeficit
@@ -2750,7 +2593,6 @@ import all PowerGap.PaceLongerArcWindow
 import all PowerGap.PaceLongerBalancedAdjoint
 import all PowerGap.PaceLongerBalancedPieces
 import all PowerGap.PaceLongerBiasedWord
-import all PowerGap.PaceLongerCappedLoss
 import all PowerGap.PaceLongerCheapScreen
 import all PowerGap.PaceLongerCircleKernel
 import all PowerGap.PaceLongerCoreCluster
@@ -2769,7 +2611,6 @@ import all PowerGap.PaceLongerFieldSquareRecord
 import all PowerGap.PaceLongerFifthRemainder
 import all PowerGap.PaceLongerFittedScale
 import all PowerGap.PaceLongerFlatPair
-import all PowerGap.PaceLongerGaussianDeviation
 import all PowerGap.PaceLongerGramDisplacement
 import all PowerGap.PaceLongerGramTail
 import all PowerGap.PaceLongerGramTarget
@@ -2780,23 +2621,19 @@ import all PowerGap.PaceLongerKernelBase
 import all PowerGap.PaceLongerKernelCost
 import all PowerGap.PaceLongerLocalRigidity
 import all PowerGap.PaceLongerMaxPower
-import all PowerGap.PaceLongerMeanPenalty
 import all PowerGap.PaceLongerMeetingPairs
 import all PowerGap.PaceLongerMixedDiagonal
 import all PowerGap.PaceLongerMixedEntry
-import all PowerGap.PaceLongerOneInput
 import all PowerGap.PaceLongerOneRemoval
 import all PowerGap.PaceLongerOrderInterpolator
 import all PowerGap.PaceLongerPairBranch
 import all PowerGap.PaceLongerPairSmallCost
 import all PowerGap.PaceLongerPairedErrors
 import all PowerGap.PaceLongerPartOrbit
-import all PowerGap.PaceLongerPenaltyRotation
 import all PowerGap.PaceLongerPhaseCluster
 import all PowerGap.PaceLongerPowerFilter
 import all PowerGap.PaceLongerPrelude
 import all PowerGap.PaceLongerProjectionCapture
-import all PowerGap.PaceLongerRadiusVariation
 import all PowerGap.PaceLongerRayScore
 import all PowerGap.PaceLongerRealPhase
 import all PowerGap.PaceLongerRecord
@@ -2822,7 +2659,6 @@ import all PowerGap.PaceLongerTransposeBlocks
 import all PowerGap.PaceLongerTripleTerms
 import all PowerGap.PaceLongerTurnTolerance
 import all PowerGap.PaceLongerTwoAscents
-import all PowerGap.PaceLongerWeakObstruction
 import all PowerGap.PaceLongerWeightedDerivative
 import all PowerGap.PaceLongerWidth
 import all PowerGap.PaceNearScalar
@@ -2870,14 +2706,521 @@ import all PowerGap.PaceWeakScale
 import all PowerGap.PaceWordTest
 import all PowerGap.RangeThreeScale
 import all PowerGap.RangeTwoScale
-import all PowerGap.ClosingCheapScreen
+import all PowerGap.BriefAbelianScale
+import all PowerGap.BriefAdaptiveStop
+import all PowerGap.BriefAnchoredCover
+import all PowerGap.BriefAngleSeparation
+import all PowerGap.BriefArcNet
+import all PowerGap.BriefArcPath
+import all PowerGap.BriefArcRep
+import all PowerGap.BriefArrayWords
+import all PowerGap.BriefBridgeOrbit
+import all PowerGap.BriefBulkCycle
+import all PowerGap.BriefCappedLoss
+import all PowerGap.BriefCircleDeficit
+import all PowerGap.BriefConjugateMoments
+import all PowerGap.BriefCoreTrace
+import all PowerGap.BriefCountingBlock
+import all PowerGap.BriefCovariance
+import all PowerGap.BriefDeepAdaptiveWord
+import all PowerGap.BriefDeepArcStep
+import all PowerGap.BriefDeepArcWindow
+import all PowerGap.BriefDeepBalancedAdjoint
+import all PowerGap.BriefDeepBalancedPieces
+import all PowerGap.BriefDeepBiasedWord
+import all PowerGap.BriefDeepCheapScreen
+import all PowerGap.BriefDeepCircleKernel
+import all PowerGap.BriefDeepCoreCluster
+import all PowerGap.BriefDeepDesignAscent
+import all PowerGap.BriefDeepDiagonalNorm
+import all PowerGap.BriefDeepDiscAdvance
+import all PowerGap.BriefDeepDiscOrders
+import all PowerGap.BriefDeepDiscParseval
+import all PowerGap.BriefDeepDiscReturnTail
+import all PowerGap.BriefDeepDiscSlopes
+import all PowerGap.BriefDeepDisjointProduct
+import all PowerGap.BriefDeepEnergySpread
+import all PowerGap.BriefDeepFieldLine
+import all PowerGap.BriefDeepFieldReflection
+import all PowerGap.BriefDeepFieldSquareRecord
+import all PowerGap.BriefDeepFifthRemainder
+import all PowerGap.BriefDeepFittedScale
+import all PowerGap.BriefDeepFlatPair
+import all PowerGap.BriefDeepGramDisplacement
+import all PowerGap.BriefDeepGramTail
+import all PowerGap.BriefDeepGramTarget
+import all PowerGap.BriefDeepGramWeight
+import all PowerGap.BriefDeepIncidentPurity
+import all PowerGap.BriefDeepJoinedWeight
+import all PowerGap.BriefDeepKernelBase
+import all PowerGap.BriefDeepKernelCost
+import all PowerGap.BriefDeepLocalRigidity
+import all PowerGap.BriefDeepMaxPower
+import all PowerGap.BriefDeepMeetingPairs
+import all PowerGap.BriefDeepMixedDiagonal
+import all PowerGap.BriefDeepMixedEntry
+import all PowerGap.BriefDeepOneRemoval
+import all PowerGap.BriefDeepOrbitExclusion
+import all PowerGap.BriefDeepOrderInterpolator
+import all PowerGap.BriefDeepPairBranch
+import all PowerGap.BriefDeepPairSmallCost
+import all PowerGap.BriefDeepPairedErrors
+import all PowerGap.BriefDeepPartOrbit
+import all PowerGap.BriefDeepPhaseCluster
+import all PowerGap.BriefDeepPowerFilter
+import all PowerGap.BriefDeepPrelude
+import all PowerGap.BriefDeepProjectionCapture
+import all PowerGap.BriefDeepRayScore
+import all PowerGap.BriefDeepRealPhase
+import all PowerGap.BriefDeepRecord
+import all PowerGap.BriefDeepRectangularFactors
+import all PowerGap.BriefDeepRegroupSlot
+import all PowerGap.BriefDeepResponse
+import all PowerGap.BriefDeepRootAverage
+import all PowerGap.BriefDeepRotationMean
+import all PowerGap.BriefDeepSampleSelection
+import all PowerGap.BriefDeepScaledOverlap
+import all PowerGap.BriefDeepScaledRoom
+import all PowerGap.BriefDeepScreenTerm
+import all PowerGap.BriefDeepSelect
+import all PowerGap.BriefDeepShellCost
+import all PowerGap.BriefDeepSkewExpect
+import all PowerGap.BriefDeepStableSum
+import all PowerGap.BriefDeepStop
+import all PowerGap.BriefDeepSymmetricDegree
+import all PowerGap.BriefDeepTierFit
+import all PowerGap.BriefDeepTierSchedule
+import all PowerGap.BriefDeepTraceCost
+import all PowerGap.BriefDeepTransposeBlocks
+import all PowerGap.BriefDeepTripleTerms
+import all PowerGap.BriefDeepTurnTolerance
+import all PowerGap.BriefDeepTwoAscents
+import all PowerGap.BriefDeepWeightedDerivative
+import all PowerGap.BriefDiagonalSum
+import all PowerGap.BriefDiscComplex
+import all PowerGap.BriefDiscRegular
+import all PowerGap.BriefDiscReturnStart
+import all PowerGap.BriefDiscShift
+import all PowerGap.BriefFibreScore
+import all PowerGap.BriefFieldColumn
+import all PowerGap.BriefFifthVariance
+import all PowerGap.BriefFirstMoment
+import all PowerGap.BriefGaussianFour
+import all PowerGap.BriefGramBulk
+import all PowerGap.BriefGramCutoff
+import all PowerGap.BriefGramMean
+import all PowerGap.BriefGramOptionTrace
+import all PowerGap.BriefGramTrace
+import all PowerGap.BriefGramVacant
+import all PowerGap.BriefJetRoom
+import all PowerGap.BriefJetSeparation
+import all PowerGap.BriefJoinedRule
+import all PowerGap.BriefJointCluster
+import all PowerGap.BriefKernelFlip
+import all PowerGap.BriefKernelUnion
+import all PowerGap.BriefLocalChunkCell
+import all PowerGap.BriefLocalFitCount
+import all PowerGap.BriefLocalLadder
+import all PowerGap.BriefLocalProbes
+import all PowerGap.BriefLongerAdaptiveWord
+import all PowerGap.BriefLongerArcStep
+import all PowerGap.BriefLongerArcWindow
+import all PowerGap.BriefLongerBalancedAdjoint
+import all PowerGap.BriefLongerBalancedPieces
+import all PowerGap.BriefLongerBiasedWord
+import all PowerGap.BriefLongerCheapScreen
+import all PowerGap.BriefLongerCircleKernel
+import all PowerGap.BriefLongerCoreCluster
+import all PowerGap.BriefLongerDesignAscent
+import all PowerGap.BriefLongerDiagonalNorm
+import all PowerGap.BriefLongerDiscAdvance
+import all PowerGap.BriefLongerDiscOrders
+import all PowerGap.BriefLongerDiscParseval
+import all PowerGap.BriefLongerDiscReturnTail
+import all PowerGap.BriefLongerDiscSlopes
+import all PowerGap.BriefLongerDisjointProduct
+import all PowerGap.BriefLongerEnergySpread
+import all PowerGap.BriefLongerFieldLine
+import all PowerGap.BriefLongerFieldReflection
+import all PowerGap.BriefLongerFieldSquareRecord
+import all PowerGap.BriefLongerFifthRemainder
+import all PowerGap.BriefLongerFittedScale
+import all PowerGap.BriefLongerFlatPair
+import all PowerGap.BriefLongerGramDisplacement
+import all PowerGap.BriefLongerGramTail
+import all PowerGap.BriefLongerGramTarget
+import all PowerGap.BriefLongerGramWeight
+import all PowerGap.BriefLongerIncidentPurity
+import all PowerGap.BriefLongerJoinedWeight
+import all PowerGap.BriefLongerKernelBase
+import all PowerGap.BriefLongerKernelCost
+import all PowerGap.BriefLongerLocalRigidity
+import all PowerGap.BriefLongerMaxPower
+import all PowerGap.BriefLongerMeetingPairs
+import all PowerGap.BriefLongerMixedDiagonal
+import all PowerGap.BriefLongerMixedEntry
+import all PowerGap.BriefLongerOneRemoval
+import all PowerGap.BriefLongerOrderInterpolator
+import all PowerGap.BriefLongerPairBranch
+import all PowerGap.BriefLongerPairSmallCost
+import all PowerGap.BriefLongerPairedErrors
+import all PowerGap.BriefLongerPartOrbit
+import all PowerGap.BriefLongerPhaseCluster
+import all PowerGap.BriefLongerPowerFilter
+import all PowerGap.BriefLongerPrelude
+import all PowerGap.BriefLongerProjectionCapture
+import all PowerGap.BriefLongerRayScore
+import all PowerGap.BriefLongerRealPhase
+import all PowerGap.BriefLongerRecord
+import all PowerGap.BriefLongerRectangularFactors
+import all PowerGap.BriefLongerRegroupSlot
+import all PowerGap.BriefLongerResponse
+import all PowerGap.BriefLongerRootAverage
+import all PowerGap.BriefLongerRotationMean
+import all PowerGap.BriefLongerSampleSelection
+import all PowerGap.BriefLongerScaledOverlap
+import all PowerGap.BriefLongerScaledRoom
+import all PowerGap.BriefLongerScreenTerm
+import all PowerGap.BriefLongerSelect
+import all PowerGap.BriefLongerShellCost
+import all PowerGap.BriefLongerSkewExpect
+import all PowerGap.BriefLongerStableSum
+import all PowerGap.BriefLongerStop
+import all PowerGap.BriefLongerSymmetricDegree
+import all PowerGap.BriefLongerTierFit
+import all PowerGap.BriefLongerTierSchedule
+import all PowerGap.BriefLongerTraceCost
+import all PowerGap.BriefLongerTransposeBlocks
+import all PowerGap.BriefLongerTripleTerms
+import all PowerGap.BriefLongerTurnTolerance
+import all PowerGap.BriefLongerTwoAscents
+import all PowerGap.BriefLongerWeightedDerivative
+import all PowerGap.BriefLongerWidth
+import all PowerGap.BriefMatTensor
+import all PowerGap.BriefNearScalar
+import all PowerGap.BriefOpeningSafe
+import all PowerGap.BriefOrbitExclusion
+import all PowerGap.BriefOrderInterpolator
+import all PowerGap.BriefOutputIntegral
+import all PowerGap.BriefPaintSum
+import all PowerGap.BriefPairMass
+import all PowerGap.BriefPartialMotion
+import all PowerGap.BriefPartialOverlap
+import all PowerGap.BriefPhaseAverage
+import all PowerGap.BriefPlaneCommon
+import all PowerGap.BriefPowerCorrelation
+import all PowerGap.BriefPowerSieve
+import all PowerGap.BriefProjectedSkew
+import all PowerGap.BriefProjectionCapture
+import all PowerGap.BriefPulseCommutator
+import all PowerGap.BriefRadialField
+import all PowerGap.BriefRankBlock
+import all PowerGap.BriefRankUpgrade
+import all PowerGap.BriefRawFit
+import all PowerGap.BriefRayScore
+import all PowerGap.BriefRemovalBudget
+import all PowerGap.BriefRowContraction
+import all PowerGap.BriefScoreCost
+import all PowerGap.BriefScoreOdds
+import all PowerGap.BriefScoreRows
+import all PowerGap.BriefScreenExistence
+import all PowerGap.BriefScreenRow
+import all PowerGap.BriefSeparateLists
+import all PowerGap.BriefShieldedRule
+import all PowerGap.BriefSignedNoise
+import all PowerGap.BriefSixthLists
+import all PowerGap.BriefSixthRemainder
+import all PowerGap.BriefSixthTerms
+import all PowerGap.BriefSliceBounds
+import all PowerGap.BriefSlicePulse
+import all PowerGap.BriefSliceWord
+import all PowerGap.BriefSlotTest
+import all PowerGap.BriefSmallInitial
+import all PowerGap.BriefSparseProjection
+import all PowerGap.BriefSpectralMinor
+import all PowerGap.BriefSphericalCode
+import all PowerGap.BriefSpreadRise
+import all PowerGap.BriefSquareCount
+import all PowerGap.BriefSteadyLedger
+import all PowerGap.BriefSummandActions
+import all PowerGap.BriefSummandCore
+import all PowerGap.BriefSummandWindow
+import all PowerGap.BriefSymLaw
+import all PowerGap.BriefSymmetricDegree
+import all PowerGap.BriefTermMass
+import all PowerGap.BriefTermOuter
+import all PowerGap.BriefTermPrice
+import all PowerGap.BriefTermReject
+import all PowerGap.BriefThreeSlots
+import all PowerGap.BriefTierRemoval
+import all PowerGap.BriefTraceClip
+import all PowerGap.BriefTwiceInserts
+import all PowerGap.BriefTwoAscents
+import all PowerGap.BriefWalshFreeze
+import all PowerGap.BriefWalshTags
+import all PowerGap.BriefWeakScale
+import all PowerGap.BriefWordTest
+import all PowerGap.BriskAbelianScale
+import all PowerGap.BriskAdaptiveStop
+import all PowerGap.BriskAnchoredCover
+import all PowerGap.BriskAngleSeparation
+import all PowerGap.BriskArcPath
+import all PowerGap.BriskArcRep
+import all PowerGap.BriskArcWindow
+import all PowerGap.BriskArrayWords
+import all PowerGap.BriskBridgeRamsey
+import all PowerGap.BriskBulkCycle
+import all PowerGap.BriskCappedLoss
+import all PowerGap.BriskCheapScreen
+import all PowerGap.BriskCircleDeficit
+import all PowerGap.BriskConjugateMoments
+import all PowerGap.BriskCoreTrace
+import all PowerGap.BriskCountingBlock
+import all PowerGap.BriskCovariance
+import all PowerGap.BriskDeepAdaptiveWord
+import all PowerGap.BriskDeepArcStep
+import all PowerGap.BriskDeepArcWindow
+import all PowerGap.BriskDeepBalancedAdjoint
+import all PowerGap.BriskDeepBalancedPieces
+import all PowerGap.BriskDeepBiasedWord
+import all PowerGap.BriskDeepCheapScreen
+import all PowerGap.BriskDeepCircleKernel
+import all PowerGap.BriskDeepCoreCluster
+import all PowerGap.BriskDeepDesignAscent
+import all PowerGap.BriskDeepDiagonalNorm
+import all PowerGap.BriskDeepDiscAdvance
+import all PowerGap.BriskDeepDiscOrders
+import all PowerGap.BriskDeepDiscParseval
+import all PowerGap.BriskDeepDiscReturnTail
+import all PowerGap.BriskDeepDiscSlopes
+import all PowerGap.BriskDeepDisjointProduct
+import all PowerGap.BriskDeepEnergySpread
+import all PowerGap.BriskDeepFieldLine
+import all PowerGap.BriskDeepFieldReflection
+import all PowerGap.BriskDeepFieldSquareRecord
+import all PowerGap.BriskDeepFifthRemainder
+import all PowerGap.BriskDeepFittedScale
+import all PowerGap.BriskDeepFlatPair
+import all PowerGap.BriskDeepGramDisplacement
+import all PowerGap.BriskDeepGramTail
+import all PowerGap.BriskDeepGramTarget
+import all PowerGap.BriskDeepGramWeight
+import all PowerGap.BriskDeepIncidentPurity
+import all PowerGap.BriskDeepJoinedWeight
+import all PowerGap.BriskDeepKernelBase
+import all PowerGap.BriskDeepKernelCost
+import all PowerGap.BriskDeepLocalRigidity
+import all PowerGap.BriskDeepMaxPower
+import all PowerGap.BriskDeepMeetingPairs
+import all PowerGap.BriskDeepMixedDiagonal
+import all PowerGap.BriskDeepMixedEntry
+import all PowerGap.BriskDeepOneRemoval
+import all PowerGap.BriskDeepOrbitExclusion
+import all PowerGap.BriskDeepOrderInterpolator
+import all PowerGap.BriskDeepPairBranch
+import all PowerGap.BriskDeepPairSmallCost
+import all PowerGap.BriskDeepPairedErrors
+import all PowerGap.BriskDeepPartOrbit
+import all PowerGap.BriskDeepPhaseCluster
+import all PowerGap.BriskDeepPowerFilter
+import all PowerGap.BriskDeepPrelude
+import all PowerGap.BriskDeepProjectionCapture
+import all PowerGap.BriskDeepRayScore
+import all PowerGap.BriskDeepRealPhase
+import all PowerGap.BriskDeepRecord
+import all PowerGap.BriskDeepRectangularFactors
+import all PowerGap.BriskDeepRegroupSlot
+import all PowerGap.BriskDeepResponse
+import all PowerGap.BriskDeepRootAverage
+import all PowerGap.BriskDeepRotationMean
+import all PowerGap.BriskDeepSampleSelection
+import all PowerGap.BriskDeepScaledOverlap
+import all PowerGap.BriskDeepScaledRoom
+import all PowerGap.BriskDeepScreenTerm
+import all PowerGap.BriskDeepSelect
+import all PowerGap.BriskDeepShellCost
+import all PowerGap.BriskDeepSkewExpect
+import all PowerGap.BriskDeepStableSum
+import all PowerGap.BriskDeepStop
+import all PowerGap.BriskDeepSymmetricDegree
+import all PowerGap.BriskDeepTierFit
+import all PowerGap.BriskDeepTierSchedule
+import all PowerGap.BriskDeepTraceCost
+import all PowerGap.BriskDeepTransposeBlocks
+import all PowerGap.BriskDeepTripleTerms
+import all PowerGap.BriskDeepTurnTolerance
+import all PowerGap.BriskDeepTwoAscents
+import all PowerGap.BriskDeepWeightedDerivative
+import all PowerGap.BriskDiagonalSum
+import all PowerGap.BriskDiscComplex
+import all PowerGap.BriskDiscRegular
+import all PowerGap.BriskDiscReturnStart
+import all PowerGap.BriskDiscShift
+import all PowerGap.BriskFibreScore
+import all PowerGap.BriskFieldColumn
+import all PowerGap.BriskFifthVariance
+import all PowerGap.BriskFirstMoment
+import all PowerGap.BriskGaussianFour
+import all PowerGap.BriskGramBulk
+import all PowerGap.BriskGramCutoff
+import all PowerGap.BriskGramMean
+import all PowerGap.BriskGramOptionTrace
+import all PowerGap.BriskGramTrace
+import all PowerGap.BriskGramVacant
+import all PowerGap.BriskJetRoom
+import all PowerGap.BriskJetSeparation
+import all PowerGap.BriskJoinedRule
+import all PowerGap.BriskJointCluster
+import all PowerGap.BriskKernelFlip
+import all PowerGap.BriskKernelUnion
+import all PowerGap.BriskLocalChunkCell
+import all PowerGap.BriskLocalFitCount
+import all PowerGap.BriskLocalLadder
+import all PowerGap.BriskLocalProbes
+import all PowerGap.BriskLongerAdaptiveWord
+import all PowerGap.BriskLongerArcStep
+import all PowerGap.BriskLongerArcWindow
+import all PowerGap.BriskLongerBalancedAdjoint
+import all PowerGap.BriskLongerBalancedPieces
+import all PowerGap.BriskLongerBiasedWord
+import all PowerGap.BriskLongerCheapScreen
+import all PowerGap.BriskLongerCircleKernel
+import all PowerGap.BriskLongerCoreCluster
+import all PowerGap.BriskLongerDesignAscent
+import all PowerGap.BriskLongerDiagonalNorm
+import all PowerGap.BriskLongerDiscAdvance
+import all PowerGap.BriskLongerDiscOrders
+import all PowerGap.BriskLongerDiscParseval
+import all PowerGap.BriskLongerDiscReturnTail
+import all PowerGap.BriskLongerDiscSlopes
+import all PowerGap.BriskLongerDisjointProduct
+import all PowerGap.BriskLongerEnergySpread
+import all PowerGap.BriskLongerFieldLine
+import all PowerGap.BriskLongerFieldReflection
+import all PowerGap.BriskLongerFieldSquareRecord
+import all PowerGap.BriskLongerFifthRemainder
+import all PowerGap.BriskLongerFittedScale
+import all PowerGap.BriskLongerFlatPair
+import all PowerGap.BriskLongerGramDisplacement
+import all PowerGap.BriskLongerGramTail
+import all PowerGap.BriskLongerGramTarget
+import all PowerGap.BriskLongerGramWeight
+import all PowerGap.BriskLongerIncidentPurity
+import all PowerGap.BriskLongerJoinedWeight
+import all PowerGap.BriskLongerKernelBase
+import all PowerGap.BriskLongerKernelCost
+import all PowerGap.BriskLongerLocalRigidity
+import all PowerGap.BriskLongerMaxPower
+import all PowerGap.BriskLongerMeetingPairs
+import all PowerGap.BriskLongerMixedDiagonal
+import all PowerGap.BriskLongerMixedEntry
+import all PowerGap.BriskLongerOneRemoval
+import all PowerGap.BriskLongerOrderInterpolator
+import all PowerGap.BriskLongerPairBranch
+import all PowerGap.BriskLongerPairSmallCost
+import all PowerGap.BriskLongerPairedErrors
+import all PowerGap.BriskLongerPartOrbit
+import all PowerGap.BriskLongerPhaseCluster
+import all PowerGap.BriskLongerPowerFilter
+import all PowerGap.BriskLongerPrelude
+import all PowerGap.BriskLongerProjectionCapture
+import all PowerGap.BriskLongerRayScore
+import all PowerGap.BriskLongerRealPhase
+import all PowerGap.BriskLongerRecord
+import all PowerGap.BriskLongerRectangularFactors
+import all PowerGap.BriskLongerRegroupSlot
+import all PowerGap.BriskLongerResponse
+import all PowerGap.BriskLongerRootAverage
+import all PowerGap.BriskLongerRotationMean
+import all PowerGap.BriskLongerSampleSelection
+import all PowerGap.BriskLongerScaledOverlap
+import all PowerGap.BriskLongerScaledRoom
+import all PowerGap.BriskLongerScreenTerm
+import all PowerGap.BriskLongerSelect
+import all PowerGap.BriskLongerShellCost
+import all PowerGap.BriskLongerSkewExpect
+import all PowerGap.BriskLongerStableSum
+import all PowerGap.BriskLongerStop
+import all PowerGap.BriskLongerSymmetricDegree
+import all PowerGap.BriskLongerTierFit
+import all PowerGap.BriskLongerTierSchedule
+import all PowerGap.BriskLongerTraceCost
+import all PowerGap.BriskLongerTransposeBlocks
+import all PowerGap.BriskLongerTripleTerms
+import all PowerGap.BriskLongerTurnTolerance
+import all PowerGap.BriskLongerTwoAscents
+import all PowerGap.BriskLongerWeightedDerivative
+import all PowerGap.BriskLongerWidth
+import all PowerGap.BriskMatTensor
+import all PowerGap.BriskNearScalar
+import all PowerGap.BriskOpeningWindow
+import all PowerGap.BriskOrbitExclusion
+import all PowerGap.BriskOrderInterpolator
+import all PowerGap.BriskOutputIntegral
+import all PowerGap.BriskPaintSum
+import all PowerGap.BriskPairMass
+import all PowerGap.BriskPartialMotion
+import all PowerGap.BriskPartialOverlap
+import all PowerGap.BriskPhaseAverage
+import all PowerGap.BriskPlaneCommon
+import all PowerGap.BriskPowerSieve
+import all PowerGap.BriskProjectedSkew
+import all PowerGap.BriskProjectionCapture
+import all PowerGap.BriskPulseCommutator
+import all PowerGap.BriskRadialField
+import all PowerGap.BriskRankBlock
+import all PowerGap.BriskRankUpgrade
+import all PowerGap.BriskRawFit
+import all PowerGap.BriskRayScore
+import all PowerGap.BriskRemovalBudget
+import all PowerGap.BriskRootFactors
+import all PowerGap.BriskRowContraction
+import all PowerGap.BriskScoreCost
+import all PowerGap.BriskScoreOdds
+import all PowerGap.BriskScoreRows
+import all PowerGap.BriskScreenRow
+import all PowerGap.BriskSeparateLists
+import all PowerGap.BriskShieldedRule
+import all PowerGap.BriskSignedNoise
+import all PowerGap.BriskSixthLists
+import all PowerGap.BriskSixthRemainder
+import all PowerGap.BriskSixthTerms
+import all PowerGap.BriskSliceAlign
+import all PowerGap.BriskSliceComplex
+import all PowerGap.BriskSliceFourth
+import all PowerGap.BriskSlotTest
+import all PowerGap.BriskSmallInitial
+import all PowerGap.BriskSparseProjection
+import all PowerGap.BriskSpectralMinor
+import all PowerGap.BriskSphericalCode
+import all PowerGap.BriskSpreadRise
+import all PowerGap.BriskSquareCount
+import all PowerGap.BriskSteadyLedger
+import all PowerGap.BriskSummandActions
+import all PowerGap.BriskSummandPopulation
+import all PowerGap.BriskSummandTotal
+import all PowerGap.BriskSymLaw
+import all PowerGap.BriskSymmetricDegree
+import all PowerGap.BriskTermBoth
+import all PowerGap.BriskTermClock
+import all PowerGap.BriskTermEnd
+import all PowerGap.BriskTermPrice
+import all PowerGap.BriskThreeSlots
+import all PowerGap.BriskTierRemoval
+import all PowerGap.BriskTwiceInserts
+import all PowerGap.BriskTwoAscents
+import all PowerGap.BriskWalshFreeze
+import all PowerGap.BriskWalshTags
+import all PowerGap.BriskWeakScale
+import all PowerGap.BriskWindowPayments
+import all PowerGap.BriskWordTest
+import all PowerGap.ClosingBridgeStart
 import all PowerGap.ClosingDeepAdaptiveWord
 import all PowerGap.ClosingDeepArcStep
 import all PowerGap.ClosingDeepArcWindow
 import all PowerGap.ClosingDeepBalancedAdjoint
 import all PowerGap.ClosingDeepBalancedPieces
 import all PowerGap.ClosingDeepBiasedWord
-import all PowerGap.ClosingDeepCappedLoss
 import all PowerGap.ClosingDeepCheapScreen
 import all PowerGap.ClosingDeepCircleKernel
 import all PowerGap.ClosingDeepCoreCluster
@@ -2896,7 +3239,6 @@ import all PowerGap.ClosingDeepFieldSquareRecord
 import all PowerGap.ClosingDeepFifthRemainder
 import all PowerGap.ClosingDeepFittedScale
 import all PowerGap.ClosingDeepFlatPair
-import all PowerGap.ClosingDeepGaussianDeviation
 import all PowerGap.ClosingDeepGramDisplacement
 import all PowerGap.ClosingDeepGramTail
 import all PowerGap.ClosingDeepGramTarget
@@ -2907,11 +3249,9 @@ import all PowerGap.ClosingDeepKernelBase
 import all PowerGap.ClosingDeepKernelCost
 import all PowerGap.ClosingDeepLocalRigidity
 import all PowerGap.ClosingDeepMaxPower
-import all PowerGap.ClosingDeepMeanPenalty
 import all PowerGap.ClosingDeepMeetingPairs
 import all PowerGap.ClosingDeepMixedDiagonal
 import all PowerGap.ClosingDeepMixedEntry
-import all PowerGap.ClosingDeepOneInput
 import all PowerGap.ClosingDeepOneRemoval
 import all PowerGap.ClosingDeepOrbitExclusion
 import all PowerGap.ClosingDeepOrderInterpolator
@@ -2919,12 +3259,10 @@ import all PowerGap.ClosingDeepPairBranch
 import all PowerGap.ClosingDeepPairSmallCost
 import all PowerGap.ClosingDeepPairedErrors
 import all PowerGap.ClosingDeepPartOrbit
-import all PowerGap.ClosingDeepPenaltyRotation
 import all PowerGap.ClosingDeepPhaseCluster
 import all PowerGap.ClosingDeepPowerFilter
 import all PowerGap.ClosingDeepPrelude
 import all PowerGap.ClosingDeepProjectionCapture
-import all PowerGap.ClosingDeepRadiusVariation
 import all PowerGap.ClosingDeepRayScore
 import all PowerGap.ClosingDeepRealPhase
 import all PowerGap.ClosingDeepRecord
@@ -2950,38 +3288,370 @@ import all PowerGap.ClosingDeepTransposeBlocks
 import all PowerGap.ClosingDeepTripleTerms
 import all PowerGap.ClosingDeepTurnTolerance
 import all PowerGap.ClosingDeepTwoAscents
-import all PowerGap.ClosingDeepWeakObstruction
 import all PowerGap.ClosingDeepWeightedDerivative
 import all PowerGap.ClosingFifthVariance
+import all PowerGap.ClosingFourthTrace
+import all PowerGap.ClosingGapConflict
+import all PowerGap.ClosingGapImages
 import all PowerGap.ClosingGramMean
+import all PowerGap.ClosingKernelLoss
+import all PowerGap.ClosingLastPassAdaptiveWord
+import all PowerGap.ClosingLastPassArcStep
+import all PowerGap.ClosingLastPassArcWindow
+import all PowerGap.ClosingLastPassBalancedAdjoint
+import all PowerGap.ClosingLastPassBalancedPieces
+import all PowerGap.ClosingLastPassBiasedWord
+import all PowerGap.ClosingLastPassCheapScreen
+import all PowerGap.ClosingLastPassCircleKernel
+import all PowerGap.ClosingLastPassCoreCluster
+import all PowerGap.ClosingLastPassDesignAscent
+import all PowerGap.ClosingLastPassDiagonalNorm
+import all PowerGap.ClosingLastPassDiscAdvance
+import all PowerGap.ClosingLastPassDiscOrders
+import all PowerGap.ClosingLastPassDiscParseval
+import all PowerGap.ClosingLastPassDiscReturnTail
+import all PowerGap.ClosingLastPassDiscSlopes
+import all PowerGap.ClosingLastPassDisjointProduct
+import all PowerGap.ClosingLastPassEnergySpread
+import all PowerGap.ClosingLastPassFieldLine
+import all PowerGap.ClosingLastPassFieldReflection
+import all PowerGap.ClosingLastPassFieldSquareRecord
+import all PowerGap.ClosingLastPassFifthRemainder
+import all PowerGap.ClosingLastPassFittedScale
+import all PowerGap.ClosingLastPassFlatPair
+import all PowerGap.ClosingLastPassGramDisplacement
+import all PowerGap.ClosingLastPassGramTail
+import all PowerGap.ClosingLastPassGramTarget
+import all PowerGap.ClosingLastPassGramWeight
+import all PowerGap.ClosingLastPassIncidentPurity
+import all PowerGap.ClosingLastPassJoinedWeight
+import all PowerGap.ClosingLastPassKernelBase
+import all PowerGap.ClosingLastPassKernelCost
+import all PowerGap.ClosingLastPassLocalRigidity
+import all PowerGap.ClosingLastPassMaxPower
+import all PowerGap.ClosingLastPassMeetingPairs
+import all PowerGap.ClosingLastPassMixedDiagonal
+import all PowerGap.ClosingLastPassMixedEntry
+import all PowerGap.ClosingLastPassOneRemoval
+import all PowerGap.ClosingLastPassOrbitExclusion
+import all PowerGap.ClosingLastPassOrderInterpolator
+import all PowerGap.ClosingLastPassPairBranch
+import all PowerGap.ClosingLastPassPairSmallCost
+import all PowerGap.ClosingLastPassPairedErrors
+import all PowerGap.ClosingLastPassPartOrbit
+import all PowerGap.ClosingLastPassPhaseCluster
+import all PowerGap.ClosingLastPassPowerFilter
+import all PowerGap.ClosingLastPassPrelude
+import all PowerGap.ClosingLastPassProjectionCapture
+import all PowerGap.ClosingLastPassRayScore
+import all PowerGap.ClosingLastPassRealPhase
+import all PowerGap.ClosingLastPassRecord
+import all PowerGap.ClosingLastPassRectangularFactors
+import all PowerGap.ClosingLastPassRegroupSlot
+import all PowerGap.ClosingLastPassResponse
+import all PowerGap.ClosingLastPassRootAverage
+import all PowerGap.ClosingLastPassRotationMean
+import all PowerGap.ClosingLastPassSampleSelection
+import all PowerGap.ClosingLastPassScaledOverlap
+import all PowerGap.ClosingLastPassScaledRoom
+import all PowerGap.ClosingLastPassScreenTerm
+import all PowerGap.ClosingLastPassSelect
+import all PowerGap.ClosingLastPassShellCost
+import all PowerGap.ClosingLastPassSkewExpect
+import all PowerGap.ClosingLastPassStableSum
+import all PowerGap.ClosingLastPassStop
+import all PowerGap.ClosingLastPassSymmetricDegree
+import all PowerGap.ClosingLastPassTierFit
+import all PowerGap.ClosingLastPassTierSchedule
+import all PowerGap.ClosingLastPassTraceCost
+import all PowerGap.ClosingLastPassTransposeBlocks
+import all PowerGap.ClosingLastPassTripleTerms
+import all PowerGap.ClosingLastPassTurnTolerance
+import all PowerGap.ClosingLastPassTwoAscents
+import all PowerGap.ClosingLastPassWeightedDerivative
+import all PowerGap.ClosingLineFit
 import all PowerGap.ClosingMatTensor
-import all PowerGap.ClosingOpeningWindow
+import all PowerGap.ClosingOpeningOrbit
 import all PowerGap.ClosingPaintSum
 import all PowerGap.ClosingPartialOverlap
-import all PowerGap.ClosingRootFactors
+import all PowerGap.ClosingPaymentChoices
 import all PowerGap.ClosingRowContraction
+import all PowerGap.ClosingScoreRoom
+import all PowerGap.ClosingScreenRank
+import all PowerGap.ClosingSecondAscent
 import all PowerGap.ClosingSeparateLists
 import all PowerGap.ClosingSixthLists
 import all PowerGap.ClosingSixthRemainder
 import all PowerGap.ClosingSixthTerms
-import all PowerGap.ClosingSliceAlign
-import all PowerGap.ClosingSliceComplex
-import all PowerGap.ClosingSliceFourth
-import all PowerGap.ClosingSummandPopulation
-import all PowerGap.ClosingSummandTotal
-import all PowerGap.ClosingTermBoth
-import all PowerGap.ClosingTermClock
-import all PowerGap.ClosingTermEnd
+import all PowerGap.ClosingSliceEntries
+import all PowerGap.ClosingSliceSlots
+import all PowerGap.ClosingSummandNoStart
+import all PowerGap.ClosingTermAllClose
+import all PowerGap.ClosingTermCount
+import all PowerGap.ClosingTermTolls
 import all PowerGap.ClosingThreeSlots
-import all PowerGap.ClosingWindowPayments
-import all PowerGap.FasterCheapScreen
+import all PowerGap.CompactAbelianScale
+import all PowerGap.CompactAdaptiveStop
+import all PowerGap.CompactAnchoredCover
+import all PowerGap.CompactAngleSeparation
+import all PowerGap.CompactArcPath
+import all PowerGap.CompactArcRep
+import all PowerGap.CompactArcWindow
+import all PowerGap.CompactArrayWords
+import all PowerGap.CompactBridgeRamsey
+import all PowerGap.CompactBulkCycle
+import all PowerGap.CompactCappedLoss
+import all PowerGap.CompactCheapScreen
+import all PowerGap.CompactCircleDeficit
+import all PowerGap.CompactConjugateMoments
+import all PowerGap.CompactCoreTrace
+import all PowerGap.CompactCountingBlock
+import all PowerGap.CompactCovariance
+import all PowerGap.CompactDeepAdaptiveWord
+import all PowerGap.CompactDeepArcStep
+import all PowerGap.CompactDeepArcWindow
+import all PowerGap.CompactDeepBalancedAdjoint
+import all PowerGap.CompactDeepBalancedPieces
+import all PowerGap.CompactDeepBiasedWord
+import all PowerGap.CompactDeepCheapScreen
+import all PowerGap.CompactDeepCircleKernel
+import all PowerGap.CompactDeepCoreCluster
+import all PowerGap.CompactDeepDesignAscent
+import all PowerGap.CompactDeepDiagonalNorm
+import all PowerGap.CompactDeepDiscAdvance
+import all PowerGap.CompactDeepDiscOrders
+import all PowerGap.CompactDeepDiscParseval
+import all PowerGap.CompactDeepDiscReturnTail
+import all PowerGap.CompactDeepDiscSlopes
+import all PowerGap.CompactDeepDisjointProduct
+import all PowerGap.CompactDeepEnergySpread
+import all PowerGap.CompactDeepFieldLine
+import all PowerGap.CompactDeepFieldReflection
+import all PowerGap.CompactDeepFieldSquareRecord
+import all PowerGap.CompactDeepFifthRemainder
+import all PowerGap.CompactDeepFittedScale
+import all PowerGap.CompactDeepFlatPair
+import all PowerGap.CompactDeepGramDisplacement
+import all PowerGap.CompactDeepGramTail
+import all PowerGap.CompactDeepGramTarget
+import all PowerGap.CompactDeepGramWeight
+import all PowerGap.CompactDeepIncidentPurity
+import all PowerGap.CompactDeepJoinedWeight
+import all PowerGap.CompactDeepKernelBase
+import all PowerGap.CompactDeepKernelCost
+import all PowerGap.CompactDeepLocalRigidity
+import all PowerGap.CompactDeepMaxPower
+import all PowerGap.CompactDeepMeetingPairs
+import all PowerGap.CompactDeepMixedDiagonal
+import all PowerGap.CompactDeepMixedEntry
+import all PowerGap.CompactDeepOneRemoval
+import all PowerGap.CompactDeepOrbitExclusion
+import all PowerGap.CompactDeepOrderInterpolator
+import all PowerGap.CompactDeepPairBranch
+import all PowerGap.CompactDeepPairSmallCost
+import all PowerGap.CompactDeepPairedErrors
+import all PowerGap.CompactDeepPartOrbit
+import all PowerGap.CompactDeepPhaseCluster
+import all PowerGap.CompactDeepPowerFilter
+import all PowerGap.CompactDeepPrelude
+import all PowerGap.CompactDeepProjectionCapture
+import all PowerGap.CompactDeepRayScore
+import all PowerGap.CompactDeepRealPhase
+import all PowerGap.CompactDeepRecord
+import all PowerGap.CompactDeepRectangularFactors
+import all PowerGap.CompactDeepRegroupSlot
+import all PowerGap.CompactDeepResponse
+import all PowerGap.CompactDeepRootAverage
+import all PowerGap.CompactDeepRotationMean
+import all PowerGap.CompactDeepSampleSelection
+import all PowerGap.CompactDeepScaledOverlap
+import all PowerGap.CompactDeepScaledRoom
+import all PowerGap.CompactDeepScreenTerm
+import all PowerGap.CompactDeepSelect
+import all PowerGap.CompactDeepShellCost
+import all PowerGap.CompactDeepSkewExpect
+import all PowerGap.CompactDeepStableSum
+import all PowerGap.CompactDeepStop
+import all PowerGap.CompactDeepSymmetricDegree
+import all PowerGap.CompactDeepTierFit
+import all PowerGap.CompactDeepTierSchedule
+import all PowerGap.CompactDeepTraceCost
+import all PowerGap.CompactDeepTransposeBlocks
+import all PowerGap.CompactDeepTripleTerms
+import all PowerGap.CompactDeepTurnTolerance
+import all PowerGap.CompactDeepTwoAscents
+import all PowerGap.CompactDeepWeightedDerivative
+import all PowerGap.CompactDiagonalSum
+import all PowerGap.CompactDiscComplex
+import all PowerGap.CompactDiscRegular
+import all PowerGap.CompactDiscReturnStart
+import all PowerGap.CompactDiscShift
+import all PowerGap.CompactFibreScore
+import all PowerGap.CompactFieldColumn
+import all PowerGap.CompactFifthVariance
+import all PowerGap.CompactFirstMoment
+import all PowerGap.CompactGaussianFour
+import all PowerGap.CompactGramBulk
+import all PowerGap.CompactGramCutoff
+import all PowerGap.CompactGramMean
+import all PowerGap.CompactGramOptionTrace
+import all PowerGap.CompactGramTrace
+import all PowerGap.CompactGramVacant
+import all PowerGap.CompactJetRoom
+import all PowerGap.CompactJetSeparation
+import all PowerGap.CompactJoinedRule
+import all PowerGap.CompactJointCluster
+import all PowerGap.CompactKernelFlip
+import all PowerGap.CompactKernelUnion
+import all PowerGap.CompactLocalChunkCell
+import all PowerGap.CompactLocalFitCount
+import all PowerGap.CompactLocalLadder
+import all PowerGap.CompactLocalProbes
+import all PowerGap.CompactLongerAdaptiveWord
+import all PowerGap.CompactLongerArcStep
+import all PowerGap.CompactLongerArcWindow
+import all PowerGap.CompactLongerBalancedAdjoint
+import all PowerGap.CompactLongerBalancedPieces
+import all PowerGap.CompactLongerBiasedWord
+import all PowerGap.CompactLongerCheapScreen
+import all PowerGap.CompactLongerCircleKernel
+import all PowerGap.CompactLongerCoreCluster
+import all PowerGap.CompactLongerDesignAscent
+import all PowerGap.CompactLongerDiagonalNorm
+import all PowerGap.CompactLongerDiscAdvance
+import all PowerGap.CompactLongerDiscOrders
+import all PowerGap.CompactLongerDiscParseval
+import all PowerGap.CompactLongerDiscReturnTail
+import all PowerGap.CompactLongerDiscSlopes
+import all PowerGap.CompactLongerDisjointProduct
+import all PowerGap.CompactLongerEnergySpread
+import all PowerGap.CompactLongerFieldLine
+import all PowerGap.CompactLongerFieldReflection
+import all PowerGap.CompactLongerFieldSquareRecord
+import all PowerGap.CompactLongerFifthRemainder
+import all PowerGap.CompactLongerFittedScale
+import all PowerGap.CompactLongerFlatPair
+import all PowerGap.CompactLongerGramDisplacement
+import all PowerGap.CompactLongerGramTail
+import all PowerGap.CompactLongerGramTarget
+import all PowerGap.CompactLongerGramWeight
+import all PowerGap.CompactLongerIncidentPurity
+import all PowerGap.CompactLongerJoinedWeight
+import all PowerGap.CompactLongerKernelBase
+import all PowerGap.CompactLongerKernelCost
+import all PowerGap.CompactLongerLocalRigidity
+import all PowerGap.CompactLongerMaxPower
+import all PowerGap.CompactLongerMeetingPairs
+import all PowerGap.CompactLongerMixedDiagonal
+import all PowerGap.CompactLongerMixedEntry
+import all PowerGap.CompactLongerOneRemoval
+import all PowerGap.CompactLongerOrderInterpolator
+import all PowerGap.CompactLongerPairBranch
+import all PowerGap.CompactLongerPairSmallCost
+import all PowerGap.CompactLongerPairedErrors
+import all PowerGap.CompactLongerPartOrbit
+import all PowerGap.CompactLongerPhaseCluster
+import all PowerGap.CompactLongerPowerFilter
+import all PowerGap.CompactLongerPrelude
+import all PowerGap.CompactLongerProjectionCapture
+import all PowerGap.CompactLongerRayScore
+import all PowerGap.CompactLongerRealPhase
+import all PowerGap.CompactLongerRecord
+import all PowerGap.CompactLongerRectangularFactors
+import all PowerGap.CompactLongerRegroupSlot
+import all PowerGap.CompactLongerResponse
+import all PowerGap.CompactLongerRootAverage
+import all PowerGap.CompactLongerRotationMean
+import all PowerGap.CompactLongerSampleSelection
+import all PowerGap.CompactLongerScaledOverlap
+import all PowerGap.CompactLongerScaledRoom
+import all PowerGap.CompactLongerScreenTerm
+import all PowerGap.CompactLongerSelect
+import all PowerGap.CompactLongerShellCost
+import all PowerGap.CompactLongerSkewExpect
+import all PowerGap.CompactLongerStableSum
+import all PowerGap.CompactLongerStop
+import all PowerGap.CompactLongerSymmetricDegree
+import all PowerGap.CompactLongerTierFit
+import all PowerGap.CompactLongerTierSchedule
+import all PowerGap.CompactLongerTraceCost
+import all PowerGap.CompactLongerTransposeBlocks
+import all PowerGap.CompactLongerTripleTerms
+import all PowerGap.CompactLongerTurnTolerance
+import all PowerGap.CompactLongerTwoAscents
+import all PowerGap.CompactLongerWeightedDerivative
+import all PowerGap.CompactLongerWidth
+import all PowerGap.CompactMatTensor
+import all PowerGap.CompactNearScalar
+import all PowerGap.CompactOpeningWindow
+import all PowerGap.CompactOrbitExclusion
+import all PowerGap.CompactOrderInterpolator
+import all PowerGap.CompactOutputIntegral
+import all PowerGap.CompactPaintSum
+import all PowerGap.CompactPairMass
+import all PowerGap.CompactPartialMotion
+import all PowerGap.CompactPartialOverlap
+import all PowerGap.CompactPhaseAverage
+import all PowerGap.CompactPlaneCommon
+import all PowerGap.CompactPowerSieve
+import all PowerGap.CompactProjectedSkew
+import all PowerGap.CompactProjectionCapture
+import all PowerGap.CompactPulseCommutator
+import all PowerGap.CompactRadialField
+import all PowerGap.CompactRankBlock
+import all PowerGap.CompactRankUpgrade
+import all PowerGap.CompactRawFit
+import all PowerGap.CompactRayScore
+import all PowerGap.CompactRemovalBudget
+import all PowerGap.CompactRootFactors
+import all PowerGap.CompactRowContraction
+import all PowerGap.CompactScoreCost
+import all PowerGap.CompactScoreOdds
+import all PowerGap.CompactScoreRows
+import all PowerGap.CompactScreenRow
+import all PowerGap.CompactSeparateLists
+import all PowerGap.CompactShieldedRule
+import all PowerGap.CompactSignedNoise
+import all PowerGap.CompactSixthLists
+import all PowerGap.CompactSixthRemainder
+import all PowerGap.CompactSixthTerms
+import all PowerGap.CompactSliceAlign
+import all PowerGap.CompactSliceComplex
+import all PowerGap.CompactSliceFourth
+import all PowerGap.CompactSlotTest
+import all PowerGap.CompactSmallInitial
+import all PowerGap.CompactSparseProjection
+import all PowerGap.CompactSpectralMinor
+import all PowerGap.CompactSphericalCode
+import all PowerGap.CompactSpreadRise
+import all PowerGap.CompactSquareCount
+import all PowerGap.CompactSteadyLedger
+import all PowerGap.CompactSummandActions
+import all PowerGap.CompactSummandPopulation
+import all PowerGap.CompactSummandTotal
+import all PowerGap.CompactSymLaw
+import all PowerGap.CompactSymmetricDegree
+import all PowerGap.CompactTermBoth
+import all PowerGap.CompactTermClock
+import all PowerGap.CompactTermEnd
+import all PowerGap.CompactTermPrice
+import all PowerGap.CompactThreeSlots
+import all PowerGap.CompactTierRemoval
+import all PowerGap.CompactTwiceInserts
+import all PowerGap.CompactTwoAscents
+import all PowerGap.CompactWalshFreeze
+import all PowerGap.CompactWalshTags
+import all PowerGap.CompactWeakScale
+import all PowerGap.CompactWindowPayments
+import all PowerGap.CompactWordTest
+import all PowerGap.DensityRescale
+import all PowerGap.FasterBridgeStart
 import all PowerGap.FasterDeepAdaptiveWord
 import all PowerGap.FasterDeepArcStep
 import all PowerGap.FasterDeepArcWindow
 import all PowerGap.FasterDeepBalancedAdjoint
 import all PowerGap.FasterDeepBalancedPieces
 import all PowerGap.FasterDeepBiasedWord
-import all PowerGap.FasterDeepCappedLoss
 import all PowerGap.FasterDeepCheapScreen
 import all PowerGap.FasterDeepCircleKernel
 import all PowerGap.FasterDeepCoreCluster
@@ -3000,7 +3670,6 @@ import all PowerGap.FasterDeepFieldSquareRecord
 import all PowerGap.FasterDeepFifthRemainder
 import all PowerGap.FasterDeepFittedScale
 import all PowerGap.FasterDeepFlatPair
-import all PowerGap.FasterDeepGaussianDeviation
 import all PowerGap.FasterDeepGramDisplacement
 import all PowerGap.FasterDeepGramTail
 import all PowerGap.FasterDeepGramTarget
@@ -3011,11 +3680,9 @@ import all PowerGap.FasterDeepKernelBase
 import all PowerGap.FasterDeepKernelCost
 import all PowerGap.FasterDeepLocalRigidity
 import all PowerGap.FasterDeepMaxPower
-import all PowerGap.FasterDeepMeanPenalty
 import all PowerGap.FasterDeepMeetingPairs
 import all PowerGap.FasterDeepMixedDiagonal
 import all PowerGap.FasterDeepMixedEntry
-import all PowerGap.FasterDeepOneInput
 import all PowerGap.FasterDeepOneRemoval
 import all PowerGap.FasterDeepOrbitExclusion
 import all PowerGap.FasterDeepOrderInterpolator
@@ -3023,12 +3690,10 @@ import all PowerGap.FasterDeepPairBranch
 import all PowerGap.FasterDeepPairSmallCost
 import all PowerGap.FasterDeepPairedErrors
 import all PowerGap.FasterDeepPartOrbit
-import all PowerGap.FasterDeepPenaltyRotation
 import all PowerGap.FasterDeepPhaseCluster
 import all PowerGap.FasterDeepPowerFilter
 import all PowerGap.FasterDeepPrelude
 import all PowerGap.FasterDeepProjectionCapture
-import all PowerGap.FasterDeepRadiusVariation
 import all PowerGap.FasterDeepRayScore
 import all PowerGap.FasterDeepRealPhase
 import all PowerGap.FasterDeepRecord
@@ -3054,302 +3719,366 @@ import all PowerGap.FasterDeepTransposeBlocks
 import all PowerGap.FasterDeepTripleTerms
 import all PowerGap.FasterDeepTurnTolerance
 import all PowerGap.FasterDeepTwoAscents
-import all PowerGap.FasterDeepWeakObstruction
 import all PowerGap.FasterDeepWeightedDerivative
 import all PowerGap.FasterFifthVariance
+import all PowerGap.FasterFourthTrace
+import all PowerGap.FasterGapConflict
+import all PowerGap.FasterGapImages
 import all PowerGap.FasterGramMean
+import all PowerGap.FasterKernelLoss
+import all PowerGap.FasterLastPassAdaptiveWord
+import all PowerGap.FasterLastPassArcStep
+import all PowerGap.FasterLastPassArcWindow
+import all PowerGap.FasterLastPassBalancedAdjoint
+import all PowerGap.FasterLastPassBalancedPieces
+import all PowerGap.FasterLastPassBiasedWord
+import all PowerGap.FasterLastPassCheapScreen
+import all PowerGap.FasterLastPassCircleKernel
+import all PowerGap.FasterLastPassCoreCluster
+import all PowerGap.FasterLastPassDesignAscent
+import all PowerGap.FasterLastPassDiagonalNorm
+import all PowerGap.FasterLastPassDiscAdvance
+import all PowerGap.FasterLastPassDiscOrders
+import all PowerGap.FasterLastPassDiscParseval
+import all PowerGap.FasterLastPassDiscReturnTail
+import all PowerGap.FasterLastPassDiscSlopes
+import all PowerGap.FasterLastPassDisjointProduct
+import all PowerGap.FasterLastPassEnergySpread
+import all PowerGap.FasterLastPassFieldLine
+import all PowerGap.FasterLastPassFieldReflection
+import all PowerGap.FasterLastPassFieldSquareRecord
+import all PowerGap.FasterLastPassFifthRemainder
+import all PowerGap.FasterLastPassFittedScale
+import all PowerGap.FasterLastPassFlatPair
+import all PowerGap.FasterLastPassGramDisplacement
+import all PowerGap.FasterLastPassGramTail
+import all PowerGap.FasterLastPassGramTarget
+import all PowerGap.FasterLastPassGramWeight
+import all PowerGap.FasterLastPassIncidentPurity
+import all PowerGap.FasterLastPassJoinedWeight
+import all PowerGap.FasterLastPassKernelBase
+import all PowerGap.FasterLastPassKernelCost
+import all PowerGap.FasterLastPassLocalRigidity
+import all PowerGap.FasterLastPassMaxPower
+import all PowerGap.FasterLastPassMeetingPairs
+import all PowerGap.FasterLastPassMixedDiagonal
+import all PowerGap.FasterLastPassMixedEntry
+import all PowerGap.FasterLastPassOneRemoval
+import all PowerGap.FasterLastPassOrbitExclusion
+import all PowerGap.FasterLastPassOrderInterpolator
+import all PowerGap.FasterLastPassPairBranch
+import all PowerGap.FasterLastPassPairSmallCost
+import all PowerGap.FasterLastPassPairedErrors
+import all PowerGap.FasterLastPassPartOrbit
+import all PowerGap.FasterLastPassPhaseCluster
+import all PowerGap.FasterLastPassPowerFilter
+import all PowerGap.FasterLastPassPrelude
+import all PowerGap.FasterLastPassProjectionCapture
+import all PowerGap.FasterLastPassRayScore
+import all PowerGap.FasterLastPassRealPhase
+import all PowerGap.FasterLastPassRecord
+import all PowerGap.FasterLastPassRectangularFactors
+import all PowerGap.FasterLastPassRegroupSlot
+import all PowerGap.FasterLastPassResponse
+import all PowerGap.FasterLastPassRootAverage
+import all PowerGap.FasterLastPassRotationMean
+import all PowerGap.FasterLastPassSampleSelection
+import all PowerGap.FasterLastPassScaledOverlap
+import all PowerGap.FasterLastPassScaledRoom
+import all PowerGap.FasterLastPassScreenTerm
+import all PowerGap.FasterLastPassSelect
+import all PowerGap.FasterLastPassShellCost
+import all PowerGap.FasterLastPassSkewExpect
+import all PowerGap.FasterLastPassStableSum
+import all PowerGap.FasterLastPassStop
+import all PowerGap.FasterLastPassSymmetricDegree
+import all PowerGap.FasterLastPassTierFit
+import all PowerGap.FasterLastPassTierSchedule
+import all PowerGap.FasterLastPassTraceCost
+import all PowerGap.FasterLastPassTransposeBlocks
+import all PowerGap.FasterLastPassTripleTerms
+import all PowerGap.FasterLastPassTurnTolerance
+import all PowerGap.FasterLastPassTwoAscents
+import all PowerGap.FasterLastPassWeightedDerivative
+import all PowerGap.FasterLineFit
 import all PowerGap.FasterMatTensor
-import all PowerGap.FasterOpeningWindow
+import all PowerGap.FasterOpeningOrbit
 import all PowerGap.FasterPaintSum
 import all PowerGap.FasterPartialOverlap
-import all PowerGap.FasterRootFactors
+import all PowerGap.FasterPaymentChoices
 import all PowerGap.FasterRowContraction
+import all PowerGap.FasterScoreRoom
+import all PowerGap.FasterScreenRank
+import all PowerGap.FasterSecondAscent
 import all PowerGap.FasterSeparateLists
 import all PowerGap.FasterSixthLists
 import all PowerGap.FasterSixthRemainder
 import all PowerGap.FasterSixthTerms
-import all PowerGap.FasterSliceAlign
-import all PowerGap.FasterSliceComplex
-import all PowerGap.FasterSliceFourth
-import all PowerGap.FasterSummandPopulation
-import all PowerGap.FasterSummandTotal
-import all PowerGap.FasterTermBoth
-import all PowerGap.FasterTermClock
-import all PowerGap.FasterTermEnd
+import all PowerGap.FasterSliceEntries
+import all PowerGap.FasterSliceSlots
+import all PowerGap.FasterSummandNoStart
+import all PowerGap.FasterTermAllClose
+import all PowerGap.FasterTermCount
+import all PowerGap.FasterTermTolls
 import all PowerGap.FasterThreeSlots
-import all PowerGap.FasterWindowPayments
-import all PowerGap.IntervalAbelianScale
-import all PowerGap.IntervalAdaptiveStop
-import all PowerGap.IntervalAnchoredCover
-import all PowerGap.IntervalAngleSeparation
-import all PowerGap.IntervalArcPath
-import all PowerGap.IntervalArcRep
-import all PowerGap.IntervalArcWindow
-import all PowerGap.IntervalArrayWords
-import all PowerGap.IntervalBridgeRamsey
-import all PowerGap.IntervalBulkCycle
-import all PowerGap.IntervalCappedLoss
-import all PowerGap.IntervalCircleDeficit
-import all PowerGap.IntervalConjugateMoments
-import all PowerGap.IntervalCoreCover
-import all PowerGap.IntervalCoreTrace
-import all PowerGap.IntervalCountingBlock
-import all PowerGap.IntervalCovariance
-import all PowerGap.IntervalCutSets
-import all PowerGap.IntervalDiagonalSum
-import all PowerGap.IntervalDiscComplex
-import all PowerGap.IntervalDiscRegular
-import all PowerGap.IntervalDiscReturnStart
-import all PowerGap.IntervalDiscShift
-import all PowerGap.IntervalEndWeight
-import all PowerGap.IntervalFibreScore
-import all PowerGap.IntervalFieldColumn
-import all PowerGap.IntervalFirstMoment
-import all PowerGap.IntervalFixedRange
-import all PowerGap.IntervalFourCap
-import all PowerGap.IntervalGaussianFour
-import all PowerGap.IntervalGcdCost
-import all PowerGap.IntervalGramBulk
-import all PowerGap.IntervalGramCutoff
-import all PowerGap.IntervalGramOptionTrace
-import all PowerGap.IntervalGramTrace
-import all PowerGap.IntervalGramVacant
-import all PowerGap.IntervalJetRoom
-import all PowerGap.IntervalJetSeparation
-import all PowerGap.IntervalJoinedRule
-import all PowerGap.IntervalJointCluster
-import all PowerGap.IntervalKernelFlip
-import all PowerGap.IntervalKernelUnion
-import all PowerGap.IntervalLocalChunkCell
-import all PowerGap.IntervalLocalFitCount
-import all PowerGap.IntervalLocalLadder
-import all PowerGap.IntervalLocalProbes
-import all PowerGap.IntervalLongerAdaptiveWord
-import all PowerGap.IntervalLongerArcStep
-import all PowerGap.IntervalLongerArcWindow
-import all PowerGap.IntervalLongerBalancedAdjoint
-import all PowerGap.IntervalLongerBalancedPieces
-import all PowerGap.IntervalLongerBiasedWord
-import all PowerGap.IntervalLongerCappedLoss
-import all PowerGap.IntervalLongerCheapScreen
-import all PowerGap.IntervalLongerCircleKernel
-import all PowerGap.IntervalLongerCoreCluster
-import all PowerGap.IntervalLongerDesignAscent
-import all PowerGap.IntervalLongerDiagonalNorm
-import all PowerGap.IntervalLongerDiscAdvance
-import all PowerGap.IntervalLongerDiscOrders
-import all PowerGap.IntervalLongerDiscParseval
-import all PowerGap.IntervalLongerDiscReturnTail
-import all PowerGap.IntervalLongerDiscSlopes
-import all PowerGap.IntervalLongerDisjointProduct
-import all PowerGap.IntervalLongerEnergySpread
-import all PowerGap.IntervalLongerFieldLine
-import all PowerGap.IntervalLongerFieldReflection
-import all PowerGap.IntervalLongerFieldSquareRecord
-import all PowerGap.IntervalLongerFifthRemainder
-import all PowerGap.IntervalLongerFittedScale
-import all PowerGap.IntervalLongerFlatPair
-import all PowerGap.IntervalLongerGaussianDeviation
-import all PowerGap.IntervalLongerGramDisplacement
-import all PowerGap.IntervalLongerGramTail
-import all PowerGap.IntervalLongerGramTarget
-import all PowerGap.IntervalLongerGramWeight
-import all PowerGap.IntervalLongerIncidentPurity
-import all PowerGap.IntervalLongerJoinedWeight
-import all PowerGap.IntervalLongerKernelBase
-import all PowerGap.IntervalLongerKernelCost
-import all PowerGap.IntervalLongerLocalRigidity
-import all PowerGap.IntervalLongerMaxPower
-import all PowerGap.IntervalLongerMeanPenalty
-import all PowerGap.IntervalLongerMeetingPairs
-import all PowerGap.IntervalLongerMixedDiagonal
-import all PowerGap.IntervalLongerMixedEntry
-import all PowerGap.IntervalLongerOneInput
-import all PowerGap.IntervalLongerOneRemoval
-import all PowerGap.IntervalLongerOrbitExclusion
-import all PowerGap.IntervalLongerOrderInterpolator
-import all PowerGap.IntervalLongerPairBranch
-import all PowerGap.IntervalLongerPairSmallCost
-import all PowerGap.IntervalLongerPairedErrors
-import all PowerGap.IntervalLongerPartOrbit
-import all PowerGap.IntervalLongerPenaltyRotation
-import all PowerGap.IntervalLongerPhaseCluster
-import all PowerGap.IntervalLongerPowerFilter
-import all PowerGap.IntervalLongerPrelude
-import all PowerGap.IntervalLongerProjectionCapture
-import all PowerGap.IntervalLongerRadiusVariation
-import all PowerGap.IntervalLongerRayScore
-import all PowerGap.IntervalLongerRealPhase
-import all PowerGap.IntervalLongerRecord
-import all PowerGap.IntervalLongerRectangularFactors
-import all PowerGap.IntervalLongerRegroupSlot
-import all PowerGap.IntervalLongerResponse
-import all PowerGap.IntervalLongerRootAverage
-import all PowerGap.IntervalLongerRotationMean
-import all PowerGap.IntervalLongerSampleSelection
-import all PowerGap.IntervalLongerScaledOverlap
-import all PowerGap.IntervalLongerScaledRoom
-import all PowerGap.IntervalLongerScreenTerm
-import all PowerGap.IntervalLongerSelect
-import all PowerGap.IntervalLongerShellCost
-import all PowerGap.IntervalLongerSkewExpect
-import all PowerGap.IntervalLongerStableSum
-import all PowerGap.IntervalLongerStop
-import all PowerGap.IntervalLongerSymmetricDegree
-import all PowerGap.IntervalLongerTierFit
-import all PowerGap.IntervalLongerTierSchedule
-import all PowerGap.IntervalLongerTraceCost
-import all PowerGap.IntervalLongerTransposeBlocks
-import all PowerGap.IntervalLongerTripleTerms
-import all PowerGap.IntervalLongerTurnTolerance
-import all PowerGap.IntervalLongerTwoAscents
-import all PowerGap.IntervalLongerWeakObstruction
-import all PowerGap.IntervalLongerWeightedDerivative
-import all PowerGap.IntervalLongerWidth
-import all PowerGap.IntervalMatFrame
-import all PowerGap.IntervalNearScalar
-import all PowerGap.IntervalOrbitExclusion
-import all PowerGap.IntervalOrbitRestart
-import all PowerGap.IntervalOrderInterpolator
-import all PowerGap.IntervalOutputIntegral
-import all PowerGap.IntervalPaddedEnergy
-import all PowerGap.IntervalPaintEnergy
-import all PowerGap.IntervalPairMass
-import all PowerGap.IntervalPartialMotion
-import all PowerGap.IntervalPhaseAverage
-import all PowerGap.IntervalPilotAdaptiveWord
-import all PowerGap.IntervalPilotArcStep
-import all PowerGap.IntervalPilotArcWindow
-import all PowerGap.IntervalPilotBalancedAdjoint
-import all PowerGap.IntervalPilotBalancedPieces
-import all PowerGap.IntervalPilotBiasedWord
-import all PowerGap.IntervalPilotCappedLoss
-import all PowerGap.IntervalPilotCheapScreen
-import all PowerGap.IntervalPilotCircleKernel
-import all PowerGap.IntervalPilotCoreCluster
-import all PowerGap.IntervalPilotDesignAscent
-import all PowerGap.IntervalPilotDiagonalNorm
-import all PowerGap.IntervalPilotDiscAdvance
-import all PowerGap.IntervalPilotDiscOrders
-import all PowerGap.IntervalPilotDiscParseval
-import all PowerGap.IntervalPilotDiscReturnTail
-import all PowerGap.IntervalPilotDiscSlopes
-import all PowerGap.IntervalPilotDisjointProduct
-import all PowerGap.IntervalPilotEnergySpread
-import all PowerGap.IntervalPilotFieldLine
-import all PowerGap.IntervalPilotFieldReflection
-import all PowerGap.IntervalPilotFieldSquareRecord
-import all PowerGap.IntervalPilotFifthRemainder
-import all PowerGap.IntervalPilotFittedScale
-import all PowerGap.IntervalPilotFlatPair
-import all PowerGap.IntervalPilotGaussianDeviation
-import all PowerGap.IntervalPilotGramDisplacement
-import all PowerGap.IntervalPilotGramTail
-import all PowerGap.IntervalPilotGramTarget
-import all PowerGap.IntervalPilotGramWeight
-import all PowerGap.IntervalPilotIncidentPurity
-import all PowerGap.IntervalPilotJoinedWeight
-import all PowerGap.IntervalPilotKernelBase
-import all PowerGap.IntervalPilotKernelCost
-import all PowerGap.IntervalPilotLocalRigidity
-import all PowerGap.IntervalPilotMaxPower
-import all PowerGap.IntervalPilotMeanPenalty
-import all PowerGap.IntervalPilotMeetingPairs
-import all PowerGap.IntervalPilotMixedDiagonal
-import all PowerGap.IntervalPilotMixedEntry
-import all PowerGap.IntervalPilotOneInput
-import all PowerGap.IntervalPilotOneRemoval
-import all PowerGap.IntervalPilotOrderInterpolator
-import all PowerGap.IntervalPilotPairBranch
-import all PowerGap.IntervalPilotPairSmallCost
-import all PowerGap.IntervalPilotPairedErrors
-import all PowerGap.IntervalPilotPartOrbit
-import all PowerGap.IntervalPilotPenaltyRotation
-import all PowerGap.IntervalPilotPhaseCluster
-import all PowerGap.IntervalPilotPowerFilter
-import all PowerGap.IntervalPilotProjectionCapture
-import all PowerGap.IntervalPilotRadiusVariation
-import all PowerGap.IntervalPilotRayScore
-import all PowerGap.IntervalPilotRealPhase
-import all PowerGap.IntervalPilotRecord
-import all PowerGap.IntervalPilotRectangularFactors
-import all PowerGap.IntervalPilotRegroupSlot
-import all PowerGap.IntervalPilotResponse
-import all PowerGap.IntervalPilotRootAverage
-import all PowerGap.IntervalPilotRotationMean
-import all PowerGap.IntervalPilotSampleSelection
-import all PowerGap.IntervalPilotScaledOverlap
-import all PowerGap.IntervalPilotScaledRoom
-import all PowerGap.IntervalPilotScreenTerm
-import all PowerGap.IntervalPilotShellCost
-import all PowerGap.IntervalPilotSkewExpect
-import all PowerGap.IntervalPilotStableSum
-import all PowerGap.IntervalPilotSymmetricDegree
-import all PowerGap.IntervalPilotTierFit
-import all PowerGap.IntervalPilotTierSchedule
-import all PowerGap.IntervalPilotTraceCost
-import all PowerGap.IntervalPilotTransposeBlocks
-import all PowerGap.IntervalPilotTripleTerms
-import all PowerGap.IntervalPilotTurnTolerance
-import all PowerGap.IntervalPilotTwoAscents
-import all PowerGap.IntervalPilotWeakObstruction
-import all PowerGap.IntervalPilotWeightedDerivative
-import all PowerGap.IntervalPlaneCommon
-import all PowerGap.IntervalPowerSieve
-import all PowerGap.IntervalProjectedSkew
-import all PowerGap.IntervalProjectionCapture
-import all PowerGap.IntervalPulseCommutator
-import all PowerGap.IntervalQuadMean
-import all PowerGap.IntervalRadialField
-import all PowerGap.IntervalRankBlock
-import all PowerGap.IntervalRankUpgrade
-import all PowerGap.IntervalRawFit
-import all PowerGap.IntervalRayScore
-import all PowerGap.IntervalRemovalBudget
-import all PowerGap.IntervalRootBand
-import all PowerGap.IntervalSampleCost
-import all PowerGap.IntervalScoreCost
-import all PowerGap.IntervalScoreOdds
-import all PowerGap.IntervalScoreRows
-import all PowerGap.IntervalScreenRow
-import all PowerGap.IntervalShieldedRule
-import all PowerGap.IntervalSignedNoise
-import all PowerGap.IntervalSliceConflict
-import all PowerGap.IntervalSliceOrbit
-import all PowerGap.IntervalSliceProjection
-import all PowerGap.IntervalSlotPairs
-import all PowerGap.IntervalSlotQuadruples
-import all PowerGap.IntervalSlotTest
-import all PowerGap.IntervalSmallInitial
-import all PowerGap.IntervalSparseProduct
-import all PowerGap.IntervalSparseProjection
-import all PowerGap.IntervalSpectralMinor
-import all PowerGap.IntervalSphericalCode
-import all PowerGap.IntervalSpreadRise
-import all PowerGap.IntervalSquareCount
-import all PowerGap.IntervalSteadyLedger
-import all PowerGap.IntervalSummandActions
-import all PowerGap.IntervalSummandEstimates
-import all PowerGap.IntervalSymLaw
-import all PowerGap.IntervalSymmetricDegree
-import all PowerGap.IntervalTermFinish
-import all PowerGap.IntervalTermLabels
-import all PowerGap.IntervalTermPrice
-import all PowerGap.IntervalTermPriceAll
-import all PowerGap.IntervalTierRemoval
-import all PowerGap.IntervalTwiceInserts
-import all PowerGap.IntervalTwoAscents
-import all PowerGap.IntervalWalshFreeze
-import all PowerGap.IntervalWalshTags
-import all PowerGap.IntervalWeakScale
-import all PowerGap.IntervalWordTest
+import all PowerGap.FineAbelianScale
+import all PowerGap.FineAdaptiveStop
+import all PowerGap.FineAnchoredCover
+import all PowerGap.FineAngleSeparation
+import all PowerGap.FineArcPath
+import all PowerGap.FineArcRep
+import all PowerGap.FineArcWindow
+import all PowerGap.FineArrayWords
+import all PowerGap.FineBridgeRamsey
+import all PowerGap.FineBulkCycle
+import all PowerGap.FineCappedLoss
+import all PowerGap.FineCircleDeficit
+import all PowerGap.FineConjugateMoments
+import all PowerGap.FineCoreCover
+import all PowerGap.FineCoreTrace
+import all PowerGap.FineCountingBlock
+import all PowerGap.FineCovariance
+import all PowerGap.FineCutSets
+import all PowerGap.FineDiagonalSum
+import all PowerGap.FineDiscComplex
+import all PowerGap.FineDiscRegular
+import all PowerGap.FineDiscReturnStart
+import all PowerGap.FineDiscShift
+import all PowerGap.FineEndWeight
+import all PowerGap.FineFibreScore
+import all PowerGap.FineFieldColumn
+import all PowerGap.FineFirstMoment
+import all PowerGap.FineFixedRange
+import all PowerGap.FineFourCap
+import all PowerGap.FineGaussianFour
+import all PowerGap.FineGcdCost
+import all PowerGap.FineGramBulk
+import all PowerGap.FineGramCutoff
+import all PowerGap.FineGramOptionTrace
+import all PowerGap.FineGramTrace
+import all PowerGap.FineGramVacant
+import all PowerGap.FineJetRoom
+import all PowerGap.FineJetSeparation
+import all PowerGap.FineJoinedRule
+import all PowerGap.FineJointCluster
+import all PowerGap.FineKernelFlip
+import all PowerGap.FineKernelUnion
+import all PowerGap.FineLocalChunkCell
+import all PowerGap.FineLocalFitCount
+import all PowerGap.FineLocalLadder
+import all PowerGap.FineLocalProbes
+import all PowerGap.FineLongerAdaptiveWord
+import all PowerGap.FineLongerArcStep
+import all PowerGap.FineLongerArcWindow
+import all PowerGap.FineLongerBalancedAdjoint
+import all PowerGap.FineLongerBalancedPieces
+import all PowerGap.FineLongerBiasedWord
+import all PowerGap.FineLongerCheapScreen
+import all PowerGap.FineLongerCircleKernel
+import all PowerGap.FineLongerCoreCluster
+import all PowerGap.FineLongerDesignAscent
+import all PowerGap.FineLongerDiagonalNorm
+import all PowerGap.FineLongerDiscAdvance
+import all PowerGap.FineLongerDiscOrders
+import all PowerGap.FineLongerDiscParseval
+import all PowerGap.FineLongerDiscReturnTail
+import all PowerGap.FineLongerDiscSlopes
+import all PowerGap.FineLongerDisjointProduct
+import all PowerGap.FineLongerEnergySpread
+import all PowerGap.FineLongerFieldLine
+import all PowerGap.FineLongerFieldReflection
+import all PowerGap.FineLongerFieldSquareRecord
+import all PowerGap.FineLongerFifthRemainder
+import all PowerGap.FineLongerFittedScale
+import all PowerGap.FineLongerFlatPair
+import all PowerGap.FineLongerGramDisplacement
+import all PowerGap.FineLongerGramTail
+import all PowerGap.FineLongerGramTarget
+import all PowerGap.FineLongerGramWeight
+import all PowerGap.FineLongerIncidentPurity
+import all PowerGap.FineLongerJoinedWeight
+import all PowerGap.FineLongerKernelBase
+import all PowerGap.FineLongerKernelCost
+import all PowerGap.FineLongerLocalRigidity
+import all PowerGap.FineLongerMaxPower
+import all PowerGap.FineLongerMeetingPairs
+import all PowerGap.FineLongerMixedDiagonal
+import all PowerGap.FineLongerMixedEntry
+import all PowerGap.FineLongerOneRemoval
+import all PowerGap.FineLongerOrbitExclusion
+import all PowerGap.FineLongerOrderInterpolator
+import all PowerGap.FineLongerPairBranch
+import all PowerGap.FineLongerPairSmallCost
+import all PowerGap.FineLongerPairedErrors
+import all PowerGap.FineLongerPartOrbit
+import all PowerGap.FineLongerPhaseCluster
+import all PowerGap.FineLongerPowerFilter
+import all PowerGap.FineLongerPrelude
+import all PowerGap.FineLongerProjectionCapture
+import all PowerGap.FineLongerRayScore
+import all PowerGap.FineLongerRealPhase
+import all PowerGap.FineLongerRecord
+import all PowerGap.FineLongerRectangularFactors
+import all PowerGap.FineLongerRegroupSlot
+import all PowerGap.FineLongerResponse
+import all PowerGap.FineLongerRootAverage
+import all PowerGap.FineLongerRotationMean
+import all PowerGap.FineLongerSampleSelection
+import all PowerGap.FineLongerScaledOverlap
+import all PowerGap.FineLongerScaledRoom
+import all PowerGap.FineLongerScreenTerm
+import all PowerGap.FineLongerSelect
+import all PowerGap.FineLongerShellCost
+import all PowerGap.FineLongerSkewExpect
+import all PowerGap.FineLongerStableSum
+import all PowerGap.FineLongerStop
+import all PowerGap.FineLongerSymmetricDegree
+import all PowerGap.FineLongerTierFit
+import all PowerGap.FineLongerTierSchedule
+import all PowerGap.FineLongerTraceCost
+import all PowerGap.FineLongerTransposeBlocks
+import all PowerGap.FineLongerTripleTerms
+import all PowerGap.FineLongerTurnTolerance
+import all PowerGap.FineLongerTwoAscents
+import all PowerGap.FineLongerWeightedDerivative
+import all PowerGap.FineLongerWidth
+import all PowerGap.FineMatFrame
+import all PowerGap.FineNearScalar
+import all PowerGap.FineOrbitExclusion
+import all PowerGap.FineOrbitRestart
+import all PowerGap.FineOrderInterpolator
+import all PowerGap.FineOutputIntegral
+import all PowerGap.FinePaddedEnergy
+import all PowerGap.FinePaintEnergy
+import all PowerGap.FinePairMass
+import all PowerGap.FinePartialMotion
+import all PowerGap.FinePhaseAverage
+import all PowerGap.FinePilotAdaptiveWord
+import all PowerGap.FinePilotArcStep
+import all PowerGap.FinePilotArcWindow
+import all PowerGap.FinePilotBalancedAdjoint
+import all PowerGap.FinePilotBalancedPieces
+import all PowerGap.FinePilotBiasedWord
+import all PowerGap.FinePilotCheapScreen
+import all PowerGap.FinePilotCircleKernel
+import all PowerGap.FinePilotCoreCluster
+import all PowerGap.FinePilotDesignAscent
+import all PowerGap.FinePilotDiagonalNorm
+import all PowerGap.FinePilotDiscAdvance
+import all PowerGap.FinePilotDiscOrders
+import all PowerGap.FinePilotDiscParseval
+import all PowerGap.FinePilotDiscReturnTail
+import all PowerGap.FinePilotDiscSlopes
+import all PowerGap.FinePilotDisjointProduct
+import all PowerGap.FinePilotEnergySpread
+import all PowerGap.FinePilotFieldLine
+import all PowerGap.FinePilotFieldReflection
+import all PowerGap.FinePilotFieldSquareRecord
+import all PowerGap.FinePilotFifthRemainder
+import all PowerGap.FinePilotFittedScale
+import all PowerGap.FinePilotFlatPair
+import all PowerGap.FinePilotGramDisplacement
+import all PowerGap.FinePilotGramTail
+import all PowerGap.FinePilotGramTarget
+import all PowerGap.FinePilotGramWeight
+import all PowerGap.FinePilotIncidentPurity
+import all PowerGap.FinePilotJoinedWeight
+import all PowerGap.FinePilotKernelBase
+import all PowerGap.FinePilotKernelCost
+import all PowerGap.FinePilotLocalRigidity
+import all PowerGap.FinePilotMaxPower
+import all PowerGap.FinePilotMeetingPairs
+import all PowerGap.FinePilotMixedDiagonal
+import all PowerGap.FinePilotMixedEntry
+import all PowerGap.FinePilotOneRemoval
+import all PowerGap.FinePilotOrderInterpolator
+import all PowerGap.FinePilotPairBranch
+import all PowerGap.FinePilotPairSmallCost
+import all PowerGap.FinePilotPairedErrors
+import all PowerGap.FinePilotPartOrbit
+import all PowerGap.FinePilotPhaseCluster
+import all PowerGap.FinePilotPowerFilter
+import all PowerGap.FinePilotProjectionCapture
+import all PowerGap.FinePilotRayScore
+import all PowerGap.FinePilotRealPhase
+import all PowerGap.FinePilotRecord
+import all PowerGap.FinePilotRectangularFactors
+import all PowerGap.FinePilotRegroupSlot
+import all PowerGap.FinePilotResponse
+import all PowerGap.FinePilotRootAverage
+import all PowerGap.FinePilotRotationMean
+import all PowerGap.FinePilotSampleSelection
+import all PowerGap.FinePilotScaledOverlap
+import all PowerGap.FinePilotScaledRoom
+import all PowerGap.FinePilotScreenTerm
+import all PowerGap.FinePilotShellCost
+import all PowerGap.FinePilotSkewExpect
+import all PowerGap.FinePilotStableSum
+import all PowerGap.FinePilotSymmetricDegree
+import all PowerGap.FinePilotTierFit
+import all PowerGap.FinePilotTierSchedule
+import all PowerGap.FinePilotTraceCost
+import all PowerGap.FinePilotTransposeBlocks
+import all PowerGap.FinePilotTripleTerms
+import all PowerGap.FinePilotTurnTolerance
+import all PowerGap.FinePilotTwoAscents
+import all PowerGap.FinePilotWeightedDerivative
+import all PowerGap.FinePlaneCommon
+import all PowerGap.FinePowerSieve
+import all PowerGap.FineProjectedSkew
+import all PowerGap.FineProjectionCapture
+import all PowerGap.FinePulseCommutator
+import all PowerGap.FineQuadMean
+import all PowerGap.FineRadialField
+import all PowerGap.FineRankBlock
+import all PowerGap.FineRankUpgrade
+import all PowerGap.FineRawFit
+import all PowerGap.FineRayScore
+import all PowerGap.FineRemovalBudget
+import all PowerGap.FineRootBand
+import all PowerGap.FineSampleCost
+import all PowerGap.FineScoreCost
+import all PowerGap.FineScoreOdds
+import all PowerGap.FineScoreRows
+import all PowerGap.FineScreenRow
+import all PowerGap.FineShieldedRule
+import all PowerGap.FineSignedNoise
+import all PowerGap.FineSliceConflict
+import all PowerGap.FineSliceOrbit
+import all PowerGap.FineSliceProjection
+import all PowerGap.FineSlotPairs
+import all PowerGap.FineSlotQuadruples
+import all PowerGap.FineSlotTest
+import all PowerGap.FineSmallInitial
+import all PowerGap.FineSparseProduct
+import all PowerGap.FineSparseProjection
+import all PowerGap.FineSpectralMinor
+import all PowerGap.FineSphericalCode
+import all PowerGap.FineSpreadRise
+import all PowerGap.FineSquareCount
+import all PowerGap.FineSteadyLedger
+import all PowerGap.FineSummandActions
+import all PowerGap.FineSummandEstimates
+import all PowerGap.FineSymLaw
+import all PowerGap.FineSymmetricDegree
+import all PowerGap.FineTermFinish
+import all PowerGap.FineTermLabels
+import all PowerGap.FineTermPrice
+import all PowerGap.FineTermPriceAll
+import all PowerGap.FineTierRemoval
+import all PowerGap.FineTwiceInserts
+import all PowerGap.FineTwoAscents
+import all PowerGap.FineWalshFreeze
+import all PowerGap.FineWalshTags
+import all PowerGap.FineWeakScale
+import all PowerGap.FineWordTest
+import all PowerGap.InitialRescale
 import all PowerGap.LastPassAdaptiveWord
 import all PowerGap.LastPassArcStep
 import all PowerGap.LastPassArcWindow
 import all PowerGap.LastPassBalancedAdjoint
 import all PowerGap.LastPassBalancedPieces
 import all PowerGap.LastPassBiasedWord
-import all PowerGap.LastPassCappedLoss
 import all PowerGap.LastPassCheapScreen
 import all PowerGap.LastPassCircleKernel
 import all PowerGap.LastPassCoreCluster
@@ -3368,7 +4097,6 @@ import all PowerGap.LastPassFieldSquareRecord
 import all PowerGap.LastPassFifthRemainder
 import all PowerGap.LastPassFittedScale
 import all PowerGap.LastPassFlatPair
-import all PowerGap.LastPassGaussianDeviation
 import all PowerGap.LastPassGramDisplacement
 import all PowerGap.LastPassGramTail
 import all PowerGap.LastPassGramTarget
@@ -3379,11 +4107,9 @@ import all PowerGap.LastPassKernelBase
 import all PowerGap.LastPassKernelCost
 import all PowerGap.LastPassLocalRigidity
 import all PowerGap.LastPassMaxPower
-import all PowerGap.LastPassMeanPenalty
 import all PowerGap.LastPassMeetingPairs
 import all PowerGap.LastPassMixedDiagonal
 import all PowerGap.LastPassMixedEntry
-import all PowerGap.LastPassOneInput
 import all PowerGap.LastPassOneRemoval
 import all PowerGap.LastPassOrbitExclusion
 import all PowerGap.LastPassOrderInterpolator
@@ -3391,12 +4117,10 @@ import all PowerGap.LastPassPairBranch
 import all PowerGap.LastPassPairSmallCost
 import all PowerGap.LastPassPairedErrors
 import all PowerGap.LastPassPartOrbit
-import all PowerGap.LastPassPenaltyRotation
 import all PowerGap.LastPassPhaseCluster
 import all PowerGap.LastPassPowerFilter
 import all PowerGap.LastPassPrelude
 import all PowerGap.LastPassProjectionCapture
-import all PowerGap.LastPassRadiusVariation
 import all PowerGap.LastPassRayScore
 import all PowerGap.LastPassRealPhase
 import all PowerGap.LastPassRecord
@@ -3422,20 +4146,270 @@ import all PowerGap.LastPassTransposeBlocks
 import all PowerGap.LastPassTripleTerms
 import all PowerGap.LastPassTurnTolerance
 import all PowerGap.LastPassTwoAscents
-import all PowerGap.LastPassWeakObstruction
 import all PowerGap.LastPassWeightedDerivative
+import all PowerGap.LatestAbelianScale
+import all PowerGap.LatestAdaptiveStop
+import all PowerGap.LatestAnchoredCover
+import all PowerGap.LatestAngleSeparation
+import all PowerGap.LatestArcPath
+import all PowerGap.LatestArcRep
+import all PowerGap.LatestArcWindow
+import all PowerGap.LatestArrayWords
+import all PowerGap.LatestBridgeRamsey
+import all PowerGap.LatestBulkCycle
+import all PowerGap.LatestCappedLoss
+import all PowerGap.LatestCheapScreen
+import all PowerGap.LatestCircleDeficit
+import all PowerGap.LatestConjugateMoments
+import all PowerGap.LatestCoreTrace
+import all PowerGap.LatestCountingBlock
+import all PowerGap.LatestCovariance
+import all PowerGap.LatestDeepAdaptiveWord
+import all PowerGap.LatestDeepArcStep
+import all PowerGap.LatestDeepArcWindow
+import all PowerGap.LatestDeepBalancedAdjoint
+import all PowerGap.LatestDeepBalancedPieces
+import all PowerGap.LatestDeepBiasedWord
+import all PowerGap.LatestDeepCheapScreen
+import all PowerGap.LatestDeepCircleKernel
+import all PowerGap.LatestDeepCoreCluster
+import all PowerGap.LatestDeepDesignAscent
+import all PowerGap.LatestDeepDiagonalNorm
+import all PowerGap.LatestDeepDiscAdvance
+import all PowerGap.LatestDeepDiscOrders
+import all PowerGap.LatestDeepDiscParseval
+import all PowerGap.LatestDeepDiscReturnTail
+import all PowerGap.LatestDeepDiscSlopes
+import all PowerGap.LatestDeepDisjointProduct
+import all PowerGap.LatestDeepEnergySpread
+import all PowerGap.LatestDeepFieldLine
+import all PowerGap.LatestDeepFieldReflection
+import all PowerGap.LatestDeepFieldSquareRecord
+import all PowerGap.LatestDeepFifthRemainder
+import all PowerGap.LatestDeepFittedScale
+import all PowerGap.LatestDeepFlatPair
+import all PowerGap.LatestDeepGramDisplacement
+import all PowerGap.LatestDeepGramTail
+import all PowerGap.LatestDeepGramTarget
+import all PowerGap.LatestDeepGramWeight
+import all PowerGap.LatestDeepIncidentPurity
+import all PowerGap.LatestDeepJoinedWeight
+import all PowerGap.LatestDeepKernelBase
+import all PowerGap.LatestDeepKernelCost
+import all PowerGap.LatestDeepLocalRigidity
+import all PowerGap.LatestDeepMaxPower
+import all PowerGap.LatestDeepMeetingPairs
+import all PowerGap.LatestDeepMixedDiagonal
+import all PowerGap.LatestDeepMixedEntry
+import all PowerGap.LatestDeepOneRemoval
+import all PowerGap.LatestDeepOrbitExclusion
+import all PowerGap.LatestDeepOrderInterpolator
+import all PowerGap.LatestDeepPairBranch
+import all PowerGap.LatestDeepPairSmallCost
+import all PowerGap.LatestDeepPairedErrors
+import all PowerGap.LatestDeepPartOrbit
+import all PowerGap.LatestDeepPhaseCluster
+import all PowerGap.LatestDeepPowerFilter
+import all PowerGap.LatestDeepPrelude
+import all PowerGap.LatestDeepProjectionCapture
+import all PowerGap.LatestDeepRayScore
+import all PowerGap.LatestDeepRealPhase
+import all PowerGap.LatestDeepRecord
+import all PowerGap.LatestDeepRectangularFactors
+import all PowerGap.LatestDeepRegroupSlot
+import all PowerGap.LatestDeepResponse
+import all PowerGap.LatestDeepRootAverage
+import all PowerGap.LatestDeepRotationMean
+import all PowerGap.LatestDeepSampleSelection
+import all PowerGap.LatestDeepScaledOverlap
+import all PowerGap.LatestDeepScaledRoom
+import all PowerGap.LatestDeepScreenTerm
+import all PowerGap.LatestDeepSelect
+import all PowerGap.LatestDeepShellCost
+import all PowerGap.LatestDeepSkewExpect
+import all PowerGap.LatestDeepStableSum
+import all PowerGap.LatestDeepStop
+import all PowerGap.LatestDeepSymmetricDegree
+import all PowerGap.LatestDeepTierFit
+import all PowerGap.LatestDeepTierSchedule
+import all PowerGap.LatestDeepTraceCost
+import all PowerGap.LatestDeepTransposeBlocks
+import all PowerGap.LatestDeepTripleTerms
+import all PowerGap.LatestDeepTurnTolerance
+import all PowerGap.LatestDeepTwoAscents
+import all PowerGap.LatestDeepWeightedDerivative
+import all PowerGap.LatestDiagonalSum
+import all PowerGap.LatestDiscComplex
+import all PowerGap.LatestDiscRegular
+import all PowerGap.LatestDiscReturnStart
+import all PowerGap.LatestDiscShift
+import all PowerGap.LatestFibreScore
+import all PowerGap.LatestFieldColumn
+import all PowerGap.LatestFifthVariance
+import all PowerGap.LatestFirstMoment
+import all PowerGap.LatestGaussianFour
+import all PowerGap.LatestGramBulk
+import all PowerGap.LatestGramCutoff
+import all PowerGap.LatestGramMean
+import all PowerGap.LatestGramOptionTrace
+import all PowerGap.LatestGramTrace
+import all PowerGap.LatestGramVacant
+import all PowerGap.LatestJetRoom
+import all PowerGap.LatestJetSeparation
+import all PowerGap.LatestJoinedRule
+import all PowerGap.LatestJointCluster
+import all PowerGap.LatestKernelFlip
+import all PowerGap.LatestKernelUnion
+import all PowerGap.LatestLocalChunkCell
+import all PowerGap.LatestLocalFitCount
+import all PowerGap.LatestLocalLadder
+import all PowerGap.LatestLocalProbes
+import all PowerGap.LatestLongerAdaptiveWord
+import all PowerGap.LatestLongerArcStep
+import all PowerGap.LatestLongerArcWindow
+import all PowerGap.LatestLongerBalancedAdjoint
+import all PowerGap.LatestLongerBalancedPieces
+import all PowerGap.LatestLongerBiasedWord
+import all PowerGap.LatestLongerCheapScreen
+import all PowerGap.LatestLongerCircleKernel
+import all PowerGap.LatestLongerCoreCluster
+import all PowerGap.LatestLongerDesignAscent
+import all PowerGap.LatestLongerDiagonalNorm
+import all PowerGap.LatestLongerDiscAdvance
+import all PowerGap.LatestLongerDiscOrders
+import all PowerGap.LatestLongerDiscParseval
+import all PowerGap.LatestLongerDiscReturnTail
+import all PowerGap.LatestLongerDiscSlopes
+import all PowerGap.LatestLongerDisjointProduct
+import all PowerGap.LatestLongerEnergySpread
+import all PowerGap.LatestLongerFieldLine
+import all PowerGap.LatestLongerFieldReflection
+import all PowerGap.LatestLongerFieldSquareRecord
+import all PowerGap.LatestLongerFifthRemainder
+import all PowerGap.LatestLongerFittedScale
+import all PowerGap.LatestLongerFlatPair
+import all PowerGap.LatestLongerGramDisplacement
+import all PowerGap.LatestLongerGramTail
+import all PowerGap.LatestLongerGramTarget
+import all PowerGap.LatestLongerGramWeight
+import all PowerGap.LatestLongerIncidentPurity
+import all PowerGap.LatestLongerJoinedWeight
+import all PowerGap.LatestLongerKernelBase
+import all PowerGap.LatestLongerKernelCost
+import all PowerGap.LatestLongerLocalRigidity
+import all PowerGap.LatestLongerMaxPower
+import all PowerGap.LatestLongerMeetingPairs
+import all PowerGap.LatestLongerMixedDiagonal
+import all PowerGap.LatestLongerMixedEntry
+import all PowerGap.LatestLongerOneRemoval
+import all PowerGap.LatestLongerOrderInterpolator
+import all PowerGap.LatestLongerPairBranch
+import all PowerGap.LatestLongerPairSmallCost
+import all PowerGap.LatestLongerPairedErrors
+import all PowerGap.LatestLongerPartOrbit
+import all PowerGap.LatestLongerPhaseCluster
+import all PowerGap.LatestLongerPowerFilter
+import all PowerGap.LatestLongerPrelude
+import all PowerGap.LatestLongerProjectionCapture
+import all PowerGap.LatestLongerRayScore
+import all PowerGap.LatestLongerRealPhase
+import all PowerGap.LatestLongerRecord
+import all PowerGap.LatestLongerRectangularFactors
+import all PowerGap.LatestLongerRegroupSlot
+import all PowerGap.LatestLongerResponse
+import all PowerGap.LatestLongerRootAverage
+import all PowerGap.LatestLongerRotationMean
+import all PowerGap.LatestLongerSampleSelection
+import all PowerGap.LatestLongerScaledOverlap
+import all PowerGap.LatestLongerScaledRoom
+import all PowerGap.LatestLongerScreenTerm
+import all PowerGap.LatestLongerSelect
+import all PowerGap.LatestLongerShellCost
+import all PowerGap.LatestLongerSkewExpect
+import all PowerGap.LatestLongerStableSum
+import all PowerGap.LatestLongerStop
+import all PowerGap.LatestLongerSymmetricDegree
+import all PowerGap.LatestLongerTierFit
+import all PowerGap.LatestLongerTierSchedule
+import all PowerGap.LatestLongerTraceCost
+import all PowerGap.LatestLongerTransposeBlocks
+import all PowerGap.LatestLongerTripleTerms
+import all PowerGap.LatestLongerTurnTolerance
+import all PowerGap.LatestLongerTwoAscents
+import all PowerGap.LatestLongerWeightedDerivative
+import all PowerGap.LatestLongerWidth
+import all PowerGap.LatestMatTensor
+import all PowerGap.LatestNearScalar
+import all PowerGap.LatestOpeningWindow
+import all PowerGap.LatestOrbitExclusion
+import all PowerGap.LatestOrderInterpolator
+import all PowerGap.LatestOutputIntegral
+import all PowerGap.LatestPaintSum
+import all PowerGap.LatestPairMass
+import all PowerGap.LatestPartialMotion
+import all PowerGap.LatestPartialOverlap
+import all PowerGap.LatestPhaseAverage
+import all PowerGap.LatestPlaneCommon
+import all PowerGap.LatestPowerSieve
+import all PowerGap.LatestProjectedSkew
+import all PowerGap.LatestProjectionCapture
+import all PowerGap.LatestPulseCommutator
+import all PowerGap.LatestRadialField
+import all PowerGap.LatestRankBlock
+import all PowerGap.LatestRankUpgrade
+import all PowerGap.LatestRawFit
+import all PowerGap.LatestRayScore
+import all PowerGap.LatestRemovalBudget
+import all PowerGap.LatestRootFactors
+import all PowerGap.LatestRowContraction
+import all PowerGap.LatestScoreCost
+import all PowerGap.LatestScoreOdds
+import all PowerGap.LatestScoreRows
+import all PowerGap.LatestScreenRow
+import all PowerGap.LatestSeparateLists
+import all PowerGap.LatestShieldedRule
+import all PowerGap.LatestSignedNoise
+import all PowerGap.LatestSixthLists
+import all PowerGap.LatestSixthRemainder
+import all PowerGap.LatestSixthTerms
+import all PowerGap.LatestSliceAlign
+import all PowerGap.LatestSliceComplex
+import all PowerGap.LatestSliceFourth
+import all PowerGap.LatestSlotTest
+import all PowerGap.LatestSmallInitial
+import all PowerGap.LatestSparseProjection
+import all PowerGap.LatestSpectralMinor
+import all PowerGap.LatestSphericalCode
+import all PowerGap.LatestSpreadRise
+import all PowerGap.LatestSquareCount
+import all PowerGap.LatestSteadyLedger
+import all PowerGap.LatestSummandActions
+import all PowerGap.LatestSummandPopulation
+import all PowerGap.LatestSummandTotal
+import all PowerGap.LatestSymLaw
+import all PowerGap.LatestSymmetricDegree
+import all PowerGap.LatestTermBoth
+import all PowerGap.LatestTermClock
+import all PowerGap.LatestTermEnd
+import all PowerGap.LatestTermPrice
+import all PowerGap.LatestThreeSlots
+import all PowerGap.LatestTierRemoval
+import all PowerGap.LatestTwiceInserts
+import all PowerGap.LatestTwoAscents
+import all PowerGap.LatestWalshFreeze
+import all PowerGap.LatestWalshTags
+import all PowerGap.LatestWeakScale
+import all PowerGap.LatestWindowPayments
+import all PowerGap.LatestWordTest
 import all PowerGap.NarrowAbelianScale
-import all PowerGap.NarrowAdaptiveStop
+import all PowerGap.NarrowAdaptiveSquare
 import all PowerGap.NarrowAnchoredCover
 import all PowerGap.NarrowAngleSeparation
-import all PowerGap.NarrowArcPath
+import all PowerGap.NarrowArcPrecision
 import all PowerGap.NarrowArcRep
-import all PowerGap.NarrowArcWindow
 import all PowerGap.NarrowArrayWords
-import all PowerGap.NarrowBridgeRamsey
 import all PowerGap.NarrowBulkCycle
 import all PowerGap.NarrowCappedLoss
-import all PowerGap.NarrowCheapScreen
 import all PowerGap.NarrowCircleDeficit
 import all PowerGap.NarrowConjugateMoments
 import all PowerGap.NarrowCoreTrace
@@ -3447,7 +4421,6 @@ import all PowerGap.NarrowDeepArcWindow
 import all PowerGap.NarrowDeepBalancedAdjoint
 import all PowerGap.NarrowDeepBalancedPieces
 import all PowerGap.NarrowDeepBiasedWord
-import all PowerGap.NarrowDeepCappedLoss
 import all PowerGap.NarrowDeepCheapScreen
 import all PowerGap.NarrowDeepCircleKernel
 import all PowerGap.NarrowDeepCoreCluster
@@ -3466,7 +4439,6 @@ import all PowerGap.NarrowDeepFieldSquareRecord
 import all PowerGap.NarrowDeepFifthRemainder
 import all PowerGap.NarrowDeepFittedScale
 import all PowerGap.NarrowDeepFlatPair
-import all PowerGap.NarrowDeepGaussianDeviation
 import all PowerGap.NarrowDeepGramDisplacement
 import all PowerGap.NarrowDeepGramTail
 import all PowerGap.NarrowDeepGramTarget
@@ -3477,11 +4449,9 @@ import all PowerGap.NarrowDeepKernelBase
 import all PowerGap.NarrowDeepKernelCost
 import all PowerGap.NarrowDeepLocalRigidity
 import all PowerGap.NarrowDeepMaxPower
-import all PowerGap.NarrowDeepMeanPenalty
 import all PowerGap.NarrowDeepMeetingPairs
 import all PowerGap.NarrowDeepMixedDiagonal
 import all PowerGap.NarrowDeepMixedEntry
-import all PowerGap.NarrowDeepOneInput
 import all PowerGap.NarrowDeepOneRemoval
 import all PowerGap.NarrowDeepOrbitExclusion
 import all PowerGap.NarrowDeepOrderInterpolator
@@ -3489,12 +4459,10 @@ import all PowerGap.NarrowDeepPairBranch
 import all PowerGap.NarrowDeepPairSmallCost
 import all PowerGap.NarrowDeepPairedErrors
 import all PowerGap.NarrowDeepPartOrbit
-import all PowerGap.NarrowDeepPenaltyRotation
 import all PowerGap.NarrowDeepPhaseCluster
 import all PowerGap.NarrowDeepPowerFilter
 import all PowerGap.NarrowDeepPrelude
 import all PowerGap.NarrowDeepProjectionCapture
-import all PowerGap.NarrowDeepRadiusVariation
 import all PowerGap.NarrowDeepRayScore
 import all PowerGap.NarrowDeepRealPhase
 import all PowerGap.NarrowDeepRecord
@@ -3520,7 +4488,6 @@ import all PowerGap.NarrowDeepTransposeBlocks
 import all PowerGap.NarrowDeepTripleTerms
 import all PowerGap.NarrowDeepTurnTolerance
 import all PowerGap.NarrowDeepTwoAscents
-import all PowerGap.NarrowDeepWeakObstruction
 import all PowerGap.NarrowDeepWeightedDerivative
 import all PowerGap.NarrowDiagonalSum
 import all PowerGap.NarrowDiscComplex
@@ -3544,6 +4511,80 @@ import all PowerGap.NarrowJoinedRule
 import all PowerGap.NarrowJointCluster
 import all PowerGap.NarrowKernelFlip
 import all PowerGap.NarrowKernelUnion
+import all PowerGap.NarrowLastPassAdaptiveWord
+import all PowerGap.NarrowLastPassArcStep
+import all PowerGap.NarrowLastPassArcWindow
+import all PowerGap.NarrowLastPassBalancedAdjoint
+import all PowerGap.NarrowLastPassBalancedPieces
+import all PowerGap.NarrowLastPassBiasedWord
+import all PowerGap.NarrowLastPassCheapScreen
+import all PowerGap.NarrowLastPassCircleKernel
+import all PowerGap.NarrowLastPassCoreCluster
+import all PowerGap.NarrowLastPassDesignAscent
+import all PowerGap.NarrowLastPassDiagonalNorm
+import all PowerGap.NarrowLastPassDiscAdvance
+import all PowerGap.NarrowLastPassDiscOrders
+import all PowerGap.NarrowLastPassDiscParseval
+import all PowerGap.NarrowLastPassDiscReturnTail
+import all PowerGap.NarrowLastPassDiscSlopes
+import all PowerGap.NarrowLastPassDisjointProduct
+import all PowerGap.NarrowLastPassEnergySpread
+import all PowerGap.NarrowLastPassFieldLine
+import all PowerGap.NarrowLastPassFieldReflection
+import all PowerGap.NarrowLastPassFieldSquareRecord
+import all PowerGap.NarrowLastPassFifthRemainder
+import all PowerGap.NarrowLastPassFittedScale
+import all PowerGap.NarrowLastPassFlatPair
+import all PowerGap.NarrowLastPassGramDisplacement
+import all PowerGap.NarrowLastPassGramTail
+import all PowerGap.NarrowLastPassGramTarget
+import all PowerGap.NarrowLastPassGramWeight
+import all PowerGap.NarrowLastPassIncidentPurity
+import all PowerGap.NarrowLastPassJoinedWeight
+import all PowerGap.NarrowLastPassKernelBase
+import all PowerGap.NarrowLastPassKernelCost
+import all PowerGap.NarrowLastPassLocalRigidity
+import all PowerGap.NarrowLastPassMaxPower
+import all PowerGap.NarrowLastPassMeetingPairs
+import all PowerGap.NarrowLastPassMixedDiagonal
+import all PowerGap.NarrowLastPassMixedEntry
+import all PowerGap.NarrowLastPassOneRemoval
+import all PowerGap.NarrowLastPassOrbitExclusion
+import all PowerGap.NarrowLastPassOrderInterpolator
+import all PowerGap.NarrowLastPassPairBranch
+import all PowerGap.NarrowLastPassPairSmallCost
+import all PowerGap.NarrowLastPassPairedErrors
+import all PowerGap.NarrowLastPassPartOrbit
+import all PowerGap.NarrowLastPassPhaseCluster
+import all PowerGap.NarrowLastPassPowerFilter
+import all PowerGap.NarrowLastPassPrelude
+import all PowerGap.NarrowLastPassProjectionCapture
+import all PowerGap.NarrowLastPassRayScore
+import all PowerGap.NarrowLastPassRealPhase
+import all PowerGap.NarrowLastPassRecord
+import all PowerGap.NarrowLastPassRectangularFactors
+import all PowerGap.NarrowLastPassRegroupSlot
+import all PowerGap.NarrowLastPassResponse
+import all PowerGap.NarrowLastPassRootAverage
+import all PowerGap.NarrowLastPassRotationMean
+import all PowerGap.NarrowLastPassSampleSelection
+import all PowerGap.NarrowLastPassScaledOverlap
+import all PowerGap.NarrowLastPassScaledRoom
+import all PowerGap.NarrowLastPassScreenTerm
+import all PowerGap.NarrowLastPassSelect
+import all PowerGap.NarrowLastPassShellCost
+import all PowerGap.NarrowLastPassSkewExpect
+import all PowerGap.NarrowLastPassStableSum
+import all PowerGap.NarrowLastPassStop
+import all PowerGap.NarrowLastPassSymmetricDegree
+import all PowerGap.NarrowLastPassTierFit
+import all PowerGap.NarrowLastPassTierSchedule
+import all PowerGap.NarrowLastPassTraceCost
+import all PowerGap.NarrowLastPassTransposeBlocks
+import all PowerGap.NarrowLastPassTripleTerms
+import all PowerGap.NarrowLastPassTurnTolerance
+import all PowerGap.NarrowLastPassTwoAscents
+import all PowerGap.NarrowLastPassWeightedDerivative
 import all PowerGap.NarrowLocalChunkCell
 import all PowerGap.NarrowLocalFitCount
 import all PowerGap.NarrowLocalLadder
@@ -3554,7 +4595,6 @@ import all PowerGap.NarrowLongerArcWindow
 import all PowerGap.NarrowLongerBalancedAdjoint
 import all PowerGap.NarrowLongerBalancedPieces
 import all PowerGap.NarrowLongerBiasedWord
-import all PowerGap.NarrowLongerCappedLoss
 import all PowerGap.NarrowLongerCheapScreen
 import all PowerGap.NarrowLongerCircleKernel
 import all PowerGap.NarrowLongerCoreCluster
@@ -3573,7 +4613,6 @@ import all PowerGap.NarrowLongerFieldSquareRecord
 import all PowerGap.NarrowLongerFifthRemainder
 import all PowerGap.NarrowLongerFittedScale
 import all PowerGap.NarrowLongerFlatPair
-import all PowerGap.NarrowLongerGaussianDeviation
 import all PowerGap.NarrowLongerGramDisplacement
 import all PowerGap.NarrowLongerGramTail
 import all PowerGap.NarrowLongerGramTarget
@@ -3584,23 +4623,19 @@ import all PowerGap.NarrowLongerKernelBase
 import all PowerGap.NarrowLongerKernelCost
 import all PowerGap.NarrowLongerLocalRigidity
 import all PowerGap.NarrowLongerMaxPower
-import all PowerGap.NarrowLongerMeanPenalty
 import all PowerGap.NarrowLongerMeetingPairs
 import all PowerGap.NarrowLongerMixedDiagonal
 import all PowerGap.NarrowLongerMixedEntry
-import all PowerGap.NarrowLongerOneInput
 import all PowerGap.NarrowLongerOneRemoval
 import all PowerGap.NarrowLongerOrderInterpolator
 import all PowerGap.NarrowLongerPairBranch
 import all PowerGap.NarrowLongerPairSmallCost
 import all PowerGap.NarrowLongerPairedErrors
 import all PowerGap.NarrowLongerPartOrbit
-import all PowerGap.NarrowLongerPenaltyRotation
 import all PowerGap.NarrowLongerPhaseCluster
 import all PowerGap.NarrowLongerPowerFilter
 import all PowerGap.NarrowLongerPrelude
 import all PowerGap.NarrowLongerProjectionCapture
-import all PowerGap.NarrowLongerRadiusVariation
 import all PowerGap.NarrowLongerRayScore
 import all PowerGap.NarrowLongerRealPhase
 import all PowerGap.NarrowLongerRecord
@@ -3626,12 +4661,12 @@ import all PowerGap.NarrowLongerTransposeBlocks
 import all PowerGap.NarrowLongerTripleTerms
 import all PowerGap.NarrowLongerTurnTolerance
 import all PowerGap.NarrowLongerTwoAscents
-import all PowerGap.NarrowLongerWeakObstruction
 import all PowerGap.NarrowLongerWeightedDerivative
 import all PowerGap.NarrowLongerWidth
 import all PowerGap.NarrowMatTensor
+import all PowerGap.NarrowMeshReopen
 import all PowerGap.NarrowNearScalar
-import all PowerGap.NarrowOpeningWindow
+import all PowerGap.NarrowOpeningFamily
 import all PowerGap.NarrowOrbitExclusion
 import all PowerGap.NarrowOrderInterpolator
 import all PowerGap.NarrowOutputIntegral
@@ -3641,6 +4676,8 @@ import all PowerGap.NarrowPartialMotion
 import all PowerGap.NarrowPartialOverlap
 import all PowerGap.NarrowPhaseAverage
 import all PowerGap.NarrowPlaneCommon
+import all PowerGap.NarrowPowerClipped
+import all PowerGap.NarrowPowerCorrelation
 import all PowerGap.NarrowPowerSieve
 import all PowerGap.NarrowProjectedSkew
 import all PowerGap.NarrowProjectionCapture
@@ -3649,13 +4686,14 @@ import all PowerGap.NarrowRadialField
 import all PowerGap.NarrowRankBlock
 import all PowerGap.NarrowRankUpgrade
 import all PowerGap.NarrowRawFit
+import all PowerGap.NarrowRayPath
 import all PowerGap.NarrowRayScore
 import all PowerGap.NarrowRemovalBudget
-import all PowerGap.NarrowRootFactors
 import all PowerGap.NarrowRowContraction
 import all PowerGap.NarrowScoreCost
 import all PowerGap.NarrowScoreOdds
 import all PowerGap.NarrowScoreRows
+import all PowerGap.NarrowScreenExistence
 import all PowerGap.NarrowScreenRow
 import all PowerGap.NarrowSeparateLists
 import all PowerGap.NarrowShieldedRule
@@ -3663,9 +4701,9 @@ import all PowerGap.NarrowSignedNoise
 import all PowerGap.NarrowSixthLists
 import all PowerGap.NarrowSixthRemainder
 import all PowerGap.NarrowSixthTerms
-import all PowerGap.NarrowSliceAlign
-import all PowerGap.NarrowSliceComplex
-import all PowerGap.NarrowSliceFourth
+import all PowerGap.NarrowSliceBounds
+import all PowerGap.NarrowSlicePulse
+import all PowerGap.NarrowSliceWord
 import all PowerGap.NarrowSlotTest
 import all PowerGap.NarrowSmallInitial
 import all PowerGap.NarrowSparseProjection
@@ -3675,14 +4713,14 @@ import all PowerGap.NarrowSpreadRise
 import all PowerGap.NarrowSquareCount
 import all PowerGap.NarrowSteadyLedger
 import all PowerGap.NarrowSummandActions
-import all PowerGap.NarrowSummandPopulation
-import all PowerGap.NarrowSummandTotal
+import all PowerGap.NarrowSummandCore
+import all PowerGap.NarrowSummandWindow
 import all PowerGap.NarrowSymLaw
 import all PowerGap.NarrowSymmetricDegree
-import all PowerGap.NarrowTermBoth
-import all PowerGap.NarrowTermClock
-import all PowerGap.NarrowTermEnd
+import all PowerGap.NarrowTermCentral
+import all PowerGap.NarrowTermFill
 import all PowerGap.NarrowTermPrice
+import all PowerGap.NarrowTermReject
 import all PowerGap.NarrowThreeSlots
 import all PowerGap.NarrowTierRemoval
 import all PowerGap.NarrowTwiceInserts
@@ -3690,16 +4728,387 @@ import all PowerGap.NarrowTwoAscents
 import all PowerGap.NarrowWalshFreeze
 import all PowerGap.NarrowWalshTags
 import all PowerGap.NarrowWeakScale
-import all PowerGap.NarrowWindowPayments
 import all PowerGap.NarrowWordTest
-import all PowerGap.PaceCheapScreen
+import all PowerGap.NearDeepAdaptiveWord
+import all PowerGap.NearDeepArcStep
+import all PowerGap.NearDeepArcWindow
+import all PowerGap.NearDeepBalancedAdjoint
+import all PowerGap.NearDeepBalancedPieces
+import all PowerGap.NearDeepBiasedWord
+import all PowerGap.NearDeepCheapScreen
+import all PowerGap.NearDeepCircleKernel
+import all PowerGap.NearDeepCoreCluster
+import all PowerGap.NearDeepDesignAscent
+import all PowerGap.NearDeepDiagonalNorm
+import all PowerGap.NearDeepDiscAdvance
+import all PowerGap.NearDeepDiscOrders
+import all PowerGap.NearDeepDiscParseval
+import all PowerGap.NearDeepDiscReturnTail
+import all PowerGap.NearDeepDiscSlopes
+import all PowerGap.NearDeepDisjointProduct
+import all PowerGap.NearDeepEnergySpread
+import all PowerGap.NearDeepFieldLine
+import all PowerGap.NearDeepFieldReflection
+import all PowerGap.NearDeepFieldSquareRecord
+import all PowerGap.NearDeepFifthRemainder
+import all PowerGap.NearDeepFittedScale
+import all PowerGap.NearDeepFlatPair
+import all PowerGap.NearDeepGramDisplacement
+import all PowerGap.NearDeepGramTail
+import all PowerGap.NearDeepGramTarget
+import all PowerGap.NearDeepGramWeight
+import all PowerGap.NearDeepIncidentPurity
+import all PowerGap.NearDeepJoinedWeight
+import all PowerGap.NearDeepKernelBase
+import all PowerGap.NearDeepKernelCost
+import all PowerGap.NearDeepLocalRigidity
+import all PowerGap.NearDeepMaxPower
+import all PowerGap.NearDeepMeetingPairs
+import all PowerGap.NearDeepMixedDiagonal
+import all PowerGap.NearDeepMixedEntry
+import all PowerGap.NearDeepOneRemoval
+import all PowerGap.NearDeepOrbitExclusion
+import all PowerGap.NearDeepOrderInterpolator
+import all PowerGap.NearDeepPairBranch
+import all PowerGap.NearDeepPairSmallCost
+import all PowerGap.NearDeepPairedErrors
+import all PowerGap.NearDeepPartOrbit
+import all PowerGap.NearDeepPhaseCluster
+import all PowerGap.NearDeepPowerFilter
+import all PowerGap.NearDeepPrelude
+import all PowerGap.NearDeepProjectionCapture
+import all PowerGap.NearDeepRayScore
+import all PowerGap.NearDeepRealPhase
+import all PowerGap.NearDeepRecord
+import all PowerGap.NearDeepRectangularFactors
+import all PowerGap.NearDeepRegroupSlot
+import all PowerGap.NearDeepResponse
+import all PowerGap.NearDeepRootAverage
+import all PowerGap.NearDeepRotationMean
+import all PowerGap.NearDeepSampleSelection
+import all PowerGap.NearDeepScaledOverlap
+import all PowerGap.NearDeepScaledRoom
+import all PowerGap.NearDeepScreenTerm
+import all PowerGap.NearDeepSelect
+import all PowerGap.NearDeepShellCost
+import all PowerGap.NearDeepSkewExpect
+import all PowerGap.NearDeepStableSum
+import all PowerGap.NearDeepStop
+import all PowerGap.NearDeepSymmetricDegree
+import all PowerGap.NearDeepTierFit
+import all PowerGap.NearDeepTierSchedule
+import all PowerGap.NearDeepTraceCost
+import all PowerGap.NearDeepTransposeBlocks
+import all PowerGap.NearDeepTripleTerms
+import all PowerGap.NearDeepTurnTolerance
+import all PowerGap.NearDeepTwoAscents
+import all PowerGap.NearDeepWeightedDerivative
+import all PowerGap.NearLastAdaptiveWord
+import all PowerGap.NearLastArcStep
+import all PowerGap.NearLastArcWindow
+import all PowerGap.NearLastBalancedAdjoint
+import all PowerGap.NearLastBalancedPieces
+import all PowerGap.NearLastBiasedWord
+import all PowerGap.NearLastCheapScreen
+import all PowerGap.NearLastCircleKernel
+import all PowerGap.NearLastCoreCluster
+import all PowerGap.NearLastDesignAscent
+import all PowerGap.NearLastDiagonalNorm
+import all PowerGap.NearLastDiscAdvance
+import all PowerGap.NearLastDiscOrders
+import all PowerGap.NearLastDiscParseval
+import all PowerGap.NearLastDiscReturnTail
+import all PowerGap.NearLastDiscSlopes
+import all PowerGap.NearLastDisjointProduct
+import all PowerGap.NearLastEnergySpread
+import all PowerGap.NearLastFieldLine
+import all PowerGap.NearLastFieldReflection
+import all PowerGap.NearLastFieldSquareRecord
+import all PowerGap.NearLastFifthRemainder
+import all PowerGap.NearLastFittedScale
+import all PowerGap.NearLastFlatPair
+import all PowerGap.NearLastGramDisplacement
+import all PowerGap.NearLastGramTail
+import all PowerGap.NearLastGramTarget
+import all PowerGap.NearLastGramWeight
+import all PowerGap.NearLastIncidentPurity
+import all PowerGap.NearLastJoinedWeight
+import all PowerGap.NearLastKernelBase
+import all PowerGap.NearLastKernelCost
+import all PowerGap.NearLastLocalRigidity
+import all PowerGap.NearLastMaxPower
+import all PowerGap.NearLastMeetingPairs
+import all PowerGap.NearLastMixedDiagonal
+import all PowerGap.NearLastMixedEntry
+import all PowerGap.NearLastOneRemoval
+import all PowerGap.NearLastOrbitExclusion
+import all PowerGap.NearLastOrderInterpolator
+import all PowerGap.NearLastPairBranch
+import all PowerGap.NearLastPairSmallCost
+import all PowerGap.NearLastPairedErrors
+import all PowerGap.NearLastPartOrbit
+import all PowerGap.NearLastPhaseCluster
+import all PowerGap.NearLastPowerFilter
+import all PowerGap.NearLastPrelude
+import all PowerGap.NearLastProjectionCapture
+import all PowerGap.NearLastRayScore
+import all PowerGap.NearLastRealPhase
+import all PowerGap.NearLastRecord
+import all PowerGap.NearLastRectangularFactors
+import all PowerGap.NearLastRegroupSlot
+import all PowerGap.NearLastResponse
+import all PowerGap.NearLastRootAverage
+import all PowerGap.NearLastRotationMean
+import all PowerGap.NearLastSampleSelection
+import all PowerGap.NearLastScaledOverlap
+import all PowerGap.NearLastScaledRoom
+import all PowerGap.NearLastScreenTerm
+import all PowerGap.NearLastSelect
+import all PowerGap.NearLastShellCost
+import all PowerGap.NearLastSkewExpect
+import all PowerGap.NearLastStableSum
+import all PowerGap.NearLastStop
+import all PowerGap.NearLastSymmetricDegree
+import all PowerGap.NearLastTierFit
+import all PowerGap.NearLastTierSchedule
+import all PowerGap.NearLastTraceCost
+import all PowerGap.NearLastTransposeBlocks
+import all PowerGap.NearLastTripleTerms
+import all PowerGap.NearLastTurnTolerance
+import all PowerGap.NearLastTwoAscents
+import all PowerGap.NearLastWeightedDerivative
+import all PowerGap.NearLongAdaptiveWord
+import all PowerGap.NearLongArcStep
+import all PowerGap.NearLongArcWindow
+import all PowerGap.NearLongBalancedAdjoint
+import all PowerGap.NearLongBalancedPieces
+import all PowerGap.NearLongBiasedWord
+import all PowerGap.NearLongCheapScreen
+import all PowerGap.NearLongChoice
+import all PowerGap.NearLongCircleKernel
+import all PowerGap.NearLongCoreCluster
+import all PowerGap.NearLongDesignAscent
+import all PowerGap.NearLongDiagonalNorm
+import all PowerGap.NearLongDiscAdvance
+import all PowerGap.NearLongDiscOrders
+import all PowerGap.NearLongDiscParseval
+import all PowerGap.NearLongDiscReturnTail
+import all PowerGap.NearLongDiscSlopes
+import all PowerGap.NearLongDisjointProduct
+import all PowerGap.NearLongEnergySpread
+import all PowerGap.NearLongFieldLine
+import all PowerGap.NearLongFieldReflection
+import all PowerGap.NearLongFieldSquareRecord
+import all PowerGap.NearLongFifthRemainder
+import all PowerGap.NearLongFittedScale
+import all PowerGap.NearLongFlatPair
+import all PowerGap.NearLongGramDisplacement
+import all PowerGap.NearLongGramTail
+import all PowerGap.NearLongGramTarget
+import all PowerGap.NearLongGramWeight
+import all PowerGap.NearLongIncidentPurity
+import all PowerGap.NearLongJoinedWeight
+import all PowerGap.NearLongKernelBase
+import all PowerGap.NearLongKernelCost
+import all PowerGap.NearLongLocalRigidity
+import all PowerGap.NearLongMaxPower
+import all PowerGap.NearLongMeetingPairs
+import all PowerGap.NearLongMixedDiagonal
+import all PowerGap.NearLongMixedEntry
+import all PowerGap.NearLongOneRemoval
+import all PowerGap.NearLongOrbitExclusion
+import all PowerGap.NearLongOrderInterpolator
+import all PowerGap.NearLongPairBranch
+import all PowerGap.NearLongPairSmallCost
+import all PowerGap.NearLongPairedErrors
+import all PowerGap.NearLongPartOrbit
+import all PowerGap.NearLongPhaseCluster
+import all PowerGap.NearLongPowerFilter
+import all PowerGap.NearLongPrelude
+import all PowerGap.NearLongProjectionCapture
+import all PowerGap.NearLongRayScore
+import all PowerGap.NearLongRealPhase
+import all PowerGap.NearLongRecord
+import all PowerGap.NearLongRectangularFactors
+import all PowerGap.NearLongRegroupSlot
+import all PowerGap.NearLongResponse
+import all PowerGap.NearLongRootAverage
+import all PowerGap.NearLongRotationMean
+import all PowerGap.NearLongSampleSelection
+import all PowerGap.NearLongScaledOverlap
+import all PowerGap.NearLongScaledRoom
+import all PowerGap.NearLongScreenTerm
+import all PowerGap.NearLongSelect
+import all PowerGap.NearLongShellCost
+import all PowerGap.NearLongSkewExpect
+import all PowerGap.NearLongStableSum
+import all PowerGap.NearLongStop
+import all PowerGap.NearLongSymmetricDegree
+import all PowerGap.NearLongTierFit
+import all PowerGap.NearLongTierSchedule
+import all PowerGap.NearLongTraceCost
+import all PowerGap.NearLongTransposeBlocks
+import all PowerGap.NearLongTripleTerms
+import all PowerGap.NearLongTurnTolerance
+import all PowerGap.NearLongTwoAscents
+import all PowerGap.NearLongWeightedDerivative
+import all PowerGap.NearLongWidth
+import all PowerGap.NearNextAdaptiveWord
+import all PowerGap.NearNextArcStep
+import all PowerGap.NearNextArcWindow
+import all PowerGap.NearNextBalancedAdjoint
+import all PowerGap.NearNextBalancedPieces
+import all PowerGap.NearNextBiasedWord
+import all PowerGap.NearNextCheapScreen
+import all PowerGap.NearNextCircleKernel
+import all PowerGap.NearNextCoreCluster
+import all PowerGap.NearNextDesignAscent
+import all PowerGap.NearNextDiagonalNorm
+import all PowerGap.NearNextDiscAdvance
+import all PowerGap.NearNextDiscOrders
+import all PowerGap.NearNextDiscParseval
+import all PowerGap.NearNextDiscReturnTail
+import all PowerGap.NearNextDiscSlopes
+import all PowerGap.NearNextDisjointProduct
+import all PowerGap.NearNextEnergySpread
+import all PowerGap.NearNextFieldLine
+import all PowerGap.NearNextFieldReflection
+import all PowerGap.NearNextFieldSquareRecord
+import all PowerGap.NearNextFifthRemainder
+import all PowerGap.NearNextFittedScale
+import all PowerGap.NearNextFlatPair
+import all PowerGap.NearNextGramDisplacement
+import all PowerGap.NearNextGramTail
+import all PowerGap.NearNextGramTarget
+import all PowerGap.NearNextGramWeight
+import all PowerGap.NearNextIncidentPurity
+import all PowerGap.NearNextJoinedWeight
+import all PowerGap.NearNextKernelBase
+import all PowerGap.NearNextKernelCost
+import all PowerGap.NearNextLocalRigidity
+import all PowerGap.NearNextMaxPower
+import all PowerGap.NearNextMeetingPairs
+import all PowerGap.NearNextMixedDiagonal
+import all PowerGap.NearNextMixedEntry
+import all PowerGap.NearNextOneRemoval
+import all PowerGap.NearNextOrbitExclusion
+import all PowerGap.NearNextOrderInterpolator
+import all PowerGap.NearNextPairBranch
+import all PowerGap.NearNextPairSmallCost
+import all PowerGap.NearNextPairedErrors
+import all PowerGap.NearNextPartOrbit
+import all PowerGap.NearNextPhaseCluster
+import all PowerGap.NearNextPowerFilter
+import all PowerGap.NearNextPrelude
+import all PowerGap.NearNextProjectionCapture
+import all PowerGap.NearNextRayScore
+import all PowerGap.NearNextRealPhase
+import all PowerGap.NearNextRecord
+import all PowerGap.NearNextRectangularFactors
+import all PowerGap.NearNextRegroupSlot
+import all PowerGap.NearNextResponse
+import all PowerGap.NearNextRootAverage
+import all PowerGap.NearNextRotationMean
+import all PowerGap.NearNextSampleSelection
+import all PowerGap.NearNextScaledOverlap
+import all PowerGap.NearNextScaledRoom
+import all PowerGap.NearNextScreenTerm
+import all PowerGap.NearNextSelect
+import all PowerGap.NearNextShellCost
+import all PowerGap.NearNextSkewExpect
+import all PowerGap.NearNextStableSum
+import all PowerGap.NearNextStop
+import all PowerGap.NearNextSymmetricDegree
+import all PowerGap.NearNextTierFit
+import all PowerGap.NearNextTierSchedule
+import all PowerGap.NearNextTraceCost
+import all PowerGap.NearNextTransposeBlocks
+import all PowerGap.NearNextTripleTerms
+import all PowerGap.NearNextTurnTolerance
+import all PowerGap.NearNextTwoAscents
+import all PowerGap.NearNextWeightedDerivative
+import all PowerGap.NextPassAdaptiveWord
+import all PowerGap.NextPassArcStep
+import all PowerGap.NextPassArcWindow
+import all PowerGap.NextPassBalancedAdjoint
+import all PowerGap.NextPassBalancedPieces
+import all PowerGap.NextPassBiasedWord
+import all PowerGap.NextPassCheapScreen
+import all PowerGap.NextPassCircleKernel
+import all PowerGap.NextPassCoreCluster
+import all PowerGap.NextPassDesignAscent
+import all PowerGap.NextPassDiagonalNorm
+import all PowerGap.NextPassDiscAdvance
+import all PowerGap.NextPassDiscOrders
+import all PowerGap.NextPassDiscParseval
+import all PowerGap.NextPassDiscReturnTail
+import all PowerGap.NextPassDiscSlopes
+import all PowerGap.NextPassDisjointProduct
+import all PowerGap.NextPassEnergySpread
+import all PowerGap.NextPassFieldLine
+import all PowerGap.NextPassFieldReflection
+import all PowerGap.NextPassFieldSquareRecord
+import all PowerGap.NextPassFifthRemainder
+import all PowerGap.NextPassFittedScale
+import all PowerGap.NextPassFlatPair
+import all PowerGap.NextPassGramDisplacement
+import all PowerGap.NextPassGramTail
+import all PowerGap.NextPassGramTarget
+import all PowerGap.NextPassGramWeight
+import all PowerGap.NextPassIncidentPurity
+import all PowerGap.NextPassJoinedWeight
+import all PowerGap.NextPassKernelBase
+import all PowerGap.NextPassKernelCost
+import all PowerGap.NextPassLocalRigidity
+import all PowerGap.NextPassMaxPower
+import all PowerGap.NextPassMeetingPairs
+import all PowerGap.NextPassMixedDiagonal
+import all PowerGap.NextPassMixedEntry
+import all PowerGap.NextPassOneRemoval
+import all PowerGap.NextPassOrbitExclusion
+import all PowerGap.NextPassOrderInterpolator
+import all PowerGap.NextPassPairBranch
+import all PowerGap.NextPassPairSmallCost
+import all PowerGap.NextPassPairedErrors
+import all PowerGap.NextPassPartOrbit
+import all PowerGap.NextPassPhaseCluster
+import all PowerGap.NextPassPowerFilter
+import all PowerGap.NextPassPrelude
+import all PowerGap.NextPassProjectionCapture
+import all PowerGap.NextPassRayScore
+import all PowerGap.NextPassRealPhase
+import all PowerGap.NextPassRecord
+import all PowerGap.NextPassRectangularFactors
+import all PowerGap.NextPassRegroupSlot
+import all PowerGap.NextPassResponse
+import all PowerGap.NextPassRootAverage
+import all PowerGap.NextPassRotationMean
+import all PowerGap.NextPassSampleSelection
+import all PowerGap.NextPassScaledOverlap
+import all PowerGap.NextPassScaledRoom
+import all PowerGap.NextPassScreenTerm
+import all PowerGap.NextPassSelect
+import all PowerGap.NextPassShellCost
+import all PowerGap.NextPassSkewExpect
+import all PowerGap.NextPassStableSum
+import all PowerGap.NextPassStop
+import all PowerGap.NextPassSymmetricDegree
+import all PowerGap.NextPassTierFit
+import all PowerGap.NextPassTierSchedule
+import all PowerGap.NextPassTraceCost
+import all PowerGap.NextPassTransposeBlocks
+import all PowerGap.NextPassTripleTerms
+import all PowerGap.NextPassTurnTolerance
+import all PowerGap.NextPassTwoAscents
+import all PowerGap.NextPassWeightedDerivative
+import all PowerGap.PaceAdaptiveSquare
+import all PowerGap.PaceArcPrecision
 import all PowerGap.PaceDeepAdaptiveWord
 import all PowerGap.PaceDeepArcStep
 import all PowerGap.PaceDeepArcWindow
 import all PowerGap.PaceDeepBalancedAdjoint
 import all PowerGap.PaceDeepBalancedPieces
 import all PowerGap.PaceDeepBiasedWord
-import all PowerGap.PaceDeepCappedLoss
 import all PowerGap.PaceDeepCheapScreen
 import all PowerGap.PaceDeepCircleKernel
 import all PowerGap.PaceDeepCoreCluster
@@ -3718,7 +5127,6 @@ import all PowerGap.PaceDeepFieldSquareRecord
 import all PowerGap.PaceDeepFifthRemainder
 import all PowerGap.PaceDeepFittedScale
 import all PowerGap.PaceDeepFlatPair
-import all PowerGap.PaceDeepGaussianDeviation
 import all PowerGap.PaceDeepGramDisplacement
 import all PowerGap.PaceDeepGramTail
 import all PowerGap.PaceDeepGramTarget
@@ -3729,11 +5137,9 @@ import all PowerGap.PaceDeepKernelBase
 import all PowerGap.PaceDeepKernelCost
 import all PowerGap.PaceDeepLocalRigidity
 import all PowerGap.PaceDeepMaxPower
-import all PowerGap.PaceDeepMeanPenalty
 import all PowerGap.PaceDeepMeetingPairs
 import all PowerGap.PaceDeepMixedDiagonal
 import all PowerGap.PaceDeepMixedEntry
-import all PowerGap.PaceDeepOneInput
 import all PowerGap.PaceDeepOneRemoval
 import all PowerGap.PaceDeepOrbitExclusion
 import all PowerGap.PaceDeepOrderInterpolator
@@ -3741,12 +5147,10 @@ import all PowerGap.PaceDeepPairBranch
 import all PowerGap.PaceDeepPairSmallCost
 import all PowerGap.PaceDeepPairedErrors
 import all PowerGap.PaceDeepPartOrbit
-import all PowerGap.PaceDeepPenaltyRotation
 import all PowerGap.PaceDeepPhaseCluster
 import all PowerGap.PaceDeepPowerFilter
 import all PowerGap.PaceDeepPrelude
 import all PowerGap.PaceDeepProjectionCapture
-import all PowerGap.PaceDeepRadiusVariation
 import all PowerGap.PaceDeepRayScore
 import all PowerGap.PaceDeepRealPhase
 import all PowerGap.PaceDeepRecord
@@ -3772,39 +5176,699 @@ import all PowerGap.PaceDeepTransposeBlocks
 import all PowerGap.PaceDeepTripleTerms
 import all PowerGap.PaceDeepTurnTolerance
 import all PowerGap.PaceDeepTwoAscents
-import all PowerGap.PaceDeepWeakObstruction
 import all PowerGap.PaceDeepWeightedDerivative
 import all PowerGap.PaceFifthVariance
 import all PowerGap.PaceGramMean
+import all PowerGap.PaceLastPassAdaptiveWord
+import all PowerGap.PaceLastPassArcStep
+import all PowerGap.PaceLastPassArcWindow
+import all PowerGap.PaceLastPassBalancedAdjoint
+import all PowerGap.PaceLastPassBalancedPieces
+import all PowerGap.PaceLastPassBiasedWord
+import all PowerGap.PaceLastPassCheapScreen
+import all PowerGap.PaceLastPassCircleKernel
+import all PowerGap.PaceLastPassCoreCluster
+import all PowerGap.PaceLastPassDesignAscent
+import all PowerGap.PaceLastPassDiagonalNorm
+import all PowerGap.PaceLastPassDiscAdvance
+import all PowerGap.PaceLastPassDiscOrders
+import all PowerGap.PaceLastPassDiscParseval
+import all PowerGap.PaceLastPassDiscReturnTail
+import all PowerGap.PaceLastPassDiscSlopes
+import all PowerGap.PaceLastPassDisjointProduct
+import all PowerGap.PaceLastPassEnergySpread
+import all PowerGap.PaceLastPassFieldLine
+import all PowerGap.PaceLastPassFieldReflection
+import all PowerGap.PaceLastPassFieldSquareRecord
+import all PowerGap.PaceLastPassFifthRemainder
+import all PowerGap.PaceLastPassFittedScale
+import all PowerGap.PaceLastPassFlatPair
+import all PowerGap.PaceLastPassGramDisplacement
+import all PowerGap.PaceLastPassGramTail
+import all PowerGap.PaceLastPassGramTarget
+import all PowerGap.PaceLastPassGramWeight
+import all PowerGap.PaceLastPassIncidentPurity
+import all PowerGap.PaceLastPassJoinedWeight
+import all PowerGap.PaceLastPassKernelBase
+import all PowerGap.PaceLastPassKernelCost
+import all PowerGap.PaceLastPassLocalRigidity
+import all PowerGap.PaceLastPassMaxPower
+import all PowerGap.PaceLastPassMeetingPairs
+import all PowerGap.PaceLastPassMixedDiagonal
+import all PowerGap.PaceLastPassMixedEntry
+import all PowerGap.PaceLastPassOneRemoval
+import all PowerGap.PaceLastPassOrbitExclusion
+import all PowerGap.PaceLastPassOrderInterpolator
+import all PowerGap.PaceLastPassPairBranch
+import all PowerGap.PaceLastPassPairSmallCost
+import all PowerGap.PaceLastPassPairedErrors
+import all PowerGap.PaceLastPassPartOrbit
+import all PowerGap.PaceLastPassPhaseCluster
+import all PowerGap.PaceLastPassPowerFilter
+import all PowerGap.PaceLastPassPrelude
+import all PowerGap.PaceLastPassProjectionCapture
+import all PowerGap.PaceLastPassRayScore
+import all PowerGap.PaceLastPassRealPhase
+import all PowerGap.PaceLastPassRecord
+import all PowerGap.PaceLastPassRectangularFactors
+import all PowerGap.PaceLastPassRegroupSlot
+import all PowerGap.PaceLastPassResponse
+import all PowerGap.PaceLastPassRootAverage
+import all PowerGap.PaceLastPassRotationMean
+import all PowerGap.PaceLastPassSampleSelection
+import all PowerGap.PaceLastPassScaledOverlap
+import all PowerGap.PaceLastPassScaledRoom
+import all PowerGap.PaceLastPassScreenTerm
+import all PowerGap.PaceLastPassSelect
+import all PowerGap.PaceLastPassShellCost
+import all PowerGap.PaceLastPassSkewExpect
+import all PowerGap.PaceLastPassStableSum
+import all PowerGap.PaceLastPassStop
+import all PowerGap.PaceLastPassSymmetricDegree
+import all PowerGap.PaceLastPassTierFit
+import all PowerGap.PaceLastPassTierSchedule
+import all PowerGap.PaceLastPassTraceCost
+import all PowerGap.PaceLastPassTransposeBlocks
+import all PowerGap.PaceLastPassTripleTerms
+import all PowerGap.PaceLastPassTurnTolerance
+import all PowerGap.PaceLastPassTwoAscents
+import all PowerGap.PaceLastPassWeightedDerivative
 import all PowerGap.PaceMatTensor
-import all PowerGap.PaceOpeningWindow
+import all PowerGap.PaceMeshReopen
+import all PowerGap.PaceOpeningFamily
 import all PowerGap.PacePaintSum
 import all PowerGap.PacePartialOverlap
-import all PowerGap.PaceRootFactors
+import all PowerGap.PacePowerClipped
+import all PowerGap.PacePowerCorrelation
+import all PowerGap.PaceRayPath
 import all PowerGap.PaceRowContraction
+import all PowerGap.PaceScreenExistence
 import all PowerGap.PaceSeparateLists
 import all PowerGap.PaceSixthLists
 import all PowerGap.PaceSixthRemainder
 import all PowerGap.PaceSixthTerms
-import all PowerGap.PaceSliceAlign
-import all PowerGap.PaceSliceComplex
-import all PowerGap.PaceSliceFourth
-import all PowerGap.PaceSummandPopulation
-import all PowerGap.PaceSummandTotal
-import all PowerGap.PaceTermBoth
-import all PowerGap.PaceTermClock
-import all PowerGap.PaceTermEnd
+import all PowerGap.PaceSliceBounds
+import all PowerGap.PaceSlicePulse
+import all PowerGap.PaceSliceWord
+import all PowerGap.PaceSummandCore
+import all PowerGap.PaceSummandWindow
+import all PowerGap.PaceTermCentral
+import all PowerGap.PaceTermFill
+import all PowerGap.PaceTermReject
 import all PowerGap.PaceThreeSlots
-import all PowerGap.PaceWindowPayments
+import all PowerGap.QuickAbelianScale
+import all PowerGap.QuickAdaptiveStop
+import all PowerGap.QuickAnchoredCover
+import all PowerGap.QuickAngleSeparation
+import all PowerGap.QuickArcPath
+import all PowerGap.QuickArcRep
+import all PowerGap.QuickArcWindow
+import all PowerGap.QuickArrayWords
+import all PowerGap.QuickBridgeRamsey
+import all PowerGap.QuickBulkCycle
+import all PowerGap.QuickCappedLoss
+import all PowerGap.QuickCheapScreen
+import all PowerGap.QuickCircleDeficit
+import all PowerGap.QuickConjugateMoments
+import all PowerGap.QuickCoreTrace
+import all PowerGap.QuickCountingBlock
+import all PowerGap.QuickCovariance
+import all PowerGap.QuickDeepAdaptiveWord
+import all PowerGap.QuickDeepArcStep
+import all PowerGap.QuickDeepArcWindow
+import all PowerGap.QuickDeepBalancedAdjoint
+import all PowerGap.QuickDeepBalancedPieces
+import all PowerGap.QuickDeepBiasedWord
+import all PowerGap.QuickDeepCheapScreen
+import all PowerGap.QuickDeepCircleKernel
+import all PowerGap.QuickDeepCoreCluster
+import all PowerGap.QuickDeepDesignAscent
+import all PowerGap.QuickDeepDiagonalNorm
+import all PowerGap.QuickDeepDiscAdvance
+import all PowerGap.QuickDeepDiscOrders
+import all PowerGap.QuickDeepDiscParseval
+import all PowerGap.QuickDeepDiscReturnTail
+import all PowerGap.QuickDeepDiscSlopes
+import all PowerGap.QuickDeepDisjointProduct
+import all PowerGap.QuickDeepEnergySpread
+import all PowerGap.QuickDeepFieldLine
+import all PowerGap.QuickDeepFieldReflection
+import all PowerGap.QuickDeepFieldSquareRecord
+import all PowerGap.QuickDeepFifthRemainder
+import all PowerGap.QuickDeepFittedScale
+import all PowerGap.QuickDeepFlatPair
+import all PowerGap.QuickDeepGramDisplacement
+import all PowerGap.QuickDeepGramTail
+import all PowerGap.QuickDeepGramTarget
+import all PowerGap.QuickDeepGramWeight
+import all PowerGap.QuickDeepIncidentPurity
+import all PowerGap.QuickDeepJoinedWeight
+import all PowerGap.QuickDeepKernelBase
+import all PowerGap.QuickDeepKernelCost
+import all PowerGap.QuickDeepLocalRigidity
+import all PowerGap.QuickDeepMaxPower
+import all PowerGap.QuickDeepMeetingPairs
+import all PowerGap.QuickDeepMixedDiagonal
+import all PowerGap.QuickDeepMixedEntry
+import all PowerGap.QuickDeepOneRemoval
+import all PowerGap.QuickDeepOrbitExclusion
+import all PowerGap.QuickDeepOrderInterpolator
+import all PowerGap.QuickDeepPairBranch
+import all PowerGap.QuickDeepPairSmallCost
+import all PowerGap.QuickDeepPairedErrors
+import all PowerGap.QuickDeepPartOrbit
+import all PowerGap.QuickDeepPhaseCluster
+import all PowerGap.QuickDeepPowerFilter
+import all PowerGap.QuickDeepPrelude
+import all PowerGap.QuickDeepProjectionCapture
+import all PowerGap.QuickDeepRayScore
+import all PowerGap.QuickDeepRealPhase
+import all PowerGap.QuickDeepRecord
+import all PowerGap.QuickDeepRectangularFactors
+import all PowerGap.QuickDeepRegroupSlot
+import all PowerGap.QuickDeepResponse
+import all PowerGap.QuickDeepRootAverage
+import all PowerGap.QuickDeepRotationMean
+import all PowerGap.QuickDeepSampleSelection
+import all PowerGap.QuickDeepScaledOverlap
+import all PowerGap.QuickDeepScaledRoom
+import all PowerGap.QuickDeepScreenTerm
+import all PowerGap.QuickDeepSelect
+import all PowerGap.QuickDeepShellCost
+import all PowerGap.QuickDeepSkewExpect
+import all PowerGap.QuickDeepStableSum
+import all PowerGap.QuickDeepStop
+import all PowerGap.QuickDeepSymmetricDegree
+import all PowerGap.QuickDeepTierFit
+import all PowerGap.QuickDeepTierSchedule
+import all PowerGap.QuickDeepTraceCost
+import all PowerGap.QuickDeepTransposeBlocks
+import all PowerGap.QuickDeepTripleTerms
+import all PowerGap.QuickDeepTurnTolerance
+import all PowerGap.QuickDeepTwoAscents
+import all PowerGap.QuickDeepWeightedDerivative
+import all PowerGap.QuickDiagonalSum
+import all PowerGap.QuickDiscComplex
+import all PowerGap.QuickDiscRegular
+import all PowerGap.QuickDiscReturnStart
+import all PowerGap.QuickDiscShift
+import all PowerGap.QuickFibreScore
+import all PowerGap.QuickFieldColumn
+import all PowerGap.QuickFifthVariance
+import all PowerGap.QuickFirstMoment
+import all PowerGap.QuickGaussianFour
+import all PowerGap.QuickGramBulk
+import all PowerGap.QuickGramCutoff
+import all PowerGap.QuickGramMean
+import all PowerGap.QuickGramOptionTrace
+import all PowerGap.QuickGramTrace
+import all PowerGap.QuickGramVacant
+import all PowerGap.QuickJetRoom
+import all PowerGap.QuickJetSeparation
+import all PowerGap.QuickJoinedRule
+import all PowerGap.QuickJointCluster
+import all PowerGap.QuickKernelFlip
+import all PowerGap.QuickKernelUnion
+import all PowerGap.QuickLocalChunkCell
+import all PowerGap.QuickLocalFitCount
+import all PowerGap.QuickLocalLadder
+import all PowerGap.QuickLocalProbes
+import all PowerGap.QuickLongerAdaptiveWord
+import all PowerGap.QuickLongerArcStep
+import all PowerGap.QuickLongerArcWindow
+import all PowerGap.QuickLongerBalancedAdjoint
+import all PowerGap.QuickLongerBalancedPieces
+import all PowerGap.QuickLongerBiasedWord
+import all PowerGap.QuickLongerCheapScreen
+import all PowerGap.QuickLongerCircleKernel
+import all PowerGap.QuickLongerCoreCluster
+import all PowerGap.QuickLongerDesignAscent
+import all PowerGap.QuickLongerDiagonalNorm
+import all PowerGap.QuickLongerDiscAdvance
+import all PowerGap.QuickLongerDiscOrders
+import all PowerGap.QuickLongerDiscParseval
+import all PowerGap.QuickLongerDiscReturnTail
+import all PowerGap.QuickLongerDiscSlopes
+import all PowerGap.QuickLongerDisjointProduct
+import all PowerGap.QuickLongerEnergySpread
+import all PowerGap.QuickLongerFieldLine
+import all PowerGap.QuickLongerFieldReflection
+import all PowerGap.QuickLongerFieldSquareRecord
+import all PowerGap.QuickLongerFifthRemainder
+import all PowerGap.QuickLongerFittedScale
+import all PowerGap.QuickLongerFlatPair
+import all PowerGap.QuickLongerGramDisplacement
+import all PowerGap.QuickLongerGramTail
+import all PowerGap.QuickLongerGramTarget
+import all PowerGap.QuickLongerGramWeight
+import all PowerGap.QuickLongerIncidentPurity
+import all PowerGap.QuickLongerJoinedWeight
+import all PowerGap.QuickLongerKernelBase
+import all PowerGap.QuickLongerKernelCost
+import all PowerGap.QuickLongerLocalRigidity
+import all PowerGap.QuickLongerMaxPower
+import all PowerGap.QuickLongerMeetingPairs
+import all PowerGap.QuickLongerMixedDiagonal
+import all PowerGap.QuickLongerMixedEntry
+import all PowerGap.QuickLongerOneRemoval
+import all PowerGap.QuickLongerOrderInterpolator
+import all PowerGap.QuickLongerPairBranch
+import all PowerGap.QuickLongerPairSmallCost
+import all PowerGap.QuickLongerPairedErrors
+import all PowerGap.QuickLongerPartOrbit
+import all PowerGap.QuickLongerPhaseCluster
+import all PowerGap.QuickLongerPowerFilter
+import all PowerGap.QuickLongerPrelude
+import all PowerGap.QuickLongerProjectionCapture
+import all PowerGap.QuickLongerRayScore
+import all PowerGap.QuickLongerRealPhase
+import all PowerGap.QuickLongerRecord
+import all PowerGap.QuickLongerRectangularFactors
+import all PowerGap.QuickLongerRegroupSlot
+import all PowerGap.QuickLongerResponse
+import all PowerGap.QuickLongerRootAverage
+import all PowerGap.QuickLongerRotationMean
+import all PowerGap.QuickLongerSampleSelection
+import all PowerGap.QuickLongerScaledOverlap
+import all PowerGap.QuickLongerScaledRoom
+import all PowerGap.QuickLongerScreenTerm
+import all PowerGap.QuickLongerSelect
+import all PowerGap.QuickLongerShellCost
+import all PowerGap.QuickLongerSkewExpect
+import all PowerGap.QuickLongerStableSum
+import all PowerGap.QuickLongerStop
+import all PowerGap.QuickLongerSymmetricDegree
+import all PowerGap.QuickLongerTierFit
+import all PowerGap.QuickLongerTierSchedule
+import all PowerGap.QuickLongerTraceCost
+import all PowerGap.QuickLongerTransposeBlocks
+import all PowerGap.QuickLongerTripleTerms
+import all PowerGap.QuickLongerTurnTolerance
+import all PowerGap.QuickLongerTwoAscents
+import all PowerGap.QuickLongerWeightedDerivative
+import all PowerGap.QuickLongerWidth
+import all PowerGap.QuickMatTensor
+import all PowerGap.QuickNearScalar
+import all PowerGap.QuickOpeningWindow
+import all PowerGap.QuickOrbitExclusion
+import all PowerGap.QuickOrderInterpolator
+import all PowerGap.QuickOutputIntegral
+import all PowerGap.QuickPaintSum
+import all PowerGap.QuickPairMass
+import all PowerGap.QuickPartialMotion
+import all PowerGap.QuickPartialOverlap
+import all PowerGap.QuickPhaseAverage
+import all PowerGap.QuickPlaneCommon
+import all PowerGap.QuickPowerSieve
+import all PowerGap.QuickProjectedSkew
+import all PowerGap.QuickProjectionCapture
+import all PowerGap.QuickPulseCommutator
+import all PowerGap.QuickRadialField
+import all PowerGap.QuickRankBlock
+import all PowerGap.QuickRankUpgrade
+import all PowerGap.QuickRawFit
+import all PowerGap.QuickRayScore
+import all PowerGap.QuickRemovalBudget
+import all PowerGap.QuickRootFactors
+import all PowerGap.QuickRowContraction
+import all PowerGap.QuickScoreCost
+import all PowerGap.QuickScoreOdds
+import all PowerGap.QuickScoreRows
+import all PowerGap.QuickScreenRow
+import all PowerGap.QuickSeparateLists
+import all PowerGap.QuickShieldedRule
+import all PowerGap.QuickSignedNoise
+import all PowerGap.QuickSixthLists
+import all PowerGap.QuickSixthRemainder
+import all PowerGap.QuickSixthTerms
+import all PowerGap.QuickSliceAlign
+import all PowerGap.QuickSliceComplex
+import all PowerGap.QuickSliceFourth
+import all PowerGap.QuickSlotTest
+import all PowerGap.QuickSmallInitial
+import all PowerGap.QuickSparseProjection
+import all PowerGap.QuickSpectralMinor
+import all PowerGap.QuickSphericalCode
+import all PowerGap.QuickSpreadRise
+import all PowerGap.QuickSquareCount
+import all PowerGap.QuickSteadyLedger
+import all PowerGap.QuickSummandActions
+import all PowerGap.QuickSummandPopulation
+import all PowerGap.QuickSummandTotal
+import all PowerGap.QuickSymLaw
+import all PowerGap.QuickSymmetricDegree
+import all PowerGap.QuickTermBoth
+import all PowerGap.QuickTermClock
+import all PowerGap.QuickTermEnd
+import all PowerGap.QuickTermPrice
+import all PowerGap.QuickThreeSlots
+import all PowerGap.QuickTierRemoval
+import all PowerGap.QuickTwiceInserts
+import all PowerGap.QuickTwoAscents
+import all PowerGap.QuickWalshFreeze
+import all PowerGap.QuickWalshTags
+import all PowerGap.QuickWeakScale
+import all PowerGap.QuickWindowPayments
+import all PowerGap.QuickWordTest
+import all PowerGap.RangeFiveScale
 import all PowerGap.RangeFourScale
-import all PowerGap.ShorterCheapScreen
+import all PowerGap.RangeSevenScale
+import all PowerGap.RangeSixScale
+import all PowerGap.ShiftedAbelianScale
+import all PowerGap.ShiftedAdaptiveStop
+import all PowerGap.ShiftedAnchoredCover
+import all PowerGap.ShiftedAngleSeparation
+import all PowerGap.ShiftedArcNet
+import all PowerGap.ShiftedArcPath
+import all PowerGap.ShiftedArcRep
+import all PowerGap.ShiftedArrayWords
+import all PowerGap.ShiftedBridgeOrbit
+import all PowerGap.ShiftedBulkCycle
+import all PowerGap.ShiftedCappedLoss
+import all PowerGap.ShiftedCircleDeficit
+import all PowerGap.ShiftedConjugateMoments
+import all PowerGap.ShiftedCoreTrace
+import all PowerGap.ShiftedCountingBlock
+import all PowerGap.ShiftedCovariance
+import all PowerGap.ShiftedDeepAdaptiveWord
+import all PowerGap.ShiftedDeepArcStep
+import all PowerGap.ShiftedDeepArcWindow
+import all PowerGap.ShiftedDeepBalancedAdjoint
+import all PowerGap.ShiftedDeepBalancedPieces
+import all PowerGap.ShiftedDeepBiasedWord
+import all PowerGap.ShiftedDeepCheapScreen
+import all PowerGap.ShiftedDeepCircleKernel
+import all PowerGap.ShiftedDeepCoreCluster
+import all PowerGap.ShiftedDeepDesignAscent
+import all PowerGap.ShiftedDeepDiagonalNorm
+import all PowerGap.ShiftedDeepDiscAdvance
+import all PowerGap.ShiftedDeepDiscOrders
+import all PowerGap.ShiftedDeepDiscParseval
+import all PowerGap.ShiftedDeepDiscReturnTail
+import all PowerGap.ShiftedDeepDiscSlopes
+import all PowerGap.ShiftedDeepDisjointProduct
+import all PowerGap.ShiftedDeepEnergySpread
+import all PowerGap.ShiftedDeepFieldLine
+import all PowerGap.ShiftedDeepFieldReflection
+import all PowerGap.ShiftedDeepFieldSquareRecord
+import all PowerGap.ShiftedDeepFifthRemainder
+import all PowerGap.ShiftedDeepFittedScale
+import all PowerGap.ShiftedDeepFlatPair
+import all PowerGap.ShiftedDeepGramDisplacement
+import all PowerGap.ShiftedDeepGramTail
+import all PowerGap.ShiftedDeepGramTarget
+import all PowerGap.ShiftedDeepGramWeight
+import all PowerGap.ShiftedDeepIncidentPurity
+import all PowerGap.ShiftedDeepJoinedWeight
+import all PowerGap.ShiftedDeepKernelBase
+import all PowerGap.ShiftedDeepKernelCost
+import all PowerGap.ShiftedDeepLocalRigidity
+import all PowerGap.ShiftedDeepMaxPower
+import all PowerGap.ShiftedDeepMeetingPairs
+import all PowerGap.ShiftedDeepMixedDiagonal
+import all PowerGap.ShiftedDeepMixedEntry
+import all PowerGap.ShiftedDeepOneRemoval
+import all PowerGap.ShiftedDeepOrbitExclusion
+import all PowerGap.ShiftedDeepOrderInterpolator
+import all PowerGap.ShiftedDeepPairBranch
+import all PowerGap.ShiftedDeepPairSmallCost
+import all PowerGap.ShiftedDeepPairedErrors
+import all PowerGap.ShiftedDeepPartOrbit
+import all PowerGap.ShiftedDeepPhaseCluster
+import all PowerGap.ShiftedDeepPowerFilter
+import all PowerGap.ShiftedDeepPrelude
+import all PowerGap.ShiftedDeepProjectionCapture
+import all PowerGap.ShiftedDeepRayScore
+import all PowerGap.ShiftedDeepRealPhase
+import all PowerGap.ShiftedDeepRecord
+import all PowerGap.ShiftedDeepRectangularFactors
+import all PowerGap.ShiftedDeepRegroupSlot
+import all PowerGap.ShiftedDeepResponse
+import all PowerGap.ShiftedDeepRootAverage
+import all PowerGap.ShiftedDeepRotationMean
+import all PowerGap.ShiftedDeepSampleSelection
+import all PowerGap.ShiftedDeepScaledOverlap
+import all PowerGap.ShiftedDeepScaledRoom
+import all PowerGap.ShiftedDeepScreenTerm
+import all PowerGap.ShiftedDeepSelect
+import all PowerGap.ShiftedDeepShellCost
+import all PowerGap.ShiftedDeepSkewExpect
+import all PowerGap.ShiftedDeepStableSum
+import all PowerGap.ShiftedDeepStop
+import all PowerGap.ShiftedDeepSymmetricDegree
+import all PowerGap.ShiftedDeepTierFit
+import all PowerGap.ShiftedDeepTierSchedule
+import all PowerGap.ShiftedDeepTraceCost
+import all PowerGap.ShiftedDeepTransposeBlocks
+import all PowerGap.ShiftedDeepTripleTerms
+import all PowerGap.ShiftedDeepTurnTolerance
+import all PowerGap.ShiftedDeepTwoAscents
+import all PowerGap.ShiftedDeepWeightedDerivative
+import all PowerGap.ShiftedDiagonalSum
+import all PowerGap.ShiftedDiscComplex
+import all PowerGap.ShiftedDiscRegular
+import all PowerGap.ShiftedDiscReturnStart
+import all PowerGap.ShiftedDiscShift
+import all PowerGap.ShiftedFibreScore
+import all PowerGap.ShiftedFieldColumn
+import all PowerGap.ShiftedFifthVariance
+import all PowerGap.ShiftedFirstMoment
+import all PowerGap.ShiftedGaussianFour
+import all PowerGap.ShiftedGramBulk
+import all PowerGap.ShiftedGramCutoff
+import all PowerGap.ShiftedGramMean
+import all PowerGap.ShiftedGramOptionTrace
+import all PowerGap.ShiftedGramTrace
+import all PowerGap.ShiftedGramVacant
+import all PowerGap.ShiftedJetRoom
+import all PowerGap.ShiftedJetSeparation
+import all PowerGap.ShiftedJoinedRule
+import all PowerGap.ShiftedJointCluster
+import all PowerGap.ShiftedKernelFlip
+import all PowerGap.ShiftedKernelUnion
+import all PowerGap.ShiftedLastPassAdaptiveWord
+import all PowerGap.ShiftedLastPassArcStep
+import all PowerGap.ShiftedLastPassArcWindow
+import all PowerGap.ShiftedLastPassBalancedAdjoint
+import all PowerGap.ShiftedLastPassBalancedPieces
+import all PowerGap.ShiftedLastPassBiasedWord
+import all PowerGap.ShiftedLastPassCheapScreen
+import all PowerGap.ShiftedLastPassCircleKernel
+import all PowerGap.ShiftedLastPassCoreCluster
+import all PowerGap.ShiftedLastPassDesignAscent
+import all PowerGap.ShiftedLastPassDiagonalNorm
+import all PowerGap.ShiftedLastPassDiscAdvance
+import all PowerGap.ShiftedLastPassDiscOrders
+import all PowerGap.ShiftedLastPassDiscParseval
+import all PowerGap.ShiftedLastPassDiscReturnTail
+import all PowerGap.ShiftedLastPassDiscSlopes
+import all PowerGap.ShiftedLastPassDisjointProduct
+import all PowerGap.ShiftedLastPassEnergySpread
+import all PowerGap.ShiftedLastPassFieldLine
+import all PowerGap.ShiftedLastPassFieldReflection
+import all PowerGap.ShiftedLastPassFieldSquareRecord
+import all PowerGap.ShiftedLastPassFifthRemainder
+import all PowerGap.ShiftedLastPassFittedScale
+import all PowerGap.ShiftedLastPassFlatPair
+import all PowerGap.ShiftedLastPassGramDisplacement
+import all PowerGap.ShiftedLastPassGramTail
+import all PowerGap.ShiftedLastPassGramTarget
+import all PowerGap.ShiftedLastPassGramWeight
+import all PowerGap.ShiftedLastPassIncidentPurity
+import all PowerGap.ShiftedLastPassJoinedWeight
+import all PowerGap.ShiftedLastPassKernelBase
+import all PowerGap.ShiftedLastPassKernelCost
+import all PowerGap.ShiftedLastPassLocalRigidity
+import all PowerGap.ShiftedLastPassMaxPower
+import all PowerGap.ShiftedLastPassMeetingPairs
+import all PowerGap.ShiftedLastPassMixedDiagonal
+import all PowerGap.ShiftedLastPassMixedEntry
+import all PowerGap.ShiftedLastPassOneRemoval
+import all PowerGap.ShiftedLastPassOrbitExclusion
+import all PowerGap.ShiftedLastPassOrderInterpolator
+import all PowerGap.ShiftedLastPassPairBranch
+import all PowerGap.ShiftedLastPassPairSmallCost
+import all PowerGap.ShiftedLastPassPairedErrors
+import all PowerGap.ShiftedLastPassPartOrbit
+import all PowerGap.ShiftedLastPassPhaseCluster
+import all PowerGap.ShiftedLastPassPowerFilter
+import all PowerGap.ShiftedLastPassPrelude
+import all PowerGap.ShiftedLastPassProjectionCapture
+import all PowerGap.ShiftedLastPassRayScore
+import all PowerGap.ShiftedLastPassRealPhase
+import all PowerGap.ShiftedLastPassRecord
+import all PowerGap.ShiftedLastPassRectangularFactors
+import all PowerGap.ShiftedLastPassRegroupSlot
+import all PowerGap.ShiftedLastPassResponse
+import all PowerGap.ShiftedLastPassRootAverage
+import all PowerGap.ShiftedLastPassRotationMean
+import all PowerGap.ShiftedLastPassSampleSelection
+import all PowerGap.ShiftedLastPassScaledOverlap
+import all PowerGap.ShiftedLastPassScaledRoom
+import all PowerGap.ShiftedLastPassScreenTerm
+import all PowerGap.ShiftedLastPassSelect
+import all PowerGap.ShiftedLastPassShellCost
+import all PowerGap.ShiftedLastPassSkewExpect
+import all PowerGap.ShiftedLastPassStableSum
+import all PowerGap.ShiftedLastPassStop
+import all PowerGap.ShiftedLastPassSymmetricDegree
+import all PowerGap.ShiftedLastPassTierFit
+import all PowerGap.ShiftedLastPassTierSchedule
+import all PowerGap.ShiftedLastPassTraceCost
+import all PowerGap.ShiftedLastPassTransposeBlocks
+import all PowerGap.ShiftedLastPassTripleTerms
+import all PowerGap.ShiftedLastPassTurnTolerance
+import all PowerGap.ShiftedLastPassTwoAscents
+import all PowerGap.ShiftedLastPassWeightedDerivative
+import all PowerGap.ShiftedLocalChunkCell
+import all PowerGap.ShiftedLocalFitCount
+import all PowerGap.ShiftedLocalLadder
+import all PowerGap.ShiftedLocalProbes
+import all PowerGap.ShiftedLongerAdaptiveWord
+import all PowerGap.ShiftedLongerArcStep
+import all PowerGap.ShiftedLongerArcWindow
+import all PowerGap.ShiftedLongerBalancedAdjoint
+import all PowerGap.ShiftedLongerBalancedPieces
+import all PowerGap.ShiftedLongerBiasedWord
+import all PowerGap.ShiftedLongerCheapScreen
+import all PowerGap.ShiftedLongerCircleKernel
+import all PowerGap.ShiftedLongerCoreCluster
+import all PowerGap.ShiftedLongerDesignAscent
+import all PowerGap.ShiftedLongerDiagonalNorm
+import all PowerGap.ShiftedLongerDiscAdvance
+import all PowerGap.ShiftedLongerDiscOrders
+import all PowerGap.ShiftedLongerDiscParseval
+import all PowerGap.ShiftedLongerDiscReturnTail
+import all PowerGap.ShiftedLongerDiscSlopes
+import all PowerGap.ShiftedLongerDisjointProduct
+import all PowerGap.ShiftedLongerEnergySpread
+import all PowerGap.ShiftedLongerFieldLine
+import all PowerGap.ShiftedLongerFieldReflection
+import all PowerGap.ShiftedLongerFieldSquareRecord
+import all PowerGap.ShiftedLongerFifthRemainder
+import all PowerGap.ShiftedLongerFittedScale
+import all PowerGap.ShiftedLongerFlatPair
+import all PowerGap.ShiftedLongerGramDisplacement
+import all PowerGap.ShiftedLongerGramTail
+import all PowerGap.ShiftedLongerGramTarget
+import all PowerGap.ShiftedLongerGramWeight
+import all PowerGap.ShiftedLongerIncidentPurity
+import all PowerGap.ShiftedLongerJoinedWeight
+import all PowerGap.ShiftedLongerKernelBase
+import all PowerGap.ShiftedLongerKernelCost
+import all PowerGap.ShiftedLongerLocalRigidity
+import all PowerGap.ShiftedLongerMaxPower
+import all PowerGap.ShiftedLongerMeetingPairs
+import all PowerGap.ShiftedLongerMixedDiagonal
+import all PowerGap.ShiftedLongerMixedEntry
+import all PowerGap.ShiftedLongerOneRemoval
+import all PowerGap.ShiftedLongerOrderInterpolator
+import all PowerGap.ShiftedLongerPairBranch
+import all PowerGap.ShiftedLongerPairSmallCost
+import all PowerGap.ShiftedLongerPairedErrors
+import all PowerGap.ShiftedLongerPartOrbit
+import all PowerGap.ShiftedLongerPhaseCluster
+import all PowerGap.ShiftedLongerPowerFilter
+import all PowerGap.ShiftedLongerPrelude
+import all PowerGap.ShiftedLongerProjectionCapture
+import all PowerGap.ShiftedLongerRayScore
+import all PowerGap.ShiftedLongerRealPhase
+import all PowerGap.ShiftedLongerRecord
+import all PowerGap.ShiftedLongerRectangularFactors
+import all PowerGap.ShiftedLongerRegroupSlot
+import all PowerGap.ShiftedLongerResponse
+import all PowerGap.ShiftedLongerRootAverage
+import all PowerGap.ShiftedLongerRotationMean
+import all PowerGap.ShiftedLongerSampleSelection
+import all PowerGap.ShiftedLongerScaledOverlap
+import all PowerGap.ShiftedLongerScaledRoom
+import all PowerGap.ShiftedLongerScreenTerm
+import all PowerGap.ShiftedLongerSelect
+import all PowerGap.ShiftedLongerShellCost
+import all PowerGap.ShiftedLongerSkewExpect
+import all PowerGap.ShiftedLongerStableSum
+import all PowerGap.ShiftedLongerStop
+import all PowerGap.ShiftedLongerSymmetricDegree
+import all PowerGap.ShiftedLongerTierFit
+import all PowerGap.ShiftedLongerTierSchedule
+import all PowerGap.ShiftedLongerTraceCost
+import all PowerGap.ShiftedLongerTransposeBlocks
+import all PowerGap.ShiftedLongerTripleTerms
+import all PowerGap.ShiftedLongerTurnTolerance
+import all PowerGap.ShiftedLongerTwoAscents
+import all PowerGap.ShiftedLongerWeightedDerivative
+import all PowerGap.ShiftedLongerWidth
+import all PowerGap.ShiftedMatTensor
+import all PowerGap.ShiftedNearScalar
+import all PowerGap.ShiftedOpeningSafe
+import all PowerGap.ShiftedOrbitExclusion
+import all PowerGap.ShiftedOrderInterpolator
+import all PowerGap.ShiftedOutputIntegral
+import all PowerGap.ShiftedPaintSum
+import all PowerGap.ShiftedPairMass
+import all PowerGap.ShiftedPartialMotion
+import all PowerGap.ShiftedPartialOverlap
+import all PowerGap.ShiftedPhaseAverage
+import all PowerGap.ShiftedPlaneCommon
+import all PowerGap.ShiftedPowerCorrelation
+import all PowerGap.ShiftedPowerSieve
+import all PowerGap.ShiftedProjectedSkew
+import all PowerGap.ShiftedProjectionCapture
+import all PowerGap.ShiftedPulseCommutator
+import all PowerGap.ShiftedRadialField
+import all PowerGap.ShiftedRankBlock
+import all PowerGap.ShiftedRankUpgrade
+import all PowerGap.ShiftedRawFit
+import all PowerGap.ShiftedRayScore
+import all PowerGap.ShiftedRemovalBudget
+import all PowerGap.ShiftedRowContraction
+import all PowerGap.ShiftedScoreCost
+import all PowerGap.ShiftedScoreOdds
+import all PowerGap.ShiftedScoreRows
+import all PowerGap.ShiftedScreenExistence
+import all PowerGap.ShiftedScreenRow
+import all PowerGap.ShiftedSeparateLists
+import all PowerGap.ShiftedShieldedRule
+import all PowerGap.ShiftedSignedNoise
+import all PowerGap.ShiftedSixthLists
+import all PowerGap.ShiftedSixthRemainder
+import all PowerGap.ShiftedSixthTerms
+import all PowerGap.ShiftedSliceBounds
+import all PowerGap.ShiftedSlicePulse
+import all PowerGap.ShiftedSliceWord
+import all PowerGap.ShiftedSlotTest
+import all PowerGap.ShiftedSmallInitial
+import all PowerGap.ShiftedSparseProjection
+import all PowerGap.ShiftedSpectralMinor
+import all PowerGap.ShiftedSphericalCode
+import all PowerGap.ShiftedSpreadRise
+import all PowerGap.ShiftedSquareCount
+import all PowerGap.ShiftedSteadyLedger
+import all PowerGap.ShiftedSummandActions
+import all PowerGap.ShiftedSummandCore
+import all PowerGap.ShiftedSummandWindow
+import all PowerGap.ShiftedSymLaw
+import all PowerGap.ShiftedSymmetricDegree
+import all PowerGap.ShiftedTermMass
+import all PowerGap.ShiftedTermOuter
+import all PowerGap.ShiftedTermPrice
+import all PowerGap.ShiftedTermReject
+import all PowerGap.ShiftedThreeSlots
+import all PowerGap.ShiftedTierRemoval
+import all PowerGap.ShiftedTraceClip
+import all PowerGap.ShiftedTwiceInserts
+import all PowerGap.ShiftedTwoAscents
+import all PowerGap.ShiftedWalshFreeze
+import all PowerGap.ShiftedWalshTags
+import all PowerGap.ShiftedWeakScale
+import all PowerGap.ShiftedWordTest
+import all PowerGap.ShorterBridgeStart
 import all PowerGap.ShorterDeepAdaptiveWord
 import all PowerGap.ShorterDeepArcStep
 import all PowerGap.ShorterDeepArcWindow
 import all PowerGap.ShorterDeepBalancedAdjoint
 import all PowerGap.ShorterDeepBalancedPieces
 import all PowerGap.ShorterDeepBiasedWord
-import all PowerGap.ShorterDeepCappedLoss
 import all PowerGap.ShorterDeepCheapScreen
 import all PowerGap.ShorterDeepCircleKernel
 import all PowerGap.ShorterDeepCoreCluster
@@ -3823,7 +5887,6 @@ import all PowerGap.ShorterDeepFieldSquareRecord
 import all PowerGap.ShorterDeepFifthRemainder
 import all PowerGap.ShorterDeepFittedScale
 import all PowerGap.ShorterDeepFlatPair
-import all PowerGap.ShorterDeepGaussianDeviation
 import all PowerGap.ShorterDeepGramDisplacement
 import all PowerGap.ShorterDeepGramTail
 import all PowerGap.ShorterDeepGramTarget
@@ -3834,11 +5897,9 @@ import all PowerGap.ShorterDeepKernelBase
 import all PowerGap.ShorterDeepKernelCost
 import all PowerGap.ShorterDeepLocalRigidity
 import all PowerGap.ShorterDeepMaxPower
-import all PowerGap.ShorterDeepMeanPenalty
 import all PowerGap.ShorterDeepMeetingPairs
 import all PowerGap.ShorterDeepMixedDiagonal
 import all PowerGap.ShorterDeepMixedEntry
-import all PowerGap.ShorterDeepOneInput
 import all PowerGap.ShorterDeepOneRemoval
 import all PowerGap.ShorterDeepOrbitExclusion
 import all PowerGap.ShorterDeepOrderInterpolator
@@ -3846,12 +5907,10 @@ import all PowerGap.ShorterDeepPairBranch
 import all PowerGap.ShorterDeepPairSmallCost
 import all PowerGap.ShorterDeepPairedErrors
 import all PowerGap.ShorterDeepPartOrbit
-import all PowerGap.ShorterDeepPenaltyRotation
 import all PowerGap.ShorterDeepPhaseCluster
 import all PowerGap.ShorterDeepPowerFilter
 import all PowerGap.ShorterDeepPrelude
 import all PowerGap.ShorterDeepProjectionCapture
-import all PowerGap.ShorterDeepRadiusVariation
 import all PowerGap.ShorterDeepRayScore
 import all PowerGap.ShorterDeepRealPhase
 import all PowerGap.ShorterDeepRecord
@@ -3877,30 +5936,1272 @@ import all PowerGap.ShorterDeepTransposeBlocks
 import all PowerGap.ShorterDeepTripleTerms
 import all PowerGap.ShorterDeepTurnTolerance
 import all PowerGap.ShorterDeepTwoAscents
-import all PowerGap.ShorterDeepWeakObstruction
 import all PowerGap.ShorterDeepWeightedDerivative
 import all PowerGap.ShorterFifthVariance
+import all PowerGap.ShorterFourthTrace
+import all PowerGap.ShorterGapConflict
+import all PowerGap.ShorterGapImages
 import all PowerGap.ShorterGramMean
+import all PowerGap.ShorterKernelLoss
+import all PowerGap.ShorterLastPassAdaptiveWord
+import all PowerGap.ShorterLastPassArcStep
+import all PowerGap.ShorterLastPassArcWindow
+import all PowerGap.ShorterLastPassBalancedAdjoint
+import all PowerGap.ShorterLastPassBalancedPieces
+import all PowerGap.ShorterLastPassBiasedWord
+import all PowerGap.ShorterLastPassCheapScreen
+import all PowerGap.ShorterLastPassCircleKernel
+import all PowerGap.ShorterLastPassCoreCluster
+import all PowerGap.ShorterLastPassDesignAscent
+import all PowerGap.ShorterLastPassDiagonalNorm
+import all PowerGap.ShorterLastPassDiscAdvance
+import all PowerGap.ShorterLastPassDiscOrders
+import all PowerGap.ShorterLastPassDiscParseval
+import all PowerGap.ShorterLastPassDiscReturnTail
+import all PowerGap.ShorterLastPassDiscSlopes
+import all PowerGap.ShorterLastPassDisjointProduct
+import all PowerGap.ShorterLastPassEnergySpread
+import all PowerGap.ShorterLastPassFieldLine
+import all PowerGap.ShorterLastPassFieldReflection
+import all PowerGap.ShorterLastPassFieldSquareRecord
+import all PowerGap.ShorterLastPassFifthRemainder
+import all PowerGap.ShorterLastPassFittedScale
+import all PowerGap.ShorterLastPassFlatPair
+import all PowerGap.ShorterLastPassGramDisplacement
+import all PowerGap.ShorterLastPassGramTail
+import all PowerGap.ShorterLastPassGramTarget
+import all PowerGap.ShorterLastPassGramWeight
+import all PowerGap.ShorterLastPassIncidentPurity
+import all PowerGap.ShorterLastPassJoinedWeight
+import all PowerGap.ShorterLastPassKernelBase
+import all PowerGap.ShorterLastPassKernelCost
+import all PowerGap.ShorterLastPassLocalRigidity
+import all PowerGap.ShorterLastPassMaxPower
+import all PowerGap.ShorterLastPassMeetingPairs
+import all PowerGap.ShorterLastPassMixedDiagonal
+import all PowerGap.ShorterLastPassMixedEntry
+import all PowerGap.ShorterLastPassOneRemoval
+import all PowerGap.ShorterLastPassOrbitExclusion
+import all PowerGap.ShorterLastPassOrderInterpolator
+import all PowerGap.ShorterLastPassPairBranch
+import all PowerGap.ShorterLastPassPairSmallCost
+import all PowerGap.ShorterLastPassPairedErrors
+import all PowerGap.ShorterLastPassPartOrbit
+import all PowerGap.ShorterLastPassPhaseCluster
+import all PowerGap.ShorterLastPassPowerFilter
+import all PowerGap.ShorterLastPassPrelude
+import all PowerGap.ShorterLastPassProjectionCapture
+import all PowerGap.ShorterLastPassRayScore
+import all PowerGap.ShorterLastPassRealPhase
+import all PowerGap.ShorterLastPassRecord
+import all PowerGap.ShorterLastPassRectangularFactors
+import all PowerGap.ShorterLastPassRegroupSlot
+import all PowerGap.ShorterLastPassResponse
+import all PowerGap.ShorterLastPassRootAverage
+import all PowerGap.ShorterLastPassRotationMean
+import all PowerGap.ShorterLastPassSampleSelection
+import all PowerGap.ShorterLastPassScaledOverlap
+import all PowerGap.ShorterLastPassScaledRoom
+import all PowerGap.ShorterLastPassScreenTerm
+import all PowerGap.ShorterLastPassSelect
+import all PowerGap.ShorterLastPassShellCost
+import all PowerGap.ShorterLastPassSkewExpect
+import all PowerGap.ShorterLastPassStableSum
+import all PowerGap.ShorterLastPassStop
+import all PowerGap.ShorterLastPassSymmetricDegree
+import all PowerGap.ShorterLastPassTierFit
+import all PowerGap.ShorterLastPassTierSchedule
+import all PowerGap.ShorterLastPassTraceCost
+import all PowerGap.ShorterLastPassTransposeBlocks
+import all PowerGap.ShorterLastPassTripleTerms
+import all PowerGap.ShorterLastPassTurnTolerance
+import all PowerGap.ShorterLastPassTwoAscents
+import all PowerGap.ShorterLastPassWeightedDerivative
+import all PowerGap.ShorterLineFit
 import all PowerGap.ShorterMatTensor
-import all PowerGap.ShorterOpeningWindow
+import all PowerGap.ShorterOpeningOrbit
 import all PowerGap.ShorterPaintSum
 import all PowerGap.ShorterPartialOverlap
-import all PowerGap.ShorterRootFactors
 import all PowerGap.ShorterRowContraction
+import all PowerGap.ShorterScoreRoom
+import all PowerGap.ShorterScreenRank
+import all PowerGap.ShorterSecondAscent
 import all PowerGap.ShorterSeparateLists
 import all PowerGap.ShorterSixthLists
 import all PowerGap.ShorterSixthRemainder
 import all PowerGap.ShorterSixthTerms
-import all PowerGap.ShorterSliceAlign
-import all PowerGap.ShorterSliceComplex
-import all PowerGap.ShorterSliceFourth
-import all PowerGap.ShorterSummandPopulation
-import all PowerGap.ShorterSummandTotal
-import all PowerGap.ShorterTermBoth
-import all PowerGap.ShorterTermClock
-import all PowerGap.ShorterTermEnd
+import all PowerGap.ShorterSliceEntries
+import all PowerGap.ShorterSliceSlots
+import all PowerGap.ShorterSummandNoStart
+import all PowerGap.ShorterTermAllClose
+import all PowerGap.ShorterTermCount
+import all PowerGap.ShorterTermFees
+import all PowerGap.ShorterTermRadius
 import all PowerGap.ShorterThreeSlots
-import all PowerGap.ShorterWindowPayments
+import all PowerGap.SuccinctAbelianScale
+import all PowerGap.SuccinctAdaptiveSquare
+import all PowerGap.SuccinctAnchoredCover
+import all PowerGap.SuccinctAngleSeparation
+import all PowerGap.SuccinctArcPrecision
+import all PowerGap.SuccinctArcRep
+import all PowerGap.SuccinctArrayWords
+import all PowerGap.SuccinctBulkCycle
+import all PowerGap.SuccinctCappedLoss
+import all PowerGap.SuccinctCircleDeficit
+import all PowerGap.SuccinctConjugateMoments
+import all PowerGap.SuccinctCoreTrace
+import all PowerGap.SuccinctCountingBlock
+import all PowerGap.SuccinctCovariance
+import all PowerGap.SuccinctDeepAdaptiveWord
+import all PowerGap.SuccinctDeepArcStep
+import all PowerGap.SuccinctDeepArcWindow
+import all PowerGap.SuccinctDeepBalancedAdjoint
+import all PowerGap.SuccinctDeepBalancedPieces
+import all PowerGap.SuccinctDeepBiasedWord
+import all PowerGap.SuccinctDeepCheapScreen
+import all PowerGap.SuccinctDeepCircleKernel
+import all PowerGap.SuccinctDeepCoreCluster
+import all PowerGap.SuccinctDeepDesignAscent
+import all PowerGap.SuccinctDeepDiagonalNorm
+import all PowerGap.SuccinctDeepDiscAdvance
+import all PowerGap.SuccinctDeepDiscOrders
+import all PowerGap.SuccinctDeepDiscParseval
+import all PowerGap.SuccinctDeepDiscReturnTail
+import all PowerGap.SuccinctDeepDiscSlopes
+import all PowerGap.SuccinctDeepDisjointProduct
+import all PowerGap.SuccinctDeepEnergySpread
+import all PowerGap.SuccinctDeepFieldLine
+import all PowerGap.SuccinctDeepFieldReflection
+import all PowerGap.SuccinctDeepFieldSquareRecord
+import all PowerGap.SuccinctDeepFifthRemainder
+import all PowerGap.SuccinctDeepFittedScale
+import all PowerGap.SuccinctDeepFlatPair
+import all PowerGap.SuccinctDeepGramDisplacement
+import all PowerGap.SuccinctDeepGramTail
+import all PowerGap.SuccinctDeepGramTarget
+import all PowerGap.SuccinctDeepGramWeight
+import all PowerGap.SuccinctDeepIncidentPurity
+import all PowerGap.SuccinctDeepJoinedWeight
+import all PowerGap.SuccinctDeepKernelBase
+import all PowerGap.SuccinctDeepKernelCost
+import all PowerGap.SuccinctDeepLocalRigidity
+import all PowerGap.SuccinctDeepMaxPower
+import all PowerGap.SuccinctDeepMeetingPairs
+import all PowerGap.SuccinctDeepMixedDiagonal
+import all PowerGap.SuccinctDeepMixedEntry
+import all PowerGap.SuccinctDeepOneRemoval
+import all PowerGap.SuccinctDeepOrbitExclusion
+import all PowerGap.SuccinctDeepOrderInterpolator
+import all PowerGap.SuccinctDeepPairBranch
+import all PowerGap.SuccinctDeepPairSmallCost
+import all PowerGap.SuccinctDeepPairedErrors
+import all PowerGap.SuccinctDeepPartOrbit
+import all PowerGap.SuccinctDeepPhaseCluster
+import all PowerGap.SuccinctDeepPowerFilter
+import all PowerGap.SuccinctDeepPrelude
+import all PowerGap.SuccinctDeepProjectionCapture
+import all PowerGap.SuccinctDeepRayScore
+import all PowerGap.SuccinctDeepRealPhase
+import all PowerGap.SuccinctDeepRecord
+import all PowerGap.SuccinctDeepRectangularFactors
+import all PowerGap.SuccinctDeepRegroupSlot
+import all PowerGap.SuccinctDeepResponse
+import all PowerGap.SuccinctDeepRootAverage
+import all PowerGap.SuccinctDeepRotationMean
+import all PowerGap.SuccinctDeepSampleSelection
+import all PowerGap.SuccinctDeepScaledOverlap
+import all PowerGap.SuccinctDeepScaledRoom
+import all PowerGap.SuccinctDeepScreenTerm
+import all PowerGap.SuccinctDeepSelect
+import all PowerGap.SuccinctDeepShellCost
+import all PowerGap.SuccinctDeepSkewExpect
+import all PowerGap.SuccinctDeepStableSum
+import all PowerGap.SuccinctDeepStop
+import all PowerGap.SuccinctDeepSymmetricDegree
+import all PowerGap.SuccinctDeepTierFit
+import all PowerGap.SuccinctDeepTierSchedule
+import all PowerGap.SuccinctDeepTraceCost
+import all PowerGap.SuccinctDeepTransposeBlocks
+import all PowerGap.SuccinctDeepTripleTerms
+import all PowerGap.SuccinctDeepTurnTolerance
+import all PowerGap.SuccinctDeepTwoAscents
+import all PowerGap.SuccinctDeepWeightedDerivative
+import all PowerGap.SuccinctDiagonalSum
+import all PowerGap.SuccinctDiscComplex
+import all PowerGap.SuccinctDiscRegular
+import all PowerGap.SuccinctDiscReturnStart
+import all PowerGap.SuccinctDiscShift
+import all PowerGap.SuccinctFibreScore
+import all PowerGap.SuccinctFieldColumn
+import all PowerGap.SuccinctFifthVariance
+import all PowerGap.SuccinctFirstMoment
+import all PowerGap.SuccinctGaussianFour
+import all PowerGap.SuccinctGramBulk
+import all PowerGap.SuccinctGramCutoff
+import all PowerGap.SuccinctGramMean
+import all PowerGap.SuccinctGramOptionTrace
+import all PowerGap.SuccinctGramTrace
+import all PowerGap.SuccinctGramVacant
+import all PowerGap.SuccinctJetRoom
+import all PowerGap.SuccinctJetSeparation
+import all PowerGap.SuccinctJoinedRule
+import all PowerGap.SuccinctJointCluster
+import all PowerGap.SuccinctKernelFlip
+import all PowerGap.SuccinctKernelUnion
+import all PowerGap.SuccinctLastPassAdaptiveWord
+import all PowerGap.SuccinctLastPassArcStep
+import all PowerGap.SuccinctLastPassArcWindow
+import all PowerGap.SuccinctLastPassBalancedAdjoint
+import all PowerGap.SuccinctLastPassBalancedPieces
+import all PowerGap.SuccinctLastPassBiasedWord
+import all PowerGap.SuccinctLastPassCheapScreen
+import all PowerGap.SuccinctLastPassCircleKernel
+import all PowerGap.SuccinctLastPassCoreCluster
+import all PowerGap.SuccinctLastPassDesignAscent
+import all PowerGap.SuccinctLastPassDiagonalNorm
+import all PowerGap.SuccinctLastPassDiscAdvance
+import all PowerGap.SuccinctLastPassDiscOrders
+import all PowerGap.SuccinctLastPassDiscParseval
+import all PowerGap.SuccinctLastPassDiscReturnTail
+import all PowerGap.SuccinctLastPassDiscSlopes
+import all PowerGap.SuccinctLastPassDisjointProduct
+import all PowerGap.SuccinctLastPassEnergySpread
+import all PowerGap.SuccinctLastPassFieldLine
+import all PowerGap.SuccinctLastPassFieldReflection
+import all PowerGap.SuccinctLastPassFieldSquareRecord
+import all PowerGap.SuccinctLastPassFifthRemainder
+import all PowerGap.SuccinctLastPassFittedScale
+import all PowerGap.SuccinctLastPassFlatPair
+import all PowerGap.SuccinctLastPassGramDisplacement
+import all PowerGap.SuccinctLastPassGramTail
+import all PowerGap.SuccinctLastPassGramTarget
+import all PowerGap.SuccinctLastPassGramWeight
+import all PowerGap.SuccinctLastPassIncidentPurity
+import all PowerGap.SuccinctLastPassJoinedWeight
+import all PowerGap.SuccinctLastPassKernelBase
+import all PowerGap.SuccinctLastPassKernelCost
+import all PowerGap.SuccinctLastPassLocalRigidity
+import all PowerGap.SuccinctLastPassMaxPower
+import all PowerGap.SuccinctLastPassMeetingPairs
+import all PowerGap.SuccinctLastPassMixedDiagonal
+import all PowerGap.SuccinctLastPassMixedEntry
+import all PowerGap.SuccinctLastPassOneRemoval
+import all PowerGap.SuccinctLastPassOrbitExclusion
+import all PowerGap.SuccinctLastPassOrderInterpolator
+import all PowerGap.SuccinctLastPassPairBranch
+import all PowerGap.SuccinctLastPassPairSmallCost
+import all PowerGap.SuccinctLastPassPairedErrors
+import all PowerGap.SuccinctLastPassPartOrbit
+import all PowerGap.SuccinctLastPassPhaseCluster
+import all PowerGap.SuccinctLastPassPowerFilter
+import all PowerGap.SuccinctLastPassPrelude
+import all PowerGap.SuccinctLastPassProjectionCapture
+import all PowerGap.SuccinctLastPassRayScore
+import all PowerGap.SuccinctLastPassRealPhase
+import all PowerGap.SuccinctLastPassRecord
+import all PowerGap.SuccinctLastPassRectangularFactors
+import all PowerGap.SuccinctLastPassRegroupSlot
+import all PowerGap.SuccinctLastPassResponse
+import all PowerGap.SuccinctLastPassRootAverage
+import all PowerGap.SuccinctLastPassRotationMean
+import all PowerGap.SuccinctLastPassSampleSelection
+import all PowerGap.SuccinctLastPassScaledOverlap
+import all PowerGap.SuccinctLastPassScaledRoom
+import all PowerGap.SuccinctLastPassScreenTerm
+import all PowerGap.SuccinctLastPassSelect
+import all PowerGap.SuccinctLastPassShellCost
+import all PowerGap.SuccinctLastPassSkewExpect
+import all PowerGap.SuccinctLastPassStableSum
+import all PowerGap.SuccinctLastPassStop
+import all PowerGap.SuccinctLastPassSymmetricDegree
+import all PowerGap.SuccinctLastPassTierFit
+import all PowerGap.SuccinctLastPassTierSchedule
+import all PowerGap.SuccinctLastPassTraceCost
+import all PowerGap.SuccinctLastPassTransposeBlocks
+import all PowerGap.SuccinctLastPassTripleTerms
+import all PowerGap.SuccinctLastPassTurnTolerance
+import all PowerGap.SuccinctLastPassTwoAscents
+import all PowerGap.SuccinctLastPassWeightedDerivative
+import all PowerGap.SuccinctLocalChunkCell
+import all PowerGap.SuccinctLocalFitCount
+import all PowerGap.SuccinctLocalLadder
+import all PowerGap.SuccinctLocalProbes
+import all PowerGap.SuccinctLongerAdaptiveWord
+import all PowerGap.SuccinctLongerArcStep
+import all PowerGap.SuccinctLongerArcWindow
+import all PowerGap.SuccinctLongerBalancedAdjoint
+import all PowerGap.SuccinctLongerBalancedPieces
+import all PowerGap.SuccinctLongerBiasedWord
+import all PowerGap.SuccinctLongerCheapScreen
+import all PowerGap.SuccinctLongerCircleKernel
+import all PowerGap.SuccinctLongerCoreCluster
+import all PowerGap.SuccinctLongerDesignAscent
+import all PowerGap.SuccinctLongerDiagonalNorm
+import all PowerGap.SuccinctLongerDiscAdvance
+import all PowerGap.SuccinctLongerDiscOrders
+import all PowerGap.SuccinctLongerDiscParseval
+import all PowerGap.SuccinctLongerDiscReturnTail
+import all PowerGap.SuccinctLongerDiscSlopes
+import all PowerGap.SuccinctLongerDisjointProduct
+import all PowerGap.SuccinctLongerEnergySpread
+import all PowerGap.SuccinctLongerFieldLine
+import all PowerGap.SuccinctLongerFieldReflection
+import all PowerGap.SuccinctLongerFieldSquareRecord
+import all PowerGap.SuccinctLongerFifthRemainder
+import all PowerGap.SuccinctLongerFittedScale
+import all PowerGap.SuccinctLongerFlatPair
+import all PowerGap.SuccinctLongerGramDisplacement
+import all PowerGap.SuccinctLongerGramTail
+import all PowerGap.SuccinctLongerGramTarget
+import all PowerGap.SuccinctLongerGramWeight
+import all PowerGap.SuccinctLongerIncidentPurity
+import all PowerGap.SuccinctLongerJoinedWeight
+import all PowerGap.SuccinctLongerKernelBase
+import all PowerGap.SuccinctLongerKernelCost
+import all PowerGap.SuccinctLongerLocalRigidity
+import all PowerGap.SuccinctLongerMaxPower
+import all PowerGap.SuccinctLongerMeetingPairs
+import all PowerGap.SuccinctLongerMixedDiagonal
+import all PowerGap.SuccinctLongerMixedEntry
+import all PowerGap.SuccinctLongerOneRemoval
+import all PowerGap.SuccinctLongerOrderInterpolator
+import all PowerGap.SuccinctLongerPairBranch
+import all PowerGap.SuccinctLongerPairSmallCost
+import all PowerGap.SuccinctLongerPairedErrors
+import all PowerGap.SuccinctLongerPartOrbit
+import all PowerGap.SuccinctLongerPhaseCluster
+import all PowerGap.SuccinctLongerPowerFilter
+import all PowerGap.SuccinctLongerPrelude
+import all PowerGap.SuccinctLongerProjectionCapture
+import all PowerGap.SuccinctLongerRayScore
+import all PowerGap.SuccinctLongerRealPhase
+import all PowerGap.SuccinctLongerRecord
+import all PowerGap.SuccinctLongerRectangularFactors
+import all PowerGap.SuccinctLongerRegroupSlot
+import all PowerGap.SuccinctLongerResponse
+import all PowerGap.SuccinctLongerRootAverage
+import all PowerGap.SuccinctLongerRotationMean
+import all PowerGap.SuccinctLongerSampleSelection
+import all PowerGap.SuccinctLongerScaledOverlap
+import all PowerGap.SuccinctLongerScaledRoom
+import all PowerGap.SuccinctLongerScreenTerm
+import all PowerGap.SuccinctLongerSelect
+import all PowerGap.SuccinctLongerShellCost
+import all PowerGap.SuccinctLongerSkewExpect
+import all PowerGap.SuccinctLongerStableSum
+import all PowerGap.SuccinctLongerStop
+import all PowerGap.SuccinctLongerSymmetricDegree
+import all PowerGap.SuccinctLongerTierFit
+import all PowerGap.SuccinctLongerTierSchedule
+import all PowerGap.SuccinctLongerTraceCost
+import all PowerGap.SuccinctLongerTransposeBlocks
+import all PowerGap.SuccinctLongerTripleTerms
+import all PowerGap.SuccinctLongerTurnTolerance
+import all PowerGap.SuccinctLongerTwoAscents
+import all PowerGap.SuccinctLongerWeightedDerivative
+import all PowerGap.SuccinctLongerWidth
+import all PowerGap.SuccinctMatTensor
+import all PowerGap.SuccinctMeshReopen
+import all PowerGap.SuccinctNearScalar
+import all PowerGap.SuccinctOpeningFamily
+import all PowerGap.SuccinctOrbitExclusion
+import all PowerGap.SuccinctOrderInterpolator
+import all PowerGap.SuccinctOutputIntegral
+import all PowerGap.SuccinctPaintSum
+import all PowerGap.SuccinctPairMass
+import all PowerGap.SuccinctPartialMotion
+import all PowerGap.SuccinctPartialOverlap
+import all PowerGap.SuccinctPhaseAverage
+import all PowerGap.SuccinctPlaneCommon
+import all PowerGap.SuccinctPowerClipped
+import all PowerGap.SuccinctPowerCorrelation
+import all PowerGap.SuccinctPowerSieve
+import all PowerGap.SuccinctProjectedSkew
+import all PowerGap.SuccinctProjectionCapture
+import all PowerGap.SuccinctPulseCommutator
+import all PowerGap.SuccinctRadialField
+import all PowerGap.SuccinctRankBlock
+import all PowerGap.SuccinctRankUpgrade
+import all PowerGap.SuccinctRawFit
+import all PowerGap.SuccinctRayPath
+import all PowerGap.SuccinctRayScore
+import all PowerGap.SuccinctRemovalBudget
+import all PowerGap.SuccinctRowContraction
+import all PowerGap.SuccinctScoreCost
+import all PowerGap.SuccinctScoreOdds
+import all PowerGap.SuccinctScoreRows
+import all PowerGap.SuccinctScreenExistence
+import all PowerGap.SuccinctScreenRow
+import all PowerGap.SuccinctSeparateLists
+import all PowerGap.SuccinctShieldedRule
+import all PowerGap.SuccinctSignedNoise
+import all PowerGap.SuccinctSixthLists
+import all PowerGap.SuccinctSixthRemainder
+import all PowerGap.SuccinctSixthTerms
+import all PowerGap.SuccinctSliceBounds
+import all PowerGap.SuccinctSlicePulse
+import all PowerGap.SuccinctSliceWord
+import all PowerGap.SuccinctSlotTest
+import all PowerGap.SuccinctSmallInitial
+import all PowerGap.SuccinctSparseProjection
+import all PowerGap.SuccinctSpectralMinor
+import all PowerGap.SuccinctSphericalCode
+import all PowerGap.SuccinctSpreadRise
+import all PowerGap.SuccinctSquareCount
+import all PowerGap.SuccinctSteadyLedger
+import all PowerGap.SuccinctSummandActions
+import all PowerGap.SuccinctSummandCore
+import all PowerGap.SuccinctSummandWindow
+import all PowerGap.SuccinctSymLaw
+import all PowerGap.SuccinctSymmetricDegree
+import all PowerGap.SuccinctTermCentral
+import all PowerGap.SuccinctTermFill
+import all PowerGap.SuccinctTermPrice
+import all PowerGap.SuccinctTermReject
+import all PowerGap.SuccinctThreeSlots
+import all PowerGap.SuccinctTierRemoval
+import all PowerGap.SuccinctTwiceInserts
+import all PowerGap.SuccinctTwoAscents
+import all PowerGap.SuccinctWalshFreeze
+import all PowerGap.SuccinctWalshTags
+import all PowerGap.SuccinctWeakScale
+import all PowerGap.SuccinctWordTest
+import all PowerGap.SwiftAbelianScale
+import all PowerGap.SwiftAdaptiveStop
+import all PowerGap.SwiftAnchoredCover
+import all PowerGap.SwiftAngleSeparation
+import all PowerGap.SwiftArcPath
+import all PowerGap.SwiftArcRep
+import all PowerGap.SwiftArcWindow
+import all PowerGap.SwiftArrayWords
+import all PowerGap.SwiftBridgeRamsey
+import all PowerGap.SwiftBulkCycle
+import all PowerGap.SwiftCappedLoss
+import all PowerGap.SwiftCheapScreen
+import all PowerGap.SwiftCircleDeficit
+import all PowerGap.SwiftConjugateMoments
+import all PowerGap.SwiftCoreTrace
+import all PowerGap.SwiftCountingBlock
+import all PowerGap.SwiftCovariance
+import all PowerGap.SwiftDeepAdaptiveWord
+import all PowerGap.SwiftDeepArcStep
+import all PowerGap.SwiftDeepArcWindow
+import all PowerGap.SwiftDeepBalancedAdjoint
+import all PowerGap.SwiftDeepBalancedPieces
+import all PowerGap.SwiftDeepBiasedWord
+import all PowerGap.SwiftDeepCheapScreen
+import all PowerGap.SwiftDeepCircleKernel
+import all PowerGap.SwiftDeepCoreCluster
+import all PowerGap.SwiftDeepDesignAscent
+import all PowerGap.SwiftDeepDiagonalNorm
+import all PowerGap.SwiftDeepDiscAdvance
+import all PowerGap.SwiftDeepDiscOrders
+import all PowerGap.SwiftDeepDiscParseval
+import all PowerGap.SwiftDeepDiscReturnTail
+import all PowerGap.SwiftDeepDiscSlopes
+import all PowerGap.SwiftDeepDisjointProduct
+import all PowerGap.SwiftDeepEnergySpread
+import all PowerGap.SwiftDeepFieldLine
+import all PowerGap.SwiftDeepFieldReflection
+import all PowerGap.SwiftDeepFieldSquareRecord
+import all PowerGap.SwiftDeepFifthRemainder
+import all PowerGap.SwiftDeepFittedScale
+import all PowerGap.SwiftDeepFlatPair
+import all PowerGap.SwiftDeepGramDisplacement
+import all PowerGap.SwiftDeepGramTail
+import all PowerGap.SwiftDeepGramTarget
+import all PowerGap.SwiftDeepGramWeight
+import all PowerGap.SwiftDeepIncidentPurity
+import all PowerGap.SwiftDeepJoinedWeight
+import all PowerGap.SwiftDeepKernelBase
+import all PowerGap.SwiftDeepKernelCost
+import all PowerGap.SwiftDeepLocalRigidity
+import all PowerGap.SwiftDeepMaxPower
+import all PowerGap.SwiftDeepMeetingPairs
+import all PowerGap.SwiftDeepMixedDiagonal
+import all PowerGap.SwiftDeepMixedEntry
+import all PowerGap.SwiftDeepOneRemoval
+import all PowerGap.SwiftDeepOrbitExclusion
+import all PowerGap.SwiftDeepOrderInterpolator
+import all PowerGap.SwiftDeepPairBranch
+import all PowerGap.SwiftDeepPairSmallCost
+import all PowerGap.SwiftDeepPairedErrors
+import all PowerGap.SwiftDeepPartOrbit
+import all PowerGap.SwiftDeepPhaseCluster
+import all PowerGap.SwiftDeepPowerFilter
+import all PowerGap.SwiftDeepPrelude
+import all PowerGap.SwiftDeepProjectionCapture
+import all PowerGap.SwiftDeepRayScore
+import all PowerGap.SwiftDeepRealPhase
+import all PowerGap.SwiftDeepRecord
+import all PowerGap.SwiftDeepRectangularFactors
+import all PowerGap.SwiftDeepRegroupSlot
+import all PowerGap.SwiftDeepResponse
+import all PowerGap.SwiftDeepRootAverage
+import all PowerGap.SwiftDeepRotationMean
+import all PowerGap.SwiftDeepSampleSelection
+import all PowerGap.SwiftDeepScaledOverlap
+import all PowerGap.SwiftDeepScaledRoom
+import all PowerGap.SwiftDeepScreenTerm
+import all PowerGap.SwiftDeepSelect
+import all PowerGap.SwiftDeepShellCost
+import all PowerGap.SwiftDeepSkewExpect
+import all PowerGap.SwiftDeepStableSum
+import all PowerGap.SwiftDeepStop
+import all PowerGap.SwiftDeepSymmetricDegree
+import all PowerGap.SwiftDeepTierFit
+import all PowerGap.SwiftDeepTierSchedule
+import all PowerGap.SwiftDeepTraceCost
+import all PowerGap.SwiftDeepTransposeBlocks
+import all PowerGap.SwiftDeepTripleTerms
+import all PowerGap.SwiftDeepTurnTolerance
+import all PowerGap.SwiftDeepTwoAscents
+import all PowerGap.SwiftDeepWeightedDerivative
+import all PowerGap.SwiftDiagonalSum
+import all PowerGap.SwiftDiscComplex
+import all PowerGap.SwiftDiscRegular
+import all PowerGap.SwiftDiscReturnStart
+import all PowerGap.SwiftDiscShift
+import all PowerGap.SwiftFibreScore
+import all PowerGap.SwiftFieldColumn
+import all PowerGap.SwiftFifthVariance
+import all PowerGap.SwiftFirstMoment
+import all PowerGap.SwiftGaussianFour
+import all PowerGap.SwiftGramBulk
+import all PowerGap.SwiftGramCutoff
+import all PowerGap.SwiftGramMean
+import all PowerGap.SwiftGramOptionTrace
+import all PowerGap.SwiftGramTrace
+import all PowerGap.SwiftGramVacant
+import all PowerGap.SwiftJetRoom
+import all PowerGap.SwiftJetSeparation
+import all PowerGap.SwiftJoinedRule
+import all PowerGap.SwiftJointCluster
+import all PowerGap.SwiftKernelFlip
+import all PowerGap.SwiftKernelUnion
+import all PowerGap.SwiftLocalChunkCell
+import all PowerGap.SwiftLocalFitCount
+import all PowerGap.SwiftLocalLadder
+import all PowerGap.SwiftLocalProbes
+import all PowerGap.SwiftLongerAdaptiveWord
+import all PowerGap.SwiftLongerArcStep
+import all PowerGap.SwiftLongerArcWindow
+import all PowerGap.SwiftLongerBalancedAdjoint
+import all PowerGap.SwiftLongerBalancedPieces
+import all PowerGap.SwiftLongerBiasedWord
+import all PowerGap.SwiftLongerCheapScreen
+import all PowerGap.SwiftLongerCircleKernel
+import all PowerGap.SwiftLongerCoreCluster
+import all PowerGap.SwiftLongerDesignAscent
+import all PowerGap.SwiftLongerDiagonalNorm
+import all PowerGap.SwiftLongerDiscAdvance
+import all PowerGap.SwiftLongerDiscOrders
+import all PowerGap.SwiftLongerDiscParseval
+import all PowerGap.SwiftLongerDiscReturnTail
+import all PowerGap.SwiftLongerDiscSlopes
+import all PowerGap.SwiftLongerDisjointProduct
+import all PowerGap.SwiftLongerEnergySpread
+import all PowerGap.SwiftLongerFieldLine
+import all PowerGap.SwiftLongerFieldReflection
+import all PowerGap.SwiftLongerFieldSquareRecord
+import all PowerGap.SwiftLongerFifthRemainder
+import all PowerGap.SwiftLongerFittedScale
+import all PowerGap.SwiftLongerFlatPair
+import all PowerGap.SwiftLongerGramDisplacement
+import all PowerGap.SwiftLongerGramTail
+import all PowerGap.SwiftLongerGramTarget
+import all PowerGap.SwiftLongerGramWeight
+import all PowerGap.SwiftLongerIncidentPurity
+import all PowerGap.SwiftLongerJoinedWeight
+import all PowerGap.SwiftLongerKernelBase
+import all PowerGap.SwiftLongerKernelCost
+import all PowerGap.SwiftLongerLocalRigidity
+import all PowerGap.SwiftLongerMaxPower
+import all PowerGap.SwiftLongerMeetingPairs
+import all PowerGap.SwiftLongerMixedDiagonal
+import all PowerGap.SwiftLongerMixedEntry
+import all PowerGap.SwiftLongerOneRemoval
+import all PowerGap.SwiftLongerOrderInterpolator
+import all PowerGap.SwiftLongerPairBranch
+import all PowerGap.SwiftLongerPairSmallCost
+import all PowerGap.SwiftLongerPairedErrors
+import all PowerGap.SwiftLongerPartOrbit
+import all PowerGap.SwiftLongerPhaseCluster
+import all PowerGap.SwiftLongerPowerFilter
+import all PowerGap.SwiftLongerPrelude
+import all PowerGap.SwiftLongerProjectionCapture
+import all PowerGap.SwiftLongerRayScore
+import all PowerGap.SwiftLongerRealPhase
+import all PowerGap.SwiftLongerRecord
+import all PowerGap.SwiftLongerRectangularFactors
+import all PowerGap.SwiftLongerRegroupSlot
+import all PowerGap.SwiftLongerResponse
+import all PowerGap.SwiftLongerRootAverage
+import all PowerGap.SwiftLongerRotationMean
+import all PowerGap.SwiftLongerSampleSelection
+import all PowerGap.SwiftLongerScaledOverlap
+import all PowerGap.SwiftLongerScaledRoom
+import all PowerGap.SwiftLongerScreenTerm
+import all PowerGap.SwiftLongerSelect
+import all PowerGap.SwiftLongerShellCost
+import all PowerGap.SwiftLongerSkewExpect
+import all PowerGap.SwiftLongerStableSum
+import all PowerGap.SwiftLongerStop
+import all PowerGap.SwiftLongerSymmetricDegree
+import all PowerGap.SwiftLongerTierFit
+import all PowerGap.SwiftLongerTierSchedule
+import all PowerGap.SwiftLongerTraceCost
+import all PowerGap.SwiftLongerTransposeBlocks
+import all PowerGap.SwiftLongerTripleTerms
+import all PowerGap.SwiftLongerTurnTolerance
+import all PowerGap.SwiftLongerTwoAscents
+import all PowerGap.SwiftLongerWeightedDerivative
+import all PowerGap.SwiftLongerWidth
+import all PowerGap.SwiftMatTensor
+import all PowerGap.SwiftNearScalar
+import all PowerGap.SwiftOpeningWindow
+import all PowerGap.SwiftOrbitExclusion
+import all PowerGap.SwiftOrderInterpolator
+import all PowerGap.SwiftOutputIntegral
+import all PowerGap.SwiftPaintSum
+import all PowerGap.SwiftPairMass
+import all PowerGap.SwiftPartialMotion
+import all PowerGap.SwiftPartialOverlap
+import all PowerGap.SwiftPhaseAverage
+import all PowerGap.SwiftPlaneCommon
+import all PowerGap.SwiftPowerSieve
+import all PowerGap.SwiftProjectedSkew
+import all PowerGap.SwiftProjectionCapture
+import all PowerGap.SwiftPulseCommutator
+import all PowerGap.SwiftRadialField
+import all PowerGap.SwiftRankBlock
+import all PowerGap.SwiftRankUpgrade
+import all PowerGap.SwiftRawFit
+import all PowerGap.SwiftRayScore
+import all PowerGap.SwiftRemovalBudget
+import all PowerGap.SwiftRootFactors
+import all PowerGap.SwiftRowContraction
+import all PowerGap.SwiftScoreCost
+import all PowerGap.SwiftScoreOdds
+import all PowerGap.SwiftScoreRows
+import all PowerGap.SwiftScreenRow
+import all PowerGap.SwiftSeparateLists
+import all PowerGap.SwiftShieldedRule
+import all PowerGap.SwiftSignedNoise
+import all PowerGap.SwiftSixthLists
+import all PowerGap.SwiftSixthRemainder
+import all PowerGap.SwiftSixthTerms
+import all PowerGap.SwiftSliceAlign
+import all PowerGap.SwiftSliceComplex
+import all PowerGap.SwiftSliceFourth
+import all PowerGap.SwiftSlotTest
+import all PowerGap.SwiftSmallInitial
+import all PowerGap.SwiftSparseProjection
+import all PowerGap.SwiftSpectralMinor
+import all PowerGap.SwiftSphericalCode
+import all PowerGap.SwiftSpreadRise
+import all PowerGap.SwiftSquareCount
+import all PowerGap.SwiftSteadyLedger
+import all PowerGap.SwiftSummandActions
+import all PowerGap.SwiftSummandPopulation
+import all PowerGap.SwiftSummandTotal
+import all PowerGap.SwiftSymLaw
+import all PowerGap.SwiftSymmetricDegree
+import all PowerGap.SwiftTermBoth
+import all PowerGap.SwiftTermClock
+import all PowerGap.SwiftTermEnd
+import all PowerGap.SwiftTermPrice
+import all PowerGap.SwiftThreeSlots
+import all PowerGap.SwiftTierRemoval
+import all PowerGap.SwiftTwiceInserts
+import all PowerGap.SwiftTwoAscents
+import all PowerGap.SwiftWalshFreeze
+import all PowerGap.SwiftWalshTags
+import all PowerGap.SwiftWeakScale
+import all PowerGap.SwiftWindowPayments
+import all PowerGap.SwiftWordTest
+import all PowerGap.ThinAbelianScale
+import all PowerGap.ThinAdaptiveStop
+import all PowerGap.ThinAnchoredCover
+import all PowerGap.ThinAngleSeparation
+import all PowerGap.ThinArcPath
+import all PowerGap.ThinArcRep
+import all PowerGap.ThinArcWindow
+import all PowerGap.ThinArrayWords
+import all PowerGap.ThinBridgeRamsey
+import all PowerGap.ThinBulkCycle
+import all PowerGap.ThinCappedLoss
+import all PowerGap.ThinCircleDeficit
+import all PowerGap.ThinConjugateMoments
+import all PowerGap.ThinCoreCover
+import all PowerGap.ThinCoreTrace
+import all PowerGap.ThinCountingBlock
+import all PowerGap.ThinCovariance
+import all PowerGap.ThinCutSets
+import all PowerGap.ThinDiagonalSum
+import all PowerGap.ThinDiscComplex
+import all PowerGap.ThinDiscRegular
+import all PowerGap.ThinDiscReturnStart
+import all PowerGap.ThinDiscShift
+import all PowerGap.ThinEndWeight
+import all PowerGap.ThinFibreScore
+import all PowerGap.ThinFieldColumn
+import all PowerGap.ThinFirstMoment
+import all PowerGap.ThinFixedRange
+import all PowerGap.ThinFourCap
+import all PowerGap.ThinGaussianFour
+import all PowerGap.ThinGcdCost
+import all PowerGap.ThinGramBulk
+import all PowerGap.ThinGramCutoff
+import all PowerGap.ThinGramOptionTrace
+import all PowerGap.ThinGramTrace
+import all PowerGap.ThinGramVacant
+import all PowerGap.ThinJetRoom
+import all PowerGap.ThinJetSeparation
+import all PowerGap.ThinJoinedRule
+import all PowerGap.ThinJointCluster
+import all PowerGap.ThinKernelFlip
+import all PowerGap.ThinKernelUnion
+import all PowerGap.ThinLocalChunkCell
+import all PowerGap.ThinLocalFitCount
+import all PowerGap.ThinLocalLadder
+import all PowerGap.ThinLocalProbes
+import all PowerGap.ThinLongerAdaptiveWord
+import all PowerGap.ThinLongerArcStep
+import all PowerGap.ThinLongerArcWindow
+import all PowerGap.ThinLongerBalancedAdjoint
+import all PowerGap.ThinLongerBalancedPieces
+import all PowerGap.ThinLongerBiasedWord
+import all PowerGap.ThinLongerCheapScreen
+import all PowerGap.ThinLongerCircleKernel
+import all PowerGap.ThinLongerCoreCluster
+import all PowerGap.ThinLongerDesignAscent
+import all PowerGap.ThinLongerDiagonalNorm
+import all PowerGap.ThinLongerDiscAdvance
+import all PowerGap.ThinLongerDiscOrders
+import all PowerGap.ThinLongerDiscParseval
+import all PowerGap.ThinLongerDiscReturnTail
+import all PowerGap.ThinLongerDiscSlopes
+import all PowerGap.ThinLongerDisjointProduct
+import all PowerGap.ThinLongerEnergySpread
+import all PowerGap.ThinLongerFieldLine
+import all PowerGap.ThinLongerFieldReflection
+import all PowerGap.ThinLongerFieldSquareRecord
+import all PowerGap.ThinLongerFifthRemainder
+import all PowerGap.ThinLongerFittedScale
+import all PowerGap.ThinLongerFlatPair
+import all PowerGap.ThinLongerGramDisplacement
+import all PowerGap.ThinLongerGramTail
+import all PowerGap.ThinLongerGramTarget
+import all PowerGap.ThinLongerGramWeight
+import all PowerGap.ThinLongerIncidentPurity
+import all PowerGap.ThinLongerJoinedWeight
+import all PowerGap.ThinLongerKernelBase
+import all PowerGap.ThinLongerKernelCost
+import all PowerGap.ThinLongerLocalRigidity
+import all PowerGap.ThinLongerMaxPower
+import all PowerGap.ThinLongerMeetingPairs
+import all PowerGap.ThinLongerMixedDiagonal
+import all PowerGap.ThinLongerMixedEntry
+import all PowerGap.ThinLongerOneRemoval
+import all PowerGap.ThinLongerOrbitExclusion
+import all PowerGap.ThinLongerOrderInterpolator
+import all PowerGap.ThinLongerPairBranch
+import all PowerGap.ThinLongerPairSmallCost
+import all PowerGap.ThinLongerPairedErrors
+import all PowerGap.ThinLongerPartOrbit
+import all PowerGap.ThinLongerPhaseCluster
+import all PowerGap.ThinLongerPowerFilter
+import all PowerGap.ThinLongerPrelude
+import all PowerGap.ThinLongerProjectionCapture
+import all PowerGap.ThinLongerRayScore
+import all PowerGap.ThinLongerRealPhase
+import all PowerGap.ThinLongerRecord
+import all PowerGap.ThinLongerRectangularFactors
+import all PowerGap.ThinLongerRegroupSlot
+import all PowerGap.ThinLongerResponse
+import all PowerGap.ThinLongerRootAverage
+import all PowerGap.ThinLongerRotationMean
+import all PowerGap.ThinLongerSampleSelection
+import all PowerGap.ThinLongerScaledOverlap
+import all PowerGap.ThinLongerScaledRoom
+import all PowerGap.ThinLongerScreenTerm
+import all PowerGap.ThinLongerSelect
+import all PowerGap.ThinLongerShellCost
+import all PowerGap.ThinLongerSkewExpect
+import all PowerGap.ThinLongerStableSum
+import all PowerGap.ThinLongerStop
+import all PowerGap.ThinLongerSymmetricDegree
+import all PowerGap.ThinLongerTierFit
+import all PowerGap.ThinLongerTierSchedule
+import all PowerGap.ThinLongerTraceCost
+import all PowerGap.ThinLongerTransposeBlocks
+import all PowerGap.ThinLongerTripleTerms
+import all PowerGap.ThinLongerTurnTolerance
+import all PowerGap.ThinLongerTwoAscents
+import all PowerGap.ThinLongerWeightedDerivative
+import all PowerGap.ThinLongerWidth
+import all PowerGap.ThinMatFrame
+import all PowerGap.ThinNearScalar
+import all PowerGap.ThinOrbitExclusion
+import all PowerGap.ThinOrbitRestart
+import all PowerGap.ThinOrderInterpolator
+import all PowerGap.ThinOutputIntegral
+import all PowerGap.ThinPaddedEnergy
+import all PowerGap.ThinPaintEnergy
+import all PowerGap.ThinPairMass
+import all PowerGap.ThinPartialMotion
+import all PowerGap.ThinPhaseAverage
+import all PowerGap.ThinPilotAdaptiveWord
+import all PowerGap.ThinPilotArcStep
+import all PowerGap.ThinPilotArcWindow
+import all PowerGap.ThinPilotBalancedAdjoint
+import all PowerGap.ThinPilotBalancedPieces
+import all PowerGap.ThinPilotBiasedWord
+import all PowerGap.ThinPilotCheapScreen
+import all PowerGap.ThinPilotCircleKernel
+import all PowerGap.ThinPilotCoreCluster
+import all PowerGap.ThinPilotDesignAscent
+import all PowerGap.ThinPilotDiagonalNorm
+import all PowerGap.ThinPilotDiscAdvance
+import all PowerGap.ThinPilotDiscOrders
+import all PowerGap.ThinPilotDiscParseval
+import all PowerGap.ThinPilotDiscReturnTail
+import all PowerGap.ThinPilotDiscSlopes
+import all PowerGap.ThinPilotDisjointProduct
+import all PowerGap.ThinPilotEnergySpread
+import all PowerGap.ThinPilotFieldLine
+import all PowerGap.ThinPilotFieldReflection
+import all PowerGap.ThinPilotFieldSquareRecord
+import all PowerGap.ThinPilotFifthRemainder
+import all PowerGap.ThinPilotFittedScale
+import all PowerGap.ThinPilotFlatPair
+import all PowerGap.ThinPilotGramDisplacement
+import all PowerGap.ThinPilotGramTail
+import all PowerGap.ThinPilotGramTarget
+import all PowerGap.ThinPilotGramWeight
+import all PowerGap.ThinPilotIncidentPurity
+import all PowerGap.ThinPilotJoinedWeight
+import all PowerGap.ThinPilotKernelBase
+import all PowerGap.ThinPilotKernelCost
+import all PowerGap.ThinPilotLocalRigidity
+import all PowerGap.ThinPilotMaxPower
+import all PowerGap.ThinPilotMeetingPairs
+import all PowerGap.ThinPilotMixedDiagonal
+import all PowerGap.ThinPilotMixedEntry
+import all PowerGap.ThinPilotOneRemoval
+import all PowerGap.ThinPilotOrderInterpolator
+import all PowerGap.ThinPilotPairBranch
+import all PowerGap.ThinPilotPairSmallCost
+import all PowerGap.ThinPilotPairedErrors
+import all PowerGap.ThinPilotPartOrbit
+import all PowerGap.ThinPilotPhaseCluster
+import all PowerGap.ThinPilotPowerFilter
+import all PowerGap.ThinPilotProjectionCapture
+import all PowerGap.ThinPilotRayScore
+import all PowerGap.ThinPilotRealPhase
+import all PowerGap.ThinPilotRecord
+import all PowerGap.ThinPilotRectangularFactors
+import all PowerGap.ThinPilotRegroupSlot
+import all PowerGap.ThinPilotResponse
+import all PowerGap.ThinPilotRootAverage
+import all PowerGap.ThinPilotRotationMean
+import all PowerGap.ThinPilotSampleSelection
+import all PowerGap.ThinPilotScaledOverlap
+import all PowerGap.ThinPilotScaledRoom
+import all PowerGap.ThinPilotScreenTerm
+import all PowerGap.ThinPilotShellCost
+import all PowerGap.ThinPilotSkewExpect
+import all PowerGap.ThinPilotStableSum
+import all PowerGap.ThinPilotSymmetricDegree
+import all PowerGap.ThinPilotTierFit
+import all PowerGap.ThinPilotTierSchedule
+import all PowerGap.ThinPilotTraceCost
+import all PowerGap.ThinPilotTransposeBlocks
+import all PowerGap.ThinPilotTripleTerms
+import all PowerGap.ThinPilotTurnTolerance
+import all PowerGap.ThinPilotTwoAscents
+import all PowerGap.ThinPilotWeightedDerivative
+import all PowerGap.ThinPlaneCommon
+import all PowerGap.ThinPowerSieve
+import all PowerGap.ThinProjectedSkew
+import all PowerGap.ThinProjectionCapture
+import all PowerGap.ThinPulseCommutator
+import all PowerGap.ThinQuadMean
+import all PowerGap.ThinRadialField
+import all PowerGap.ThinRankBlock
+import all PowerGap.ThinRankUpgrade
+import all PowerGap.ThinRawFit
+import all PowerGap.ThinRayScore
+import all PowerGap.ThinRemovalBudget
+import all PowerGap.ThinRootBand
+import all PowerGap.ThinSampleCost
+import all PowerGap.ThinScoreCost
+import all PowerGap.ThinScoreOdds
+import all PowerGap.ThinScoreRows
+import all PowerGap.ThinScreenRow
+import all PowerGap.ThinShieldedRule
+import all PowerGap.ThinSignedNoise
+import all PowerGap.ThinSliceConflict
+import all PowerGap.ThinSliceOrbit
+import all PowerGap.ThinSliceProjection
+import all PowerGap.ThinSlotPairs
+import all PowerGap.ThinSlotQuadruples
+import all PowerGap.ThinSlotTest
+import all PowerGap.ThinSmallInitial
+import all PowerGap.ThinSparseProduct
+import all PowerGap.ThinSparseProjection
+import all PowerGap.ThinSpectralMinor
+import all PowerGap.ThinSphericalCode
+import all PowerGap.ThinSpreadRise
+import all PowerGap.ThinSquareCount
+import all PowerGap.ThinSteadyLedger
+import all PowerGap.ThinSummandActions
+import all PowerGap.ThinSummandEstimates
+import all PowerGap.ThinSymLaw
+import all PowerGap.ThinSymmetricDegree
+import all PowerGap.ThinTermFinish
+import all PowerGap.ThinTermLabels
+import all PowerGap.ThinTermPrice
+import all PowerGap.ThinTermPriceAll
+import all PowerGap.ThinTierRemoval
+import all PowerGap.ThinTwiceInserts
+import all PowerGap.ThinTwoAscents
+import all PowerGap.ThinWalshFreeze
+import all PowerGap.ThinWalshTags
+import all PowerGap.ThinWeakScale
+import all PowerGap.ThinWordTest
+import all PowerGap.TightEndAbelianScale
+import all PowerGap.TightEndAnchoredCover
+import all PowerGap.TightEndAngleSeparation
+import all PowerGap.TightEndArcRep
+import all PowerGap.TightEndArrayWords
+import all PowerGap.TightEndBridgeStart
+import all PowerGap.TightEndBulkCycle
+import all PowerGap.TightEndCappedLoss
+import all PowerGap.TightEndCircleDeficit
+import all PowerGap.TightEndConjugateMoments
+import all PowerGap.TightEndCoreTrace
+import all PowerGap.TightEndCountingBlock
+import all PowerGap.TightEndCovariance
+import all PowerGap.TightEndDeepAdaptiveWord
+import all PowerGap.TightEndDeepArcStep
+import all PowerGap.TightEndDeepArcWindow
+import all PowerGap.TightEndDeepBalancedAdjoint
+import all PowerGap.TightEndDeepBalancedPieces
+import all PowerGap.TightEndDeepBiasedWord
+import all PowerGap.TightEndDeepCheapScreen
+import all PowerGap.TightEndDeepCircleKernel
+import all PowerGap.TightEndDeepCoreCluster
+import all PowerGap.TightEndDeepDesignAscent
+import all PowerGap.TightEndDeepDiagonalNorm
+import all PowerGap.TightEndDeepDiscAdvance
+import all PowerGap.TightEndDeepDiscOrders
+import all PowerGap.TightEndDeepDiscParseval
+import all PowerGap.TightEndDeepDiscReturnTail
+import all PowerGap.TightEndDeepDiscSlopes
+import all PowerGap.TightEndDeepDisjointProduct
+import all PowerGap.TightEndDeepEnergySpread
+import all PowerGap.TightEndDeepFieldLine
+import all PowerGap.TightEndDeepFieldReflection
+import all PowerGap.TightEndDeepFieldSquareRecord
+import all PowerGap.TightEndDeepFifthRemainder
+import all PowerGap.TightEndDeepFittedScale
+import all PowerGap.TightEndDeepFlatPair
+import all PowerGap.TightEndDeepGramDisplacement
+import all PowerGap.TightEndDeepGramTail
+import all PowerGap.TightEndDeepGramTarget
+import all PowerGap.TightEndDeepGramWeight
+import all PowerGap.TightEndDeepIncidentPurity
+import all PowerGap.TightEndDeepJoinedWeight
+import all PowerGap.TightEndDeepKernelBase
+import all PowerGap.TightEndDeepKernelCost
+import all PowerGap.TightEndDeepLocalRigidity
+import all PowerGap.TightEndDeepMaxPower
+import all PowerGap.TightEndDeepMeetingPairs
+import all PowerGap.TightEndDeepMixedDiagonal
+import all PowerGap.TightEndDeepMixedEntry
+import all PowerGap.TightEndDeepOneRemoval
+import all PowerGap.TightEndDeepOrbitExclusion
+import all PowerGap.TightEndDeepOrderInterpolator
+import all PowerGap.TightEndDeepPairBranch
+import all PowerGap.TightEndDeepPairSmallCost
+import all PowerGap.TightEndDeepPairedErrors
+import all PowerGap.TightEndDeepPartOrbit
+import all PowerGap.TightEndDeepPhaseCluster
+import all PowerGap.TightEndDeepPowerFilter
+import all PowerGap.TightEndDeepPrelude
+import all PowerGap.TightEndDeepProjectionCapture
+import all PowerGap.TightEndDeepRayScore
+import all PowerGap.TightEndDeepRealPhase
+import all PowerGap.TightEndDeepRecord
+import all PowerGap.TightEndDeepRectangularFactors
+import all PowerGap.TightEndDeepRegroupSlot
+import all PowerGap.TightEndDeepResponse
+import all PowerGap.TightEndDeepRootAverage
+import all PowerGap.TightEndDeepRotationMean
+import all PowerGap.TightEndDeepSampleSelection
+import all PowerGap.TightEndDeepScaledOverlap
+import all PowerGap.TightEndDeepScaledRoom
+import all PowerGap.TightEndDeepScreenTerm
+import all PowerGap.TightEndDeepSelect
+import all PowerGap.TightEndDeepShellCost
+import all PowerGap.TightEndDeepSkewExpect
+import all PowerGap.TightEndDeepStableSum
+import all PowerGap.TightEndDeepStop
+import all PowerGap.TightEndDeepSymmetricDegree
+import all PowerGap.TightEndDeepTierFit
+import all PowerGap.TightEndDeepTierSchedule
+import all PowerGap.TightEndDeepTraceCost
+import all PowerGap.TightEndDeepTransposeBlocks
+import all PowerGap.TightEndDeepTripleTerms
+import all PowerGap.TightEndDeepTurnTolerance
+import all PowerGap.TightEndDeepTwoAscents
+import all PowerGap.TightEndDeepWeightedDerivative
+import all PowerGap.TightEndDiagonalSum
+import all PowerGap.TightEndDiscComplex
+import all PowerGap.TightEndDiscRegular
+import all PowerGap.TightEndDiscReturnStart
+import all PowerGap.TightEndDiscShift
+import all PowerGap.TightEndFibreScore
+import all PowerGap.TightEndFieldColumn
+import all PowerGap.TightEndFifthVariance
+import all PowerGap.TightEndFirstMoment
+import all PowerGap.TightEndFourthTrace
+import all PowerGap.TightEndGapConflict
+import all PowerGap.TightEndGapImages
+import all PowerGap.TightEndGaussianFour
+import all PowerGap.TightEndGramBulk
+import all PowerGap.TightEndGramCutoff
+import all PowerGap.TightEndGramMean
+import all PowerGap.TightEndGramOptionTrace
+import all PowerGap.TightEndGramTrace
+import all PowerGap.TightEndGramVacant
+import all PowerGap.TightEndJetRoom
+import all PowerGap.TightEndJetSeparation
+import all PowerGap.TightEndJoinedRule
+import all PowerGap.TightEndJointCluster
+import all PowerGap.TightEndKernelFlip
+import all PowerGap.TightEndKernelLoss
+import all PowerGap.TightEndKernelUnion
+import all PowerGap.TightEndLastPassAdaptiveWord
+import all PowerGap.TightEndLastPassArcStep
+import all PowerGap.TightEndLastPassArcWindow
+import all PowerGap.TightEndLastPassBalancedAdjoint
+import all PowerGap.TightEndLastPassBalancedPieces
+import all PowerGap.TightEndLastPassBiasedWord
+import all PowerGap.TightEndLastPassCheapScreen
+import all PowerGap.TightEndLastPassCircleKernel
+import all PowerGap.TightEndLastPassCoreCluster
+import all PowerGap.TightEndLastPassDesignAscent
+import all PowerGap.TightEndLastPassDiagonalNorm
+import all PowerGap.TightEndLastPassDiscAdvance
+import all PowerGap.TightEndLastPassDiscOrders
+import all PowerGap.TightEndLastPassDiscParseval
+import all PowerGap.TightEndLastPassDiscReturnTail
+import all PowerGap.TightEndLastPassDiscSlopes
+import all PowerGap.TightEndLastPassDisjointProduct
+import all PowerGap.TightEndLastPassEnergySpread
+import all PowerGap.TightEndLastPassFieldLine
+import all PowerGap.TightEndLastPassFieldReflection
+import all PowerGap.TightEndLastPassFieldSquareRecord
+import all PowerGap.TightEndLastPassFifthRemainder
+import all PowerGap.TightEndLastPassFittedScale
+import all PowerGap.TightEndLastPassFlatPair
+import all PowerGap.TightEndLastPassGramDisplacement
+import all PowerGap.TightEndLastPassGramTail
+import all PowerGap.TightEndLastPassGramTarget
+import all PowerGap.TightEndLastPassGramWeight
+import all PowerGap.TightEndLastPassIncidentPurity
+import all PowerGap.TightEndLastPassJoinedWeight
+import all PowerGap.TightEndLastPassKernelBase
+import all PowerGap.TightEndLastPassKernelCost
+import all PowerGap.TightEndLastPassLocalRigidity
+import all PowerGap.TightEndLastPassMaxPower
+import all PowerGap.TightEndLastPassMeetingPairs
+import all PowerGap.TightEndLastPassMixedDiagonal
+import all PowerGap.TightEndLastPassMixedEntry
+import all PowerGap.TightEndLastPassOneRemoval
+import all PowerGap.TightEndLastPassOrbitExclusion
+import all PowerGap.TightEndLastPassOrderInterpolator
+import all PowerGap.TightEndLastPassPairBranch
+import all PowerGap.TightEndLastPassPairSmallCost
+import all PowerGap.TightEndLastPassPairedErrors
+import all PowerGap.TightEndLastPassPartOrbit
+import all PowerGap.TightEndLastPassPhaseCluster
+import all PowerGap.TightEndLastPassPowerFilter
+import all PowerGap.TightEndLastPassPrelude
+import all PowerGap.TightEndLastPassProjectionCapture
+import all PowerGap.TightEndLastPassRayScore
+import all PowerGap.TightEndLastPassRealPhase
+import all PowerGap.TightEndLastPassRecord
+import all PowerGap.TightEndLastPassRectangularFactors
+import all PowerGap.TightEndLastPassRegroupSlot
+import all PowerGap.TightEndLastPassResponse
+import all PowerGap.TightEndLastPassRootAverage
+import all PowerGap.TightEndLastPassRotationMean
+import all PowerGap.TightEndLastPassSampleSelection
+import all PowerGap.TightEndLastPassScaledOverlap
+import all PowerGap.TightEndLastPassScaledRoom
+import all PowerGap.TightEndLastPassScreenTerm
+import all PowerGap.TightEndLastPassSelect
+import all PowerGap.TightEndLastPassShellCost
+import all PowerGap.TightEndLastPassSkewExpect
+import all PowerGap.TightEndLastPassStableSum
+import all PowerGap.TightEndLastPassStop
+import all PowerGap.TightEndLastPassSymmetricDegree
+import all PowerGap.TightEndLastPassTierFit
+import all PowerGap.TightEndLastPassTierSchedule
+import all PowerGap.TightEndLastPassTraceCost
+import all PowerGap.TightEndLastPassTransposeBlocks
+import all PowerGap.TightEndLastPassTripleTerms
+import all PowerGap.TightEndLastPassTurnTolerance
+import all PowerGap.TightEndLastPassTwoAscents
+import all PowerGap.TightEndLastPassWeightedDerivative
+import all PowerGap.TightEndLineFit
+import all PowerGap.TightEndLocalChunkCell
+import all PowerGap.TightEndLocalFitCount
+import all PowerGap.TightEndLocalLadder
+import all PowerGap.TightEndLocalProbes
+import all PowerGap.TightEndLongerAdaptiveWord
+import all PowerGap.TightEndLongerArcStep
+import all PowerGap.TightEndLongerArcWindow
+import all PowerGap.TightEndLongerBalancedAdjoint
+import all PowerGap.TightEndLongerBalancedPieces
+import all PowerGap.TightEndLongerBiasedWord
+import all PowerGap.TightEndLongerCheapScreen
+import all PowerGap.TightEndLongerCircleKernel
+import all PowerGap.TightEndLongerCoreCluster
+import all PowerGap.TightEndLongerDesignAscent
+import all PowerGap.TightEndLongerDiagonalNorm
+import all PowerGap.TightEndLongerDiscAdvance
+import all PowerGap.TightEndLongerDiscOrders
+import all PowerGap.TightEndLongerDiscParseval
+import all PowerGap.TightEndLongerDiscReturnTail
+import all PowerGap.TightEndLongerDiscSlopes
+import all PowerGap.TightEndLongerDisjointProduct
+import all PowerGap.TightEndLongerEnergySpread
+import all PowerGap.TightEndLongerFieldLine
+import all PowerGap.TightEndLongerFieldReflection
+import all PowerGap.TightEndLongerFieldSquareRecord
+import all PowerGap.TightEndLongerFifthRemainder
+import all PowerGap.TightEndLongerFittedScale
+import all PowerGap.TightEndLongerFlatPair
+import all PowerGap.TightEndLongerGramDisplacement
+import all PowerGap.TightEndLongerGramTail
+import all PowerGap.TightEndLongerGramTarget
+import all PowerGap.TightEndLongerGramWeight
+import all PowerGap.TightEndLongerIncidentPurity
+import all PowerGap.TightEndLongerJoinedWeight
+import all PowerGap.TightEndLongerKernelBase
+import all PowerGap.TightEndLongerKernelCost
+import all PowerGap.TightEndLongerLocalRigidity
+import all PowerGap.TightEndLongerMaxPower
+import all PowerGap.TightEndLongerMeetingPairs
+import all PowerGap.TightEndLongerMixedDiagonal
+import all PowerGap.TightEndLongerMixedEntry
+import all PowerGap.TightEndLongerOneRemoval
+import all PowerGap.TightEndLongerOrderInterpolator
+import all PowerGap.TightEndLongerPairBranch
+import all PowerGap.TightEndLongerPairSmallCost
+import all PowerGap.TightEndLongerPairedErrors
+import all PowerGap.TightEndLongerPartOrbit
+import all PowerGap.TightEndLongerPhaseCluster
+import all PowerGap.TightEndLongerPowerFilter
+import all PowerGap.TightEndLongerPrelude
+import all PowerGap.TightEndLongerProjectionCapture
+import all PowerGap.TightEndLongerRayScore
+import all PowerGap.TightEndLongerRealPhase
+import all PowerGap.TightEndLongerRecord
+import all PowerGap.TightEndLongerRectangularFactors
+import all PowerGap.TightEndLongerRegroupSlot
+import all PowerGap.TightEndLongerResponse
+import all PowerGap.TightEndLongerRootAverage
+import all PowerGap.TightEndLongerRotationMean
+import all PowerGap.TightEndLongerSampleSelection
+import all PowerGap.TightEndLongerScaledOverlap
+import all PowerGap.TightEndLongerScaledRoom
+import all PowerGap.TightEndLongerScreenTerm
+import all PowerGap.TightEndLongerSelect
+import all PowerGap.TightEndLongerShellCost
+import all PowerGap.TightEndLongerSkewExpect
+import all PowerGap.TightEndLongerStableSum
+import all PowerGap.TightEndLongerStop
+import all PowerGap.TightEndLongerSymmetricDegree
+import all PowerGap.TightEndLongerTierFit
+import all PowerGap.TightEndLongerTierSchedule
+import all PowerGap.TightEndLongerTraceCost
+import all PowerGap.TightEndLongerTransposeBlocks
+import all PowerGap.TightEndLongerTripleTerms
+import all PowerGap.TightEndLongerTurnTolerance
+import all PowerGap.TightEndLongerTwoAscents
+import all PowerGap.TightEndLongerWeightedDerivative
+import all PowerGap.TightEndLongerWidth
+import all PowerGap.TightEndMatTensor
+import all PowerGap.TightEndNearScalar
+import all PowerGap.TightEndOpeningOrbit
+import all PowerGap.TightEndOrbitExclusion
+import all PowerGap.TightEndOrderInterpolator
+import all PowerGap.TightEndOutputIntegral
+import all PowerGap.TightEndPaintSum
+import all PowerGap.TightEndPairMass
+import all PowerGap.TightEndPartialMotion
+import all PowerGap.TightEndPartialOverlap
+import all PowerGap.TightEndPhaseAverage
+import all PowerGap.TightEndPlaneCommon
+import all PowerGap.TightEndPowerSieve
+import all PowerGap.TightEndProjectedSkew
+import all PowerGap.TightEndProjectionCapture
+import all PowerGap.TightEndPulseCommutator
+import all PowerGap.TightEndRadialField
+import all PowerGap.TightEndRankBlock
+import all PowerGap.TightEndRankUpgrade
+import all PowerGap.TightEndRawFit
+import all PowerGap.TightEndRayScore
+import all PowerGap.TightEndRemovalBudget
+import all PowerGap.TightEndRowContraction
+import all PowerGap.TightEndScoreCost
+import all PowerGap.TightEndScoreOdds
+import all PowerGap.TightEndScoreRoom
+import all PowerGap.TightEndScoreRows
+import all PowerGap.TightEndScreenRank
+import all PowerGap.TightEndScreenRow
+import all PowerGap.TightEndSecondAscent
+import all PowerGap.TightEndSeparateLists
+import all PowerGap.TightEndShieldedRule
+import all PowerGap.TightEndSignedNoise
+import all PowerGap.TightEndSixthLists
+import all PowerGap.TightEndSixthRemainder
+import all PowerGap.TightEndSixthTerms
+import all PowerGap.TightEndSliceEntries
+import all PowerGap.TightEndSliceSlots
+import all PowerGap.TightEndSlotTest
+import all PowerGap.TightEndSmallInitial
+import all PowerGap.TightEndSparseProjection
+import all PowerGap.TightEndSpectralMinor
+import all PowerGap.TightEndSphericalCode
+import all PowerGap.TightEndSpreadRise
+import all PowerGap.TightEndSquareCount
+import all PowerGap.TightEndSteadyLedger
+import all PowerGap.TightEndSummandActions
+import all PowerGap.TightEndSummandNoStart
+import all PowerGap.TightEndSymLaw
+import all PowerGap.TightEndSymmetricDegree
+import all PowerGap.TightEndTermAllClose
+import all PowerGap.TightEndTermCount
+import all PowerGap.TightEndTermFees
+import all PowerGap.TightEndTermPrice
+import all PowerGap.TightEndTermRadius
+import all PowerGap.TightEndThreeSlots
+import all PowerGap.TightEndTierRemoval
+import all PowerGap.TightEndTwiceInserts
+import all PowerGap.TightEndTwoAscents
+import all PowerGap.TightEndWalshFreeze
+import all PowerGap.TightEndWalshTags
+import all PowerGap.TightEndWeakScale
+import all PowerGap.TightEndWordTest
+import all PowerGap.DensityArc
+import all PowerGap.DensityJump
 import Lean
 
 /- The reports below display the main statements and selected inputs.
@@ -4170,6 +7471,18 @@ including private lemmas and definitions, independently of these reports. -/
 #print axioms BGT.Gap.Power.Ratio.RelativeCertificate.simple_between
 #check BGT.Gap.Power.Ratio.RelativeCertificate.diameter
 #print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter
+#check BGT.Gap.Power.Ratio.subpower_bound
+#print axioms BGT.Gap.Power.Ratio.subpower_bound
+#check BGT.Gap.Power.endpoint_relative_diameter
+#print axioms BGT.Gap.Power.endpoint_relative_diameter
+#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators
+#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators
+#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter_all
+#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter_all
+#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators_all
+#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators_all
+#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter_subpower
+#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter_subpower
 #check BGT.Gap.Power.Ratio.CompleteCertificate.local_orders
 #print axioms BGT.Gap.Power.Ratio.CompleteCertificate.local_orders
 #check BGT.Gap.Power.Ratio.relative_diameter
@@ -4566,8 +7879,6 @@ including private lemmas and definitions, independently of these reports. -/
 #print axioms BGT.Gap.Power.Rotations.Sketch.first_fee
 #check BGT.Gap.Power.Rotations.Sketch.second_fee
 #print axioms BGT.Gap.Power.Rotations.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Medium.Sketch.projected_packing
-#print axioms BGT.Gap.Power.Rotations.Medium.Sketch.projected_packing
 #check BGT.Gap.Power.Rotations.Sketch.longer_select
 #print axioms BGT.Gap.Power.Rotations.Sketch.longer_select
 #check BGT.Gap.Power.Rotations.Sketch.convex_packing
@@ -4590,32 +7901,1380 @@ including private lemmas and definitions, independently of these reports. -/
 #print axioms BGT.Gap.Power.Rotations.Pace.Sketch.uniform_packing
 #check BGT.Gap.Power.Rotations.Pace.Sketch.pilot_scale
 #print axioms BGT.Gap.Power.Rotations.Pace.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Interval.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Interval.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Interval.Pilot.Sketch.projected_packing
-#print axioms BGT.Gap.Power.Rotations.Interval.Pilot.Sketch.projected_packing
-#check BGT.Gap.Power.Rotations.Interval.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Interval.Sketch.pilot_scale
+#check BGT.Gap.Power.Reserve.bound
+#print axioms BGT.Gap.Power.Reserve.bound
+#check BGT.Gap.Power.Reserve.fresh
+#print axioms BGT.Gap.Power.Reserve.fresh
+#check BGT.Gap.Power.Reserve.log_le
+#print axioms BGT.Gap.Power.Reserve.log_le
+#check BGT.Gap.Power.Reserve.quotient
+#print axioms BGT.Gap.Power.Reserve.quotient
+#check BGT.Gap.Power.eventually_log_power
+#print axioms BGT.Gap.Power.eventually_log_power
+#check BGT.Gap.Power.fresh_room
+#print axioms BGT.Gap.Power.fresh_room
+#check BGT.Gap.Power.SmallCriterion.any_universe
+#print axioms BGT.Gap.Power.SmallCriterion.any_universe
+#check BGT.Gap.Power.countable_marking
+#print axioms BGT.Gap.Power.countable_marking
+#check BGT.Gap.Power.mark_gen
+#print axioms BGT.Gap.Power.mark_gen
+#check BGT.Gap.Power.mark_inv
+#print axioms BGT.Gap.Power.mark_inv
+#check BGT.Gap.Power.mark_sub
+#print axioms BGT.Gap.Power.mark_sub
+#check BGT.Gap.Power.mark_unit
+#print axioms BGT.Gap.Power.mark_unit
+#check BGT.Gap.Power.image_drop
+#print axioms BGT.Gap.Power.image_drop
+#check BGT.Gap.Power.image_half
+#print axioms BGT.Gap.Power.image_half
+#check BGT.Gap.Power.image_mass
+#print axioms BGT.Gap.Power.image_mass
+#check BGT.Gap.Power.mass_eq
+#print axioms BGT.Gap.Power.mass_eq
+#check BGT.Gap.Power.mass_iff
+#print axioms BGT.Gap.Power.mass_iff
+#check BGT.Gap.Power.mass_min
+#print axioms BGT.Gap.Power.mass_min
+#check BGT.Gap.Power.mass_mono
+#print axioms BGT.Gap.Power.mass_mono
+#check BGT.Gap.Power.pos_ball
+#print axioms BGT.Gap.Power.pos_ball
+#check BGT.Gap.Power.pos_size
+#print axioms BGT.Gap.Power.pos_size
+#check BGT.Gap.Power.strict_card
+#print axioms BGT.Gap.Power.strict_card
+#check BGT.Gap.Power.volume_mono
+#print axioms BGT.Gap.Power.volume_mono
+#check BGT.Gap.Power.volume_nonneg
+#print axioms BGT.Gap.Power.volume_nonneg
+#check BGT.Gap.Power.Code.limit
+#print axioms BGT.Gap.Power.Code.limit
+#check BGT.Gap.Power.Code.mono
+#print axioms BGT.Gap.Power.Code.mono
+#check BGT.Gap.Power.Code.start
+#print axioms BGT.Gap.Power.Code.start
+#check BGT.Gap.Power.Code.step
+#print axioms BGT.Gap.Power.Code.step
+#check BGT.Gap.Power.size_at_least_two
+#print axioms BGT.Gap.Power.size_at_least_two
+#check BGT.Gap.Power.count_cap
+#print axioms BGT.Gap.Power.count_cap
+#check BGT.Gap.Power.polylog_room
+#print axioms BGT.Gap.Power.polylog_room
+#check BGT.Gap.Power.transfer_power
+#print axioms BGT.Gap.Power.transfer_power
+#check BGT.Gap.Power.grid_interval
+#print axioms BGT.Gap.Power.grid_interval
+#check BGT.Gap.Power.grid_scale
+#print axioms BGT.Gap.Power.grid_scale
+#check BGT.Gap.Power.pull_cyclic
+#print axioms BGT.Gap.Power.pull_cyclic
+#check BGT.Gap.Power.pull_series
+#print axioms BGT.Gap.Power.pull_series
+#check BGT.Gap.Power.push_series
+#print axioms BGT.Gap.Power.push_series
+#check BGT.Gap.Power.before_shell
+#print axioms BGT.Gap.Power.before_shell
+#check BGT.Gap.Power.before_spaced
+#print axioms BGT.Gap.Power.before_spaced
+#check BGT.Gap.Power.escape_mass
+#print axioms BGT.Gap.Power.escape_mass
+#check BGT.Gap.Power.count_section
+#print axioms BGT.Gap.Power.count_section
+#check BGT.Gap.Power.mass_compare
+#print axioms BGT.Gap.Power.mass_compare
+#check BGT.Gap.Power.mass_section
+#print axioms BGT.Gap.Power.mass_section
+#check BGT.Gap.Power.section_stabilizes
+#print axioms BGT.Gap.Power.section_stabilizes
+#check BGT.Gap.Power.derived_budget
+#print axioms BGT.Gap.Power.derived_budget
+#check BGT.Gap.Power.derived_series
+#print axioms BGT.Gap.Power.derived_series
+#check BGT.Gap.Power.fourth_interval
+#print axioms BGT.Gap.Power.fourth_interval
+#check BGT.Gap.Power.fourth_scale
+#print axioms BGT.Gap.Power.fourth_scale
+#check BGT.Gap.Power.Length.abelian_step
+#print axioms BGT.Gap.Power.Length.abelian_step
+#check BGT.Gap.Power.Length.central_of_cyclic
+#print axioms BGT.Gap.Power.Length.central_of_cyclic
+#check BGT.Gap.Power.Length.index_gain
+#print axioms BGT.Gap.Power.Length.index_gain
+#check BGT.Gap.Power.Length.pair_gain
+#print axioms BGT.Gap.Power.Length.pair_gain
+#check BGT.Gap.Power.Length.prime_of_weight
+#print axioms BGT.Gap.Power.Length.prime_of_weight
+#check BGT.Gap.Power.Length.split_weight
+#print axioms BGT.Gap.Power.Length.split_weight
+#check BGT.Gap.Power.Length.weight_mono
+#print axioms BGT.Gap.Power.Length.weight_mono
+#check BGT.Gap.Power.Length.weight_mul
+#print axioms BGT.Gap.Power.Length.weight_mul
+#check BGT.Gap.Power.Length.weight_pos
+#print axioms BGT.Gap.Power.Length.weight_pos
+#check BGT.Gap.Power.Length.matrixOrder22
+#print axioms BGT.Gap.Power.Length.matrixOrder22
+#check BGT.Gap.Power.Length.matrixOrder24
+#print axioms BGT.Gap.Power.Length.matrixOrder24
+#check BGT.Gap.Power.Length.matrixOrder32
+#print axioms BGT.Gap.Power.Length.matrixOrder32
+#check BGT.Gap.Power.Length.matrixWeight22
+#print axioms BGT.Gap.Power.Length.matrixWeight22
+#check BGT.Gap.Power.Length.matrixWeight24
+#print axioms BGT.Gap.Power.Length.matrixWeight24
+#check BGT.Gap.Power.Length.matrixWeight32
+#print axioms BGT.Gap.Power.Length.matrixWeight32
+#check BGT.Gap.Power.Length.weight_of_prime
+#print axioms BGT.Gap.Power.Length.weight_of_prime
+#check BGT.Gap.Power.Length.deg_bound
+#print axioms BGT.Gap.Power.Length.deg_bound
+#check BGT.Gap.Power.Length.deg_mono
+#print axioms BGT.Gap.Power.Length.deg_mono
+#check BGT.Gap.Power.Length.deg_pair
+#print axioms BGT.Gap.Power.Length.deg_pair
+#check BGT.Gap.Power.Length.fee_double
+#print axioms BGT.Gap.Power.Length.fee_double
+#check BGT.Gap.Power.Length.fee_mono
+#print axioms BGT.Gap.Power.Length.fee_mono
+#check BGT.Gap.Power.Length.large_deg
+#print axioms BGT.Gap.Power.Length.large_deg
+#check BGT.Gap.Power.Length.matrixWeight23
+#print axioms BGT.Gap.Power.Length.matrixWeight23
+#check BGT.Gap.Power.Length.orbit_degree
+#print axioms BGT.Gap.Power.Length.orbit_degree
+#check BGT.Gap.Power.Length.pays21
+#print axioms BGT.Gap.Power.Length.pays21
+#check BGT.Gap.Power.Length.pays22
+#print axioms BGT.Gap.Power.Length.pays22
+#check BGT.Gap.Power.Length.pays23
+#print axioms BGT.Gap.Power.Length.pays23
+#check BGT.Gap.Power.Length.pays24
+#print axioms BGT.Gap.Power.Length.pays24
+#check BGT.Gap.Power.Length.pays32
+#print axioms BGT.Gap.Power.Length.pays32
+#check BGT.Gap.Power.Length.pays_mono
+#print axioms BGT.Gap.Power.Length.pays_mono
+#check BGT.Gap.Power.Length.projective_large
+#print axioms BGT.Gap.Power.Length.projective_large
+#check BGT.Gap.Power.Length.small_deg
+#print axioms BGT.Gap.Power.Length.small_deg
+#check BGT.Gap.Power.Length.wide_fee
+#print axioms BGT.Gap.Power.Length.wide_fee
+#check BGT.Gap.Power.Length.Earlier.half
+#print axioms BGT.Gap.Power.Length.Earlier.half
+#check BGT.Gap.Power.Length.Earlier.mono
+#print axioms BGT.Gap.Power.Length.Earlier.mono
+#check BGT.Gap.Power.Length.by_flag
+#print axioms BGT.Gap.Power.Length.by_flag
+#check BGT.Gap.Power.Length.elementary_step
+#print axioms BGT.Gap.Power.Length.elementary_step
+#check BGT.Gap.Power.Length.maximal_case
+#print axioms BGT.Gap.Power.Length.maximal_case
+#check BGT.Gap.Power.Length.primitive_case
+#print axioms BGT.Gap.Power.Length.primitive_case
+#check BGT.Gap.Power.Length.core_bound
+#print axioms BGT.Gap.Power.Length.core_bound
+#check BGT.Gap.Power.Length.earlier
+#print axioms BGT.Gap.Power.Length.earlier
+#check BGT.Gap.Power.Length.kill_weight
+#print axioms BGT.Gap.Power.Length.kill_weight
+#check BGT.Gap.Power.Length.nonscalar
+#print axioms BGT.Gap.Power.Length.nonscalar
+#check BGT.Gap.Power.Length.projective
+#print axioms BGT.Gap.Power.Length.projective
+#check BGT.Gap.Power.Length.simple_case
+#print axioms BGT.Gap.Power.Length.simple_case
+#check BGT.Gap.Power.Length.step_dimension
+#print axioms BGT.Gap.Power.Length.step_dimension
+#check BGT.Gap.Power.Length.field_bound
+#print axioms BGT.Gap.Power.Length.field_bound
+#check BGT.Gap.Power.Length.prime_bound
+#print axioms BGT.Gap.Power.Length.prime_bound
+#check BGT.Gap.Power.two_layers
+#print axioms BGT.Gap.Power.two_layers
+#check BGT.Gap.Power.commute_powers
+#print axioms BGT.Gap.Power.commute_powers
+#check BGT.Gap.Power.generatedPowers_le
+#print axioms BGT.Gap.Power.generatedPowers_le
+#check BGT.Gap.Power.step_le
+#print axioms BGT.Gap.Power.step_le
+#check BGT.Gap.Power.step_mono
+#print axioms BGT.Gap.Power.step_mono
+#check BGT.Gap.Power.zero_of_prime_powers
+#print axioms BGT.Gap.Power.zero_of_prime_powers
+#check BGT.Gap.Power.first_layer
+#print axioms BGT.Gap.Power.first_layer
+#check BGT.Gap.Power.symbol_pow
+#print axioms BGT.Gap.Power.symbol_pow
+#check BGT.Gap.Power.trivialMod.bound
+#print axioms BGT.Gap.Power.trivialMod.bound
+#check BGT.Gap.Power.trivialMod.descend
+#print axioms BGT.Gap.Power.trivialMod.descend
+#check BGT.Gap.Power.trivialMod.shift
+#print axioms BGT.Gap.Power.trivialMod.shift
+#check BGT.Gap.Power.zero_symbol
+#print axioms BGT.Gap.Power.zero_symbol
+#check BGT.Gap.Power.Path.bracket
+#print axioms BGT.Gap.Power.Path.bracket
+#check BGT.Gap.Power.Path.down
+#print axioms BGT.Gap.Power.Path.down
+#check BGT.Gap.Power.Path.mono
+#print axioms BGT.Gap.Power.Path.mono
+#check BGT.Gap.Power.Path.smaller
+#print axioms BGT.Gap.Power.Path.smaller
+#check BGT.Gap.Power.shortAt.comm
+#print axioms BGT.Gap.Power.shortAt.comm
+#check BGT.Gap.Power.shortAt.mono
+#print axioms BGT.Gap.Power.shortAt.mono
+#check BGT.Gap.Power.Path.stop
+#print axioms BGT.Gap.Power.Path.stop
+#check BGT.Gap.Power.Thin.actions
+#print axioms BGT.Gap.Power.Thin.actions
+#check BGT.Gap.Power.Thin.chain
+#print axioms BGT.Gap.Power.Thin.chain
+#check BGT.Gap.Power.Thin.derived_eq
+#print axioms BGT.Gap.Power.Thin.derived_eq
+#check BGT.Gap.Power.Thin.early
+#print axioms BGT.Gap.Power.Thin.early
+#check BGT.Gap.Power.Thin.relative
+#print axioms BGT.Gap.Power.Thin.relative
+#check BGT.Gap.Power.Thin.stationary
+#print axioms BGT.Gap.Power.Thin.stationary
+#check BGT.Gap.Power.shortAt.layer
+#print axioms BGT.Gap.Power.shortAt.layer
+#check BGT.Gap.Power.width_mono
+#print axioms BGT.Gap.Power.width_mono
+#check BGT.Gap.Power.width_succ
+#print axioms BGT.Gap.Power.width_succ
+#check BGT.Gap.Power.Thin.fg
+#print axioms BGT.Gap.Power.Thin.fg
+#check BGT.Gap.Power.Thin.perfect
+#print axioms BGT.Gap.Power.Thin.perfect
+#check BGT.Gap.Power.Thin.short
+#print axioms BGT.Gap.Power.Thin.short
+#check BGT.Gap.Power.Thin.stationary_at
+#print axioms BGT.Gap.Power.Thin.stationary_at
+#check BGT.Gap.Power.depth_bound
+#print axioms BGT.Gap.Power.depth_bound
+#check BGT.Gap.Power.depth_split
+#print axioms BGT.Gap.Power.depth_split
+#check BGT.Gap.Power.generator_budget
+#print axioms BGT.Gap.Power.generator_budget
+#check BGT.Gap.Power.product_budget
+#print axioms BGT.Gap.Power.product_budget
+#check BGT.Gap.Power.width_bound
+#print axioms BGT.Gap.Power.width_bound
+#check BGT.Gap.Power.Thin.early_finite_down
+#print axioms BGT.Gap.Power.Thin.early_finite_down
+#check BGT.Gap.Power.Thin.quotient
+#print axioms BGT.Gap.Power.Thin.quotient
+#check BGT.Gap.Power.Thin.reach
+#print axioms BGT.Gap.Power.Thin.reach
+#check BGT.Gap.Power.Thin.virtually_nilpotent
+#print axioms BGT.Gap.Power.Thin.virtually_nilpotent
+#check BGT.Gap.Power.early_budget
+#print axioms BGT.Gap.Power.early_budget
+#check BGT.Gap.Power.radius_test
+#print axioms BGT.Gap.Power.radius_test
+#check BGT.Gap.Power.PerfectTerm.transfer
+#print axioms BGT.Gap.Power.PerfectTerm.transfer
+#check BGT.Gap.Power.term_from_ball
+#print axioms BGT.Gap.Power.term_from_ball
+#check BGT.Gap.Power.transfer_vn
+#print axioms BGT.Gap.Power.transfer_vn
+#check BGT.Gap.Power.ResiduallySoluble.perfect
+#print axioms BGT.Gap.Power.ResiduallySoluble.perfect
+#check BGT.Gap.Power.growth_without_term
+#print axioms BGT.Gap.Power.growth_without_term
+#check BGT.Gap.Power.perfect_inside
+#print axioms BGT.Gap.Power.perfect_inside
+#check BGT.Gap.Power.SeriesAt.inside
+#print axioms BGT.Gap.Power.SeriesAt.inside
+#check BGT.Gap.Power.SeriesAt.map
+#print axioms BGT.Gap.Power.SeriesAt.map
+#check BGT.Gap.Power.SeriesAt.mono
+#print axioms BGT.Gap.Power.SeriesAt.mono
+#check BGT.Gap.Power.series_of_short
+#print axioms BGT.Gap.Power.series_of_short
+#check BGT.Gap.Power.short_of_series
+#print axioms BGT.Gap.Power.short_of_series
+#check BGT.Gap.Power.Common.simple
+#print axioms BGT.Gap.Power.Common.simple
+#check BGT.Gap.Power.small_model
+#print axioms BGT.Gap.Power.small_model
+#check BGT.Gap.Power.square_at_tenth
+#print axioms BGT.Gap.Power.square_at_tenth
+#check BGT.Gap.Power.square_small
+#print axioms BGT.Gap.Power.square_small
+#check BGT.Gap.Power.tenth_le
+#print axioms BGT.Gap.Power.tenth_le
+#check BGT.Gap.Power.tenth_log
+#print axioms BGT.Gap.Power.tenth_log
+#check BGT.Gap.Power.tenth_lt
+#print axioms BGT.Gap.Power.tenth_lt
+#check BGT.Gap.Power.tenth_one
+#print axioms BGT.Gap.Power.tenth_one
+#check BGT.Gap.Power.ball_le_order
+#print axioms BGT.Gap.Power.ball_le_order
+#check BGT.Gap.Power.ball_mono
+#print axioms BGT.Gap.Power.ball_mono
+#check BGT.Gap.Power.ball_pos
+#print axioms BGT.Gap.Power.ball_pos
+#check BGT.Gap.Power.ball_two
+#print axioms BGT.Gap.Power.ball_two
+#check BGT.Gap.Power.diam_of_cover
+#print axioms BGT.Gap.Power.diam_of_cover
+#check BGT.Gap.Power.walk_of_ball
+#print axioms BGT.Gap.Power.walk_of_ball
+#check BGT.Gap.Power.square_room
+#print axioms BGT.Gap.Power.square_room
+#check BGT.Gap.Power.Test.Potential.at_minimum
+#print axioms BGT.Gap.Power.Test.Potential.at_minimum
+#check BGT.Gap.Power.Test.Potential.exists_good
+#print axioms BGT.Gap.Power.Test.Potential.exists_good
+#check BGT.Gap.Power.Test.Potential.op_add
+#print axioms BGT.Gap.Power.Test.Potential.op_add
+#check BGT.Gap.Power.Test.Potential.op_total
+#print axioms BGT.Gap.Power.Test.Potential.op_total
+#check BGT.Gap.Power.Test.Potential.quadratic_bound
+#print axioms BGT.Gap.Power.Test.Potential.quadratic_bound
+#check BGT.Gap.Power.Test.line_deriv
+#print axioms BGT.Gap.Power.Test.line_deriv
+#check BGT.Gap.Power.Test.line_zero
+#print axioms BGT.Gap.Power.Test.line_zero
+#check BGT.Gap.Power.Test.second_nonneg
+#print axioms BGT.Gap.Power.Test.second_nonneg
+#check BGT.Gap.Power.Test.Potential.deriv_inv_pow
+#print axioms BGT.Gap.Power.Test.Potential.deriv_inv_pow
+#check BGT.Gap.Power.Test.Potential.dot_deriv
+#print axioms BGT.Gap.Power.Test.Potential.dot_deriv
+#check BGT.Gap.Power.Test.Potential.linear_bound
+#print axioms BGT.Gap.Power.Test.Potential.linear_bound
+#check BGT.Gap.Power.Test.Potential.linear_drop
+#print axioms BGT.Gap.Power.Test.Potential.linear_drop
+#check BGT.Gap.Power.Test.Potential.op_linear
+#print axioms BGT.Gap.Power.Test.Potential.op_linear
+#check BGT.Gap.Power.Test.Potential.op_reciprocal
+#print axioms BGT.Gap.Power.Test.Potential.op_reciprocal
+#check BGT.Gap.Power.Test.Potential.Spread.bound
+#print axioms BGT.Gap.Power.Test.Potential.Spread.bound
+#check BGT.Gap.Power.Test.Potential.Spread.cost
+#print axioms BGT.Gap.Power.Test.Potential.Spread.cost
+#check BGT.Gap.Power.Test.Potential.Spread.drop
+#print axioms BGT.Gap.Power.Test.Potential.Spread.drop
+#check BGT.Gap.Power.Test.sum_forced
+#print axioms BGT.Gap.Power.Test.sum_forced
+#check BGT.Gap.Power.Test.Form.component
+#print axioms BGT.Gap.Power.Test.Form.component
+#check BGT.Gap.Power.Test.Form.cont
+#print axioms BGT.Gap.Power.Test.Form.cont
+#check BGT.Gap.Power.Test.Form.deriv
+#print axioms BGT.Gap.Power.Test.Form.deriv
+#check BGT.Gap.Power.Test.Form.nonneg
+#print axioms BGT.Gap.Power.Test.Form.nonneg
+#check BGT.Gap.Power.Test.Form.op_shifted
+#print axioms BGT.Gap.Power.Test.Form.op_shifted
+#check BGT.Gap.Power.Test.Form.prod
+#print axioms BGT.Gap.Power.Test.Form.prod
+#check BGT.Gap.Power.Test.Form.spread
+#print axioms BGT.Gap.Power.Test.Form.spread
+#check BGT.Gap.Power.Test.Form.rotate_apply
+#print axioms BGT.Gap.Power.Test.Form.rotate_apply
+#check BGT.Gap.Power.Test.Form.rotate_energy
+#print axioms BGT.Gap.Power.Test.Form.rotate_energy
+#check BGT.Gap.Power.Test.Form.rotate_trace
+#print axioms BGT.Gap.Power.Test.Form.rotate_trace
+#check BGT.Gap.Power.Test.Form.rotate_value
+#print axioms BGT.Gap.Power.Test.Form.rotate_value
+#check BGT.Gap.Power.Test.from_signed
+#print axioms BGT.Gap.Power.Test.from_signed
+#check BGT.Gap.Power.Test.back_diag
+#print axioms BGT.Gap.Power.Test.back_diag
+#check BGT.Gap.Power.Test.back_len
+#print axioms BGT.Gap.Power.Test.back_len
+#check BGT.Gap.Power.Test.back_sym
+#print axioms BGT.Gap.Power.Test.back_sym
+#check BGT.Gap.Power.Test.clip_nonneg
+#print axioms BGT.Gap.Power.Test.clip_nonneg
+#check BGT.Gap.Power.Test.clipped_energy
+#print axioms BGT.Gap.Power.Test.clipped_energy
+#check BGT.Gap.Power.Test.clipped_rank
+#print axioms BGT.Gap.Power.Test.clipped_rank
+#check BGT.Gap.Power.Test.clipped_trace
+#print axioms BGT.Gap.Power.Test.clipped_trace
+#check BGT.Gap.Power.Test.contract_diag
+#print axioms BGT.Gap.Power.Test.contract_diag
+#check BGT.Gap.Power.Test.residual_laws
+#print axioms BGT.Gap.Power.Test.residual_laws
+#check BGT.Gap.Power.Test.residual_minimal
+#print axioms BGT.Gap.Power.Test.residual_minimal
+#check BGT.Gap.Power.Test.triangular_tail
+#print axioms BGT.Gap.Power.Test.triangular_tail
+#check BGT.Gap.Power.Test.retain
+#print axioms BGT.Gap.Power.Test.retain
+#check BGT.Gap.Power.Test.slice_energy
+#print axioms BGT.Gap.Power.Test.slice_energy
+#check BGT.Gap.Power.Wave.drift_add
+#print axioms BGT.Gap.Power.Wave.drift_add
+#check BGT.Gap.Power.Wave.drift_eq
+#print axioms BGT.Gap.Power.Wave.drift_eq
+#check BGT.Gap.Power.Wave.drift_zero
+#print axioms BGT.Gap.Power.Wave.drift_zero
+#check BGT.Gap.Power.Wave.pair_bound
+#print axioms BGT.Gap.Power.Wave.pair_bound
+#check BGT.Gap.Power.Wave.pair_comm
+#print axioms BGT.Gap.Power.Wave.pair_comm
+#check BGT.Gap.Power.Wave.pair_eq
+#print axioms BGT.Gap.Power.Wave.pair_eq
+#check BGT.Gap.Power.Wave.pair_step
+#print axioms BGT.Gap.Power.Wave.pair_step
+#check BGT.Gap.Power.Wave.step_diff
+#print axioms BGT.Gap.Power.Wave.step_diff
+#check BGT.Gap.Power.Wave.support_add
+#print axioms BGT.Gap.Power.Wave.support_add
+#check BGT.Gap.Power.Wave.support_mean
+#print axioms BGT.Gap.Power.Wave.support_mean
+#check BGT.Gap.Power.Wave.support_step
+#print axioms BGT.Gap.Power.Wave.support_step
+#check BGT.Gap.Power.Wave.state
+#print axioms BGT.Gap.Power.Wave.state
+#check BGT.Gap.Power.Wave.jump_support
+#print axioms BGT.Gap.Power.Wave.jump_support
+#check BGT.Gap.Power.Wave.ramp_en
+#print axioms BGT.Gap.Power.Wave.ramp_en
+#check BGT.Gap.Power.Wave.ramp_jump
+#print axioms BGT.Gap.Power.Wave.ramp_jump
+#check BGT.Gap.Power.Wave.ramp_mass
+#print axioms BGT.Gap.Power.Wave.ramp_mass
+#check BGT.Gap.Power.Wave.ramp_support
+#print axioms BGT.Gap.Power.Wave.ramp_support
+#check BGT.Gap.Power.Wave.slide
+#print axioms BGT.Gap.Power.Wave.slide
+#check BGT.Gap.Power.Wave.block
+#print axioms BGT.Gap.Power.Wave.block
+#check BGT.Gap.Power.Wave.initial
+#print axioms BGT.Gap.Power.Wave.initial
+#check BGT.Gap.Power.Wave.Source.positive
+#print axioms BGT.Gap.Power.Wave.Source.positive
+#check BGT.Gap.Power.Wave.disjoint
+#print axioms BGT.Gap.Power.Wave.disjoint
+#check BGT.Gap.Power.Wave.escape
+#print axioms BGT.Gap.Power.Wave.escape
+#check BGT.Gap.Power.Wave.normalized
+#print axioms BGT.Gap.Power.Wave.normalized
+#check BGT.Gap.Power.Wave.source
+#print axioms BGT.Gap.Power.Wave.source
+#check BGT.Gap.Power.Test.Score.first
+#print axioms BGT.Gap.Power.Test.Score.first
+#check BGT.Gap.Power.Test.Score.second
+#print axioms BGT.Gap.Power.Test.Score.second
+#check BGT.Gap.Power.Test.triangle_bound
+#print axioms BGT.Gap.Power.Test.triangle_bound
+#check BGT.Gap.Power.Test.adjoint
+#print axioms BGT.Gap.Power.Test.adjoint
+#check BGT.Gap.Power.Test.center_dot
+#print axioms BGT.Gap.Power.Test.center_dot
+#check BGT.Gap.Power.Test.center_len
+#print axioms BGT.Gap.Power.Test.center_len
+#check BGT.Gap.Power.Test.center_zero
+#print axioms BGT.Gap.Power.Test.center_zero
+#check BGT.Gap.Power.Test.peak
+#print axioms BGT.Gap.Power.Test.peak
+#check BGT.Gap.Power.Test.test_bound
+#print axioms BGT.Gap.Power.Test.test_bound
+#check BGT.Gap.Power.Test.shifted_increment
+#print axioms BGT.Gap.Power.Test.shifted_increment
+#check BGT.Gap.Power.Test.shifted_score
+#print axioms BGT.Gap.Power.Test.shifted_score
+#check BGT.Gap.Power.Test.count_probes
+#print axioms BGT.Gap.Power.Test.count_probes
+#check BGT.Gap.Power.Displacement.bracket_diff
+#print axioms BGT.Gap.Power.Displacement.bracket_diff
+#check BGT.Gap.Power.Displacement.loss_step
+#print axioms BGT.Gap.Power.Displacement.loss_step
+#check BGT.Gap.Power.compress_lower
+#print axioms BGT.Gap.Power.compress_lower
+#check BGT.Gap.Power.compress_one
+#print axioms BGT.Gap.Power.compress_one
+#check BGT.Gap.Power.compress_pair
+#print axioms BGT.Gap.Power.compress_pair
+#check BGT.Gap.Power.compress_products
+#print axioms BGT.Gap.Power.compress_products
+#check BGT.Gap.Power.small_power
+#print axioms BGT.Gap.Power.small_power
+#check BGT.Gap.Power.choose_level
+#print axioms BGT.Gap.Power.choose_level
+#check BGT.Gap.Power.coefficient_at
+#print axioms BGT.Gap.Power.coefficient_at
+#check BGT.Gap.Power.coefficient_pos
+#print axioms BGT.Gap.Power.coefficient_pos
+#check BGT.Gap.Power.coefficient_small
+#print axioms BGT.Gap.Power.coefficient_small
+#check BGT.Gap.Power.low_volume
+#print axioms BGT.Gap.Power.low_volume
+#check BGT.Gap.Power.scale_fit
+#print axioms BGT.Gap.Power.scale_fit
+#check BGT.Gap.Power.power_room_real
+#print axioms BGT.Gap.Power.power_room_real
+#check BGT.Gap.Power.gain_le
+#print axioms BGT.Gap.Power.gain_le
+#check BGT.Gap.Power.gain_ratio
+#print axioms BGT.Gap.Power.gain_ratio
+#check BGT.Gap.Power.Fractional.bound
+#print axioms BGT.Gap.Power.Fractional.bound
+#check BGT.Gap.Power.Fractional.dim
+#print axioms BGT.Gap.Power.Fractional.dim
+#check BGT.Gap.Power.Fractional.high
+#print axioms BGT.Gap.Power.Fractional.high
+#check BGT.Gap.Power.Fractional.low
+#print axioms BGT.Gap.Power.Fractional.low
+#check BGT.Gap.Power.Fractional.positive
+#print axioms BGT.Gap.Power.Fractional.positive
+#check BGT.Gap.Power.Fractional.start
+#print axioms BGT.Gap.Power.Fractional.start
+#check BGT.Gap.Power.Ratio.First.earlier
+#print axioms BGT.Gap.Power.Ratio.First.earlier
+#check BGT.Gap.Power.Ratio.First.escape
+#print axioms BGT.Gap.Power.Ratio.First.escape
+#check BGT.Gap.Power.Ratio.First.log_lower
+#print axioms BGT.Gap.Power.Ratio.First.log_lower
+#check BGT.Gap.Power.Ratio.First.lower
+#print axioms BGT.Gap.Power.Ratio.First.lower
+#check BGT.Gap.Power.Ratio.First.miss
+#print axioms BGT.Gap.Power.Ratio.First.miss
+#check BGT.Gap.Power.Ratio.First.positive
+#print axioms BGT.Gap.Power.Ratio.First.positive
+#check BGT.Gap.Power.Ratio.First.strict
+#print axioms BGT.Gap.Power.Ratio.First.strict
+#check BGT.Gap.Power.Ratio.choose_first
+#print axioms BGT.Gap.Power.Ratio.choose_first
+#check BGT.Gap.Power.Ratio.First.close_radius
+#print axioms BGT.Gap.Power.Ratio.First.close_radius
+#check BGT.Gap.Power.Ratio.First.factor
+#print axioms BGT.Gap.Power.Ratio.First.factor
+#check BGT.Gap.Power.Ratio.First.return_chain
+#print axioms BGT.Gap.Power.Ratio.First.return_chain
+#check BGT.Gap.Power.Ratio.First.spend
+#print axioms BGT.Gap.Power.Ratio.First.spend
+#check BGT.Gap.Power.Ratio.First.trivial
+#print axioms BGT.Gap.Power.Ratio.First.trivial
+#check BGT.Gap.Power.Ratio.pay
+#print axioms BGT.Gap.Power.Ratio.pay
+#check BGT.Gap.Power.Ratio.Data.centers
+#print axioms BGT.Gap.Power.Ratio.Data.centers
+#check BGT.Gap.Power.Ratio.Data.short
+#print axioms BGT.Gap.Power.Ratio.Data.short
+#check BGT.Gap.Power.Ratio.Realized.short
+#print axioms BGT.Gap.Power.Ratio.Realized.short
+#check BGT.Gap.Power.Ratio.bridge
+#print axioms BGT.Gap.Power.Ratio.bridge
+#check BGT.Gap.Power.Ratio.exists_working
+#print axioms BGT.Gap.Power.Ratio.exists_working
+#check BGT.Gap.Power.Ratio.range
+#print axioms BGT.Gap.Power.Ratio.range
+#check BGT.Gap.Power.Ratio.Works.series
+#print axioms BGT.Gap.Power.Ratio.Works.series
+#check BGT.Gap.Power.Ratio.series_of_split
+#print axioms BGT.Gap.Power.Ratio.series_of_split
+#check BGT.Gap.Power.Ratio.digit_room
+#print axioms BGT.Gap.Power.Ratio.digit_room
+#check BGT.Gap.Power.Ratio.digits
+#print axioms BGT.Gap.Power.Ratio.digits
+#check BGT.Gap.Power.Ratio.rank_of_chain
+#print axioms BGT.Gap.Power.Ratio.rank_of_chain
+#check BGT.Gap.Power.Ratio.Overlap.alpha
+#print axioms BGT.Gap.Power.Ratio.Overlap.alpha
+#check BGT.Gap.Power.Ratio.Overlap.card_pos
+#print axioms BGT.Gap.Power.Ratio.Overlap.card_pos
+#check BGT.Gap.Power.Ratio.Overlap.pair
+#print axioms BGT.Gap.Power.Ratio.Overlap.pair
+#check BGT.Gap.Power.Ratio.Overlap.sub
+#print axioms BGT.Gap.Power.Ratio.Overlap.sub
+#check BGT.Gap.Power.Ratio.Overlap.typical
+#print axioms BGT.Gap.Power.Ratio.Overlap.typical
+#check BGT.Gap.Power.Ratio.short_overlap
+#print axioms BGT.Gap.Power.Ratio.short_overlap
+#check BGT.Gap.Power.Ratio.Overlap.compare
+#print axioms BGT.Gap.Power.Ratio.Overlap.compare
+#check BGT.Gap.Power.Ratio.Overlap.motion
+#print axioms BGT.Gap.Power.Ratio.Overlap.motion
+#check BGT.Gap.Power.Ratio.Overlap.power_le
+#print axioms BGT.Gap.Power.Ratio.Overlap.power_le
+#check BGT.Gap.Power.Ratio.Overlap.jump
+#print axioms BGT.Gap.Power.Ratio.Overlap.jump
+#check BGT.Gap.Power.Ratio.Overlap.shifted
+#print axioms BGT.Gap.Power.Ratio.Overlap.shifted
+#check BGT.Gap.Power.Ratio.Overlap.wave_pair
+#print axioms BGT.Gap.Power.Ratio.Overlap.wave_pair
+#check BGT.Gap.Power.Ratio.smooth
+#print axioms BGT.Gap.Power.Ratio.smooth
+#check BGT.Gap.Power.Ratio.state
+#print axioms BGT.Gap.Power.Ratio.state
+#check BGT.Gap.Power.Ratio.Overlap.escape
+#print axioms BGT.Gap.Power.Ratio.Overlap.escape
+#check BGT.Gap.Power.Ratio.Overlap.smooth_wave
+#print axioms BGT.Gap.Power.Ratio.Overlap.smooth_wave
+#check BGT.Gap.Power.Ratio.Overlap.word
+#print axioms BGT.Gap.Power.Ratio.Overlap.word
+#check BGT.Gap.Power.Ratio.relative_block
+#print axioms BGT.Gap.Power.Ratio.relative_block
+#check BGT.Gap.Power.Ratio.drift_scale
+#print axioms BGT.Gap.Power.Ratio.drift_scale
+#check BGT.Gap.Power.Ratio.mean_contraction
+#print axioms BGT.Gap.Power.Ratio.mean_contraction
+#check BGT.Gap.Power.Ratio.mean_drift
+#print axioms BGT.Gap.Power.Ratio.mean_drift
+#check BGT.Gap.Power.Ratio.mean_low
+#print axioms BGT.Gap.Power.Ratio.mean_low
+#check BGT.Gap.Power.Ratio.mean_smul
+#print axioms BGT.Gap.Power.Ratio.mean_smul
+#check BGT.Gap.Power.Ratio.mean_step
+#print axioms BGT.Gap.Power.Ratio.mean_step
+#check BGT.Gap.Power.Ratio.unit_en
+#print axioms BGT.Gap.Power.Ratio.unit_en
+#check BGT.Gap.Power.Ratio.Overlap.gain
+#print axioms BGT.Gap.Power.Ratio.Overlap.gain
+#check BGT.Gap.Power.Ratio.Overlap.normalized
+#print axioms BGT.Gap.Power.Ratio.Overlap.normalized
+#check BGT.Gap.Power.Ratio.double_loss
+#print axioms BGT.Gap.Power.Ratio.double_loss
+#check BGT.Gap.Power.Ratio.loss
+#print axioms BGT.Gap.Power.Ratio.loss
+#check BGT.Gap.Power.Ratio.neg_direction
+#print axioms BGT.Gap.Power.Ratio.neg_direction
+#check BGT.Gap.Power.Ratio.penalty_nonneg
+#print axioms BGT.Gap.Power.Ratio.penalty_nonneg
+#check BGT.Gap.Power.Ratio.test_budget
+#print axioms BGT.Gap.Power.Ratio.test_budget
+#check BGT.Gap.Power.Ratio.Overlap.read_pair
+#print axioms BGT.Gap.Power.Ratio.Overlap.read_pair
+#check BGT.Gap.Power.Ratio.Overlap.rectangle
+#print axioms BGT.Gap.Power.Ratio.Overlap.rectangle
+#check BGT.Gap.Power.Ratio.avg_abs
+#print axioms BGT.Gap.Power.Ratio.avg_abs
+#check BGT.Gap.Power.Ratio.penalty_dot
+#print axioms BGT.Gap.Power.Ratio.penalty_dot
+#check BGT.Gap.Power.Ratio.differ
+#print axioms BGT.Gap.Power.Ratio.differ
+#check BGT.Gap.Power.Ratio.left_mean
+#print axioms BGT.Gap.Power.Ratio.left_mean
+#check BGT.Gap.Power.Ratio.place
+#print axioms BGT.Gap.Power.Ratio.place
+#check BGT.Gap.Power.Ratio.read
+#print axioms BGT.Gap.Power.Ratio.read
+#check BGT.Gap.Power.Ratio.read_diff
+#print axioms BGT.Gap.Power.Ratio.read_diff
+#check BGT.Gap.Power.Ratio.Averaged.gather
+#print axioms BGT.Gap.Power.Ratio.Averaged.gather
+#check BGT.Gap.Power.Ratio.Averaged.seen
+#print axioms BGT.Gap.Power.Ratio.Averaged.seen
+#check BGT.Gap.Power.Ratio.product_test
+#print axioms BGT.Gap.Power.Ratio.product_test
+#check BGT.Gap.Power.Ratio.shifted_avg
+#print axioms BGT.Gap.Power.Ratio.shifted_avg
+#check BGT.Gap.Power.Ratio.step_bound
+#print axioms BGT.Gap.Power.Ratio.step_bound
+#check BGT.Gap.Power.Ratio.Averaged.peak_score
+#print axioms BGT.Gap.Power.Ratio.Averaged.peak_score
+#check BGT.Gap.Power.Ratio.Averaged.bulk
+#print axioms BGT.Gap.Power.Ratio.Averaged.bulk
+#check BGT.Gap.Power.Ratio.Averaged.relative_trace
+#print axioms BGT.Gap.Power.Ratio.Averaged.relative_trace
+#check BGT.Gap.Power.Ratio.residual_pair
+#print axioms BGT.Gap.Power.Ratio.residual_pair
+#check BGT.Gap.Power.Ratio.residual_power
+#print axioms BGT.Gap.Power.Ratio.residual_power
+#check BGT.Gap.Power.Ratio.bracket_back
+#print axioms BGT.Gap.Power.Ratio.bracket_back
+#check BGT.Gap.Power.Ratio.bracket_in
+#print axioms BGT.Gap.Power.Ratio.bracket_in
+#check BGT.Gap.Power.Ratio.join_alpha
+#print axioms BGT.Gap.Power.Ratio.join_alpha
+#check BGT.Gap.Power.Ratio.spin_join
+#print axioms BGT.Gap.Power.Ratio.spin_join
+#check BGT.Gap.Power.Ratio.thick_normal
+#print axioms BGT.Gap.Power.Ratio.thick_normal
+#check BGT.Gap.Power.Ratio.Padded.derived
+#print axioms BGT.Gap.Power.Ratio.Padded.derived
+#check BGT.Gap.Power.Ratio.Padded.descend
+#print axioms BGT.Gap.Power.Ratio.Padded.descend
+#check BGT.Gap.Power.Ratio.Padded.full
+#print axioms BGT.Gap.Power.Ratio.Padded.full
+#check BGT.Gap.Power.Ratio.Padded.initial
+#print axioms BGT.Gap.Power.Ratio.Padded.initial
+#check BGT.Gap.Power.Ratio.Padded.level
+#print axioms BGT.Gap.Power.Ratio.Padded.level
+#check BGT.Gap.Power.Ratio.Padded.lift
+#print axioms BGT.Gap.Power.Ratio.Padded.lift
+#check BGT.Gap.Power.Ratio.Padded.pad
+#print axioms BGT.Gap.Power.Ratio.Padded.pad
+#check BGT.Gap.Power.Ratio.Padded.steady
+#print axioms BGT.Gap.Power.Ratio.Padded.steady
+#check BGT.Gap.Power.Ratio.cell
+#print axioms BGT.Gap.Power.Ratio.cell
+#check BGT.Gap.Power.Ratio.differences
+#print axioms BGT.Gap.Power.Ratio.differences
+#check BGT.Gap.Power.Ratio.log_dense
+#print axioms BGT.Gap.Power.Ratio.log_dense
+#check BGT.Gap.Power.Ratio.log_dense_power
+#print axioms BGT.Gap.Power.Ratio.log_dense_power
+#check BGT.Gap.Power.Ratio.log_image
+#print axioms BGT.Gap.Power.Ratio.log_image
+#check BGT.Gap.Power.Ratio.log_power
+#print axioms BGT.Gap.Power.Ratio.log_power
+#check BGT.Gap.Power.Ratio.power_sub
+#print axioms BGT.Gap.Power.Ratio.power_sub
+#check BGT.Gap.Power.Ratio.small_cover
+#print axioms BGT.Gap.Power.Ratio.small_cover
+#check BGT.Gap.Power.Ratio.small_shift
+#print axioms BGT.Gap.Power.Ratio.small_shift
+#check BGT.Gap.Power.Ratio.small_square
+#print axioms BGT.Gap.Power.Ratio.small_square
+#check BGT.Gap.Power.Ratio.by_two
+#print axioms BGT.Gap.Power.Ratio.by_two
+#check BGT.Gap.Power.Ratio.rel_nn
+#print axioms BGT.Gap.Power.Ratio.rel_nn
+#check BGT.Gap.Power.Ratio.eventually_ready
+#print axioms BGT.Gap.Power.Ratio.eventually_ready
+#check BGT.Gap.Power.Ratio.witness_eq
+#print axioms BGT.Gap.Power.Ratio.witness_eq
+#check BGT.Gap.Power.Ratio.witness_lt
+#print axioms BGT.Gap.Power.Ratio.witness_lt
+#check BGT.Gap.Power.Ratio.trim
+#print axioms BGT.Gap.Power.Ratio.trim
+#check BGT.Gap.Power.Ratio.full_of_uniform
+#print axioms BGT.Gap.Power.Ratio.full_of_uniform
+#check BGT.Gap.Power.Ratio.large_conclusion
+#print axioms BGT.Gap.Power.Ratio.large_conclusion
+#check BGT.Gap.Power.Ratio.Full.result
+#print axioms BGT.Gap.Power.Ratio.Full.result
+#check BGT.Gap.Power.Ratio.model_ratio
+#print axioms BGT.Gap.Power.Ratio.model_ratio
+#check BGT.Gap.Power.Ratio.push_powers
+#print axioms BGT.Gap.Power.Ratio.push_powers
+#check BGT.Gap.Power.Ratio.push_virtual
+#print axioms BGT.Gap.Power.Ratio.push_virtual
+#check BGT.Gap.Power.Ratio.Full.certificate
+#print axioms BGT.Gap.Power.Ratio.Full.certificate
+#check BGT.Gap.Power.Ratio.certified_upto
+#print axioms BGT.Gap.Power.Ratio.certified_upto
+#check BGT.Gap.Power.Ratio.exists_complete
+#print axioms BGT.Gap.Power.Ratio.exists_complete
+#check BGT.Gap.Power.Ratio.Meets.double
+#print axioms BGT.Gap.Power.Ratio.Meets.double
+#check BGT.Gap.Power.Ratio.Meets.lift
+#print axioms BGT.Gap.Power.Ratio.Meets.lift
+#check BGT.Gap.Power.Ratio.Meets.overlap
+#print axioms BGT.Gap.Power.Ratio.Meets.overlap
+#check BGT.Gap.Power.Ratio.Meets.shift
+#print axioms BGT.Gap.Power.Ratio.Meets.shift
+#check BGT.Gap.Power.Ratio.missing_letter
+#print axioms BGT.Gap.Power.Ratio.missing_letter
+#check BGT.Gap.Power.Ratio.Counted.step
+#print axioms BGT.Gap.Power.Ratio.Counted.step
+#check BGT.Gap.Power.Ratio.same_cover
+#print axioms BGT.Gap.Power.Ratio.same_cover
+#check BGT.Gap.Power.Ratio.order_long
+#print axioms BGT.Gap.Power.Ratio.order_long
+#check BGT.Gap.Power.Ratio.order_parameters
+#print axioms BGT.Gap.Power.Ratio.order_parameters
+#check BGT.Gap.Power.Ratio.OrderRange.bounds
+#print axioms BGT.Gap.Power.Ratio.OrderRange.bounds
+#check BGT.Gap.Power.Ratio.OrderRange.tenth_power
+#print axioms BGT.Gap.Power.Ratio.OrderRange.tenth_power
+#check BGT.Gap.Power.Ratio.Full.returns
+#print axioms BGT.Gap.Power.Ratio.Full.returns
+#check BGT.Gap.Power.Ratio.Full.complete
+#print axioms BGT.Gap.Power.Ratio.Full.complete
+#check BGT.Gap.Power.Ratio.gen_ball
+#print axioms BGT.Gap.Power.Ratio.gen_ball
+#check BGT.Gap.Power.Ratio.mark_ball
+#print axioms BGT.Gap.Power.Ratio.mark_ball
+#check BGT.Gap.Power.Ratio.remark_ball
+#print axioms BGT.Gap.Power.Ratio.remark_ball
+#check BGT.Gap.Power.Ratio.remark_ratio
+#print axioms BGT.Gap.Power.Ratio.remark_ratio
+#check BGT.Gap.Power.Rotations.Brief.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Brief.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Brief.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Brief.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Brisk.Deep.no_ready
+#print axioms BGT.Gap.Power.Rotations.Brisk.Deep.no_ready
+#check BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.deep_select
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.deep_select
+#check BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Brisk.Longer.no_ready
+#print axioms BGT.Gap.Power.Rotations.Brisk.Longer.no_ready
+#check BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.longer_select
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.longer_select
+#check BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Brisk.no_ready
+#print axioms BGT.Gap.Power.Rotations.Brisk.no_ready
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.convex_packing
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.convex_packing
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Brisk.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Brisk.rank_cost
+#check BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.fast_fee
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.fast_fee
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.first_fee
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.first_fee
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.nested_scale
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.nested_scale
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_payment
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_payment
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.second_fee
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.second_fee
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.early_payment
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.early_payment
+#check BGT.Gap.Power.Rotations.Brisk.Sketch.ordinary_payment
+#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.ordinary_payment
+#check BGT.Gap.Power.Rotations.Compact.Deep.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Compact.Deep.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Compact.Deep.no_ready
+#print axioms BGT.Gap.Power.Rotations.Compact.Deep.no_ready
+#check BGT.Gap.Power.Rotations.Compact.Deep.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Compact.Deep.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Compact.Sketch.deep_select
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.deep_select
+#check BGT.Gap.Power.Rotations.Compact.Deep.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Compact.Deep.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Compact.Longer.no_ready
+#print axioms BGT.Gap.Power.Rotations.Compact.Longer.no_ready
+#check BGT.Gap.Power.Rotations.Compact.Longer.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Compact.Longer.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Compact.Sketch.longer_select
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.longer_select
+#check BGT.Gap.Power.Rotations.Compact.Longer.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Compact.Longer.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Compact.no_ready
+#print axioms BGT.Gap.Power.Rotations.Compact.no_ready
+#check BGT.Gap.Power.Rotations.Compact.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Compact.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Compact.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Compact.Sketch.convex_packing
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.convex_packing
+#check BGT.Gap.Power.Rotations.Compact.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Compact.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Compact.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Compact.rank_cost
+#check BGT.Gap.Power.Rotations.Compact.Longer.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Compact.Longer.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Compact.Sketch.fast_fee
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.fast_fee
+#check BGT.Gap.Power.Rotations.Compact.Sketch.first_fee
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.first_fee
+#check BGT.Gap.Power.Rotations.Compact.Sketch.nested_scale
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.nested_scale
+#check BGT.Gap.Power.Rotations.Compact.Sketch.pilot_payment
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.pilot_payment
+#check BGT.Gap.Power.Rotations.Compact.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Compact.Sketch.second_fee
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.second_fee
+#check BGT.Gap.Power.Rotations.Compact.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Compact.Sketch.early_payment
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.early_payment
+#check BGT.Gap.Power.Rotations.Compact.Sketch.ordinary_payment
+#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.ordinary_payment
+#check BGT.Gap.Power.Rotations.Sketch.density_rescale
+#print axioms BGT.Gap.Power.Rotations.Sketch.density_rescale
+#check BGT.Gap.Power.Rotations.Sketch.density_threshold
+#print axioms BGT.Gap.Power.Rotations.Sketch.density_threshold
+#check BGT.Gap.Power.Rotations.Fine.Sketch.early_payment
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.early_payment
+#check BGT.Gap.Power.Rotations.Fine.Sketch.ordinary_payment
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.ordinary_payment
+#check BGT.Gap.Power.Rotations.Fine.Longer.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Fine.Longer.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Fine.Longer.no_ready
+#print axioms BGT.Gap.Power.Rotations.Fine.Longer.no_ready
+#check BGT.Gap.Power.Rotations.Fine.Longer.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Fine.Longer.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Fine.Sketch.longer_select
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.longer_select
+#check BGT.Gap.Power.Rotations.Fine.Longer.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Fine.Longer.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Fine.no_ready
+#print axioms BGT.Gap.Power.Rotations.Fine.no_ready
+#check BGT.Gap.Power.Rotations.Fine.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Fine.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Fine.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Fine.Pilot.no_ready
+#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.no_ready
+#check BGT.Gap.Power.Rotations.Fine.Pilot.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.rank_cost
+#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Fine.Sketch.convex_packing
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.convex_packing
+#check BGT.Gap.Power.Rotations.Fine.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Fine.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Fine.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Fine.rank_cost
+#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.projected_packing
+#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.projected_packing
+#check BGT.Gap.Power.Rotations.Fine.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Fine.Sketch.fast_fee
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.fast_fee
+#check BGT.Gap.Power.Rotations.Fine.Sketch.first_fee
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.first_fee
+#check BGT.Gap.Power.Rotations.Fine.Sketch.pilot_payment
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.pilot_payment
+#check BGT.Gap.Power.Rotations.Fine.Sketch.second_fee
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.second_fee
+#check BGT.Gap.Power.Rotations.Fine.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Sketch.initial_rescale
+#print axioms BGT.Gap.Power.Rotations.Sketch.initial_rescale
+#check BGT.Gap.Power.Rotations.Latest.Deep.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Latest.Deep.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Latest.Deep.no_ready
+#print axioms BGT.Gap.Power.Rotations.Latest.Deep.no_ready
+#check BGT.Gap.Power.Rotations.Latest.Deep.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Latest.Deep.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Latest.Sketch.deep_select
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.deep_select
+#check BGT.Gap.Power.Rotations.Latest.Deep.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Latest.Deep.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Latest.Longer.no_ready
+#print axioms BGT.Gap.Power.Rotations.Latest.Longer.no_ready
+#check BGT.Gap.Power.Rotations.Latest.Longer.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Latest.Longer.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Latest.Sketch.longer_select
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.longer_select
+#check BGT.Gap.Power.Rotations.Latest.Longer.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Latest.Longer.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Latest.no_ready
+#print axioms BGT.Gap.Power.Rotations.Latest.no_ready
+#check BGT.Gap.Power.Rotations.Latest.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Latest.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Latest.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Latest.Sketch.convex_packing
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.convex_packing
+#check BGT.Gap.Power.Rotations.Latest.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Latest.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Latest.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Latest.rank_cost
+#check BGT.Gap.Power.Rotations.Latest.Longer.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Latest.Longer.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Latest.Sketch.fast_fee
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.fast_fee
+#check BGT.Gap.Power.Rotations.Latest.Sketch.first_fee
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.first_fee
+#check BGT.Gap.Power.Rotations.Latest.Sketch.nested_scale
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.nested_scale
+#check BGT.Gap.Power.Rotations.Latest.Sketch.pilot_payment
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.pilot_payment
+#check BGT.Gap.Power.Rotations.Latest.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Latest.Sketch.second_fee
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.second_fee
+#check BGT.Gap.Power.Rotations.Latest.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Latest.Sketch.early_payment
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.early_payment
+#check BGT.Gap.Power.Rotations.Latest.Sketch.ordinary_payment
+#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.ordinary_payment
 #check BGT.Gap.Power.Rotations.Narrow.Sketch.uniform_packing
 #print axioms BGT.Gap.Power.Rotations.Narrow.Sketch.uniform_packing
 #check BGT.Gap.Power.Rotations.Narrow.Sketch.pilot_scale
 #print axioms BGT.Gap.Power.Rotations.Narrow.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.NearDeep.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.NearDeep.Sketch.no_design
+#check BGT.Gap.Power.Rotations.NearDeep.no_ready
+#print axioms BGT.Gap.Power.Rotations.NearDeep.no_ready
+#check BGT.Gap.Power.Rotations.NearDeep.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.NearDeep.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.NearDeep.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.NearDeep.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.NearLast.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.NearLast.Sketch.no_design
+#check BGT.Gap.Power.Rotations.NearLast.no_ready
+#print axioms BGT.Gap.Power.Rotations.NearLast.no_ready
+#check BGT.Gap.Power.Rotations.NearLast.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.NearLast.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.NearLast.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.NearLast.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.NearLong.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.NearLong.Sketch.no_design
+#check BGT.Gap.Power.Rotations.NearLong.no_ready
+#print axioms BGT.Gap.Power.Rotations.NearLong.no_ready
+#check BGT.Gap.Power.Rotations.NearLong.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.NearLong.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.NearLong.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.NearLong.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.NearNext.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.NearNext.Sketch.no_design
+#check BGT.Gap.Power.Rotations.NearNext.no_ready
+#print axioms BGT.Gap.Power.Rotations.NearNext.no_ready
+#check BGT.Gap.Power.Rotations.NearNext.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.NearNext.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.NearNext.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.NearNext.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Quick.Deep.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Quick.Deep.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Quick.Deep.no_ready
+#print axioms BGT.Gap.Power.Rotations.Quick.Deep.no_ready
+#check BGT.Gap.Power.Rotations.Quick.Deep.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Quick.Deep.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Quick.Sketch.deep_select
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.deep_select
+#check BGT.Gap.Power.Rotations.Quick.Deep.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Quick.Deep.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Quick.Longer.no_ready
+#print axioms BGT.Gap.Power.Rotations.Quick.Longer.no_ready
+#check BGT.Gap.Power.Rotations.Quick.Longer.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Quick.Longer.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Quick.Sketch.longer_select
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.longer_select
+#check BGT.Gap.Power.Rotations.Quick.Longer.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Quick.Longer.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Quick.no_ready
+#print axioms BGT.Gap.Power.Rotations.Quick.no_ready
+#check BGT.Gap.Power.Rotations.Quick.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Quick.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Quick.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Quick.Sketch.convex_packing
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.convex_packing
+#check BGT.Gap.Power.Rotations.Quick.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Quick.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Quick.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Quick.rank_cost
+#check BGT.Gap.Power.Rotations.Quick.Longer.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Quick.Longer.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Quick.Sketch.fast_fee
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.fast_fee
+#check BGT.Gap.Power.Rotations.Quick.Sketch.first_fee
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.first_fee
+#check BGT.Gap.Power.Rotations.Quick.Sketch.nested_scale
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.nested_scale
+#check BGT.Gap.Power.Rotations.Quick.Sketch.pilot_payment
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.pilot_payment
+#check BGT.Gap.Power.Rotations.Quick.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Quick.Sketch.second_fee
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.second_fee
+#check BGT.Gap.Power.Rotations.Quick.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Quick.Sketch.early_payment
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.early_payment
+#check BGT.Gap.Power.Rotations.Quick.Sketch.ordinary_payment
+#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.ordinary_payment
+#check BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Shifted.Deep.no_ready
+#print axioms BGT.Gap.Power.Rotations.Shifted.Deep.no_ready
+#check BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.deep_select
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.deep_select
+#check BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Shifted.LastPass.no_ready
+#print axioms BGT.Gap.Power.Rotations.Shifted.LastPass.no_ready
+#check BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.last_pass_select
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.last_pass_select
+#check BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Shifted.Longer.no_ready
+#print axioms BGT.Gap.Power.Rotations.Shifted.Longer.no_ready
+#check BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.longer_select
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.longer_select
+#check BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Shifted.no_ready
+#print axioms BGT.Gap.Power.Rotations.Shifted.no_ready
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.convex_packing
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.convex_packing
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Shifted.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Shifted.rank_cost
+#check BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.fast_fee
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.fast_fee
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.first_fee
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.first_fee
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.nested_scale
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.nested_scale
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_payment
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_payment
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.second_fee
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.second_fee
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.early_payment
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.early_payment
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.ordinary_payment
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.ordinary_payment
+#check BGT.Gap.Power.Rotations.Shifted.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Succinct.Deep.no_ready
+#print axioms BGT.Gap.Power.Rotations.Succinct.Deep.no_ready
+#check BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.deep_select
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.deep_select
+#check BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Succinct.LastPass.no_ready
+#print axioms BGT.Gap.Power.Rotations.Succinct.LastPass.no_ready
+#check BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_select
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_select
+#check BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Succinct.Longer.no_ready
+#print axioms BGT.Gap.Power.Rotations.Succinct.Longer.no_ready
+#check BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.longer_select
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.longer_select
+#check BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Succinct.no_ready
+#print axioms BGT.Gap.Power.Rotations.Succinct.no_ready
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.early_payment
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.early_payment
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.ordinary_payment
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.ordinary_payment
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.convex_packing
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.convex_packing
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Succinct.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Succinct.rank_cost
+#check BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.fast_fee
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.fast_fee
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.first_fee
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.first_fee
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.nested_scale
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.nested_scale
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_payment
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_payment
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.second_fee
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.second_fee
+#check BGT.Gap.Power.Rotations.Succinct.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Swift.Deep.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Swift.Deep.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Swift.Deep.no_ready
+#print axioms BGT.Gap.Power.Rotations.Swift.Deep.no_ready
+#check BGT.Gap.Power.Rotations.Swift.Deep.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Swift.Deep.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Swift.Sketch.deep_select
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.deep_select
+#check BGT.Gap.Power.Rotations.Swift.Deep.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Swift.Deep.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Swift.Longer.no_ready
+#print axioms BGT.Gap.Power.Rotations.Swift.Longer.no_ready
+#check BGT.Gap.Power.Rotations.Swift.Longer.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Swift.Longer.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Swift.Sketch.longer_select
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.longer_select
+#check BGT.Gap.Power.Rotations.Swift.Longer.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Swift.Longer.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Swift.no_ready
+#print axioms BGT.Gap.Power.Rotations.Swift.no_ready
+#check BGT.Gap.Power.Rotations.Swift.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Swift.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Swift.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Swift.Sketch.convex_packing
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.convex_packing
+#check BGT.Gap.Power.Rotations.Swift.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Swift.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Swift.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Swift.rank_cost
+#check BGT.Gap.Power.Rotations.Swift.Longer.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Swift.Longer.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Swift.Sketch.fast_fee
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.fast_fee
+#check BGT.Gap.Power.Rotations.Swift.Sketch.first_fee
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.first_fee
+#check BGT.Gap.Power.Rotations.Swift.Sketch.nested_scale
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.nested_scale
+#check BGT.Gap.Power.Rotations.Swift.Sketch.pilot_payment
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.pilot_payment
+#check BGT.Gap.Power.Rotations.Swift.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Swift.Sketch.second_fee
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.second_fee
+#check BGT.Gap.Power.Rotations.Swift.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Swift.Sketch.early_payment
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.early_payment
+#check BGT.Gap.Power.Rotations.Swift.Sketch.ordinary_payment
+#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.ordinary_payment
+#check BGT.Gap.Power.Rotations.Thin.Sketch.early_payment
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.early_payment
+#check BGT.Gap.Power.Rotations.Thin.Sketch.ordinary_payment
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.ordinary_payment
+#check BGT.Gap.Power.Rotations.Thin.Longer.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Thin.Longer.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Thin.Longer.no_ready
+#print axioms BGT.Gap.Power.Rotations.Thin.Longer.no_ready
+#check BGT.Gap.Power.Rotations.Thin.Longer.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Thin.Longer.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Thin.Sketch.longer_select
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.longer_select
+#check BGT.Gap.Power.Rotations.Thin.Longer.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Thin.Longer.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Thin.no_ready
+#print axioms BGT.Gap.Power.Rotations.Thin.no_ready
+#check BGT.Gap.Power.Rotations.Thin.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Thin.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.Thin.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Thin.Pilot.no_ready
+#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.no_ready
+#check BGT.Gap.Power.Rotations.Thin.Pilot.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.rank_cost
+#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.opening_angle_bound
+#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.opening_angle_bound
+#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.Thin.Sketch.convex_packing
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.convex_packing
+#check BGT.Gap.Power.Rotations.Thin.Sketch.rank_floor
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.rank_floor
+#check BGT.Gap.Power.Rotations.Thin.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.Thin.rank_cost
+#print axioms BGT.Gap.Power.Rotations.Thin.rank_cost
+#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.no_design
+#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.no_design
+#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.projected_packing
+#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.projected_packing
+#check BGT.Gap.Power.Rotations.Thin.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Thin.Sketch.fast_fee
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.fast_fee
+#check BGT.Gap.Power.Rotations.Thin.Sketch.first_fee
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.first_fee
+#check BGT.Gap.Power.Rotations.Thin.Sketch.pilot_payment
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.pilot_payment
+#check BGT.Gap.Power.Rotations.Thin.Sketch.second_fee
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.second_fee
+#check BGT.Gap.Power.Rotations.Thin.Sketch.two_ascents
+#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.two_ascents
+#check BGT.Gap.Power.Rotations.TightEnd.Sketch.uniform_packing
+#print axioms BGT.Gap.Power.Rotations.TightEnd.Sketch.uniform_packing
+#check BGT.Gap.Power.Rotations.TightEnd.Sketch.pilot_scale
+#print axioms BGT.Gap.Power.Rotations.TightEnd.Sketch.pilot_scale
+#check BGT.Gap.Power.Rotations.Brief.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.Brief.Sketch.rank_scale
 #check BGT.Gap.Power.Rotations.Closing.Sketch.rank_scale
 #print axioms BGT.Gap.Power.Rotations.Closing.Sketch.rank_scale
 #check BGT.Gap.Power.Rotations.Faster.Sketch.rank_scale
 #print axioms BGT.Gap.Power.Rotations.Faster.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Interval.Pilot.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Interval.Pilot.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Interval.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Interval.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Medium.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Medium.Sketch.rank_scale
 #check BGT.Gap.Power.Rotations.Narrow.Sketch.rank_scale
 #print axioms BGT.Gap.Power.Rotations.Narrow.Sketch.rank_scale
 #check BGT.Gap.Power.Rotations.Pace.Sketch.rank_scale
 #print axioms BGT.Gap.Power.Rotations.Pace.Sketch.rank_scale
 #check BGT.Gap.Power.Rotations.Shorter.Sketch.rank_scale
 #print axioms BGT.Gap.Power.Rotations.Shorter.Sketch.rank_scale
+#check BGT.Gap.Power.Rotations.TightEnd.Sketch.rank_scale
+#print axioms BGT.Gap.Power.Rotations.TightEnd.Sketch.rank_scale
 
 set_option maxHeartbeats 0 in
 open Lean in
@@ -4640,5 +9299,5 @@ run_cmd do
         for ax in ← collectAxioms n do
           unless [`propext, `Classical.choice, `Quot.sound].contains ax do
             throwError "{n} depends on {ax}"
-  if checked < 195322 then throwError "Only {checked} theorems were audited"
+  if checked < 462169 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

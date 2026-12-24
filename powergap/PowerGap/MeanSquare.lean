@@ -55,7 +55,7 @@ theorem trace_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (hδ : δ ≤ d�
 variable [Nontrivial E]
 
 theorem stride_dimension (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000001) :
-    (tower t 796770)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
+    (tower t 766660)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
   rw [← sq,inv_pow]
   apply inv_anti₀ (pow_pos dR_pos _)
   exact (pow_le_pow_left₀ (dR_nonneg E) (strong_dim big dim 4 (by decide)) 2).trans

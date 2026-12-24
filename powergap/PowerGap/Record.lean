@@ -1,7 +1,7 @@
 /- Lean proofs for the group growth gap, 17 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
-public import PowerGap.ObtainReady
+public import PowerGap.SecondReady
 
 /-! Recording a nearly invariant subspace and making all its vectors almost fixed after one restriction. -/
 

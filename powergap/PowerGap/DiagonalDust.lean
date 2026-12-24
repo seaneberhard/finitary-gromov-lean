@@ -26,9 +26,9 @@ set_option exponentiation.threshold 25000000
 
 variable {t d u : ℕ}
 
-theorem diagonal_dust (lo : 3 ≤ u) (hi : u ≤ 398050) (big : 6000001 ≤ t)
+theorem diagonal_dust (lo : 3 ≤ u) (hi : u ≤ 383065) (big : 6000001 ≤ t)
     (dim : d ≤ t^3000001) :
-    2*((d:ℝ)^2*(tower t 398100)⁻¹) ≤ ((2:ℝ)^(t^u))⁻¹ := by
+    2*((d:ℝ)^2*(tower t 383115)⁻¹) ≤ ((2:ℝ)^(t^u))⁻¹ := by
   have m : 2 ≤ tower t u := (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by omega))
   have h := tower_pos t u
   change _ ≤ (tower t u)⁻¹

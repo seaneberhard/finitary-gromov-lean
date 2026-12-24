@@ -30,14 +30,15 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem Design.arc_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
+theorem Design.observed_gap_ascent {s : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (o : ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c) (step : j ≤ n)
-    (lo : 400 < b₀) (top : b₀ ≤ 623116)
-    (sharp : 2*gapIndex b₀ ≤ max 2016 (2*((min e 3000001-2206000)/3)+16))
+    (res : WindowReserve (relatives s₀ R) t q j s)
+    (lo : 50 < b₀) (top : b₀ ≤ 623116)
+    (sharp : 2*gapIndex b₀ ≤ min 510016 (max 2016 (min e 3000001-2234500+16)))
     (fit : (gapIndex b₀-3)+8 < 311577)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J)
-    (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀))))*b.card)
+    (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀)+s)))*b.card)
     (hi : ∀ V ∈ b, invPower t b₀ ≤ tau (op V)) : False := by
   let := Ready.nontrivial p
   let P := forbidden J K Q
@@ -61,7 +62,7 @@ theorem Design.arc_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
   obtain ⟨f,r,v,cost,z⟩ := arc_finish (r := gapGain b₀) (ℓ := gapIndex b₀) p d
     (P := P) rfl o price (by omega) pp (by omega) avg (by unfold gapGain; omega)
   have dp : 0 < finrank ℝ E := finrank_pos
-  have h := arc_restart fit p d o r v cost (gap_cost big dp lo top le_rfl)
+  have h := observed_restart fit p o res r v cost (observed_gap_cost s big dp lo top le_rfl)
     (by rwa [Nat.sub_add_cancel (by omega : 3 ≤ gapIndex b₀)])
   exact gap_conflict big rank sharp (Ready.has_one p) step fit'.1 none h
 

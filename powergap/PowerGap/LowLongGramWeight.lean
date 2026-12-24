@@ -134,11 +134,11 @@ theorem tier_tests [Nonempty D] {u : ℕ} {ε : ℝ} (a : Ready big n h l U J K)
     (tier : Tier b a u ε) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 184870) (tower t 184750)⁻¹ Q)
+      (blockTrack t n h*tower t 184238) (tower t 184118)⁻¹ Q)
     {T : (I → D) → ℝ} (norm : energy T ≤ 1)
     (fix : ∀ V ∈ relatives l U,
       4*energy (fun x => T x - turn b V T x) ≤ (ε)^2) :
-    Tested b J K q (t^u) (tower t 25116)⁻¹ T := by
+    Tested b J K q (t^u) (tower t 28228)⁻¹ T := by
   intro S g i
   let c := EuclideanSpace.basisFun (S ⊕ S → D) ℝ
   have size : Fintype.card (S ⊕ S) ≤ t^(u+1) := by

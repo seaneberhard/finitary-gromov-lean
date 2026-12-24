@@ -221,7 +221,7 @@ theorem joined_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001
     (cp : 0 < c) (fit : c ≤ dR E) :
     |law.mean (fun U => loopSum (screen P (units4 J K)) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 202464)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 197790)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   let T (i j : I) := crossGen (b i) (b j)
   let H (i j : I) := tiltGen (units4 J K) P (T i j)
   let A (i j : I) (U : Rot E) := tau (B*T i j*altWord X (spun Z U) k)
@@ -368,7 +368,7 @@ variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E]
 
-theorem sample_floor {n : ℕ} (big : 6000001 ≤ t) (rk : t^251516 ≤ n) :
+theorem sample_floor {n : ℕ} (big : 6000001 ≤ t) (rk : t^249542 ≤ n) :
     power t (2*powerLength t n+40) ≤ (n:ℝ) := by
   have nh := Nat.le_log_of_pow_le (by omega : 1 < t) rk
   have ne : n ≠ 0 := ((pow_pos (by omega : 0 < t) _).trans_le rk).ne'
@@ -377,8 +377,8 @@ theorem sample_floor {n : ℕ} (big : 6000001 ≤ t) (rk : t^251516 ≤ n) :
   omega
 
 theorem shielded_joint (big : 6000001 ≤ t) {τ : ℕ}
-    (cut : τ ≤ 49080) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
-    (dim : finrank ℝ E ≤ t^300001) (rk : t^251516 ≤ finrank ℝ E)
+    (cut : τ ≤ 51054) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    (dim : finrank ℝ E ≤ t^300001) (rk : t^249542 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     {P : E →L[ℝ] E} (p : Shield Q (units4 J K) P ε)
@@ -438,24 +438,24 @@ set_option exponentiation.threshold 1500000
 
 variable {U : Rot E} {m L : ℕ}
 
-theorem prefix_cost {d : ℕ} (big : 6000001 ≤ t) (rank : t^251516 ≤ d) :
+theorem prefix_cost {d : ℕ} (big : 6000001 ≤ t) (rank : t^249542 ≤ d) :
     4000*power t (Disc.prefixDegree (powerLength t d)+40)*power t (splitSize t d) ≤ (d:ℝ) := by
   rw [mul_assoc,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 251516).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 249542).trans_le rank
   obtain ⟨r₁,r₂⟩ := rank_lines h
   exact (power_gain big (by unfold Disc.prefixDegree powerLength; omega :
       Disc.prefixDegree (powerLength t d)+40+(splitSize t d) < Nat.log t d)
     (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
 
 omit [FiniteDimensional ℝ E] in
-theorem screen_budget (big : 6000001 ≤ t) (rk : t^251516 ≤ finrank ℝ E)
+theorem screen_budget (big : 6000001 ≤ t) (rk : t^249542 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))) :
     let f := 4*dR Q*(dR E)⁻¹
     0 ≤ f ∧ (↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f ≤ 1 ∧
       (power t 2)⁻¹ + 96*((↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f) ≤ (power t 1)⁻¹ := by
   intro f
-  have b : power t 251516 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have b : power t 249542 ≤ dR E := by unfold power dR; exact_mod_cast rk
   have c : dR Q ≤ power t (splitSize t (finrank ℝ E)) := by unfold power dR; exact_mod_cast q
   have dp := (power_pos big _).trans_le b
   have rp := dR_nonneg Q
@@ -515,7 +515,7 @@ variable [Nontrivial E]
   {s : Finset A₀} {T : A₀ → Rot E}
 
 theorem Design.shielded (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
-    {τ : ℕ} (cut : τ ≤ 49080) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    {τ : ℕ} (cut : τ ≤ 51054) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (cx : Commute J X) (cz : Commute J Z) :
     ∃ U ∈ (relatives s T)^(2*q), Commute J (op U) ∧
       Meets 1 (2*(power t τ)⁻¹) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) ∧
@@ -590,7 +590,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Ready.has_one (p : Ready big i h a R J K) : 1 ∈ relatives a R := by
-  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^503034)).trans_le
+  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^499086)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   exact mem_image.mpr ⟨(y,y),mem_product.mpr ⟨hy,hy⟩,inv_mul_cancel _⟩
 
@@ -598,7 +598,7 @@ theorem Ready.nontrivial (p : Ready big i h a R J K) : Nontrivial E :=
   finrank_pos_iff.mp ((pow_pos (by omega : 0 < t) _).trans_le p.rank)
 
 theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 49080) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    {τ : ℕ} (cut : τ ≤ 51054) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
     (v : V ∈ (relatives a R)^n) :
     ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) J V ⁅V,U⁆ := by
   let := Ready.nontrivial p
@@ -614,7 +614,7 @@ theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h 
   exact ⟨U,hu,h,tail.second,f.commutator p.units c⟩
 
 theorem Design.can_square (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 49080) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
+    {τ : ℕ} (cut : τ ≤ 51054) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
     CanSquare (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) := by
   intro n V v
   obtain ⟨U,hu,u⟩ := d.commutator p cut ok v
@@ -739,7 +739,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 49080) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
+    {τ : ℕ} (cut : τ ≤ 51054) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
     CanMix (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) := by
   let := Ready.nontrivial p
   intro n m V W v w b e
@@ -843,7 +843,7 @@ set_option exponentiation.threshold 1500000
 variable {t i h q n : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)] {D : Finset (Rot E)}
 
 def BiasedWord (t L : ℕ) (_J : E →L[ℝ] E) (W : Rot E) : Prop :=
-  invPower t 32910 ≤ tau (op W) ∧ Disc.Light L W
+  invPower t 34226 ≤ tau (op W) ∧ Disc.Light L W
 
 end Sketch
 end BGT.Gap.Power.Rotations.MidLong

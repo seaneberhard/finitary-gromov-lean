@@ -34,22 +34,22 @@ theorem gap_poly (big : 6000001 ≤ t) {k : ℕ} (h : k ≤ 6000001^2) :
     t^k ≤ (2:ℕ)^(t^20200) := by
   simpa only [orbitLength,mul_zero,zero_add,mul_one] using orbit_poly big 0 0 k h
 
-theorem gap_length (big : 6000001 ≤ t) (q z : ℕ) (long : 796362 ≤ w) :
+theorem gap_length (big : 6000001 ≤ t) (q z : ℕ) (long : 766392 ≤ w) :
     t^450000001*gapSpan t q (z+t^w) ≤ orbitLength t q (z+2*t^w) := by
   have p : 0 < t := by omega
-  have poly := gap_poly big (by decide : 450792364 ≤ (6000001:ℕ)^2)
-  have room : t^20200+1+(5*(z+t^w)+t^20200)+(1+t^796361) ≤
+  have poly := gap_poly big (by decide : 450762394 ≤ (6000001:ℕ)^2)
+  have room : t^20200+1+(5*(z+t^w)+t^20200)+(1+t^766391) ≤
       5*(z+2*t^w)+t^20200 := by
-    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 796361)
-    have b := Nat.pow_le_pow_right p (show 796361 ≤ w by omega)
-    have r : 1 ≤ t^796361 := Nat.one_le_pow _ _ p
+    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 766391)
+    have b := Nat.pow_le_pow_right p (show 766391 ≤ w by omega)
+    have r : 1 ≤ t^766391 := Nat.one_le_pow _ _ p
     omega
   rw [gapSpan,orbitLength,orbitLength,openingPowers,arcLength]
   calc
-    _ = ((t^450792364*2)*2^(5*(z+t^w)+t^20200)*(2*2^(t^796361)))*(q+1) := by
-        rw [show 450792364 = 450000001+792363 by decide,pow_add t]
+    _ = ((t^450762394*2)*2^(5*(z+t^w)+t^20200)*(2*2^(t^766391)))*(q+1) := by
+        rw [show 450762394 = 450000001+762393 by decide,pow_add t]
         ac_rfl
-    _ ≤ ((2^(t^20200)*2)*2^(5*(z+t^w)+t^20200)*(2*2^(t^796361)))*(q+1) :=
+    _ ≤ ((2^(t^20200)*2)*2^(5*(z+t^w)+t^20200)*(2*2^(t^766391)))*(q+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
           (Nat.mul_le_mul_right _ poly)))
     _ ≤ _ := by

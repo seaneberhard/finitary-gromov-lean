@@ -563,7 +563,7 @@ variable {i h q j k n : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
 
 structure ArcOrbit (D : Finset (Rot E)) (t q j : ℕ) (P : Submodule ℝ E)
     (b c : Finset (Rot E)) : Prop where
-  step : j < t^229244
+  step : j < t^226557
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b 1
   net : ArcNet D t (orbitLength t q j) P c
@@ -573,7 +573,7 @@ theorem ArcOrbit.round (big : 6000001 ≤ t) (one : 1 ∈ D) (sym : D⁻¹ = D)
     (v : ArcOrbit D t q j P b c) (u : U ∈ D^(2*q)) (sub : a ⊆ b) (ne : a.Nonempty) :
     ∃ g : Rot E × Rot E → Rot E, (∀ x ∈ a ×ˢ a, g x ∈ c) ∧
       ∀ x ∈ a ×ˢ a, separation (x.1*U*x.2⁻¹) (g x) ≤ invPower t 200 ∧
-        ‖(op (x.1*U*x.2⁻¹)-op (g x))*rayMean P a‖ ≤ invPower t 244865 := by
+        ‖(op (x.1*U*x.2⁻¹)-op (g x))*rayMean P a‖ ≤ invPower t 240731 := by
   have i : q+1 ≤ orbitLength t q j := by simpa using orbit_poly big q j 0 (by decide)
   have w (x : Rot E × Rot E) (e : x ∈ a ×ˢ a) :
       ∃ V ∈ c, ArcRound D t (orbitLength t q j) P (x.1*U*x.2⁻¹) V := by
@@ -617,7 +617,7 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_mesh_fit (lo : 246061 ≤ e) :
+theorem opening_mesh_fit (lo : 241927 ≤ e) :
     (Rotations.Deep.splitAt e+25)+(openIndex e+2)+(openIndex e+2) < e := by
   unfold Rotations.Deep.splitAt openIndex openDim
   split <;> omega
@@ -625,7 +625,7 @@ theorem opening_mesh_fit (lo : 246061 ≤ e) :
 theorem Design.arc_opening (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (none : NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ v, openIndex e+2 ≤ v ∧ v ≤ 26983 ∧ 2*v+246065 ≤ e+34 ∧ ∃ j < t^228695, ∃ b c : Finset (Rot E),
+    ∃ v, openIndex e+2 ≤ v ∧ v ≤ 29050 ∧ 2*v+241931 ≤ e+34 ∧ ∃ j < t^226008, ∃ b c : Finset (Rot E),
       ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(openPrice e v)))*b.card ∧
       invPower t v ≤ |tau (rotMean b)| := by
@@ -635,13 +635,13 @@ theorem Design.arc_opening (scale : BlockScale t (finrank ℝ E) e)
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
   have idx := openIndex_range e
   have top := start.hi
-  have room : 0+t^228695 ≤ t^229244 := by
-    simpa using Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 228695 ≤ 229244)
+  have room : 0+t^226008 ≤ t^226557 := by
+    simpa using Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 226008 ≤ 226557)
   obtain ⟨j,_,step,a,c,g,f,hi⟩ := d.arc_window p scale
-    (by unfold openPrice; omega : min (2*e+55) 726697 ≤ e+(openPrice e v)+228695)
+    (by unfold openPrice; omega : min (2*e+55) 721921 ≤ e+(openPrice e v)+226008)
     (by unfold openPrice; omega) 0 room (by simpa [gapSpan,openingSpan] using none :
-      NoStart t e ((relatives s₀ R)^gapSpan t q (0+t^228695)) J)
-  have l : j < t^228695 := by simpa using step
+      NoStart t e ((relatives s₀ R)^gapSpan t q (0+t^226008)) J)
+  have l : j < t^226008 := by simpa using step
   obtain ⟨b,n⟩ := mesh_exists p.units (a.image (turn W))
   have z : W ∈ (relatives s₀ R)^orbitLength t q j :=
     pow_subset_pow_right (Ready.has_one p) (length_mono t q (Nat.zero_le j)) w
@@ -653,7 +653,7 @@ theorem Design.arc_opening (scale : BlockScale t (finrank ℝ E) e)
     · intro B F safe thin moved
       have u : finrank ℝ E ≤ t^(openDim e) := by
         unfold openDim
-        rcases le_total 300001 (max 248215 (e+1)) with h|h
+        rcases le_total 300001 (max 244081 (e+1)) with h|h
         · rw [min_eq_left h]; exact arc.max
         rw [min_eq_right h]
         exact arc.upto.trans (Nat.pow_le_pow_right (by omega) (le_max_right _ _))
@@ -834,7 +834,7 @@ theorem Design.arc_step (p : Ready big i h S R J K) (d : Design law Q q t i h S 
     (eq : P = forbidden J K Q)
     (o : ArcOrbit (relatives S R) t q j P b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card)
-    (start : 10^6*invPower t 244865 ≤ rayScore P a)
+    (start : 10^6*invPower t 240731 ≤ rayScore P a)
     (small : 10^10*(rayScore P a+exceptionalRatio P)^2 ≤ rayScore P a) :
     ∃ f ⊆ a, f.Nonempty ∧ c.card ≤ 2^(2*k+t^4)*f.card ∧
       (1999/1000)*rayScore P a ≤ rayScore P f := by

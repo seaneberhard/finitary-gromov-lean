@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.TwoAscents
+public import PowerGap.ObtainReady
 
 /-! Use successive disjoint intervals of word lengths. Each is long enough to pay for its own net entirely from the covering hypothesis. -/
 
@@ -30,7 +31,17 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 796648) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 766578) (by decide) (by decide) (by decide)
+
+theorem from_design (h : ∀ᶠ t : ℕ in atTop, ¬ DesignBlock t) : RotationSaving :=
+  from_ready (h.mono fun _ v r => v (design_block r))
+
+universe u
+
+theorem design_obstruction
+    (bad : ¬∃ c : ℝ, ∀ α : ℝ, 0 < α → α ≤ gain → Certificate.{u} α c) :
+    ∃ᶠ t : ℕ in atTop, DesignBlock t :=
+  fun h => bad (gain_of_rotations (from_design h))
 
 theorem rotation_from_orbits : RotationSaving :=
   from_design (Eventually.of_forall no_design)

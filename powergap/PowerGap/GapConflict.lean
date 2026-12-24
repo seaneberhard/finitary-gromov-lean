@@ -30,14 +30,14 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem gap_threshold_room (rank : 1535979+(l+l) ≤ e+1) (level : 20 ≤ l)
-    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2206000)/3)+16)) :
+theorem gap_threshold_room (rank : 1512379+(l+l) ≤ e+1) (level : 20 ≤ l)
+    (sharp : 2*l ≤ min 510016 (max 2016 (min e 3000001-2234500+16))) :
     2*l+220+Rotations.splitAt e ≤ e := by
-  have a : 2*Rotations.splitAt e ≤ e + 1533004 := by rw [splitAt_eq]; omega
-  have h : Rotations.splitAt e ≤ 2263000 := by rw [splitAt_eq]; omega
+  have a : 2*Rotations.splitAt e ≤ e + 1511504 := by rw [splitAt_eq]; omega
+  have h : 2*Rotations.splitAt e ≤ e + 1509399 ∨ 2400000 ≤ e := by clear a sharp level; rw [splitAt_eq]; omega
   omega
 
-theorem gap_conflict (big : 6000001 ≤ t) (rank : 1535979+(l+l) ≤ e+1) (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2206000)/3)+16))
+theorem gap_conflict (big : 6000001 ≤ t) (rank : 1512379+(l+l) ≤ e+1) (sharp : 2*l ≤ min 510016 (max 2016 (min e 3000001-2234500+16)))
     (one : 1 ∈ D) (step : j ≤ n) (level : 20 ≤ l)
     (none : GapAt t e l (D^gapSpan t q n) J)
     (good : HigherStart t (l-3) J (D^(6*orbitLength t q j))) : False := by

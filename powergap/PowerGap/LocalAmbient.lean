@@ -29,7 +29,7 @@ variable {t : ℕ} {S : Finset (Rot E)}
 set_option exponentiation.threshold 25000000
 
 omit [DecidableEq (Rot E)] in
-theorem ambient_volume (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^14800000)
+theorem ambient_volume (big : 6000001 ≤ t) (lo : t^4 ≤ n) (hi : n ≤ (2^t)^14900000)
     (dim : finrank ℝ E ≤ n) (sep : UDSeparated S (invPower n 5)) :
     S.card ≤ 2^(n^3) := by
   have large : 6000001 ≤ n := big.trans ((Nat.le_self_pow (by decide : (4:ℕ) ≠ 0) t).trans lo)

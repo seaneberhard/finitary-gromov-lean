@@ -94,7 +94,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem phase_cell {I : Type} {s : Finset I} {d : ℕ} (big : 6000001 ≤ t)
-    (rank : t^246056 ≤ d) (ne : s.Nonempty) (f : I → ℂ) (bd : ∀ i ∈ s, ‖f i‖ ≤ 1) :
+    (rank : t^241916 ≤ d) (ne : s.Nonempty) (f : I → ℂ) (bd : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ∃ u ⊆ s, u.Nonempty ∧ s.card ≤ rowLoss d*u.card ∧
       ∀ i ∈ u, ∀ j ∈ u, ‖f i-f j‖ ≤ ((2:ℝ)^(t^4))⁻¹ := by
   obtain ⟨u,sub,n,c,q⟩ := complex_cell ne f bd (t^4)
@@ -104,7 +104,7 @@ theorem phase_cell {I : Type} {s : Finset I} {d : ℕ} (big : 6000001 ≤ t)
     (by decide : 0 < 2) (show (t^4+3)*2 ≤ 4*d by omega))),q⟩
 
 theorem scalar_part [Nontrivial E] (big : 6000001 ≤ t)
-    (rank : t^246056 ≤ finrank ℝ E) (p : ScalarList J K) (ne : a.Nonempty)
+    (rank : t^241916 ≤ finrank ℝ E) (p : ScalarList J K) (ne : a.Nonempty)
     (high : ∀ Y ∈ a, 1-bias J (X⁻¹*Y) ≤ invPower t 204) :
     ∃ u ⊆ a, u.Nonempty ∧ a.card ≤ rowLoss (finrank ℝ E)*u.card ∧
       ∀ Y ∈ u, ∀ Z ∈ u, separation Y Z ≤ invPower t 100/2 := by
@@ -195,7 +195,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
-theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 18290) (big : 6000001 ≤ t) (rank : t^246056 ≤ finrank ℝ E)
+theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 19670) (big : 6000001 ≤ t) (rank : t^241916 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L) (bad : ¬ HigherStart t ℓ J L) :
@@ -257,7 +257,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
 set_option maxHeartbeats 650000 in
-theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 18290) (big : 6000001 ≤ t) (rank : t^246056 ≤ finrank ℝ E)
+theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 19670) (big : 6000001 ≤ t) (rank : t^241916 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L)
@@ -267,7 +267,7 @@ theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 18290) (big : 6000001 ≤ t
   obtain ⟨X,x,u,sub,n,c,dir,ph,h⟩ := anchored_phase fit big rank p ne hi one mem bad
   let A := fun Y => X⁻¹*Y
   have cheap := (row_afford big rank (blade_dim (E := E))).trans
-    (invPower_mono big (by omega : ℓ+4 ≤ 27620))
+    (invPower_mono big (by omega : ℓ+4 ≤ 29690))
   have small := invPower_gain big (by omega : (ℓ+3) < (ℓ+4)) (by norm_num : (8:ℝ) ≤ 6000001)
   have margin : invPower t (ℓ+4)+2*(rowLoss (finrank ℝ E):ℝ)⁻¹*finrank ℝ (Blade E) ≤
       ‖frame (rotMean a)‖^2/4 := by
@@ -322,9 +322,9 @@ variable [DecidableEq (Rot E)]
 variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 18290) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 19670) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^245869)
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^241729)
     (hi : invPower t (ℓ+3) ≤ meanScore a) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p
@@ -405,14 +405,14 @@ theorem charge_budget (big : 6000001 ≤ t) {d w i z u : ℕ} (dp : 0 < d)
   exact (Nat.add_le_add c e).trans ((Nat.left_distrib d _ _).symm.le.trans
     (Nat.mul_le_mul_left _ (power_add (by omega) slack (by omega))))
 
-theorem orbit_budget (big : 6000001 ≤ t) {d w : ℕ} (base : t^246056 ≤ d)
+theorem orbit_budget (big : 6000001 ≤ t) {d w : ℕ} (base : t^241916 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 1200*799) :
-    charges t (2*(d*t^244059)) n+20*d ≤ d*t^245869 :=
+    charges t (2*(d*t^239919)) n+20*d ≤ d*t^241729 :=
   charge_budget big ((pow_pos (by omega : 0 < t) _).trans_le base) (by decide) (by decide) small fit
 
-theorem restart_cost (big : 6000001 ≤ t) {d w : ℕ} (base : t^246056 ≤ d)
+theorem restart_cost (big : 6000001 ≤ t) {d w : ℕ} (base : t^241916 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 1200*799) :
-    charges t (2*(d*t^244059)) n+1 ≤ d*t^245869 := by
+    charges t (2*(d*t^239919)) n+1 ≤ d*t^241729 := by
   have p : 0 < d := (pow_pos (by omega : 0 < t) _).trans_le base
   exact (Nat.add_le_add_left (by omega : 1 ≤ 20*d) _).trans (orbit_budget big base small fit)
 
@@ -490,12 +490,12 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_fee {v : ℕ} (top : v ≤ 26986) (e : ℕ) :
+theorem opening_fee {v : ℕ} (top : v ≤ 29056) (e : ℕ) :
     (openGain e v+42)*800 ≤ (openGain e v+180)*799 := by have := openIndex_range e; unfold openGain; omega
 
-theorem opening_budget (big : 6000001 ≤ t) {d v : ℕ} (base : t^246056 ≤ d)
-    (low : openIndex e+2 ≤ v) (top : v ≤ 26986) (small : n ≤ rounds t (openGain e v)) :
-    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^245859 := by
+theorem opening_budget (big : 6000001 ≤ t) {d v : ℕ} (base : t^241916 ≤ d)
+    (low : openIndex e+2 ≤ v) (top : v ≤ 29056) (small : n ≤ rounds t (openGain e v)) :
+    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^241719 := by
   have dp := (pow_pos (by omega : 0 < t) _).trans_le base
   have := openIndex_range e
   exact charge_budget big dp (by unfold openPrice; omega)

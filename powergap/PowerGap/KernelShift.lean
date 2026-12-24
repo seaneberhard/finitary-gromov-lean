@@ -27,7 +27,7 @@ set_option exponentiation.threshold 25000000
 theorem shift_entry (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nz : ‖z‖ ≤ 1) (v : Admissible Q J K V) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ (V⁻¹ x),z⟫^2)| ≤
-      (tower t 796810)⁻¹ := by
+      (tower t 766684)⁻¹ := by
   have fit : Fintype.card (Fin 2) ≤ momentOrder t (finrank ℝ E) := by
     rw [Fintype.card_fin]
     exact (by decide : 2 ≤ 6000001).trans (big.trans
@@ -43,7 +43,7 @@ theorem shift_entry (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
 theorem shift_kernel (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nb : ‖B‖ ≤ 1) (v : Admissible Q J K V) :
     law.mean (fun U => ‖B (U⁻¹ (V⁻¹ x))‖^2) - law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      dR E * (tower t 796810)⁻¹ := by
+      dR E * (tower t 766684)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]

@@ -132,7 +132,7 @@ set_option exponentiation.threshold 1500000
 theorem fitted_cut (a : Ready big i h s R J K) (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s R) id v (blockTrack t i h*tower t 229554))
+    (fixed : moves (relatives s R) id v (blockTrack t i h*tower t 226867))
     (near : ‖sampled u (Qᗮ.starProjection ∘ v) - raw (Qᗮ.starProjection ∘ v)‖^2 ≤
       (power t 300521)⁻¹ * samplingScale (power t 300001) (finrank ℝ E)) :
     ∃ W : Submodule ℝ E, finrank ℝ W * t^508 ≤ finrank ℝ E ∧
@@ -299,8 +299,8 @@ theorem freeze_relative (ne : r.Nonempty) (inc : r ⊆ s)
   rwa [LinearIsometryEquiv.apply_symm_apply]
 
 theorem freeze_precision (big : 6000001 ≤ t) :
-    ((2:ℝ)^(t^10))⁻¹+2*(tower t 229344)⁻¹ ≤ (tower t 9)⁻¹ := by
-  have a := tower_mono big (by decide : 10 ≤ 229344)
+    ((2:ℝ)^(t^10))⁻¹+2*(tower t 226657)⁻¹ ≤ (tower t 9)⁻¹ := by
+  have a := tower_mono big (by decide : 10 ≤ 226657)
   have p := tower_pos t 10
   have b := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 9 (by decide))
   change (tower t 10)⁻¹+_ ≤ _
@@ -443,7 +443,7 @@ theorem freeze_tagged_stable [Nonempty D] (big : 6000001 ≤ t)
     (ne : r.Nonempty) (inc : r ⊆ s) (hw : W ∈ (relatives s U)^n)
     (b : OrthonormalBasis D ℝ E) (u : I → Table M D) (tag : GoodTag q f)
     (bad : ∀ x ∉ q, b x ∈ P) (stable : Fixed (relatives s U) id P.starProjection δ)
-    (bd : (2*(n:ℝ)+1)*δ ≤ (tower t 229344)⁻¹)
+    (bd : (2*(n:ℝ)+1)*δ ≤ (tower t 226657)⁻¹)
     (ρ : ℝ) :
     ∃ z ⊆ r, z.Nonempty ∧
       price r U ρ ≤ 2^((t^10+3)*(finrank ℝ P)^2+(t^9+3)*(Fintype.card (I × M)*finrank ℝ E))*price z U ρ ∧
@@ -495,14 +495,14 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 variable {t i h d : ℕ}
 
-theorem stable_dim (big : 6000001 ≤ t) (large : t^246062 ≤ d) :
+theorem stable_dim (big : 6000001 ≤ t) (large : t^241928 ≤ d) :
     5*t^(splitSize t d) ≤ d := by
   exact (Nat.mul_le_mul_right _ (by omega : 5 ≤ t)).trans
     ((pow_succ' t (splitSize t d)).symm.le.trans (split_power big large (by omega)))
 
 theorem stable_fee {m n : ℕ} {b : ℝ} (big : 6000001 ≤ t) (dim : d ≤ t^300001)
-    (l : 229484 ≤ m) (u : m < n) (b₀ : 0 ≤ b) (price : b ≤ tower t m) :
-    (d:ℝ)^2 * (((tower t 229484)⁻¹)⁻¹*(b*(blockTrack t i h*tower t m))) ≤
+    (l : 226797 ≤ m) (u : m < n) (b₀ : 0 ≤ b) (price : b ≤ tower t m) :
+    (d:ℝ)^2 * (((tower t 226797)⁻¹)⁻¹*(b*(blockTrack t i h*tower t m))) ≤
       blockTrack t i h*tower t n := by
   let B := tower t m
   have bp : 0 < B := tower_pos _ _
@@ -510,7 +510,7 @@ theorem stable_fee {m n : ℕ} {b : ℝ} (big : 6000001 ≤ t) (dim : d ≤ t^30
   rw [inv_inv]
   calc
     _ ≤ B^2 * (B*(B*(blockTrack t i h*B))) := by
-      have w := tower_pos t 229484
+      have w := tower_pos t 226797
       have z := tower_pos t m
       have f := projected_dim big dim m (by omega)
       have c := tower_mono big l
@@ -519,47 +519,47 @@ theorem stable_fee {m n : ℕ} {b : ℝ} (big : 6000001 ≤ t) (dim : d ≤ t^30
     _ ≤ _ := mul_le_mul_of_nonneg_left (tower_raise big u (by omega)) p
 
 theorem stable_limit (big : 6000001 ≤ t) (st : h ≤ 2) :
-    blockTrack t i h*tower t 229569 ≤ (outer big).τ i-4*blockTrack t i h := by
-  let B := tower t 229629
+    blockTrack t i h*tower t 226882 ≤ (outer big).τ i-4*blockTrack t i h := by
+  let B := tower t 226942
   let a := blockTrack t i h
   have bp : 1 ≤ B := tower_one _ _
   have p : 0 ≤ a := (block_δ big i).le.trans (block_base big i h)
   have c : 20*B^6*a ≤ (outer big).τ i :=
-    (stepError_hold (le_trans (by norm_num) (tower_big big 229629 (by decide)))
+    (stepError_hold (le_trans (by norm_num) (tower_big big 226942 (by decide)))
       (block_δ big i).le (block_limit big i) st).2
   rw [le_sub_iff_add_le,mul_comm,← add_mul]
   refine le_trans (mul_le_mul_of_nonneg_right ?_ p) c
-  have r : tower t 229569 ≤ B := tower_mono big (by decide)
+  have r : tower t 226882 ≤ B := tower_mono big (by decide)
   linarith only [r,bp,show B ≤ B^6 from le_self_pow₀ bp (by decide)]
 
 theorem stable_relax (big : 6000001 ≤ t) :
-    (tower t 229464)⁻¹+(tower t 229464)⁻¹ ≤ (tower t 229434)⁻¹ := by
+    (tower t 226777)⁻¹+(tower t 226777)⁻¹ ≤ (tower t 226747)⁻¹ := by
   rw [← two_mul,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
-  have u : 2 ≤ tower t 229434 := le_trans (by norm_num) (tower_big big _ (by decide))
+  have u : 2 ≤ tower t 226747 := le_trans (by norm_num) (tower_big big _ (by decide))
   exact (mul_le_mul_of_nonneg_right u (tower_pos _ _).le).trans
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
 theorem stable_small (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
-    tower t 229474*((d:ℝ)*(tower t 229484)⁻¹) ≤ ((tower t 229464)⁻¹)^2/4 := by
-  let B := tower t 229474
+    tower t 226787*((d:ℝ)*(tower t 226797)⁻¹) ≤ ((tower t 226777)⁻¹)^2/4 := by
+  let B := tower t 226787
   have bp : 0 < B := tower_pos _ _
-  have c : 4 ≤ B := le_trans (by norm_num) (tower_big big 229474 (by decide))
-  have d' : (d:ℝ) ≤ B := projected_dim big dim 229474 (by decide)
-  have a : tower t 229464 ≤ B := tower_mono big (by decide)
+  have c : 4 ≤ B := le_trans (by norm_num) (tower_big big 226787 (by decide))
+  have d' : (d:ℝ) ≤ B := projected_dim big dim 226787 (by decide)
+  have a : tower t 226777 ≤ B := tower_mono big (by decide)
   rw [inv_pow,← mul_assoc,← div_eq_mul_inv,← one_div,div_div,
     div_le_div_iff₀ (tower_pos _ _) (mul_pos (pow_pos (tower_pos _ _) _) (by norm_num)),one_mul]
-  have p := tower_pos t 229464
+  have p := tower_pos t 226777
   calc
     _ ≤ B*B*(B^2*B) := by gcongr
     _ = B^5 := by ring
     _ ≤ _ := tower_raise big (by decide) (by omega)
 
 theorem stable_large (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
-    (d:ℝ) < tower t 229474*(((tower t 229464)⁻¹)^2/4) := by
-  let B := tower t 229464
+    (d:ℝ) < tower t 226787*(((tower t 226777)⁻¹)^2/4) := by
+  let B := tower t 226777
   have bp : 0 < B := tower_pos _ _
-  have c : 4 < B := lt_of_lt_of_le (by norm_num) (tower_big big 229464 (by decide))
-  have d' : (d:ℝ) ≤ B := projected_dim big dim 229464 (by decide)
+  have c : 4 < B := lt_of_lt_of_le (by norm_num) (tower_big big 226777 (by decide))
+  have d' : (d:ℝ) ≤ B := projected_dim big dim 226777 (by decide)
   rw [inv_pow,← one_div,div_div,← mul_div_assoc,mul_one,
     lt_div_iff₀ (mul_pos (pow_pos bp _) (by norm_num))]
   calc

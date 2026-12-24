@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{3000000}{1536000}=2+\frac{61}{64}.
+\alpha_{\ast}=1+\frac{3000000}{1512400}=2+\frac{3719}{3781}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -26,6 +26,11 @@ below applies to the absolute theorem.
 * [RatioBetween](PowerGap/RatioBetween.lean) gives the form between two
   real radii and the bound on the logarithm of the diameter in terms
   of $\log(|G|/|B_A(1)|)$ when the diameter is at least three.
+* [RatioDiameterConsequences](PowerGap/RatioDiameterConsequences.lean) gives
+  the bound in terms of $\log(|G|/|A|)$, both versions with a cutoff of two
+  for arbitrary diameters, and the comparison with every positive power of
+  $|G|/|B_A(1)|$. The specialization to the endpoint with denominator $|A|$
+  is `endpoint_relative_diameter` in [Main](PowerGap/Main.lean).
 * [RatioComplete](PowerGap/RatioComplete.lean) includes the local order
   test. [RatioUniverse](PowerGap/RatioUniverse.lean) defines the short
   series, virtual nilpotence and power-generator conclusions together.
@@ -48,7 +53,7 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=3000000$, $E=1536000$, and $H=1536000$.
+Put $q=10000$, $D=3000000$, $E=1512400$, and $H=1512400$.
 Put $Q=6000001+2^{2^{4070}}$ and $T_*=Q$. The definitions
 are in [DivisorScale](PowerGap/DivisorScale.lean) and
 [ExactPacking](PowerGap/ExactPacking.lean). At each integer $t\ge T_*$
@@ -56,9 +61,9 @@ the rotation theorem has dimension bound $t^D$, word horizon $2^{t^H}$
 and packing bound $2^{t^{D+E}}$.
 
 [LocalPrior](PowerGap/LocalPrior.lean) states the estimate for
-arbitrary centers. Let $T\ge Q$, $u\ge T$ and $P=2^{T^{1535998}}$.
+arbitrary centers. Let $T\ge Q$, $u\ge T$ and $P=2^{T^{1512398}}$.
 In dimension at most $T^{3000000}$ the initial and final counts
-in bits are $u^{4536000}$ and $u^{4536004}$. The
+in bits are $u^{4512400}$ and $u^{4512404}$. The
 [change of scale](NOTES.md#comparing-product-lengths)
 gives the required estimate with the separated centers supplied by
 the group action.
@@ -91,101 +96,70 @@ remain conditional on stronger matrix estimates.
 
 ## The rotation bound
 
-[ExactPacking](PowerGap/ExactPacking.lean) proves `packing_exact` using
-the contradiction in [OrbitExclusion](PowerGap/OrbitExclusion.lean).
-See [the precise hypotheses](NOTES.md#a-sufficient-estimate-for-a-strict-gain)
-for the separation, word horizon and covering assumptions.
-The proof has six main steps.
+The finite estimates are in Section 24 of the [paper](../paper/growth-gap.pdf).
+[LocalPrior](PowerGap/LocalPrior.lean) and
+[FixedScales](PowerGap/FixedScales.lean) separate the word length from
+the scale used to count centers. For the outer estimate this leaves
+two tasks. First find a block of large enough dimension. Then count
+how many rotations can act on that block.
 
-1. [ConvexSelection](PowerGap/ConvexSelection.lean) chooses a block
-   with no cheap splitting. [RankDepth](PowerGap/RankDepth.lean)
-   bounds the number of splits when the minimum dimension varies.
-   [LongerChoice](PowerGap/LongerChoice.lean) runs a second selection
-   if the first one ends in dimension at most $u^{1872500}$.
-   [RankExpense](PowerGap/RankExpense.lean) pays for passing to
-   a real, complex or quaternionic scalar algebra.
-2. [SampleCost](PowerGap/SampleCost.lean) starts the tensor estimate
-   at low orders. [TwiceReturn](PowerGap/TwiceReturn.lean) removes
-   concentrated directions twice. [TierRemoval](PowerGap/TierRemoval.lean)
-   bounds projected covariances by pair contractions.
-   [GramBulk](PowerGap/GramBulk.lean) averages over the first slot
-   of the pair.
-   [DiagonalPiece](PowerGap/DiagonalPiece.lean) and
-   [DiagonalSum](PowerGap/DiagonalSum.lean) retain the exceptional
-   projection for every remainder. [TierRange](PowerGap/TierRange.lean) checks
-   the resulting variance bound and [TierInduction](PowerGap/TierInduction.lean)
-   excludes flat harmonic tensors through the order selected by
-   [SamplingBands](PowerGap/SamplingBands.lean).
-3. [AdaptiveStop](PowerGap/AdaptiveStop.lean) handles a large scalar trace
-   by iterating on its deficit. [DiscRegular](PowerGap/DiscRegular.lean)
-   and [DiscAdvance](PowerGap/DiscAdvance.lean) control moments along
-   most radii of the unit disc. [DiscHankel](PowerGap/DiscHankel.lean)
-   bounds a first moment over phases.
-   [DiscReturnEnergy](PowerGap/DiscReturnEnergy.lean) and
-   [DiscReturnCancel](PowerGap/DiscReturnCancel.lean) bound the contribution
-   of the exceptional phases by a first-return calculation.
-   [DiscPowers](PowerGap/DiscPowers.lean)
-   combines this with a short initial estimate to bound the sum of
-   squared traces. [GraphCluster](PowerGap/GraphCluster.lean)
-   uses the exterior product of a graph to handle nearly involutory
-   relative rotations after aligning the phases.
-4. [OpeningSafe](PowerGap/OpeningSafe.lean) gives a stronger dimension
-   bound under the preliminary trace restriction. This pays for a
-   short interval in [OpeningWindow](PowerGap/OpeningWindow.lean).
-   [OrderDetector](PowerGap/OrderDetector.lean) interpolates on
-   tuples of eigenvalue ratios. [SymmetricDegree](PowerGap/SymmetricDegree.lean)
-   expresses the permutation average in power sums without increasing
-   its degree. [OpeningFamily](PowerGap/OpeningFamily.lean) applies
-   this test with the dimension of the actual block. [WeightedWord](PowerGap/WeightedWord.lean) chooses a
-   power with a [bound on the squared traces up to a cutoff](PowerGap/PowerClipped.lean).
-   The [shorter packing theorem](PowerGap/ShorterOrbitExclusion.lean)
-   repeats the argument at a smaller scale. Four other instances give different choices of length and density.
-   All five use [IntervalOrbitExclusion](PowerGap/IntervalOrbitExclusion.lean). [WindowPayments](PowerGap/WindowPayments.lean)
-   applies it to the spectral subspaces of this power.
-   [OpeningAscent](PowerGap/OpeningAscent.lean) supplies the word for
-   the next interval.
-5. [GapRank](PowerGap/GapRank.lean) and [GapWindow](PowerGap/GapWindow.lean)
-   repeat the dimension and net estimates at the current trace.
-   [ArcWindow](PowerGap/ArcWindow.lean) counts at a fixed resolution
-   and [ArcNet](PowerGap/ArcNet.lean) records one extra scalar.
-   The choice at the last interval is in [AtWindow](PowerGap/AtWindow.lean).
-   In ordinary nonterminal intervals the cutoff is $e=2206000$.
-   Below the cutoff, [GapImages](PowerGap/GapImages.lean)
-   bounds the dimension needed for the rank test in each conjugacy cell.
-   Above it, [PlaneCommon](PowerGap/PlaneCommon.lean) gives one large
-   space on which the conjugators nearly commute with the chosen word.
-   [SummandChunks](PowerGap/SummandChunks.lean) and
-   [SummandCorrection](PowerGap/SummandCorrection.lean) produce
-   genuine rotations on smaller summands.
-   [PaymentChoices](PowerGap/PaymentChoices.lean) and
-   [LocalChunkAll](PowerGap/LocalChunkAll.lean) give the bound on each
-   summand separately, using the shorter packing theorem in every case.
-   [KernelLeaf](PowerGap/KernelLeaf.lean) produces words close to the
-   identity on one summand. [KernelUnion](PowerGap/KernelUnion.lean)
-   combines these families by commutators. This gives
-   [SummandHigh](PowerGap/SummandHigh.lean).
-   [StairLetters](PowerGap/StairLetters.lean) amplifies separation
-   in several steps. [ArcPath](PowerGap/ArcPath.lean) grows the squared
-   norm of the projected mean, and [RayConflict](PowerGap/RayConflict.lean)
-   uses the result to force the next word.
-6. [TwoAscents](PowerGap/TwoAscents.lean) passes a single word with
-   improved trace and controlled higher moments to the next interval.
-   Every count uses the original family again. The proof needs the length
-   for all the intervals, but pays for each restriction of a family
-   only within its own interval. At the final trace threshold the
-   conditional mean violates the variance bound.
-   The preliminary step can be repeated. [BridgeMean](PowerGap/BridgeMean.lean)
-   and [BridgeRamsey](PowerGap/BridgeRamsey.lean) extract a large family
-   with pairwise positive correlation. [BridgeResonance](PowerGap/BridgeResonance.lean)
-   and [BridgeStart](PowerGap/BridgeStart.lean) turn a pair into a new
-   word. [BridgeAdvance](PowerGap/BridgeAdvance.lean) controls the total length.
-   In the last interval [FixedOrbit](PowerGap/FixedOrbit.lean) suffices for $e<2329500$.
-   In higher dimensions [BulkIndependent](PowerGap/BulkIndependent.lean) bounds the
-   number of directions outside groups of small spectral components.
-   [TermChain](PowerGap/TermChain.lean) applies the shorter packing estimate
-   to two families of subspaces with separate dimension bounds.
-   [TermFees](PowerGap/TermFees.lean) checks the two costs.
-   [TermOrbit](PowerGap/TermOrbit.lean) gives the resulting count.
+1. [SmallInitial](PowerGap/SmallInitial.lean) uses C1 below when the
+   initial dimension is at most $u^{2690000}$. Otherwise
+   [RankSchedule](PowerGap/RankSchedule.lean) and
+   [ReserveExpansion](PowerGap/ReserveExpansion.lean) give the four
+   cases in the [selection argument](NOTES.md#comparing-product-lengths).
+   A further selection on a small block uses some of the remaining
+   precision. At the last selection a count of the available digits
+   forces a lower bound on the dimension.
+2. [SpreadLetters](PowerGap/SpreadLetters.lean) amplifies the separation.
+   [TurnBands](PowerGap/TurnBands.lean) and
+   [TurnPrice](PowerGap/TurnPrice.lean) control the rank and cost of
+   the tensor test. [OpeningFamily](PowerGap/OpeningFamily.lean) starts
+   the trace argument. [BridgeAdvance](PowerGap/BridgeAdvance.lean)
+   carries the improved trace to a new preliminary interval.
+3. [WindowPayments](PowerGap/WindowPayments.lean) chooses a shorter
+   estimate for the selected summands. [KernelLeaf](PowerGap/KernelLeaf.lean)
+   passes to a large family with small displacements on one summand.
+   [KernelUnion](PowerGap/KernelUnion.lean) combines the restrictions
+   on a tree. [TermFees](PowerGap/TermFees.lean) uses two estimates
+   at termination. [AscentCost](PowerGap/AscentCost.lean) gives an
+   integer number of conditioning steps with sufficient gain and
+   [SecondAscent](PowerGap/SecondAscent.lean) supplies the contradiction.
+
+For each row below the dimension is at most $T^{2999941}$ and $u\ge T$.
+The assertion for a sufficiently large starting parameter $T$ uses
+words through length $2^{T^F}$ and a fine cover with at most
+$2^{u^{C_0}}$ centers. It bounds the size of the separated family
+strictly by $2^{u^{A_0}}$. The parameter $u$ can grow while the
+length stays fixed. The links lead to the Lean modules excluding
+the corresponding configurations.
+
+| Row | Estimate | $F$ | $A_0$ | $C_0$ |
+| --- | --- | ---: | ---: | ---: |
+| A1 | [Fine](PowerGap/FineOrbitExclusion.lean) | 340000 | 5749940 | 5750004 |
+| A2 | [Thin](PowerGap/ThinOrbitExclusion.lean) | 292000 | 5789940 | 5790004 |
+| B1 | [Compact](PowerGap/CompactOrbitExclusion.lean) | 606500 | 5455940 | 5456004 |
+| B2 | [Brief](PowerGap/BriefOrbitExclusion.lean) | 576000 | 5488940 | 5489004 |
+| B3 | [Brisk](PowerGap/BriskOrbitExclusion.lean) | 546500 | 5514940 | 5515004 |
+| B4 | [Quick](PowerGap/QuickOrbitExclusion.lean) | 510500 | 5544940 | 5545004 |
+| B5 | [Swift](PowerGap/SwiftOrbitExclusion.lean) | 495500 | 5574940 | 5575004 |
+| C1 | [Pace](PowerGap/PaceOrbitExclusion.lean) | 1016500 | 5029964 | 5030004 |
+| C2 | [Shorter](PowerGap/ShorterOrbitExclusion.lean) | 998500 | 5046961 | 5047004 |
+| C3 | [Closing](PowerGap/ClosingOrbitExclusion.lean) | 981000 | 5063958 | 5064004 |
+| C4 | [Narrow](PowerGap/NarrowOrbitExclusion.lean) | 965500 | 5079955 | 5080004 |
+| C5 | [TightEnd](PowerGap/TightEndOrbitExclusion.lean) | 949000 | 5094952 | 5095004 |
+| C6 | [Faster](PowerGap/FasterOrbitExclusion.lean) | 935500 | 5109949 | 5110004 |
+| C7 | [Succinct](PowerGap/SuccinctOrbitExclusion.lean) | 922000 | 5122946 | 5123004 |
+| C8 | [Shifted](PowerGap/ShiftedOrbitExclusion.lean) | 877000 | 5170943 | 5171004 |
+| C9 | [Latest](PowerGap/LatestOrbitExclusion.lean) | 874000 | 5229940 | 5230004 |
+
+The first two rows use smaller estimates in dimension at most
+$T^{300001}$. Rows B1–B5 use A1 and A2. Rows C1–C9 use the B rows.
+Within the C rows, C9 is proved first. Each earlier row uses the next
+one for small dimensions. This order avoids any appeal to the
+outer theorem. [FineShadow](PowerGap/FineShadow.lean) and
+[NestedScale](PowerGap/NestedScale.lean) give examples of how a
+shorter estimate is rescaled.
 
 ## Reproduction
 
@@ -206,7 +180,7 @@ Keep [lake-manifest.json](lake-manifest.json) unchanged. A first build needs
 network access for the pinned Git sources and may require substantial
 time and disk space. The root-level `lake build` checks Vtlean separately.
 
-[Verification](../VERIFICATION.md) records the tested release candidates.
+[Verification](../VERIFICATION.md) records the checks for this snapshot.
 
 ## Dependencies
 

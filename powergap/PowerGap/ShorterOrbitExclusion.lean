@@ -1,6 +1,8 @@
 /- Lean proofs for the group growth gap, 21 December 2026.
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
+public import PowerGap.DensityRescale
+public import PowerGap.ClosingOrbitExclusion
 public import PowerGap.PilotPrelude
 public import PowerGap.ShorterTwoAscents
 
@@ -32,14 +34,30 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 564648) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 519148) (by decide) (by decide) (by decide)
 
 theorem uniform_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
     (dim : m ≤ T^2999941) :
-    CoveredProducts (2^(T^1020000)) m (2^(u^5104940)) (u^5105004) :=
-  rank_scale dim (divisorBase_start.trans scale) le
+    CoveredProducts (2^(T^998500)) m (2^(u^5046961)) (u^5047004) := by
+  refine rank_scale dim (divisorBase_start.trans scale) le ?_
     (no_ready (divisorBase_start.trans (scale.trans le)) (scale.trans le)
       (fun r => no_design u (design_block r)))
+  intro f sm low V _ _ _ _ W Z
+  have ha : 24 ≤ Closing.Sketch.primeCutoff := by
+    rw [Closing.Sketch.primeCutoff_eq]
+    exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
+  have hb : 4*Closing.Sketch.primeCutoff ≤ primeCutoff := by
+    rw [Closing.Sketch.primeCutoff_eq,primeCutoff_eq]
+    refine (Nat.mul_le_mul_right _ (by decide : (4:ℕ) ≤ 2^2)).trans ?_
+    rw [← pow_add]
+  have start : 2*5064004+1 ≤ Closing.Sketch.divisorBase ∧ Closing.Sketch.divisorBase^2 ≤ divisorBase := by
+    rw [Closing.Sketch.divisorBase_eq,divisorBase_eq]
+    exact density_threshold ha hb (by decide)
+  refine density_rescale (F:=998500) (A:=5046961) (C:=5047004)
+    (G:=981000) (B:=5063958) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) start.1 (start.2.trans scale) le (sm.trans dim) low ?_ W Z
+  intro v hv x hx U _ _ _ _ X Y
+  exact Closing.Sketch.uniform_packing hv hx le_rfl X Y
 
 end Sketch
 end BGT.Gap.Power.Rotations.Shorter

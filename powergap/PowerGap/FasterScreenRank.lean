@@ -1,0 +1,900 @@
+/- Lean proofs for the group growth gap, 21 December 2026.
+Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
+module
+public import PowerGap.FasterBulkCycle
+public import PowerGap.FasterCircleDeficit
+public import PowerGap.FasterJetSeparation
+public import PowerGap.FasterLocalLadder
+public import PowerGap.FasterPulseCommutator
+public import PowerGap.FasterSummandNoStart
+public import PowerGap.FasterTermPrice
+public import PowerGap.PilotPrelude
+
+/-! Set up the plane uniformly over one gap before partitioning the conjugators. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+variable {K₁ h₁ J₁ p₁ z₁ : ℕ}
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+
+variable [Nontrivial E] [DecidableEq (Rot E)] {a₀ b₀ Z : Finset (Rot E)}
+  {t e i l d q k Q₀ T₀ b : ℕ}
+
+set_option exponentiation.threshold 25000000
+
+open Summand
+
+variable {A₀ : Finset (Rot E)}
+
+namespace Summand
+
+
+omit [Nontrivial E] [FiniteDimensional ℝ E] in
+theorem inclusion (one : 1 ∈ T) (p : 0 < k) : T ⊆ T^k := by
+  intro X x
+  exact pow_subset_pow_right one (show 1 ≤ k from p) (by rwa [pow_one])
+
+omit [Nontrivial E] [FiniteDimensional ℝ E] in
+theorem six (big : 6000001 ≤ t) : 6 ≤ (2:ℕ)^(t^487280) := by
+  have h := grow big (show 1 ≤ (2:ℕ)^(t^487260) from one_le_pow₀ (by decide))
+  omega
+
+theorem Parameters.plane_of_control (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
+    (arc : ArcControl E (D^(2^(t^487280))) J K (t^b) (tower t 487270)⁻¹ (tower t 487240)⁻¹ 1)
+    (u : 1 ∈ D) (v : D⁻¹ = D) (left : ∀ V ∈ D, Commute J (op V)) :
+    ∃ P : Submodule ℝ E,
+      PlaneBounds J K D (D^4) (D^(2^(t^487280))) P (t^b) (tower t 487270)⁻¹ (tower t 487200)⁻¹
+        (tower t 487240)⁻¹ 1 (tower t 487160)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^486900)) := by
+  have h := six s.big
+  exact s.plane (D := D) (S := D^4) arc
+    (fun _ j _ a _ w => conjugates s.big u v j a w)
+    (fun _ m => left _ m) (inclusion u (by omega))
+    (fun _ x _ y => pow_subset_pow_right u (by omega) (diff v x y))
+    (fun _ x _ y => pow_subset_pow_right u (by decide) (diff v x y))
+    (fun _ x _ y => bracket v x y)
+
+omit [Nontrivial E] [FiniteDimensional ℝ E] in
+theorem symmetric_powers (sym : T⁻¹ = T) (n : ℕ) : (T^n)⁻¹ = T^n := by
+  rw [← inv_pow,sym]
+
+theorem Parameters.envelope (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
+    (base : Rotations.Faster.splitAt e+20 ≤ b)
+    (one : 1 ∈ T) (sym : T⁻¹ = T) (left : ∀ j, ∀ V ∈ T^j, Commute J (op V))
+    (sc : ScalarList J K) (z : GapAt t e i (T^horizon t) J) :
+    let F := T^(2^(t^486900))
+    ∃ P : Submodule ℝ E,
+      PlaneBounds J K F (F^4) (F^(2^(t^487280))) P (t^b) (tower t 487270)⁻¹ (tower t 487200)⁻¹
+        (tower t 487240)⁻¹ 1 (tower t 487160)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^486900)) := by
+  exact s.plane_of_control (D := T^(2^(t^486900)))
+    (s.control base sc z (access s.big one left)) (one_mem_pow one)
+    (symmetric_powers sym _) (left _)
+
+end Summand
+
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! A second moment bound for the traces controls the squared Hilbert–Schmidt norm of an average of conjugations. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open scoped ComplexConjugate Classical
+
+namespace Spectrum
+
+open ContinuousLinearMap InnerProductSpace
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {U V W : Rot E} {J K : E →L[ℝ] E} {t e v j n k m L : ℕ}
+variable [Nontrivial E]
+
+set_option exponentiation.threshold 25000000
+
+theorem ad_column (h : ∑ j ∈ range L, tau (op (V^(j+1)))^2 ≤ (t:ℝ)^315)
+    (le : n ≤ L) : ∑ i ∈ range n, adCorrelation V i n ≤ dR E^2*(t:ℝ)^315 := by
+  have c := (sum_le_sum_of_subset_of_nonneg (range_mono le)
+    (fun _ _ _ => sq_nonneg _)).trans h
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left c (sq_nonneg _))
+  rw [mul_sum,← sum_range_reflect (fun j => dR E^2*tau (op (V^(j+1)))^2) n]
+  apply sum_le_sum
+  intro i hi
+  rw [ad_diagonal _ _ _ (mem_range.mp hi),← mul_pow,tau_eq,mul_inv_cancel_left₀ dR_pos.ne']
+
+theorem ad_pairs (h : ∑ j ∈ range L, tau (op (V^(j+1)))^2 ≤ (t:ℝ)^315)
+    (le : n ≤ L) : ∑ i ∈ range n, ∑ j ∈ range n, adCorrelation V i j ≤
+      (n:ℝ)*dR E^2*(1+2*(t:ℝ)^315) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have a := ad_column h (by omega : n ≤ L)
+    have b : ∑ j ∈ range n, adCorrelation V n j ≤ dR E^2*(t:ℝ)^315 :=
+      (sum_congr rfl fun j _ => ad_flip V n j).le.trans a
+    rw [sum_range_succ,sum_range_succ,ad_diag]
+    simp only [sum_range_succ (fun j => adCorrelation V _ j) n,sum_add_distrib,Nat.cast_succ]
+    linarith only [a,b,ih (by omega)]
+
+theorem ad_mass (big : 6000001 ≤ t) (vp : 316 ≤ 2*v)
+    (h : ∑ j ∈ range (t^(2*v)), tau (op (V^(j+1)))^2 ≤ (t:ℝ)^315) :
+    realTr (adjoint (adAverage V (t^(2*v)))*adAverage V (t^(2*v))) ≤
+      2*dR E^2 / (t:ℝ)^(2*v-316) := by
+  have tp : (3:ℝ) ≤ t := by exact_mod_cast (by omega : 3 ≤ t)
+  have one : (1:ℝ) ≤ (t:ℝ)^315 := one_le_pow₀ (by linarith)
+  have b : 1+2*(t:ℝ)^315 ≤ (t:ℝ)^316 := by
+    rw [pow_succ' _ 315]
+    linarith only [one,mul_le_mul_of_nonneg_right tp (by positivity : (0:ℝ) ≤ (t:ℝ)^315)]
+  rw [adAverage_square]
+  have hp := ad_pairs h le_rfl
+  refine (mul_le_mul_of_nonneg_left (hp.trans (mul_le_mul_of_nonneg_left b
+    (by positivity))) (sq_nonneg _)).trans ?_
+  rw [Nat.cast_pow]
+  have w : (t:ℝ)^(2*v) = (t:ℝ)^(2*v-316)*(t:ℝ)^316 := by
+    rw [← pow_add,Nat.sub_add_cancel vp]
+  rw [w]
+  field_simp
+  nlinarith only [sq_nonneg (dR E)]
+
+end Spectrum
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! A common estimate for the initial and subsequent powers, allowing a loss in the sum of correlations. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+variable {Y₀ : Rot P}
+
+variable {p : ℕ}
+
+/-- A normalized upper bound for correlations of the first k powers.
+The parameter p pays for trace loss during the preliminary step. -/
+structure PairAllowance (k : ℕ) (U : Rot E) (p : ℕ) : Prop where
+  pos : 1 ≤ p
+  pairs : ∑ i ∈ range k, ∑ j ∈ range k, adCorrelation U i j ≤ 2*(k:ℝ)*dR E^2*p
+
+variable [Nontrivial E]
+
+theorem Disc.Light.allowance (h : Disc.Light k U) : PairAllowance k U 1 := by
+  exact ⟨le_rfl,by simpa using h.pairs le_rfl⟩
+
+theorem balanced_allowance {t : ℕ} (big : 3 ≤ t)
+    (h : ∑ j ∈ range k, tau (op (U^(j+1)))^2 ≤ (t:ℝ)^315) :
+    PairAllowance k U (t^316) := by
+  have tp : (3:ℝ) ≤ t := by exact_mod_cast big
+  have o : (1:ℝ) ≤ (t:ℝ)^315 := one_le_pow₀ (by linarith)
+  have z : 1+2*(t:ℝ)^315 ≤ 2*((t^316:ℕ):ℝ) := by
+    rw [Nat.cast_pow,pow_succ' _ 315]
+    linarith only [o,mul_le_mul_of_nonneg_right tp (by positivity : (0:ℝ) ≤ (t:ℝ)^315)]
+  refine ⟨one_le_pow₀ (by omega), (Spectrum.ad_pairs h le_rfl).trans ?_⟩
+  linarith only [mul_le_mul_of_nonneg_left z (by positivity : 0 ≤ (k:ℝ)*dR E^2)]
+
+omit [Nontrivial E] in
+theorem shadows_pairs_weighted (a : Shadows P.subtypeₗᵢ U Y₀ ε)
+    (nn : 0 ≤ ε) (light : PairAllowance k U p)
+    (small : dR P*(k*ε+k*ε) + dR Pᗮ ≤ δ) (dim : (k:ℝ)*δ^2 ≤ dR E^2) :
+    ∑ i ∈ range k, ∑ j ∈ range k, adCorrelation Y₀ i j ≤ 6*(k:ℝ)*dR E^2*p := by
+  have b (i) (hi : i ∈ range k) (j) (hj : j ∈ range k) :=
+    shadows_correlation a nn (mem_range.mp hi) (mem_range.mp hj) small
+  refine (sum_le_sum (fun i hi => sum_le_sum (b i hi))).trans ?_
+  simp only [sum_add_distrib,← mul_sum,sum_const,card_range,nsmul_eq_mul]
+  have h : 1 ≤ (p:ℝ) := by exact_mod_cast light.pos
+  linarith only [light.pairs,mul_le_mul_of_nonneg_left dim (Nat.cast_nonneg k),
+    mul_le_mul_of_nonneg_left h (by positivity : 0 ≤ (k:ℝ)*dR E^2)]
+
+namespace Spectrum
+variable {w : ℝ}
+theorem shadows_weighted (sh : Shadows P.subtypeₗᵢ U Y₀ ε)
+    (nn : 0 ≤ ε) (light : PairAllowance k U p)
+    (small : dR P*(k*ε+k*ε) + dR Pᗮ ≤ δ) (dim : (k:ℝ)*δ^2 ≤ dR E^2)
+    (cost : 16*(k:ℝ)^2*w ≤ 1) (cover : 384*finrank ℝ E*p < m*k) :
+    Scattered (angleValues Y₀) w (finrank ℝ E) m := by
+  intro A large
+  by_contra! bad
+  have f := (overlap_many Y₀ A cost (fun i hi => (bad i hi).le)).trans
+    (mul_le_mul_of_nonneg_left (shadows_pairs_weighted sh nn light small dim) (by norm_num : (0:ℝ) ≤ 4))
+  have g : dR E ≤ 4*A.card := by unfold dR; exact_mod_cast large
+  have h : 384*dR E*p < (m:ℝ)*k := by unfold dR; exact_mod_cast cover
+  have r : 0 < k := by by_contra! z; simp [show k = 0 by omega] at cover
+  have j := mul_lt_mul_of_pos_left h (mul_pos (dR_pos (E := E)) (Nat.cast_pos.mpr r))
+  linarith only [j,f,mul_le_mul_of_nonneg_right g
+    (by positivity : 0 ≤ m*((k:ℝ)/2)^2)]
+
+end Spectrum
+
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! Selection of many spectral subspaces with a variable bound on the sum of squared traces. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+
+variable [Nontrivial E] [DecidableEq (Rot E)] {a₀ b₀ : Finset (Rot E)}
+
+variable {N : Rot P} {c : Finset (Finset (Spectrum.Axis P))}
+  {B₀ : Finset (Rot P)} {σ τ d : ℝ}
+
+variable {q r₀ : ℕ} {w ξ : ℝ}
+
+theorem PlaneBounds.weightedSelection
+    (p : PlaneBounds J K D S C P r η ε δ ρ σ d τ)
+    (y : W ∈ D) (light : PairAllowance k W r₀) (sm : ε < 1)
+    (small : dR E*(k*(2*ε)+k*(2*ε)) + (160:ℝ)*r ≤ ξ)
+    (dim : (k:ℝ)*ξ^2 ≤ dR E^2)
+    (cost : 16*(k:ℝ)^2*w ≤ 1) (cover : 384*finrank ℝ E*r₀ < m*k)
+    (pos : 0 < g) (size : dR E*g ≤ w) (mp : 0 < m)
+    (many : 4*(160*r) + 8*q*m ≤ 3*finrank ℝ E) :
+    ∃ N : Rot P, Shadows P.subtypeₗᵢ W N (2*ε) ∧
+      ∃ c : Finset (Finset (Spectrum.Axis P)), c.card = q ∧
+        Spectrum.Selection (angleValues N) g m c := by
+  obtain ⟨N,s⟩ := plane_polar (p.plane.invariant _ y) sm
+  have a : dR P ≤ dR E := Nat.cast_le.mpr P.finrank_le
+  have b : dR Pᗮ ≤ 160*(r:ℝ) := by unfold dR; exact_mod_cast p.plane.codim
+  have nn := p.pos
+  have h := Spectrum.shadows_weighted s (by positivity) light
+    ((add_le_add (mul_le_mul_of_nonneg_right a (by positivity)) b).trans small) dim cost cover
+  have z := p.plane.codim
+  have x := P.finrank_add_finrank_orthogonal
+  obtain ⟨c,e,f,_⟩ := h.chunks pos (by
+    rw [Fintype.card_fin]
+    exact (mul_le_mul_of_nonneg_right a pos.le).trans size) mp
+    (s := univ) (q := q) (by intro i _ j hj; exact (hj (mem_univ j)).elim)
+    (by rw [card_univ,Fintype.card_fin];omega)
+  exact ⟨N,s,c,e,f⟩
+
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! Charge the inductive bound on each cell and the phase labels only once per conjugator. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+variable {K₁ h₁ J₁ p₁ z₁ : ℕ}
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+
+variable [Nontrivial E] [DecidableEq (Rot E)] {a₀ b₀ : Finset (Rot E)}
+
+variable {t e i l d q k Q₀ T₀ : ℕ} {ξ χ ω σ w : ℝ}
+
+set_option exponentiation.threshold 25000000
+
+variable {L : Finset (Rot E)}
+
+set_option maxHeartbeats 900000 in
+theorem PlaneBounds.total
+    (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
+      (invPower (t^3000001) 5) (wordEps (t^486900)))
+    (pay : SummandBudget t e i K₁ h₁ J₁ p₁ (finrank ℝ E) r l q ε σ ω ξ χ g w)
+    (big : 2^k ≤ t) (size : 2^64 ≤ k)
+    (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i))
+    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^(2^(t^486900)) ⊆ D)
+    (has : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
+    (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t (i-3) J L)
+    (y : W ∈ D) (light : PairAllowance (t^K₁) W p₁)
+    (a : Apart a₀ 1) (sub : ∀ U ∈ a₀, ∀ Y ∈ a₀, U⁻¹*Y ∈ T)
+    (msh : Mesh J (a₀.image (turn W)) b₀)
+    (turns : ∀ U ∈ a₀, ∀ V ∈ a₀, (turn W U)⁻¹*turn W V ∈ C) :
+    a₀.card ≤ 2^(t^(e+J₁-i))*(2^((l+3)*2)*b₀.card) := by
+  classical
+  have dp : 0 < finrank ℝ E := finrank_pos
+  have h := pay.many
+  have z := p.plane.codim
+  have x := P.finrank_add_finrank_orthogonal
+  let : Nontrivial P := finrank_pos_iff.mp (by omega : 0 < finrank ℝ P)
+  obtain ⟨N,v,c,eq,f⟩ := p.weightedSelection y light pay.small pay.trace pay.trim pay.cost pay.cover
+    pay.pos pay.span (pow_pos (lt_of_lt_of_le (by positivity) big) _) pay.many
+  have scale : dR P^2*(g⁻¹*(9*ε)) ≤ ξ := by
+    have a : dR P ≤ dR E := Nat.cast_le.mpr P.finrank_le
+    have h₀ := p.pos
+    have n := pay.pos
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (dR_nonneg _) a 2)
+      (by positivity)).trans pay.fit
+  refine p.arc.cells msh turns ?_
+  intro U u B same
+  obtain ⟨A,card,b,m,sep⟩ := p.alphabet f pay.pos pay.small scale
+    (by rw [eq]; exact pay.pinch) (by rw [eq]; exact pay.price)
+    pay.nn pay.single pay.length one sym incl inside y v a (sub U u) same
+  rw [← card]
+  exact (p.no_cluster f b m big size fund pay.hi
+    pay.precision pay.labels sep (eq.le.trans pay.blocks) pay.codim pay.tiny pay.relax pay.slack
+    (by rw [eq]; exact pay.test) pay.cheap pay.room pay.rank has mem ctr bad).le
+
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! A conjugacy orbit at high dimension, conditional on packing at smaller parameters. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+open Module
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+variable {K₁ h₁ J₁ p₁ z₁ : ℕ}
+
+open ContinuousLinearMap InnerProductSpace Submodule
+open scoped Classical ComplexConjugate
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {U V W X Y : Rot E} {A B F M J K : E →L[ℝ] E}
+  {P Q : Submodule ℝ E} {x : E} {δ ε η θ a ρ g : ℝ} {m l r j k n H : ℕ}
+  {C D S T : Finset (Rot E)} {u v : ℂ}
+
+
+variable [Nontrivial E] [DecidableEq (Rot E)] {a₀ b₀ Z : Finset (Rot E)}
+  {t e i l d q k Q₀ T₀ b : ℕ}
+
+set_option exponentiation.threshold 25000000
+
+open Summand
+
+variable {A₀ : Finset (Rot E)}
+
+namespace Summand
+
+omit [Nontrivial E] [FiniteDimensional ℝ E] in
+theorem commute_powers (left : ∀ j, ∀ V ∈ T^j, Commute J (op V)) (x y : ℕ) :
+    ∀ U ∈ (T^x)^y, Commute J (op U) := by
+  rw [← pow_mul]
+  exact left _
+
+set_option maxHeartbeats 1000000 in
+theorem Parameters.count_on (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
+    (big : 2^k ≤ t) (size : 2^64 ≤ k)
+    (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i))
+    (sym : A₀⁻¹ = A₀) (u : 1 ∈ A₀^2) (v : (A₀^2)⁻¹ = A₀^2) (f : A₀^2 ⊆ D)
+    (inside : (A₀^2)^(2^(t^486900)) ⊆ D) (h : A₀ ⊆ D) (w : 1 ∈ D) (x : D⁻¹ = D)
+    (l : ∀ U ∈ D^4, Commute J (op U)) (bad : ¬ HigherStart t (i-3) J (D^4))
+    (p : PlaneBounds J K D (D^4) (D^(2^(t^487280))) P (t^b) (tower t 487270)⁻¹
+      (tower t 487200)⁻¹ (tower t 487240)⁻¹ 1 (tower t 487160)⁻¹
+      (invPower (t^3000001) 5) (wordEps (t^486900)))
+    (y : W ∈ A₀) (light : PairAllowance (t^K₁) W p₁)
+    (mesh : Mesh J A₀ a₀) (msh : Mesh J (a₀.image (turn W)) b₀) :
+    a₀.card ≤ 2^(finrank ℝ E*t^(z₁))*b₀.card := by
+  have c : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ D^4 :=
+    fun _ m _ n => pow_subset_pow_right w (by decide) (diff x m n)
+  have total := p.total (T := A₀^2) (L := D^4) s.budget big size fund u v f inside
+    (one_mem_pow w) c l bad (h y) light mesh.apart
+    (fun _ m _ n => diff sym (mesh.subset m) (mesh.subset n)) msh
+    (fun _ m _ n => orbit w x (h y) (h (mesh.subset m)) (h (mesh.subset n)) (six s.big))
+  rw [← mul_assoc,← pow_add] at total
+  exact total.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) s.charge))
+
+set_option maxHeartbeats 1000000 in
+theorem Parameters.count (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
+    (base : Rotations.Faster.splitAt e+20 ≤ b)
+    (span : Rotations.Faster.splitAt e+2*i+220 ≤ e)
+    (big : 2^k ≤ t) (size : 2^64 ≤ k)
+    (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i))
+    (one : 1 ∈ A₀) (sym : A₀⁻¹ = A₀) (left : ∀ j, ∀ V ∈ (A₀^2)^j, Commute J (op V))
+    (sc : ScalarList J K) (z : GapAt t e i ((A₀^2)^horizon t) J)
+    (y : W ∈ A₀) (light : PairAllowance (t^K₁) W p₁)
+    (mesh : Mesh J A₀ a₀) (msh : Mesh J (a₀.image (turn W)) b₀) :
+    a₀.card ≤ 2^(finrank ℝ E*t^(z₁))*b₀.card := by
+  have u : 1 ∈ A₀^2 := one_mem_pow one
+  have v := symmetric_powers sym 2
+  have f := inclusion u (show 0 < (2:ℕ)^(t^486900) from Nat.pow_pos (by decide))
+  have h := (inclusion one (by decide : 0 < 2)).trans f
+  exact Exists.elim (s.envelope base u v left sc z) (fun P p =>
+    s.count_on (D := (A₀^2)^(2^(t^486900))) big size fund sym u v f
+      (Subset.refl _) h (one_mem_pow u) (symmetric_powers v _) (commute_powers left _ 4)
+      (no_start s.big span u s.start z) p y light mesh msh)
+
+end Summand
+
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! A right singular subspace controls all almost fixed vectors, without a normality assumption or a loss of a logarithmic factor. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap Submodule
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {x y z w : F} {ε : ℝ}
+
+theorem contraction_lower {Z : F →L[ℝ] F} (b : ‖Z‖ ≤ 1/2) (x : F) :
+    ‖x‖ ≤ 2*‖(1-Z) x‖ := by
+  have u := (Z.le_opNorm x).trans (mul_le_mul_of_nonneg_right b (norm_nonneg _))
+  have v := norm_sub_norm_le x (Z x)
+  change ‖x‖ ≤ 2*‖x-Z x‖
+  linarith only [u,v]
+
+variable [FiniteDimensional ℝ F] {X : F →L[ℝ] F} {P : Submodule ℝ F}
+
+theorem contraction_equiv {Z : F →L[ℝ] F} (b : ‖Z‖ ≤ 1/2) :
+    ∃ g : F ≃ₗ[ℝ] F, ∀ x, g x = (1-Z) x := by
+  let f := (1-Z).toLinearMap
+  have inj : Function.Injective f := by
+    intro u v e
+    have eq : (1-Z) (u-v) = 0 := by
+      rw [map_sub]
+      exact sub_eq_zero.mpr e
+    have low := contraction_lower b (u-v)
+    rw [eq,norm_zero,mul_zero] at low
+    exact sub_eq_zero.mp (norm_le_zero_iff.mp low)
+  exact ⟨LinearEquiv.ofBijective f ⟨inj,LinearMap.injective_iff_surjective.mp inj⟩,fun _ => rfl⟩
+
+theorem fixed_space (cut : ‖X*Pᗮ.starProjection‖ ≤ 1/2) :
+    ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ finrank ℝ P ∧
+      ∀ z : F, ∃ y ∈ Q, ‖z-y‖ ≤ 2*‖X z-z‖ := by
+  obtain ⟨g,eq⟩ := contraction_equiv cut
+  let h := g.symm.toLinearMap.comp X.toLinearMap
+  refine ⟨P.map h,finrank_map_le _ _,?_⟩
+  intro z
+  refine ⟨h (P.starProjection z),⟨P.starProjection z,(P.orthogonalProjectionOnto z).property,rfl⟩,?_⟩
+  apply (contraction_lower cut _).trans
+  rw [← eq,map_sub,show g (h (P.starProjection z)) = X (P.starProjection z) from
+    g.apply_symm_apply _,eq]
+  change 2*‖z - X (Pᗮ.starProjection z) - X (P.starProjection z)‖ ≤ _
+  rw [← sub_add_eq_sub_sub,add_comm (X _) (X _),← map_add,starProjection_add_starProjection_orthogonal,norm_sub_rev]
+
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! Approximate a family of unit vectors in a common space of smaller rank, and estimate the change of inner products. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap Submodule
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {x y z w : F} {ε : ℝ}
+
+theorem unit_in_space {Q : Submodule ℝ F} (u : ‖x‖ = 1)
+    (close : ‖x-y‖ ≤ ε) (tiny : ε < 1) (hy : y ∈ Q) :
+    ∃ v : Q, ‖v‖ = 1 ∧ ‖x-(v:F)‖ ≤ 2*ε := by
+  have yp : 0 < ‖y‖ := by
+    have a := norm_sub_norm_le x y
+    linarith only [a,close,tiny,u]
+  let v := ‖y‖⁻¹ • y
+  have v1 : ‖v‖ = 1 := by
+    unfold v
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr yp),
+      inv_mul_cancel₀ yp.ne']
+  refine ⟨⟨v,Q.smul_mem _ hy⟩,v1,?_⟩
+  have err : ‖y-v‖ ≤ ε := by
+    have yv : ‖y‖ • v = y := smul_inv_smul₀ yp.ne' y
+    have e : y-v = (‖y‖-1) • v := by rw [sub_smul,one_smul,yv]
+    rw [e,norm_smul,Real.norm_eq_abs,v1,mul_one,← u]
+    exact (abs_norm_sub_norm_le y x).trans ((norm_sub_rev _ _).le.trans close)
+  change ‖x-v‖ ≤ 2*ε
+  exact (norm_sub_le_norm_sub_add_norm_sub x y v).trans
+    ((add_le_add close err).trans_eq (two_mul _).symm)
+
+theorem inner_nearby (xx : ‖x‖ = 1) (ww : ‖w‖ = 1)
+    (a : ‖x-z‖ ≤ ε) (b : ‖y-w‖ ≤ ε) :
+    |⟪z,w⟫| ≤ |⟪x,y⟫|+2*ε := by
+  have u := abs_real_inner_le_norm (x-z) w
+  rw [inner_sub_left,ww,mul_one] at u
+  have v := abs_real_inner_le_norm x (y-w)
+  rw [inner_sub_right,xx,one_mul] at v
+  rw [abs_le] at u v
+  apply abs_le.mpr
+  constructor <;> linarith only [a,b,u.1,u.2,v.1,v.2,le_abs_self ⟪x,y⟫,neg_le_abs ⟪x,y⟫]
+
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! A low-dimensional almost-isometric image is obtained for all the chosen vectors simultaneously. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open ContinuousLinearMap Submodule
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {x y z w : F} {ε : ℝ}
+
+variable [FiniteDimensional ℝ F]
+  {I : Type} {S : Finset I} {v : I → F} {X : F →L[ℝ] F} {P : Submodule ℝ F}
+
+theorem fixed_images (cut : ‖X*Pᗮ.starProjection‖ ≤ 1/2)
+    (unit : ∀ i ∈ S, ‖v i‖ = 1) (tiny : 2*ε < 1)
+    (moved : ∀ i ∈ S, ‖X (v i) - v i‖ ≤ ε) :
+    ∃ Q : Submodule ℝ F, finrank ℝ Q ≤ finrank ℝ P ∧
+      ∃ f : I → Q, (∀ i ∈ S, ‖f i‖ = 1) ∧
+        ∀ i ∈ S, ∀ j ∈ S, |⟪f i,f j⟫| ≤ |⟪v i,v j⟫|+8*ε := by
+  classical
+  obtain ⟨Q,r,h⟩ := fixed_space cut
+  have a (i : I) (hi : i ∈ S) : ∃ z : Q, ‖z‖ = 1 ∧ ‖v i-(z:F)‖ ≤ 2*(2*ε) := by
+    obtain ⟨y,hy,close⟩ := h (v i)
+    exact unit_in_space (unit i hi)
+      (close.trans (mul_le_mul_of_nonneg_left (moved i hi) (by norm_num))) tiny hy
+  choose! f b c using a
+  refine ⟨Q,r,f,b,?_⟩
+  intro i hi j hj
+  change |⟪(f i:F),(f j:F)⟫| ≤ _
+  exact (inner_nearby (unit i hi) (show ‖(f j:F)‖ = 1 from b j hj) (c i hi) (c j hj)).trans_eq
+    (by ring)
+
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! Relative power traces have precisely the required real polynomial row degree. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open scoped ComplexConjugate Classical
+
+namespace Spectrum
+
+open ContinuousLinearMap InnerProductSpace
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {U V : Rot E} {X Y J K : E →L[ℝ] E} {x : E} {z : ℂ}
+
+variable {I : Type} {f : I → Rot E} {W : Submodule ℝ (I → ℝ)}
+
+theorem power_row (rows : ∀ x y : E, (fun i => ⟪op (f i) x,y⟫) ∈ W)
+    (n : ℕ) (x y : E) : (fun i => ⟪op ((f i)^n) x,y⟫) ∈ W^n := by
+  let d := stdOrthonormalBasis ℝ E
+  induction n generalizing x y with
+  | zero =>
+    simp only [pow_zero,map_one,one_apply_eq_self]
+    simpa only [Pi.smul_def,Pi.one_def,smul_eq_mul,mul_one] using
+      ((1 : Submodule ℝ (I → ℝ)).smul_mem ⟪x,y⟫
+        (Submodule.one_le.mp (le_refl (1 : Submodule ℝ (I → ℝ)))))
+  | succ n ih =>
+    have eq : (fun i => ⟪op ((f i)^(n+1)) x,y⟫) =
+        ∑ j, (fun i => ⟪op (f i) x,d j⟫) * (fun i => ⟪op ((f i)^n) (d j),y⟫) := by
+      ext i
+      rw [Finset.sum_apply,pow_succ,map_mul,mul_apply_eq_comp,← adjoint_inner_right,
+        ← d.sum_inner_mul_inner]
+      simp only [Pi.mul_apply,adjoint_inner_right]
+    rw [eq,pow_succ']
+    exact (W*W^n).sum_mem (fun j _ => Submodule.mul_mem_mul (rows x (d j)) (ih (d j) y))
+
+theorem tau_row (rows : ∀ x y : E, (fun i => ⟪op (f i) x,y⟫) ∈ W)
+    (n : ℕ) (X : E →L[ℝ] E) : (fun i => tau (X * op ((f i)^n))) ∈ W^n := by
+  let d := stdOrthonormalBasis ℝ E
+  have eq : (fun i => tau (X * op ((f i)^n))) =
+      (dR E)⁻¹ • ∑ j, (fun i => ⟪op ((f i)^n) (d j),adjoint X (d j)⟫) := by
+    ext i
+    rw [tau_eq,realTr_basis d,Pi.smul_apply,Finset.sum_apply,smul_eq_mul]
+    simp only [mul_apply_eq_comp,adjoint_inner_right]
+  rw [eq]
+  exact (W^n).smul_mem _ ((W^n).sum_mem fun _ _ => power_row rows n _ _)
+
+theorem trace_degree (rows : ∀ x y : E, (fun i => ⟪op (f i) x,y⟫) ∈ W)
+    (n : ℕ) (J : E →L[ℝ] E) : Degree W n (fun i => rotTrace J ((f i)^n)) := by
+  refine ⟨?_,tau_row rows n (adjoint J)⟩
+  simpa only [one_mul,rotTrace,ctau] using tau_row rows n 1
+
+theorem relative_powers (unit : (1 : I → ℝ) ∈ W)
+    (rows : ∀ x y : E, (fun i => ⟪op (f i) x,y⟫) ∈ W)
+    (g : Rot E) {z : I → Labels E → ℂ} (v : ∀ i, Phases J (g⁻¹ * f i) (z i)) :
+    PowerSums W z := by
+  have e (x y : E) : (fun i => ⟪op (g⁻¹*f i) x,y⟫) ∈ W := by
+    have w (i : I) : ⟪op (g⁻¹*f i) x,y⟫ = ⟪op (f i) x,op g y⟫ := by
+      rw [map_mul,← adjoint_inner_left,counit]
+      rfl
+    simp_rw [w]
+    exact rows x (op g y)
+  refine ⟨unit,fun i => (v i).unit,?_⟩
+  intro n
+  simp_rw [(v _).power n]
+  exact (trace_degree (f := fun i => g⁻¹*f i) e n J).scale _
+
+end Spectrum
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! At the first exceptional power the earlier traces are small and every multiple remains close to a phase. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open scoped ComplexConjugate Classical
+
+namespace Spectrum
+
+open ContinuousLinearMap InnerProductSpace
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {U V : Rot E} {X Y J K : E →L[ℝ] E} {x : E} {z : ℂ}
+
+variable {D : Finset (Rot E)} {Q H r q : ℕ} {ε θ : ℝ} {w : Labels E → ℂ}
+
+theorem Phases.norm (p : Phases J V w) (k : ℕ) :
+    ‖∑ i, (w i)^k‖ = Fintype.card (Labels E) * bias J (V^k) := by
+  rw [p.power,norm_mul,Complex.norm_natCast]
+  rfl
+
+theorem Phases.moments (p : Phases J V w)
+    (low : ∀ j, 0 < j → j < r → bias J (V^j) ≤ 1/100)
+    (flat : FlatPowers J (V^r) H ε) : Moments w H r ε := by
+  refine ⟨p.unit,?_,?_⟩
+  · intro j jp hj
+    rw [p.norm]
+    exact (mul_le_mul_of_nonneg_left (low j jp hj) (by positivity)).trans_eq (by ring)
+  intro j hj
+  simp_rw [← pow_mul]
+  rw [p.norm,pow_mul]
+  have g := mul_le_mul_of_nonneg_left (flat j hj.le)
+    (Nat.cast_nonneg (α := ℝ) (Fintype.card (Labels E)))
+  rwa [mul_sub,mul_one] at g
+
+theorem identity_phases [Nontrivial E] (s : ScalarList J K) :
+    Phases J 1 (1 : Labels E → ℂ) := by
+  refine ⟨by simp,?_⟩
+  intro k
+  simp [rotTrace,ctau_one (scalar_skew (scalar_cases s).1)]
+
+theorem choose_phases [Nontrivial E] (s : ScalarList J K) (a : Commute J (op V)) :
+    ∃ w, Phases J V w ∧ (V = 1 → w = 1) := by
+  by_cases e : V = 1
+  · subst V; exact ⟨1,identity_phases s,fun _ => rfl⟩
+  obtain ⟨v,p⟩ := phase_list s a
+  exact ⟨v,p,fun h => (e h).elim⟩
+
+theorem first_order [Nontrivial E] (s : ScalarList J K) (b : Early D J ε θ)
+    (a : EarlyOrbit D J H Q V) (hp : 0 < H) (en : 0 ≤ ε) (tiny : ε ≤ 1/100)
+    (p : Phases J V w) (start : bias J V ≤ 1/100)
+    (high : ∃ j ∈ Icc 1 Q, 1/100 < bias J (V^j)) :
+    ∃ r, 2 ≤ r ∧ r ≤ Q ∧ Moments w H r ε := by
+  let u := (Icc 1 Q).filter (fun j => 1/100 < bias J (V^j))
+  have ne : u.Nonempty := by
+    obtain ⟨j,hj,g⟩ := high
+    exact ⟨j,mem_filter.mpr ⟨hj,g⟩⟩
+  let r := u.min' ne
+  obtain ⟨hr,h⟩ := mem_filter.mp (show r ∈ u from min'_mem u ne)
+  obtain ⟨rp,rq⟩ := mem_Icc.mp hr
+  have n : r ≠ 1 := by
+    intro e
+    rw [e,pow_one] at h
+    exact h.not_ge start
+  refine ⟨r,by omega,rq,p.moments ?_ (b.flat s en tiny hp
+    (fun j hj => a.lift rq j (by omega)) h)⟩
+  intro j jp hj
+  exact le_of_not_gt fun g => hj.not_ge (min'_le u j (mem_filter.mpr
+    ⟨mem_Icc.mpr ⟨jp,by omega⟩,g⟩))
+
+end Spectrum
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! The detector evaluated on relative products has controlled row degree and exponentially suppresses every short resonance. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open scoped ComplexConjugate Classical
+
+namespace Spectrum
+
+open ContinuousLinearMap InnerProductSpace
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {U V : Rot E} {X Y J K : E →L[ℝ] E} {x : E} {z : ℂ}
+
+variable {H Q N m t : ℕ} {ε a θ : ℝ} {D : Finset (Rot E)}
+
+structure Screen (B : Type) [Fintype B] (Q H N m t : ℕ) (ε a : ℝ) where
+  f : Interpolator Q m H (weight N) (Fin (width t))
+  p : Fin (8*N) → Fin (width t) → B
+  good : TestsAt Q p
+  i : Fin (width t)
+  count : 0 < N
+  low : 64*width t*ε^2 ≤ 1
+  room : weight N * (m * (width t * (((128*Q:ℕ):ℝ)*(32/H)))) ≤ a
+  pos : 0 ≤ a
+  half : a ≤ 1/2
+  long : 0 < H
+
+variable [Nontrivial E] {I : Type} {W : Submodule ℝ (I → ℝ)}
+
+def Resonance (J : E →L[ℝ] E) (Q : ℕ) (V : Rot E) : Prop :=
+  ∃ j ∈ Icc 1 Q, 1/100 < bias J (V^j)
+
+theorem Screen.matrix (w : Screen (Labels E) Q H N m t ε a)
+    (s : ScalarList J K) (b : Early D J ε θ) (en : 0 ≤ ε) (tiny : ε ≤ 1/100)
+    (f : I → Rot E) (safe : ∀ i j, EarlyOrbit D J H Q ((f i)⁻¹ * f j))
+    (thin : ∀ i j, i ≠ j → bias J ((f i)⁻¹ * f j) ≤ 1/100)
+    (unit : (1 : I → ℝ) ∈ W) (rows : ∀ x y : E, (fun i => ⟪op (f i) x,y⟫) ∈ W) :
+    ∃ T : I → I → ℝ, (∀ i, T i ∈ W^(orderDegree N t Q m)) ∧
+      (∀ i, T i i = 1) ∧ (∀ i j, |T i j| ≤ 2) ∧
+      (∀ i j, i ≠ j → Resonance J Q ((f i)⁻¹*f j) → |T i j| ≤ a^N) := by
+  have : Nonempty (Labels E) := by
+    apply Fintype.card_pos_iff.mp
+    rw [labels_card]
+    exact Nat.mul_pos finrank_pos (by decide)
+  choose z phase diag using fun i j => choose_phases s (safe i j).central
+  refine ⟨fun i j => detector w.f w.p w.i (z i j),?_,?_,?_,?_⟩
+  · intro i
+    exact detector_degree _ _ _ (relative_powers unit rows (f i) (phase i))
+  · intro i
+    change detector w.f w.p w.i (z i i) = 1
+    rw [diag i i (inv_mul_cancel _)]
+    exact detector_one _ _ _
+  · intro i j
+    exact detector_bound _ _ _ w.count _ (phase i j).unit
+  intro i j e hit
+  obtain ⟨r,lo,hi,mom⟩ := first_order s b (safe i j) w.long en tiny (phase i j)
+    (thin i j e) hit
+  exact detector_small _ _ _ w.count w.pos w.half w.long w.good lo hi mom w.low w.room
+
+end Spectrum
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end
+
+/-! Multiply the Gram powers by the real detector. A factor two in its bound is absorbed by a slightly tighter ordinary correlation threshold. -/
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations.Faster
+open BGT.Gap.Power.Rotations.Sketch
+open Finset Filter Real
+open scoped Pointwise
+
+open Module
+
+open scoped BigOperators RealInnerProductSpace
+namespace Sketch
+
+open scoped ComplexConjugate Classical
+
+namespace Spectrum
+
+open ContinuousLinearMap InnerProductSpace
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {U V : Rot E} {X Y J K : E →L[ℝ] E} {x : E} {z : ℂ}
+variable [Nontrivial E] {I F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] {H Q N t m k M : ℕ} {a ε θ u : ℝ} {D : Finset (Rot E)}
+
+theorem Screen.rank [Fintype I] (w : Screen (Labels E) Q H N m t ε a)
+    (s : ScalarList J K) (b : Early D J ε θ) (en : 0 ≤ ε) (tiny : ε ≤ 1/100)
+    (f : I → Rot E) (safe : ∀ i j, EarlyOrbit D J H Q ((f i)⁻¹ * f j))
+    (thin : ∀ i j, i ≠ j → bias J ((f i)⁻¹ * f j) ≤ 1/100)
+    (v : I → F) (unit : ∀ i, ‖v i‖ = 1)
+    (deg : orderDegree N t Q m ≤ M) (kp : 0 < k) (decay : a^N ≤ u^k)
+    (pair : ∀ i j, i ≠ j → 2*|⟪v i,v j⟫| ≤ u ∨ Resonance J Q ((f i)⁻¹*f j))
+    (small : 2*(filterRank (finrank ℝ E) (finrank ℝ F) k M:ℝ)*(u^k)^2 ≤ 1) :
+    Fintype.card I ≤ 2*filterRank (finrank ℝ E) (finrank ℝ F) k M := by
+  obtain ⟨W,p,one,rows⟩ := coordinate_space f (stdOrthonormalBasis ℝ E)
+  rw [Fintype.card_fin] at p
+  obtain ⟨T,mem,diag,bound,hit⟩ := w.matrix s b en tiny f safe thin one rows
+  have corr (i j : I) (ne : i ≠ j) : |⟪v i,v j⟫^k*T i j| ≤ u^k := by
+    rw [abs_mul,abs_pow]
+    rcases pair i j ne with e|e
+    · have cap : |T i j| ≤ 2^k := (bound i j).trans
+        (le_self_pow₀ (by norm_num) kp.ne')
+      refine (mul_le_mul_of_nonneg_left cap (by positivity : 0 ≤ |⟪v i,v j⟫|^k)).trans ?_
+      rw [mul_comm,← mul_pow]
+      exact pow_le_pow_left₀ (by positivity) e _
+    have l : |⟪v i,v j⟫| ≤ 1 := by simpa [unit] using abs_real_inner_le_norm (v i) (v j)
+    exact (mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ (abs_nonneg _) l)).trans
+      ((hit i j ne e).trans decay)
+  have g := polynomial_code (a := u) (stdOrthonormalBasis ℝ F) v unit p M k T
+    (fun i => row_power_mono one deg (mem i)) diag corr
+  rw [Sym.card_sym_eq_choose,Fintype.card_fin] at g
+  exact g (by simpa only [filterRank,Nat.cast_mul,Nat.cast_pow,Nat.cast_add,Nat.cast_one] using small)
+
+end Spectrum
+end Sketch
+end BGT.Gap.Power.Rotations.Faster
+end

@@ -22,27 +22,32 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
 variable [DecidableEq (Rot F)]
 
 theorem rank_stop (dim : finrank ℝ F ≤ t^3000001) (idx : i < stageCount t)
-    (bits : t^4536000 ≤ 32*t^3000001*finrank ℝ F)
-    (dens : Dense (t^3000001) (t^4536000) (finrank ℝ F)
+    (bits : t^4512400 ≤ 32*t^3000001*finrank ℝ F)
+    (dens : Dense (t^3000001) (t^4512400) (finrank ℝ F)
       (finrank ℝ F) (price s A ((outer big).ρ i)))
-    (reserve : i+t^718000 < stageCount t ∨ i+t^681500 < stageCount t ∧
-      t^4570000 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4570000)
+    (reserve : i+t^740550 < stageCount t ∨ i+t^721450 < stageCount t ∧
+      t^4521900 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4521900)
         (finrank ℝ F) (finrank ℝ F) (price s A ((outer big).ρ i)) ∨
-      i+t^521500 < stageCount t ∧
-      t^4644000 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4644000)
+      i+t^691350 < stageCount t ∧
+      t^4560000 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4560000)
+        (finrank ℝ F) (finrank ℝ F) (price s A ((outer big).ρ i)) ∨
+      i+t^568950 < stageCount t ∧
+      t^4617300 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4617300)
         (finrank ℝ F) (finrank ℝ F) (price s A ((outer big).ρ i)))
-    (stop : ¬ ConvexSplit (outer big) (t^1533949) t blockRank i s A) (ctrl : Pressure big i s A 2) :
+    (stop : ¬ ConvexSplit (outer big) (t^1510349) t blockRank i s A) (ctrl : Pressure big i s A 2) :
     SecondBlock big i (blockRank (Nat.log t (finrank ℝ F))) ((outer big).ρ i) s A := by
   have p : 0 < t := by omega
-  have hi : i*t^2262991 < t^3000001 := by
-    refine (Nat.mul_lt_mul_of_pos_right idx (by positivity : 0 < t^2262991)).trans_eq ?_
+  have hi : i*t^2255641 < t^3000001 := by
+    refine (Nat.mul_lt_mul_of_pos_right idx (by positivity : 0 < t^2255641)).trans_eq ?_
     unfold stageCount
     rw [← pow_add]
   have width := outer_width big hi
   refine ⟨dim,idx,?_,rank_entry big _ bits,rfl,by linarith only [width],by linarith only [width],
     dens.linear_bits big (by decide),second_stable big stop,ctrl.weaken⟩
   exact reserve.imp_right fun both => both.imp
+    (fun h => ⟨h.1,near_entry big _ h.2.1,h.2.2.linear_bits big (by decide)⟩)
+    (fun rest => rest.imp
     (fun h => ⟨h.1,dense_entry big _ h.2.1,h.2.2.linear_bits big (by decide)⟩)
-    (fun h => ⟨h.1,last_entry big _ h.2.1,h.2.2.linear_bits big (by decide)⟩)
+    (fun h => ⟨h.1,last_entry big _ h.2.1,h.2.2.linear_bits big (by decide)⟩))
 
 end BGT.Gap.Power.Rotations

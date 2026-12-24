@@ -28,7 +28,7 @@ variable [FiniteDimensional ℝ E]
 theorem mirror_test (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (flip : Admissible Q J K U) (nx : ‖x‖ ≤ 1) (ny : ‖y‖ ≤ 1) :
     |law.mean (fun V => ⟪V⁻¹ x,y⟫^2) -
-      law.mean (fun V => ⟪V⁻¹ (U⁻¹ x),y⟫^2)| ≤ (tower t 796810)⁻¹ := by
+      law.mean (fun V => ⟪V⁻¹ (U⁻¹ x),y⟫^2)| ≤ (tower t 766684)⁻¹ := by
   have fit : Fintype.card (Fin 2) ≤ momentOrder t (finrank ℝ E) := by
     rw [Fintype.card_fin]
     exact (by decide : 2 ≤ 6000001).trans (big.trans
@@ -42,7 +42,7 @@ theorem mirror_test (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
 
 theorem mirror_move (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (flip : Admissible Q J K U) (nx : ‖x‖ ≤ 1) (nb : ‖B‖ ≤ 1) :
-    beam law B x - beam law B (U⁻¹ x) ≤ dR E * (tower t 796810)⁻¹ := by
+    beam law B x - beam law B (U⁻¹ x) ≤ dR E * (tower t 766684)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   unfold beam
   simp_rw [ray_square_sum b B]
@@ -59,7 +59,7 @@ theorem mirror_move (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
 theorem mirror_split [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (p : P = forbidden J K Q) (nx : ‖x‖ ≤ 1) (nb : ‖B‖ ≤ 1)
-    (dust : dR E*(tower t 796810)⁻¹ ≤ δ) :
+    (dust : dR E*(tower t 766684)⁻¹ ≤ δ) :
     beam law B x ≤ beam law B (P.starProjection x) +
       ‖Pᗮ.starProjection x‖^2*(2*‖frame B‖^2+δ)+δ := by
   obtain ⟨U,hU,flip⟩ := kernel_flip s p x

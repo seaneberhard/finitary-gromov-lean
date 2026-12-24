@@ -173,10 +173,10 @@ theorem tier_tail (lo : 3 ≤ u) (big : 6000001 ≤ t) (dim : d ≤ t^300001)
   rw [← pow_succ',← pow_succ]
   exact tower_raise big (by omega) (by omega)
 
-theorem tier_dust (lo : 3 ≤ u) (hi : u ≤ 14182) (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
-    2*(tower t 14232)⁻¹ ≤ ((2:ℝ)^(t^u))⁻¹ ∧ (d:ℝ)*(2*(tower t 14232)⁻¹) ≤ 1 := by
+theorem tier_dust (lo : 3 ≤ u) (hi : u ≤ 19122) (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
+    2*(tower t 19172)⁻¹ ≤ ((2:ℝ)^(t^u))⁻¹ ∧ (d:ℝ)*(2*(tower t 19172)⁻¹) ≤ 1 := by
   have m : 2 ≤ tower t u := (by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big _ (by omega))
-  have a : 2*(tower t 14232)⁻¹ ≤ (tower t u)⁻¹ := by
+  have a : 2*(tower t 19172)⁻¹ ≤ (tower t u)⁻¹ := by
     rw [← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
     exact (mul_le_mul_of_nonneg_right m (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by omega) (by omega)))
@@ -541,7 +541,7 @@ theorem DiagonalLift.restrict_tail [Nonempty D] (f : DiagonalLift I W D)
     ∃ Y : Tail j D, ∀ x, deep j Y x =
       deep (⟨f.inc j.val,f.inj.ne j.prop⟩ : {l // l ≠ f.inc i}) X (f.fill a x) := by
   let v : {l // l ≠ f.inc i} := ⟨f.inc j.val,f.inj.ne j.prop⟩
-  obtain ⟨h,k⟩ := deep_ignores v X
+  obtain ⟨h,k⟩ := last_pass_ignores v X
   refine ignored_tail j (fun x => deep v X (f.fill a x)) ?_ ?_
   · intro x d
     simp only [f.update_fill]

@@ -115,7 +115,7 @@ theorem mass_lists (a : Ready big i h s U J K) (b : OrthonormalBasis D ℝ E)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
     (fixed : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (blockTrack t i h*tower t 493960))
+        (blockTrack t i h*tower t 497960))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
     ∃ u : I → Table (Fin (t^2094864)) D,
       ‖sampled u v - raw v‖^2 ≤
@@ -651,9 +651,9 @@ theorem freeze [Nonempty D] (ne : s.Nonempty) (U : L → Rot E)
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^493730)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^497730)
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 493960))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 497960))
     (u : I → Table (Fin (t^624000)) D)
     (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^624000))) :
     ∃ r ⊆ s, r.Nonempty ∧
@@ -681,7 +681,7 @@ theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
   have p := padded_motion b (mul_nonneg ((block_δ big i).le.trans (block_base big i h))
     (tower_pos _ _).le) (test _ m) (fix y hy x hx) (pad_cost big d d) (pad_cost big sz d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 493740) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 497740) (by decide)
     (test_small big a.index a.stage) (by positivity) (array_size big d ord)))
 
 end Sketch
@@ -774,7 +774,7 @@ variable {E L : Type} [Finite L] [NormedAddCommGroup E] [InnerProductSpace ℝ E
 
 theorem scalar_cut (a : Ready big i h s U J K)
     (symm : D.toLinearMap.IsSymmetric)
-    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 493960)) :
+    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 497960)) :
     ∃ (θ : ℝ) (P : Submodule ℝ E), |θ| ≤ ‖D‖ ∧ finrank ℝ P < 2*t^(splitSize t (finrank ℝ E)) ∧
       ‖Pᗮ.starProjection * (D-θ • 1)‖ ≤ (tower t 4)⁻¹ := by
   let p := blockStages (splitSize t (finrank ℝ E)) big a.dim a.index
@@ -783,8 +783,8 @@ theorem scalar_cut (a : Ready big i h s U J K)
   have f : (finrank ℝ E : ℝ)^2*(p.g⁻¹*(2*p.test h)) ≤
       (outer big).τ i-4*blockTrack t i h :=
     le_sub_iff_add_le.mpr (p.fit h a.stage _ le_rfl)
-  have tiny : blockTrack t i h * tower t 493960 ≤ 2*p.test h := by
-    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 493960 ≤ 494035))
+  have tiny : blockTrack t i h * tower t 497960 ≤ 2*p.test h := by
+    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 497960 ≤ 498035))
       ((block_δ big i).le.trans (block_base big i h))).trans ?_
     exact le_mul_of_one_le_left (p.ep _ a.stage) (by norm_num)
   have g (y) (hy : y ∈ s) : ‖D*op ((U x)⁻¹*U y)-op ((U x)⁻¹*U y)*D‖ ≤ 2*p.test h :=

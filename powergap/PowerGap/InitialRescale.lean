@@ -25,23 +25,23 @@ private theorem change_base {x y r p i j : ℕ} (xp : 0 < x) (rp : r ≠ 0)
   exact (Nat.pow_le_pow_left high i).trans
     ((pow_mul _ _ _).symm.trans_le (Nat.pow_le_pow_right xp line))
 
-theorem initial_rescale (start : 2*5030004+1 ≤ a) (base : a^7 ≤ t)
+theorem initial_rescale (start : 2*5014624+1 ≤ a) (base : a^7 ≤ t)
     (big : 6000001 ≤ t) (lower : t ≤ u) (dim : m ≤ t^3000000)
-    (low : m ≤ u^2690000)
+    (low : m ≤ u^2694900)
     (pack : ∀ v ≥ a, ∀ x ≥ v,
-      CoveredProducts (2^(v^1016500)) (v^2999941) (2^(x^5029964)) (x^5030004)) :
-    CoveredProducts (2^(t^1512398)) m (2^(u^4512400)) (u^4512404) := by
+      CoveredProducts (2^(v^1013300)) (v^2999941) (2^(x^5014584)) (x^5014624)) :
+    CoveredProducts (2^(t^1506598)) m (2^(u^4506600)) (u^4506604) := by
   have ap : 0 < a := by omega
   have tp : 0 < t := by omega
   have up : 0 < u := by omega
   have at₀ : a ≤ t := (Nat.le_self_pow (by decide) a).trans base
-  have fit : a^5030004 ≤ u^4512404 := by
-    refine le_trans ?_ (Nat.pow_le_pow_left (base.trans lower) 4512404)
+  have fit : a^5014624 ≤ u^4506604 := by
+    refine le_trans ?_ (Nat.pow_le_pow_left (base.trans lower) 4506604)
     rw [← pow_mul]
     exact Nat.pow_le_pow_right ap (by decide)
   obtain ⟨x,xq,xf,xc⟩ := Fractional.round (by decide) start fit
-  have upper : x^5030004 ≤ u^4512405 := by
-    rw [show 4512405=4512404+1 by decide,pow_succ' u 4512404]
+  have upper : x^5014624 ≤ u^4506605 := by
+    rw [show 4506605=4506604+1 by decide,pow_succ' u 4506604]
     exact xc.trans (Nat.mul_le_mul_right _ (by omega))
   have size : t^2999941 ≤ t^3000000 := Nat.pow_le_pow_right tp (by decide)
   obtain ⟨w,wq,wf,wc⟩ := Fractional.round (by decide)
@@ -58,11 +58,11 @@ theorem initial_rescale (start : 2*5030004+1 ≤ a) (base : a^7 ≤ t)
       exact dim.trans wf
     rw [show v=x from min_eq_right h]
     exact low.trans (change_base (show 0 < x by omega) (by decide) xf (by decide))
-  have height : 2^(v^1016500) ≤ 2^(t^1512398) := by
+  have height : 2^(v^1013300) ≤ 2^(t^1506598) := by
     apply Nat.pow_le_pow_right (by decide)
-    exact (Nat.pow_le_pow_left (min_le_left w x) 1016500).trans
+    exact (Nat.pow_le_pow_left (min_le_left w x) 1013300).trans
       (change_base tp (by decide) top (by decide))
-  have cost : x^5029964 ≤ u^4512400 := change_base up (by decide) upper (by decide)
+  have cost : x^5014584 ≤ u^4506600 := change_base up (by decide) upper (by decide)
   intro F _ _ _ _ W B sz card sep cover
   apply lt_of_lt_of_le _ (Nat.pow_le_pow_right (by decide : 0 < 2) cost)
   refine pack v vq x vx W B (sz.trans md) (card.trans (Nat.pow_le_pow_right (by decide) xf)) sep ?_
@@ -71,7 +71,7 @@ theorem initial_rescale (start : 2*5030004+1 ≤ a) (base : a^7 ≤ t)
   refine ⟨Y,mem,err.trans ?_⟩
   rw [← one_div,← one_div]
   exact one_div_le_one_div_of_le (by positivity)
-    (pow_le_pow_left₀ (by positivity : 0 ≤ (↑(2^(v^1016500):ℕ):ℝ)) (Nat.cast_le.mpr height) _)
+    (pow_le_pow_left₀ (by positivity : 0 ≤ (↑(2^(v^1013300):ℕ):ℝ)) (Nat.cast_le.mpr height) _)
 
 end Sketch
 end BGT.Gap.Power.Rotations

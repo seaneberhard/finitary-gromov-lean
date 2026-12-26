@@ -131,7 +131,7 @@ theorem terminal_transfer (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^R)) (fineBits boundDim v R x))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (blocks : c.card ≤ u^3000001)
-    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^279050)) 
+    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^279050))
     (rich : u*u^3000001 ≤ B) (price : boundDim*(2*v^R)*c.card ≤ B) :
     ∃ W ⊆ C^(2^(u^279080)), UDSeparated W (invPower (u^18000000) 5) ∧
       (∀ X ∈ W, Motion P c X (wordEps (u^279098))) ∧ 2^B ≤ W.card := by
@@ -255,12 +255,12 @@ variable {a b i j u v x y : ℕ}
 /-- A shorter dimension scale for the local counting argument. -/
 def NestedScale (u : ℕ) : Prop :=
   ∀ v ≥ u, ∀ m : ℕ, m ≤ v^500000 → v^500000 ≤ 2*m → ∀ x ≥ v,
-      CoveredProducts (2^(v^48670)) m (2^(m*x^465012)) (fineBits m v 465012 x)
+      CoveredProducts (2^(v^48418)) m (2^(m*x^461345)) (fineBits m v 461345 x)
 
 theorem cutoff_power (ha : 24 ≤ a) (hb : 14*a ≤ b) :
-    2*5790004+1 ≤ 6000001+2^a ∧ (6000001+2^a)^7 ≤ 6000001+2^b := by
-  have h : 2*5790004+1 ≤ 2^a :=
-    (by decide : 2*5790004+1 ≤ (2:ℕ)^24).trans (Nat.pow_le_pow_right (by decide) ha)
+    2*5768004+1 ≤ 6000001+2^a ∧ (6000001+2^a)^7 ≤ 6000001+2^b := by
+  have h : 2*5768004+1 ≤ 2^a :=
+    (by decide : 2*5768004+1 ≤ (2:ℕ)^24).trans (Nat.pow_le_pow_right (by decide) ha)
   have t : 6000001+2^a ≤ (2^a)^2 := by
     rw [sq]
     exact (show 6000001+2^a ≤ 2*2^a by omega).trans (Nat.mul_le_mul_right _ (by omega))
@@ -268,59 +268,59 @@ theorem cutoff_power (ha : 24 ≤ a) (hb : 14*a ≤ b) :
   rw [← pow_mul,← pow_mul,show a*(2*7) = 14*a by omega]
   exact (Nat.pow_le_pow_right (by decide : 0 < 2) hb).trans (Nat.le_add_left _ _)
 
-theorem nested_round (big : 2*5790004+1 ≤ a) (lower : a^7 ≤ v) :
-    ∃ w : ℕ, a ≤ w ∧ v^965020 ≤ w^5790004 ∧ w^5790004 ≤ v^965021 := by
+theorem nested_round (big : 2*5768004+1 ≤ a) (lower : a^7 ≤ v) :
+    ∃ w : ℕ, a ≤ w ∧ v^961353 ≤ w^5768004 ∧ w^5768004 ≤ v^961354 := by
   have ap : 0 < a := by omega
   have av : a ≤ v := (Nat.le_self_pow (by decide) a).trans lower
-  have high : a^5790004 ≤ v^965020 := by
-    refine le_trans ?_ (Nat.pow_le_pow_left lower 965020)
+  have high : a^5768004 ≤ v^961353 := by
+    refine le_trans ?_ (Nat.pow_le_pow_left lower 961353)
     rw [← pow_mul]
     exact Nat.pow_le_pow_right ap (by decide)
   obtain ⟨w,hw,lo,hi⟩ := Fractional.round (by decide) big high
   refine ⟨w,hw,lo,hi.trans ?_⟩
-  rw [show 965021=965020+1 by decide,pow_succ' v 965020]
+  rw [show 961354=961353+1 by decide,pow_succ' v 961353]
   exact Nat.mul_le_mul_right _ (by omega)
 
-theorem nested_compare (p : 0 < v) (bound : a^5790004 ≤ v^965021)
-    (fit : 965021*i ≤ 5790004*j) : a^i ≤ v^j := by
-  apply (Nat.pow_le_pow_iff_left (by decide : (5790004:ℕ) ≠ 0)).mp
+theorem nested_compare (p : 0 < v) (bound : a^5768004 ≤ v^961354)
+    (fit : 961354*i ≤ 5768004*j) : a^i ≤ v^j := by
+  apply (Nat.pow_le_pow_iff_left (by decide : (5768004:ℕ) ≠ 0)).mp
   rw [← pow_mul,← pow_mul,mul_comm i,mul_comm j,pow_mul a]
   exact (Nat.pow_le_pow_left bound i).trans
     ((pow_mul _ _ _).symm.trans_le (Nat.pow_le_pow_right p fit))
 
-theorem nested_dim (p : 0 < v) (low : v^965020 ≤ a^5790004)
-    (fit : i*5790004 ≤ 965020*j) : v^i ≤ a^j := by
-  apply (Nat.pow_le_pow_iff_left (by decide : (5790004:ℕ) ≠ 0)).mp
+theorem nested_dim (p : 0 < v) (low : v^961353 ≤ a^5768004)
+    (fit : i*5768004 ≤ 961353*j) : v^i ≤ a^j := by
+  apply (Nat.pow_le_pow_iff_left (by decide : (5768004:ℕ) ≠ 0)).mp
   rw [← pow_mul,← pow_mul,mul_comm j,pow_mul a]
   exact (Nat.pow_le_pow_right p fit).trans
-    ((pow_mul v 965020 j).le.trans (Nat.pow_le_pow_left low j))
+    ((pow_mul v 961353 j).le.trans (Nat.pow_le_pow_left low j))
 
-theorem nested_scale (big : 2*5790004+1 ≤ a) (lower : a^7 ≤ u)
-    (h' : ∀ w ≥ a, ∀ z ≥ w, CoveredProducts (2^(w^292000)) (w^2999941)
-      (2^(z^5789940)) (z^5790004)) :
+theorem nested_scale (big : 2*5768004+1 ≤ a) (lower : a^7 ≤ u)
+    (h' : ∀ w ≥ a, ∀ z ≥ w, CoveredProducts (2^(w^290500)) (w^2999941)
+      (2^(z^5767940)) (z^5768004)) :
     NestedScale u := by
   intro v le
   have up : 0 < u := lt_of_lt_of_le (pow_pos (by omega : 0 < a) 7) lower
   have vp : 0 < v := up.trans_le le
   have av : a ≤ v := (Nat.le_self_pow (by decide) a).trans (lower.trans le)
   obtain ⟨w,aw,wlo,whi⟩ := nested_round big (lower.trans le)
-  have height : 2^(w^292000) ≤ 2^(v^48670) :=
+  have height : 2^(w^290500) ≤ 2^(v^48418) :=
     Nat.pow_le_pow_right (by decide) (nested_compare vp whi (by decide))
   have size : v^500000 ≤ w^2999941 := nested_dim vp wlo (by decide)
   intro m dim wide
-  refine fineBits_cover (G:=465011) (by omega) (by omega) (by decide) wide ?_ dim
+  refine fineBits_cover (G:=461344) (by omega) (by omega) (by decide) wide ?_ dim
   intro x vx
   have xp : 0 < x := vp.trans_le vx
   obtain ⟨z,_,zlo,zhi⟩ := nested_round big (lower.trans (le.trans vx))
-  have hi : (max w z)^5790004 ≤ x^965021 := by
+  have hi : (max w z)^5768004 ≤ x^961354 := by
     rcases le_total w z with b|b
     · rwa [max_eq_right b]
     rw [max_eq_left b]
     exact whi.trans (Nat.pow_le_pow_left vx _)
-  have cost : (max w z)^5789940 ≤ x^(500000+465011) :=
+  have cost : (max w z)^5767940 ≤ x^(500000+461344) :=
     nested_compare xp hi (by decide)
-  have fine : x^(500000+465011+4) ≤ (max w z)^5790004 :=
-    (Nat.pow_le_pow_right xp (by decide : 500000+465011+4 ≤ 965020)).trans
+  have fine : x^(500000+461344+4) ≤ (max w z)^5768004 :=
+    (Nat.pow_le_pow_right xp (by decide : 500000+461344+4 ≤ 961353)).trans
       (zlo.trans (Nat.pow_le_pow_left (le_max_right _ _) _))
   intro F _ _ _ _ W B sz card sep cover
   apply lt_of_lt_of_le _ (Nat.pow_le_pow_right (by decide : 0 < 2) cost)
@@ -331,7 +331,7 @@ theorem nested_scale (big : 2*5790004+1 ≤ a) (lower : a^7 ≤ u)
   refine ⟨Y,mem,err.trans ?_⟩
   rw [← one_div,← one_div]
   exact one_div_le_one_div_of_le (by positivity)
-    (pow_le_pow_left₀ (by positivity : 0 ≤ (↑(2^(w^292000):ℕ):ℝ)) (Nat.cast_le.mpr height) _)
+    (pow_le_pow_left₀ (by positivity : 0 ≤ (↑(2^(w^290500):ℕ):ℝ)) (Nat.cast_le.mpr height) _)
 
 end Sketch
 end BGT.Gap.Power.Rotations.Swift
@@ -358,7 +358,7 @@ theorem pilot_scale {u : ℕ} (base : divisorBase ≤ u) : NestedScale u := by
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by decide)
-  have start : 2*5790004+1 ≤ Thin.Sketch.divisorBase ∧ Thin.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5768004+1 ≤ Thin.Sketch.divisorBase ∧ Thin.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Thin.Sketch.divisorBase_eq,divisorBase_eq]
     exact cutoff_power ha hb
   apply nested_scale start.1 (start.2.trans base)
@@ -404,11 +404,11 @@ variable {u e d i r b B v x y : ℕ}
 theorem pilot_payment (pilot : NestedScale u) (big : 6000001 ≤ u)
     (low : 500000 ≤ r) (high : r ≤ 2814500)
     (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
-    (amount : (r+1)*465012 ≤ 500000*(B-(r+3))) :
+    (amount : (r+1)*461345 ≤ 500000*(B-(r+3))) :
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*48670 ≤ 500000*279200 :=
+  have span : (r+1)*48418 ≤ 500000*279200 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -417,10 +417,10 @@ theorem pilot_payment (pilot : NestedScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 48670) (y := 279200) up e span
-  have p := cover_compare (r := r) (x := 465012) (y := B-(r+3)) up e amount
+  have q := cover_compare (r := r) (x := 48418) (y := 279200) up e span
+  have p := cover_compare (r := r) (x := 461345) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^48670)) (D := 500000) (R := 465012) big sz ct
+  exact make_payment (p := 2^(v^48418)) (D := 500000) (R := 461345) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)
@@ -450,7 +450,7 @@ def FastPilot (u : ℕ) : Prop := NestedScale u
 theorem fast_fee (pilot : NestedScale u) (big : 6000001 ≤ u)
     (low : 1500000 ≤ r) (high : r ≤ 2860450) (count : b ≤ u^3000001)
     (size : u^r*b ≤ u^i) (cost : u^j ≤ B)
-    (line : (r+1)*465012 ≤ 500000*(j-(i+2))) (pay : i+2 ≤ j) :
+    (line : (r+1)*461345 ≤ 500000*(j-(i+2))) (pay : i+2 ≤ j) :
     TermPayment u B (2*u^r) b := by
   have up : 0 < u := by omega
   have uq : 2*500000+1 ≤ u^3 := (by decide : 2*500000+1 ≤ 6000001).trans
@@ -464,15 +464,15 @@ theorem fast_fee (pilot : NestedScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     rw [← Nat.mul_assoc] at c
     exact c.trans (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u))
-  have length : v^48670 ≤ u^279050 :=
-    cover_compare (r:=r) (x:=48670) (y:=279050) up e
+  have length : v^48418 ≤ u^279050 :=
+    cover_compare (r:=r) (x:=48418) (y:=279050) up e
       ((Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide))
-  have cap : v^465012 ≤ u^(j-(i+2)) := cover_compare (r:=r) (x:=465012) (y:=j-(i+2)) up e line
+  have cap : v^461345 ≤ u^(j-(i+2)) := cover_compare (r:=r) (x:=461345) (y:=j-(i+2)) up e line
   have vp : u ≤ v := (Nat.le_self_pow (by decide) _).trans vq
-  refine ⟨count,v,500000,465012,2^(v^48670),2*u^r,by decide,by decide,by decide,f,
+  refine ⟨count,v,500000,461345,2^(v^48418),2*u^r,by decide,by decide,by decide,f,
     fun x hx => pilot v vp (2*u^r) f c x hx,vq,by positivity,
     Nat.pow_le_pow_right (by decide) length,le_refl _,?_⟩
-  rw [show 2*u^r*(2*v^465012)*b = 4*(u^r*b)*v^465012 by ring]
+  rw [show 2*u^r*(2*v^461345)*b = 4*(u^r*b)*v^461345 by ring]
   have p : 4 ≤ u^2 := (by omega : 4 ≤ u).trans (Nat.le_self_pow (by decide) u)
   refine (Nat.mul_le_mul (Nat.mul_le_mul p size) cap).trans ?_
   rw [← pow_add,← pow_add,show 2+i+(j-(i+2)) = j by omega]

@@ -29,27 +29,27 @@ set_option exponentiation.threshold 25000000
 variable {v u d B L R A : ℕ}
 
 theorem local_inputs (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) (hi : u ≤ 2^t) :
-    t^4 ≤ u^3000001 ∧ u^3000001 ≤ (2^t)^14900000 ∧ t^12 ≤ u^765730 ∧
-    120000000*u^765730 ≤ u^765905 ∧ 104*u^765730+t^7 ≤ 2^(t^2) ∧
-    t^8 ≤ u^765905 ∧ 0 < u^765730 := by
+    t^4 ≤ u^3000001 ∧ u^3000001 ≤ (2^t)^14900000 ∧ t^12 ≤ u^757700 ∧
+    120000000*u^757700 ≤ u^757875 ∧ 104*u^757700+t^7 ≤ 2^(t^2) ∧
+    t^8 ≤ u^757875 ∧ 0 < u^757700 := by
   have tp : 0 < t := by omega
   have a := (Nat.le_self_pow (by decide : (14900000:ℕ) ≠ 0) t).trans lo
   have up : 0 < u := by omega
-  have b : t^12 ≤ u^765730 := (Nat.pow_le_pow_right tp
+  have b : t^12 ≤ u^757700 := (Nat.pow_le_pow_right tp
     (by decide : 12 ≤ 14900000)).trans (lo.trans (Nat.le_self_pow
-      (by decide : (765730:ℕ) ≠ 0) u))
+      (by decide : (757700:ℕ) ≠ 0) u))
   have q : 120000000 ≤ u := (by decide : 120000000 ≤ 6000001^2).trans ((Nat.pow_le_pow_left
     big 2).trans ((Nat.pow_le_pow_right tp (by decide : 2 ≤ 14900000)).trans lo))
-  have c : 120000000*u^765730 ≤ u^765905 :=
-    (Nat.mul_le_mul_right (u^765730) q).trans ((pow_succ' u 765730).symm.trans_le
-      (Nat.pow_le_pow_right up (by decide : 765730+1 ≤ 765905)))
+  have c : 120000000*u^757700 ≤ u^757875 :=
+    (Nat.mul_le_mul_right (u^757700) q).trans ((pow_succ' u 757700).symm.trans_le
+      (Nat.pow_le_pow_right up (by decide : 757700+1 ≤ 757875)))
   refine ⟨(Nat.pow_le_pow_right tp (by decide : 4 ≤ 14900000)).trans (lo.trans
       (Nat.le_self_pow (by decide : (3000001:ℕ) ≠ 0) u)),
     (Nat.pow_le_pow_left hi 3000001).trans (Nat.pow_le_pow_right (by positivity) (by decide)),
     b,c,?_,(Nat.pow_le_pow_right tp (by decide : 8 ≤ 12)).trans (b.trans
       (Nat.pow_le_pow_right up (by decide))),by positivity⟩
   have w := (Nat.pow_le_pow_right tp (by decide : 7 ≤ 12)).trans b
-  refine le_trans (by omega : 104*u^765730+t^7 ≤ u^765905) ((Nat.pow_le_pow_left hi _).trans ?_)
+  refine le_trans (by omega : 104*u^757700+t^7 ≤ u^757875) ((Nat.pow_le_pow_left hi _).trans ?_)
   rw [← pow_mul,sq t]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 

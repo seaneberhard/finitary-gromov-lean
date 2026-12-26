@@ -27,11 +27,11 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {A₀ B₀ : MomentGrid} {M₀ : ℕ} {δ : ℝ}
 
 open scoped commutatorElement
-variable [Nontrivial E]
+variable [Nontrivial E] {L₂ : ℕ}
 
 theorem Certified.commutator (s : ScalarList J K) (u : Commute J (op U))
-    (t : Certified N M₀ L δ (startGrid J V U) (endGrid J V U)) (v : TwoTraces J V) :
-    Strong N M₀ L ⁅V,U⁆ := by
+    (t : Certified N M₀ L L₂ δ (startGrid J V U) (endGrid J V U)) (v : TwoTraces J V) :
+    Strong N M₀ L₂ ⁅V,U⁆ := by
   have a : SmallStart (startGrid J V U) := by
     apply both_start (start_init s _ _) _ _ (fun m => start_bound s _ _ m 0)
     · rw [start_col,traces_first]; exact v.1
@@ -43,8 +43,8 @@ theorem Certified.commutator (s : ScalarList J K) (u : Commute J (op U))
   exact t.light E J _ (small_mix a true) (small_mix b false) (start_row J V U)
 
 theorem Certified.mixed (s : ScalarList J K) (u : Commute J (op U))
-    (t : Certified N M₀ L δ (mixGrid J V W U) (flipGrid J V W U))
-    (v : bias J V ≤ 1/100) (w : TwoTraces J W) : Strong N M₀ L (V*U*W*U⁻¹) :=
+    (t : Certified N M₀ L L₂ δ (mixGrid J V W U) (flipGrid J V W U))
+    (v : bias J V ≤ 1/100) (w : TwoTraces J W) : Strong N M₀ L₂ (V*U*W*U⁻¹) :=
   t.light E J _ (mix_start s v W U) (flip_start s u w V) (mix_row J V W U)
 
 end Disc

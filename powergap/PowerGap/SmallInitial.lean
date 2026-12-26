@@ -37,8 +37,8 @@ theorem pilot_fine (up : 0 < u) (xf : u^r ≤ v^300001)
     ((pow_mul u r y).le.trans (Nat.pow_le_pow_left xf y))
 
 theorem initial_cover (base : divisorBase ≤ t) (big : 6000001 ≤ t)
-    (lower : t ≤ u) (m : ℕ) (dim : m ≤ t^3000000) (_mp : 0 < m) (low : m ≤ u^2690000) :
-    CoveredProducts (2^(t^1512398)) m (2^(u^4512400)) (u^4512404) := by
+    (lower : t ≤ u) (m : ℕ) (dim : m ≤ t^3000000) (_mp : 0 < m) (low : m ≤ u^2694900) :
+    CoveredProducts (2^(t^1506598)) m (2^(u^4506600)) (u^4506604) := by
   have ha : 24 ≤ Pace.Sketch.primeCutoff := by
     rw [Pace.Sketch.primeCutoff_eq]
     exact (by decide : 24 ≤ (2:ℕ)^5).trans (Nat.pow_le_pow_right (by decide) (by decide))
@@ -46,7 +46,7 @@ theorem initial_cover (base : divisorBase ≤ t) (big : 6000001 ≤ t)
     rw [Pace.Sketch.primeCutoff_eq,primeCutoff_eq]
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
-  have start : 2*5030004+1 ≤ Pace.Sketch.divisorBase ∧ Pace.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5014624+1 ≤ Pace.Sketch.divisorBase ∧ Pace.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Pace.Sketch.divisorBase_eq,divisorBase_eq]
     exact cutoff_power ha hb
   apply initial_rescale start.1 (start.2.trans base) big lower dim low

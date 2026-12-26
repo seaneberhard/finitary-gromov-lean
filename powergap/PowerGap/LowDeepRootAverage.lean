@@ -403,24 +403,35 @@ theorem root_bound {c : ℝ} (g : 1 ≤ c)
   rw [prod_const]
   exact pow_le_pow_right₀ g card
 
-theorem root_band (g : 2 ≤ m) (test : m^m ≤ 4*(m-1)^m)
+theorem root_band (g : 2 ≤ m) (test : m^(3*m) ≤ 32*(m-1)^(3*m))
     (h : ∀ p ∈ s, m^2 ≤ p) (l : ∀ p ∈ s, p < (2*m)^2) :
-    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (8*m) := by
+    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (5*m) := by
   have r : ∀ p ∈ s, 2 ≤ p := fun p hp =>
     (le_trans (by decide : 2 ≤ (2:ℕ)^2) (Nat.pow_le_pow_left g _)).trans (h p hp)
-  have b := root_bound (ratio_one g) r l (fun p hp => ratio_le g (h p hp))
-  refine b.trans ?_
-  rw [show (2*m)^2 = m*(4*m) by ring,pow_mul]
-  refine (pow_le_pow_left₀ (pow_nonneg (zero_le_one.trans (ratio_one g)) _) (ratio_small g test) (4*m)).trans ?_
-  rw [show (4:ℝ) = 2^2 by norm_num,← pow_mul,← mul_assoc]
-  exact le_rfl
+  have c : s.card ≤ (3*m)*m := by
+    have sub : s ⊆ Finset.Ico (m^2) ((2*m)^2) :=
+      fun p hp => Finset.mem_Ico.mpr ⟨h p hp,l p hp⟩
+    have d := card_le_card sub
+    rw [Nat.card_Ico,show (2*m)^2 = 3*m*m + m^2 by ring,Nat.add_sub_cancel] at d
+    exact d
+  have pos : (0:ℝ) < ↑(m-1:ℕ) := by exact_mod_cast (by omega : 0 < m-1)
+  have u : bandRatio m ^ (3*m) ≤ 32 := by
+    rw [bandRatio,div_pow,div_le_iff₀ (pow_pos pos _)]
+    exact_mod_cast test
+  refine (Finset.prod_le_prod₀ (fun p hp => (rootFactor_pos (r p hp)).le)
+    (fun p hp => ratio_le g (h p hp))).trans ?_
+  rw [prod_const]
+  refine (pow_le_pow_right₀ (ratio_one g) c).trans ?_
+  rw [pow_mul]
+  refine (pow_le_pow_left₀ (pow_nonneg (zero_le_one.trans (ratio_one g)) _) u m).trans ?_
+  rw [show (32:ℝ) = 2^5 by norm_num,← pow_mul]
 
 end Spectrum
 end Sketch
 end BGT.Gap.Power.Rotations.LowDeep
 end
 
-/-! The product over small primes is at most two to the power 2048. -/
+/-! The product over small primes is at most two to the power 1292. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.LowDeep
@@ -440,7 +451,7 @@ namespace Spectrum
 variable {m : ℕ} {s : Finset ℕ}
 
 theorem initial_band (h : ∀ p ∈ s, 2 ≤ p) (l : ∀ p ∈ s, p < 4^2) :
-    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (8*4) := by
+    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (5*4+12) := by
   have each (p) (hp : p ∈ s) : rootFactor p ≤ 4 := by
     have : (2:ℝ) ≤ p := by exact_mod_cast h p hp
     exact (root_factor_le (a := 4/3) (h p hp) (by norm_num)
@@ -448,11 +459,11 @@ theorem initial_band (h : ∀ p ∈ s, 2 ≤ p) (l : ∀ p ∈ s, p < 4^2) :
   refine (root_bound (by norm_num : (1:ℝ) ≤ 4) h l each).trans ?_
   norm_num
 
-theorem next_band (g : 2 ≤ m) (test : m^m ≤ 4*(m-1)^m)
+theorem next_band (g : 2 ≤ m) (test : m^(3*m) ≤ 32*(m-1)^(3*m))
     (prev : ∀ r : Finset ℕ, (∀ p ∈ r, 2 ≤ p) → (∀ p ∈ r, p < m^2) →
-      ∏ p ∈ r, rootFactor p ≤ (2:ℝ) ^ (8*m))
+      ∏ p ∈ r, rootFactor p ≤ (2:ℝ) ^ (5*m+12))
     (h : ∀ p ∈ s, 2 ≤ p) (l : ∀ p ∈ s, p < (2*m)^2) :
-    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (8*(2*m)) := by
+    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (5*(2*m)+12) := by
   let a := s.filter (· < m^2)
   let b := s.filter (fun p => ¬ p < m^2)
   have u := prev a (fun p hp => h p (mem_filter.mp hp).1)
@@ -460,38 +471,39 @@ theorem next_band (g : 2 ≤ m) (test : m^m ≤ 4*(m-1)^m)
   have z := root_band (s := b) g test
     (fun _ hp => le_of_not_gt (mem_filter.mp hp).2)
     (fun p hp => l p (mem_filter.mp hp).1)
-  rw [← prod_filter_mul_prod_filter_not s (· < m^2), show 8*(2*m) = 8*m+8*m by omega,
+  rw [← prod_filter_mul_prod_filter_not s (· < m^2), show 5*(2*m)+12 = (5*m+12)+5*m by omega,
     pow_add]
   exact mul_le_mul u z
     (prod_nonneg (fun p hp => (rootFactor_pos (h p (mem_filter.mp hp).1)).le)) (by positivity)
 
 theorem below_8 (h : ∀ p ∈ s, 2 ≤ p) (l : ∀ p ∈ s, p < 8^2) :
-    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (8*8) :=
+    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (5*8+12) :=
   next_band (m := 4) (by decide) (by decide)
     (fun _ => initial_band) h l
 
 theorem below_16 (h : ∀ p ∈ s, 2 ≤ p) (l : ∀ p ∈ s, p < 16^2) :
-    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (8*16) :=
+    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (5*16+12) :=
   next_band (m := 8) (by decide) (by decide)
     (fun _ => below_8) h l
 
 theorem below_32 (h : ∀ p ∈ s, 2 ≤ p) (l : ∀ p ∈ s, p < 32^2) :
-    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (8*32) :=
+    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (5*32+12) :=
   next_band (m := 16) (by decide) (by decide)
     (fun _ => below_16) h l
 
 theorem below_64 (h : ∀ p ∈ s, 2 ≤ p) (l : ∀ p ∈ s, p < 64^2) :
-    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (8*64) :=
+    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (5*64+12) :=
   next_band (m := 32) (by decide) (by decide)
     (fun _ => below_32) h l
 
 theorem below_128 (h : ∀ p ∈ s, 2 ≤ p) (l : ∀ p ∈ s, p < 128^2) :
-    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (8*128) :=
+    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (5*128+12) :=
   next_band (m := 64) (by decide) (by decide)
     (fun _ => below_64) h l
 
+set_option exponentiation.threshold 512 in
 theorem below_256 (h : ∀ p ∈ s, 2 ≤ p) (l : ∀ p ∈ s, p < 256^2) :
-    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (8*256) :=
+    ∏ p ∈ s, rootFactor p ≤ (2:ℝ) ^ (5*256+12) :=
   next_band (m := 128) (by decide) (by decide)
     (fun _ => below_128) h l
 
@@ -517,35 +529,35 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 1500000 in
+set_option exponentiation.threshold 25000000 in
 theorem large_factor {p : ℕ} (hp : 256^2 ≤ p) :
-    rootFactor p ^ 2700 ≤ p := by
+    rootFactor p ^ 2820 ≤ p := by
   have h := ratio_le (m := 256) (by decide) hp
   have l : 2 ≤ p := le_trans (by decide) hp
-  refine (pow_le_pow_left₀ (rootFactor_pos l).le h 2700).trans ?_
+  refine (pow_le_pow_left₀ (rootFactor_pos l).le h 2820).trans ?_
   have pos : (0:ℝ) < ↑(256-1:ℕ) := by exact_mod_cast (by decide : 0 < 256-1)
   rw [bandRatio,div_pow,div_le_iff₀ (pow_pos pos _)]
-  have u : (256:ℕ)^2700 ≤ 256^2*(256-1)^2700 := by decide
+  have u : (256:ℕ)^2820 ≤ 256^2*(256-1)^2820 := by decide
   exact_mod_cast u.trans (Nat.mul_le_mul_right _ hp)
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 theorem large_product {q t : ℕ} (big : 6000001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^83520) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
-    (h : ∀ p ∈ s, 256^2 ≤ p) : ∏ p ∈ s, rootFactor p ≤ (t:ℝ)^84 := by
-  apply le_of_pow_le_pow_left₀ (by decide : (2700:ℕ) ≠ 0) (by positivity)
+    (bound : q ≤ t^276340) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
+    (h : ∀ p ∈ s, 256^2 ≤ p) : ∏ p ∈ s, rootFactor p ≤ (t:ℝ)^133 := by
+  apply le_of_pow_le_pow_left₀ (by decide : (2820:ℕ) ≠ 0) (by positivity)
   rw [← prod_pow,← pow_mul]
   have pos (p) (hp : p ∈ s) := rootFactor_pos (Nat.prime_of_mem_primeFactors (sub hp)).two_le
-  refine (Finset.prod_le_prod₀ (fun p hp => pow_nonneg (pos p hp).le 2700)
+  refine (Finset.prod_le_prod₀ (fun p hp => pow_nonneg (pos p hp).le 2820)
     (fun p hp => large_factor (h p hp))).trans ?_
   have d : ∏ p ∈ s, p ∣ q :=
     (Finset.prod_dvd_prod_of_subset _ _ _ sub).trans (Nat.prod_primeFactors_dvd q)
   rw [← Nat.cast_prod]
   exact_mod_cast (Nat.le_of_dvd qp d).trans (bound.trans
-    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 83520 ≤ 84*2700)))
+    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 276340 ≤ 133*2820)))
 
 theorem root_price {q t : ℕ} (big : 6000001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^83520) :
+    (bound : q ≤ t^276340) :
     ∑ a ∈ q.divisors, (√(a:ℝ))⁻¹ ≤ (t:ℝ)^192 := by
   let s := q.primeFactors
   have a := below_256 (s := s.filter (· < 256^2))
@@ -553,15 +565,15 @@ theorem root_price {q t : ℕ} (big : 6000001 ≤ t) (qp : 0 < q)
     (fun _ hp => (mem_filter.mp hp).2)
   have b := large_product big qp bound (s.filter (fun p => ¬ p < 256^2))
     (filter_subset _ _) (fun _ hp => le_of_not_gt (mem_filter.mp hp).2)
-  have h : (2:ℝ)^(8*256) ≤ (t:ℝ)^108 := by
-    have step : (2:ℕ)^(8*256) ≤ t^108 := by
-      refine (Nat.pow_le_pow_right (by decide) (by decide : 8*256 ≤ 19*108)).trans ?_
+  have h : (2:ℝ)^(5*256+12) ≤ (t:ℝ)^59 := by
+    have step : (2:ℕ)^(5*256+12) ≤ t^59 := by
+      refine (Nat.pow_le_pow_right (by decide) (by decide : 5*256+12 ≤ 22*59)).trans ?_
       rw [pow_mul]
-      exact Nat.pow_le_pow_left (le_trans (by decide : 2^19 ≤ 6000001) big) _
+      exact Nat.pow_le_pow_left (le_trans (by decide : 2^22 ≤ 6000001) big) _
     exact_mod_cast step
   refine (root_factors qp).trans ?_
   rw [← prod_filter_mul_prod_filter_not q.primeFactors (· < 256^2),
-    show 192 = 108+84 from rfl,pow_add]
+    show 192 = 59+133 from rfl,pow_add]
   exact mul_le_mul (a.trans h) b (prod_nonneg (fun p hp =>
     (rootFactor_pos (Nat.prime_of_mem_primeFactors (mem_filter.mp hp).1).two_le).le)) (by positivity)
 
@@ -587,7 +599,7 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {M q t r L : ℕ} {a b : ℝ}
 
@@ -598,7 +610,7 @@ theorem root_multiples {p : ℕ} (h : 0 < p) (L : ℕ) :
   rw [inv_mul_eq_div,le_div_iff₀ (by positivity),mul_assoc,← sq,Real.sq_sqrt g.le]
   exact_mod_cast Nat.div_mul_le_self L p
 
-theorem root_gcd (big : 6000001 ≤ t) (qp : 0 < q) (bound : q ≤ t^83520) (L : ℕ) :
+theorem root_gcd (big : 6000001 ≤ t) (qp : 0 < q) (bound : q ≤ t^276340) (L : ℕ) :
     ∑ j ∈ range L, √(q.gcd (j+1):ℝ) ≤ (t:ℝ)^192*L := by
   calc
     _ ≤ ∑ j ∈ range L, ∑ r ∈ q.divisors, if r ∣ j+1 then √(r:ℝ) else 0 := by
@@ -718,24 +730,24 @@ open scoped ComplexConjugate Classical
 
 namespace Spectrum
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 theorem weighted_divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
-    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^41660) :
+    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^138070) :
     r*q.divisors.card ≤ t^311*q := by
   have big := divisorBase_start.trans base
   have scale : 2^primeCutoff ≤ t :=
     (Nat.le_add_left _ 6000001).trans (divisorBase_eq.ge.trans base)
-  have c : (2:ℕ)^(3240*primeCutoff) ≤ t^70300 := by
+  have c : (2:ℕ)^(7200*primeCutoff) ≤ t^85850 := by
     rw [mul_comm,pow_mul]
-    exact (Nat.pow_le_pow_left scale 3240).trans (Nat.pow_le_pow_right (by omega) (by decide))
-  apply le_of_pow_le_pow_left₀ (by decide : (360:ℕ) ≠ 0) (Nat.zero_le _)
+    exact (Nat.pow_le_pow_left scale 7200).trans (Nat.pow_le_pow_right (by omega) (by decide))
+  apply le_of_pow_le_pow_left₀ (by decide : (720:ℕ) ≠ 0) (Nat.zero_le _)
   rw [mul_pow,mul_pow]
   calc
-    _ ≤ (r*q^359)*(2^(3240*primeCutoff)*q) := Nat.mul_le_mul (by
-      rw [pow_succ' r 359]
+    _ ≤ (r*q^719)*(2^(7200*primeCutoff)*q) := Nat.mul_le_mul (by
+      rw [pow_succ' r 719]
       exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left le _)) (divisor_degree hq.ne')
-    _ ≤ (t^41660*q^359)*(t^70300*q) := Nat.mul_le_mul
+    _ ≤ (t^138070*q^719)*(t^85850*q) := Nat.mul_le_mul
       (Nat.mul_le_mul_right _ cap) (Nat.mul_le_mul_right _ c)
     _ = _ := by rw [mul_mul_mul_comm,← pow_add,← pow_succ,← pow_mul]
 
@@ -764,10 +776,10 @@ private theorem weighted_step {j s : ℕ}
     exact mul_le_mul_of_nonneg_left
       (le_of_mul_le_mul_left l (by exact_mod_cast sp : (0:ℝ) < s)) (by positivity)
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 theorem weighted_total {L : ℕ} {W : ℕ → ℝ} {S : ℕ → ℕ} (big : 6000001 ≤ t) (scale : divisorBase ≤ t)
-    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^41660)
+    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^138070)
     (hp : 0 ≤ a) (wp : ∀ j ∈ range L, 0 ≤ W j)
     (sp : ∀ j ∈ range L, 0 < S j)
     (order : ∀ j ∈ range L, q ∣ (j+1)*S j ∨ S j = M)
@@ -922,7 +934,7 @@ theorem quality_le (A : ℕ → Prop) (W : ℕ → ℝ) (M k : ℕ)
   exact (mul_le_of_le_one_right (Nat.cast_nonneg _) u).trans
     (by exact_mod_cast local_bound A M k)
 
-theorem stable_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^41660)
+theorem stable_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^138070)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :
@@ -979,17 +991,17 @@ theorem bounded_orders (mp : 0 < M)
   exact Or.inl (clipped_dvd a step (by exact Nat.mul_pos (Nat.succ_pos _) h.1.1)
     (Nat.mul_le_mul hj h.1.2) h.2)
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
-theorem root_average (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^41760)
+theorem root_average (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^138170)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (wp : 0 ≤ W k)
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :
     ∑ j ∈ range L, W (k*(j+1)) ≤ (L:ℝ)*((t:ℝ)^193*W k) := by
   obtain ⟨q,qp,lim,rq,div⟩ := bounded_orders (A := fun i => A (k*i)) mp step
-  have bound : q ≤ t^83520 := by
-    rw [show 83520 = 41760+41760 from rfl,pow_add]
+  have bound : q ≤ t^276340 := by
+    rw [show 276340 = 138170+138170 from rfl,pow_add]
     exact lim.trans (Nat.mul_le_mul ms ms)
   have tp : 1 ≤ (t:ℝ) := by exact_mod_cast (by omega : 1 ≤ t)
   calc

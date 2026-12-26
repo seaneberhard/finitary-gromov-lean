@@ -543,7 +543,7 @@ theorem ray_flip_test (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ y,z⟫^2)| ≤
-      (tower t 487810)⁻¹ := by
+      (tower t 495810)⁻¹ := by
   let V := negateOn (fieldLine J K (x-y))
   have v := field_sign s (field_sub fx fy)
   have flip : V⁻¹ x = y := by
@@ -572,7 +572,7 @@ theorem ray_compare (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (fx : fieldLine J K x ≤ Qᗮ) (fy : fieldLine J K y ≤ Qᗮ)
     (orth : fieldLine J K x ≤ (fieldLine J K y)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) - law.mean (fun U => ‖B (U⁻¹ y)‖^2) ≤
-      dR E * (tower t 487810)⁻¹ := by
+      dR E * (tower t 495810)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]
@@ -641,7 +641,7 @@ theorem ray_unit [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nx : ‖x‖ = 1) (nb : ‖B‖ ≤ 1) (fx : x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      2*‖frame B‖^2 + dR E * (tower t 487810)⁻¹ := by
+      2*‖frame B‖^2 + dR E * (tower t 495810)⁻¹ := by
   let F := forbidden J K Q
   let P := (F ⊔ fieldLine J K x : Submodule ℝ E)ᗮ
   let b := stdOrthonormalBasis ℝ P
@@ -653,7 +653,7 @@ theorem ray_unit [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K
     unfold dR P
     exact_mod_cast (by omega : finrank ℝ E ≤ 2*finrank ℝ ↥(F ⊔ fieldLine J K x : Submodule ℝ E)ᗮ)
   have e (i) :
-      law.mean (fun U => ‖B (U⁻¹ x)‖^2) - dR E * (tower t 487810)⁻¹ ≤
+      law.mean (fun U => ‖B (U⁻¹ x)‖^2) - dR E * (tower t 495810)⁻¹ ≤
       law.mean (fun U => ‖B (U⁻¹ (b i:E))‖^2) := by
     have m : (b i:E) ∈ (forbidden J K Q)ᗮ :=
       orthogonal_le (show F ≤ F ⊔ fieldLine J K x from le_sup_left) (b i).prop
@@ -698,7 +698,7 @@ theorem ray_input (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nb : ‖B‖ ≤ 1) (fx : x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      ‖x‖^2 * (2*‖frame B‖^2 + dR E * (tower t 487810)⁻¹) := by
+      ‖x‖^2 * (2*‖frame B‖^2 + dR E * (tower t 495810)⁻¹) := by
   by_cases z : x = 0
   · simp [z,Law.mean_const]
   have p := norm_pos_iff.mpr z
@@ -720,7 +720,7 @@ theorem ray_operator (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (nb : ‖B‖ ≤ 1) (fc : ∀ x, C x ∈ (forbidden J K Q)ᗮ) :
     law.mean (fun U => ‖frame (B*op U⁻¹*C)‖^2) ≤
-      ‖frame C‖^2 * (2*‖frame B‖^2 + dR E * (tower t 487810)⁻¹) := by
+      ‖frame C‖^2 * (2*‖frame B‖^2 + dR E * (tower t 495810)⁻¹) := by
   apply le_of_mul_le_mul_left _ (dR_pos (E := E))
   rw [← expect_scale,← mul_assoc,← vec_scale]
   let b := stdOrthonormalBasis ℝ E
@@ -766,7 +766,7 @@ set_option exponentiation.threshold 25000000
 theorem shift_entry (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nz : ‖z‖ ≤ 1) (v : Admissible Q J K V) :
     |law.mean (fun U => ⟪U⁻¹ x,z⟫^2) - law.mean (fun U => ⟪U⁻¹ (V⁻¹ x),z⟫^2)| ≤
-      (tower t 487810)⁻¹ := by
+      (tower t 495810)⁻¹ := by
   have fit : Fintype.card (Fin 2) ≤ momentOrder t (finrank ℝ E) := by
     rw [Fintype.card_fin]
     exact (by decide : 2 ≤ 6000001).trans (big.trans
@@ -782,7 +782,7 @@ theorem shift_entry (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
 theorem shift_kernel (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (nx : ‖x‖ ≤ 1) (nb : ‖B‖ ≤ 1) (v : Admissible Q J K V) :
     law.mean (fun U => ‖B (U⁻¹ (V⁻¹ x))‖^2) - law.mean (fun U => ‖B (U⁻¹ x)‖^2) ≤
-      dR E * (tower t 487810)⁻¹ := by
+      dR E * (tower t 495810)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E
   simp_rw [ray_square_sum b B]
   rw [expect_sum,expect_sum,← sum_sub_distrib]

@@ -34,12 +34,12 @@ theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
   obtain ⟨rank,reserve,allow⟩ := a.remaining high b.stage b.rank
   have out := a.mass high b.toRetained
   have size := (Nat.pow_le_pow_right (by decide : 0 < 2)
-    (show t^3024794 ≤ finrank ℝ F*t^1512397 from
-      (pow_add t 1512397 1512397).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
+    (show t^3013194 ≤ finrank ℝ F*t^1506597 from
+      (pow_add t 1506597 1506597).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
   have inc := LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective
   have bits := (Nat.pow_le_pow_right (by decide : 0 < 2)
     (Nat.mul_le_mul_right _ inc)).trans out
-  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3024794)).trans_le
+  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3013194)).trans_le
     (size.trans (cost_le_card _ _ _)))
   refine ⟨big,I,E,_,e₁,e₂,e₃,_,i,h,u,B,J,K,scale,a.index,b.stage,inc.trans a.dim,
     rank,reserve,size,bits,b.units,b.left,b.right,?_,
@@ -50,7 +50,7 @@ theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
 
 omit [DecidableEq (Rot F)] in
 theorem no_ready {m : ℕ} (big : 6000001 ≤ t) (scale : Sketch.divisorBase ≤ t) (h : ¬ ReadyBlock t) :
-    Sketch.ReserveExpansion (t^4560000) (t^4617300) (t^4521900) (t^740550) (t^691350) (t^568950) (t^721450) (outer big) (t^1510349) t (stageCount t) blockRank (2^(t^1512375)) (t^4512404) m := by
+    Sketch.ReserveExpansion (t^4552201) (t^4602702) (t^4515693) (t^743375) (t^699680) (t^594723) (t^725041) (outer big) (t^1504549) t (stageCount t) blockRank (2^(t^1506575)) (t^4506604) m := by
   intro I E f e₁ e₂ e₃ d i s U _ dim _ idx bits dens _ keep stop
   by_contra! no
   have ctrl : Pressure big i s U 2 := by
@@ -84,9 +84,9 @@ theorem from_ready (h : ∀ᶠ t : ℕ in atTop, ¬ ReadyBlock t) : RotationSavi
   exact packing_mono
     (step.rotation (Sketch.divisorBase_three.trans hQ) ht) (by positivity)
     (Nat.pow_le_pow_right (by decide) (Nat.pow_le_pow_right (by omega : 0 < t)
-      (by decide : 1512400 ≤ 1515000))) le_rfl
+      (by decide : 1506600 ≤ 1515000))) le_rfl
     (Nat.pow_le_pow_right (by decide) (Nat.pow_le_pow_right (by omega : 0 < t)
-      (by decide : 4512400 ≤ 4515000))) W B
+      (by decide : 4506600 ≤ 4515000))) W B
 
 universe u
 

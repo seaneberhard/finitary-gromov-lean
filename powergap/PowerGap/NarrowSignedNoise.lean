@@ -439,7 +439,7 @@ theorem spreading {l : ℕ} [Nontrivial E] (high : 100 ≤ n) (eq : n = 2^l)
     (size : finrank ℝ E ≤ n) (one : 1 ∈ H) (letters : ∀ i ∈ law.atoms, i.2⁻¹ ∈ H)
     (big : 6000001 ≤ t) (mom : MomentLaw law t Q J K) (s : ScalarList J K)
     (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E) (p : P = forbidden J K Q)
-    (dust : dR E*(tower t 502810)⁻¹ ≤ ((n:ℝ)^5)⁻¹) :
+    (dust : dR E*(tower t 504210)⁻¹ ≤ ((n:ℝ)^5)⁻¹) :
     ∃ ν : Law E, ν.Short H (n^16) ∧ ∀ U ∈ H, ∀ W ∈ H,
       RecordedPair P U W (n:ℝ)⁻¹ → ∀ b, ‖vector (U⁻¹ * W)‖^2 + 4*(n:ℝ)⁻¹ ≤ b →
         StepMix ν b (U⁻¹ * W) := by
@@ -494,7 +494,7 @@ omit [DecidableEq (Rot E)] in
 theorem step_law [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (sym : Reversible law) (u : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (b : ‖B‖ ≤ 1) (small : ‖frame ((forbidden J K Q).starProjection*C)‖^2 ≤ r^2)
-    (size : ‖frame C‖^2 ≤ r) (dust : dR E*(tower t 502810)⁻¹ ≤ r) :
+    (size : ‖frame C‖^2 ≤ r) (dust : dR E*(tower t 504210)⁻¹ ≤ r) :
     law.mean (fun U => ‖frame (B*op U*C)‖^2) ≤ 4*r*‖frame B‖^2+4*r^2 := by
   let P := forbidden J K Q
   have l := ray_operator (C := Pᗮ.starProjection*C) big h u dim b
@@ -512,7 +512,7 @@ variable [Finite I]
 
 theorem step_good (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (h : ∀ v ∈ forbidden J K Q, ‖X v-v‖ ≤ r*‖v‖)
-    (size : ‖vector X‖^2 ≤ r) (dust : dR E*(tower t 502810)⁻¹ ≤ r) : StepMix law r X := by
+    (size : ‖vector X‖^2 ≤ r) (dust : dR E*(tower t 504210)⁻¹ ≤ r) : StepMix law r X := by
   let := Ready.nontrivial p
   intro Y
   have g : ‖frame (op X⁻¹-1)‖^2 ≤ r := by
@@ -570,7 +570,7 @@ theorem ready_spreading (p : Ready big i h s R J K) (d : Design law Q q t i h s 
   have size : dR E ≤ (n:ℝ) := by
     rw [e]
     exact (Nat.cast_le.mpr p.dim).trans (polynomial_le_tower big (by decide) _ (by decide))
-  have dust : dR E*(tower t 502810)⁻¹ ≤ ((n:ℝ)^5)⁻¹ := by
+  have dust : dR E*(tower t 504210)⁻¹ ≤ ((n:ℝ)^5)⁻¹ := by
     rw [← div_eq_mul_inv,← one_div ((n:ℝ)^5),div_le_div_iff₀ (tower_pos _ _) (pow_pos (by linarith : 0 < (n:ℝ)) 5),
       one_mul]
     refine (mul_le_mul_of_nonneg_right size (by positivity)).trans ?_
@@ -633,15 +633,15 @@ variable [Finite I]
 theorem step_record (p : Ready big i h S R J K) (sub : s ⊆ S)
     (many : 2^(finrank ℝ E*t^2079995) < s.card)
     (rank : finrank ℝ P ≤ 4*t^(splitSize t (finrank ℝ E)))
-    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 502975)) :
+    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 504375)) :
     ∃ a ⊆ s, 2^(finrank ℝ E*t^2079994) < a.card ∧
       ∀ X ∈ relatives a R, ∀ v ∈ P, ‖X v-v‖ ≤ (tower t 9)⁻¹*‖v‖ := by
   obtain ⟨x,hx⟩ := card_pos.mp ((Nat.zero_le _).trans_lt many)
   let F := fun a => (R x)⁻¹*R a
-  have f : Fixed s F P.starProjection (tower t 502750)⁻¹ := by
+  have f : Fixed s F P.starProjection (tower t 504150)⁻¹ := by
     intro a ha
     have y := stable (F a) (mem_image.mpr ⟨(x,a),mem_product.mpr ⟨sub hx,sub ha⟩,rfl⟩)
-    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 502975 ≤ 503010))
+    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 504375 ≤ 504410))
       (turn_positive big i h).le).trans (turn_tiny big p.index p.stage))
   have v := stable_charge big (Nat.zero_le (t^2079939)) (stable_square big p.rank rank)
   rw [zero_mul,mul_zero,add_zero] at v

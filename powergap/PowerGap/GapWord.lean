@@ -33,11 +33,11 @@ variable {b₀ r₀ z w : ℕ}
 theorem Design.gap_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (lo : 50 < b₀) (hi : b₀ ≤ 623116) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e)
-    (long : 766392 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
+    (long : 758310 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
     ∃ W ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
       invPower t (b₀-1) ≤ tau (op W) ∧ Disc.AtLevel t (powerLength t (finrank ℝ E)) W := by
   have el := scale.lo
-  have cut : b₀-1 ≤ 735000 := by omega
+  have cut : b₀-1 ≤ 740000 := by omega
   have ok : t^(((splitSize t (finrank ℝ E))+10)+(b₀-1)) ≤ finrank ℝ E :=
     (Nat.pow_le_pow_right (by omega : 0 < t) (by rw [scale.split_eq]; omega)).trans scale.lower
   have sqr := d.can_square p cut ok

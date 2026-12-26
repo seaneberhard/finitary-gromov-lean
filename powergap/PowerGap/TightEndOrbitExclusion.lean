@@ -34,11 +34,11 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 493648) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 497648) (by decide) (by decide) (by decide)
 
 theorem uniform_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
     (dim : m ≤ T^2999941) :
-    CoveredProducts (2^(T^949000)) m (2^(u^5094952)) (u^5095004) := by
+    CoveredProducts (2^(T^953000)) m (2^(u^5094952)) (u^5095004) := by
   refine rank_scale dim (divisorBase_start.trans scale) le ?_
     (no_ready (divisorBase_start.trans (scale.trans le)) (scale.trans le)
       (fun r => no_design u (design_block r)))
@@ -53,8 +53,8 @@ theorem uniform_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
   have start : 2*5110004+1 ≤ Faster.Sketch.divisorBase ∧ Faster.Sketch.divisorBase^2 ≤ divisorBase := by
     rw [Faster.Sketch.divisorBase_eq,divisorBase_eq]
     exact density_threshold ha hb (by decide)
-  refine density_rescale (F:=949000) (A:=5094952) (C:=5095004)
-    (G:=935500) (B:=5109949) (by decide) (by decide) (by decide)
+  refine density_rescale (F:=953000) (A:=5094952) (C:=5095004)
+    (G:=943500) (B:=5109949) (by decide) (by decide) (by decide)
     (by decide) (by decide) (by decide) start.1 (start.2.trans scale) le (sm.trans dim) low ?_ W Z
   intro v hv x hx U _ _ _ _ X Y
   exact Faster.Sketch.uniform_packing hv hx le_rfl X Y

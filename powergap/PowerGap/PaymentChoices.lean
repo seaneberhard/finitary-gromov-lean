@@ -47,13 +47,13 @@ end
 variable {u e d i r b B v x y : ℕ}
 
 theorem pilot_payment (pilot : NestedScale u) (big : 6000001 ≤ u)
-    (low : 500000 ≤ r) (high : r ≤ 2259800)
+    (low : 500000 ≤ r) (high : r ≤ 2243200)
     (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
-    (amount : (r+1)*338347 ≤ 500000*(B-(r+3))) :
+    (amount : (r+1)*335784 ≤ 500000*(B-(r+3))) :
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*169423 ≤ 500000*765730 :=
+  have span : (r+1)*168888 ≤ 500000*757700 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -62,22 +62,22 @@ theorem pilot_payment (pilot : NestedScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 169423) (y := 765730) up e span
-  have p := cover_compare (r := r) (x := 338347) (y := B-(r+3)) up e amount
+  have q := cover_compare (r := r) (x := 168888) (y := 757700) up e span
+  have p := cover_compare (r := r) (x := 335784) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^169423)) (D := 500000) (R := 338347) big sz ct
+  exact make_payment (p := 2^(v^168888)) (D := 500000) (R := 335784) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)
 
 theorem range_two_payment (pilot : RangeTwoScale u) (big : 6000001 ≤ u)
-    (low : 500000 ≤ r) (high : r ≤ 2300500)
+    (low : 500000 ≤ r) (high : r ≤ 2267590)
     (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
     (amount : (r+1)*341179 ≤ 500000*(B-(r+3))) :
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*166423 ≤ 500000*765730 :=
+  have span : (r+1)*167071 ≤ 500000*757700 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -86,22 +86,22 @@ theorem range_two_payment (pilot : RangeTwoScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 166423) (y := 765730) up e span
+  have q := cover_compare (r := r) (x := 167071) (y := 757700) up e span
   have p := cover_compare (r := r) (x := 341179) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^166423)) (D := 500000) (R := 341179) big sz ct
+  exact make_payment (p := 2^(v^167071)) (D := 500000) (R := 341179) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)
 
 theorem range_three_payment (pilot : RangeThreeScale u) (big : 6000001 ≤ u)
-    (low : 500000 ≤ r) (high : r ≤ 2341500)
+    (low : 500000 ≤ r) (high : r ≤ 2300420)
     (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
     (amount : (r+1)*344013 ≤ 500000*(B-(r+3))) :
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*163506 ≤ 500000*765730 :=
+  have span : (r+1)*164687 ≤ 500000*757700 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -110,22 +110,22 @@ theorem range_three_payment (pilot : RangeThreeScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 163506) (y := 765730) up e span
+  have q := cover_compare (r := r) (x := 164687) (y := 757700) up e span
   have p := cover_compare (r := r) (x := 344013) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^163506)) (D := 500000) (R := 344013) big sz ct
+  exact make_payment (p := 2^(v^164687)) (D := 500000) (R := 344013) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)
 
 theorem range_four_payment (pilot : RangeFourScale u) (big : 6000001 ≤ u)
-    (low : 500000 ≤ r) (high : r ≤ 2379100)
+    (low : 500000 ≤ r) (high : r ≤ 2350850)
     (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
     (amount : (r+1)*346678 ≤ 500000*(B-(r+3))) :
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*160923 ≤ 500000*765730 :=
+  have span : (r+1)*161154 ≤ 500000*757700 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -134,22 +134,22 @@ theorem range_four_payment (pilot : RangeFourScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 160923) (y := 765730) up e span
+  have q := cover_compare (r := r) (x := 161154) (y := 757700) up e span
   have p := cover_compare (r := r) (x := 346678) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^160923)) (D := 500000) (R := 346678) big sz ct
+  exact make_payment (p := 2^(v^161154)) (D := 500000) (R := 346678) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)
 
 theorem range_five_payment (pilot : RangeFiveScale u) (big : 6000001 ≤ u)
-    (low : 500000 ≤ r) (high : r ≤ 2420500)
+    (low : 500000 ≤ r) (high : r ≤ 2385140)
     (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
     (amount : (r+1)*349179 ≤ 500000*(B-(r+3))) :
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*158173 ≤ 500000*765730 :=
+  have span : (r+1)*158837 ≤ 500000*757700 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -158,22 +158,22 @@ theorem range_five_payment (pilot : RangeFiveScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 158173) (y := 765730) up e span
+  have q := cover_compare (r := r) (x := 158837) (y := 757700) up e span
   have p := cover_compare (r := r) (x := 349179) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^158173)) (D := 500000) (R := 349179) big sz ct
+  exact make_payment (p := 2^(v^158837)) (D := 500000) (R := 349179) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)
 
 theorem range_six_payment (pilot : RangeSixScale u) (big : 6000001 ≤ u)
-    (low : 500000 ≤ r) (high : r ≤ 2455400)
+    (low : 500000 ≤ r) (high : r ≤ 2409150)
     (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
     (amount : (r+1)*351678 ≤ 500000*(B-(r+3))) :
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*155923 ≤ 500000*765730 :=
+  have span : (r+1)*157254 ≤ 500000*757700 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -182,22 +182,22 @@ theorem range_six_payment (pilot : RangeSixScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 155923) (y := 765730) up e span
+  have q := cover_compare (r := r) (x := 157254) (y := 757700) up e span
   have p := cover_compare (r := r) (x := 351678) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^155923)) (D := 500000) (R := 351678) big sz ct
+  exact make_payment (p := 2^(v^157254)) (D := 500000) (R := 351678) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)
 
 theorem range_seven_payment (pilot : RangeSevenScale u) (big : 6000001 ≤ u)
-    (low : 500000 ≤ r) (high : r ≤ 2491400)
+    (low : 500000 ≤ r) (high : r ≤ 2495220)
     (sz : 3000013 ≤ B) (ct : b ≤ 3000001)
-    (amount : (r+1)*353844 ≤ 500000*(B-(r+3))) :
+    (amount : (r+1)*352353 ≤ 500000*(B-(r+3))) :
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*153672 ≤ 500000*765730 :=
+  have span : (r+1)*151830 ≤ 500000*757700 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -206,10 +206,10 @@ theorem range_seven_payment (pilot : RangeSevenScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 153672) (y := 765730) up e span
-  have p := cover_compare (r := r) (x := 353844) (y := B-(r+3)) up e amount
+  have q := cover_compare (r := r) (x := 151830) (y := 757700) up e span
+  have p := cover_compare (r := r) (x := 352353) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^153672)) (D := 500000) (R := 353844) big sz ct
+  exact make_payment (p := 2^(v^151830)) (D := 500000) (R := 352353) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)

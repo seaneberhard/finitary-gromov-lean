@@ -33,20 +33,20 @@ theorem mass_lists (a : Ready big i h s U J K) (b : OrthonormalBasis D ℝ E)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
     (fixed : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (blockTrack t i h*tower t 50964))
+        (blockTrack t i h*tower t 157381))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
-    ∃ u : I → Table (Fin (t^288986)) D,
+    ∃ u : I → Table (Fin (t^863422)) D,
       ‖sampled u v - raw v‖^2 ≤
-        (power t 300518)⁻¹ * samplingScale (power t 300001) (finrank ℝ E) ∧
-      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^288986)) := by
+        (power t 900518)⁻¹ * samplingScale (power t 900001) (finrank ℝ E) ∧
+      padEnergy u v ≤ 4*Fintype.card (I → Fin (t^863422)) := by
   have tp : 0 < t := by omega
-  have : NeZero (t^288986) := ⟨by positivity⟩
-  have fit : (Fintype.card I:ℝ)*(2/(Fintype.card (Fin (t^288986)):ℝ)) ≤ 1/2 := by
+  have : NeZero (t^863422) := ⟨by positivity⟩
+  have fit : (Fintype.card I:ℝ)*(2/(Fintype.card (Fin (t^863422)):ℝ)) ≤ 1/2 := by
     rw [Fintype.card_fin]
     refine (sample_fit big ord).trans ?_
     rw [div_le_div_iff₀ (power_pos big _) (by norm_num)]
-    linarith only [power_big big 288921 (by decide)]
-  have sz : t^((splitSize t (finrank ℝ E))+(splitSize t (finrank ℝ E))+520) ≤ t^288921*finrank ℝ E := by
+    linarith only [power_big big 863357 (by decide)]
+  have sz : t^((splitSize t (finrank ℝ E))+(splitSize t (finrank ℝ E))+520) ≤ t^863357*finrank ℝ E := by
     have h := Nat.le_log_of_pow_le (by omega : 1 < t) a.rank
     have pos := (pow_pos tp _).trans_le a.rank
     refine le_trans ?_ (Nat.mul_le_mul_left _ (Nat.pow_log_le_self t pos.ne'))
@@ -66,11 +66,11 @@ theorem mass_lists (a : Ready big i h s U J K) (b : OrthonormalBasis D ℝ E)
     rw [sum_const,nsmul_eq_mul,mul_one,card_powersetCard,card_univ]
     exact_mod_cast Nat.choose_le_pow _ _
   have q := ordered_variance _ norm z f fit
-  let r := (power t 300518)⁻¹ * samplingScale (power t 300001) (finrank ℝ E)
+  let r := (power t 900518)⁻¹ * samplingScale (power t 900001) (finrank ℝ E)
   have ap : 0 < r := mul_pos (inv_pos.mpr (power_pos big _)) (div_pos (power_pos big _) dp)
   obtain ⟨u,h,e⟩ := joint_budget _ _ (half_pos ap) (by positivity)
     (fun _ => sq_nonneg _) (fun u => padEnergy_nonneg u v)
-    (q.trans (by rw [Fintype.card_fin]; change _ ≤ (power t 300518)⁻¹ * _ / 2; exact (le_div_iff₀' (by norm_num : (0:ℝ)<2)).mpr p)) (pad_bound _ norm fit)
+    (q.trans (by rw [Fintype.card_fin]; change _ ≤ (power t 900518)⁻¹ * _ / 2; exact (le_div_iff₀' (by norm_num : (0:ℝ)<2)).mpr p)) (pad_bound _ norm fit)
   exact ⟨u,h.trans_eq (mul_div_cancel₀ _ (by norm_num)), e.trans_eq (by ring)⟩
 
 end Sketch
@@ -91,7 +91,7 @@ namespace Sketch
 set_option exponentiation.threshold 2500000
 variable {t d : ℕ}
 
-def turns (t d : ℕ) := min 110 ((Nat.log t d-289041)/1014+2)
+def turns (t d : ℕ) := min 110 ((Nat.log t d-863477)/1014+2)
 def turnRank (t d : ℕ) := 507*turns t d - 8
 def turnError (t d : ℕ) := 507*turns t d + 1
 
@@ -104,17 +104,17 @@ theorem turns_target (t d : ℕ) : turnRank t d+8 ≤ 507*turns t d := by
   unfold turnRank
   omega
 
-theorem turns_fee (big : 6000001 ≤ t) (rank : t^289118 ≤ d) :
+theorem turns_fee (big : 6000001 ≤ t) (rank : t^863554 ≤ d) :
     8*power t ((splitSize t d) + turnError t d) ≤ (d:ℝ) := by
   have n := Nat.le_log_of_pow_le (by omega : 1 < t) rank
   have u : (splitSize t d) + turnError t d < Nat.log t d := by
     unfold turnError turns splitSize Rotations.Brisk.Longer.splitAt
     split <;> omega
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 289118).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 863554).trans_le rank
   exact (power_gain big u (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
 
-theorem turns_fit (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
-    d ≤ t^(289041+(turnRank t d+turnRank t d)) := by
+theorem turns_fit (big : 6000001 ≤ t) (dim : d ≤ t^900001) :
+    d ≤ t^(863477+(turnRank t d+turnRank t d)) := by
   have v : 1 < t := by omega
   have n := (Nat.log_mono_right dim).trans_eq (Nat.log_pow v _)
   refine (Nat.lt_pow_succ_log_self v d).le.trans (Nat.pow_le_pow_right (by omega) ?_)
@@ -477,21 +477,21 @@ set_option exponentiation.threshold 2500000
 
 variable {t d j m a b : ℕ}
 
-theorem pad_cost (big : 6000001 ≤ t) (small : m ≤ t^300001) (dim : d ≤ t^300001) :
+theorem pad_cost (big : 6000001 ≤ t) (small : m ≤ t^900001) (dim : d ≤ t^900001) :
     (m:ℝ)*(d*(tower t 9)⁻¹) ≤ (tower t 6)⁻¹ := by
   rw [← mul_assoc,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),
     one_mul]
-  have x := projected_dim big small 6 (by decide)
-  have y := projected_dim big dim 6 (by decide)
+  have x := adjusted_dim big small 6 (by decide)
+  have y := adjusted_dim big dim 6 (by decide)
   refine (mul_le_mul_of_nonneg_right (mul_le_mul x y (by positivity) (tower_pos _ _).le)
     (tower_pos t 6).le).trans ?_
   rw [← sq,← pow_succ]
   exact tower_raise big (by decide) (by omega)
 
-theorem pad_fit (big : 6000001 ≤ t) (ord : j ≤ t^300001) :
+theorem pad_fit (big : 6000001 ≤ t) (ord : j ≤ t^900001) :
     (j:ℝ)*(tower t 6)⁻¹ ≤ 1/2 := by
   rw [← div_eq_mul_inv,div_le_div_iff₀ (tower_pos _ _) (by norm_num),one_mul]
-  refine (mul_le_mul (projected_dim big ord 4 (by decide))
+  refine (mul_le_mul (adjusted_dim big ord 4 (by decide))
     (le_trans (by norm_num : (2:ℝ) ≤ 80000) (tower_big big 4 (by decide)))
     (by norm_num) (tower_pos _ _).le).trans ?_
   rw [← sq]
@@ -506,11 +506,11 @@ theorem pad_test (big : 6000001 ≤ t) (lower : 6 ≤ a) (upper : a < b)
   rw [← sq]
   exact tower_raise big upper (by omega)
 
-theorem pad_total (big : 6000001 ≤ t) (ord : j ≤ t^300001)
+theorem pad_total (big : 6000001 ≤ t) (ord : j ≤ t^900001)
     {x : ℝ} (test : x ≤ (tower t 6)⁻¹) :
     5*x+16*j*(tower t 6)⁻¹ ≤ (tower t 4)⁻¹ := by
   let w := tower t 4
-  have k := projected_dim big ord 4 (by decide)
+  have k := adjusted_dim big ord 4 (by decide)
   have h : 80000 ≤ w := tower_big big 4 (by decide)
   refine (add_le_add (mul_le_mul_of_nonneg_left test (by norm_num : (0:ℝ) ≤ 5)) le_rfl).trans ?_
   rw [← add_mul,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
@@ -568,18 +568,18 @@ theorem freeze [Nonempty D] (ne : s.Nonempty) (U : L → Rot E)
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^50734)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^157285)
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 50964))
-    (u : I → Table (Fin (t^237788)) D)
-    (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^237788))) :
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 157381))
+    (u : I → Table (Fin (t^705673)) D)
+    (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^705673))) :
     ∃ r ⊆ s, r.Nonempty ∧
-      price s U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^289090)*price r U ((weak big).ρ 0) ∧
+      price s U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^863526)*price r U ((weak big).ρ 0) ∧
       ∀ x ∈ r, ∀ y ∈ r,
         ‖(op (U x) - op (U y))*mat (sampled u v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
-  have : NeZero (t^237788) := ⟨by positivity⟩
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^578238)).trans_le
+  have : NeZero (t^705673) := ⟨by positivity⟩
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^1727110)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨r,sub,n,keep,fix⟩ := freeze ne U b u (t^9) ((weak big).ρ 0)
   refine ⟨r,sub,n,keep.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_)),
@@ -588,17 +588,17 @@ theorem probe_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
     exact probe_cost big ord
   have m : (U y)⁻¹*U x ∈ relatives s U :=
     mem_image.mpr ⟨(y,x),mem_product.mpr ⟨sub hy,sub hx⟩,rfl⟩
-  have d : Fintype.card D ≤ t^300001 := (Module.finrank_eq_card_basis b.toBasis).ge.trans a.dim
+  have d : Fintype.card D ≤ t^900001 := (Module.finrank_eq_card_basis b.toBasis).ge.trans a.dim
   rw [← op_left (U y)⁻¹,← mul_assoc,mul_sub,← map_mul,← map_mul,inv_mul_cancel,map_one,sub_mul,
     one_mul]
-  have jo : Fintype.card I ≤ t^300001 := ord.trans (Nat.pow_le_pow_right tp (by decide))
-  have sz : Fintype.card (Fin (t^237788)) ≤ t^300001 := by
+  have jo : Fintype.card I ≤ t^900001 := ord.trans (Nat.pow_le_pow_right tp (by decide))
+  have sz : Fintype.card (Fin (t^705673)) ≤ t^900001 := by
     rw [Fintype.card_fin]
     exact Nat.pow_le_pow_right tp (by decide)
   have p := padded_motion b (mul_nonneg ((block_δ big i).le.trans (block_base big i h))
     (tower_pos _ _).le) (test _ m) (fix y hy x hx) (pad_cost big d d) (pad_cost big sz d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 50744) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 157291) (by decide)
     (test_small big a.index a.stage) (by positivity) (array_size big d ord)))
 
 end Sketch
@@ -691,7 +691,7 @@ variable {E L : Type} [Finite L] [NormedAddCommGroup E] [InnerProductSpace ℝ E
 
 theorem scalar_cut (a : Ready big i h s U J K)
     (symm : D.toLinearMap.IsSymmetric)
-    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 50964)) :
+    (fixed : Fixed (relatives s U) id D (blockTrack t i h*tower t 157381)) :
     ∃ (θ : ℝ) (P : Submodule ℝ E), |θ| ≤ ‖D‖ ∧ finrank ℝ P < 2*t^(splitSize t (finrank ℝ E)) ∧
       ‖Pᗮ.starProjection * (D-θ • 1)‖ ≤ (tower t 4)⁻¹ := by
   let p := blockStages (splitSize t (finrank ℝ E)) big a.dim a.index
@@ -700,8 +700,8 @@ theorem scalar_cut (a : Ready big i h s U J K)
   have f : (finrank ℝ E : ℝ)^2*(p.g⁻¹*(2*p.test h)) ≤
       (outer big).τ i-4*blockTrack t i h :=
     le_sub_iff_add_le.mpr (p.fit h a.stage _ le_rfl)
-  have tiny : blockTrack t i h * tower t 50964 ≤ 2*p.test h := by
-    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 50964 ≤ 51039))
+  have tiny : blockTrack t i h * tower t 157381 ≤ 2*p.test h := by
+    refine (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 157381 ≤ 157409))
       ((block_δ big i).le.trans (block_base big i h))).trans ?_
     exact le_mul_of_one_le_left (p.ep _ a.stage) (by norm_num)
   have g (y) (hy : y ∈ s) : ‖D*op ((U x)⁻¹*U y)-op ((U x)⁻¹*U y)*D‖ ≤ 2*p.test h :=
@@ -747,12 +747,12 @@ set_option exponentiation.threshold 2500000
 
 variable {t d r : ℕ}
 
-theorem trace_cost (big : 6000001 ≤ t) (dim : d ≤ t^300001) (rank : r < 2*t^(splitSize t d)) :
+theorem trace_cost (big : 6000001 ≤ t) (dim : d ≤ t^900001) (rank : r < 2*t^(splitSize t d)) :
     (800:ℝ)*r + 2*d*((d:ℝ)*(tower t 4)⁻¹)^2 ≤ power t ((splitSize t d)+50) := by
   have q : (d:ℝ)^3 ≤ tower t 4 := by
     have p := Nat.pow_le_pow_left dim 3
     rw [← pow_mul] at p
-    exact (show (d:ℝ)^3 ≤ power t (300001*3) by
+    exact (show (d:ℝ)^3 ≤ power t (900001*3) by
       unfold power; exact_mod_cast p).trans (polynomial_le_tower big (by decide) _ (by decide))
   have g := tower_pos t 4
   have b : (d:ℝ)*((d:ℝ)*(tower t 4)⁻¹)^2 ≤ 1 := by
@@ -763,9 +763,9 @@ theorem trace_cost (big : 6000001 ≤ t) (dim : d ≤ t^300001) (rank : r < 2*t^
     power_gain big (by omega : (splitSize t d) < ((splitSize t d)+50)) (by norm_num : (1602:ℝ) ≤ 6000001)]
 
 theorem sample_scale (big : 6000001 ≤ t) (x : ℝ) :
-    (x * power t 300001 * (power t 300518)⁻¹) * power t 517 = x := by
+    (x * power t 900001 * (power t 900518)⁻¹) * power t 517 = x := by
   rw [mul_assoc x,← div_eq_mul_inv, mul_assoc,div_mul_eq_mul_div,power_mul,
-    div_self (power_pos big 300518).ne',mul_one]
+    div_self (power_pos big 900518).ne',mul_one]
 
 theorem combined_scale (big : 6000001 ≤ t) {x y : ℝ} {u : ℕ}
     (rank : power t (u+570) ≤ x) (fit : y*power t 517 ≤ x) :
@@ -790,7 +790,7 @@ def defect (Y : E ⊗[ℝ] E) : E →L[ℝ] E := 1-(finrank ℝ E : ℝ) • mat
 
 theorem defect_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 50964)) :
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 157381)) :
     ‖vec (defect (raw v))‖^2 ≤ power t ((splitSize t (finrank ℝ E))+50) := by
   obtain ⟨θ,P,u,r,m⟩ := scalar_cut a (raw_symm v) (fixed.comm norm.le)
   refine (scale_close (Nat.cast_nonneg _) P ?_ flat u m).trans (trace_cost big a.dim r)
@@ -799,9 +799,9 @@ theorem defect_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
 
 theorem sampled_fit (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 50964))
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 157381))
     (near : ‖Y-raw v‖^2 ≤
-      (power t 300518)⁻¹ * samplingScale (power t 300001) (finrank ℝ E)) :
+      (power t 900518)⁻¹ * samplingScale (power t 900001) (finrank ℝ E)) :
     ‖vec (defect Y)‖^2 * power t 516 ≤ (finrank ℝ E:ℝ) := by
   let d : ℝ := finrank ℝ E
   have dp : 0 ≤ d := Nat.cast_nonneg _

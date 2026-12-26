@@ -214,12 +214,12 @@ namespace Spectrum
 set_option exponentiation.threshold 25000000
 
 theorem weighted_divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
-    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^327362) :
+    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^331662) :
     r*q.divisors.card ≤ t^311*q := by
   have big := divisorBase_start.trans base
   have scale : 2^primeCutoff ≤ t :=
     (Nat.le_add_left _ 6000001).trans (divisorBase_eq.ge.trans base)
-  have c : (2:ℕ)^(48552*primeCutoff) ≤ t^930944 := by
+  have c : (2:ℕ)^(48552*primeCutoff) ≤ t^926644 := by
     rw [mul_comm,pow_mul]
     exact (Nat.pow_le_pow_left scale 48552).trans (Nat.pow_le_pow_right (by omega) (by decide))
   apply le_of_pow_le_pow_left₀ (by decide : (4046:ℕ) ≠ 0) (Nat.zero_le _)
@@ -228,7 +228,7 @@ theorem weighted_divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
     _ ≤ (r*q^4045)*(2^(48552*primeCutoff)*q) := Nat.mul_le_mul (by
       rw [pow_succ' r 4045]
       exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left le _)) (divisor_degree hq.ne')
-    _ ≤ (t^327362*q^4045)*(t^930944*q) := Nat.mul_le_mul
+    _ ≤ (t^331662*q^4045)*(t^926644*q) := Nat.mul_le_mul
       (Nat.mul_le_mul_right _ cap) (Nat.mul_le_mul_right _ c)
     _ = _ := by rw [mul_mul_mul_comm,← pow_add,← pow_succ,← pow_mul]
 
@@ -260,7 +260,7 @@ private theorem weighted_step {j s : ℕ}
 set_option exponentiation.threshold 25000000
 
 theorem weighted_total {L : ℕ} {W : ℕ → ℝ} {S : ℕ → ℕ} (big : 6000001 ≤ t) (scale : divisorBase ≤ t)
-    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^327362)
+    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^331662)
     (hp : 0 ≤ a) (wp : ∀ j ∈ range L, 0 ≤ W j)
     (sp : ∀ j ∈ range L, 0 < S j)
     (order : ∀ j ∈ range L, q ∣ (j+1)*S j ∨ S j = M)
@@ -415,7 +415,7 @@ theorem quality_le (A : ℕ → Prop) (W : ℕ → ℝ) (M k : ℕ)
   exact (mul_le_of_le_one_right (Nat.cast_nonneg _) u).trans
     (by exact_mod_cast local_bound A M k)
 
-theorem stable_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^327362)
+theorem stable_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^331662)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :
@@ -587,15 +587,15 @@ variable {t M B I : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 25000000
 
 theorem balanced_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : t^(2*B+3) ≤ M) (ms : M ≤ t^327362)
+    (room : t^(2*B+3) ≤ M) (ms : M ≤ t^331662)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^327362 →
+    (step : ∀ k, 0 < k → k ≤ M^331662 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^327362 → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^331662 → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^327362 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^331662 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(2*v) < localOrder A M k ∧
       ∑ j ∈ range (t^(2*v)), W (k*(j+1))^2 ≤ (t:ℝ)^315 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
@@ -607,7 +607,7 @@ theorem balanced_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0
     exact score_lower big room start
   have two : (2:ℝ) < (t:ℝ)^3 :=
     tp.trans_le (by simpa only [pow_one] using pow_le_pow_right₀ tp' (show (1:ℕ) ≤ 3 by decide))
-  have cap (i : ℕ) : quality A W M i ≤ (t:ℝ)^327362 :=
+  have cap (i : ℕ) : quality A W M i ≤ (t:ℝ)^331662 :=
     (quality_le _ _ _ _ (unit i).1 (unit i).2).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,h,gain⟩ := local_maximum (by omega : 2 ≤ t) mp
     (one_lt_two.trans (two.trans_le init)) cap
@@ -654,7 +654,7 @@ set_option exponentiation.threshold 25000000
 
 
 theorem quiet_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M)
-    (ms : M ≤ t^327362) (le : L ≤ M)
+    (ms : M ≤ t^331662) (le : L ≤ M)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
     (step : ∀ i ≤ M*M, ∀ j < i, A (1*i) → A (1*j) → A (1*(i-j)))
     (gain : ∀ j, 0 < j → j ≤ M → quality A W M j ≤ (t:ℝ)^3) :
@@ -682,10 +682,10 @@ theorem quiet_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 <
   rw [e,one_mul]
   exact gain _ (by omega) ((mem_range.mp hj).trans_le le)
 
-theorem loud_quality (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^327361)
+theorem loud_quality (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^331661)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (high : ∃ j, 0 < j ∧ j ≤ M ∧ (t:ℝ)^3 ≤ quality A W M j) :
-    ∃ k, 0 < k ∧ k ≤ M^327362 ∧ quality A W M 1 ≤ quality A W M k ∧
+    ∃ k, 0 < k ∧ k ≤ M^331662 ∧ quality A W M 1 ≤ quality A W M k ∧
       (t:ℝ)^3 ≤ quality A W M k ∧
       ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k := by
   obtain ⟨j,h,d,m⟩ := high
@@ -698,7 +698,7 @@ theorem loud_quality (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^327361)
     unfold g
     rw [mul_one]
     exact m.trans (f j (mem_Icc.mpr ⟨h,d⟩))
-  have cap (k : ℕ) : g k ≤ (t:ℝ)^327361 :=
+  have cap (k : ℕ) : g k ≤ (t:ℝ)^331661 :=
     (quality_le _ _ _ _ (unit _).1 (unit _).2).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,l,z⟩ := local_maximum (by omega : 2 ≤ t) mp
     ((one_lt_pow₀ tp (by decide : (3:ℕ) ≠ 0)).trans_le good) cap
@@ -734,26 +734,26 @@ variable {t M B I L : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 25000000
 
 theorem clipped_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : 2*t^L < M) (ms : M ≤ t^327361)
+    (room : 2*t^L < M) (ms : M ≤ t^331661)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^327362 →
+    (step : ∀ k, 0 < k → k ≤ M^331662 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^327362 → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^331662 → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^327362 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^331662 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(min (2*v) L) < localOrder A M k ∧
       ∑ j ∈ range (t^(min (2*v) L)), W (k*(j+1))^2 ≤ (t:ℝ)^315 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
   have tp' : 1 ≤ (t:ℝ) := one_le_two.trans tp.le
   have p : 0 < t := by omega
   have mp : 0 < M := by omega
-  have top := ms.trans (Nat.pow_le_pow_right p (by decide : 327361 ≤ 327362))
+  have top := ms.trans (Nat.pow_le_pow_right p (by decide : 331661 ≤ 331662))
   by_cases high : ∃ j, 0 < j ∧ j ≤ M ∧ (t:ℝ)^3 ≤ quality A W M j
   case neg =>
     have l := Nat.pow_le_pow_right p (min_le_right (2*B) L)
-    have one : 1 ≤ M^327362 := one_le_pow₀ mp
+    have one : 1 ≤ M^331662 := one_le_pow₀ mp
     refine ⟨1,by decide,one,B,ib,le_rfl,start,?_,?_⟩
     · rw [initial_order clear]
       omega

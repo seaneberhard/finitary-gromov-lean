@@ -43,7 +43,7 @@ theorem gap_index_fits (lo : 50 < b₀) (hi : b₀ ≤ 623116) :
 
 theorem observed_gap_cost (s : ℕ) (big : 6000001 ≤ t) {d : ℕ} (dp : 0 < d)
     (lo : 50 < b₀) (hi : b₀ ≤ 623116) (step : n ≤ rounds t (gapGain b₀)) :
-    charges t (2*(d*t^(gapCharge (gapIndex b₀)+s))) n+20*d ≤ d*t^(1512209+s) := by
+    charges t (2*(d*t^(gapCharge (gapIndex b₀)+s))) n+20*d ≤ d*t^(1506409+s) := by
   apply charge_budget (z := gapGain b₀+200) big dp _ _ step
   all_goals simp only [gapGain, gapCharge, gapIndex]; omega
 

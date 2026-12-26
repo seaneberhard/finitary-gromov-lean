@@ -193,13 +193,13 @@ variable {I F : Type} {S : Finset I} {R : I → Rot E}
 
 variable {D : Finset (Rot E)} {Q m q : ℕ} {a : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {t e d f i L : ℕ} {big : 6000001 ≤ t}
 variable [Nontrivial E]
 
 open TensorProduct Submodule
 
-theorem SafeFamily.fixed_count {b₀ : ℕ} (_vl : openIndex e + 2 ≤ b₀) (vh : b₀ ≤ 28294) (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
+theorem SafeFamily.fixed_count {b₀ : ℕ} (_vl : openIndex e + 2 ≤ b₀) (vh : b₀ ≤ 90922) (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : NoStart t e D J) (thin : ThinFamily S R J)
     {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)} {P : Submodule ℝ (E ⊗[ℝ] E)}
@@ -209,8 +209,8 @@ theorem SafeFamily.fixed_count {b₀ : ℕ} (_vl : openIndex e + 2 ≤ b₀) (vh
   obtain ⟨Q,r,v,unit,h⟩ := fixed_images (v := fun i => point (R i)) cut
     (fun _ _ => point_unit _) (gap_tiny big (openIndex e)) moved
   have r₁ := openIndex_range e
-  have r₂ : 245593 ≤ openDim e ∧ openDim e ≤ 300001 := by unfold openDim; omega
-  have r₃ : openDim e+849-243443 ≤ 3*openIndex e+2 := by unfold openIndex; omega
+  have r₂ : 770337 ≤ openDim e ∧ openDim e ≤ 950001 := by unfold openDim; omega
+  have r₃ : openDim e+849-768187 ≤ 3*openIndex e+2 := by unfold openIndex; omega
   generalize hj : openPrice e b₀-10 = j₀
   unfold openPrice at hj
   refine p.cheap_count (i := openIndex e) big scale s b thin (by omega)
@@ -339,7 +339,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t i j h q k e : ℕ} {r x y d : ℝ}
 
@@ -349,21 +349,21 @@ theorem tower_fraction (big : 6000001 ≤ t) {a b c : ℕ} (ha : a < c) (hb : b 
   rw [← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
   exact (mul_le_mul_of_nonneg_right u (tower_pos _ _).le).trans (radix_product big ha hb)
 
-theorem digit_room (big : 6000001 ≤ t) (v : e ≤ 300001)
-    (lo : (tower t 232287)⁻¹ ≤ x) (hi : x ≤ (tower t ((721916-2*e)+27))⁻¹) :
-    (tower t 232537)⁻¹ + 2*((digitRank t e*digitBase t e:ℕ)*x)^2 ≤ (tower t 5)⁻¹*x := by
-  have a : 2 * (tower t 232537)⁻¹ ≤ (tower t 5)⁻¹*x := by
+theorem digit_room (big : 6000001 ≤ t) (v : e ≤ 950001)
+    (lo : (tower t 738700)⁻¹ ≤ x) (hi : x ≤ (tower t ((2284088-2*e)+27))⁻¹) :
+    (tower t 738794)⁻¹ + 2*((digitRank t e*digitBase t e:ℕ)*x)^2 ≤ (tower t 5)⁻¹*x := by
+  have a : 2 * (tower t 738794)⁻¹ ≤ (tower t 5)⁻¹*x := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_left lo (inv_nonneg.mpr (tower_pos t 5).le))
     rw [← div_eq_mul_inv,← mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _)
       (mul_pos (tower_pos _ _) (tower_pos _ _)),one_mul]
-    exact (mul_le_mul ((by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big 232288 (by decide)))
-      (radix_product big (by decide : 5 < 232288) (by decide))
+    exact (mul_le_mul ((by norm_num : (2:ℝ) ≤ 80000).trans (tower_big big 738701 (by decide)))
+      (radix_product big (by decide : 5 < 738701) (by decide))
       (mul_nonneg (tower_pos _ _).le (tower_pos _ _).le) (tower_pos _ _).le).trans
       (radix_product big (by decide) (by decide))
-  have ax : 4 * (↑(digitRank t e*digitBase t e):ℝ)^2 ≤ tower t ((721916-2*e)+25) :=
-    (mul_le_mul ((by norm_num : (4:ℝ) ≤ 80000).trans (tower_big big ((721916-2*e)+23) (by omega)))
+  have ax : 4 * (↑(digitRank t e*digitBase t e):ℝ)^2 ≤ tower t ((2284088-2*e)+25) :=
+    (mul_le_mul ((by norm_num : (4:ℝ) ≤ 80000).trans (tower_big big ((2284088-2*e)+23) (by omega)))
       ((pow_le_pow_left₀ (Nat.cast_nonneg _) (digit_count big v) 2).trans
-        (tower_raise big (by omega : ((721916-2*e)+22) < ((721916-2*e)+23)) (by omega)))
+        (tower_raise big (by omega : ((2284088-2*e)+22) < ((2284088-2*e)+23)) (by omega)))
       (sq_nonneg _) (tower_pos _ _).le).trans (radix_product big (by omega) (by omega))
   have p := ((inv_pos.mpr (tower_pos _ _)).trans_le lo).le
   have b : (4*(↑(digitRank t e*digitBase t e):ℝ)^2)*x ≤ (tower t 5)⁻¹ :=
@@ -371,26 +371,26 @@ theorem digit_room (big : 6000001 ≤ t) (v : e ≤ 300001)
       (tower_fraction big (by omega) (by omega) ax)
   linarith only [a,mul_le_mul_of_nonneg_right b p]
 
-theorem dimension_small (big : 6000001 ≤ t) (p : 0 ≤ d) (dim : d ≤ power t 300001) :
+theorem dimension_small (big : 6000001 ≤ t) (p : 0 ≤ d) (dim : d ≤ power t 950001) :
     4*d ≤ tower t 4 ∧ 2*√d ≤ tower t 4 := by
-  have q : 4*power t 300001 ≤ tower t 4 := by
-    simpa only [Nat.cast_ofNat] using dyadic_fits big 300001 4 (by decide) (by decide)
-  have z : √d ≤ power t 300001 := by
+  have q : 4*power t 950001 ≤ tower t 4 := by
+    simpa only [Nat.cast_ofNat] using dyadic_fits big 950001 4 (by decide) (by decide)
+  have z : √d ≤ power t 950001 := by
     exact (sqrt_le_iff.mpr ⟨(power_pos big _).le,
       dim.trans (le_self_pow₀ (power_one big _) (by decide))⟩)
   constructor <;> linarith only [p,dim,q,z]
 
-theorem digit_relative (big : 6000001 ≤ t) (_v : e ≤ 300001) (p : 0 ≤ d) (dim : d ≤ power t 300001) :
+theorem digit_relative (big : 6000001 ≤ t) (_v : e ≤ 950001) (p : 0 ≤ d) (dim : d ≤ power t 950001) :
     4*d*(tower t 4)⁻¹ ≤ 1 ∧
     √d*(2*(tower t 5)⁻¹) ≤ (tower t 4)⁻¹ ∧
-    √d*(tower t ((721916-2*e)+30))⁻¹ ≤ (tower t 4)⁻¹ ∧
-    √d*(2*(tower t ((721916-2*e)+30))⁻¹) ≤ (tower t ((721916-2*e)+27))⁻¹ := by
+    √d*(tower t ((2284088-2*e)+30))⁻¹ ≤ (tower t 4)⁻¹ ∧
+    √d*(2*(tower t ((2284088-2*e)+30))⁻¹) ≤ (tower t ((2284088-2*e)+27))⁻¹ := by
   obtain ⟨a,b⟩ := dimension_small big p dim
   rw [← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),one_mul,
     ← mul_assoc (√d) 2,← mul_assoc (√d) 2,mul_comm (√d) 2]
   refine ⟨a,tower_fraction big (by decide) (by decide) b,?_,
     tower_fraction big (by omega) (by omega) b⟩
-  exact tower_fraction big (by omega : 4 < ((721916-2*e)+30)) (by omega) (by linarith [sqrt_nonneg d])
+  exact tower_fraction big (by omega : 4 < ((2284088-2*e)+30)) (by omega) (by linarith [sqrt_nonneg d])
 
 end Sketch
 end BGT.Gap.Power.Rotations.NearNext
@@ -407,7 +407,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 
@@ -424,18 +424,18 @@ theorem tower_steps (big : 6000001 ≤ t) {a c : ℕ} (h : x ≤ tower t a)
     (u : a < c) (n : k ≤ t) (z : 0 ≤ x) : x^k ≤ tower t c :=
   (pow_le_pow_left₀ z h _).trans (tower_raise big u n)
 
-theorem pulse_fourth (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
+theorem pulse_fourth (big : 6000001 ≤ t) (dim : d ≤ t^950001) :
     16*(d:ℝ)^2 < (tower t 12)^5 := by
   have a : 32*(d:ℝ)^2 ≤ tower t 12 :=
     tower_times big (tower_up big 3 (by decide) (by norm_num))
-      (tower_steps big (projected_dim big dim 3 (by decide)) (by decide : 3 < 4)
+      (tower_steps big (adjusted_dim big dim 3 (by decide)) (by decide : 3 < 4)
         (by omega) (by positivity)) (by decide) (by decide) (by positivity)
   refine lt_of_lt_of_le ?_ (le_self_pow₀ (tower_one t 12) (by decide : 5 ≠ 0))
   linarith only [a,tower_pos t 12]
 
-theorem pulse_large (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
+theorem pulse_large (big : 6000001 ≤ t) (dim : d ≤ t^950001) :
     (d:ℝ)*(52*((d:ℝ)^2+1)^4+2) < (tower t 12)^2 := by
-  have h := projected_dim big dim 3 (by decide)
+  have h := adjusted_dim big dim 3 (by decide)
   have a : (d:ℝ)^2+1 ≤ tower t 5 := by
     have x := tower_steps big h (by decide : 3 < 4) (by omega : 2 ≤ t) (by positivity)
     have y : 2*tower t 4 ≤ tower t 5 := tower_times big (tower_up big 3 (by decide)
@@ -464,7 +464,7 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t e i j k q d w m n : ℕ} {x y : ℝ}
 
@@ -477,20 +477,20 @@ theorem tower_margin (big : 6000001 ≤ t) {a b c : ℕ} (x₀ : x ≤ tower t a
   exact tower_times big x₀ (tower_raise big (by omega : b < b+1) q) u v
     (pow_nonneg (tower_pos _ _).le _)
 
-theorem pulse_digits (big : 6000001 ≤ t) (a : 244867 ≤ e) (v : e ≤ 300001) :
-    (4*((digitRank t e * digitBase t e:ℕ):ℝ)^2)^2 * (tower t 232279)⁻¹ ≤ 1 := by
+theorem pulse_digits (big : 6000001 ≤ t) (a : 772717 ≤ e) (v : e ≤ 950001) :
+    (4*((digitRank t e * digitBase t e:ℕ):ℝ)^2)^2 * (tower t 738692)⁻¹ ≤ 1 := by
   rw [← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),one_mul]
-  have u := tower_steps big (digit_count big v) (by omega : (721916-2*e)+22 < 232269)
+  have u := tower_steps big (digit_count big v) (by omega : (2284088-2*e)+22 < 738682)
     (by omega : 2 ≤ t) (Nat.cast_nonneg _)
   have y := tower_times big (tower_up big 3 (by decide) (by norm_num : (4:ℝ) ≤ 80000)) u
-    (by decide : 3 < 232270) (by decide) (sq_nonneg _)
+    (by decide : 3 < 738683) (by decide) (sq_nonneg _)
   exact tower_steps big y (by decide) (by omega) (by positivity)
 
-theorem pulse_parameters (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
-    2*(tower t 232537)⁻¹ ≤ ((tower t 232287)⁻¹)^6 ∧
-    8*(d:ℝ)^6*(tower t 232437)⁻¹ ≤ ((tower t 232287)⁻¹)^6 ∧
-    (d:ℝ)^8*(tower t 232437)⁻¹ ≤ ((tower t 232287)⁻¹)^3 := by
-  have g := projected_dim big dim 3 (by decide)
+theorem pulse_parameters (big : 6000001 ≤ t) (dim : d ≤ t^950001) :
+    2*(tower t 738794)⁻¹ ≤ ((tower t 738700)⁻¹)^6 ∧
+    8*(d:ℝ)^6*(tower t 738756)⁻¹ ≤ ((tower t 738700)⁻¹)^6 ∧
+    (d:ℝ)^8*(tower t 738756)⁻¹ ≤ ((tower t 738700)⁻¹)^3 := by
+  have g := adjusted_dim big dim 3 (by decide)
   have u := tower_times big (tower_up big 3 (by decide) (by norm_num : (8:ℝ) ≤ 80000))
     (tower_steps big g (by decide : 3 < 4) (by omega : 6 ≤ t) (by positivity))
     (by decide : 3 < 5) (by decide) (by positivity)
@@ -736,11 +736,11 @@ omit [FiniteDimensional ℝ E] in
 theorem shift_second (l : MomentLaw μ t Q J K) (u : Admissible Q J K U)
     (o : m ≤ momentOrder t (finrank ℝ E)) (f : Rot E → Rot E → ℝ)
     (poly : ∀ R, PolyTest m C (f R)) :
-    twoDraw μ (fun R S => f R (U*S)) ≤ twoDraw μ f + C*(tower t 232437)⁻¹ := by
-  have p (R : Rot E) : μ.mean (fun S => f R (U*S)) ≤ μ.mean (f R) + C*(tower t 232437)⁻¹ :=
+    twoDraw μ (fun R S => f R (U*S)) ≤ twoDraw μ f + C*(tower t 738756)⁻¹ := by
+  have p (R : Rot E) : μ.mean (fun S => f R (U*S)) ≤ μ.mean (f R) + C*(tower t 738756)⁻¹ :=
     sub_le_iff_le_add'.mp (le_trans (le_abs_self _) (l.poly u o (poly R)))
   unfold twoDraw
-  refine le_trans ?_ ((μ.mean_add _ (fun _ => C*(tower t 232437)⁻¹)).trans
+  refine le_trans ?_ ((μ.mean_add _ (fun _ => C*(tower t 738756)⁻¹)).trans
     (congrArg (_ + ·) (μ.mean_const _))).le
   exact sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (p _) (μ.pos i hi)
 
@@ -748,13 +748,13 @@ theorem shift_bracket (l : MomentLaw μ t Q J K) (u : Admissible Q J K U)
     (v : Admissible Q J K V) (o : 4 ≤ momentOrder t (finrank ℝ E))
     (a : ‖M‖ ≤ 1) (p : ‖x‖ ≤ 1) (q : ‖z‖ ≤ 1) :
     twoDraw μ (fun R S => (bracketEntry (back U M) (back V M) x z R S)^2) ≤
-      twoDraw μ (fun R S => (bracketEntry M M x z R S)^2) + 8*(dR E)^6*(tower t 232437)⁻¹ := by
+      twoDraw μ (fun R S => (bracketEntry M M x z R S)^2) + 8*(dR E)^6*(tower t 738756)⁻¹ := by
   let f (R S : Rot E) := (bracketEntry M M x z R S)^2
   have i := shift_second l v o (fun R S => f (U*R) S)
     (fun R => test_bracket_second a a p q (U*R))
   have j := shift_second l u o (fun S R => f R S) (test_bracket_first a a p q)
   have k : twoDraw μ (fun R S => f (U*R) (V*S)) ≤
-      twoDraw μ f + 8*(dR E)^6*(tower t 232437)⁻¹ := by
+      twoDraw μ f + 8*(dR E)^6*(tower t 738756)⁻¹ := by
     refine i.trans ?_
     rw [draws_comm, draws_comm μ f]
     linarith only [j]

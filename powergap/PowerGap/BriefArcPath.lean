@@ -178,27 +178,27 @@ theorem resonant_limit (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ 
     (s : ScalarList J K) (b : NoStart t e D J)
     (safe : SafeFamily t D J f id) (thin : ThinFamily f id J)
     (pairs : ∀ U ∈ f, ∀ V ∈ f, U ≠ V → Resonance J (openingPowers t) (U⁻¹*V)) :
-    f.card ≤ 2^(finrank ℝ E*t^313488) := by
+    f.card ≤ 2^(finrank ℝ E*t^307788) := by
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (lt_of_lt_of_le
     (by decide : 0 < 2) (openingPowers_two big))
-    (show openingPowers t ≤ t^313461 from Nat.pow_le_pow_right (by omega) (by decide))
+    (show openingPowers t ≤ t^307761 from Nat.pow_le_pow_right (by omega) (by decide))
     (by decide : 3 ≤ 100) (by decide)
-    (screen_arithmetic_OpeningFamily scale.lo) (by decide : 3 < 317360)
-    (by decide : 317360 < 317361)
-  have deg := degree_price big (show openingPowers t ≤ t^313363 from le_rfl) (finrank ℝ E) 100
-  have decay : (tower t 317360)⁻¹^(finrank ℝ E*t^100) ≤
-      invPower t (10+1)^(finrank ℝ E*t^313484) := by
+    (screen_arithmetic_OpeningFamily scale.lo) (by decide : 3 < 311660)
+    (by decide : 311660 < 311661)
+  have deg := degree_price big (show openingPowers t ≤ t^307663 from le_rfl) (finrank ℝ E) 100
+  have decay : (tower t 311660)⁻¹^(finrank ℝ E*t^100) ≤
+      invPower t (10+1)^(finrank ℝ E*t^307784) := by
     refine le_trans ?_ (resonance_decay_at (a := 100) big (scale.large big) (by decide) (by decide))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
-  have size : finrank ℝ ℝ ≤ finrank ℝ E*t^313484 := by
+  have size : finrank ℝ ℝ ≤ finrank ℝ E*t^307784 := by
     rw [Module.finrank_self]
     exact Nat.mul_pos dp (pow_pos (by omega) _)
-  exact w.card (i := 10) (j := 313484) big s b (arcThreshold_pos big e).le
+  exact w.card (i := 10) (j := 307784) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) f id safe thin (fun _ => (1:ℝ))
     (fun _ _ => norm_one) scale.max size
-    (by decide : 2+(100+313363+19) ≤ 313484) (by decide) (by decide)
+    (by decide : 2+(100+307663+19) ≤ 307784) (by decide) (by decide)
     (by decide) deg decay (fun U u V v ne => Or.inr (pairs U u V v ne))
 
 end Sketch
@@ -227,8 +227,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem bridge_pair (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
     (s : ScalarList J K) (b : NoStart t e D J)
     (safe : SafeFamily t D J f id) (low : ∀ U ∈ f, ∀ V ∈ f, U ≠ V → bias J (U⁻¹*V) < 1/50)
-    (ne : f.Nonempty) (hi : invPower t i ≤ meanScore f) (cap : i+1 ≤ 255516)
-    (size : t^(i+1)*(t^(i+1)*(2^(finrank ℝ E*t^313488)+1)^(t^(i+1))) ≤ f.card) :
+    (ne : f.Nonempty) (hi : invPower t i ≤ meanScore f) (cap : i+1 ≤ 268991)
+    (size : t^(i+1)*(t^(i+1)*(2^(finrank ℝ E*t^307788)+1)^(t^(i+1))) ≤ f.card) :
     ∃ U ∈ f, ∃ V ∈ f, invPower t (i+1) ≤ |tau (op (U⁻¹*V))| ∧ RawOpening t J (U⁻¹*V) := by
   have fwd := invPower_gain big (show i < i+1 by omega) (by norm_num : (9:ℝ) ≤ 6000001)
   have eps : 8*(((t^(i+1):ℕ):ℝ))⁻¹ < meanScore f := by
@@ -283,7 +283,7 @@ variable {i h q j k n : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
 
 theorem arc_restart {ℓ : ℕ} (fit : ℓ+8 < 311577) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : ArcOrbit (relatives S R) t q j P b c) (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^2488809)
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^2461859)
     (hi : invPower t (ℓ+3) ≤ meanScore a) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p
@@ -331,21 +331,21 @@ set_option exponentiation.threshold 25000000
 
 variable {t k d j z : ℕ}
 
-theorem ramsey_cost (big : 6000001 ≤ t) (dp : 0 < d) (modest : z ≤ 264500)
-    (budget : k ≤ d*t^2488799) :
-    2^k*(t^(z+1)*(t^(z+1)*(2^(d*t^313488)+1)^(t^(z+1)))) ≤ 2^(d*t^2488809) := by
-  let M := d*t^313488
+theorem ramsey_cost (big : 6000001 ≤ t) (dp : 0 < d) (modest : z ≤ 269975)
+    (budget : k ≤ d*t^2461849) :
+    2^k*(t^(z+1)*(t^(z+1)*(2^(d*t^307788)+1)^(t^(z+1)))) ≤ 2^(d*t^2461859) := by
+  let M := d*t^307788
   let N := t^(z+1)
   have p : 0 < t := by omega
   have mp : 0 < M := Nat.mul_pos dp (pow_pos p _)
   have u : 2^M+1 ≤ 2^(M+1) := Nat.pow_lt_pow_right (by decide : 1 < 2) (by omega)
   have h : N ≤ 2^N := (Nat.lt_two_pow_self (n := N)).le
-  have half : M*N ≤ d*t^2488799 := by
+  have half : M*N ≤ d*t^2461849 := by
     unfold M N
     rw [mul_assoc,← pow_add]
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right p (by omega))
   have m : N ≤ M*N := Nat.le_mul_of_pos_left _ mp
-  have wide : 5*(d*t^2488799) ≤ d*t^2488809 := by
+  have wide : 5*(d*t^2461849) ≤ d*t^2461859 := by
     rw [mul_left_comm]
     apply Nat.mul_le_mul_left
     refine (Nat.mul_le_mul_right _ (by omega : 5 ≤ t)).trans ?_
@@ -363,8 +363,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 theorem bridge_size (p : Ready big i h S R J K) (r : Design law Q q t i h S R J K)
     (o : ArcOrbit (relatives S R) t q j P b c) (price : c.card ≤ 2^k*a.card)
-    (budget : k ≤ finrank ℝ E*t^2488799) (modest : z ≤ 264500) :
-    t^(z+1)*(t^(z+1)*(2^(finrank ℝ E*t^313488)+1)^(t^(z+1))) ≤ a.card := by
+    (budget : k ≤ finrank ℝ E*t^2461849) (modest : z ≤ 269975) :
+    t^(z+1)*(t^(z+1)*(2^(finrank ℝ E*t^307788)+1)^(t^(z+1))) ≤ a.card := by
   let := Ready.nontrivial p
   obtain ⟨s,sub,ap,many⟩ := Sampling.stair_letters p r j
   have cover (V : Rot E) (w : V ∈ s) : ∃ U ∈ c, separation V U ≤ invPower t 200 := by
@@ -415,11 +415,11 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem bridge_start (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K) (scale : ArcScale t e (finrank ℝ E))
     (none : NoStart t e ((relatives S R)^openingSpan t q) J)
-    (step : j < n+t^314501) (fit : nextOpening t n ≤ t^314502) (o : ArcOrbit (relatives S R) t q j P b c)
+    (step : j < n+t^308801) (fit : nextOpening t n ≤ t^308802) (o : ArcOrbit (relatives S R) t q j P b c)
     (thin : ∀ U ∈ b, ∀ V ∈ b, U ≠ V → bias J (U⁻¹*V) < 1/50)
     (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k ≤ finrank ℝ E*t^2488799)
-    (hi : invPower t z ≤ meanScore a) (lo : openIndex e+1 ≤ z) (modest : z ≤ 264500) (testCap : z+1 ≤ 255516) :
+    (price : c.card ≤ 2^k*a.card) (budget : k ≤ finrank ℝ E*t^2461849)
+    (hi : invPower t z ≤ meanScore a) (lo : openIndex e+1 ≤ z) (modest : z ≤ 269975) (testCap : z+1 ≤ 268991) :
     ∃ W ∈ (relatives S R)^orbitLength t q (nextOpening t n), ∃ v, openIndex e+2 ≤ v ∧
       v ≤ z+1 ∧ OpeningWord t v J W := by
   let := Ready.nontrivial p
@@ -603,7 +603,7 @@ theorem Design.arc_step (p : Ready big i h S R J K) (d : Design law Q q t i h S 
     (eq : P = forbidden J K Q)
     (o : ArcOrbit (relatives S R) t q j P b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (size : c.card ≤ 2^k*a.card)
-    (start : 10^6*invPower t 2487799 ≤ rayScore P a)
+    (start : 10^6*invPower t 2460849 ≤ rayScore P a)
     (small : 10^10*(rayScore P a+exceptionalRatio P)^2 ≤ rayScore P a) :
     ∃ f ⊆ a, f.Nonempty ∧ c.card ≤ 2^(2*k+t^4)*f.card ∧
       (15999/8000)*rayScore P a ≤ rayScore P f := by
@@ -699,11 +699,11 @@ variable {A : Type} [Finite A] [DecidableEq (Rot E)] {i h q : ℕ} {big : 600000
 
 variable {a b c : Finset (Rot E)} {j k n e b₀ r ℓ : ℕ}
 
-theorem ray_start_cost (big : 6000001 ≤ t) (fit : b₀+b₀+3 ≤ 2487799) :
-    10^6 * invPower t 2487799 ≤ invPower t (b₀+b₀+1) := by
+theorem ray_start_cost (big : 6000001 ≤ t) (fit : b₀+b₀+3 ≤ 2460849) :
+    10^6 * invPower t 2460849 ≤ invPower t (b₀+b₀+1) := by
   rw [show (10:ℝ)^6 = 1000*1000 by norm_num,mul_assoc]
   exact (mul_le_mul_of_nonneg_left (invPower_gain big
-    (by omega : b₀+b₀+2 < 2487799) (by norm_num)) (by norm_num : (0:ℝ) ≤ 1000)).trans
+    (by omega : b₀+b₀+2 < 2460849) (by norm_num)) (by norm_num : (0:ℝ) ≤ 1000)).trans
       (invPower_gain big (by omega) (by norm_num))
 
 end Sketch
@@ -769,7 +769,7 @@ theorem arc_path (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (eq : P = forbidden J K Q) (o : ArcOrbit (relatives S R) t q j P b c)
     (price : c.card ≤ 2^k*b.card) (lo : 3 ≤ ℓ)
     (small : exceptionalRatio P ≤ invPower t (b₀+4))
-    (fit : b₀+b₀+3 ≤ 2487799) (seed : invPower t (b₀+b₀+1) ≤ rayScore P b) :
+    (fit : b₀+b₀+3 ≤ 2460849) (seed : invPower t (b₀+b₀+1) ≤ rayScore P b) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k n*f.card ∧
       (invPower t ℓ ≤ rayScore P f ∨
        (15999/8000)^n*invPower t (b₀+b₀+1) ≤ rayScore P f) := by
@@ -796,7 +796,7 @@ theorem arc_finish (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
     (eq : P = forbidden J K Q) (o : ArcOrbit (relatives S R) t q j P b c)
     (price : c.card ≤ 2^k*b.card) (lo : 3 ≤ ℓ)
     (small : exceptionalRatio P ≤ invPower t (b₀+4))
-    (fit : b₀+b₀+3 ≤ 2487799) (hi : invPower t b₀ ≤ |tau (rotMean b)|)
+    (fit : b₀+b₀+3 ≤ 2460849) (hi : invPower t b₀ ≤ |tau (rotMean b)|)
     (len : b₀+b₀+1 ≤ r+ℓ) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k (rounds t r)*f.card ∧
       invPower t ℓ ≤ meanScore f := by

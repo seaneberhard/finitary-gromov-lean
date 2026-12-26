@@ -203,7 +203,7 @@ variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
  {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {t i h e j : ℕ} {big : 6000001 ≤ t} {law : Law E}
   {a b : Finset (Rot E)} [Finite I] [DecidableEq (Rot E)]
 
@@ -211,12 +211,12 @@ def squareFee (t w d : ℕ) := t^52*((4*w)^2+4*d)
 
 theorem Design.fine_compare (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^8250)
+    (step : j ≤ t^30250)
     (coarse : Net ((relatives S R)^orbitLength t q j) (fixedR t) a)
     (fine : Net ((relatives S R)^orbitLength t q j) (fixedFine t) b) :
     b.card ≤ 2^(squareFee t (finrank ℝ Q) (finrank ℝ E))*a.card := by
   let := Ready.nontrivial p
-  have ed : dR E ≤ power t 300001 := Nat.cast_le.mpr p.dim
+  have ed : dR E ≤ power t 900001 := Nat.cast_le.mpr p.dim
   obtain ⟨_,sm,rad⟩ := fixed_columns big (dR_nonneg E) ed
   obtain ⟨fit,low⟩ := fixed_record big (dR_nonneg E) ed
   obtain ⟨f,h⟩ := coarse.assign
@@ -308,18 +308,18 @@ variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
  {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {t i h e j : ℕ} {big : 6000001 ≤ t} {law : Law E}
   {a b : Finset (Rot E)} [Finite I] [DecidableEq (Rot E)]
 
 variable {w k : ℕ}
 
 theorem fixed_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 8525)⁻¹) (step : j ≤ t^8250) :
+    (error : q*blockTrack t i h ≤ (tower t 30525)⁻¹) (step : j ≤ t^30250) :
     adjustedWidth t i h (orbitLength t q j) ≤ fixedR t := by
-  have r : tower t 8525 ≤ ((↑(2^(t^295175):ℕ):ℝ)^100) := by
+  have r : tower t 30525 ≤ ((↑(2^(t^878675):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 8525 ≤ 295175)).trans
+    exact (tower_mono big (by decide : 30525 ≤ 878675)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
   unfold adjustedWidth
@@ -328,13 +328,13 @@ theorem fixed_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2
     (by norm_num : (0:ℝ) ≤ 16)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
   exact (small_margin (tower_big big _ (by decide)) (tower_raise big (by decide)
     (by omega))).trans (((inv_le_inv₀ (tower_pos _ _) (tower_pos _ _)).mpr
-      (tower_mono big (by decide : 39 ≤ 8410))).trans (fixed_floor big _ (by omega)))
+      (tower_mono big (by decide : 39 ≤ 30410))).trans (fixed_floor big _ (by omega)))
 
 
 theorem Design.fixed_window (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : 595204+1 ≤ e+k+w)
-    (square : 2*(splitSize t (finrank ℝ E))+54 ≤ e+k) (low : 54 ≤ k) (_ww : w ≤ 8250)
-    (z : ℕ) (room : z+t^w ≤ t^8250) :
+    (scale : BlockScale t (finrank ℝ E) e) (fee : 1778704+1 ≤ e+k+w)
+    (square : 2*(splitSize t (finrank ℝ E))+54 ≤ e+k) (low : 54 ≤ k) (_ww : w ≤ 30250)
+    (z : ℕ) (room : z+t^w ≤ t^30250) :
     ∃ j, z ≤ j ∧ j < z+t^w ∧ ∃ a c : Finset (Rot E),
       Net ((relatives S R)^orbitLength t q j) (fixedR t) a ∧
       Net ((relatives S R)^(32*orbitLength t q j)) (fixedFine t) c ∧
@@ -344,7 +344,7 @@ theorem Design.fixed_window (p : Ready big i h S R J K) (d : Design law Q q t i 
   choose f hf using u
   have ne : 1 ≤ (f z).card := card_pos.mpr
     ((hf z).nonempty ⟨1,one_mem_pow (Ready.has_one p)⟩)
-  have h : t^595204 ≤ finrank ℝ E*t^(k-1)*t^w := by
+  have h : t^1778704 ≤ finrank ℝ E*t^(k-1)*t^w := by
     refine le_trans ?_ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ scale.lower))
     rw [← pow_add,← pow_add]
     exact Nat.pow_le_pow_right (by omega) (by omega)
@@ -392,7 +392,7 @@ variable {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {P Q : Submodule ℝ E}
  {D C : Finset (Rot E)} {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {t i h e j : ℕ} {big : 6000001 ≤ t} {law : Law E}
   {a b : Finset (Rot E)} [Finite I] [DecidableEq (Rot E)]
 
@@ -414,13 +414,13 @@ theorem fixed_fit (big : 6000001 ≤ t) :
   linarith only [d,w]
 
 theorem fixed_rank_bound {d : ℕ} (big : 6000001 ≤ t) (scale : BlockScale t d e) :
-    t^40*(8*t^(2*e+2-powerLength t d)) ≤ d*t^293199 := by
+    t^40*(8*t^(2*e+2-powerLength t d)) ≤ d*t^876699 := by
   have g := projected_band big scale.hi scale.lower
   rw [Nat.mul_left_comm,← pow_add]
   exact (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
     ((pow_succ' _ _).symm.le.trans (le_trans (Nat.pow_le_pow_right (by omega) (by omega :
-      40+(2*e+2-powerLength t (d))+1 ≤ e+293199))
-      ((pow_add t e 293199).le.trans (Nat.mul_le_mul_right _ scale.lower))))
+      40+(2*e+2-powerLength t (d))+1 ≤ e+876699))
+      ((pow_add t e 876699).le.trans (Nat.mul_le_mul_right _ scale.lower))))
 
 omit [DecidableEq (Rot E)] in
 theorem orbit_bound {r δ : ℝ} {l L : ℕ} [Nontrivial E]
@@ -442,7 +442,7 @@ omit [DecidableEq (Rot E)] in
 theorem SparseAd.fixed_cell [Nontrivial E] (big : 6000001 ≤ t) (w : SparseAd t e W H)
     (scale : BlockScale t (finrank ℝ E) e)
     (h : Apart a (fixedR t)) (U : Rot E) (v : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ fixedS t) :
-    a.card ≤ 2^(finrank ℝ E*t^293199) := by
+    a.card ≤ 2^(finrank ℝ E*t^876699) := by
   exact (orbit_bound w.2.2 (pow_pos (by omega : 0 < t) _) (show 0 < fixedR t from dyadic_pos _ _) (fixed_fit big)
     (inter_room big (t^32) (finrank ℝ E)) h U v).trans
     (Nat.pow_le_pow_right (by decide) ((Nat.mul_le_mul_left _ w.2.1).trans (fixed_rank_bound big scale)))
@@ -450,7 +450,7 @@ theorem SparseAd.fixed_cell [Nontrivial E] (big : 6000001 ≤ t) (w : SparseAd t
 theorem SparseAd.fixed_orbit [Nontrivial E] (big : 6000001 ≤ t)
     (scale : BlockScale t (finrank ℝ E) e) (apart : Apart a (fixedR t)) (main : SparseAd t e W H)
     (net : Net (a.image (turn W)) (fixedS t) b) :
-    a.card ≤ 2^(finrank ℝ E*t^293199)*b.card := by
+    a.card ≤ 2^(finrank ℝ E*t^876699)*b.card := by
   classical
   obtain ⟨f,hf⟩ := net.assign
   refine card_le_mul_card_image_of_maps_to (f := fun V => f (turn W V))
@@ -497,7 +497,7 @@ open TensorProduct
 open Submodule
 variable {P Q : Submodule ℝ E}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {n t : ℕ}
 
 variable {x y z : E} {r δ : ℝ}
@@ -518,7 +518,7 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^8250
+  step : j < t^30250
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b (fixedS t)
   net : Net (D^(32*orbitLength t q j)) (fixedFine t) c
@@ -530,21 +530,21 @@ theorem length_mono (t q : ℕ) {z j : ℕ} (le : z ≤ j) :
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
 theorem Design.in_window (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 595205 ≤ 295195+293199+r)
-    (room : z+t^r ≤ t^8250) {W : Rot E}
+    {r z : ℕ} (fee : 1778705 ≤ 878695+876699+r)
+    (room : z+t^r ≤ t^30250) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (t^(powerLength t (finrank ℝ E))) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, LargeOrbit (relatives s₀ R) t q j b c ∧
-      c.card ≤ 2^(2*(finrank ℝ E*t^293199))*b.card ∧
+      c.card ≤ 2^(2*(finrank ℝ E*t^876699))*b.card ∧
       ∀ V ∈ b, tau (op W) ≤ tau (op V) := by
   let := Ready.nontrivial p
   obtain ⟨e,scale⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
   obtain ⟨H,u⟩ := seed.cut big scale
-  have ww : r ≤ 8250 := (Nat.pow_le_pow_iff_right (by omega : 1 < t)).mp
+  have ww : r ≤ 30250 := (Nat.pow_le_pow_iff_right (by omega : 1 < t)).mp
     (le_trans (Nat.le_add_left _ _) room)
   have el := scale.lo
   obtain ⟨j,zj,jw,a,c,g,f,hi⟩ := d.fixed_window p scale
-    (k := 293199) (by omega) (by rw [scale.split_eq]; unfold Rotations.Thin.Pilot.splitAt; split <;> omega) (by decide) ww z room
+    (k := 876699) (by omega) (by rw [scale.split_eq]; unfold Rotations.Thin.Pilot.splitAt; split <;> omega) (by decide) ww z room
   have r' := length_mono t q zj
   have l := jw.trans_le room
   obtain ⟨b,n⟩ := rot_net (a.image (turn W))
@@ -702,7 +702,7 @@ open TensorProduct
 open Submodule
 variable {P Q : Submodule ℝ E}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable {n t : ℕ}
 
 variable {x y z : E} {r δ : ℝ}

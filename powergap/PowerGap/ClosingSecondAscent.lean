@@ -32,10 +32,10 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_wide_twelve (big : 6000001 ≤ t) (q : ℕ) (step : j ≤ t^507002) :
+theorem opening_wide_twelve (big : 6000001 ≤ t) (q : ℕ) (step : j ≤ t^514102) :
     12*orbitLength t q j ≤ openingSpan t q := by
   have a : 6 ≤ openingPowers t :=
-    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 505863 ≠ 0) _)
+    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 512963 ≠ 0) _)
   have b := a.trans (Nat.le_mul_of_pos_right _
     (Nat.mul_pos (by decide : 0 < 2) (arcLength_pos t)))
   rw [show 12*orbitLength t q j = 2*orbitLength t q j*6 by ring]
@@ -43,7 +43,7 @@ theorem opening_wide_twelve (big : 6000001 ≤ t) (q : ℕ) (step : j ≤ t^5070
 
 theorem opening_conflict (big : 6000001 ≤ t)
     (rank : 2063979+(openIndex e+openIndex e) ≤ e+1)
-    (one : 1 ∈ D) (step : j ≤ t^507002)
+    (one : 1 ∈ D) (step : j ≤ t^514102)
     (none : NoStart t e (D^openingSpan t q) J)
     (good : HigherStart t (openIndex e-3) J (D^(6*orbitLength t q j))) : False :=
   gap_conflict big rank (by unfold openIndex at *; omega) one step (by have := openIndex_range e; omega) none good
@@ -152,23 +152,23 @@ theorem opening_poly (big : 6000001 ≤ t) {k : ℕ} (h : k ≤ 6000001^2) :
   simpa only [orbitLength,mul_zero,zero_add,mul_one] using orbit_poly big 0 0 k h
 
 theorem span_room (big : 6000001 ≤ t) (q : ℕ) :
-    t^450000001*openingSpan t q ≤ orbitLength t q (t^509910) := by
+    t^450000001*openingSpan t q ≤ orbitLength t q (t^517010) := by
   have p : 0 < t := by omega
-  have poly := opening_poly big (by decide : 450505864 ≤ (6000001:ℕ)^2)
-  have room : t^20200+1+(5*t^507002+t^20200)+(1+t^509861) ≤ 5*t^509910+t^20200 := by
-    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 509861)
-    have b := Nat.pow_le_pow_right p (by decide : 507002 ≤ 509861)
-    have c : 8*t^509861 ≤ t^509910 :=
+  have poly := opening_poly big (by decide : 450512964 ≤ (6000001:ℕ)^2)
+  have room : t^20200+1+(5*t^514102+t^20200)+(1+t^516961) ≤ 5*t^517010+t^20200 := by
+    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 516961)
+    have b := Nat.pow_le_pow_right p (by decide : 514102 ≤ 516961)
+    have c : 8*t^516961 ≤ t^517010 :=
       (Nat.mul_le_mul_right _ (by omega : 8 ≤ t)).trans
-      ((pow_succ' t 509861).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
-    have r : 1 ≤ t^509861 := Nat.one_le_pow _ _ p
+      ((pow_succ' t 516961).symm.le.trans (Nat.pow_le_pow_right p (by decide)))
+    have r : 1 ≤ t^516961 := Nat.one_le_pow _ _ p
     omega
   rw [openingSpan,orbitLength,orbitLength,openingPowers,arcLength]
   calc
-    _ = ((t^450505864*2)*2^(5*t^507002+t^20200)*(2*2^(t^509861)))*(q+1) := by
-        rw [show 450505864 = 450000001+505863 by decide,pow_add t]
+    _ = ((t^450512964*2)*2^(5*t^514102+t^20200)*(2*2^(t^516961)))*(q+1) := by
+        rw [show 450512964 = 450000001+512963 by decide,pow_add t]
         ac_rfl
-    _ ≤ ((2^(t^20200)*2)*2^(5*t^507002+t^20200)*(2*2^(t^509861)))*(q+1) :=
+    _ ≤ ((2^(t^20200)*2)*2^(5*t^514102+t^20200)*(2*2^(t^516961)))*(q+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
           (Nat.mul_le_mul_right _ poly)))
     _ ≤ _ := by
@@ -352,7 +352,7 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 theorem Design.adaptive_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (start : ¬NoStart t e ((relatives s₀ R)^openingSpan t q) J) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^509910),
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^517010),
       invPower t (openStart e) ≤ tau (op W) ∧ Disc.AtLevel t (powerLength t (finrank ℝ E)) W := by
   have bound := openStart_range e
   have idx := openIndex_range e
@@ -426,7 +426,7 @@ theorem Design.arc_gap_ascent (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (o : ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c) (step : j ≤ n)
     (lo : 400 < b₀) (top : b₀ ≤ 623116)
-    (sharp : 2*gapIndex b₀ ≤ max 2016 (2*((min e 3000001-2491000)/3)+16))
+    (sharp : 2*gapIndex b₀ ≤ max 2016 (2*((min e 3000001-2483900)/3)+16))
     (fit : (gapIndex b₀-3)+8 < 311577)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J)
     (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀))))*b.card)
@@ -492,22 +492,22 @@ theorem gap_poly (big : 6000001 ≤ t) {k : ℕ} (h : k ≤ 6000001^2) :
     t^k ≤ (2:ℕ)^(t^20200) := by
   simpa only [orbitLength,mul_zero,zero_add,mul_one] using orbit_poly big 0 0 k h
 
-theorem gap_length (big : 6000001 ≤ t) (q z : ℕ) (long : 509862 ≤ w) :
+theorem gap_length (big : 6000001 ≤ t) (q z : ℕ) (long : 516962 ≤ w) :
     t^450000001*gapSpan t q (z+t^w) ≤ orbitLength t q (z+2*t^w) := by
   have p : 0 < t := by omega
-  have poly := gap_poly big (by decide : 450505864 ≤ (6000001:ℕ)^2)
-  have room : t^20200+1+(5*(z+t^w)+t^20200)+(1+t^509861) ≤
+  have poly := gap_poly big (by decide : 450512964 ≤ (6000001:ℕ)^2)
+  have room : t^20200+1+(5*(z+t^w)+t^20200)+(1+t^516961) ≤
       5*(z+2*t^w)+t^20200 := by
-    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 509861)
-    have b := Nat.pow_le_pow_right p (show 509861 ≤ w by omega)
-    have r : 1 ≤ t^509861 := Nat.one_le_pow _ _ p
+    have a := Nat.pow_le_pow_right p (by decide : 20200 ≤ 516961)
+    have b := Nat.pow_le_pow_right p (show 516961 ≤ w by omega)
+    have r : 1 ≤ t^516961 := Nat.one_le_pow _ _ p
     omega
   rw [gapSpan,orbitLength,orbitLength,openingPowers,arcLength]
   calc
-    _ = ((t^450505864*2)*2^(5*(z+t^w)+t^20200)*(2*2^(t^509861)))*(q+1) := by
-        rw [show 450505864 = 450000001+505863 by decide,pow_add t]
+    _ = ((t^450512964*2)*2^(5*(z+t^w)+t^20200)*(2*2^(t^516961)))*(q+1) := by
+        rw [show 450512964 = 450000001+512963 by decide,pow_add t]
         ac_rfl
-    _ ≤ ((2^(t^20200)*2)*2^(5*(z+t^w)+t^20200)*(2*2^(t^509861)))*(q+1) :=
+    _ ≤ ((2^(t^20200)*2)*2^(5*(z+t^w)+t^20200)*(2*2^(t^516961)))*(q+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
           (Nat.mul_le_mul_right _ poly)))
     _ ≤ _ := by
@@ -548,7 +548,7 @@ variable {b₀ r₀ z w : ℕ}
 theorem Design.gap_word (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (lo : 400 < b₀) (hi : b₀ ≤ 623116) (band : ((Rotations.Closing.splitAt e)+10)+b₀ ≤ e)
-    (long : 509862 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
+    (long : 516962 ≤ w) (start : ¬GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q (z+t^w)) J) :
     ∃ W ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
       invPower t (b₀-1) ≤ tau (op W) ∧ Disc.AtLevel t (powerLength t (finrank ℝ E)) W := by
   have el := scale.lo
@@ -622,17 +622,17 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 variable {b₀ r₀ z w : ℕ}
 
 theorem gap_sharp (high : b₀ ≤ openStart e) :
-    2*gapIndex b₀ ≤ max 2016 (2*((min e 3000001-2491000)/3)+16) := by
+    2*gapIndex b₀ ≤ max 2016 (2*((min e 3000001-2483900)/3)+16) := by
   unfold openStart openIndex at high
   unfold gapIndex
-  generalize min e 3000001-2491000 = m at high ⊢
+  generalize min e 3000001-2483900 = m at high ⊢
   omega
 
 theorem Design.gap_step (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
     (lo : 400 < b₀) (hi : b₀ ≤ 623116) (band : ((Rotations.Closing.splitAt e)+10)+b₀ ≤ e) (high : b₀ ≤ openStart e)
-    (fit : (gapIndex b₀-3)+8 < 311577) (long : 509862 ≤ w)
-    (fee : 5064005 ≤ 2490900+2063499+w) (room : z+t^w ≤ t^510150)
+    (fit : (gapIndex b₀-3)+8 < 311577) (long : 516962 ≤ w)
+    (fee : 5064005 ≤ 2483800+2063499+w) (room : z+t^w ≤ t^517250)
     (m : W ∈ (relatives s₀ R)^orbitLength t q z)
     (seed : BiasedWord t (powerLength t (finrank ℝ E)) J W) (pos : invPower t b₀ ≤ tau (op W)) :
     ∃ V ∈ (relatives s₀ R)^orbitLength t q (z+2*t^w),
@@ -695,18 +695,18 @@ theorem Design.arc_not_early (scale : BlockScale t (finrank ℝ E) e)
   have h := arc_restart (ℓ := openIndex e-3) (by omega) p d o r n cost
     ((opening_budget big p.rank low top tight le_rfl).trans room)
     (by rwa [Nat.sub_add_cancel (by omega : 3 ≤ openIndex e)])
-  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^507002) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
+  exact opening_conflict big (Ready.gap_rank (l := openIndex e) (n := t^514102) (q := q) scale p (by omega) none) (Ready.has_one p) step.le none h
 
 theorem Design.after_opening (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K)
     (d : Design law Q q t i h s₀ R J K) :
-    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^509910),
+    ∃ W ∈ (relatives s₀ R)^orbitLength t q (t^517010),
       invPower t (openStart e) ≤ tau (op W) ∧ Disc.AtLevel t (powerLength t (finrank ℝ E)) W := by
   exact d.adaptive_word scale p (d.arc_not_early scale p)
 
-theorem opening_windows_fit (big : 6000001 ≤ t) {w : ℕ} (lo : 509910 ≤ w) (hi : w < 510149) :
-    t^509910+(2*623116+1)*t^w ≤ t^510149 := by
+theorem opening_windows_fit (big : 6000001 ≤ t) {w : ℕ} (lo : 517010 ≤ w) (hi : w < 517249) :
+    t^517010+(2*623116+1)*t^w ≤ t^517249 := by
   have a := Nat.pow_le_pow_right (by omega : 0 < t) lo
-  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 510149 from hi)
+  have k := Nat.pow_le_pow_right (by omega : 0 < t) (show w+1 ≤ 517249 from hi)
   rw [pow_succ'] at k
   refine le_trans ?_ ((Nat.mul_le_mul_right _ (by omega : 1500000 ≤ t)).trans k)
   omega

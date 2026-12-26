@@ -45,20 +45,20 @@ theorem terminal_log (high : 2^k ≤ u) (large : 2^64 ≤ k) :
   exact Nat.pow_le_pow_left (Nat.lt_pow_succ_log_self (by decide : 1 < 2) u).le 2
 
 theorem terminal_long (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) (hi : u^2 ≤ 2^t) :
-    u^765628+t^7 ≤ 2^(t^2) ∧
-    (2^(u^765598)+2^(u^765598))*(2^(t^8)+2^(t^8)) ≤ 2^(u^765610) := by
+    u^757598+t^7 ≤ 2^(t^2) ∧
+    (2^(u^757568)+2^(u^757568))*(2^(t^8)+2^(t^8)) ≤ 2^(u^757580) := by
   have tp : 0 < t := by omega
   have up : 6 ≤ u := (show 6 ≤ t by omega).trans
     ((Nat.le_self_pow (by decide) t).trans lo)
-  have c : t^8 ≤ u^765598 := (Nat.pow_le_pow_right tp (by decide : 8 ≤ 14900000)).trans
+  have c : t^8 ≤ u^757568 := (Nat.pow_le_pow_right tp (by decide : 8 ≤ 14900000)).trans
     (lo.trans (Nat.le_self_pow (by decide) _))
-  have d : 1 ≤ u^765598 := one_le_pow₀ (by omega)
+  have d : 1 ≤ u^757568 := one_le_pow₀ (by omega)
   constructor
   · have f := (Nat.pow_le_pow_right tp (by decide : 7 ≤ 8)).trans c
     have g := (Nat.pow_le_pow_right (by omega : 0 < u)
-      (by decide : 765598 ≤ 765628))
-    have h := Nat.mul_le_mul_right (u^765628) (show 2 ≤ u by omega)
-    refine (show u^765628+t^7 ≤ u*u^765628 by omega).trans ?_
+      (by decide : 757568 ≤ 757598))
+    have h := Nat.mul_le_mul_right (u^757598) (show 2 ≤ u by omega)
+    refine (show u^757598+t^7 ≤ u*u^757598 by omega).trans ?_
     rw [← pow_succ']
     have a := (Nat.le_self_pow (by decide : (2:ℕ) ≠ 0) u).trans hi
     refine (Nat.pow_le_pow_left a _).trans ?_
@@ -66,8 +66,8 @@ theorem terminal_long (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) (hi : u^2 �
     exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
   rw [← two_mul,← two_mul,← pow_succ',← pow_succ',← pow_add]
   apply Nat.pow_le_pow_right (by decide)
-  have v := Nat.mul_le_mul_right (u^765598) up
-  refine (show u^765598+1+(t^8+1) ≤ u*u^765598 by omega).trans ?_
+  have v := Nat.mul_le_mul_right (u^757568) up
+  refine (show u^757568+1+(t^8+1) ≤ u*u^757568 by omega).trans ?_
   rw [← pow_succ']
   exact Nat.pow_le_pow_right (by omega) (by decide)
 

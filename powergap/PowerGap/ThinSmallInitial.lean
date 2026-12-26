@@ -37,12 +37,12 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 8249) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 30249) (by decide) (by decide) (by decide)
 
 /-- An asymmetric packing bound, with no induction on the dimension. -/
 theorem projected_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
-    (mp : 0 < m) (dim : m ≤ T^300001) :
-    CoveredProducts (2^(T^16200)) m (2^(m*u^295199)) (u^595204) := by
+    (mp : 0 < m) (dim : m ≤ T^900001) :
+    CoveredProducts (2^(T^46600)) m (2^(m*u^878699)) (u^1778704) := by
   have b : 6000001 ≤ T := divisorBase_start.trans scale
   intro F _ _ _ _ W B
   exact rank_scale mp dim b le
@@ -189,8 +189,8 @@ namespace Sketch
 set_option exponentiation.threshold 25000000
 
 def PilotScale (u : ℕ) :=
-  ∀ v ≥ u, ∀ x ≥ v, ∀ m : ℕ, 0 < m → m ≤ v^300001 →
-    CoveredProducts (2^(v^16200)) m (2^(m*x^295199)) (x^595204)
+  ∀ v ≥ u, ∀ x ≥ v, ∀ m : ℕ, 0 < m → m ≤ v^900001 →
+    CoveredProducts (2^(v^46600)) m (2^(m*x^878699)) (x^1778704)
 
 variable {u e d i r b B v x y : ℕ}
 
@@ -205,8 +205,8 @@ theorem pilot_scale (base : divisorBase ≤ u) : PilotScale u := by
   exact Pilot.Sketch.projected_packing (q.trans (base.trans h)) hx mp md
 
 def RapidScale (u : ℕ) :=
-  ∀ v ≥ u, ∀ x ≥ v, ∀ m : ℕ, 0 < m → m ≤ v^300001 →
-    CoveredProducts (2^(v^16200)) m (2^(m*x^295199)) (x^595204)
+  ∀ v ≥ u, ∀ x ≥ v, ∀ m : ℕ, 0 < m → m ≤ v^900001 →
+    CoveredProducts (2^(v^46600)) m (2^(m*x^878699)) (x^1778704)
 
 theorem rapid_scale (base : divisorBase ≤ u) : RapidScale u := by
   have c : Pilot.Sketch.primeCutoff ≤ primeCutoff := by
@@ -230,6 +230,22 @@ variable {t : ℕ}
 theorem pilot_fine (up : 0 < u) (xf : u^r ≤ v^300001)
     (line : x*300001 ≤ r*y) : u^x ≤ v^y := by
   apply (Nat.pow_le_pow_iff_left (by decide : (300001:ℕ) ≠ 0)).mp
+  rw [← pow_mul,← pow_mul,mul_comm y,pow_mul v]
+  exact (Nat.pow_le_pow_right up line).trans
+    ((pow_mul u r y).le.trans (Nat.pow_le_pow_left xf y))
+
+theorem initial_compare (up : 0 < u) (top : v^900001 ≤ u^(r+1))
+    (line : (r+1)*x ≤ 900001*y) : v^x ≤ u^y := by
+  by_contra! h
+  have z := Nat.pow_lt_pow_left h (by decide : (900001:ℕ) ≠ 0)
+  rw [← pow_mul,← pow_mul,mul_comm x,mul_comm y,pow_mul v] at z
+  exact z.not_ge ((Nat.pow_le_pow_left top x).trans
+    ((pow_mul _ _ _).symm.trans_le (Nat.pow_le_pow_right up line)))
+
+variable {t : ℕ}
+theorem initial_fine (up : 0 < u) (xf : u^r ≤ v^900001)
+    (line : x*900001 ≤ r*y) : u^x ≤ v^y := by
+  apply (Nat.pow_le_pow_iff_left (by decide : (900001:ℕ) ≠ 0)).mp
   rw [← pow_mul,← pow_mul,mul_comm y,pow_mul v]
   exact (Nat.pow_le_pow_right up line).trans
     ((pow_mul u r y).le.trans (Nat.pow_le_pow_left xf y))

@@ -28,24 +28,24 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
 theorem terminal_radius (big : 6000001 ≤ u) :
-    4*termE u 509120+4*invPower (u^18000000) 5 ≤ invPower u 72000000 ∧
-    4*termE u 509130+invPower (u^18000000) 5 ≤ invPower (u^17000000) 5 ∧
-    2*(4*termE u 509240)+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
-    termE u 509180+invPower (u^17000000) 5 ≤ invPower u 72000000 := by
+    4*termE u 516220+4*invPower (u^18000000) 5 ≤ invPower u 72000000 ∧
+    4*termE u 516230+invPower (u^18000000) 5 ≤ invPower (u^17000000) 5 ∧
+    2*(4*termE u 516340)+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
+    termE u 516280+invPower (u^17000000) 5 ≤ invPower u 72000000 := by
   rw [terminal_metric,terminal_metric]
-  have a := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 509120)
+  have a := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 516220)
   have b := invPower_gain big (by decide : 85000000 < 90000000)
     (by norm_num : (100:ℝ) ≤ 6000001)
   have c := invPower_gain big (by decide : 72000000 < 85000000)
     (by norm_num : (100:ℝ) ≤ 6000001)
-  have p := termE_pos u 509120
-  have v := termE_mono big (by decide : 509120 ≤ 509130)
-  have w := termE_mono big (by decide : 509120 ≤ 509240)
-  have z := termE_mono big (by decide : 509120 ≤ 509180)
-  change 4*termE u 509120+4*invPower u 90000000 ≤ invPower u 72000000 ∧
-    4*termE u 509130+invPower u 90000000 ≤ invPower u 85000000 ∧
-    2*(4*termE u 509240)+invPower u 85000000 ≤ invPower u 72000000 ∧
-    termE u 509180+invPower u 85000000 ≤ invPower u 72000000
+  have p := termE_pos u 516220
+  have v := termE_mono big (by decide : 516220 ≤ 516230)
+  have w := termE_mono big (by decide : 516220 ≤ 516340)
+  have z := termE_mono big (by decide : 516220 ≤ 516280)
+  change 4*termE u 516220+4*invPower u 90000000 ≤ invPower u 72000000 ∧
+    4*termE u 516230+invPower u 90000000 ≤ invPower u 85000000 ∧
+    2*(4*termE u 516340)+invPower u 85000000 ≤ invPower u 72000000 ∧
+    termE u 516280+invPower u 85000000 ≤ invPower u 72000000
   constructor <;> [skip;constructor <;> [skip;constructor]] <;>
     linarith only [a,b,c,p,v,w,z]
 
@@ -79,24 +79,24 @@ variable {I : Type} [Finite I] {s b : Finset I} {f g' : I → Rot E}
 variable [DecidableEq (Rot E)] {t u w : ℕ}
 set_option exponentiation.threshold 120000000
 
-def frontPrice (u r d : ℕ) := (u^40+3)*(d+r^2)+(u^509220+3)*d
+def frontPrice (u r d : ℕ) := (u^40+3)*(d+r^2)+(u^516320+3)*d
 
 set_option maxHeartbeats 750000 in
 theorem terminal_front
-    (p : TerminalScalar D J P (termE u 509240) (invPower u 72000000))
-    (big : 6000001 ≤ u) (z : Shadows P.subtypeₗᵢ W L (4*termE u 509240))
+    (p : TerminalScalar D J P (termE u 516340) (invPower u 72000000))
+    (big : 6000001 ≤ u) (z : Shadows P.subtypeₗᵢ W L (4*termE u 516340))
     (pair : ∀ i ∈ s, ∀ j ∈ s, (f i)⁻¹*f j ∈ T) (inside : T ⊆ D)
     (turns : ∀ i ∈ s, ∀ j ∈ s, (turn W (f i))⁻¹*turn W (f j) ∈ D)
     (left : ∀ i ∈ s, g' i ∈ halfGroup P) (right : ∀ i ∈ s, g' i ∈ halfGroup Pᗮ)
-    (corr : ∀ i ∈ s, ud (f i) (g' i) ≤ 4*termE u 509240)
+    (corr : ∀ i ∈ s, ud (f i) (g' i) ≤ 4*termE u 516340)
     (ne : s.Nonempty)
     (sep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → fixedR u < ud (f i) (f j))
     (tight : ∀ i ∈ s, ∀ j ∈ s, ud (turn W (f i)) (turn W (f j)) ≤ invPower u 72000000) :
     ∃ b, Shrink s b (2^(frontPrice u (finrank ℝ Pᗮ) (finrank ℝ E))) ∧
       (∀ i ∈ b, ∀ j ∈ b, i ≠ j → invPower (u^17000000) 5 < ud (g' i) (g' j)) ∧
-      ∀ X ∈ relatives b g', MatchWord T P L X (termE u 509200) (termE u 40) := by
+      ∀ X ∈ relatives b g', MatchWord T P L X (termE u 516300) (termE u 40) := by
   obtain ⟨_,_,_,bound,fine,margin,_⟩ := termE_small big
-  have e := (termE_pos u 509240).le
+  have e := (termE_pos u 516340).le
   have r := mul_nonneg (by norm_num : (0:ℝ) ≤ 4) e
   obtain ⟨h,v,y,d⟩ := p.keep (f:=f) e r (fun i x j b => inside (pair i x j b))
     left right corr ne sep (terminal_radius big).2.2.1 fine
@@ -320,7 +320,7 @@ theorem first_turn_le (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
   exact Nat.pow_le_pow_right (by decide) (by rw [sq];omega)
 
 theorem first_clock (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 2^t) :
-    t^4 ≤ u^17000000 ∧ u^17000000 ≤ (2^t)^13700000 ∧ u^509150+t^7 ≤ 2^(t^2) := by
+    t^4 ≤ u^17000000 ∧ u^17000000 ≤ (2^t)^13700000 ∧ u^516250+t^7 ≤ 2^(t^2) := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo
   have ut := (Nat.le_self_pow (by decide : (2:ℕ) ≠ 0) u).trans hi
@@ -331,24 +331,24 @@ theorem first_clock (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 
   · refine (Nat.pow_le_pow_right up (by decide : 17000000 ≤ 2*13700000)).trans ?_
     rw [pow_mul]
     exact Nat.pow_le_pow_left hi _
-  have c := Nat.le_self_pow (by decide : (509150:ℕ) ≠ 0) u
-  have d := Nat.mul_le_mul_right (u^509150) (show 2 ≤ u by omega)
-  refine (show u^509150+t^7 ≤ u*u^509150 by omega).trans ?_
+  have c := Nat.le_self_pow (by decide : (516250:ℕ) ≠ 0) u
+  have d := Nat.mul_le_mul_right (u^516250) (show 2 ≤ u by omega)
+  refine (show u^516250+t^7 ≤ u*u^516250 by omega).trans ?_
   rw [← pow_succ']
   refine (Nat.pow_le_pow_left ut _).trans ?_
   rw [← pow_mul,sq t]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
 theorem first_errors (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
-    (bothTurns t:ℝ)*termE u 509200+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
-    6*((bothTurns t:ℝ)*termE u 509200)+2*termE u 509240+
+    (bothTurns t:ℝ)*termE u 516300+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
+    6*((bothTurns t:ℝ)*termE u 516300)+2*termE u 516340+
       ((bothTurns t:ℝ)*termE u 40+(bothTurns t:ℝ)*termE u 40) ≤ ((2:ℝ)^(t^8))⁻¹ ∧
-    (firstTurn t:ℝ)*termE u 509200 ≤ termE u 509180 := by
+    (firstTurn t:ℝ)*termE u 516300 ≤ termE u 516280 := by
   have b := big.trans ((Nat.le_self_pow (by decide) _).trans lo)
   have f : (bothTurns t:ℝ) ≤ tower u 2 := by
     rw [← Summand.tower_nat]
     exact Nat.cast_le.mpr (first_turn_le big lo)
-  have h : (bothTurns t:ℝ)*termE u 509200 ≤ termE u 509180 :=
+  have h : (bothTurns t:ℝ)*termE u 516300 ≤ termE u 516280 :=
     tower_fraction b (by decide) (by decide) f
   have a : (bothTurns t:ℝ)*termE u 40 ≤ termE u 4 :=
     tower_fraction b (by decide) (by decide) f
@@ -359,8 +359,8 @@ theorem first_errors (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
     (by decide : 8 ≤ 13700000)).trans lo).trans (Nat.le_self_pow (by decide) _)
   refine le_trans ?_ (wordEps_mono j)
   change _ ≤ termE u 2
-  linarith only [a,h,termE_mono b (by decide : 4 ≤ 509180),
-    termE_mono b (by decide : 4 ≤ 509240),
+  linarith only [a,h,termE_mono b (by decide : 4 ≤ 516280),
+    termE_mono b (by decide : 4 ≤ 516340),
     termE_gain b (by decide : 2 < 4) (by decide),termE_pos u 4]
 
 end Sketch
@@ -394,8 +394,8 @@ variable [DecidableEq (Rot E)] {t u w : ℕ}
 set_option exponentiation.threshold 120000000
 
 theorem terminal_pass [Nontrivial E]
-    (p : TerminalScalar D J P (termE u 509240) (invPower u 72000000))
-    (a : ∀ X ∈ relatives s g', MatchWord T P L X (termE u 509200) (termE u 40))
+    (p : TerminalScalar D J P (termE u 516340) (invPower u 72000000))
+    (a : ∀ X ∈ relatives s g', MatchWord T P L X (termE u 516300) (termE u 40))
     (sub : T^(bothTurns t) ⊆ D)
     (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001) (ne : s.Nonempty)
@@ -403,7 +403,7 @@ theorem terminal_pass [Nontrivial E]
     ∃ A, UDSeparated A (invPower (u^17000000) 5) ∧
       s.card ≤ A.card^(t^4)*2^(t^16*finrank ℝ E) ∧
       ∀ X ∈ A, MatchWord (T^(firstTurn t)) P L X
-        ((firstTurn t:ℝ)*termE u 509200) (termE u 509150) := by
+        ((firstTurn t:ℝ)*termE u 516300) (termE u 516250) := by
   have b := big.trans ((Nat.le_self_pow (by decide) _).trans lo)
   obtain ⟨l,r,fine⟩ := first_clock big lo hi
   obtain ⟨room,price,_⟩ := first_errors big lo
@@ -430,16 +430,16 @@ set_option exponentiation.threshold 120000000
 variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
-theorem front_le (big : 6000001 ≤ u) (grow : d*u^509220 ≤ w)
+theorem front_le (big : 6000001 ≤ u) (grow : d*u^516320 ≤ w)
     (width : a^2 ≤ w) : frontPrice u a d ≤ u^42*w := by
   have up : 0 < u := by omega
-  have dd := (Nat.le_mul_of_pos_right d (pow_pos up 509220)).trans grow
+  have dd := (Nat.le_mul_of_pos_right d (pow_pos up 516320)).trans grow
   have g := Nat.le_self_pow (by decide : (40:ℕ) ≠ 0) u
-  have h := Nat.le_self_pow (by decide : (509220:ℕ) ≠ 0) u
+  have h := Nat.le_self_pow (by decide : (516320:ℕ) ≠ 0) u
   have p : (u^40+3)*(d+a^2) ≤ (2*u^40)*(2*w) := Nat.mul_le_mul (by omega) (by omega)
-  have q : (u^509220+3)*d ≤ 2*w := by
-    refine (Nat.mul_le_mul_right _ (show u^509220+3 ≤ 2*u^509220 by omega)).trans ?_
-    rw [Nat.mul_assoc,Nat.mul_comm (u^509220)]
+  have q : (u^516320+3)*d ≤ 2*w := by
+    refine (Nat.mul_le_mul_right _ (show u^516320+3 ≤ 2*u^516320 by omega)).trans ?_
+    rw [Nat.mul_assoc,Nat.mul_comm (u^516320)]
     exact Nat.mul_le_mul_left _ grow
   have m := Nat.mul_le_mul_right w (Summand.step big
     (by decide : 40 < 42) (by decide : 6 ≤ 6000001))
@@ -450,7 +450,7 @@ theorem front_le (big : 6000001 ≤ u) (grow : d*u^509220 ≤ w)
   omega
 
 theorem terminal_cost (big : 6000001 ≤ t) (lo : t^13700000 ≤ u)
-    (grow : d*u^509220 ≤ w) (width : a^2 ≤ w)
+    (grow : d*u^516320 ≤ w) (width : a^2 ≤ w)
     (first : l ≤ 2^(frontPrice u a d)*i)
     (second : i ≤ j^(t^4)*2^(t^16*d))
     (last : j < 2^(u^3*(u^3*w))) : l ≤ 2^(u^43*w) := by
@@ -493,11 +493,11 @@ set_option exponentiation.threshold 120000000
 variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
-def lastHorizon (u : ℕ) := (2:ℕ)^(u^509162)
+def lastHorizon (u : ℕ) := (2:ℕ)^(u^516262)
 
 theorem terminal_lengths (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
     bothTurns t ≤ lastHorizon u ∧
-    firstTurn t * 2^(u^509086) + firstTurn t * 2^(u^509086) ≤ lastHorizon u := by
+    firstTurn t * 2^(u^516186) + firstTurn t * 2^(u^516186) ≤ lastHorizon u := by
   have tp : 0 < t := by omega
   have b := big.trans ((Nat.le_self_pow (by decide) _).trans lo)
   have up : 0 < u := by omega
@@ -506,9 +506,9 @@ theorem terminal_lengths (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
   rw [firstTurn,← two_mul,← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
   have e := ((Nat.pow_le_pow_right tp (by decide : 8 ≤ 13700000)).trans lo).trans
-    (Nat.le_self_pow (by decide : (509086:ℕ) ≠ 0) u)
-  have p : 1 ≤ u^509086 := one_le_pow₀ (by omega)
-  have j := Summand.step b (by decide : 509086 < 509162) (by decide : 3 ≤ 6000001)
+    (Nat.le_self_pow (by decide : (516186:ℕ) ≠ 0) u)
+  have p : 1 ≤ u^516186 := one_le_pow₀ (by omega)
+  have j := Summand.step b (by decide : 516186 < 516262) (by decide : 3 ≤ 6000001)
   omega
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -517,9 +517,9 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem terminal_range (one : 1 ∈ T) (sym : T⁻¹ = T)
     (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
     T ⊆ T^(lastHorizon u) ∧ T^(bothTurns t) ⊆ T^(lastHorizon u) ∧
-      (T^(firstTurn t))^(2^(u^509086)) ⊆ T^(lastHorizon u) ∧
-      ∀ U ∈ (T^(firstTurn t))^(2^(u^509086)),
-      ∀ V ∈ (T^(firstTurn t))^(2^(u^509086)), U⁻¹*V ∈ T^(lastHorizon u) := by
+      (T^(firstTurn t))^(2^(u^516186)) ⊆ T^(lastHorizon u) ∧
+      ∀ U ∈ (T^(firstTurn t))^(2^(u^516186)),
+      ∀ V ∈ (T^(firstTurn t))^(2^(u^516186)), U⁻¹*V ∈ T^(lastHorizon u) := by
   obtain ⟨a,b'⟩ := terminal_lengths big lo
   rw [← pow_mul]
   refine ⟨?_,pow_subset_pow_right one a,pow_subset_pow_right one ((Nat.le_add_right _ _).trans b'),

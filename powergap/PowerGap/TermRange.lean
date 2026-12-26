@@ -19,11 +19,11 @@ set_option exponentiation.threshold 120000000
 variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
-def lastHorizon (u : ℕ) := (2:ℕ)^(u^765692)
+def lastHorizon (u : ℕ) := (2:ℕ)^(u^757662)
 
 theorem terminal_lengths (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) :
     bothTurns t ≤ lastHorizon u ∧
-    firstTurn t * 2^(u^765616) + firstTurn t * 2^(u^765616) ≤ lastHorizon u := by
+    firstTurn t * 2^(u^757586) + firstTurn t * 2^(u^757586) ≤ lastHorizon u := by
   have tp : 0 < t := by omega
   have b := big.trans ((Nat.le_self_pow (by decide) _).trans lo)
   have up : 0 < u := by omega
@@ -32,9 +32,9 @@ theorem terminal_lengths (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) :
   rw [firstTurn,← two_mul,← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
   have e := ((Nat.pow_le_pow_right tp (by decide : 8 ≤ 14900000)).trans lo).trans
-    (Nat.le_self_pow (by decide : (765616:ℕ) ≠ 0) u)
-  have p : 1 ≤ u^765616 := one_le_pow₀ (by omega)
-  have j := Summand.step b (by decide : 765616 < 765692) (by decide : 3 ≤ 6000001)
+    (Nat.le_self_pow (by decide : (757586:ℕ) ≠ 0) u)
+  have p : 1 ≤ u^757586 := one_le_pow₀ (by omega)
+  have j := Summand.step b (by decide : 757586 < 757662) (by decide : 3 ≤ 6000001)
   omega
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -43,9 +43,9 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem terminal_range (one : 1 ∈ T) (sym : T⁻¹ = T)
     (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) :
     T ⊆ T^(lastHorizon u) ∧ T^(bothTurns t) ⊆ T^(lastHorizon u) ∧
-      (T^(firstTurn t))^(2^(u^765616)) ⊆ T^(lastHorizon u) ∧
-      ∀ U ∈ (T^(firstTurn t))^(2^(u^765616)),
-      ∀ V ∈ (T^(firstTurn t))^(2^(u^765616)), U⁻¹*V ∈ T^(lastHorizon u) := by
+      (T^(firstTurn t))^(2^(u^757586)) ⊆ T^(lastHorizon u) ∧
+      ∀ U ∈ (T^(firstTurn t))^(2^(u^757586)),
+      ∀ V ∈ (T^(firstTurn t))^(2^(u^757586)), U⁻¹*V ∈ T^(lastHorizon u) := by
   obtain ⟨a,b'⟩ := terminal_lengths big lo
   rw [← pow_mul]
   refine ⟨?_,pow_subset_pow_right one a,pow_subset_pow_right one ((Nat.le_add_right _ _).trans b'),

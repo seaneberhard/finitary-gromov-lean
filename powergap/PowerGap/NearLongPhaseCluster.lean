@@ -571,17 +571,17 @@ theorem blade_angle (big : 6000001 ≤ t) (size : r ≤ 2^(2*d)) :
   rw [← mul_pow,← invPower_mul,mul_left_comm,show invPower t 16 = (power t 16)⁻¹ from rfl,
     mul_inv_cancel₀ (power_pos big _).ne',mul_one]
 
-theorem wedge_small (big : 6000001 ≤ t) (dp : 0 < d) (size : n ≤ d*t^300001)
-    (rank : r ≤ 2^(2*d)) (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 300002) :
+theorem wedge_small (big : 6000001 ≤ t) (dp : 0 < d) (size : n ≤ d*t^950001)
+    (rank : r ≤ 2^(2*d)) (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 950002) :
     2*(((n+d*t^j-1).choose (d*t^j)*r^(256*t^j):ℕ):ℝ) *
       invPower t (i+16)^(2*(d*t^j)) ≤ 1 := by
   have tp : 0 < t := by omega
   have cheap : 8*((n+d*t^j-1:ℕ):ℝ)*invPower t i^2 ≤ ((d*t^j:ℕ):ℝ) := by
     rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _)]
     have a : 8*(n+d*t^j-1) ≤ (d*t^j)*t^(i+i) := by
-      rw [mul_assoc,← pow_add,room,pow_succ' t 300001,mul_left_comm]
-      refine le_trans (b := 16*(d*t^300001)) ?_ ?_
-      · have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp (show j ≤ 300001 by omega))
+      rw [mul_assoc,← pow_add,room,pow_succ' t 950001,mul_left_comm]
+      refine le_trans (b := 16*(d*t^950001)) ?_ ?_
+      · have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp (show j ≤ 950001 by omega))
         omega
       · exact Nat.mul_le_mul_right _ (by omega)
     unfold power
@@ -594,11 +594,11 @@ theorem wedge_small (big : 6000001 ≤ t) (dp : 0 < d) (size : n ≤ d*t^300001)
   exact mul_le_mul (mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg _))
     (blade_angle big rank) (by positivity) (by positivity)
 
-theorem wedge_cost (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
-    (size : n ≤ d*t^300001) (rank : r ≤ 2^(2*d)) (hj : j ≤ 300001) :
+theorem wedge_cost (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^950001)
+    (size : n ≤ d*t^950001) (rank : r ≤ 2^(2*d)) (hj : j ≤ 950001) :
     2*((n+d*t^j-1).choose (d*t^j)*r^(256*t^j)) ≤ 2^(d*t^(j+4)) := by
   rw [← Nat.mul_assoc]
-  have c := angular_rectangle_cost big (by decide : 0 ≤ 600002) hj dim dp size
+  have c := angular_rectangle_cost big (by decide : 0 ≤ 1900002) hj dim dp size
   have w : 2 ≤ 4*t^0 := by simp
   refine (Nat.mul_le_mul ((Nat.mul_le_mul_right _ w).trans c) (blade_copies rank)).trans ?_
   rw [← pow_add,mul_left_comm 512,← mul_add]
@@ -702,9 +702,9 @@ theorem score_cluster (s : Finset I) (ne : s.Nonempty) (A : I → Z) (ρ : ℝ)
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-theorem joint_cluster (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
-    (size : finrank ℝ E ≤ d*t^300001) (rank : finrank ℝ F ≤ 2^(2*d))
-    (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 300002)
+theorem joint_cluster (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^950001)
+    (size : finrank ℝ E ≤ d*t^950001) (rank : finrank ℝ F ≤ 2^(2*d))
+    (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 950002)
     (p : ∀ i ∈ s, ‖f i‖ = 1) (q : ∀ i ∈ s, ‖g i‖ = 1)
     (ne : s.Nonempty) (A : I → Z) (ρ : ℝ) :
     ∃ r ⊆ s, ∃ l ∈ s, cost s A ρ ≤ 2^(d*t^(j+4))*cost r A ρ ∧
@@ -720,7 +720,7 @@ theorem joint_cluster (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
     rw [h l hl]
     exact pow_le_one₀ (invPower_pos big _).le ((invPower_tiny big (by omega)).trans (by norm_num))
   intro b sub e
-  refine le_trans ?_ (wedge_cost big dp dim size rank (by omega : j ≤ 300001))
+  refine le_trans ?_ (wedge_cost big dp dim size rank (by omega : j ≤ 950001))
   apply gram_count b H _ c (fun l hl => h l (sub hl))
     (fun l hl u hu neq => (e l hl u hu neq).le) _ (wedge_small big dp size rank hi hj room)
     (pow_nonneg (invPower_pos big _).le _)

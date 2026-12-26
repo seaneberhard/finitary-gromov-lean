@@ -102,19 +102,19 @@ variable {t i h : ℕ} {big : 6000001 ≤ t} [Finite I] [DecidableEq (Rot E)]
 
 theorem stable_common (a : Ready big i h s F J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 54095)
-        (tower t 54005)⁻¹ Q ∧
-      Fixed (relatives s F) id Q.starProjection (blockTrack t i h*tower t 54100) := by
+      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 168053)
+        (tower t 168023)⁻¹ Q ∧
+      Fixed (relatives s F) id Q.starProjection (blockTrack t i h*tower t 168057) := by
   have p := (block_δ big i).le.trans (block_base big i h)
-  have w : (finrank ℝ E:ℝ)^2 * (((tower t 54025)⁻¹)⁻¹*
-      (((2^(t^54015):ℕ):ℝ)*(blockTrack t i h*tower t 54095))) ≤
-      blockTrack t i h*tower t 54100 := by
+  have w : (finrank ℝ E:ℝ)^2 * (((tower t 168031)⁻¹)⁻¹*
+      (((2^(t^168027):ℕ):ℝ)*(blockTrack t i h*tower t 168053))) ≤
+      blockTrack t i h*tower t 168057 := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact stable_fee big a.dim (by decide) (by decide) (tower_pos t 54015).le
+    exact stable_fee big a.dim (by decide) (by decide) (tower_pos t 168027).le
       (tower_mono big (by decide))
-  have b : CaptureBudget (relatives s F) id (t^(splitSize t (finrank ℝ E))) (2^(t^54015))
-      ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 54095)
-      (tower t 54025)⁻¹ (tower t 54005)⁻¹ := by
+  have b : CaptureBudget (relatives s F) id (t^(splitSize t (finrank ℝ E))) (2^(t^168027))
+      ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 168053)
+      (tower t 168031)⁻¹ (tower t 168023)⁻¹ := by
     refine ⟨rigid_rel a,capture_dim big a.rank,mul_nonneg p (tower_pos _ _).le,
       inv_pos.mpr (tower_pos _ _),w.trans ((mul_le_mul_of_nonneg_left
         (tower_mono big (by decide)) p).trans (stable_limit big a.stage)),
@@ -127,20 +127,20 @@ theorem stable_common (a : Ready big i h s F J K) :
 
 theorem stable_cover (a : Ready big i h s F J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 54095)
-        (tower t 53975)⁻¹ Q ∧
-      Fixed (relatives s F) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 54110) := by
+      Captures (relatives s F) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 168053)
+        (tower t 168005)⁻¹ Q ∧
+      Fixed (relatives s F) id (forbidden J K Q).starProjection (blockTrack t i h*tower t 168061) := by
   obtain ⟨Q,rk,capt,fix⟩ := stable_common a
-  have fee := stable_fee (i := i) (h := h) (m := 54100) (n := 54110) big a.dim
+  have fee := stable_fee (i := i) (h := h) (m := 168057) (n := 168061) big a.dim
     (by decide) (by decide) (by norm_num : (0:ℝ) ≤ 4)
     (le_trans (by norm_num) (tower_big big _ (by decide)))
   obtain ⟨P,rP,eq,fixed,low⟩ := StableRefine a.units (fun _ hu => central_rel a.left hu)
     (fun _ hu => central_rel a.right hu) (rigid_rel a) (stable_dim big a.rank)
     rk fix (inv_pos.mpr (tower_pos _ _)) (fee.trans (stable_limit big a.stage))
-  have u : 0+(finrank ℝ E:ℝ)*(tower t 54025)⁻¹ ≤ ((tower t 54005)⁻¹)^2 := by
+  have u : 0+(finrank ℝ E:ℝ)*(tower t 168031)⁻¹ ≤ ((tower t 168023)⁻¹)^2 := by
     rw [zero_add]
     exact (le_mul_of_one_le_left (mul_nonneg (by positivity) (inv_pos.mpr (tower_pos _ _)).le)
-      (tower_one t 54015)).trans ((stable_small big a.dim).trans
+      (tower_one t 168027)).trans ((stable_small big a.dim).trans
         (div_le_self (sq_nonneg _) (by norm_num)))
   refine ⟨P,rP,fun R r v x hx n =>
     (capt.pull (inv_pos.mpr (tower_pos _ _)).le low u R r v x hx n).trans
@@ -172,8 +172,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 variable {t i h d r m : ℕ}
 
-theorem stable_square (big : 6000001 ≤ t) (dim : t^288452 ≤ d) (rank : r ≤ 4*t^(splitSize t d)) :
-    r^2 ≤ d*t^288395 := by
+theorem stable_square (big : 6000001 ≤ t) (dim : t^859708 ≤ d) (rank : r ≤ 4*t^(splitSize t d)) :
+    r^2 ≤ d*t^859651 := by
   have tp : 0 < t := by omega
   have pos := (pow_pos tp _).trans_le dim
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) dim
@@ -187,9 +187,9 @@ theorem stable_square (big : 6000001 ≤ t) (dim : t^288452 ≤ d) (rank : r ≤
   unfold splitSize Rotations.Brief.Longer.splitAt
   split <;> omega
 
-theorem stable_charge (big : 6000001 ≤ t) (samples : m ≤ t^288395)
-    (size : r^2 ≤ d*t^288395) :
-    (t^10+3)*r^2+(t^9+3)*(m*d) ≤ d*t^288424 := by
+theorem stable_charge (big : 6000001 ≤ t) (samples : m ≤ t^859651)
+    (size : r^2 ≤ d*t^859651) :
+    (t^10+3)*r^2+(t^9+3)*(m*d) ≤ d*t^859680 := by
   have tp : 0 < t := by omega
   have p : t^10+3 ≤ t^11 :=
     (Nat.add_le_add_left (by simpa only [pow_one] using (show 3 ≤ t by omega) : 3 ≤ t^1) _).trans
@@ -229,19 +229,19 @@ variable {I L E D M : Type} [Fintype I] [DecidableEq I] [Fintype M] [Fintype D]
 variable [DecidableEq (Rot E)] {J K : E →L[ℝ] E}
 
 theorem walsh_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^53865)
-    {samples : ℕ} (ys : samples ≤ 300001) (fee : Fintype.card I*t^samples ≤ t^288395)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^167957)
+    {samples : ℕ} (ys : samples ≤ 900001) (fee : Fintype.card I*t^samples ≤ t^859651)
     {z : Finset D} {f : D → WalshBits D → Bool} (tag : GoodTag z f) {R : Submodule ℝ E}
-    (bad : ∀ x ∉ z, b x ∈ R) (rankR : (finrank ℝ R)^2 ≤ finrank ℝ E*t^288395)
-    (stable : Fixed (relatives s U) id R.starProjection (blockTrack t i h*tower t 54110))
+    (bad : ∀ x ∉ z, b x ∈ R) (rankR : (finrank ℝ R)^2 ≤ finrank ℝ E*t^859651)
+    (stable : Fixed (relatives s U) id R.starProjection (blockTrack t i h*tower t 168061))
     {v : (I → D) → E}
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 54095))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 168053))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy (taggedRows f u) v ≤ 4*Fintype.card (I → Fin (t^samples) × (WalshBits D → Bool))) :
-    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 54110) ≤ (tower t 53885)⁻¹ →
+    ∀ {q : ℕ}, (2*(q:ℝ)+1)*(blockTrack t i h*tower t 168061) ≤ (tower t 167969)⁻¹ →
     ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
     ∃ z ⊆ r, z.Nonempty ∧
-      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^288424)*price z U ((weak big).ρ 0) ∧
+      price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^859680)*price z U ((weak big).ρ 0) ∧
       ∀ x ∈ z, ∀ y ∈ z,
         ‖(op (U x*W) - op (U y*W))*mat (sampled (taggedRows f u) v)‖ ≤ (tower t 4)⁻¹ := by
   have tp : 0 < t := by omega
@@ -254,26 +254,26 @@ theorem walsh_cell [Nonempty D] [DecidableEq D] (a : Ready big i h s U J K)
     exact stable_charge big fee rankR
   have m : (U y)⁻¹*U x ∈ relatives s U :=
     mem_image.mpr ⟨(y,x),mem_product.mpr ⟨inc (sub hy),inc (sub hx)⟩,rfl⟩
-  have d : Fintype.card D ≤ t^300001 := (Module.finrank_eq_card_basis b.toBasis).ge.trans a.dim
+  have d : Fintype.card D ≤ t^900001 := (Module.finrank_eq_card_basis b.toBasis).ge.trans a.dim
   rw [← op_left (U y*W)⁻¹,← mul_assoc,mul_sub,← map_mul,← map_mul,inv_mul_cancel,map_one,sub_mul,
     one_mul]
-  have jo : Fintype.card I ≤ t^300001 := ord.trans (Nat.pow_le_pow_right tp (by decide))
-  have sz : Fintype.card (Fin (t^samples)) ≤ t^300001 := by
+  have jo : Fintype.card I ≤ t^900001 := ord.trans (Nat.pow_le_pow_right tp (by decide))
+  have sz : Fintype.card (Fin (t^samples)) ≤ t^900001 := by
     rw [Fintype.card_fin]
     exact Nat.pow_le_pow_right tp ys
   have all := walsh_card _ _ d sz
-  have ds : Fintype.card D ≤ t^300001 * (2*t^300001) :=
+  have ds : Fintype.card D ≤ t^900001 * (2*t^900001) :=
     d.trans (Nat.le_mul_of_pos_right _ (by positivity))
   have act := test_shift test m hw
   rw [show W⁻¹*((U y)⁻¹*U x)*W = (U y*W)⁻¹*(U x*W) by
     rw [mul_inv_rev]; simp only [mul_assoc]] at act
-  have ep := mul_pos (turn_positive big i h) (tower_pos t 54095)
+  have ep := mul_pos (turn_positive big i h) (tower_pos t 168053)
   have p := padded_motion b (by positivity) act (fix y hy x hx) (walsh_cost big ds d) (walsh_cost big all d)
     (inv_nonneg.mpr (tower_pos _ _).le) (pad_fit big jo) energy
   have bd := (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-    (tower_mono big (by decide : 54095 ≤ 54110)) (turn_positive big i h).le)
+    (tower_mono big (by decide : 168053 ≤ 168061)) (turn_positive big i h).le)
     (by positivity : (0:ℝ) ≤ 2*(q:ℝ)+1)).trans bound
-  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 53875) (by decide)
+  exact p.trans (pad_total big jo (pad_test big (by decide : 6 ≤ 167963) (by decide)
     bd (by positivity) (array_size big d ord)))
 
 end Sketch
@@ -304,20 +304,20 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
 
 theorem tagged_price [Nonempty D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^53865)
-    {samples : ℕ} (ys : samples ≤ 300001) (fee : Fintype.card I*t^samples ≤ t^288395)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^167957)
+    {samples : ℕ} (ys : samples ≤ 900001) (fee : Fintype.card I*t^samples ≤ t^859651)
     {z : Finset D} {f : D → WalshBits D → Bool} (tag : GoodTag z f) {R : Submodule ℝ E}
-    (bad : ∀ x ∉ z, b x ∈ R) (rankR : (finrank ℝ R)^2 ≤ finrank ℝ E*t^288395)
-    (stable : Fixed (relatives s U) id R.starProjection (blockTrack t i h*tower t 54110))
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 54095))
+    (bad : ∀ x ∉ z, b x ∈ R) (rankR : (finrank ℝ R)^2 ≤ finrank ℝ E*t^859651)
+    (stable : Fixed (relatives s U) id R.starProjection (blockTrack t i h*tower t 168061))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 168053))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy (taggedRows f u) v ≤ 4*Fintype.card (I → Fin (t^samples) × (WalshBits D → Bool)))
     (small : ∃ W : Submodule ℝ E, finrank ℝ W * t^508 ≤ finrank ℝ E ∧
       ‖defect (sampled (taggedRows f u) v) * Wᗮ.starProjection‖ ≤ (power t 4)⁻¹) :
     ∃ k : ℕ, k*t^(turnRank t (finrank ℝ E)) ≤ finrank ℝ E ∧
-      price s U ((weak big).ρ 0) ≤ 2^((turns t (finrank ℝ E))*(finrank ℝ E*t^288424)+(18+3)*(k*k)) := by
+      price s U ((weak big).ρ 0) ≤ 2^((turns t (finrank ℝ E))*(finrank ℝ E*t^859680)+(18+3)*(k*k)) := by
   have tp : 0 < t := by omega
-  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^576906)).trans_le
+  have ne := Finset.card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^1719418)).trans_le
     (a.size.trans (cost_le_card _ _ _)))
   obtain ⟨P,rank,cut⟩ := small
   have one : 1 ∈ relatives s U := by
@@ -326,7 +326,7 @@ theorem tagged_price [Nonempty D] (a : Ready big i h s U J K)
   obtain ⟨q,bd,drop⟩ := auxiliary_drops a one rank
   have record : ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
       ∃ z ⊆ r, z.Nonempty ∧
-        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^288424)*price z U ((weak big).ρ 0) ∧
+        price r U ((weak big).ρ 0) ≤ 2^(finrank ℝ E*t^859680)*price z U ((weak big).ρ 0) ∧
           ∀ x ∈ z, ∀ y ∈ z, ‖(op (U x)-op (U y))-(op (U x)-op (U y))*tilted P W‖ ≤
             3/100000000 := by
     intro W hw r inc n
@@ -370,7 +370,7 @@ variable {m k L : ℕ} {T : (I → D) → ℝ}
 
 omit [DecidableEq (Rot E)] in
 theorem discard_rank (big : 6000001 ≤ t) {d p w : ℕ}
-    (rank : t^288452 ≤ d) (cost : p*t^511 ≤ d) (r : w ≤ 4*t^(splitSize t d)) :
+    (rank : t^859708 ≤ d) (cost : p*t^511 ≤ d) (r : w ≤ 4*t^(splitSize t d)) :
     (p+2*w)*t^508 ≤ d := by
   have a : p*t^509 ≤ d :=
     (Nat.mul_le_mul_left p (Nat.pow_le_pow_right (by omega : 0 < t)
@@ -412,12 +412,12 @@ variable {t d j k l m a u : ℕ}
 
 variable {N : ℕ}
 
-theorem tier_ranges (big : 6000001 ≤ t) (y : t^288452 ≤ d)
+theorem tier_ranges (big : 6000001 ≤ t) (y : t^859708 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     TierRange N (listOrder t d) (Nat.log t d) (N/2) (splitSize t d) := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
   have a := powerLength_hi t d
-  have b : 3 * powerLength t d ≤ max 10200 (4 * Nat.log t d - 1148220) := by
+  have b : 3 * powerLength t d ≤ max 10200 (4 * Nat.log t d - 3433364) := by
     unfold powerLength
     omega
   unfold listOrder
@@ -428,7 +428,7 @@ theorem tier_ranges (big : 6000001 ≤ t) (y : t^288452 ≤ d)
   generalize Nat.log t d = e at h s₁ s₂ b ⊢
   constructor <;> omega
 
-theorem tier_room (big : 6000001 ≤ t) (y : t^288452 ≤ d)
+theorem tier_room (big : 6000001 ≤ t) (y : t^859708 ≤ d)
     (ok : N ≤ powerLength t d+20) :
     t^((splitSize t d)+N/2+50) ≤ d := by
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) y
@@ -474,8 +474,8 @@ open CutGram
 def Prepared (b : OrthonormalBasis D ℝ E) (_a : Ready big i h s U J K) : Prop :=
   ∃ (Q : Submodule ℝ E) (q : Finset D), finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
     Aligned b q (forbidden J K Q) ∧ Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 54095) (tower t 53975)⁻¹ Q ∧
-      Fixed (relatives s U) _root_.id (forbidden J K Q).starProjection (blockTrack t i h*tower t 54110)
+      (blockTrack t i h*tower t 168053) (tower t 168005)⁻¹ Q ∧
+      Fixed (relatives s U) _root_.id (forbidden J K Q).starProjection (blockTrack t i h*tower t 168061)
 
 end Sketch
 end BGT.Gap.Power.Rotations.Brief.Longer
@@ -524,7 +524,7 @@ theorem tier_step {N : ℕ} (a : Ready big i h s U J K) (prep : Prepared b a)
     exact fixed V hV
   rw [← p,pack_cov] at flat
   have tp : 0 < t := by omega
-  have dp := (by positivity : 0 < t^288452).trans_le a.rank
+  have dp := (by positivity : 0 < t^859708).trans_le a.rank
   have : Nonempty D := Fintype.card_pos_iff.mp
     (dp.trans_eq (Module.finrank_eq_card_basis b.toBasis))
   obtain ⟨Q,q,rQ,good,cQ,stable⟩ := prep
@@ -533,7 +533,7 @@ theorem tier_step {N : ℕ} (a : Ready big i h s U J K) (prep : Prepared b a)
   have d := Nat.pow_log_le_self t dp.ne'
   obtain ⟨u,near,en⟩ := tier_lists c a tier rg d ord rQ good cQ m.le flat f harm tag
   have large (V) (hV : V ∈ relatives s U) :
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 54095 :=
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 168053 :=
     (f V hV).trans ((le_mul_of_one_le_left tier.pos (tower_one t _)).trans tier.cap)
   have ord' : Fintype.card I ≤ momentOrder t (finrank ℝ E) :=
     ord.trans (Nat.pow_le_pow_right tp ok)
@@ -586,9 +586,9 @@ open CutGram
 
 theorem tier_induction (a : Ready big i h s U J K) (prep : Prepared b a)
     {N : ℕ} (ok : N ≤ powerLength t (finrank ℝ E)+20) (p : 0 ≤ ε)
-    (cost : (tower t 23500)^N*ε ≤ blockTrack t i h*tower t 54095) :
+    (cost : (tower t 45000)^N*ε ≤ blockTrack t i h*tower t 168053) :
     Reject b s U J K (t^N) ε := by
-  have w := tower_one t 23500
+  have w := tower_one t 45000
   have tp : 0 < t := by omega
   induction N using Nat.strong_induction_on generalizing ε with
   | ind N ih =>
@@ -598,11 +598,11 @@ theorem tier_induction (a : Ready big i h s U J K) (prep : Prepared b a)
         (Nat.pow_le_pow_right tp (by omega))) norm flat harm
       exact ⟨V,hV,lt_of_le_of_lt ((le_mul_of_one_le_left p (one_le_pow₀ w)).trans cost) z⟩
     have small : N/2+1 < N := by omega
-    have cap : (tower t 23500)^(N/2+1)*(tower t 23500*ε) ≤ blockTrack t i h*tower t 54095 := by
+    have cap : (tower t 45000)^(N/2+1)*(tower t 45000*ε) ≤ blockTrack t i h*tower t 168053 := by
       rw [← mul_assoc,← pow_succ]
       exact (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ w small) p).trans cost
     have v := mul_nonneg (zero_le_one.trans w) p
-    have prev : Reject b s U J K (t^(N/2+1)) (tower t 23500*ε) :=
+    have prev : Reject b s U J K (t^(N/2+1)) (tower t 45000*ε) :=
       ih _ small (small.le.trans ok) v cap
     have lim := powerLength_hi t (finrank ℝ E)
     have tier : Tier b a (N/2) ε :=
@@ -615,14 +615,14 @@ theorem tier_flat (a : Ready big i h s U J K) (prep : Prepared b a)
     (norm : ‖T‖ = 1) (flat : (finrank ℝ E : ℝ)*‖marginal T‖ ≤ 10)
     (harm : FirstHarmonic b c J K T) :
     ∃ V ∈ relatives s U,
-      blockTrack t i h*tower t 54094 < 2*‖T-rotateFirst b c V T‖ := by
+      blockTrack t i h*tower t 168052 < 2*‖T-rotateFirst b c V T‖ := by
   have m := powerLength_hi t (finrank ℝ E)
   have p := (block_δ big i).le.trans (block_base big i h)
-  have cost : (tower t 23500)^(powerLength t (finrank ℝ E)+20)*
-      (blockTrack t i h*tower t 54094) ≤ blockTrack t i h*tower t 54095 := by
+  have cost : (tower t 45000)^(powerLength t (finrank ℝ E)+20)*
+      (blockTrack t i h*tower t 168052) ≤ blockTrack t i h*tower t 168053 := by
     rw [mul_left_comm]
     refine mul_le_mul_of_nonneg_left ?_ p
-    have cap : (tower t 23500)^(powerLength t (finrank ℝ E)+20) ≤ tower t 54094 :=
+    have cap : (tower t 45000)^(powerLength t (finrank ℝ E)+20) ≤ tower t 168052 :=
       tower_raise big (by decide) (by omega)
     exact (mul_le_mul_of_nonneg_right cap (tower_pos t _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
@@ -664,15 +664,15 @@ theorem twice_return (a : Ready big i h s U J K) (prep : Prepared b a)
     (rank : finrank ℝ P ≤ t^(splitSize t (finrank ℝ E))) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
     (fixed : InPlace b c s U W ε) (p : 0 ≤ ε)
-    (cost : 4*(1+8*(finrank ℝ E:ℝ)^4)*ε ≤ blockTrack t i h*tower t 54094) :
+    (cost : 4*(1+8*(finrank ℝ E:ℝ)^4)*ε ≤ blockTrack t i h*tower t 168052) :
     ‖W‖ ≤ 2/3 := by
   let B := 1+8*(finrank ℝ E:ℝ)^4
   let X := Lᗮ.starProjection W
   have xn : ‖X‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans
     (hw.symm ▸ (first_contract Pᗮ Z).trans norm)
   have xf : InPlace b c s U X ε := (stable.orth b c).project b c fixed
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 54095 := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 54094 ≤ 54095))
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 168053 := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 168052 ≤ 168053))
       ((block_δ big i).le.trans (block_base big i h)))
     linarith only [cost,p,mul_nonneg (by positivity : 0 ≤ (finrank ℝ E:ℝ)^4) p]
   have room := capture_dim big a.rank
@@ -736,25 +736,25 @@ theorem one_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fin
     (spread : TwiceSpread L (power t (spreadDegree t (finrank ℝ E)))
       (power t (halfDegree t (finrank ℝ E))) (t^(splitSize t (finrank ℝ E))))
     (captures : Captures (relatives s U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t i h*tower t 54095) (tower t 53975)⁻¹ Q)
+      (blockTrack t i h*tower t 168053) (tower t 168005)⁻¹ Q)
     (norm : ‖T‖ ≤ 1) (fix : InPlace b c s U T ε) (p : 0 ≤ ε)
-    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 54094) :
+    (cost : tower t 5*ε ≤ blockTrack t i h*tower t 168052) :
     ∃ H W, H ∈ L ∧ ‖H‖ ≤ 1 ∧ InPlace b c s U H ε ∧ ‖W‖ ≤ 2/3 ∧
       InPlace b c s U W (tower t 5*ε/4) ∧
-      ‖firstOp Qᗮ.starProjection (T-H-W)‖ ≤ (tower t 53975)⁻¹ := by
+      ‖firstOp Qᗮ.starProjection (T-H-W)‖ ≤ (tower t 168005)⁻¹ := by
   let Z := Lᗮ.starProjection T
   have zn : ‖Z‖ ≤ 1 := (Lᗮ.norm_starProjection_apply_le _).trans norm
   have zf : InPlace b c s U Z ε := (stable.orth b c).project b c fix
   have sm := mul_le_mul_of_nonneg_right (removal_factor big a.dim) p
-  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 54095 := by
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 54094 ≤ 54095))
+  have ok : 8*(finrank ℝ E:ℝ)^4*ε ≤ blockTrack t i h*tower t 168053 := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (tower_mono big (by decide : 168052 ≤ 168053))
       ((block_δ big i).le.trans (block_base big i h)))
     have w := tower_pos t 5
     nlinarith only [sm,cost,p,mul_nonneg w.le p]
   have room := capture_dim big a.rank
   have dim := a.rank
   have tp : 1 ≤ t := by omega
-  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^288452).trans_le dim
+  have pos : 0 < finrank ℝ E := (by positivity : 0 < t^859708).trans_le dim
   obtain ⟨P,rank,pf,flat,wf⟩ := peel_move (U := _root_.id) (V := liftRot b c)
     zn (rigid_rel a) pos (by omega) zf (ok.trans (removal_limit big a.stage i))
   let W := firstOp Pᗮ.starProjection Z
@@ -769,7 +769,7 @@ theorem one_removal (a : Ready big i h s U J K) (prep : Prepared b a) (ord : Fin
     (L.norm_starProjection_apply_le T).trans norm,stable.project b c fix,wn,w,?_⟩
   have eq : T-L.starProjection T = Z := by unfold Z; rw [L.starProjection_orthogonal]; rfl
   rw [eq,show W = Z-firstOp P.starProjection Z from first_orth _ _,sub_sub_cancel]
-  have dp := inv_nonneg.mpr (tower_pos t 53975).le
+  have dp := inv_nonneg.mpr (tower_pos t 168005).le
   exact (first_capture captures rank.le (fun v hv => (pf v hv).trans ok) dp Z).trans
     (mul_le_of_le_one_right dp zn)
 

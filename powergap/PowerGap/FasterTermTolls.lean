@@ -33,9 +33,9 @@ variable {r b₀ B : ℕ}
 def FastPilot (u : ℕ) : Prop := NestedScale u ∧ RangeThreeScale u
 
 theorem fast_fee (pilot : NestedScale u) (big : 6000001 ≤ u)
-    (low : 1500000 ≤ r) (high : r ≤ 2513200) (count : b ≤ u^3000001)
+    (low : 1500000 ≤ r) (high : r ≤ 2505200) (count : b ≤ u^3000001)
     (size : u^r*b ≤ u^i) (cost : u^j ≤ B)
-    (line : (r+1)*414844 ≤ 500000*(j-(i+2))) (pay : i+2 ≤ j) :
+    (line : (r+1)*410353 ≤ 500000*(j-(i+2))) (pay : i+2 ≤ j) :
     TermPayment u B (2*u^r) b := by
   have up : 0 < u := by omega
   have uq : 2*500000+1 ≤ u^3 := (by decide : 2*500000+1 ≤ 6000001).trans
@@ -49,24 +49,24 @@ theorem fast_fee (pilot : NestedScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     rw [← Nat.mul_assoc] at c
     exact c.trans (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u))
-  have length : v^96004 ≤ u^486550 :=
-    cover_compare (r:=r) (x:=96004) (y:=486550) up e
+  have length : v^97403 ≤ u^494550 :=
+    cover_compare (r:=r) (x:=97403) (y:=494550) up e
       ((Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide))
-  have cap : v^414844 ≤ u^(j-(i+2)) := cover_compare (r:=r) (x:=414844) (y:=j-(i+2)) up e line
+  have cap : v^410353 ≤ u^(j-(i+2)) := cover_compare (r:=r) (x:=410353) (y:=j-(i+2)) up e line
   have vp : u ≤ v := (Nat.le_self_pow (by decide) _).trans vq
-  refine ⟨count,v,500000,414844,2^(v^96004),2*u^r,by decide,by decide,by decide,f,
+  refine ⟨count,v,500000,410353,2^(v^97403),2*u^r,by decide,by decide,by decide,f,
     fun x hx => pilot v vp (2*u^r) f c x hx,vq,by positivity,
     Nat.pow_le_pow_right (by decide) length,le_refl _,?_⟩
-  rw [show 2*u^r*(2*v^414844)*b = 4*(u^r*b)*v^414844 by ring]
+  rw [show 2*u^r*(2*v^410353)*b = 4*(u^r*b)*v^410353 by ring]
   have p : 4 ≤ u^2 := (by omega : 4 ≤ u).trans (Nat.le_self_pow (by decide) u)
   refine (Nat.mul_le_mul (Nat.mul_le_mul p size) cap).trans ?_
   rw [← pow_add,← pow_add,show 2+i+(j-(i+2)) = j by omega]
   exact cost
 
 theorem range_three_fee (pilot : RangeThreeScale u) (big : 6000001 ≤ u)
-    (low : 1500000 ≤ r) (high : r ≤ 2756700) (count : b ≤ u^3000001)
+    (low : 1500000 ≤ r) (high : r ≤ 2752700) (count : b ≤ u^3000001)
     (size : u^r*b ≤ u^i) (cost : u^j ≤ B)
-    (line : (r+1)*424178 ≤ 500000*(j-(i+2))) (pay : i+2 ≤ j) :
+    (line : (r+1)*420941 ≤ 500000*(j-(i+2))) (pay : i+2 ≤ j) :
     TermPayment u B (2*u^r) b := by
   have up : 0 < u := by omega
   have uq : 2*500000+1 ≤ u^3 := (by decide : 2*500000+1 ≤ 6000001).trans
@@ -80,40 +80,40 @@ theorem range_three_fee (pilot : RangeThreeScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     rw [← Nat.mul_assoc] at c
     exact c.trans (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u))
-  have length : v^85088 ≤ u^486550 :=
-    cover_compare (r:=r) (x:=85088) (y:=486550) up e
+  have length : v^86289 ≤ u^494550 :=
+    cover_compare (r:=r) (x:=86289) (y:=494550) up e
       ((Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide))
-  have cap : v^424178 ≤ u^(j-(i+2)) := cover_compare (r:=r) (x:=424178) (y:=j-(i+2)) up e line
+  have cap : v^420941 ≤ u^(j-(i+2)) := cover_compare (r:=r) (x:=420941) (y:=j-(i+2)) up e line
   have vp : u ≤ v := (Nat.le_self_pow (by decide) _).trans vq
-  refine ⟨count,v,500000,424178,2^(v^85088),2*u^r,by decide,by decide,by decide,f,
+  refine ⟨count,v,500000,420941,2^(v^86289),2*u^r,by decide,by decide,by decide,f,
     fun x hx => pilot v vp (2*u^r) f c x hx,vq,by positivity,
     Nat.pow_le_pow_right (by decide) length,le_refl _,?_⟩
-  rw [show 2*u^r*(2*v^424178)*b = 4*(u^r*b)*v^424178 by ring]
+  rw [show 2*u^r*(2*v^420941)*b = 4*(u^r*b)*v^420941 by ring]
   have p : 4 ≤ u^2 := (by omega : 4 ≤ u).trans (Nat.le_self_pow (by decide) u)
   refine (Nat.mul_le_mul (Nat.mul_le_mul p size) cap).trans ?_
   rw [← pow_add,← pow_add,show 2+i+(j-(i+2)) = j by omega]
   exact cost
 
-theorem first_fee (pilot : FastPilot u) (big : 6000001 ≤ u) (low : 2594500 ≤ e)
+theorem first_fee (pilot : FastPilot u) (big : 6000001 ≤ u) (low : 2602500 ≤ e)
     (high : e ≤ 3000001) (dmin : u^e ≤ d) (dmax : d ≤ u^(e+1)) (cap : d ≤ u^3000001)
-    (cost : b*u^(e-486900) ≤ d) :
-    TermPayment u (d*u^2107900) (2*u^(e-486900)) b := by
-  have p := pow_pos (by omega : 0 < u) (e-486900)
+    (cost : b*u^(e-494900) ≤ d) :
+    TermPayment u (d*u^2107900) (2*u^(e-494900)) b := by
+  have p := pow_pos (by omega : 0 < u) (e-494900)
   have q := (Nat.le_mul_of_pos_right b p).trans (cost.trans cap)
-  have a : u^(e-486900)*b ≤ u^(e+1) := by rw [mul_comm];exact cost.trans dmax
+  have a : u^(e-494900)*b ≤ u^(e+1) := by rw [mul_comm];exact cost.trans dmax
   have h : u^(e+2107900) ≤ d*u^2107900 := by rw [pow_add];exact Nat.mul_le_mul_right _ dmin
   exact fast_fee pilot.1 big (by omega) (by omega) q a h (by omega) (by omega)
 
-theorem second_fee (pilot : FastPilot u) (big : 6000001 ≤ u) (low : 2594500 ≤ e)
+theorem second_fee (pilot : FastPilot u) (big : 6000001 ≤ u) (low : 2602500 ≤ e)
     (high : e ≤ 3000001) (dmin : u^e ≤ d)
-    (cost : 4*b < u^(e-243400)+4*u^(e-486900)) :
+    (cost : 4*b < u^(e-247400)+4*u^(e-494900)) :
     TermPayment u (d*u^2107900) b 1 := by
   have up : 0 < u := by omega
-  have a : u^(e-243400)*1 ≤ u^(e-243400) := (mul_one _).le
+  have a : u^(e-247400)*1 ≤ u^(e-247400) := (mul_one _).le
   have h : u^(e+2107900) ≤ d*u^2107900 := by rw [pow_add];exact Nat.mul_le_mul_right _ dmin
   have f := range_three_fee pilot.2 big (by omega) (by omega)
     (one_le_pow₀ (by omega : 1 ≤ u) : 1 ≤ u^3000001) a h (by omega) (by omega)
-  have j := Nat.pow_le_pow_right up (by omega : e-486900 ≤ e-243400)
+  have j := Nat.pow_le_pow_right up (by omega : e-494900 ≤ e-247400)
   exact f.mono le_rfl (by omega) le_rfl
 
 end Sketch
@@ -137,16 +137,16 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 structure TerminalSize (u d e a : ℕ) : Prop where
   big : 6000001 ≤ u
-  high : 2594500 ≤ e
+  high : 2602500 ≤ e
   stop : e ≤ 3000001
   floor : u^e ≤ d
   ceil : d ≤ u^(e+1)
   dim : d ≤ u^3000001
-  pulse : 2*a+487000+2 ≤ 2*e
+  pulse : 2*a+495000+2 ≤ 2*e
   cost : 2*a+2 ≤ e+2107900
 
 theorem TerminalSize.prices (p : TerminalSize u d e a) (h : n ≤ 160*u^a) :
-    u*u^3000001 ≤ d*u^2107900 ∧ d*u^486720 ≤ d*u^2107900 ∧
+    u*u^3000001 ≤ d*u^2107900 ∧ d*u^494720 ≤ d*u^2107900 ∧
     n^2 ≤ d*u^2107900 ∧ n < d := by
   have b := p.big
   have up : 0 < u := by omega
@@ -324,18 +324,18 @@ set_option exponentiation.threshold 120000000
 
 omit [DecidableEq (Rot E)] in
 theorem TerminalSize.choose [Nontrivial E] (p : TerminalSize u (finrank ℝ E) e h)
-    (sh : Shadows P.subtypeₗᵢ W L (4*termE u 486740))
-    (light : Disc.AtLevel u 487000 W)
-    (near : commError P.starProjection W ≤ termE u 486740)
-    (tiny : termE u 486740 < 1) (pilot : FastPilot u) :
+    (sh : Shadows P.subtypeₗᵢ W L (4*termE u 494740))
+    (light : Disc.AtLevel u 495000 W)
+    (near : commError P.starProjection W ≤ termE u 494740)
+    (tiny : termE u 494740 < 1) (pilot : FastPilot u) :
     ∃ c : Finset (Finset (Spectrum.Axis P)),
-      Spectrum.Selection (angleValues L) (invPower u 6000000) (u^(e-486900)) c ∧
-      TermPayment u (finrank ℝ E*u^2107900) (2*u^(e-486900)) c.card ∧
+      Spectrum.Selection (angleValues L) (invPower u 6000000) (u^(e-494900)) c ∧
+      TermPayment u (finrank ℝ E*u^2107900) (2*u^(e-494900)) c.card ∧
       TermPayment u (finrank ℝ E*u^2107900) (univ \ c.biUnion id).card 1 := by
   have b := p.big
   have y := p.room P.finrank_le
-  have thin := Spectrum.independent_scattering b (κ := 486740) (L₀ := 487000)
-    (r := 486900) (M := 243400) (by decide) (by decide) p.ceil
+  have thin := Spectrum.independent_scattering b (κ := 494740) (L₀ := 495000)
+    (r := 494900) (M := 247400) (by decide) (by decide) p.ceil
     (by decide) (by decide) near tiny sh light
   have f : Rotations.Separated univ (angleValues L) (invPower u 6000000) :=
     fun _ _ j z => (z (mem_univ _)).elim
@@ -850,45 +850,45 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
 theorem end_tolls (big : 6000001 ≤ u) (d : ℕ) :
-    (↑(2^(u^486586):ℕ):ℝ)*termE u 486630 ≤ termE u 486620 ∧
-    6*termE u 486620+2*termE u 486740 ≤ wordEps (u^486568) ∧
-    2*termE u 486620+(2*termE u 486740+((2:ℝ)^(u^486610))⁻¹) ≤
-      wordEps (101*u^486550) ∧
-    (u^486610+3)*d ≤ d*u^486611 := by
+    (↑(2^(u^494586):ℕ):ℝ)*termE u 494630 ≤ termE u 494620 ∧
+    6*termE u 494620+2*termE u 494740 ≤ wordEps (u^494568) ∧
+    2*termE u 494620+(2*termE u 494740+((2:ℝ)^(u^494610))⁻¹) ≤
+      wordEps (101*u^494550) ∧
+    (u^494610+3)*d ≤ d*u^494611 := by
   constructor
   · rw [Summand.tower_nat]
-    exact tower_fraction big (by decide : 486586 < 486630)
-      (by decide : 486620 < 486630) le_rfl
-  have a := termE_mono big (by decide : 486610 ≤ 486620)
-  have b := termE_mono big (by decide : 486610 ≤ 486740)
-  have c := termE_gain big (by decide : 486568 < 486610) (by decide)
-  have f := termE_pos u 486610
+    exact tower_fraction big (by decide : 494586 < 494630)
+      (by decide : 494620 < 494630) le_rfl
+  have a := termE_mono big (by decide : 494610 ≤ 494620)
+  have b := termE_mono big (by decide : 494610 ≤ 494740)
+  have c := termE_gain big (by decide : 494568 < 494610) (by decide)
+  have f := termE_pos u 494610
   refine ⟨?_,?_,?_⟩
-  · change _ ≤ termE u 486568
+  · change _ ≤ termE u 494568
     linarith only [a,b,c,f]
-  · have g := Summand.step big (by decide : 486550 < 486568)
+  · have g := Summand.step big (by decide : 494550 < 494568)
       (by decide : 101 ≤ 6000001)
     refine le_trans ?_ (wordEps_mono g)
-    change 2*termE u 486620+(2*termE u 486740+termE u 486610) ≤ termE u 486568
+    change 2*termE u 494620+(2*termE u 494740+termE u 494610) ≤ termE u 494568
     linarith only [a,b,c,f]
   rw [Nat.mul_comm]
-  have v := Summand.step big (by decide : 486610 < 486611)
+  have v := Summand.step big (by decide : 494610 < 494611)
     (by decide : 4 ≤ 6000001)
-  have w : 1 ≤ u^486610 := one_le_pow₀ (by omega)
+  have w : 1 ≤ u^494610 := one_le_pow₀ (by omega)
   exact Nat.mul_le_mul_left _ (by omega)
 
 theorem termE_small (big : 6000001 ≤ u) :
-    termE u 486740 ≤ 1 ∧ invPower u 72000000 ≤ 1 ∧
-    2*termE u 486740 ≤ 1/2 ∧ 4*termE u 486740+4*termE u 486740 ≤ termE u 486700 ∧
-    6*(4*termE u 486740)+2*termE u 486740+2*((2:ℝ)^(u^40))⁻¹ ≤ fixedR u ∧
-    6*(4*termE u 486740)+2*termE u 486740+((2:ℝ)^(u^486720))⁻¹ ≤ termE u 486700 ∧
+    termE u 494740 ≤ 1 ∧ invPower u 72000000 ≤ 1 ∧
+    2*termE u 494740 ≤ 1/2 ∧ 4*termE u 494740+4*termE u 494740 ≤ termE u 494700 ∧
+    6*(4*termE u 494740)+2*termE u 494740+2*((2:ℝ)^(u^40))⁻¹ ≤ fixedR u ∧
+    6*(4*termE u 494740)+2*termE u 494740+((2:ℝ)^(u^494720))⁻¹ ≤ termE u 494700 ∧
     termE u 40 ≤ 1/4 := by
-  have v := termE_mono big (by decide : 40 ≤ 486740)
-  have w := termE_mono big (by decide : 486720 ≤ 486740)
-  have h := termE_gain big (by decide : 486700 < 486720) (by decide)
+  have v := termE_mono big (by decide : 40 ≤ 494740)
+  have w := termE_mono big (by decide : 494720 ≤ 494740)
+  have h := termE_gain big (by decide : 494700 < 494720) (by decide)
   have j := termE_gain big (by decide : 39 < 40) (by decide)
   have r : termE u 39 ≤ fixedR u := fixed_floor big _ (by omega)
-  have p := termE_pos u 486740
+  have p := termE_pos u 494740
   have m : termE u 40 ≤ 1/80000 := Summand.unit big (by decide)
   refine ⟨?_,(invPower_tiny big (by decide)).trans (by norm_num),?_,?_,?_,?_,?_⟩
   · linarith only [v,m]
@@ -896,7 +896,7 @@ theorem termE_small (big : 6000001 ≤ u) :
   · linarith only [w,h,p]
   · change _+2*termE u 40 ≤ fixedR u
     linarith only [r,v,j,p]
-  · change _+termE u 486720 ≤ termE u 486700
+  · change _+termE u 494720 ≤ termE u 494700
     linarith only [w,h,p]
   linarith only [m]
 

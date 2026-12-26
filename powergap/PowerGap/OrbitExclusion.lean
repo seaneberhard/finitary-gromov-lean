@@ -31,7 +31,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 766578) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 758363) (by decide) (by decide) (by decide)
 
 theorem from_design (h : ∀ᶠ t : ℕ in atTop, ¬ DesignBlock t) : RotationSaving :=
   from_ready (h.mono fun _ v r => v (design_block r))

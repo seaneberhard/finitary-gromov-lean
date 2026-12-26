@@ -22,7 +22,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
@@ -32,7 +32,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 197669) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 629088) (by decide) (by decide) (by decide)
 
 
 end Sketch

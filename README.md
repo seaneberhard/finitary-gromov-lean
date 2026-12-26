@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{3719}{3781}\approx2.98360222
+\alpha_{\ast}=2+\frac{2489}{2511}\approx2.99123855
 $$
 
-[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (88 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
+[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (91 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+3000000/1512400$ in
+Lean proves $\alpha_{\ast}=1+3000000/1506600$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The fraction is exact.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
@@ -126,6 +126,12 @@ trace or [bound the number of rotations](powergap/PowerGap/TraceBudget.lean).
 number of averaging steps to an integer. At termination
 [TermFees](powergap/PowerGap/TermFees.lean) checks separate length and
 counting estimates for the groups of spectral components and the remainder.
+In high dimension [BulkStrong](powergap/PowerGap/BulkStrong.lean)
+uses the actual ratio of rank to dimension in the trace estimate.
+This reduces the number of exceptional directions.
+In two of the shorter estimates the proof also
+[chooses an interval according to the size of the mesh](powergap/PowerGap/DensityJump.lean).
+A large mesh allows a larger charge at the next step.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

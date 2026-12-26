@@ -28,12 +28,12 @@ variable {t e i l d q k a b c r j u h : ℕ} {x y z : ℝ}
 
 
 theorem Parameters.trace (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
-    (d:ℝ)*(power t K₁*(2*(tower t 480200)⁻¹)+power t K₁*(2*(tower t 480200)⁻¹)) +
+    (d:ℝ)*(power t K₁*(2*(tower t 465040)⁻¹)+power t K₁*(2*(tower t 465040)⁻¹)) +
       (160:ℝ)*power t a ≤ power t (a+1) := by
   have b := s.big
   have km := s.ranges
   have h : (d:ℝ) ≤ power t 3000001 := Nat.cast_le.mpr s.hi
-  have u : 4*(d:ℝ)*power t K₁*(tower t 480200)⁻¹ ≤ 1 := by
+  have u : 4*(d:ℝ)*power t K₁*(tower t 465040)⁻¹ ≤ 1 := by
     rw [← div_eq_mul_inv,div_le_iff₀ (tower_pos _ _),one_mul,mul_assoc]
     have x := mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right h (power_pos b K₁).le) (by norm_num : (0:ℝ) ≤ 4)
@@ -63,8 +63,8 @@ theorem Parameters.range (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
     (power_inv_bound s.big (by decide))
 
 theorem Parameters.fit (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
-    (d:ℝ)^2 * ((invPower t 15000005)⁻¹ * (9*(tower t 480200)⁻¹)) ≤
-      (tower t 480190)⁻¹ := by
+    (d:ℝ)^2 * ((invPower t 15000005)⁻¹ * (9*(tower t 465040)⁻¹)) ≤
+      (tower t 465030)⁻¹ := by
   have b := s.big
   rw [invPower,inv_inv,← mul_assoc,← mul_assoc,mul_comm _ (9:ℝ)]
   have h : (d:ℝ) ≤ power t 3000001 := Nat.cast_le.mpr s.hi
@@ -127,11 +127,11 @@ theorem Parameters.test (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
     (power_gain s.big (by omega) (by norm_num))
 
 theorem Parameters.labels (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
-    (t^480270+3)*2 ≤ t^(e+J₁-i) ∧ 20*d+(t^480270+3)*2 ≤ t^3000004 := by
+    (t^465110+3)*2 ≤ t^(e+J₁-i) ∧ 20*d+(t^465110+3)*2 ≤ t^3000004 := by
   have z := s.big
   have y := s.stop
-  have h := step z (by decide : 480270 < 3000001) (by decide : 8 ≤ 6000001)
-  have u : 0 < t^480270 := pow_pos (by omega : 0 < t) _
+  have h := step z (by decide : 465110 < 3000001) (by decide : 8 ≤ 6000001)
+  have u : 0 < t^465110 := pow_pos (by omega : 0 < t) _
   have v := s.hi
   have w := step z (by decide : 3000001 < 3000004) (by decide : 21 ≤ 6000001)
   have p := s.lo
@@ -142,7 +142,7 @@ theorem Parameters.labels (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
   omega
 
 theorem Parameters.charge (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
-    t^(e+J₁-i)+(t^480270+3)*2 ≤ d*t^(z₁) := by
+    t^(e+J₁-i)+(t^465110+3)*2 ≤ d*t^(z₁) := by
   have p := s.lo
   have caps := s.ranges
   have rich := s.reserve
@@ -180,14 +180,14 @@ variable {t e i l d q k a b c r j u h : ℕ} {x y z : ℝ}
 
 
 theorem pinch_price (big : 6000001 ≤ t) (lo : k ≤ 3000001) :
-    power t k*(2*(tower t 480190)⁻¹) ≤ 1/2 ∧
-    2*(tower t 480200)⁻¹+4*power t k*(tower t 480190)⁻¹ ≤ (tower t 480180)⁻¹ := by
+    power t k*(2*(tower t 465030)⁻¹) ≤ 1/2 ∧
+    2*(tower t 465040)⁻¹+4*power t k*(tower t 465030)⁻¹ ≤ (tower t 465020)⁻¹ := by
   have h := pay big (by omega : k ≤ 25000000) (by norm_num : (8:ℝ) ≤ 80000)
-    (by decide : 4 < 480190) (by decide : 480180 < 480190)
-  have v := tower_fraction big (by decide : 3 < 480200) (by decide : 480180 < 480200)
+    (by decide : 4 < 465030) (by decide : 465020 < 465030)
+  have v := tower_fraction big (by decide : 3 < 465040) (by decide : 465020 < 465040)
     (tower_up big 3 (by decide) (by norm_num : (4:ℝ) ≤ 80000))
   constructor
-  · linarith only [h,unit big (by decide : 2 ≤ 480180)]
+  · linarith only [h,unit big (by decide : 2 ≤ 465020)]
   linarith only [h,v]
 
 theorem gap_eq (t : ℕ) : invPower (t^3000001) 5 = invPower t 15000005 := by
@@ -195,23 +195,23 @@ theorem gap_eq (t : ℕ) : invPower (t^3000001) 5 = invPower t 15000005 := by
   rw [← pow_mul]
 
 theorem gap_slack (big : 6000001 ≤ t) :
-    wordEps (t^479900) ≤ invPower (t^3000001) 5 := by
+    wordEps (t^464740) ≤ invPower (t^3000001) 5 := by
   rw [gap_eq,invPower,← one_div]
-  change (tower t 479900)⁻¹ ≤ _
+  change (tower t 464740)⁻¹ ≤ _
   rw [← one_div]
   exact one_div_le_one_div_of_le (power_pos big 15000005) (scaled_polynomial_le_tower big
-    (by decide : 15000005 ≤ 25000000) 479900 (by decide))
+    (by decide : 15000005 ≤ 25000000) 464740 (by decide))
 
 theorem Parameters.budget (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
-    SummandBudget t e i K₁ h₁ J₁ p₁ d (t^a) (t^480270) (t^(h₁+4-i)) (tower t 480200)⁻¹
-      (tower t 480160)⁻¹ (tower t 480180)⁻¹ (tower t 480190)⁻¹
+    SummandBudget t e i K₁ h₁ J₁ p₁ d (t^a) (t^465110) (t^(h₁+4-i)) (tower t 465040)⁻¹
+      (tower t 465000)⁻¹ (tower t 465020)⁻¹ (tower t 465030)⁻¹
         (power t (a+1)) (invPower t 15000005) (invPower t 11000000) := by
   have b := s.big
   have bounds := s.ranges
   obtain ⟨pinch,price⟩ := pinch_price b (by omega : h₁+4-i ≤ 3000001)
-  refine ⟨(unit b (by decide : 2 ≤ 480200)).trans_lt (by norm_num),s.trace,s.trim,s.cost,
+  refine ⟨(unit b (by decide : 2 ≤ 465040)).trans_lt (by norm_num),s.trace,s.trim,s.cost,
     s.mass,invPower_pos b _,s.range,s.population,s.fit,pinch,price,(inv_pos.mpr (tower_pos _ _)).le,
-    wordEps_mono (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 480160 ≤ 480180)),?_,
+    wordEps_mono (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 465000 ≤ 465020)),?_,
     wordEps_mono (step b (by decide) (by decide)),s.labels.1,
     le_rfl,?_,?_,?_,gap_slack b,s.test,s.labels.2,?_,?_,s.hi⟩
   · rw [tower_nat]
@@ -219,7 +219,7 @@ theorem Parameters.budget (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
   · have := s.span
     exact (step b (by omega : a < e) (by decide)).trans s.low
   · exact (unit b (by decide)).trans (by norm_num)
-  · linarith only [unit b (by decide : 2 ≤ 480160)]
+  · linarith only [unit b (by decide : 2 ≤ 465000)]
   · have := s.stop
     omega
   · have := s.lo
@@ -252,9 +252,9 @@ variable {t e i l d q k a b c r j u h : ℕ} {x y z : ℝ}
 
 theorem Parameters.cut (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
     (d:ℝ)*invPower t 3000005 ≤ 1/4 ∧
-    cutError d (invPower t 3000005) (tower t 480240)⁻¹ ≤ (tower t 480200)⁻¹ ∧
-    (tower t 480240)⁻¹*(invPower t 3000005)⁻¹*(invPower t 3000005)⁻¹ ≤
-      (tower t 480200)⁻¹ := by
+    cutError d (invPower t 3000005) (tower t 465080)⁻¹ ≤ (tower t 465040)⁻¹ ∧
+    (tower t 465080)⁻¹*(invPower t 3000005)⁻¹*(invPower t 3000005)⁻¹ ≤
+      (tower t 465040)⁻¹ := by
   have b := s.big
   have h : (d:ℝ) ≤ power t 3000001 := Nat.cast_le.mpr s.hi
   refine ⟨?_,?_,?_⟩
@@ -269,7 +269,7 @@ theorem Parameters.cut (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
       (inv_nonneg.mpr (tower_pos _ _).le)).trans
         (pay b (by decide) (by norm_num) (by decide) (by decide))
   rw [invPower,inv_inv,mul_assoc,power_mul,mul_comm]
-  exact tower_fraction b (by decide : 3 < 480240) (by decide)
+  exact tower_fraction b (by decide : 3 < 465080) (by decide)
     (scaled_polynomial_le_tower b (by decide) _ (by decide))
 
 theorem Parameters.fraction (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
@@ -286,23 +286,23 @@ theorem Parameters.large (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) (le
   linarith only [z,s.fraction.2]
 
 theorem Parameters.basic (s : Parameters t e i d a K₁ h₁ J₁ p₁ z₁) :
-    8*(((t^a+t^a:ℕ)):ℝ)+2*(d:ℝ)*(3*(tower t 480270)⁻¹)^2 ≤ (d:ℝ)*1^2 ∧
-    8*((160*t^a:ℕ):ℝ)+2*(d:ℝ)*((tower t 480160)⁻¹+(tower t 480160)⁻¹+
+    8*(((t^a+t^a:ℕ)):ℝ)+2*(d:ℝ)*(3*(tower t 465110)⁻¹)^2 ≤ (d:ℝ)*1^2 ∧
+    8*((160*t^a:ℕ):ℝ)+2*(d:ℝ)*((tower t 465000)⁻¹+(tower t 465000)⁻¹+
       (invPower (t^3000001) 5+invPower (t^3000001) 5))^2 ≤ (d:ℝ) := by
   have b := s.big
-  have u := (tower_pos t 480270).le
-  have v := (tower_pos t 480160).le
+  have u := (tower_pos t 465110).le
+  have v := (tower_pos t 465000).le
   have z := invPower_pos b 15000005
   constructor
   · rw [Nat.cast_add,one_pow,mul_one]
-    have y := s.large (by linarith only [unit b (by decide : 2 ≤ 480270)] :
-      3*(tower t 480270)⁻¹ ≤ 1/2) (by positivity)
+    have y := s.large (by linarith only [unit b (by decide : 2 ≤ 465110)] :
+      3*(tower t 465110)⁻¹ ≤ 1/2) (by positivity)
     unfold power at y
     linarith only [y,Nat.cast_nonneg (α := ℝ) (t^a)]
   rw [gap_eq,Nat.cast_mul,Nat.cast_ofNat]
   have h := invPower_tiny b (by decide : 1 ≤ 15000005)
   rw [← mul_assoc,show (8:ℝ)*160 = 1280 by norm_num]
-  exact s.large (by linarith only [h,unit b (by decide : 2 ≤ 480160)]) (by positivity)
+  exact s.large (by linarith only [h,unit b (by decide : 2 ≤ 465000)]) (by positivity)
 
 end Summand
 
@@ -326,7 +326,7 @@ namespace Sketch
 set_option exponentiation.threshold 25000000
 variable {t d e n j i k m l r M L H a z : ℕ}
 
-theorem arcThreshold_few_at (small : ((Rotations.Succinct.splitAt e)+20) ≤ a) (big : 6000001 ≤ t) (_lo : 2122995 ≤ e)
+theorem arcThreshold_few_at (small : ((Rotations.Succinct.splitAt e)+20) ≤ a) (big : 6000001 ≤ t) (_lo : 2114045 ≤ e)
     (dim : d ≤ t^(e+1)) :
     3000*((d:ℝ)*arcThreshold t e ^2) ≤ ((t^a:ℕ):ℝ) := by
   have h : (d:ℝ) ≤ power t (e+1) := by unfold power; exact_mod_cast dim
@@ -336,18 +336,18 @@ theorem arcThreshold_few_at (small : ((Rotations.Succinct.splitAt e)+20) ≤ a) 
   exact (mul_le_mul_of_nonneg_left h (by norm_num)).trans
     (power_gain big (by omega) (by norm_num))
 
-theorem resonance_exponent_at (big : 6000001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 480360+a) :
-    t^3*(d*t^j) ≤ t^480360*(d/1024*t^a) := by
+theorem resonance_exponent_at (big : 6000001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 465200+a) :
+    t^3*(d*t^j) ≤ t^465200*(d/1024*t^a) := by
   have b : d ≤ d/1024*t :=
     (show d ≤ d/1024*2048 by omega).trans (Nat.mul_le_mul_left _ (by omega))
-  rw [mul_left_comm,← pow_add,mul_left_comm (t^480360),← pow_add]
+  rw [mul_left_comm,← pow_add,mul_left_comm (t^465200),← pow_add]
   refine (Nat.mul_le_mul_right _ b).trans ?_
   rw [mul_assoc,← pow_succ']
   exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by omega))
 
-theorem resonance_decay_at (big : 6000001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 480360+a)
+theorem resonance_decay_at (big : 6000001 ≤ t) (size : 1024 ≤ d) (cap : j+5 ≤ 465200+a)
     (ip : i ≤ 3000001) :
-    (tower t 480360)⁻¹^(d/1024*t^a) ≤ invPower t i^(d*t^j) := by
+    (tower t 465200)⁻¹^(d/1024*t^a) ≤ invPower t i^(d*t^j) := by
   rw [invPower,inv_pow,inv_pow]
   apply (inv_le_inv₀ (pow_pos (tower_pos _ _) _) (pow_pos (power_pos big _) _)).mpr
   refine (pow_le_pow_left₀ (power_pos big _).le
@@ -427,13 +427,13 @@ omit [Nontrivial E] in
 theorem Summand.Parameters.control (s : Summand.Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
     (base : Rotations.Succinct.splitAt e+20 ≤ b)
     (sc : ScalarList J K) (z : GapAt t e i Z J)
-    (access : CoreAccess Z J (2^(t^480300)) (2^(t^480260)) C) :
-    ArcControl E C J K (t^b) (tower t 480270)⁻¹ (tower t 480240)⁻¹ 1 := by
+    (access : CoreAccess Z J (2^(t^465140)) (2^(t^465100)) C) :
+    ArcControl E C J K (t^b) (tower t 465110)⁻¹ (tower t 465080)⁻¹ 1 := by
   have h := s.big
   have m := s.lo
   have walk := Summand.core_walk h s.hi
-  have bud : CoreBudget E (arcThreshold t e) (tower t 480270)⁻¹ (tower t 480240)⁻¹
-      (2^(t^480300)) (2^(t^480260)) (t^b) :=
+  have bud : CoreBudget E (arcThreshold t e) (tower t 465110)⁻¹ (tower t 465080)⁻¹
+      (2^(t^465140)) (2^(t^465100)) (t^b) :=
     ⟨pow_pos (by decide) _,pow_pos (by decide) _,(arcThreshold_pos h e).le,
       arcThreshold_small h (by omega),arcThreshold_few_at base h (by omega) s.high,
       inv_nonneg.mpr (tower_pos _ _).le,Summand.core_room h,s.fraction.1,
@@ -446,28 +446,28 @@ theorem Summand.Parameters.control (s : Summand.Parameters t e i (finrank ℝ E)
   linarith only [u,Nat.cast_nonneg (α := ℝ) (t^b)]
 
 theorem Summand.Parameters.plane (s : Summand.Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
-    (arc : ArcControl E C J K (t^b) (tower t 480270)⁻¹ (tower t 480240)⁻¹ 1)
-    (conjugates : ∀ j ≤ 2^(t^480260), ∀ U ∈ D^j, ∀ W ∈ S, U⁻¹*W*U ∈ C)
+    (arc : ArcControl E C J K (t^b) (tower t 465110)⁻¹ (tower t 465080)⁻¹ 1)
+    (conjugates : ∀ j ≤ 2^(t^465100), ∀ U ∈ D^j, ∀ W ∈ S, U⁻¹*W*U ∈ C)
     (left : ∀ V ∈ D, J*op V = op V*J)
     (letter : D ⊆ C)
     (diff : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ C)
     (pair : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ S)
     (bracket : ∀ U ∈ D, ∀ V ∈ D, (V*U)⁻¹*(U*V) ∈ S) :
     ∃ P : Submodule ℝ E,
-      PlaneBounds J K D S C P (t^b) (tower t 480270)⁻¹ (tower t 480200)⁻¹
-        (tower t 480240)⁻¹ 1 (tower t 480160)⁻¹ (invPower (t^3000001) 5)
-          (wordEps (t^479900)) := by
+      PlaneBounds J K D S C P (t^b) (tower t 465110)⁻¹ (tower t 465040)⁻¹
+        (tower t 465080)⁻¹ 1 (tower t 465000)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^464740)) := by
   have h := s.big
   obtain ⟨P,p⟩ := arc.plane conjugates (Summand.core_many h s.hi) (invPower_pos h 3000005)
     (invPower_one h _) s.cut.1 s.cut.2.1 s.cut.2.2
   refine ⟨P,arc,p,left,letter,diff,pair,bracket,inv_nonneg.mpr (tower_pos _ _).le,
     (invPower_pos (by exact h.trans (Nat.le_self_pow (by decide : 3000001 ≠ 0) _)) _).le,
     inv_nonneg.mpr (tower_pos _ _).le,s.basic.2,?_⟩
-  have u := tower_fraction h (by decide : 3 < 480160) (by decide : 479900 < 480160)
+  have u := tower_fraction h (by decide : 3 < 465000) (by decide : 464740 < 465000)
     (tower_up h 3 (by decide) (by norm_num : (8:ℝ) ≤ 80000))
-  have v := tower_fraction h (by decide : 3 < 480200) (by decide : 479900 < 480200)
+  have v := tower_fraction h (by decide : 3 < 465040) (by decide : 464740 < 465040)
     (tower_up h 3 (by decide) (by norm_num : (2:ℝ) ≤ 80000))
-  change _ ≤ (tower t 479900)⁻¹
+  change _ ≤ (tower t 464740)⁻¹
   linarith only [u,v]
 
 end Sketch
@@ -491,38 +491,38 @@ set_option exponentiation.threshold 25000000
 variable {t e i l d q k a b c r j u h : ℕ} {x y z : ℝ}
 
 
-def horizon (t : ℕ) : ℕ := 2^(t^480360)
+def horizon (t : ℕ) : ℕ := 2^(t^465200)
 
 theorem length (big : 6000001 ≤ t) :
-    (2^(t^479900))*(2^(t^480280))*(2^(t^480260))*(2*2^(t^480300)) ≤ horizon t := by
-  have x := radix_product big (by decide : 479900 < 480281) (by decide : 480280 < 480281)
-  have y := tower_times big x (le_refl (tower t 480260)) (by decide : 480281 < 480282)
+    (2^(t^464740))*(2^(t^465120))*(2^(t^465100))*(2*2^(t^465140)) ≤ horizon t := by
+  have x := radix_product big (by decide : 464740 < 465121) (by decide : 465120 < 465121)
+  have y := tower_times big x (le_refl (tower t 465100)) (by decide : 465121 < 465122)
     (by decide) (tower_pos _ _).le
   have z := tower_times big (tower_up big 3 (by decide) (by norm_num : (2:ℝ) ≤ 80000))
-    (le_refl (tower t 480300)) (by decide : 3 < 480301) (by decide) (tower_pos _ _).le
-  have w := tower_times big y z (by decide : 480282 < 480360) (by decide)
+    (le_refl (tower t 465140)) (by decide : 3 < 465141) (by decide) (tower_pos _ _).le
+  have w := tower_times big y z (by decide : 465122 < 465200) (by decide)
     (mul_nonneg (by norm_num) (tower_pos _ _).le)
   unfold tower at w
   unfold horizon
   exact_mod_cast w
 
 theorem depth (big : 6000001 ≤ t) :
-    2^(t^479900)*4*2 ≤ horizon t := by
-  have one : 1 ≤ 2^(t^480260) := one_le_pow₀ (by decide)
-  have four : 4 ≤ 2^(t^480280) := by
+    2^(t^464740)*4*2 ≤ horizon t := by
+  have one : 1 ≤ 2^(t^465100) := one_le_pow₀ (by decide)
+  have four : 4 ≤ 2^(t^465120) := by
     apply le_trans (by decide : 4 ≤ 2^(2:ℕ))
     exact Nat.pow_le_pow_right (by decide) ((by omega : 2 ≤ t).trans
       (Nat.le_self_pow (by decide) _))
-  have two : 2 ≤ 2*2^(t^480300) := Nat.le_mul_of_pos_right _ (pow_pos (by decide) _)
+  have two : 2 ≤ 2*2^(t^465140) := Nat.le_mul_of_pos_right _ (pow_pos (by decide) _)
   exact (Nat.mul_le_mul ((Nat.mul_le_mul_left _ four).trans
     (Nat.le_mul_of_pos_right _ one)) two).trans (length big)
 
-theorem grow (big : 6000001 ≤ t) (x : j ≤ 2^(t^480260)) :
-    j+4+j ≤ 2^(t^480280) := by
+theorem grow (big : 6000001 ≤ t) (x : j ≤ 2^(t^465100)) :
+    j+4+j ≤ 2^(t^465120) := by
   have u := tower_times big (tower_up big 3 (by decide) (by norm_num : (6:ℝ) ≤ 80000))
-    (le_refl (tower t 480260)) (by decide : 3 < 480280) (by decide) (tower_pos _ _).le
-  have v : 6*2^(t^480260) ≤ 2^(t^480280) := by unfold tower at u;exact_mod_cast u
-  have h : 0 < (2:ℕ)^(t^480260) := pow_pos (by decide) _
+    (le_refl (tower t 465100)) (by decide : 3 < 465120) (by decide) (tower_pos _ _).le
+  have v : 6*2^(t^465100) ≤ 2^(t^465120) := by unfold tower at u;exact_mod_cast u
+  have h : 0 < (2:ℕ)^(t^465100) := pow_pos (by decide) _
   omega
 
 theorem horizon_le (big : 6000001 ≤ t) : horizon t ≤ arcLength t := by
@@ -591,8 +591,8 @@ theorem orbit (one : 1 ∈ D) (sym : D⁻¹ = D) (w : W ∈ D)
 
 omit [Nontrivial E] [FiniteDimensional ℝ E] in
 theorem conjugates (big : 6000001 ≤ t) (one : 1 ∈ D) (sym : D⁻¹ = D)
-    (x : j ≤ 2^(t^480260)) (u : U ∈ D^j) (w : W ∈ D^4) :
-    U⁻¹*W*U ∈ D^(2^(t^480280)) := by
+    (x : j ≤ 2^(t^465100)) (u : U ∈ D^j) (w : W ∈ D^4) :
+    U⁻¹*W*U ∈ D^(2^(t^465120)) := by
   refine pow_subset_pow_right one (grow big x) ?_
   rw [pow_add,pow_add]
   exact mul_mem_mul (mul_mem_mul (word_inv sym u) w) u
@@ -600,8 +600,8 @@ theorem conjugates (big : 6000001 ≤ t) (one : 1 ∈ D) (sym : D⁻¹ = D)
 omit [Nontrivial E] [FiniteDimensional ℝ E] in
 theorem access (big : 6000001 ≤ t) (one : 1 ∈ T)
     (left : ∀ j, ∀ V ∈ T^j, Commute J (op V)) :
-    CoreAccess (T^horizon t) J (2^(t^480300)) (2^(t^480260))
-      ((T^(2^(t^479900)))^(2^(t^480280))) := by
+    CoreAccess (T^horizon t) J (2^(t^465140)) (2^(t^465100))
+      ((T^(2^(t^464740)))^(2^(t^465120))) := by
   intro j hj U u
   rw [← pow_mul,← pow_mul,← mul_assoc] at u
   refine ⟨left _ _ u,?_⟩
@@ -652,7 +652,7 @@ omit [Nontrivial E] in
 theorem no_start (big : 6000001 ≤ t) (span : Rotations.Succinct.splitAt e+2*i+220 ≤ e)
     (one : 1 ∈ T) (level : 20 ≤ i)
     (none : GapAt t e i (T^horizon t) J) :
-    ¬ HigherStart t (i-3) J ((T^(2^(t^479900)))^4) := by
+    ¬ HigherStart t (i-3) J ((T^(2^(t^464740)))^4) := by
   have tight : arcThreshold t e ^ 2 < invPower t ((i-3+4+100)+(i-3+4+100)) := by
     rw [arcThreshold,sq,invPower_mul]
     exact (lt_mul_of_one_lt_left (invPower_pos big _) (by norm_num : (1:ℝ) < 2)).trans_le
@@ -662,7 +662,7 @@ theorem no_start (big : 6000001 ≤ t) (span : Rotations.Succinct.splitAt e+2*i+
   · rw [← pow_mul,← pow_mul,← mul_assoc] at v
     exact tight.not_ge (d.trans (none.upper V (pow_subset_pow_right one room v) hi))
   rw [← pow_mul] at v
-  have m := pow_subset_pow_right one (show 2^(t^479900)*4 ≤ horizon t by omega) v
+  have m := pow_subset_pow_right one (show 2^(t^464740)*4 ≤ horizon t by omega) v
   have f := (y.trans (Complex.abs_re_le_norm (ctau J (op V)))).trans (none.lower V m u)
   exact ((lt_mul_of_one_lt_left (invPower_pos big (i+2))
     (by norm_num : (1:ℝ) < 2)).trans_le
@@ -713,17 +713,17 @@ theorem inclusion (one : 1 ∈ T) (p : 0 < k) : T ⊆ T^k := by
   exact pow_subset_pow_right one (show 1 ≤ k from p) (by rwa [pow_one])
 
 omit [Nontrivial E] [FiniteDimensional ℝ E] in
-theorem six (big : 6000001 ≤ t) : 6 ≤ (2:ℕ)^(t^480280) := by
-  have h := grow big (show 1 ≤ (2:ℕ)^(t^480260) from one_le_pow₀ (by decide))
+theorem six (big : 6000001 ≤ t) : 6 ≤ (2:ℕ)^(t^465120) := by
+  have h := grow big (show 1 ≤ (2:ℕ)^(t^465100) from one_le_pow₀ (by decide))
   omega
 
 theorem Parameters.plane_of_control (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
-    (arc : ArcControl E (D^(2^(t^480280))) J K (t^b) (tower t 480270)⁻¹ (tower t 480240)⁻¹ 1)
+    (arc : ArcControl E (D^(2^(t^465120))) J K (t^b) (tower t 465110)⁻¹ (tower t 465080)⁻¹ 1)
     (u : 1 ∈ D) (v : D⁻¹ = D) (left : ∀ V ∈ D, Commute J (op V)) :
     ∃ P : Submodule ℝ E,
-      PlaneBounds J K D (D^4) (D^(2^(t^480280))) P (t^b) (tower t 480270)⁻¹ (tower t 480200)⁻¹
-        (tower t 480240)⁻¹ 1 (tower t 480160)⁻¹ (invPower (t^3000001) 5)
-          (wordEps (t^479900)) := by
+      PlaneBounds J K D (D^4) (D^(2^(t^465120))) P (t^b) (tower t 465110)⁻¹ (tower t 465040)⁻¹
+        (tower t 465080)⁻¹ 1 (tower t 465000)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^464740)) := by
   have h := six s.big
   exact s.plane (D := D) (S := D^4) arc
     (fun _ j _ a _ w => conjugates s.big u v j a w)
@@ -740,12 +740,12 @@ theorem Parameters.envelope (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J�
     (base : Rotations.Succinct.splitAt e+20 ≤ b)
     (one : 1 ∈ T) (sym : T⁻¹ = T) (left : ∀ j, ∀ V ∈ T^j, Commute J (op V))
     (sc : ScalarList J K) (z : GapAt t e i (T^horizon t) J) :
-    let F := T^(2^(t^479900))
+    let F := T^(2^(t^464740))
     ∃ P : Submodule ℝ E,
-      PlaneBounds J K F (F^4) (F^(2^(t^480280))) P (t^b) (tower t 480270)⁻¹ (tower t 480200)⁻¹
-        (tower t 480240)⁻¹ 1 (tower t 480160)⁻¹ (invPower (t^3000001) 5)
-          (wordEps (t^479900)) := by
-  exact s.plane_of_control (D := T^(2^(t^479900)))
+      PlaneBounds J K F (F^4) (F^(2^(t^465120))) P (t^b) (tower t 465110)⁻¹ (tower t 465040)⁻¹
+        (tower t 465080)⁻¹ 1 (tower t 465000)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^464740)) := by
+  exact s.plane_of_control (D := T^(2^(t^464740)))
     (s.control base sc z (access s.big one left)) (one_mem_pow one)
     (symmetric_powers sym _) (left _)
 

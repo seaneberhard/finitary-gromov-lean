@@ -34,7 +34,7 @@ def reservedStages (t : ℕ) := stageCount t + 0
 
 def outer (big : 6000001 ≤ t) :
     Schedule (t^3000001) (t^5110000) (t^2553191) (t^4217030) :=
-  geometric (j := reservedStages t) (z := 2^(t^488050)) (D := 9/2)
+  geometric (j := reservedStages t) (z := 2^(t^496050)) (D := 9/2)
     (by have : 0 < t := by omega
         positivity)
     (by have : 0 < t := by omega
@@ -52,8 +52,8 @@ theorem stageCount_range (big : 6000001 ≤ t) (hi : i < stageCount t) :
   have tp : 1 ≤ t := by omega
   have np : 1 ≤ t^3000001 := one_le_pow₀ tp
   have np' : 1 ≤ (↑(t^3000001:ℕ):ℝ) := by exact_mod_cast np
-  refine ⟨by change 0 ≤ cut (reservedStages t) (2^(t^488050)) i; unfold cut; positivity,
-    (cut_small np (rank_huge_ratio big 488050 (by decide)) (hi.trans_le (Nat.le_add_right _ _))).trans ?_⟩
+  refine ⟨by change 0 ≤ cut (reservedStages t) (2^(t^496050)) i; unfold cut; positivity,
+    (cut_small np (rank_huge_ratio big 496050 (by decide)) (hi.trans_le (Nat.le_add_right _ _))).trans ?_⟩
   rw [← one_div]
   exact one_div_le_one_div_of_le (by norm_num)
     (le_mul_of_one_le_right (by norm_num) np')
@@ -145,7 +145,7 @@ end Sketch
 end BGT.Gap.Power.Rotations.Faster
 end
 
-/-! Bounding the remaining tolerance cost by the 31178/100000 power of the actual dimension. -/
+/-! Bounding the remaining tolerance cost by the 31449/100000 power of the actual dimension. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.Faster
@@ -198,25 +198,25 @@ private theorem rank_length_depth {e : ℕ} (lo : 2554900 ≤ e) :
   change e+2-blockRank e ≤ z
   omega
 
-private theorem rank_length_bound {e z v : ℕ} (choice : v = 0 ∨ v = 431180 ∧ 2992300 ≤ e) (lo : 2554900 ≤ e) (hi : e ≤ 3000001)
+private theorem rank_length_bound {e z v : ℕ} (choice : v = 0 ∨ v = 423180 ∧ 2992300 ≤ e) (lo : 2554900 ≤ e) (hi : e ≤ 3000001)
     (bound : z ≤ max (e+2-2553200) ((e-2109999)/2+1506)) :
-    z ≤ 446809 ∧ (max z v+1+488050)*100000 ≤ e*31178 := by
+    z ≤ 446809 ∧ (max z v+1+496050)*100000 ≤ e*31449 := by
   rw [le_max_iff] at bound
   rcases bound with a|b <;> omega
 
 theorem rank_cost {v : ℕ} (big : 6000001 ≤ u) (dim : d ≤ u^3000001)
-    (low : u^2554900 ≤ d) (choice : v = 0 ∨ v = 431180 ∧ u^2992300 ≤ d) :
+    (low : u^2554900 ≤ d) (choice : v = 0 ∨ v = 423180 ∧ u^2992300 ≤ d) :
     blockDepth u blockRank d + u^v ≤ stageCount u ∧
-    ((blockDepth u blockRank d + 2 + u^v)*u^488050)^100000 ≤ d^31178 := by
+    ((blockDepth u blockRank d + 2 + u^v)*u^496050)^100000 ≤ d^31449 := by
   let e := Nat.log u d
   have p : 1 < u := by omega
   have lo : 2554900 ≤ e := Nat.le_log_of_pow_le p low
   have hi : e ≤ 3000001 := (Nat.log_mono_right dim).trans_eq (Nat.log_pow p 3000001)
   have h := rank_time big (by omega : 2314000 ≤ e) hi (rfl : Nat.log u d = e)
-  have a : e+2-blockRank e ≤ 446809 ∧ (max (e+2-blockRank e) v+1+488050)*100000 ≤ e*31178 := by
+  have a : e+2-blockRank e ≤ 446809 ∧ (max (e+2-blockRank e) v+1+496050)*100000 ≤ e*31449 := by
     have bound : e+2-blockRank e ≤ max (e+2-2553200) ((e-2109999)/2+1506) := by
       apply rank_length_depth lo
-    have cv : v = 0 ∨ v = 431180 ∧ 2992300 ≤ e :=
+    have cv : v = 0 ∨ v = 423180 ∧ 2992300 ≤ e :=
       choice.imp_right (fun h => ⟨h.1,Nat.le_log_of_pow_le p h.2⟩)
     exact rank_length_bound cv lo hi bound
   constructor
@@ -729,25 +729,25 @@ private theorem rank_stretch {t a b c x : ℕ} (pos : 0 < t) (h : a*b ≤ c*x) :
   exact Nat.pow_le_pow_right pos h
 
 theorem rank_floor {b v : ℕ} (big : 6000001 ≤ t) (y : t ≤ u) (dim : d ≤ t^3000001)
-    (low : u^2554900 ≤ d) (choice : v = 0 ∨ v = 431180 ∧ u^2992300 ≤ d)
+    (low : u^2554900 ≤ d) (choice : v = 0 ∨ v = 423180 ∧ u^2992300 ≤ d)
     (width : b ≤ u^v) :
     ∃ z, z + blockDepth u blockRank d ≤ stageCount u-b ∧ ∀ i, z ≤ i → i < stageCount u-b →
-      2 ≤ (↑(2^(t^935500):ℕ):ℝ)*(outer (big.trans y)).δ i := by
+      2 ≤ (↑(2^(t^943500):ℕ):ℝ)*(outer (big.trans y)).δ i := by
   obtain ⟨h,p⟩ := rank_cost (big.trans y) (dim.trans (Nat.pow_le_pow_left y _)) low choice
   refine ⟨stageCount u - b - blockDepth u blockRank d,by omega,?_⟩
   intro i le hi
   apply geometric_floor _ (by unfold reservedStages; omega)
   refine (Nat.mul_le_mul_right _ (show reservedStages u-i+2 ≤ blockDepth u blockRank d+2+u^v by unfold reservedStages; omega)).trans ?_
   apply (Nat.pow_le_pow_iff_left (by decide : 100000 ≠ 0)).mp
-  refine p.trans ((Nat.pow_le_pow_left dim 31178).trans ?_)
+  refine p.trans ((Nat.pow_le_pow_left dim 31449).trans ?_)
   exact rank_stretch (by omega) (by decide)
 
 theorem rank_scale {m : ℕ} (dim0 : m ≤ t^2999941) (big : 6000001 ≤ t) (lower : t ≤ u)
     (dense : ∀ f ≤ m, f ≤ u^2992300 →
-      CoveredProducts (2^(t^935500)) f (2^(u^5109949)) (u^5110004))
-    (test : ReserveExpansion (u^2314000) (u^431180) (outer (big.trans lower)) (u^2107949)
+      CoveredProducts (2^(t^943500)) f (2^(u^5109949)) (u^5110004))
+    (test : ReserveExpansion (u^2314000) (u^423180) (outer (big.trans lower)) (u^2107949)
       u (stageCount u) blockRank (2^(u^2109975)) (u^5110004) m) :
-    CoveredProducts (2^(t^935500)) m (2^(u^5109949)) (u^5110004) := by
+    CoveredProducts (2^(t^943500)) m (2^(u^5109949)) (u^5110004) := by
   intro F _ _ _ _ W B dim
   have p : 0 < t := by omega
   have bound : m ≤ t^3000001 := dim0.trans (Nat.pow_le_pow_right p (by decide))
@@ -770,14 +770,14 @@ theorem rank_scale {m : ℕ} (dim0 : m ≤ t^2999941) (big : 6000001 ≤ t) (low
   have room : Roomy (outer q) := by
     unfold outer
     apply roomy_geometric
-  refine convex_packing (a := outer q) (p := 2^(t^935500)) (by positivity) scale (by positivity)
+  refine convex_packing (a := outer q) (p := 2^(t^943500)) (by positivity) scale (by positivity)
     cap up blockRank_steps (fun k => Nat.pow_le_pow_right up.le (blockRank_base k))
     (main_rank_price q) ((Nat.mul_le_mul_right _ (Nat.sub_le _ _)).trans stages) fine room
     ?_ test.early W B dim
   intro d hd _
   rcases le_total d (u^2992300) with low|high
   · exact Or.inl (dense d hd low)
-  exact Or.inr (rank_floor (v := 431180) big lower (hd.trans bound)
+  exact Or.inr (rank_floor (v := 423180) big lower (hd.trans bound)
     ((Nat.pow_le_pow_right up.le (by decide : 2554900 ≤ 2992300)).trans high)
     (Or.inr ⟨rfl,high⟩) le_rfl)
 

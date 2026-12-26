@@ -101,7 +101,7 @@ variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
 variable {t i h k : ℕ} {big : 6000001 ≤ t}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 omit [DecidableEq (Rot E)] in
 theorem step_mean (law : Law E) (B : E →L[ℝ] E) (p : ‖B‖ ≤ 1)
@@ -115,7 +115,7 @@ omit [DecidableEq (Rot E)] in
 theorem step_law [Nontrivial E] (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (sym : Reversible law) (u : ScalarList J K) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (b : ‖B‖ ≤ 1) (small : ‖frame ((forbidden J K Q).starProjection*C)‖^2 ≤ r^2)
-    (size : ‖frame C‖^2 ≤ r) (dust : dR E*(tower t 198574)⁻¹ ≤ r) :
+    (size : ‖frame C‖^2 ≤ r) (dust : dR E*(tower t 629673)⁻¹ ≤ r) :
     law.mean (fun U => ‖frame (B*op U*C)‖^2) ≤ 4*r*‖frame B‖^2+4*r^2 := by
   let P := forbidden J K Q
   have l := ray_operator (C := Pᗮ.starProjection*C) big h u dim b
@@ -133,7 +133,7 @@ variable [Finite I]
 
 theorem step_good (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (h : ∀ v ∈ forbidden J K Q, ‖X v-v‖ ≤ r*‖v‖)
-    (size : ‖vector X‖^2 ≤ r) (dust : dR E*(tower t 198574)⁻¹ ≤ r) : StepMix law r X := by
+    (size : ‖vector X‖^2 ≤ r) (dust : dR E*(tower t 629673)⁻¹ ≤ r) : StepMix law r X := by
   let := Ready.nontrivial p
   intro Y
   have g : ‖frame (op X⁻¹-1)‖^2 ≤ r := by
@@ -172,16 +172,16 @@ variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
 variable {t i h k : ℕ} {big : 6000001 ≤ t}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable [Finite I]
 
 theorem step_rise {x H y d : ℕ} (big : 6000001 ≤ t) (small : 3*d+11 ≤ x)
-    (large : d ≤ 14361) (heq : H = 2*d+10) (yeq : x = y+d)
+    (large : d ≤ 45675) (heq : H = 2*d+10) (yeq : x = y+d)
     (low : invPower t x ≤ ρ) (high : ρ < invPower t y)
     (p : Ready big i h S R J K) (lawful : Design law Q q t i h S R J K)
     (frozen : ∀ X ∈ D, ∀ v ∈ forbidden J K Q, ‖X v-v‖ ≤ (tower t 9)⁻¹*‖v‖)
-    (fit : x+d+10 ≤ 300001) :
+    (fit : x+d+10 ≤ 950001) :
     FeasibleOn law D q (coarseBlock t q) ρ (invPower t y) := by
   have tp : 0 < t := by omega
   have u := pow_le_pow_left₀ (invPower_pos big _).le low 2
@@ -202,8 +202,8 @@ theorem step_rise {x H y d : ℕ} (big : 6000001 ≤ t) (small : 3*d+11 ≤ x)
     refine le_trans ?_ (invPower_mono big fit)
     rw [invPower,← div_eq_mul_inv,← one_div,
       div_le_div_iff₀ (tower_pos _ _) (power_pos big _),one_mul]
-    refine le_trans ?_ (polynomial_le_tower (k := 600002) big (by decide) _ (by decide))
-    have e := Nat.mul_le_mul p.dim (le_refl (t^300001))
+    refine le_trans ?_ (polynomial_le_tower (k := 1900002) big (by decide) _ (by decide))
+    have e := Nat.mul_le_mul p.dim (le_refl (t^950001))
     rw [← pow_add] at e
     unfold dR power
     exact_mod_cast e
@@ -242,7 +242,7 @@ variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
 variable {t i h k : ℕ} {big : 6000001 ≤ t}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 omit [DecidableEq (Rot E)] in
 theorem step_partition (g : I → ℕ) (large : (s.image g).card*N < s.card) :
@@ -259,26 +259,26 @@ theorem step_partition (g : I → ℕ) (large : (s.image g).card*N < s.card) :
 variable [Finite I]
 
 theorem step_record (p : Ready big i h S R J K) (sub : s ⊆ S)
-    (many : 2^(finrank ℝ E*t^243451) < s.card)
+    (many : 2^(finrank ℝ E*t^768195) < s.card)
     (rank : finrank ℝ P ≤ 4*t^(splitSize t (finrank ℝ E)))
-    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 198739)) :
-    ∃ a ⊆ s, 2^(finrank ℝ E*t^243450) < a.card ∧
+    (stable : Fixed (relatives S R) id P.starProjection (blockTrack t i h*tower t 629737)) :
+    ∃ a ⊆ s, 2^(finrank ℝ E*t^768194) < a.card ∧
       ∀ X ∈ relatives a R, ∀ v ∈ P, ‖X v-v‖ ≤ (tower t 9)⁻¹*‖v‖ := by
   obtain ⟨x,hx⟩ := card_pos.mp ((Nat.zero_le _).trans_lt many)
   let F := fun a => (R x)⁻¹*R a
-  have f : Fixed s F P.starProjection (tower t 198514)⁻¹ := by
+  have f : Fixed s F P.starProjection (tower t 629645)⁻¹ := by
     intro a ha
     have y := stable (F a) (mem_image.mpr ⟨(x,a),mem_product.mpr ⟨sub hx,sub ha⟩,rfl⟩)
-    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 198739 ≤ 198774))
+    refine y.trans ((mul_le_mul_of_nonneg_left (tower_mono big (by decide : 629737 ≤ 629745))
       (turn_positive big i h).le).trans (turn_tiny big p.index p.stage))
-  have v := stable_charge big (Nat.zero_le (t^243395)) (stable_square big p.rank rank)
+  have v := stable_charge big (Nat.zero_le (t^768139)) (stable_square big p.rank rank)
   rw [zero_mul,mul_zero,add_zero] at v
   obtain ⟨g,b,l⟩ := record f (inv_pos.mpr (tower_pos _ _)).le (freeze_precision big) v
-  have u : finrank ℝ E*t^243424+finrank ℝ E*t^243450 ≤ finrank ℝ E*t^243451 := by
+  have u : finrank ℝ E*t^768168+finrank ℝ E*t^768194 ≤ finrank ℝ E*t^768195 := by
     rw [← mul_add]
     exact Nat.mul_le_mul_left _ (power_add (by omega) (by decide) (by decide))
   obtain ⟨a,inc,large,same⟩ := step_partition g
-    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^243450)) b).trans_lt (by
+    ((Nat.mul_le_mul_right (2^(finrank ℝ E*t^768194)) b).trans_lt (by
       rw [← pow_add]
       exact (Nat.pow_le_pow_right (by decide) u).trans_lt many))
   refine ⟨a,inc,large,?_⟩
@@ -317,17 +317,65 @@ variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
 variable {t : ℕ} {big : 6000001 ≤ t}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
-theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (small : 1200 ≤ x) (large : x ≤ 59000) (eq : y = x-min 14361 ((x-11)/3))
-    (mix : Mixes law (invPower t (y+(y+75)/76+10)))
+omit [Finite I] in
+/-- Reserve three short steps before using equal decrements. The distance
+to the available mixing scale doubles at each of those steps. -/
+theorem stair_three {l x w z u : ℕ} (big : 6000001 ≤ t)
+    (small : 800 ≤ z) (large : z ≤ 96000) (fit : z+(z+199)/200+10 ≤ w)
+    (left : x+u = z+(z+199)/200) (right : 2^j*u = 8*((z+199)/200))
+    (dp : 0 < l)
+    (one : 1 ∈ D) (sym : D⁻¹ = D) (diff : relatives S R ⊆ D)
+    (short : ∀ U ∈ law.atoms, U.2 ∈ D^(2*q)) (mix : Mixes law (invPower t w))
     (sub : s ⊆ S) (sep : Separated R s (invPower t x))
-    (many : 2^(finrank ℝ E*t^243451) < s.card) (j : ℕ) :
+    (many : 2^(l*t^(k+5*(33+j))) < s.card) :
+    ∃ f ⊆ D^(stairLength t q (32+j)), Apart f (invPower t 100) ∧ 2^(l*t^k) < f.card := by
+  induction j generalizing I R S D s q x u with
+  | zero =>
+    rw [pow_zero,one_mul] at right
+    exact stair_amplify (d := x/37) (j := 32) (k := k) big
+      (by omega) (by omega) (by omega) (by omega)
+      (by omega : x+x/37+10 ≤ w) (by omega) (by omega) dp
+      one sym diff short mix sub sep many
+  | succ j ih =>
+    rw [pow_succ,mul_assoc] at right
+    have ub : 2*u ≤ 8*((z+199)/200) :=
+      (Nat.le_mul_of_pos_left (2*u) (by positivity : 0 < (2:ℕ)^j)).trans_eq right
+    let y := x-u
+    have eq : x = y+u := by unfold y; omega
+    let m := coarseBlock t q
+    have lm : 2*q+1 ≤ m := block_short big q
+    obtain ⟨a,sa,fa,ca⟩ := amplify (invPower_pos big y) (invPower_pos big x)
+      (scale_span big (by omega) (by omega)) one sym (by omega : 1 ≤ m) diff short
+      (fun _ lo hi => stair_shell big (by omega) (by omega : u ≤ 2750) rfl eq
+        (by omega : x+u+10 ≤ w) lo hi mix q) sub sep
+      ((pack_cost big dp (by omega : k+5*(33+j)+5 ≤ k+5*(33+(j+1)))).trans_lt many)
+    let A := D^(m+m)
+    have ha : 1 ∈ A := one_mem_pow one
+    have ia : A⁻¹ = A := by unfold A; rw [← inv_pow,sym]
+    have v : ∀ U ∈ law.atoms, U.2 ∈ A^(2*1) := by
+      intro r hr
+      rw [show 2*1=1+1 by decide,pow_add,pow_one]
+      simpa using mul_mem_mul (show r.2 ∈ A from pow_subset_pow_right one
+        (by omega : 2*q ≤ m+m) (short _ hr)) ha
+    have sep₂ : Separated id a (invPower t y) := fa
+    obtain ⟨f,sf,af,cf⟩ := ih (x := y) (u := 2*u) (by omega) right
+      ha ia (relatives_block sym sa) v Subset.rfl sep₂ ca
+    refine ⟨f,sf.trans ?_,af,cf⟩
+    unfold A
+    rw [← pow_mul]
+    exact pow_subset_pow_right one (stair_length big q (32+j))
+
+theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+    (small : 1200 ≤ x) (large : x ≤ 96000) (eq : y = x-min 45675 ((x-11)/3))
+    (mix : Mixes law (invPower t (y+(y+199)/200+10)))
+    (sub : s ⊆ S) (sep : Separated R s (invPower t x))
+    (many : 2^(finrank ℝ E*t^768195) < s.card) (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^243265) < f.card := by
+      2^(finrank ℝ E*t^768009) < f.card := by
   let := Ready.nontrivial p
   let D := relatives S R
   have one : 1 ∈ D := Ready.has_one p
@@ -346,9 +394,9 @@ theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q
   have lm : 2*q+1 ≤ m := block_short big q
   obtain ⟨a,sa,fa,ca⟩ := amplify_on (invPower_pos big y) (invPower_pos big x)
     (scale_span big (by omega) (by omega)) one sym (by omega : 1 ≤ m) diff short
-    (fun _ lo hi => step_rise (d := min 14361 ((x-11)/3)) big (by omega) (by omega) rfl (by omega)
+    (fun _ lo hi => step_rise (d := min 45675 ((x-11)/3)) big (by omega) (by omega) rfl (by omega)
       lo hi p d frozen (by omega)) Subset.rfl apart
-    ((pack_cost big finrank_pos (by decide : 243445+5 ≤ 243450)).trans_lt bound)
+    ((pack_cost big finrank_pos (by decide : 768189+5 ≤ 768194)).trans_lt bound)
   let A := D^(m+m)
   have ha : 1 ∈ A := one_mem_pow one
   have ia : A⁻¹ = A := by unfold A; rw [← inv_pow,sym]
@@ -358,14 +406,14 @@ theorem step_amplify {x y : ℕ} (p : Ready big i h S R J K) (d : Design law Q q
     simpa using mul_mem_mul (show z.2 ∈ A from pow_subset_pow_right one
       (by omega : 2*q ≤ m+m) (short _ hz)) ha
   have sep₂ : Separated id a (invPower t y) := fa
-  obtain ⟨f,sf,af,cf⟩ := stair_ramp (k := 243265) big
-    (by omega) (by omega) le_rfl (by omega)
+  obtain ⟨f,sf,af,cf⟩ := stair_three (j := 3) (z := y) (u := (y+199)/200) (k := 768009) big
+    (by omega) (by omega) le_rfl rfl rfl
     finrank_pos ha ia (relatives_block sym sa) v mix Subset.rfl sep₂ ca
   refine ⟨f,sf.trans ?_,af,cf⟩
   unfold A
   rw [← pow_mul]
   exact pow_subset_pow_right one ((stair_length big q 35).trans
-    (orbit_poly big q j (57845+36*28923) (by decide)))
+    (orbit_poly big q j (183101+36*91551) (by decide)))
 
 end Sampling
 end Sketch
@@ -392,26 +440,26 @@ variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
 variable {t : ℕ} {big : 6000001 ≤ t}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
 theorem stair_letters (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (j : ℕ) :
     ∃ f ⊆ (relatives S R)^(orbitLength t q j), Apart f (invPower t 100) ∧
-      2^(finrank ℝ E*t^243265) < f.card := by
+      2^(finrank ℝ E*t^768009) < f.card := by
   let := Ready.nontrivial p
   obtain ⟨e,sc⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
-  let x := max 1200 ((e-243451)/2+10)
+  let x := max 1200 ((e-768195)/2+10)
   have l := sc.lo
   have h := sc.hi
   have low : 1200 ≤ x := by unfold x; omega
-  have high : x ≤ 28573 := by unfold x; omega
-  have u : 2*(invPower t x)^2 ≤ invPower t (e+1-243445) := by
+  have high : x ≤ 91201 := by unfold x; omega
+  have u : 2*(invPower t x)^2 ≤ invPower t (e+1-768189) := by
     rw [sq,invPower_mul]
     exact invPower_gain big (by unfold x; omega) (by norm_num)
-  obtain ⟨s,ss,large,far⟩ := Ready.scaled_packing (u := e+1-243445)
+  obtain ⟨s,ss,large,far⟩ := Ready.scaled_packing (u := e+1-768189)
     (sc.upto.trans (Nat.pow_le_pow_right (by omega) (by omega))) p (invPower_pos big _) u
   exact step_amplify p d low (by omega) rfl
     (all_scales p d sc.lower (by rw [sc.split_eq]; unfold x Rotations.NearLong.splitAt; split <;> omega)) ss far large j
@@ -443,7 +491,7 @@ variable {I : Type} {s : Finset I} {R : I → Rot E} {q n m : ℕ}
   [DecidableEq (Rot E)] {D c : Finset (Rot E)} {ρ ε : ℝ}
 variable {S : Finset I} {δ : ℝ} {N j : ℕ}
 variable {t : ℕ} {big : 6000001 ≤ t}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 variable [Finite I] {i h k : ℕ} {Q : Submodule ℝ E} {J K : E →L[ℝ] E}
   {a b : Finset (Rot E)}
 
@@ -451,7 +499,7 @@ theorem coarse_ceiling (p : Ready big i h S R J K) (d : Design law Q q t i h S R
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b)
     (ne : a.Nonempty) (ep : 0 < ε) (coarse : ε ≤ invPower t 100)
     (fine : 2*fixedFine t ≤ fixedS t) (gap : 4*fixedFine t ≤ ε)
-    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^243265) :
+    (size : c.card ≤ 2^k*a.card) (budget : k+1 ≤ finrank ℝ E*t^768009) :
     ε^2/32 < 1-meanScore a := by
   let := Ready.nontrivial p
   by_contra! high
@@ -496,7 +544,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
@@ -505,12 +553,12 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem score_path_at (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {r₀ : ℕ} (low' : 1 ≤ r₀) (top : r₀ ≤ 242255)
+    {r₀ : ℕ} (low' : 1 ≤ r₀) (top : r₀ ≤ 766999)
     (prec : 64*(dR Q+1)*(dR E)⁻¹ ≤ invPower t r₀)
     (o : LargeOrbit (relatives S R) t q j b c) (seed : u ≤ meanScore b)
     (positive : 10*invPower t r₀ ≤ u) (ep : 0 < ε) (tiny : ε ≤ invPower t 100)
     (gap : 4*fixedFine t ≤ ε) (price : c.card ≤ 2^k*b.card)
-    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^243265)
+    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^768009)
     (vp : 0 ≤ v) (low : v ≤ ε^2/32) (slack : 40000*invPower t r₀ ≤ u*v) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k n*f.card ∧ u ≤ meanScore f ∧
       ((1999/1000)^n*u)*(1-meanScore f) ≤ meanScore f := by
@@ -534,7 +582,7 @@ theorem score_path (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K
     (o : LargeOrbit (relatives S R) t q j b c) (seed : u ≤ meanScore b)
     (positive : 10*invPower t 2000 ≤ u) (ep : 0 < ε) (tiny : ε ≤ invPower t 100)
     (gap : 4*fixedFine t ≤ ε) (price : c.card ≤ 2^k*b.card)
-    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^243265)
+    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^768009)
     (vp : 0 ≤ v) (low : v ≤ ε^2/32) (slack : 40000*invPower t 2000 ≤ u*v) :
     ∃ f ⊆ b, f.Nonempty ∧ c.card ≤ 2^charges t k n*f.card ∧ u ≤ meanScore f ∧
       ((1999/1000)^n*u)*(1-meanScore f) ≤ meanScore f :=
@@ -545,7 +593,7 @@ theorem score_limit (p : Ready big i h S R J K) (d : Design law Q q t i h S R J 
     (o : LargeOrbit (relatives S R) t q j b c) (seed : u ≤ meanScore b)
     (positive : 10*invPower t 2000 ≤ u) (ep : 0 < ε) (tiny : ε ≤ invPower t 100)
     (gap : 4*fixedFine t ≤ ε) (price : c.card ≤ 2^k*b.card)
-    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^243265)
+    (budget : ∀ w ≤ n, charges t k w+1 ≤ finrank ℝ E*t^768009)
     (vp : 0 ≤ v) (low : v ≤ ε^2/32) (slack : 40000*invPower t 2000 ≤ u*v) :
     (1999/1000)^n*(u*v) ≤ 1 := by
   obtain ⟨a,r,h,z,_,g⟩ := score_path p d o seed positive ep tiny gap price budget vp low slack
@@ -798,22 +846,22 @@ open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
 variable {t d r : ℕ}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 def rowLoss (d : ℕ) : ℕ := 2^(4*d)
 
 theorem rowLoss_pos (d : ℕ) : 0 < rowLoss d := by unfold rowLoss; positivity
 
-theorem row_afford (big : 6000001 ≤ t) (large : t^243452 ≤ d)
+theorem row_afford (big : 6000001 ≤ t) (large : t^768196 ≤ d)
     (cost : r ≤ 2^(2*d)) :
-    2*(rowLoss d:ℝ)⁻¹*r ≤ invPower t 28922 := by
+    2*(rowLoss d:ℝ)⁻¹*r ≤ invPower t 91550 := by
   have p : 0 < t := by omega
   have a : t^4 ≤ d := (Nat.pow_le_pow_right p (by decide)).trans large
-  have z : t^28922 ≤ (2:ℕ)^(t^4) := by
-    have h := polynomial_le_tower big (by decide : 28922 ≤ 10000000) 4 (by decide)
+  have z : t^91550 ≤ (2:ℕ)^(t^4) := by
+    have h := polynomial_le_tower big (by decide : 91550 ≤ 10000000) 4 (by decide)
     unfold power tower at h
     exact_mod_cast h
-  have c : 2*r*t^28922 ≤ rowLoss d := by
+  have c : 2*r*t^91550 ≤ rowLoss d := by
     refine (Nat.mul_le_mul (Nat.mul_le_mul_left _ cost) z).trans ?_
     rw [← pow_succ',← pow_add]
     have q : 1 ≤ t^4 := one_le_pow₀ p
@@ -823,8 +871,8 @@ theorem row_afford (big : 6000001 ≤ t) (large : t^243452 ≤ d)
   unfold power
   exact_mod_cast c
 
-theorem row_small (big : 6000001 ≤ t) (large : t^243452 ≤ d) :
-    (rowLoss d:ℝ)⁻¹ ≤ invPower t 28922 := by
+theorem row_small (big : 6000001 ≤ t) (large : t^768196 ≤ d) :
+    (rowLoss d:ℝ)⁻¹ ≤ invPower t 91550 := by
   have h := row_afford big large (one_le_pow₀ (by decide : (1:ℕ) ≤ 2) : 1 ≤ 2^(2*d))
   rw [Nat.cast_one,mul_one] at h
   linarith only [h,inv_nonneg.mpr (Nat.cast_nonneg (α := ℝ) (rowLoss d))]

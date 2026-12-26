@@ -31,8 +31,8 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem terminal_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {w z b₀ : ℕ} (fee : 4512405 ≤ 2235000+1511845+w)
-    (small : b₀ ≤ 50) (room : z+t^w ≤ t^766579)
+    {w z b₀ : ℕ} (fee : 4506605 ≤ 2242300+1506045+w)
+    (small : b₀ ≤ 50) (room : z+t^w ≤ t^758364)
     {W : Rot E} (mem : W ∈ (relatives S R)^orbitLength t q z)
     (bias : invPower t b₀ ≤ tau (op W)) (tail : Disc.AtLevel t (powerLength t (finrank ℝ E)) W) : False := by
   have start : BiasedWord t (powerLength t (finrank ℝ E)) J W :=
@@ -42,19 +42,19 @@ theorem terminal_ascent (p : Ready big i h S R J K) (d : Design law Q q t i h S 
 
 theorem successive_ascents {e : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {w : ℕ} (lo : 766578 ≤ w) (fee : 4512405 ≤ 2235000+1511845+w)
+    {w : ℕ} (lo : 758363 ≤ w) (fee : 4506605 ≤ 2242300+1506045+w)
     (b₀ : ℕ) (top : b₀ ≤ 623116) (band : ((Rotations.splitAt e)+10)+b₀ ≤ e) (high : b₀ ≤ openStart e)
-    (z : ℕ) (room : z+(2*b₀+1)*t^w ≤ t^766579)
+    (z : ℕ) (room : z+(2*b₀+1)*t^w ≤ t^758364)
     {W : Rot E} (mem : W ∈ (relatives S R)^orbitLength t q z)
     (bias : invPower t b₀ ≤ tau (op W)) (tail : Disc.AtLevel t (powerLength t (finrank ℝ E)) W) : False := by
   induction b₀ generalizing W z with
   | zero =>
     exact terminal_ascent p d fee (by decide) (by simpa using room) mem bias tail
   | succ b₀ ih =>
-    have room' : (z+2*t^w)+(2*b₀+1)*t^w ≤ t^766579 := by
+    have room' : (z+2*t^w)+(2*b₀+1)*t^w ≤ t^758364 := by
       rw [show 2*(b₀+1)+1 = 2+(2*b₀+1) by omega,add_mul,← add_assoc] at room
       exact room
-    have spare : z+t^w ≤ t^766579 := by omega
+    have spare : z+t^w ≤ t^758364 := by omega
     by_cases last : b₀+1 ≤ 50
     · exact terminal_ascent p d fee last spare mem bias tail
     have start : BiasedWord t (powerLength t (finrank ℝ E)) J W := ⟨(invPower_mono big (top.trans (by decide))).trans bias,tail⟩
@@ -69,7 +69,7 @@ theorem successive_ascents {e : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     exact ih (by omega) (by omega) (by omega) (z+2*t^w) room' v m k
 
 theorem two_ascents (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    {w : ℕ} (lo : 766578 ≤ w) (hi : w < 766579) (fee : 4512405 ≤ 2235000+1511845+w) : False := by
+    {w : ℕ} (lo : 758363 ≤ w) (hi : w < 758364) (fee : 4506605 ≤ 2242300+1506045+w) : False := by
   obtain ⟨e,scale⟩ := locate_block big
     ((Nat.pow_le_pow_right (by omega : 0 < t) (by decide)).trans p.rank) p.dim
   obtain ⟨W,m,bias,tail⟩ := d.after_opening scale p

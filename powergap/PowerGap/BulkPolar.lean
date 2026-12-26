@@ -49,10 +49,10 @@ theorem scales (big : 6000001 ≤ t) (bound : L₀ ≤ 1200000) (high : 3 ≤ κ
   rw [power_pow,power_pow,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),power_mul]
   exact power_gain big (by omega) (by norm_num)
 
-theorem sizes (big : 6000001 ≤ t) (ceil : D ≤ t^(i+1))
-    (j : r+3 ≤ L₀) (g : M+L₀/2+17 ≤ L₀) :
+theorem sizes {L₂ : ℕ} (big : 6000001 ≤ t) (ceil : D ≤ t^(i+1))
+    (j : r+3 ≤ L₀) (g : M+L₂+3 ≤ L₀) :
     1024*D < t^(i-r)*t^L₀ ∧
-      1024*D*t^(Disc.prefixDegree L₀) < t^(i-M)*t^L₀ := by
+      1024*D*t^L₂ < t^(i-M)*t^L₀ := by
   have h := Nat.mul_le_mul (by omega : 1024 ≤ t) ceil
   rw [← pow_succ'] at h
   constructor
@@ -61,7 +61,7 @@ theorem sizes (big : 6000001 ≤ t) (ceil : D ≤ t^(i+1))
     exact Nat.pow_lt_pow_right (by omega) (by omega)
   refine (Nat.mul_le_mul_right _ h).trans_lt ?_
   rw [← pow_add,← pow_add]
-  exact Nat.pow_lt_pow_right (by omega) (by unfold Disc.prefixDegree; omega)
+  exact Nat.pow_lt_pow_right (by omega) (by omega)
 
 end Spectrum
 

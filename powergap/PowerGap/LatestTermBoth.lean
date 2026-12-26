@@ -131,7 +131,7 @@ theorem terminal_transfer (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^R)) (fineBits boundDim v R x))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (blocks : c.card ≤ u^3000001)
-    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^479550)) 
+    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^479550))
     (rich : u*u^3000001 ≤ B) (price : boundDim*(2*v^R)*c.card ≤ B) :
     ∃ W ⊆ C^(2^(u^479580)), UDSeparated W (invPower (u^18000000) 5) ∧
       (∀ X ∈ W, Motion P c X (wordEps (u^479598))) ∧ 2^B ≤ W.card := by
@@ -255,7 +255,7 @@ variable {a b i j u v x y : ℕ}
 /-- A shorter dimension scale for the local counting argument. -/
 def NestedScale (u : ℕ) : Prop :=
   ∀ v ≥ u, ∀ m : ℕ, m ≤ v^500000 → v^500000 ≤ 2*m → ∀ x ≥ v,
-      CoveredProducts (2^(v^82588)) m (2^(m*x^429178)) (fineBits m v 429178 x)
+      CoveredProducts (2^(v^82586)) m (2^(m*x^429178)) (fineBits m v 429178 x)
 
 theorem cutoff_power (ha : 24 ≤ a) (hb : 14*a ≤ b) :
     2*5575004+1 ≤ 6000001+2^a ∧ (6000001+2^a)^7 ≤ 6000001+2^b := by
@@ -304,7 +304,7 @@ theorem nested_scale (big : 2*5575004+1 ≤ a) (lower : a^7 ≤ u)
   have vp : 0 < v := up.trans_le le
   have av : a ≤ v := (Nat.le_self_pow (by decide) a).trans (lower.trans le)
   obtain ⟨w,aw,wlo,whi⟩ := nested_round big (lower.trans le)
-  have height : 2^(w^495500) ≤ 2^(v^82588) :=
+  have height : 2^(w^495500) ≤ 2^(v^82586) :=
     Nat.pow_le_pow_right (by decide) (nested_compare vp whi (by decide))
   have size : v^500000 ≤ w^2999941 := nested_dim vp wlo (by decide)
   intro m dim wide
@@ -407,7 +407,7 @@ theorem pilot_payment (pilot : NestedScale u) (big : 6000001 ≤ u)
     LocalPayment u r b B := by
   have up : 0 < u := by omega
   have size : 2*500000+1 ≤ u := (by decide : 2*500000+1 ≤ 6000001).trans big
-  have span : (r+1)*82588 ≤ 500000*479700 :=
+  have span : (r+1)*82586 ≤ 500000*479700 :=
     (Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide)
   have fit : u^500000 ≤ 2*u^r := (Nat.pow_le_pow_right up low).trans
     (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))
@@ -416,10 +416,10 @@ theorem pilot_payment (pilot : NestedScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     exact c.trans ((mul_assoc 2 2 (u^r)).symm.le.trans
       (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u)))
-  have q := cover_compare (r := r) (x := 82588) (y := 479700) up e span
+  have q := cover_compare (r := r) (x := 82586) (y := 479700) up e span
   have p := cover_compare (r := r) (x := 429178) (y := B-(r+3)) up e amount
   have vp : u ≤ v^2 := vq.trans (Nat.le_self_pow (by decide) v)
-  exact make_payment (p := 2^(v^82588)) (D := 500000) (R := 429178) big sz ct
+  exact make_payment (p := 2^(v^82586)) (D := 500000) (R := 429178) big sz ct
     (by decide) (by decide) (by decide) vp (by positivity)
     (Nat.pow_le_pow_right (by decide) q) a
     (fun x y => pilot v vq _ a c x y) p (by omega)
@@ -463,12 +463,12 @@ theorem fast_fee (pilot : NestedScale u) (big : 6000001 ≤ u)
     rw [pow_succ' u r]
     rw [← Nat.mul_assoc] at c
     exact c.trans (Nat.mul_le_mul_right _ (by omega : 2*2 ≤ u))
-  have length : v^82588 ≤ u^479550 :=
-    cover_compare (r:=r) (x:=82588) (y:=479550) up e
+  have length : v^82586 ≤ u^479550 :=
+    cover_compare (r:=r) (x:=82586) (y:=479550) up e
       ((Nat.mul_le_mul_right _ (Nat.add_le_add_right high 1)).trans (by decide))
   have cap : v^429178 ≤ u^(j-(i+2)) := cover_compare (r:=r) (x:=429178) (y:=j-(i+2)) up e line
   have vp : u ≤ v := (Nat.le_self_pow (by decide) _).trans vq
-  refine ⟨count,v,500000,429178,2^(v^82588),2*u^r,by decide,by decide,by decide,f,
+  refine ⟨count,v,500000,429178,2^(v^82586),2*u^r,by decide,by decide,by decide,f,
     fun x hx => pilot v vp (2*u^r) f c x hx,vq,by positivity,
     Nat.pow_le_pow_right (by decide) length,le_refl _,?_⟩
   rw [show 2*u^r*(2*v^429178)*b = 4*(u^r*b)*v^429178 by ring]

@@ -35,12 +35,12 @@ variable [Finite I] [DecidableEq (Rot E)]
 
 def WindowReserve (D : Finset (Rot E)) (t q j s : ℕ) :=
   ∃ f ⊆ D^(orbitLength t q j), Apart f (invPower t 100) ∧
-    2^(finrank ℝ E*t^(1512209+s)) < f.card
+    2^(finrank ℝ E*t^(1506409+s)) < f.card
 
 theorem Design.observed_window (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K)
-    (scale : BlockScale t (finrank ℝ E) e) (fee : 1512209+3 ≤ k+m)
-    (low : 54 ≤ k) (wp : 1 ≤ m) (z : ℕ) (room : z+t^m ≤ t^766580)
+    (scale : BlockScale t (finrank ℝ E) e) (fee : 1506409+3 ≤ k+m)
+    (low : 54 ≤ k) (wp : 1 ≤ m) (z : ℕ) (room : z+t^m ≤ t^758365)
     (b : Early ((relatives S R)^gapSpan t q (z+t^m)) J (arcThreshold t e) θ) :
     ∃ j, z ≤ j ∧ j < z+t^m ∧ ∃ s, WindowReserve (relatives S R) t q j s ∧
     ∃ a c : Finset (Rot E), Mesh J ((relatives S R)^orbitLength t q j) a ∧

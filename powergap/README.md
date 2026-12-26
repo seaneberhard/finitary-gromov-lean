@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{3000000}{1512400}=2+\frac{3719}{3781}.
+\alpha_{\ast}=1+\frac{3000000}{1506600}=2+\frac{2489}{2511}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -53,7 +53,7 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=3000000$, $E=1512400$, and $H=1512400$.
+Put $q=10000$, $D=3000000$, $E=1506600$, and $H=1506600$.
 Put $Q=6000001+2^{2^{4070}}$ and $T_*=Q$. The definitions
 are in [DivisorScale](PowerGap/DivisorScale.lean) and
 [ExactPacking](PowerGap/ExactPacking.lean). At each integer $t\ge T_*$
@@ -61,9 +61,9 @@ the rotation theorem has dimension bound $t^D$, word horizon $2^{t^H}$
 and packing bound $2^{t^{D+E}}$.
 
 [LocalPrior](PowerGap/LocalPrior.lean) states the estimate for
-arbitrary centers. Let $T\ge Q$, $u\ge T$ and $P=2^{T^{1512398}}$.
+arbitrary centers. Let $T\ge Q$, $u\ge T$ and $P=2^{T^{1506598}}$.
 In dimension at most $T^{3000000}$ the initial and final counts
-in bits are $u^{4512400}$ and $u^{4512404}$. The
+in bits are $u^{4506600}$ and $u^{4506604}$. The
 [change of scale](NOTES.md#comparing-product-lengths)
 gives the required estimate with the separated centers supplied by
 the group action.
@@ -104,7 +104,7 @@ two tasks. First find a block of large enough dimension. Then count
 how many rotations can act on that block.
 
 1. [SmallInitial](PowerGap/SmallInitial.lean) uses C1 below when the
-   initial dimension is at most $u^{2690000}$. Otherwise
+   initial dimension is at most $u^{2694900}$. Otherwise
    [RankSchedule](PowerGap/RankSchedule.lean) and
    [ReserveExpansion](PowerGap/ReserveExpansion.lean) give the four
    cases in the [selection argument](NOTES.md#comparing-product-lengths).
@@ -122,7 +122,10 @@ how many rotations can act on that block.
    passes to a large family with small displacements on one summand.
    [KernelUnion](PowerGap/KernelUnion.lean) combines the restrictions
    on a tree. [TermFees](PowerGap/TermFees.lean) uses two estimates
-   at termination. [AscentCost](PowerGap/AscentCost.lean) gives an
+   at termination. [BulkStrong](PowerGap/BulkStrong.lean) and
+   [BulkIndependent](PowerGap/BulkIndependent.lean) use the smaller
+   rank fraction when the dimension is large.
+   [AscentCost](PowerGap/AscentCost.lean) gives an
    integer number of conditioning steps with sufficient gain and
    [SecondAscent](PowerGap/SecondAscent.lean) supplies the contradiction.
 
@@ -136,25 +139,34 @@ the corresponding configurations.
 
 | Row | Estimate | $F$ | $A_0$ | $C_0$ |
 | --- | --- | ---: | ---: | ---: |
-| A1 | [Fine](PowerGap/FineOrbitExclusion.lean) | 340000 | 5749940 | 5750004 |
-| A2 | [Thin](PowerGap/ThinOrbitExclusion.lean) | 292000 | 5789940 | 5790004 |
-| B1 | [Compact](PowerGap/CompactOrbitExclusion.lean) | 606500 | 5455940 | 5456004 |
-| B2 | [Brief](PowerGap/BriefOrbitExclusion.lean) | 576000 | 5488940 | 5489004 |
-| B3 | [Brisk](PowerGap/BriskOrbitExclusion.lean) | 546500 | 5514940 | 5515004 |
-| B4 | [Quick](PowerGap/QuickOrbitExclusion.lean) | 510500 | 5544940 | 5545004 |
+| A1 | [Fine](PowerGap/FineOrbitExclusion.lean) | 327500 | 5734940 | 5735004 |
+| A2 | [Thin](PowerGap/ThinOrbitExclusion.lean) | 290500 | 5767940 | 5768004 |
+| B1 | [Compact](PowerGap/CompactOrbitExclusion.lean) | 622250 | 5431690 | 5431754 |
+| B2 | [Brief](PowerGap/BriefOrbitExclusion.lean) | 584400 | 5461990 | 5462054 |
+| B3 | [Brisk](PowerGap/BriskOrbitExclusion.lean) | 548620 | 5498240 | 5498304 |
+| B4 | [Quick](PowerGap/QuickOrbitExclusion.lean) | 517720 | 5525520 | 5525584 |
 | B5 | [Swift](PowerGap/SwiftOrbitExclusion.lean) | 495500 | 5574940 | 5575004 |
-| C1 | [Pace](PowerGap/PaceOrbitExclusion.lean) | 1016500 | 5029964 | 5030004 |
-| C2 | [Shorter](PowerGap/ShorterOrbitExclusion.lean) | 998500 | 5046961 | 5047004 |
-| C3 | [Closing](PowerGap/ClosingOrbitExclusion.lean) | 981000 | 5063958 | 5064004 |
-| C4 | [Narrow](PowerGap/NarrowOrbitExclusion.lean) | 965500 | 5079955 | 5080004 |
-| C5 | [TightEnd](PowerGap/TightEndOrbitExclusion.lean) | 949000 | 5094952 | 5095004 |
-| C6 | [Faster](PowerGap/FasterOrbitExclusion.lean) | 935500 | 5109949 | 5110004 |
-| C7 | [Succinct](PowerGap/SuccinctOrbitExclusion.lean) | 922000 | 5122946 | 5123004 |
-| C8 | [Shifted](PowerGap/ShiftedOrbitExclusion.lean) | 877000 | 5170943 | 5171004 |
+| C1 | [Pace](PowerGap/PaceOrbitExclusion.lean) | 1013300 | 5014584 | 5014624 |
+| C2 | [Shorter](PowerGap/ShorterOrbitExclusion.lean) | 1002400 | 5046961 | 5047004 |
+| C3 | [Closing](PowerGap/ClosingOrbitExclusion.lean) | 988100 | 5063958 | 5064004 |
+| C4 | [Narrow](PowerGap/NarrowOrbitExclusion.lean) | 966900 | 5079955 | 5080004 |
+| C5 | [TightEnd](PowerGap/TightEndOrbitExclusion.lean) | 953000 | 5094952 | 5095004 |
+| C6 | [Faster](PowerGap/FasterOrbitExclusion.lean) | 943500 | 5109949 | 5110004 |
+| C7 | [Succinct](PowerGap/SuccinctOrbitExclusion.lean) | 910960 | 5113996 | 5114054 |
+| C8 | [Shifted](PowerGap/ShiftedOrbitExclusion.lean) | 890500 | 5170943 | 5171004 |
 | C9 | [Latest](PowerGap/LatestOrbitExclusion.lean) | 874000 | 5229940 | 5230004 |
 
 The first two rows use smaller estimates in dimension at most
-$T^{300001}$. Rows B1–B5 use A1 and A2. Rows C1–C9 use the B rows.
+$T^{900001}$. Rows B1–B5 use A1 and A2. Rows C1–C9 use the B rows.
+In C1 and C7 the initial index grows at half the rate of the
+dimension index until it reaches a cap. Both rows apply
+[DensityJump](PowerGap/DensityJump.lean) in ordinary intervals.
+The extra size of the mesh obtained at that step pays for the larger
+charge and the restart, as in [PaceAdaptiveSquare](PowerGap/PaceAdaptiveSquare.lean)
+and [SuccinctAdaptiveSquare](PowerGap/SuccinctAdaptiveSquare.lean).
+In C1 and C7 the second terminal estimate also uses the improved
+rank fraction. See [PaceTermFill](PowerGap/PaceTermFill.lean) and
+[SuccinctTermFill](PowerGap/SuccinctTermFill.lean).
 Within the C rows, C9 is proved first. Each earlier row uses the next
 one for small dimensions. This order avoids any appeal to the
 outer theorem. [FineShadow](PowerGap/FineShadow.lean) and

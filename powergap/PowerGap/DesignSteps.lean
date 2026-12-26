@@ -52,7 +52,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Ready.has_one (p : Ready big i h a R J K) : 1 ∈ relatives a R := by
-  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3024794)).trans_le
+  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^3013194)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   exact mem_image.mpr ⟨(y,y),mem_product.mpr ⟨hy,hy⟩,inv_mul_cancel _⟩
 
@@ -60,7 +60,7 @@ theorem Ready.nontrivial (p : Ready big i h a R J K) : Nontrivial E :=
   finrank_pos_iff.mp ((pow_pos (by omega : 0 < t) _).trans_le p.rank)
 
 theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 735000) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    {τ : ℕ} (cut : τ ≤ 740000) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
     (v : V ∈ (relatives a R)^n) :
     ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) J V ⁅V,U⁆ ∧
       (TwoTraces J V → Disc.AtLevel t (powerLength t (finrank ℝ E)) ⁅V,U⁆) := by
@@ -77,7 +77,7 @@ theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h 
   exact ⟨U,hu,⟨h,tail.second,fun v => (f.commutator p.units c v).1⟩,f.commutator p.units c⟩
 
 theorem Design.can_square (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 735000) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
+    {τ : ℕ} (cut : τ ≤ 740000) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
     CanSquare (relatives a R) J q t (powerLength t (finrank ℝ E)) (2*(power t τ)⁻¹) := by
   intro n V v
   obtain ⟨U,hu,u⟩ := d.commutator p cut ok v

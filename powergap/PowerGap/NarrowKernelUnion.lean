@@ -169,27 +169,27 @@ set_option exponentiation.threshold 25000000
 variable {v u d B L R A : ℕ}
 
 theorem local_inputs (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u ≤ 2^t) :
-    t^4 ≤ u^3000001 ∧ u^3000001 ≤ (2^t)^13700000 ∧ t^12 ≤ u^501700 ∧
-    120000000*u^501700 ≤ u^501875 ∧ 104*u^501700+t^7 ≤ 2^(t^2) ∧
-    t^8 ≤ u^501875 ∧ 0 < u^501700 := by
+    t^4 ≤ u^3000001 ∧ u^3000001 ≤ (2^t)^13700000 ∧ t^12 ≤ u^503100 ∧
+    120000000*u^503100 ≤ u^503275 ∧ 104*u^503100+t^7 ≤ 2^(t^2) ∧
+    t^8 ≤ u^503275 ∧ 0 < u^503100 := by
   have tp : 0 < t := by omega
   have a := (Nat.le_self_pow (by decide : (13700000:ℕ) ≠ 0) t).trans lo
   have up : 0 < u := by omega
-  have b : t^12 ≤ u^501700 := (Nat.pow_le_pow_right tp
+  have b : t^12 ≤ u^503100 := (Nat.pow_le_pow_right tp
     (by decide : 12 ≤ 13700000)).trans (lo.trans (Nat.le_self_pow
-      (by decide : (501700:ℕ) ≠ 0) u))
+      (by decide : (503100:ℕ) ≠ 0) u))
   have q : 120000000 ≤ u := (by decide : 120000000 ≤ 6000001^2).trans ((Nat.pow_le_pow_left
     big 2).trans ((Nat.pow_le_pow_right tp (by decide : 2 ≤ 13700000)).trans lo))
-  have c : 120000000*u^501700 ≤ u^501875 :=
-    (Nat.mul_le_mul_right (u^501700) q).trans ((pow_succ' u 501700).symm.trans_le
-      (Nat.pow_le_pow_right up (by decide : 501700+1 ≤ 501875)))
+  have c : 120000000*u^503100 ≤ u^503275 :=
+    (Nat.mul_le_mul_right (u^503100) q).trans ((pow_succ' u 503100).symm.trans_le
+      (Nat.pow_le_pow_right up (by decide : 503100+1 ≤ 503275)))
   refine ⟨(Nat.pow_le_pow_right tp (by decide : 4 ≤ 13700000)).trans (lo.trans
       (Nat.le_self_pow (by decide : (3000001:ℕ) ≠ 0) u)),
     (Nat.pow_le_pow_left hi 3000001).trans (Nat.pow_le_pow_right (by positivity) (by decide)),
     b,c,?_,(Nat.pow_le_pow_right tp (by decide : 8 ≤ 12)).trans (b.trans
       (Nat.pow_le_pow_right up (by decide))),by positivity⟩
   have w := (Nat.pow_le_pow_right tp (by decide : 7 ≤ 12)).trans b
-  refine le_trans (by omega : 104*u^501700+t^7 ≤ u^501875) ((Nat.pow_le_pow_left hi _).trans ?_)
+  refine le_trans (by omega : 104*u^503100+t^7 ≤ u^503275) ((Nat.pow_le_pow_left hi _).trans ?_)
   rw [← pow_mul,sq t]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
@@ -232,8 +232,8 @@ set_option exponentiation.threshold 25000000
 theorem all_small_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^501875)) (invPower (u^3000001) 5) (wordEps (u^501875)))
-    (pay : FineCells (C^(2^(u^501875))) (wordEps (101*u^501700)) (invPower (u^3000001) 5) (2^B))
+    (gap : CentralGap C (2^(u^503275)) (invPower (u^3000001) 5) (wordEps (u^503275)))
+    (pay : FineCells (C^(2^(u^503275))) (wordEps (101*u^503100)) (invPower (u^3000001) 5) (2^B))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^3000001) 5)) (many : 2^B ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
     (rp : 0 < R) (rmax : R ≤ 3000001) (start : D < R+920003)
@@ -241,8 +241,8 @@ theorem all_small_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^R)) (fineBits boundDim v R x))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (blocks : c.card ≤ u^3000001)
-    (base : u ≤ v^2) (pp : 0 < p) (cost : p ≤ 2^(u^501700)) (rich : u*u^3000001 ≤ B) :
-    ∃ T ⊆ C^(2^(u^501875)), UDSeparated T (invPower (u^3000001) 5) ∧
+    (base : u ≤ v^2) (pp : 0 < p) (cost : p ≤ 2^(u^503100)) (rich : u*u^3000001 ≤ B) :
+    ∃ T ⊆ C^(2^(u^503275)), UDSeparated T (invPower (u^3000001) 5) ∧
       (∀ i ∈ c, Shadow P i T (1/2000) (2^(boundDim*(2*v^R)))) ∧ 2^B ≤ T.card^u := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo

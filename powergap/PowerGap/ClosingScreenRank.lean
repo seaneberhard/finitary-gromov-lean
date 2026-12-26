@@ -49,17 +49,17 @@ theorem inclusion (one : 1 ∈ T) (p : 0 < k) : T ⊆ T^k := by
   exact pow_subset_pow_right one (show 1 ≤ k from p) (by rwa [pow_one])
 
 omit [Nontrivial E] [FiniteDimensional ℝ E] in
-theorem six (big : 6000001 ≤ t) : 6 ≤ (2:ℕ)^(t^509780) := by
-  have h := grow big (show 1 ≤ (2:ℕ)^(t^509760) from one_le_pow₀ (by decide))
+theorem six (big : 6000001 ≤ t) : 6 ≤ (2:ℕ)^(t^516880) := by
+  have h := grow big (show 1 ≤ (2:ℕ)^(t^516860) from one_le_pow₀ (by decide))
   omega
 
 theorem Parameters.plane_of_control (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ p₁ z₁)
-    (arc : ArcControl E (D^(2^(t^509780))) J K (t^b) (tower t 509770)⁻¹ (tower t 509740)⁻¹ 1)
+    (arc : ArcControl E (D^(2^(t^516880))) J K (t^b) (tower t 516870)⁻¹ (tower t 516840)⁻¹ 1)
     (u : 1 ∈ D) (v : D⁻¹ = D) (left : ∀ V ∈ D, Commute J (op V)) :
     ∃ P : Submodule ℝ E,
-      PlaneBounds J K D (D^4) (D^(2^(t^509780))) P (t^b) (tower t 509770)⁻¹ (tower t 509700)⁻¹
-        (tower t 509740)⁻¹ 1 (tower t 509660)⁻¹ (invPower (t^3000001) 5)
-          (wordEps (t^509400)) := by
+      PlaneBounds J K D (D^4) (D^(2^(t^516880))) P (t^b) (tower t 516870)⁻¹ (tower t 516800)⁻¹
+        (tower t 516840)⁻¹ 1 (tower t 516760)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^516500)) := by
   have h := six s.big
   exact s.plane (D := D) (S := D^4) arc
     (fun _ j _ a _ w => conjugates s.big u v j a w)
@@ -76,12 +76,12 @@ theorem Parameters.envelope (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J�
     (base : Rotations.Closing.splitAt e+20 ≤ b)
     (one : 1 ∈ T) (sym : T⁻¹ = T) (left : ∀ j, ∀ V ∈ T^j, Commute J (op V))
     (sc : ScalarList J K) (z : GapAt t e i (T^horizon t) J) :
-    let F := T^(2^(t^509400))
+    let F := T^(2^(t^516500))
     ∃ P : Submodule ℝ E,
-      PlaneBounds J K F (F^4) (F^(2^(t^509780))) P (t^b) (tower t 509770)⁻¹ (tower t 509700)⁻¹
-        (tower t 509740)⁻¹ 1 (tower t 509660)⁻¹ (invPower (t^3000001) 5)
-          (wordEps (t^509400)) := by
-  exact s.plane_of_control (D := T^(2^(t^509400)))
+      PlaneBounds J K F (F^4) (F^(2^(t^516880))) P (t^b) (tower t 516870)⁻¹ (tower t 516800)⁻¹
+        (tower t 516840)⁻¹ 1 (tower t 516760)⁻¹ (invPower (t^3000001) 5)
+          (wordEps (t^516500)) := by
+  exact s.plane_of_control (D := T^(2^(t^516500)))
     (s.control base sc z (access s.big one left)) (one_mem_pow one)
     (symmetric_powers sym _) (left _)
 
@@ -332,11 +332,11 @@ variable {L : Finset (Rot E)}
 set_option maxHeartbeats 900000 in
 theorem PlaneBounds.total
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^3000001) 5) (wordEps (t^509400)))
+      (invPower (t^3000001) 5) (wordEps (t^516500)))
     (pay : SummandBudget t e i K₁ h₁ J₁ p₁ (finrank ℝ E) r l q ε σ ω ξ χ g w)
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i))
-    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^(2^(t^509400)) ⊆ D)
+    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^(2^(t^516500)) ⊆ D)
     (has : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
     (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t (i-3) J L)
     (y : W ∈ D) (light : PairAllowance (t^K₁) W p₁)
@@ -415,11 +415,11 @@ theorem Parameters.count_on (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J�
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i))
     (sym : A₀⁻¹ = A₀) (u : 1 ∈ A₀^2) (v : (A₀^2)⁻¹ = A₀^2) (f : A₀^2 ⊆ D)
-    (inside : (A₀^2)^(2^(t^509400)) ⊆ D) (h : A₀ ⊆ D) (w : 1 ∈ D) (x : D⁻¹ = D)
+    (inside : (A₀^2)^(2^(t^516500)) ⊆ D) (h : A₀ ⊆ D) (w : 1 ∈ D) (x : D⁻¹ = D)
     (l : ∀ U ∈ D^4, Commute J (op U)) (bad : ¬ HigherStart t (i-3) J (D^4))
-    (p : PlaneBounds J K D (D^4) (D^(2^(t^509780))) P (t^b) (tower t 509770)⁻¹
-      (tower t 509700)⁻¹ (tower t 509740)⁻¹ 1 (tower t 509660)⁻¹
-      (invPower (t^3000001) 5) (wordEps (t^509400)))
+    (p : PlaneBounds J K D (D^4) (D^(2^(t^516880))) P (t^b) (tower t 516870)⁻¹
+      (tower t 516800)⁻¹ (tower t 516840)⁻¹ 1 (tower t 516760)⁻¹
+      (invPower (t^3000001) 5) (wordEps (t^516500)))
     (y : W ∈ A₀) (light : PairAllowance (t^K₁) W p₁)
     (mesh : Mesh J A₀ a₀) (msh : Mesh J (a₀.image (turn W)) b₀) :
     a₀.card ≤ 2^(finrank ℝ E*t^(z₁))*b₀.card := by
@@ -445,10 +445,10 @@ theorem Parameters.count (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ 
     a₀.card ≤ 2^(finrank ℝ E*t^(z₁))*b₀.card := by
   have u : 1 ∈ A₀^2 := one_mem_pow one
   have v := symmetric_powers sym 2
-  have f := inclusion u (show 0 < (2:ℕ)^(t^509400) from Nat.pow_pos (by decide))
+  have f := inclusion u (show 0 < (2:ℕ)^(t^516500) from Nat.pow_pos (by decide))
   have h := (inclusion one (by decide : 0 < 2)).trans f
   exact Exists.elim (s.envelope base u v left sc z) (fun P p =>
-    s.count_on (D := (A₀^2)^(2^(t^509400))) big size fund sym u v f
+    s.count_on (D := (A₀^2)^(2^(t^516500))) big size fund sym u v f
       (Subset.refl _) h (one_mem_pow u) (symmetric_powers v _) (commute_powers left _ 4)
       (no_start s.big span u s.start z) p y light mesh msh)
 

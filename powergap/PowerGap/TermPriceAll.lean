@@ -17,16 +17,16 @@ set_option exponentiation.threshold 120000000
 variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
-theorem front_le (big : 6000001 ≤ u) (grow : d*u^765750 ≤ w)
+theorem front_le (big : 6000001 ≤ u) (grow : d*u^757720 ≤ w)
     (width : a^2 ≤ w) : frontPrice u a d ≤ u^42*w := by
   have up : 0 < u := by omega
-  have dd := (Nat.le_mul_of_pos_right d (pow_pos up 765750)).trans grow
+  have dd := (Nat.le_mul_of_pos_right d (pow_pos up 757720)).trans grow
   have g := Nat.le_self_pow (by decide : (40:ℕ) ≠ 0) u
-  have h := Nat.le_self_pow (by decide : (765750:ℕ) ≠ 0) u
+  have h := Nat.le_self_pow (by decide : (757720:ℕ) ≠ 0) u
   have p : (u^40+3)*(d+a^2) ≤ (2*u^40)*(2*w) := Nat.mul_le_mul (by omega) (by omega)
-  have q : (u^765750+3)*d ≤ 2*w := by
-    refine (Nat.mul_le_mul_right _ (show u^765750+3 ≤ 2*u^765750 by omega)).trans ?_
-    rw [Nat.mul_assoc,Nat.mul_comm (u^765750)]
+  have q : (u^757720+3)*d ≤ 2*w := by
+    refine (Nat.mul_le_mul_right _ (show u^757720+3 ≤ 2*u^757720 by omega)).trans ?_
+    rw [Nat.mul_assoc,Nat.mul_comm (u^757720)]
     exact Nat.mul_le_mul_left _ grow
   have m := Nat.mul_le_mul_right w (Summand.step big
     (by decide : 40 < 42) (by decide : 6 ≤ 6000001))
@@ -37,7 +37,7 @@ theorem front_le (big : 6000001 ≤ u) (grow : d*u^765750 ≤ w)
   omega
 
 theorem terminal_cost (big : 6000001 ≤ t) (lo : t^14900000 ≤ u)
-    (grow : d*u^765750 ≤ w) (width : a^2 ≤ w)
+    (grow : d*u^757720 ≤ w) (width : a^2 ≤ w)
     (first : l ≤ 2^(frontPrice u a d)*i)
     (second : i ≤ j^(t^4)*2^(t^16*d))
     (last : j < 2^(u^3*(u^3*w))) : l ≤ 2^(u^43*w) := by

@@ -34,11 +34,11 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 487648) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 495648) (by decide) (by decide) (by decide)
 
 theorem uniform_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
     (dim : m ≤ T^2999941) :
-    CoveredProducts (2^(T^935500)) m (2^(u^5109949)) (u^5110004) := by
+    CoveredProducts (2^(T^943500)) m (2^(u^5109949)) (u^5110004) := by
   refine rank_scale dim (divisorBase_start.trans scale) le ?_
     (no_ready (divisorBase_start.trans (scale.trans le)) (scale.trans le)
       (fun r => no_design u (design_block r)))
@@ -50,11 +50,11 @@ theorem uniform_packing {T u m : ℕ} (scale : divisorBase ≤ T) (le : T ≤ u)
     rw [Succinct.Sketch.primeCutoff_eq,primeCutoff_eq]
     refine (Nat.mul_le_mul_right _ (by decide : (4:ℕ) ≤ 2^2)).trans ?_
     rw [← pow_add]
-  have start : 2*5123004+1 ≤ Succinct.Sketch.divisorBase ∧ Succinct.Sketch.divisorBase^2 ≤ divisorBase := by
+  have start : 2*5114054+1 ≤ Succinct.Sketch.divisorBase ∧ Succinct.Sketch.divisorBase^2 ≤ divisorBase := by
     rw [Succinct.Sketch.divisorBase_eq,divisorBase_eq]
     exact density_threshold ha hb (by decide)
-  refine density_rescale (F:=935500) (A:=5109949) (C:=5110004)
-    (G:=922000) (B:=5122946) (by decide) (by decide) (by decide)
+  refine density_rescale (F:=943500) (A:=5109949) (C:=5110004)
+    (G:=910960) (B:=5113996) (by decide) (by decide) (by decide)
     (by decide) (by decide) (by decide) start.1 (start.2.trans scale) le (sm.trans dim) low ?_ W Z
   intro v hv x hx U _ _ _ _ X Y
   exact Succinct.Sketch.uniform_packing hv hx le_rfl X Y

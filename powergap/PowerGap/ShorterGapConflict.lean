@@ -400,13 +400,13 @@ def bridgeIndex (e v : ℕ) := max (openIndex e) (min (v-2) 485500)
 def bridgeGain (e v : ℕ) := 2*v+5-bridgeIndex e v
 
 theorem bridge_last (e : ℕ) :
-    min (2*e+55) 5047005 ≤ e+windowPrice (openIndex e) (openIndex e+2)+516001 := by
+    min (2*e+55) 5047005 ≤ e+windowPrice (openIndex e) (openIndex e+2)+519901 := by
   unfold windowPrice openIndex
   omega
 
 theorem bridge_screen_fee (lo : openIndex e+2 < v) (top : v ≤ 476516)
-    (short : ¬ min (2*e+55) 5047005 ≤ e+windowPrice (bridgeIndex e v) v+516001) :
-    e ≤ 2502500+2*v ∧ e-2*v+40+4 ≤ windowPrice (bridgeIndex e v) v-1+516001 := by
+    (short : ¬ min (2*e+55) 5047005 ≤ e+windowPrice (bridgeIndex e v) v+519901) :
+    e ≤ 2498600+2*v ∧ e-2*v+40+4 ≤ windowPrice (bridgeIndex e v) v-1+519901 := by
   unfold windowPrice bridgeIndex at *
   omega
 
@@ -426,19 +426,19 @@ theorem Design.preliminary_advance (scale : BlockScale t (finrank ℝ E) e)
     (none : NoStart t e ((relatives S R)^openingSpan t q) J)
     (w : W ∈ (relatives S R)^orbitLength t q n)
     (lo : openIndex e+2 < v) (sharp : 2*v+2046999 ≤ e+34) (start : OpeningWord t v J W)
-    (fit : nextOpening t n ≤ t^516002) :
+    (fit : nextOpening t n ≤ t^519902) :
     ∃ W' ∈ (relatives S R)^orbitLength t q (nextOpening t n), ∃ r, openIndex e+2 ≤ r ∧
       r < v ∧ OpeningWord t r J W' := by
   let := Ready.nontrivial p
   have top := start.hi
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
-  have first : n+t^516001 ≤ t^516002 := by unfold nextOpening at fit; omega
+  have first : n+t^519901 ≤ t^519902 := by unfold nextOpening at fit; omega
   by_contra bad
-  have fee (a : Finset (Rot E)) (m : Mesh J ((relatives S R)^orbitLength t q (n+t^516001)) a) :
-      a.card ≤ 2^(finrank ℝ E*t^(windowPrice (bridgeIndex e v) v-1)*t^516001) := by
-    by_cases ok : min (2*e+55) 5047005 ≤ e+windowPrice (bridgeIndex e v) v+516001
-    · have room := first.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 516002 ≤ 519150))
+  have fee (a : Finset (Rot E)) (m : Mesh J ((relatives S R)^orbitLength t q (n+t^519901)) a) :
+      a.card ≤ 2^(finrank ℝ E*t^(windowPrice (bridgeIndex e v) v-1)*t^519901) := by
+    by_cases ok : min (2*e+55) 5047005 ≤ e+windowPrice (bridgeIndex e v) v+519901
+    · have room := first.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 519902 ≤ 523050))
       exact d.terminal_crude p scale ok room m
     obtain ⟨small,pay⟩ := bridge_screen_fee lo top ok
     refine (Ready.terminal_screen p scale none fit lo top sharp small bad m).trans ?_
@@ -500,13 +500,13 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {I : Type} [Finite I] {S : Finset I} {R : I → Rot E}
 
 theorem first_fits (big : 6000001 ≤ t) (p : v ≤ 476516) :
-    0+(2*v+1)*t^516001 ≤ t^516002 := by
-  rw [zero_add,pow_succ' t 516001]
+    0+(2*v+1)*t^519901 ≤ t^519902 := by
+  rw [zero_add,pow_succ' t 519901]
   exact Nat.mul_le_mul_right _ (by omega)
 
 theorem next_fits {r : ℕ} (le : r < v)
-    (fit : n+(2*v+1)*t^516001 ≤ t^516002) :
-    nextOpening t n+(2*r+1)*t^516001 ≤ t^516002 := by
+    (fit : n+(2*v+1)*t^519901 ≤ t^519902) :
+    nextOpening t n+(2*r+1)*t^519901 ≤ t^519902 := by
   unfold nextOpening
   rw [add_assoc,← add_mul]
   exact (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega : 2+(2*r+1) ≤ 2*v+1)) _).trans fit
@@ -514,10 +514,10 @@ theorem next_fits {r : ℕ} (le : r < v)
 theorem Design.least_opening (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (none : NoStart t e ((relatives S R)^openingSpan t q) J) :
-    ∃ n, n+t^516001 ≤ t^516002 ∧ ∃ W ∈ (relatives S R)^orbitLength t q n,
+    ∃ n, n+t^519901 ≤ t^519902 ∧ ∃ W ∈ (relatives S R)^orbitLength t q n,
       2*(openIndex e+2)+2046999 ≤ e+34 ∧ OpeningWord t (openIndex e+2) J W := by
   let good (v : ℕ) := openIndex e+2 ≤ v ∧ 2*v+2046999 ≤ e+34 ∧
-    ∃ n, n+(2*v+1)*t^516001 ≤ t^516002 ∧
+    ∃ n, n+(2*v+1)*t^519901 ≤ t^519902 ∧
       ∃ W ∈ (relatives S R)^orbitLength t q n, OpeningWord t v J W
   have ex : ∃ v, good v := by
     obtain ⟨W,w,v,lo,sharp,start⟩ := Ready.balanced_start p scale none
@@ -525,10 +525,10 @@ theorem Design.least_opening (scale : BlockScale t (finrank ℝ E) e)
   let u := Nat.find ex
   obtain ⟨lo,sharp,z,fit,W,w,start⟩ : good u := Nat.find_spec ex
   rcases lo.eq_or_lt with eq|hi
-  · have a := Nat.le_mul_of_pos_left (t^516001) (Nat.succ_pos (2*u))
+  · have a := Nat.le_mul_of_pos_left (t^519901) (Nat.succ_pos (2*u))
     rw [eq]
     exact ⟨z,(Nat.add_le_add_left a _).trans fit,W,w,sharp,start⟩
-  have cap : nextOpening t z ≤ t^516002 := by
+  have cap : nextOpening t z ≤ t^519902 := by
     unfold nextOpening
     exact (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega : 2 ≤ 2*u+1)) _).trans fit
   obtain ⟨Y,y,r,l,h,s⟩ := d.preliminary_advance scale p none w hi sharp start cap
@@ -538,12 +538,12 @@ theorem Design.least_opening (scale : BlockScale t (finrank ℝ E) e)
 theorem Design.second_advance (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (none : NoStart t e ((relatives S R)^openingSpan t q) J) :
-    ∃ v, openIndex e+2 ≤ v ∧ v ≤ 476516 ∧ 2*v+2046999 ≤ e+34 ∧ ∃ j < t^516002, ∃ b c : Finset (Rot E),
+    ∃ v, openIndex e+2 ≤ v ∧ v ≤ 476516 ∧ 2*v+2046999 ≤ e+34 ∧ ∃ j < t^519902, ∃ b c : Finset (Rot E),
       ArcOrbit (relatives S R) t q j (forbidden J K Q) b c ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(openPrice e v)))*b.card ∧
       invPower t v ≤ |tau (rotMean b)| := by
   obtain ⟨z,fit,W,w,sharp,start⟩ := d.least_opening scale p none
-  have room := fit.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 516002 ≤ 519150))
+  have room := fit.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 519902 ≤ 523050))
   obtain ⟨j,step,b,c,o,_,card,y⟩ := d.preliminary scale p none w le_rfl sharp start
     fit le_rfl (by omega) (by omega) (fun _ => d.terminal_crude p scale (bridge_last e) room)
   exact ⟨_,le_rfl,start.hi,sharp,j,step.trans_le fit,b,c,o,card,y⟩
@@ -577,8 +577,8 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem gap_window_room (low : 2046995 ≤ e) (h : ¬ 2482000 ≤ e)
-    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2482000)/3)+16)) :
+theorem gap_window_room (low : 2046995 ≤ e) (h : ¬ 2478100 ≤ e)
+    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2478100)/3)+16)) :
     Rotations.Shorter.splitAt e + 25 + (l+2)+(l+2) < e := by
   have a : 2*l ≤ 2016 := by omega
   clear sharp h
@@ -604,7 +604,7 @@ theorem Ready.arc_generic_count (arc : ArcScale t e (finrank ℝ E)) (_small : l
 
 theorem Ready.arc_gap_count (pilot : NestedScale t) (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 311557) (lo : 20 ≤ l)
-    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2482000)/3)+16)) (jw : j ≤ n)
+    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2478100)/3)+16)) (jw : j ≤ n)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (z' : W ∈ (relatives s₀ R)^orbitLength t q j) (u : SparseAd t e W H)
     (light : Disc.Light (t^(powerLength t (finrank ℝ E))) W)
@@ -615,24 +615,24 @@ theorem Ready.arc_gap_count (pilot : NestedScale t) (scale : BlockScale t (finra
   have rank := Ready.gap_rank scale p fit none
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
-  by_cases high : 2482000 ≤ e
+  by_cases high : 2478100 ≤ e
   · have top := scale.hi
     obtain ⟨fund,par⟩ := ordinary_payment pilot big scale p.dim high lo (by omega) (by omega)
     exact Ready.high_gap p fund par (window_edge scale (by omega) (by omega))
       jw none z' (Disc.Light.allowance light) g v
   have len : t^(powerLength t (finrank ℝ E)) ≤ finrank ℝ E :=
     (Nat.pow_le_pow_right (by omega) ((powerLength_hi _ _).trans
-      ((by decide : 518500 ≤ 2046995).trans scale.lo))).trans scale.lower
+      ((by decide : 522400 ≤ 2046995).trans scale.lo))).trans scale.lower
   refine le_trans (Ready.arc_generic_count arc (by omega) p fit lo jw (gap_window_room scale.lo high sharp) none z'
     (pow_pos (by omega) _) len u.2.2 (orbit_projected_rank big arc (by omega) fit sharp u) g v) ?_
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _
     (Nat.pow_le_pow_right (by omega) (by unfold gapCharge; omega))))
 
 theorem Design.arc_gap_window (pilot : NestedScale t) (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 5047005 ≤ 2481900+2046499+r)
-    (fit : l+2 ≤ 311557) (lo : 20 ≤ l) (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2482000)/3)+16))
+    {r z : ℕ} (fee : 5047005 ≤ 2478000+2046499+r)
+    (fit : l+2 ≤ 311557) (lo : 20 ≤ l) (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2478100)/3)+16))
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q (z+t^r)) J)
-    (room : z+t^r ≤ t^519150) {W : Rot E}
+    (room : z+t^r ≤ t^523050) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (powerLength t (finrank ℝ E)) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ b c, ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge l)))*b.card ∧
@@ -741,13 +741,13 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 variable {b₀ r₀ z w : ℕ}
 
 theorem gap_threshold_room (rank : 2046979+(l+l) ≤ e+1) (level : 20 ≤ l)
-    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2482000)/3)+16)) :
+    (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2478100)/3)+16)) :
     2*l+220+Rotations.Shorter.splitAt e ≤ e := by
   have a : 2*Rotations.Shorter.splitAt e ≤ e + 2044004 := by rw [splitAt_eq]; omega
   have h : Rotations.Shorter.splitAt e ≤ 2521700 := by rw [splitAt_eq]; omega
   omega
 
-theorem gap_conflict (big : 6000001 ≤ t) (rank : 2046979+(l+l) ≤ e+1) (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2482000)/3)+16))
+theorem gap_conflict (big : 6000001 ≤ t) (rank : 2046979+(l+l) ≤ e+1) (sharp : 2*l ≤ max 2016 (2*((min e 3000001-2478100)/3)+16))
     (one : 1 ∈ D) (step : j ≤ n) (level : 20 ≤ l)
     (none : GapAt t e l (D^gapSpan t q n) J)
     (good : HigherStart t (l-3) J (D^(6*orbitLength t q j))) : False := by

@@ -38,8 +38,8 @@ set_option exponentiation.threshold 90000000
 theorem terminal_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^765598)) (invPower (u^18000000) 5) (wordEps (u^765598)))
-    (pay : FineCells (C^(2^(u^765598))) (wordEps (101*u^765580)) (invPower (u^18000000) 5) (2^B))
+    (gap : CentralGap C (2^(u^757568)) (invPower (u^18000000) 5) (wordEps (u^757568)))
+    (pay : FineCells (C^(2^(u^757568))) (wordEps (101*u^757550)) (invPower (u^18000000) 5) (2^B))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^18000000) 5)) (many : 2^B ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
     (rp : 0 < R) (rmax : R ≤ 3000001) (start : D < R+1485003)
@@ -47,8 +47,8 @@ theorem terminal_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^R)) (fineBits boundDim v R x))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (blocks : c.card ≤ u^3000001)
-    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^765580)) (rich : u*u^3000001 ≤ B) :
-    ∃ T ⊆ C^(2^(u^765598)), UDSeparated T (invPower (u^18000000) 5) ∧
+    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^757550)) (rich : u*u^3000001 ≤ B) :
+    ∃ T ⊆ C^(2^(u^757568)), UDSeparated T (invPower (u^18000000) 5) ∧
       (∀ i ∈ c, Shadow P i T (1/2000) (2^(boundDim*(2*v^R)))) ∧ 2^B ≤ T.card^u := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo

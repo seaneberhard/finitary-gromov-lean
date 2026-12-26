@@ -117,20 +117,21 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 variable {A₀ B₀ : MomentGrid} {M₀ : ℕ} {δ : ℝ}
 
-structure Certified (N M L : ℕ) (δ : ℝ) (A B : MomentGrid) : Prop where
+structure Certified (N M L L₂ : ℕ) (δ : ℝ) (A B : MomentGrid) : Prop where
   early : StepMeets L δ A B
   reverse : StepMeets L δ B A
   light : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] (J : E →L[ℝ] E) (V : Rot E), MixedStart A true → MixedStart B false →
-      (∀ i, A 0 i = traces J V i) → Strong N M L V
+      (∀ i, A 0 i = traces J V i) → Strong N M L₂ V
 
-theorem certify (w : Window N M₀ L h ε) (p : ‖P‖ ≤ 1) (t : Thin (1-P) ε) (ep : 0 ≤ ε)
+theorem certify {L₂ : ℕ} (w : Window N M₀ L h ε) (p : ‖P‖ ≤ 1) (t : Thin (1-P) ε) (ep : 0 ≤ ε)
     (s : ScalarList J K) (x : ‖X‖ ≤ 1) (y : ‖Z‖ ≤ 1)
     (cx : Commute J X) (cy : Commute J Z) (c : Commute J (op U))
     (v : GoodTrace N η (screen P (units4 J K)) X Z U)
     (r : GoodTrace N η (screen P (units4 J K)) Z X U⁻¹) (e : η ≤ tol)
-    (cost : (L:ℝ)*ε ≤ 1) (fee : η+96*((L:ℝ)*ε) ≤ δ) (small : 2*δ ≤ 1/1000) :
-    Certified N M₀ L (2*δ) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) := by
+    (cost : (L:ℝ)*ε ≤ 1) (fee : η+96*((L:ℝ)*ε) ≤ δ) (small : 2*δ ≤ 1/1000)
+    (fee₂ : (N:ℝ)*(1/2:ℝ)^h + (2*(h:ℝ)+2)*(144*arcDebit h N ε) ≤ (L₂:ℝ)) :
+    Certified N M₀ L L₂ (2*δ) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) := by
   have j := scalar_skew (scalar_cases s).1
   have b := commute_adj c j
   rw [adj_op_inv] at b
@@ -145,7 +146,7 @@ theorem certify (w : Window N M₀ L h ε) (p : ‖P‖ ≤ 1) (t : Thin (1-P) �
   refine ⟨g,z,?_⟩
   intro E' _ _ _ _ J' V' a d f
   exact w.strong (moments_bound s x (spun_small y U)) (moments_bound s (spun_small y U) x)
-    a d f (orders_cost w.length p t ep s x y cx cy c v r e) (tiny_of_step g z small a d f)
+    a d f (orders_cost w.length p t ep s x y cx cy c v r e) (tiny_of_step g z small a d f) fee₂
 
 end Disc
 
@@ -343,11 +344,11 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 variable {A₀ B₀ : MomentGrid} {M₀ : ℕ} {δ : ℝ}
 
 open scoped commutatorElement
-variable [Nontrivial E]
+variable [Nontrivial E] {L₂ : ℕ}
 
 theorem Certified.commutator (s : ScalarList J K) (u : Commute J (op U))
-    (t : Certified N M₀ L δ (startGrid J V U) (endGrid J V U)) (v : TwoTraces J V) :
-    Strong N M₀ L ⁅V,U⁆ := by
+    (t : Certified N M₀ L L₂ δ (startGrid J V U) (endGrid J V U)) (v : TwoTraces J V) :
+    Strong N M₀ L₂ ⁅V,U⁆ := by
   have a : SmallStart (startGrid J V U) := by
     apply both_start (start_init s _ _) _ _ (fun m => start_bound s _ _ m 0)
     · rw [start_col,traces_first]; exact v.1
@@ -359,8 +360,8 @@ theorem Certified.commutator (s : ScalarList J K) (u : Commute J (op U))
   exact t.light E J _ (small_mix a true) (small_mix b false) (start_row J V U)
 
 theorem Certified.mixed (s : ScalarList J K) (u : Commute J (op U))
-    (t : Certified N M₀ L δ (mixGrid J V W U) (flipGrid J V W U))
-    (v : bias J V ≤ 1/100) (w : TwoTraces J W) : Strong N M₀ L (V*U*W*U⁻¹) :=
+    (t : Certified N M₀ L L₂ δ (mixGrid J V W U) (flipGrid J V W U))
+    (v : bias J V ≤ 1/100) (w : TwoTraces J W) : Strong N M₀ L₂ (V*U*W*U⁻¹) :=
   t.light E J _ (mix_start s v W U) (flip_start s u w V) (mix_row J V W U)
 
 end Disc
@@ -795,7 +796,7 @@ theorem joined_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300000
     (cp : 0 < c) (fit : c ≤ dR E) :
     |law.mean (fun U => loopSum (screen P (units4 J K)) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 480770)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 465610)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   let T (i j : I) := crossGen (b i) (b j)
   let H (i j : I) := tiltGen (units4 J K) P (T i j)
   let A (i j : I) (U : Rot E) := tau (B*T i j*altWord X (spun Z U) k)

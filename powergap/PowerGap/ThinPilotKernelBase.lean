@@ -88,7 +88,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {r : ℝ}
 
@@ -96,7 +96,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
 theorem phase_cell {I : Type} {s : Finset I} {d : ℕ} (big : 6000001 ≤ t)
-    (rank : t^295196 ≤ d) (ne : s.Nonempty) (f : I → ℂ) (bd : ∀ i ∈ s, ‖f i‖ ≤ 1) :
+    (rank : t^878696 ≤ d) (ne : s.Nonempty) (f : I → ℂ) (bd : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ∃ u ⊆ s, u.Nonempty ∧ s.card ≤ rowLoss d*u.card ∧
       ∀ i ∈ u, ∀ j ∈ u, ‖f i-f j‖ ≤ ((2:ℝ)^(t^4))⁻¹ := by
   obtain ⟨u,sub,n,c,q⟩ := complex_cell ne f bd (t^4)
@@ -106,7 +106,7 @@ theorem phase_cell {I : Type} {s : Finset I} {d : ℕ} (big : 6000001 ≤ t)
     (by decide : 0 < 2) (show (t^4+3)*2 ≤ 4*d by omega))),q⟩
 
 theorem scalar_part [Nontrivial E] (big : 6000001 ≤ t)
-    (rank : t^295196 ≤ finrank ℝ E) (p : ScalarList J K) (ne : a.Nonempty)
+    (rank : t^878696 ≤ finrank ℝ E) (p : ScalarList J K) (ne : a.Nonempty)
     (high : ∀ Y ∈ a, 1-bias J (X⁻¹*Y) ≤ invPower t 204) :
     ∃ u ⊆ a, u.Nonempty ∧ a.card ≤ rowLoss (finrank ℝ E)*u.card ∧
       ∀ Y ∈ u, ∀ Z ∈ u, separation Y Z ≤ invPower t 100/2 := by
@@ -190,7 +190,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {r : ℝ}
 
@@ -199,7 +199,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
-theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 1910) (big : 6000001 ≤ t) (rank : t^295196 ≤ finrank ℝ E)
+theorem anchored_phase {ℓ : ℕ} (fit : ℓ+8 < 7410) (big : 6000001 ≤ t) (rank : t^878696 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L) (bad : ¬ HigherStart t ℓ J L) :
@@ -252,7 +252,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {r : ℝ}
 
@@ -262,7 +262,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 variable [Nontrivial E] [DecidableEq (Rot E)] {L : Finset (Rot E)}
 
 set_option maxHeartbeats 650000 in
-theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 1910) (big : 6000001 ≤ t) (rank : t^295196 ≤ finrank ℝ E)
+theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 7410) (big : 6000001 ≤ t) (rank : t^878696 ≤ finrank ℝ E)
     (p : ScalarList J K) (ne : a.Nonempty)
     (hi : invPower t (ℓ+3) ≤ meanScore a) (one : 1 ∈ L)
     (mem : ∀ U ∈ a, ∀ V ∈ a, U⁻¹*V ∈ L)
@@ -272,7 +272,7 @@ theorem concentrated_rows {ℓ : ℕ} (fit : ℓ+8 < 1910) (big : 6000001 ≤ t)
   obtain ⟨X,x,u,sub,n,c,dir,ph,h⟩ := anchored_phase fit big rank p ne hi one mem bad
   let A := fun Y => X⁻¹*Y
   have cheap := (row_afford big rank (blade_dim (E := E))).trans
-    (invPower_mono big (by omega : ℓ+4 ≤ 3050))
+    (invPower_mono big (by omega : ℓ+4 ≤ 11300))
   have small := invPower_gain big (by omega : (ℓ+3) < (ℓ+4)) (by norm_num : (8:ℝ) ≤ 6000001)
   have margin : invPower t (ℓ+4)+2*(rowLoss (finrank ℝ E):ℝ)⁻¹*finrank ℝ (Blade E) ≤
       ‖frame (rotMean a)‖^2/4 := by
@@ -320,7 +320,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
@@ -328,9 +328,9 @@ variable [DecidableEq (Rot E)]
 variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodule ℝ E}
   {A : Type} [Finite A] {S : Finset A} {R : A → Rot E} {J K : E →L[ℝ] E}
 
-theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 1910) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
+theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 7410) (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (o : LargeOrbit (relatives S R) t q j b c) (sub : a ⊆ b) (ne : a.Nonempty)
-    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^295009)
+    (price : c.card ≤ 2^k*a.card) (budget : k+20*finrank ℝ E ≤ finrank ℝ E*t^878509)
     (hi : invPower t (ℓ+3) ≤ meanScore a) :
     HigherStart t ℓ J ((relatives S R)^(6*orbitLength t q j)) := by
   let := Ready.nontrivial p
@@ -344,7 +344,7 @@ theorem new_start {ℓ : ℕ} (fit : ℓ+8 < 1910) (p : Ready big i h S R J K) (
   obtain ⟨s,ss,ap,more⟩ := Sampling.stair_letters p d j
   have gap : 4*fixedFine t ≤ invPower t 100 :=
     ((mul_le_mul_of_nonneg_right
-      ((by norm_num : (4:ℝ) ≤ 6000001).trans (power_big big 300001 (by decide)))
+      ((by norm_num : (4:ℝ) ≤ 6000001).trans (power_big big 900001 (by decide)))
       (dyadic_pos _ _).le).trans (resolution_cost big (t^32))).trans (invPower_mono big (by decide))
   have cost : s.card*f.card ≤ c.card := by
     refine translate_count (A := id) ap (o.apart.restrict (sf.trans sub))
@@ -383,7 +383,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {X Y Z U V : Rot E} {D T M : E →L[ℝ] E} {a b c : Finset (Rot E)}
   {δ ε l u v : ℝ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable [DecidableEq (Rot E)]
   {g : Rot E × Rot E → Rot E} {s : Finset (Rot E × Rot E)} {r : ℝ}
@@ -412,14 +412,14 @@ theorem charge_budget (big : 6000001 ≤ t) {d w i z u : ℕ} (dp : 0 < d)
   exact (Nat.add_le_add c e).trans ((Nat.left_distrib d _ _).symm.le.trans
     (Nat.mul_le_mul_left _ (power_add (by omega) slack (by omega))))
 
-theorem orbit_budget (big : 6000001 ≤ t) {d w : ℕ} (base : t^295196 ≤ d)
+theorem orbit_budget (big : 6000001 ≤ t) {d w : ℕ} (base : t^878696 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 1200*799) :
-    charges t (2*(d*t^293199)) n+20*d ≤ d*t^295009 :=
+    charges t (2*(d*t^876699)) n+20*d ≤ d*t^878509 :=
   charge_budget big ((pow_pos (by omega : 0 < t) _).trans_le base) (by decide) (by decide) small fit
 
-theorem restart_cost (big : 6000001 ≤ t) {d w : ℕ} (base : t^295196 ≤ d)
+theorem restart_cost (big : 6000001 ≤ t) {d w : ℕ} (base : t^878696 ≤ d)
     (small : n ≤ rounds t w) (fit : (w+42)*800 ≤ 1200*799) :
-    charges t (2*(d*t^293199)) n+1 ≤ d*t^295009 := by
+    charges t (2*(d*t^876699)) n+1 ≤ d*t^878509 := by
   have p : 0 < d := (pow_pos (by omega : 0 < t) _).trans_le base
   exact (Nat.add_le_add_left (by omega : 1 ≤ 20*d) _).trans (orbit_budget big base small fit)
 
@@ -493,18 +493,18 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {V W U : Rot E} {H T : Submodule ℝ (E ⊗[ℝ] E)}
   {r s δ ε : ℝ} {L l k t e j m n : ℕ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_fee {v : ℕ} (top : v ≤ 2416) (e : ℕ) :
+theorem opening_fee {v : ℕ} (top : v ≤ 10666) (e : ℕ) :
     (openGain e v+42)*800 ≤ (openGain e v+180)*799 := by have := openIndex_range e; unfold openGain; omega
 
-theorem opening_budget (big : 6000001 ≤ t) {d v : ℕ} (base : t^295196 ≤ d)
-    (low : openIndex e+2 ≤ v) (top : v ≤ 2416) (small : n ≤ rounds t (openGain e v)) :
-    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^294999 := by
+theorem opening_budget (big : 6000001 ≤ t) {d v : ℕ} (base : t^878696 ≤ d)
+    (low : openIndex e+2 ≤ v) (top : v ≤ 10666) (small : n ≤ rounds t (openGain e v)) :
+    charges t (2*(d*t^(openPrice e v))) n+20*d ≤ d*t^878499 := by
   have dp := (pow_pos (by omega : 0 < t) _).trans_le base
   have := openIndex_range e
   exact charge_budget big dp (by unfold openPrice; omega)
@@ -534,17 +534,17 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {i h e d j N L : ℕ} {big : 6000001 ≤ t}
 
-def arcReach (t L : ℕ) := L*(t^300006)
+def arcReach (t L : ℕ) := L*(t^900006)
 
 theorem arc_slack (big : 6000001 ≤ t) :
-    t^300006 * (coreM t * coreH t) ≤ arcLength t := by
-  have v := polynomial_le_tower big (by decide : 300006 ≤ 10000000) 4 (by decide)
+    t^900006 * (coreM t * coreH t) ≤ arcLength t := by
+  have v := polynomial_le_tower big (by decide : 900006 ≤ 10000000) 4 (by decide)
   unfold tower at v
-  have z : t^300006 ≤ 2^(t^4) := by exact_mod_cast v
+  have z : t^900006 ≤ 2^(t^4) := by exact_mod_cast v
   refine (Nat.mul_le_mul_right _ z).trans ?_
   rw [coreM,coreH,arcLength,← pow_add,← pow_add]
   apply Nat.pow_le_pow_right (by decide)
@@ -565,9 +565,9 @@ theorem Ready.arc_access (p : Ready big i h S R J K) (q : ℕ) (step : j ≤ n) 
   refine pow_subset_pow_right (Ready.has_one p) ?_ f
   unfold arcReach gapSpan
   have f₁ : k*u ≤ coreM t*(2*coreH t) := Nat.mul_le_mul hk (by simpa using hu)
-  have f₂ : t^300006*(k*u) ≤ 2*arcLength t := by
+  have f₂ : t^900006*(k*u) ≤ 2*arcLength t := by
     refine (Nat.mul_le_mul_left _ f₁).trans ?_
-    rw [mul_left_comm (coreM t),mul_left_comm (t^300006)]
+    rw [mul_left_comm (coreM t),mul_left_comm (t^900006)]
     exact Nat.mul_le_mul_left _ (arc_slack big)
   rw [mul_assoc,mul_assoc]
   exact Nat.mul_le_mul ((length_mono t q step).trans (Nat.le_mul_of_pos_left _ (by decide)))
@@ -597,52 +597,52 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r q k H m n l : ℕ} {ε δ θ η a : ℝ} {D C : Finset (Rot E)}
   {I : Type} {S : Finset I} {R : I → Rot E} {u v : ℂ}
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {i h e d j N L : ℕ} {big : 6000001 ≤ t}
 
 variable [DecidableEq (Rot E)]
 
 omit [FiniteDimensional ℝ E] in
-theorem arc_include (big : 6000001 ≤ t) (one : 1 ∈ D) (le : n ≤ L*t^300004)
+theorem arc_include (big : 6000001 ≤ t) (one : 1 ∈ D) (le : n ≤ L*t^900004)
     (p : U ∈ D^n) : U ∈ D^arcReach t L :=
   pow_subset_pow_right one (le.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right
-    (by omega : 0 < t) (by decide : 300004 ≤ 300006)))) p
+    (by omega : 0 < t) (by decide : 900004 ≤ 900006)))) p
 
 omit [FiniteDimensional ℝ E] in
 theorem arc_diff (big : 6000001 ≤ t) (one : 1 ∈ D) (sym : D⁻¹ = D) (le : n ≤ 32*L)
     (p : U ∈ D^n) (v : V ∈ D^n) : U⁻¹*V ∈ D^arcReach t L := by
   have a := mul_mem_mul (word_inv sym p) v
   rw [← pow_add] at a
-  have u : 64 ≤ t^300004 := le_trans (by omega : 64 ≤ t) (Nat.le_self_pow (by decide) _)
+  have u : 64 ≤ t^900004 := le_trans (by omega : 64 ≤ t) (Nat.le_self_pow (by decide) _)
   exact arc_include big one (le_trans (by omega : n+n ≤ 64*L)
     ((mul_comm _ _).le.trans (Nat.mul_le_mul_left _ u))) a
 
 omit [FiniteDimensional ℝ E] in
 theorem arc_twist (big : 6000001 ≤ t) (one : 1 ∈ D) (sym : D⁻¹ = D)
     (p : U ∈ D^n) (v : V ∈ D^n) (w : W ∈ D^m)
-    (ln : n ≤ 32*L) (lm : m ≤ L*t^300002) :
+    (ln : n ≤ 32*L) (lm : m ≤ L*t^900002) :
     W⁻¹*(U⁻¹*V)*W ∈ D^arcReach t L := by
   have a := mul_mem_mul (mul_mem_mul (word_inv sym w) (mul_mem_mul (word_inv sym p) v)) w
   rw [← pow_add,← pow_add,← pow_add] at a
-  have h : 64 ≤ t^300002 := le_trans (by omega : 64 ≤ t) (Nat.le_self_pow (by decide) _)
+  have h : 64 ≤ t^900002 := le_trans (by omega : 64 ≤ t) (Nat.le_self_pow (by decide) _)
   have u := Nat.mul_le_mul_left L h
   have s := Nat.mul_le_mul_left L (power_add (by omega : 2 ≤ t)
-    (by decide : 300002 < 300003) (by decide : 300002 < 300003))
+    (by decide : 900002 < 900003) (by decide : 900002 < 900003))
   have r := Nat.mul_le_mul_left L (power_add (by omega : 2 ≤ t)
-    (by decide : 300002 < 300004) (by decide : 300003 < 300004))
+    (by decide : 900002 < 900004) (by decide : 900003 < 900004))
   rw [mul_add] at s r
   exact arc_include big one (by omega) a
 
 omit [FiniteDimensional ℝ E] in
 theorem arc_power_twist (big : 6000001 ≤ t) (one : 1 ∈ D) (sym : D⁻¹ = D)
-    (p : U ∈ D^L) (v : V ∈ D^L) (w : W ∈ D^L) (lt : j < t^300001) :
+    (p : U ∈ D^L) (v : V ∈ D^L) (w : W ∈ D^L) (lt : j < t^900001) :
     ((turn W U)^j)⁻¹ * ((turn W U)⁻¹ * turn W V) * (turn W U)^j ∈ D^arcReach t L := by
   have r := turn_word sym w p
   have a := pow_mem_pow (n := j) r
   rw [← pow_mul] at a
   refine arc_twist big one sym r (turn_word sym w v) a (by omega) ?_
-  rw [show (L+L+L)*j = L*(3*j) by ring,pow_succ' t 300001]
+  rw [show (L+L+L)*j = L*(3*j) by ring,pow_succ' t 900001]
   exact Nat.mul_le_mul_left _ (Nat.mul_le_mul (by omega) lt.le)
 
 end Sketch

@@ -42,13 +42,13 @@ theorem power_two (big : 6000001 ≤ t) (le : k ≤ 6000000) : t^k ≤ 2^(t^2) :
   rw [← pow_mul,sq]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
-theorem bin_price (big : 6000001 ≤ t) (q : Q ≤ t^489461) :
+theorem bin_price (big : 6000001 ≤ t) (q : Q ≤ t^493461) :
     binCount Q (width t) ≤ 2^(t^8) := by
   have tp : 0 < t := by omega
-  have a : 256*Q+1 ≤ t^489462 := by
-    have v : 0 < t^489461 := by positivity
-    rw [pow_succ' t 489461]
-    exact (show 256*Q+1 ≤ 257*t^489461 by omega).trans (Nat.mul_le_mul_right _ (by omega))
+  have a : 256*Q+1 ≤ t^493462 := by
+    have v : 0 < t^493461 := by positivity
+    rw [pow_succ' t 493461]
+    exact (show 256*Q+1 ≤ 257*t^493461 by omega).trans (Nat.mul_le_mul_right _ (by omega))
   have b : (256*Q+1)*(256*Q+1) ≤ 2^(t^2) :=
     (Nat.mul_le_mul a a).trans (by rw [← pow_add]; exact power_two big (by decide))
   refine (Nat.pow_le_pow_left b _).trans ?_
@@ -58,7 +58,7 @@ theorem bin_price (big : 6000001 ≤ t) (q : Q ≤ t^489461) :
   rw [← pow_add]
   exact Nat.pow_le_pow_right tp (by decide)
 
-theorem bins_fit (big : 6000001 ≤ t) (q : Q ≤ t^489461) (dim : d ≤ t^3000001)
+theorem bins_fit (big : 6000001 ≤ t) (q : Q ≤ t^493461) (dim : d ≤ t^3000001)
     (upper : h ≤ 2110000) :
     32*(d*t^h)*binCount Q (width t) ≤ 2^(t^12) := by
   have tp : 0 < t := by omega
@@ -71,21 +71,21 @@ theorem bins_fit (big : 6000001 ≤ t) (q : Q ≤ t^489461) (dim : d ≤ t^30000
   exact Nat.pow_le_pow_right (by decide)
     (power_add (by omega) (by decide) (by decide))
 
-theorem tests_fit (big : 6000001 ≤ t) (q : Q ≤ t^489461) :
-    Fintype.card (Fin Q × Bool) ≤ t^489462 := by
-  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 489461]
+theorem tests_fit (big : 6000001 ≤ t) (q : Q ≤ t^493461) :
+    Fintype.card (Fin Q × Bool) ≤ t^493462 := by
+  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 493461]
   exact Nat.mul_le_mul q (by omega)
 
-theorem test_count (big : 6000001 ≤ t) (q : Q ≤ t^489461)
-    (lower : 489463 ≤ h) (d : ℕ) :
+theorem test_count (big : 6000001 ≤ t) (q : Q ≤ t^493461)
+    (lower : 493463 ≤ h) (d : ℕ) :
     d*2 * (1+Fintype.card (Fin Q × Bool)) ≤ d*t^h := by
   have e := tests_fit big q
-  have v : 0 < t^489462 := by exact pow_pos (by omega) _
+  have v : 0 < t^493462 := by exact pow_pos (by omega) _
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
   refine le_trans ?_ (Nat.pow_le_pow_right (by omega : 0 < t) lower)
-  rw [pow_succ' t 489462]
-  exact (show _ ≤ 4*t^489462 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^489462)).trans
+  rw [pow_succ' t 493462]
+  exact (show _ ≤ 4*t^493462 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^493462)).trans
     (Nat.mul_le_mul_right _ (by omega))
 
 end Spectrum
@@ -134,20 +134,20 @@ theorem arc_sparse (big : 6000001 ≤ t) (high : 4 ≤ k) :
   rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),one_mul]
   exact e.trans (power_mono big (by omega))
 
-theorem screen_price (big : 6000001 ≤ t) (q : Q ≤ t^489461) (np : 0 < N) :
+theorem screen_price (big : 6000001 ≤ t) (q : Q ≤ t^493461) (np : 0 < N) :
     weight N * ((↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32))) ≤ tower t 3 := by
-  have g : (↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32)) ≤ power t 489480 := by
+  have g : (↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32)) ≤ power t 493480 := by
     unfold power
-    have h : t^12 * (width t * (128*Q*32)) ≤ t^489480 := by
+    have h : t^12 * (width t * (128*Q*32)) ≤ t^493480 := by
       refine (Nat.mul_le_mul_left _ (Nat.mul_le_mul (width_le big)
         (Nat.mul_le_mul (Nat.mul_le_mul (by omega : 128 ≤ t) q) (by omega : 32 ≤ t)))).trans ?_
-      rw [← pow_succ' t 489461,← pow_succ,← pow_add,← pow_add]
+      rw [← pow_succ' t 493461,← pow_succ,← pow_add,← pow_add]
     exact_mod_cast h
   exact (mul_le_mul (weight_le np) g (by positivity) (by norm_num)).trans
-    ((power_gain big (by decide : 489480 < 489481) (by norm_num)).trans
+    ((power_gain big (by decide : 493480 < 493481) (by norm_num)).trans
       (polynomial_le_tower big (by decide) 3 (by decide)))
 
-theorem screen_room (big : 6000001 ≤ t) (q : Q ≤ t^489461) (np : 0 < N)
+theorem screen_room (big : 6000001 ≤ t) (q : Q ≤ t^493461) (np : 0 < N)
     (long : 3 < l) (span : l < j) :
     weight N * ((↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*(32/(tower t j))))) ≤
       (tower t l)⁻¹ := by
@@ -185,14 +185,14 @@ variable {B : Type} [Fintype B] {Q t h d : ℕ}
 
 set_option exponentiation.threshold 25000000
 
-theorem stamp_price (big : 6000001 ≤ t) (q : Q ≤ t^489461) (lower : 3 ≤ h)
+theorem stamp_price (big : 6000001 ≤ t) (q : Q ≤ t^493461) (lower : 3 ≤ h)
     (bd : Fintype.card B = d*2) :
     Fintype.card (Finset B × (B → Stamp Q)) ≤ 2^(d*t^h) := by
   have tp : 0 < t := by omega
-  have a : 256*Q+1 ≤ t^489462 := by
-    have v : 0 < t^489461 := by positivity
-    rw [pow_succ' t 489461]
-    exact (show 256*Q+1 ≤ 257*t^489461 by omega).trans (Nat.mul_le_mul_right _ (by omega))
+  have a : 256*Q+1 ≤ t^493462 := by
+    have v : 0 < t^493461 := by positivity
+    rw [pow_succ' t 493461]
+    exact (show 256*Q+1 ≤ 257*t^493461 by omega).trans (Nat.mul_le_mul_right _ (by omega))
   have b : 2*Fintype.card (Stamp Q) ≤ 2^(t^2) := by
     rw [Fintype.card_prod,Fintype.card_fin]
     refine (Nat.mul_le_mul (by omega : 2 ≤ t) (Nat.mul_le_mul a a)).trans ?_
@@ -234,7 +234,7 @@ variable {t d e h i j k l m n Q N : ℕ}
 
 theorem build_screen {B : Type} [Fintype B] (bd : Fintype.card B = d*2)
     (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^3000001)
-    (qp : 0 < Q) (q : Q ≤ t^489461) (lower : 3 ≤ h) (upper : h ≤ 2110000)
+    (qp : 0 < Q) (q : Q ≤ t^493461) (lower : 3 ≤ h) (upper : h ≤ 2110000)
     (high : 4 ≤ k) (long : 3 < l) (span : l < j) :
     Nonempty (Screen B Q (2^(t^j)) (d*t^h) (t^12) t (invPower t k) (tower t l)⁻¹) := by
   have tp : 0 < t := by omega
@@ -352,7 +352,7 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
     (smin : 1 ≤ i) (smax : i ≤ 3000001)
-    (cap : j+5 ≤ 493360+1603200) (room : 1603222 ≤ j)
+    (cap : j+5 ≤ 497360+1599200) (room : 1599222 ≤ j)
     (size : finrank ℝ F ≤ finrank ℝ E*t^l)
     (lo : j ≤ l) (hi : l ≤ 3000001) (angle : l < j+(i-1+(i-1)))
     (v : I → F) (unit : ∀ x ∈ S, ‖v x‖ = 1)
@@ -361,23 +361,23 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (by decide : 0 < 2)
-    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 489461 ≠ 0) _))
-    (by decide : 3 ≤ 1603200) (by decide)
-    (screen_arithmetic_CheapScreen scale.lo) (by decide : 3 < 493360)
-    (by decide : 493360 < 493361)
+    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 493461 ≠ 0) _))
+    (by decide : 3 ≤ 1599200) (by decide)
+    (screen_arithmetic_CheapScreen scale.lo) (by decide : 3 < 497360)
+    (by decide : 497360 < 497361)
   have safe : EarlyFamily D J (arcLength t) 2 S R := by
     intro x hx y hy
     have u := p x hx y hy
     exact ⟨u.central,fun k hk => u.powers k (hk.trans (Nat.mul_le_mul_right _ (openingPowers_two big)))⟩
-  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 1603200
-  have decay : (tower t 493360)⁻¹^(finrank ℝ E*t^1603200) ≤
+  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 1599200
+  have decay : (tower t 497360)⁻¹^(finrank ℝ E*t^1599200) ≤
       invPower t (i-1+1)^(finrank ℝ E*t^j) := by
     refine le_trans ?_ (resonance_decay_at big (scale.large big) cap (by omega))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
   refine w.card (i := i-1) (j := j) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) S R safe thin v unit scale.max size
-    (by omega : 2+(1603200+1+19) ≤ j) lo hi angle deg decay ?_
+    (by omega : 2+(1599200+1+19) ≤ j) lo hi angle deg decay ?_
   intro x hx y hy ne
   have m := EarlyOrbit.mem (safe x hx y hy) (by decide) (arcLength_pos t)
   rcases le_or_gt (bias J (((R x)⁻¹*R y)^2)) (1/100) with a|a
@@ -803,7 +803,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 25000000
 
 theorem orbit_projected_rank (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
-    (top : e < 2507500) (fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2507500)/3)+16)) (h : SparseAd t e W H) :
+    (top : e < 2503500) (fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2503500)/3)+16)) (h : SparseAd t e W H) :
     finrank ℝ H ≤ finrank ℝ E*t^(2094299-i) := by
   have room := projected_level big top scale.lower fit rank
   refine h.2.1.trans ?_
@@ -818,7 +818,7 @@ variable [Nontrivial E]
 theorem SafeFamily.projected (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
-    (fit : i+2 ≤ 311557) (lo : 1603222 ≤ j) (hi : j ≤ 2094399)
+    (fit : i+2 ≤ 311557) (lo : 1599222 ≤ j) (hi : j ≤ 2094399)
     (pos : 1 ≤ i) (angle : max j (2094299-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
     (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(2094299-i))
     (moved : ∀ x ∈ S, ‖Y (point (R x))-point (R x)‖ ≤ invPower t (i+2)) :

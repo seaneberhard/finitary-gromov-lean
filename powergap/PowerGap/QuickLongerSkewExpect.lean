@@ -61,7 +61,7 @@ end
 variable [Nontrivial E]
 
 theorem Tangent.power_right (h : Tangent Q J K H) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+    (dim : finrank ℝ E ≤ t^900001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (e : 0 ≤ ε) (l : Thin H ε) (k : ℕ) :
     Weight (h.cayley (stride t)) t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*(X*Sketch.spun Z U)^k)) := by
@@ -81,7 +81,7 @@ theorem tau_reverse_succ (B X Y : E →L[ℝ] E) (k : ℕ) :
   simp only [mul_assoc]
 
 theorem Tangent.power_left (h : Tangent Q J K H) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+    (dim : finrank ℝ E ≤ t^900001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (e : 0 ≤ ε) (l : Thin H ε) (k : ℕ) :
     Weight (h.cayley (stride t)) t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*(Sketch.spun Z U*X)^k)) := by
@@ -159,7 +159,7 @@ theorem loopSum_bound (r : ∀ i, ‖R i‖ ≤ 1) (b : ‖B‖ ≤ 1)
 variable [Nontrivial E]
 
 theorem Tangent.loop_term (h : Tangent Q J K H) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+    (dim : finrank ℝ E ≤ t^900001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (s : ‖S‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε) (i j : ℕ) :
     Weight (h.cayley (stride t)) t (5*(i+j)+10) ((i+j+2:ℝ)*(4*ε))
       (fun U => loopTerm S B X (Sketch.spun Z U) i j) := by
@@ -174,13 +174,13 @@ theorem Tangent.loop_term (h : Tangent Q J K H) (big : 6000001 ≤ t)
   exact (p.sub q big).weaken (by omega) (le_of_eq (by ring))
 
 theorem Tangent.loop_weight (h : Tangent Q J K H) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+    (dim : finrank ℝ E ≤ t^900001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε) (small : k+1 ≤ momentOrder t (finrank ℝ E)) :
     Weight (h.cayley (stride t)) t (5*k+12) ((k+1:ℝ)*(k+2)*16*ε)
       (fun U => loopSum R B X (Sketch.spun Z U) k) := by
   have d : (↑(range (k+1)).card:ℝ) ≤ tower t 4 := by
     rw [card_range]
-    exact projected_dim big ((small.trans (moment_order_le big _)).trans (Nat.pow_le_pow_right (by omega) (by decide))) _ (by decide)
+    exact adjusted_dim big ((small.trans (moment_order_le big _)).trans (Nat.pow_le_pow_right (by omega) (by decide))) _ (by decide)
   have c : (↑(univ : Finset (Fin 4)).card:ℝ) ≤ tower t 4 := by
     simpa using four_cost big
   have p (i : ℕ) (hi : i ∈ range (k+1)) (j : Fin 4) (_ : j ∈ (univ : Finset (Fin 4))) :
@@ -195,13 +195,13 @@ theorem Tangent.loop_weight (h : Tangent Q J K H) (big : 6000001 ≤ t)
     Nat.cast_add,Nat.cast_one,Nat.cast_ofNat]; ring))
 
 theorem Tangent.loop_average (h : Tangent Q J K H) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (a : MomentLaw law t Q J K)
+    (dim : finrank ℝ E ≤ t^900001) (a : MomentLaw law t Q J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : Thin H ε)
     (s : ‖S‖ ≤ 1) (w : Thin (B*S) η) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum R B X (Sketch.spun Z U) k *
       tau (B*S*insertions X (Sketch.spun Z U) H k))| ≤
-        (tower t 47129)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
+        (tower t 147190)⁻¹ + (k+1:ℝ)*(k+2)*16*ε*η :=
   h.weighted big dim a x z (mul_small b s) w k
     (h.loop_weight big dim x z b r e l (by omega)) (by omega)
 
@@ -908,12 +908,12 @@ theorem expect_full (law : Law E) (R : Fin 4 → E →L[ℝ] E) (P B X Z : E →
   simp only [fullDiff,mul_left_comm (f _) (-8*(dR E)⁻¹),mul_sum] at w ⊢
   exact w
 
-theorem loop_weak (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem loop_weak (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤ 8*dR E *
-      ((tower t 47129)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
+      ((tower t 147190)⁻¹ + (k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E)⁻¹) := by
   apply expect_full
   intro i j
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)

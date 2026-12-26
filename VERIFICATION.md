@@ -3,7 +3,7 @@
 **Common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{3719}{3781}.
+0<\alpha\le 2+\frac{2489}{2511}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -31,11 +31,11 @@ with a cutoff of two, and the comparison with
 `endpoint_relative_diameter` in [Main](powergap/PowerGap/Main.lean)
 specializes the $|A|$ bound to the endpoint.
 
-## Checks completed on 24 December 2026
+## Checks completed on 26 December 2026
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 462,196 theorems across 7,201 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 462,493 theorems across 7,201 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
 The [audit](powergap/scripts/Audit.lean) includes 1,034 individual type and
@@ -44,8 +44,8 @@ the packing argument. A separate pass checks the axioms of every local
 declaration, including definitions and private lemmas. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
 `certified_relative_endpoint`, `endpoint_diameter` and `endpoint_relative_diameter` are `propext`, `Classical.choice`
-and `Quot.sound`. The Vtlean build includes existing deprecation and
-linter warnings. The fresh replay applies to PowerGap and its imports.
+and `Quot.sound`. Both builds report deprecation and linter warnings.
+The PowerGap audit and fresh replay completed with exit status zero. The fresh replay applies to PowerGap and its imports.
 It checks the formal proof. The accompanying PDF is a mathematical
 exposition, with a section relating its estimates to the exact Lean
 parameters.
@@ -101,9 +101,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-c8d7e7312b357193e1636669ee82c97e62c23762eda15e9bae6af627c9063506  -
-1631ec89ca2ee0908a6933e549e91e9a7d4e0fe8ba4980273f0942864b3cc875  paper/growth-gap.pdf
-4fc681301498b50abe3a5e248fcda2b5e4b88b4084b898348b6d31c99dfd37ae  paper/growth-gap.tex
+b2bdd2086730160979d05065153fbde5ed8478dbe08630dfd112ef9714915c38  -
+17ffca7f2144bc1f272b588a69a888b968b304fe9cb0a43de76eb31a17d05332  paper/growth-gap.pdf
+715acd9377968fe6146b6f68d5a1b116ff5edb612d56d99747c48e35e2313383  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -112,6 +112,5 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-The [preceding public snapshot](https://github.com/seaneberhard/finitary-gromov-lean/blob/5f4cf6c4e894e12da8f1a11ad36b05d580599483/VERIFICATION.md)
-records the verification of the common exponent $2+61/64$ and
-the relative diameter revision of 23 December 2026.
+The [preceding public snapshot](https://github.com/seaneberhard/finitary-gromov-lean/blob/3f7506fbe3c6f11c07b5372cbbdb876ca492cae3/VERIFICATION.md)
+records the verification of the common exponent $2+3719/3781$.

@@ -292,7 +292,7 @@ theorem relative_fourth (s : ScalarList J K) (f : fieldLine J K x ≤ Qᗮ) (n :
     (g : 18*h*w^2 ≤ q) (na : ‖offLine J K (offset Y) x‖ ≤ w)
     (l : MomentLaw μ t Q J K) (o : 4 ≤ momentOrder t (finrank ℝ E))
     (d : 12*(finrank ℝ Q+20) < finrank ℝ E)
-    (e : 8*(dR E)^6*(tower t 493810)⁻¹ ≤ q^2)
+    (e : 8*(dR E)^6*(tower t 497810)⁻¹ ≤ q^2)
     (m : ∀ r ∈ μ.atoms, ∀ s ∈ μ.atoms, OnPairs J K Q (offset (pulse Y r.2 s.2)) q) :
     ‖offLine J K (offset Y) x‖^4 ≤ (finrank ℝ E:ℝ)*
        (10*((finrank ℝ E:ℝ)^2+1)^4 + 2)*q^2 := by
@@ -416,10 +416,10 @@ structure SliceRoom (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   positive : 0 < ζ
   precision : 18*h*(26*ζ)^2 ≤ q
   price : b*q ≤ ζ^2
-  gram : 8*(dR E)^6*(tower t 493810)⁻¹ ≤ q^2
+  gram : 8*(dR E)^6*(tower t 497810)⁻¹ ≤ q^2
   plane : 4*finrank ℝ Q+8+8*n ≤ finrank ℝ E
   slots : 2*(k+2*finrank ℝ (forbidden J K Q)*finrank ℝ E) ≤ n^2
-  moment : dR E^8*(tower t 493810)⁻¹ ≤ ε^2
+  moment : dR E^8*(tower t 497810)⁻¹ ≤ ε^2
   tolerance : 0 ≤ δ
   digits : δ+2*((k*m:ℕ)*(4*h*(26*ζ)))^2 ≤ ε
   entry : √(dR E)*(2*ε) ≤ q
@@ -542,8 +542,8 @@ structure SliceLimit (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   test : 0 < ζ
   plane : 4*finrank ℝ Q+8+8*n ≤ finrank ℝ E
   slots : 2*(k+2*finrank ℝ (forbidden J K Q)*finrank ℝ E) ≤ n^2
-  gram : 8*(dR E)^6*(tower t 493810)⁻¹*b^2 ≤ ζ^4
-  moment : dR E^8*(tower t 493810)⁻¹*b^4 ≤ ζ^4
+  gram : 8*(dR E)^6*(tower t 497810)⁻¹*b^2 ≤ ζ^4
+  moment : dR E^8*(tower t 497810)⁻¹*b^4 ≤ ζ^4
   tolerance : 0 ≤ δ
   resolution : 2*δ*b^2 ≤ ζ^2
 

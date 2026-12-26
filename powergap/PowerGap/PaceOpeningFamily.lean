@@ -348,7 +348,7 @@ theorem large_factor {p : ℕ} (hp : 256^2 ≤ p) :
 set_option exponentiation.threshold 25000000
 
 theorem large_product {q t : ℕ} (big : 6000001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^1048924) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
+    (bound : q ≤ t^1028424) (s : Finset ℕ) (sub : s ⊆ q.primeFactors)
     (h : ∀ p ∈ s, 256^2 ≤ p) : ∏ p ∈ s, rootFactor p ≤ (t:ℝ)^884 := by
   apply le_of_pow_le_pow_left₀ (by decide : (2700:ℕ) ≠ 0) (by positivity)
   rw [← prod_pow,← pow_mul]
@@ -359,10 +359,10 @@ theorem large_product {q t : ℕ} (big : 6000001 ≤ t) (qp : 0 < q)
     (Finset.prod_dvd_prod_of_subset _ _ _ sub).trans (Nat.prod_primeFactors_dvd q)
   rw [← Nat.cast_prod]
   exact_mod_cast (Nat.le_of_dvd qp d).trans (bound.trans
-    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 1048924 ≤ 884*2700)))
+    (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 1028424 ≤ 884*2700)))
 
 theorem root_price {q t : ℕ} (big : 6000001 ≤ t) (qp : 0 < q)
-    (bound : q ≤ t^1048924) :
+    (bound : q ≤ t^1028424) :
     ∑ a ∈ q.divisors, (√(a:ℝ))⁻¹ ≤ (t:ℝ)^992 := by
   let s := q.primeFactors
   have a := below_256 (s := s.filter (· < 256^2))
@@ -415,7 +415,7 @@ theorem root_multiples {p : ℕ} (h : 0 < p) (L : ℕ) :
   rw [inv_mul_eq_div,le_div_iff₀ (by positivity),mul_assoc,← sq,Real.sq_sqrt g.le]
   exact_mod_cast Nat.div_mul_le_self L p
 
-theorem root_gcd (big : 6000001 ≤ t) (qp : 0 < q) (bound : q ≤ t^1048924) (L : ℕ) :
+theorem root_gcd (big : 6000001 ≤ t) (qp : 0 < q) (bound : q ≤ t^1028424) (L : ℕ) :
     ∑ j ∈ range L, √(q.gcd (j+1):ℝ) ≤ (t:ℝ)^992*L := by
   calc
     _ ≤ ∑ j ∈ range L, ∑ r ∈ q.divisors, if r ∣ j+1 then √(r:ℝ) else 0 := by
@@ -493,15 +493,15 @@ theorem bounded_orders (mp : 0 < M)
 
 set_option exponentiation.threshold 25000000
 
-theorem root_average (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^524462)
+theorem root_average (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^514212)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (wp : 0 ≤ W k)
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :
     ∑ j ∈ range L, W (k*(j+1)) ≤ (L:ℝ)*((t:ℝ)^993*W k) := by
   obtain ⟨q,qp,lim,rq,div⟩ := bounded_orders (A := fun i => A (k*i)) mp step
-  have bound : q ≤ t^1048924 := by
-    rw [show 1048924 = 524462+524462 from rfl,pow_add]
+  have bound : q ≤ t^1028424 := by
+    rw [show 1028424 = 514212+514212 from rfl,pow_add]
     exact lim.trans (Nat.mul_le_mul ms ms)
   have tp : 1 ≤ (t:ℝ) := by exact_mod_cast (by omega : 1 ≤ t)
   calc
@@ -542,15 +542,15 @@ variable {t M B I : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 25000000
 
 theorem fourth_trace (big : 6000001 ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : t^(2*(2*B-I)+3) ≤ M) (ms : M ≤ t^524362)
+    (room : t^(2*(2*B-I)+3) ≤ M) (ms : M ≤ t^514112)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^524362 →
+    (step : ∀ k, 0 < k → k ≤ M^514112 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^524362*(M*M) → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^514112*(M*M) → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^524362 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^514112 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(2*v) < localOrder A M k ∧
       ∑ j ∈ range (t^(2*v)), W (k*(j+1))^2 ≤ (t:ℝ)^995 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
@@ -566,7 +566,7 @@ theorem fourth_trace (big : 6000001 ≤ t) (lo : 0 < I) (ib : I ≤ B)
     exact score_lower big room entry
   have two : (2:ℝ) < (t:ℝ)^3 :=
     tp.trans_le (by simpa only [pow_one] using pow_le_pow_right₀ tp' (show (1:ℕ) ≤ 3 by decide))
-  have cap (i : ℕ) : quality A Z M i ≤ (t:ℝ)^524362 :=
+  have cap (i : ℕ) : quality A Z M i ≤ (t:ℝ)^514112 :=
     (quality_le _ _ _ _ (clip i).1 ((clip i).2.trans (unit i).2)).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,h,gain⟩ := local_maximum (by omega : 2 ≤ t) mp
     (one_lt_two.trans (two.trans_le init)) cap
@@ -595,7 +595,7 @@ theorem fourth_trace (big : 6000001 ≤ t) (lo : 0 < I) (ib : I ≤ B)
   have b := score_room big vp (clip k).1 ((clip k).2.trans vhi) a
   refine ⟨k,kp,km,v,iv,vb,vlo,b,?_⟩
   have rm := local_bound A M k
-  have u := root_average big mp (ms.trans (Nat.pow_le_pow_right p (by decide : 524362 ≤ 524462)))
+  have u := root_average big mp (ms.trans (Nat.pow_le_pow_right p (by decide : 514112 ≤ 514212)))
     (by omega : t^(2*v) ≤ M) (step k kp km) (clip k).1 gain
   apply le_of_mul_le_mul_left _ (pow_pos tp₀ I)
   rw [mul_sum]
@@ -640,19 +640,19 @@ variable [Nontrivial E]
 open BGT.Gap.Power.Rotations.Pace.Sketch.Spectrum
 set_option exponentiation.threshold 25000000
 
-def balancedLength (t v : ℕ) := t^(min (2*v) 524300)
+def balancedLength (t v : ℕ) := t^(min (2*v) 514050)
 
 theorem balancedLength_pos (big : 6000001 ≤ t) (v : ℕ) : 0 < balancedLength t v :=
   pow_pos (by omega) _
 
 structure OpeningWord (t v : ℕ) (J : E →L[ℝ] E) (W : Rot E) : Prop where
   lo : 1002 ≤ v
-  hi : v ≤ 485016
+  hi : v ≤ 492706
   trace : invPower t v ≤ |tau (op W)|
   powers : ∀ j, 0 < j → j ≤ balancedLength t v → bias J (W^j) ≤ invPower t 1002
   squares : ∑ j ∈ range (balancedLength t v), tau (op (W^(j+1)))^2 ≤ (t:ℝ)^315
 
-def testedLength (t : ℕ) := (t^524362)^524362 * (t^524362*t^524362)
+def testedLength (t : ℕ) := (t^514112)^514112 * (t^514112*t^514112)
 
 theorem tested_fit (big : 6000001 ≤ t) (q j : ℕ) :
     testedLength t ≤ orbitLength t q j := by
@@ -677,26 +677,26 @@ theorem high_difference {idx : ℕ} (s : ScalarList J K) (a : Early D J ε (invP
 theorem weighted_word {idx : ℕ} (ul : 1002 ≤ idx) (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (s : ScalarList J K)
     (a : Early D J ε (invPower t idx)) (np : 0 ≤ ε) (tiny : ε ≤ 1/100)
     (mem : ∀ j ≤ testedLength t, W^j ∈ D)
-    {B : ℕ} (blo : idx ≤ B) (bhi : B ≤ 485016)
+    {B : ℕ} (blo : idx ≤ B) (bhi : B ≤ 492706)
     (trace : invPower t B ≤ |tau (op W)|)
-    (clear : ∀ j, 0 < j → j ≤ t^524362 → bias J (W^j) ≤ invPower t 1002) :
+    (clear : ∀ j, 0 < j → j ≤ t^514112 → bias J (W^j) ≤ invPower t 1002) :
     ∃ k ≤ testedLength t, ∃ v, v ≤ B ∧ idx ≤ v ∧ OpeningWord t v J (W^k) := by
-  let M := t^524361
+  let M := t^514111
   let A := fun i : ℕ => 1/100 < bias J (W^i)
   let f := fun i : ℕ => |tau (op (W^i))|
   have mp : 0 < M := pow_pos (by omega) _
   have pos : 0 < M*M := Nat.mul_pos mp mp
-  have bound : M ≤ t^524362 := Nat.pow_le_pow_right (by omega) (by decide)
-  have size : M^524362*(M*M) ≤ testedLength t :=
+  have bound : M ≤ t^514112 := Nat.pow_le_pow_right (by omega) (by decide)
+  have size : M^514112*(M*M) ≤ testedLength t :=
     Nat.mul_le_mul (Nat.pow_le_pow_left bound _) (Nat.mul_le_mul bound bound)
-  have word (k i : ℕ) (h : k ≤ M^524362) (u : i ≤ M*M) : W^(k*i) ∈ D :=
+  have word (k i : ℕ) (h : k ≤ M^514112) (u : i ≤ M*M) : W^(k*i) ∈ D :=
     mem _ ((Nat.mul_le_mul h u).trans size)
-  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^524362) (i : ℕ) (u : i ≤ M*M)
+  have order (k : ℕ) (kp : 0 < k) (h : k ≤ M^514112) (i : ℕ) (u : i ≤ M*M)
       (j : ℕ) (l : j < i) (x : A (k*i)) (y : A (k*j)) : A (k*(i-j)) := by
     rw [Nat.mul_sub]
     exact high_difference s a np tiny (Nat.mul_lt_mul_of_pos_left l kp)
       (word k i h u) (word k j h (by omega)) x y
-  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^524362*(M*M)) (x : ¬ A k) (y : ¬ A (k*2)) :
+  have low (k : ℕ) (_ : 0 < k) (h : k ≤ M^514112*(M*M)) (x : ¬ A k) (y : ¬ A (k*2)) :
       f k ≤ ((t:ℝ)^idx)⁻¹ := by
     have b : bias J ((W^k)^2) ≤ 1/100 := by rw [← pow_mul]; exact le_of_not_gt y
     have g := a.low (mem k (h.trans size)) (le_of_not_gt x) b
@@ -708,17 +708,17 @@ theorem weighted_word {idx : ℕ} (ul : 1002 ≤ idx) (big : 6000001 ≤ t) (sca
   have first (j : ℕ) (jp : 0 < j) (le : j ≤ M) : ¬ A j :=
     not_lt_of_ge ((clear j jp (le.trans bound)).trans ((invPower_tiny big (by decide : 1 ≤ 1002)).trans
       (by norm_num)))
-  obtain ⟨k,_,km,v,vl,vh,tr,r,c⟩ := clipped_trace (L:=524300) (A := A) (W := f)
+  obtain ⟨k,_,km,v,vl,vh,tr,r,c⟩ := clipped_trace (L:=514050) (A := A) (W := f)
     big scale (by omega : 0 < idx) blo
-    ((Nat.mul_lt_mul_of_pos_right (by omega : 2 < t) (pow_pos (by omega) 524300)).trans_le
-      ((pow_succ' t 524300).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
+    ((Nat.mul_lt_mul_of_pos_right (by omega : 2 < t) (pow_pos (by omega) 514050)).trans_le
+      ((pow_succ' t 514050).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
     (le_refl M) (fun _ => ⟨abs_nonneg _,(tau_bound _).trans (norm_op _)⟩)
     start first order (fun k kp km => low k kp (km.trans (Nat.le_mul_of_pos_right _ pos)))
   refine ⟨k,(km.trans (Nat.le_mul_of_pos_right _ pos)).trans size,v,vh,vl,ul.trans vl,vh.trans bhi,?_,?_,?_⟩
   · rwa [invPower,power,Nat.cast_pow]
   · intro j jp le
-    change j ≤ t^(min (2*v) 524300) at le
-    change 2*t^(min (2*v) 524300) < localOrder A M k at r
+    change j ≤ t^(min (2*v) 514050) at le
+    change 2*t^(min (2*v) 514050) < localOrder A M k at r
     have u := local_bound A M k
     have b := local_clear jp (by omega : j < localOrder A M k)
     have d := local_clear (by omega : 0 < j*2) (by omega : j*2 < localOrder A M k)
@@ -767,19 +767,19 @@ variable [Nontrivial E]
 
 open TensorProduct BGT.Gap.Power.Rotations.Pace.Sketch.Spectrum
 
-def openingAngle (e : ℕ) := min 485014 ((e+30-2029999)/2)
+def openingAngle (e : ℕ) := min 492704 ((e+30-2014619)/2)
 
-theorem screen_arithmetic_OpeningFamily {e : ℕ} (lo : 2029995 ≤ e) :
+theorem screen_arithmetic_OpeningFamily {e : ℕ} (lo : 2014615 ≤ e) :
     4 ≤ (e - (Rotations.Pace.splitAt e + 10)) / 2 := by
   unfold Rotations.Pace.splitAt
   split <;> omega
 
 theorem opening_angle_bound (e : ℕ) :
-    min (e+1) 3000001 < 2029981+(openingAngle e+openingAngle e) := by
+    min (e+1) 3000001 < 2014601+(openingAngle e+openingAngle e) := by
   unfold openingAngle
   have u := Nat.min_le_right (e+1) 3000001
   have l := Nat.min_le_left (e+1) 3000001
-  rcases le_total 485014 ((e+30-2029999)/2) with h|h
+  rcases le_total 492704 ((e+30-2014619)/2) with h|h
   · rw [min_eq_left h]
     exact lt_of_le_of_lt u (by decide)
   · rw [min_eq_right h]
@@ -788,11 +788,11 @@ theorem opening_angle_bound (e : ℕ) :
 theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (guard : Common t D J S R) (b : NoStart t e D J) (le : startRadius t ≤ δ)
-    (high : 2031978 ≤ e) (many : 2^(finrank ℝ E*t^2029986) < price S R δ) :
+    (high : 2016598 ≤ e) (many : 2^(finrank ℝ E*t^2014606) < price S R δ) :
     ∃ V ∈ relatives S R, invPower t (openingAngle e+2) ≤ |tau (op V)| ∧ RawOpening t J V := by
   by_contra! bad
   apply many.not_ge
-  apply guard.thin (j := 2029981) big scale s b le (by unfold Rotations.Pace.splitAt; split <;> omega)
+  apply guard.thin (j := 2014601) big scale s b le (by unfold Rotations.Pace.splitAt; split <;> omega)
   intro T sub thin
   have size : finrank ℝ (E ⊗[ℝ] E) ≤ finrank ℝ E*t^(min (e+1) 3000001) := by
     rw [finrank_tensorProduct]
@@ -805,21 +805,21 @@ theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (lt_of_lt_of_le
     (by decide : 0 < 2) (openingPowers_two big))
-    (show openingPowers t ≤ t^524461 from Nat.pow_le_pow_right (by omega) (by decide))
-    (by decide : 3 ≤ 1503200) (by decide)
-    (screen_arithmetic_OpeningFamily scale.lo) (by decide : 3 < 528360)
-    (by decide : 528360 < 528361)
+    (show openingPowers t ≤ t^514211 from Nat.pow_le_pow_right (by omega) (by decide))
+    (by decide : 3 ≤ 1498070) (by decide)
+    (screen_arithmetic_OpeningFamily scale.lo) (by decide : 3 < 518110)
+    (by decide : 518110 < 518111)
   have safe : SafeFamily t D J T R := fun x hx y hy => p x (sub hx) y (sub hy)
-  have deg := degree_price big (show openingPowers t ≤ t^524363 from le_rfl) (finrank ℝ E) 1503200
-  have decay : (tower t 528360)⁻¹^(finrank ℝ E*t^1503200) ≤
-      invPower t (openingAngle e+1)^(finrank ℝ E*t^2029981) := by
-    refine le_trans ?_ (resonance_decay_at (a := 1503200) big (scale.large big) (by decide) (by unfold openingAngle; omega))
+  have deg := degree_price big (show openingPowers t ≤ t^514113 from le_rfl) (finrank ℝ E) 1498070
+  have decay : (tower t 518110)⁻¹^(finrank ℝ E*t^1498070) ≤
+      invPower t (openingAngle e+1)^(finrank ℝ E*t^2014601) := by
+    refine le_trans ?_ (resonance_decay_at (a := 1498070) big (scale.large big) (by decide) (by unfold openingAngle; omega))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
-  refine w.card (i := openingAngle e) (j := 2029981) big s b (arcThreshold_pos big e).le
+  refine w.card (i := openingAngle e) (j := 2014601) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) T R safe thin (fun x => point (R x))
     (fun x _ => point_unit _) scale.max size
-    (by decide : 2+(1503200+524363+19) ≤ 2029981) (by omega) (by omega)
+    (by decide : 2+(1498070+514113+19) ≤ 2014601) (by omega) (by omega)
     (opening_angle_bound e)
     deg decay ?_
   intro x hx y hy ne
@@ -829,7 +829,7 @@ theorem SafeFamily.opening [DecidableEq (Rot E)] (p : SafeFamily t D J S R) (big
   have present : (R x)⁻¹ * R y ∈ relatives S R :=
     mem_image.mpr ⟨(x,y),mem_product.mpr ⟨sub hx,sub hy⟩,rfl⟩
   have large : openingTrace t ≤ |tau (op ((R x)⁻¹*R y))| :=
-    (invPower_mono big (by unfold openingAngle; omega : openingAngle e+2 ≤ 485016)).trans
+    (invPower_mono big (by unfold openingAngle; omega : openingAngle e+2 ≤ 492706)).trans
       (not_le.mp low).le
   exact Or.inr ((SafePair.start_or_high (p x (sub hx) y (sub hy)) big b large).resolve_left
     (bad _ present (not_le.mp low).le))

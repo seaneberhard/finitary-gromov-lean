@@ -240,11 +240,11 @@ namespace Sketch
 set_option exponentiation.threshold 25000000
 variable {t d e n j i k m l r M L H a : ℕ}
 
-def arcLength (t : ℕ) : ℕ := 2^(t^502361)
+def arcLength (t : ℕ) : ℕ := 2^(t^503761)
 def arcThreshold (t e : ℕ) := invPower t ((e-((Rotations.Narrow.splitAt e)+10))/2)
 theorem arcLength_pos (t : ℕ) : 0 < arcLength t := pow_pos (by decide) _
 
-theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 502361 := by
+theorem arcLength_cast (t : ℕ) : (arcLength t:ℝ) = tower t 503761 := by
   rw [arcLength,tower,Nat.cast_pow,Nat.cast_ofNat]
 
 theorem arcThreshold_pos (big : 6000001 ≤ t) (e : ℕ) : 0 < arcThreshold t e :=
@@ -294,12 +294,12 @@ structure ArcScale (t e d : ℕ) : Prop where
   upto : d ≤ t^(e+1)
   max : d ≤ t^3000001
 
-def openingLength (t : ℕ) := t^498362
-def openingPowers (t : ℕ) := t^498363
+def openingLength (t : ℕ) := t^499762
+def openingPowers (t : ℕ) := t^499763
 def openingTrace (t : ℕ) := invPower t 460016
 
 def openDim (e : ℕ) := min 3000001 (max 2082149 (e+1))
-def openIndex (e : ℕ) := min 311500 (max 1000 ((min e 3000001-2498500)/3))
+def openIndex (e : ℕ) := min 311500 (max 1000 ((min e 3000001-2497100)/3))
 def openPrice (e v : ℕ) := openIndex e + 2079599 - 2*v
 def openGain (e v : ℕ) := 2*v + 5 - openIndex e
 def openStart (e : ℕ) := 2*openIndex e+16
@@ -328,7 +328,7 @@ abbrev SafeFamily (t : ℕ) (D : Finset (Rot E)) (J : E →L[ℝ] E)
 
 theorem two_openingLength (big : 6000001 ≤ t) :
     2*openingLength t ≤ openingPowers t := by
-  rw [openingLength,openingPowers,pow_succ' t 498362]
+  rw [openingLength,openingPowers,pow_succ' t 499762]
   exact Nat.mul_le_mul_right _ (by omega)
 
 theorem openingLength_pos (big : 6000001 ≤ t) : 0 < openingLength t :=

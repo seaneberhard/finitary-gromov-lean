@@ -37,7 +37,7 @@ variable {t i h q j k n : ℕ} {big : 6000001 ≤ t} {law : Law E} {Q : Submodul
 
 theorem no_design (t : ℕ) : ¬ DesignBlock t := by
   rintro ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,p,_,_,_,d⟩
-  exact two_ascents p d (w := 97669) (by decide) (by decide) (by decide)
+  exact two_ascents p d (w := 292224) (by decide) (by decide) (by decide)
 
 
 end Sketch
@@ -181,18 +181,18 @@ namespace Sketch
 set_option exponentiation.threshold 25000000
 
 variable {u e d i r b B v x y : ℕ}
-theorem pilot_compare (up : 0 < u) (top : v^300001 ≤ u^(r+1))
-    (line : (r+1)*x ≤ 300001*y) : v^x ≤ u^y := by
+theorem pilot_compare (up : 0 < u) (top : v^900001 ≤ u^(r+1))
+    (line : (r+1)*x ≤ 900001*y) : v^x ≤ u^y := by
   by_contra! h
-  have z := Nat.pow_lt_pow_left h (by decide : (300001:ℕ) ≠ 0)
+  have z := Nat.pow_lt_pow_left h (by decide : (900001:ℕ) ≠ 0)
   rw [← pow_mul,← pow_mul,mul_comm x,mul_comm y,pow_mul v] at z
   exact z.not_ge ((Nat.pow_le_pow_left top x).trans
     ((pow_mul _ _ _).symm.trans_le (Nat.pow_le_pow_right up line)))
 
 variable {t : ℕ}
-theorem pilot_fine (up : 0 < u) (xf : u^r ≤ v^300001)
-    (line : x*300001 ≤ r*y) : u^x ≤ v^y := by
-  apply (Nat.pow_le_pow_iff_left (by decide : (300001:ℕ) ≠ 0)).mp
+theorem pilot_fine (up : 0 < u) (xf : u^r ≤ v^900001)
+    (line : x*900001 ≤ r*y) : u^x ≤ v^y := by
+  apply (Nat.pow_le_pow_iff_left (by decide : (900001:ℕ) ≠ 0)).mp
   rw [← pow_mul,← pow_mul,mul_comm y,pow_mul v]
   exact (Nat.pow_le_pow_right up line).trans
     ((pow_mul u r y).le.trans (Nat.pow_le_pow_left xf y))

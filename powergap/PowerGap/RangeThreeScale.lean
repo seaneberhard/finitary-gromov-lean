@@ -21,7 +21,7 @@ variable {a b i j u v x y : ℕ}
 /-- A shorter dimension scale for the local counting argument. -/
 def RangeThreeScale (u : ℕ) : Prop :=
   ∀ v ≥ u, ∀ m : ℕ, m ≤ v^500000 → v^500000 ≤ 2*m → ∀ x ≥ v,
-      CoveredProducts (2^(v^163506)) m (2^(m*x^344013)) (fineBits m v 344013 x)
+      CoveredProducts (2^(v^164687)) m (2^(m*x^344013)) (fineBits m v 344013 x)
 
 theorem range_three_cutoff_power (ha : 24 ≤ a) (hb : 14*a ≤ b) :
     2*5064004+1 ≤ 6000001+2^a ∧ (6000001+2^a)^7 ≤ 6000001+2^b := by
@@ -62,7 +62,7 @@ theorem range_three_dim (p : 0 < v) (low : v^844018 ≤ a^5064004)
     ((pow_mul v 844018 j).le.trans (Nat.pow_le_pow_left low j))
 
 theorem range_three_scale (big : 2*5064004+1 ≤ a) (lower : a^7 ≤ u)
-    (h' : ∀ w ≥ a, ∀ z ≥ w, CoveredProducts (2^(w^981000)) (w^2999941)
+    (h' : ∀ w ≥ a, ∀ z ≥ w, CoveredProducts (2^(w^988100)) (w^2999941)
       (2^(z^5063958)) (z^5064004)) :
     RangeThreeScale u := by
   intro v le
@@ -70,7 +70,7 @@ theorem range_three_scale (big : 2*5064004+1 ≤ a) (lower : a^7 ≤ u)
   have vp : 0 < v := up.trans_le le
   have av : a ≤ v := (Nat.le_self_pow (by decide) a).trans (lower.trans le)
   obtain ⟨w,aw,wlo,whi⟩ := range_three_round big (lower.trans le)
-  have height : 2^(w^981000) ≤ 2^(v^163506) :=
+  have height : 2^(w^988100) ≤ 2^(v^164687) :=
     Nat.pow_le_pow_right (by decide) (range_three_compare vp whi (by decide))
   have size : v^500000 ≤ w^2999941 := range_three_dim vp wlo (by decide)
   intro m dim wide
@@ -97,7 +97,7 @@ theorem range_three_scale (big : 2*5064004+1 ≤ a) (lower : a^7 ≤ u)
   refine ⟨Y,mem,err.trans ?_⟩
   rw [← one_div,← one_div]
   exact one_div_le_one_div_of_le (by positivity)
-    (pow_le_pow_left₀ (by positivity : 0 ≤ (↑(2^(w^981000):ℕ):ℝ)) (Nat.cast_le.mpr height) _)
+    (pow_le_pow_left₀ (by positivity : 0 ≤ (↑(2^(w^988100):ℕ):ℝ)) (Nat.cast_le.mpr height) _)
 
 end Sketch
 end BGT.Gap.Power.Rotations

@@ -70,7 +70,7 @@ theorem room_for_loops (big : 6000001 ≤ t)
 
 variable [Nontrivial E]
 
-theorem relaxed_errors {i h l u : ℕ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem relaxed_errors {i h l u : ℕ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ momentOrder t (finrank ℝ E))
     (hi : power t i ≤ dR E)

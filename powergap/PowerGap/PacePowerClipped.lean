@@ -25,31 +25,31 @@ set_option maxHeartbeats 1500000
 
 variable {t d e i v : ℕ}
 
-theorem window_split (lo : 2029995 ≤ e) :
-    2*Rotations.Pace.splitAt e ≤ e + 2027004 := by
+theorem window_split (lo : 2014615 ≤ e) :
+    2*Rotations.Pace.splitAt e ≤ e + 2011624 := by
   rw [splitAt_eq]
   omega
 
-theorem window_length {K : ℕ} (hi : e ≤ 3000001) (lo : 2472500 ≤ e)
-    (len : K = 2*min 264000 (max 1700 ((e-2027199)/2))) :
-    e ≤ K+2472101 ∧ K+2027199 ≤ e := by
+theorem window_length {K : ℕ} (hi : e ≤ 3000001) (lo : 2482750 ≤ e)
+    (len : K = 2*min 258875 (max 1700 ((e-2011819)/2))) :
+    e ≤ K+2482351 ∧ K+2011819 ≤ e := by
   omega
 
 theorem early_payment {χ : ℕ} (pilot : NestedScale t) (two : RangeTwoScale t) (big : 6000001 ≤ t)
     (scale : BlockScale t d e) (cap : d ≤ t^3000001)
-    (lo : openIndex e+2 ≤ v) (hi : v ≤ 485016) (sharp : 2*v+2029999 ≤ e+34)
-    (floor : openIndex e ≤ χ) (enough : min (v-2) 494000 ≤ χ) (capχ : χ ≤ v) :
-    LocalPayment t (e-(min (2*v) 524300-350)) (min (2*v) 524300-350+4-openIndex e)
-      (e+(2029499+openIndex e+χ-2*v)-openIndex e) ∧
-    Summand.Parameters t e (openIndex e) d (Rotations.Pace.splitAt e+25) (min (2*v) 524300)
-      (min (2*v) 524300-350) (2029499+openIndex e+χ-2*v) (t^316) (χ+2029599-2*v) := by
+    (lo : openIndex e+2 ≤ v) (hi : v ≤ 492706) (sharp : 2*v+2014619 ≤ e+34)
+    (floor : openIndex e ≤ χ) (enough : min (v-2) 497100 ≤ χ) (capχ : χ ≤ v) :
+    LocalPayment t (e-(min (2*v) 514050-350)) (min (2*v) 514050-350+4-openIndex e)
+      (e+(2014119+openIndex e+χ-2*v)-openIndex e) ∧
+    Summand.Parameters t e (openIndex e) d (Rotations.Pace.splitAt e+25) (min (2*v) 514050)
+      (min (2*v) 514050-350) (2014119+openIndex e+χ-2*v) (t^316) (χ+2014219-2*v) := by
   have top := scale.hi
   have first : 1000 ≤ openIndex e := by unfold openIndex; omega
   have last : openIndex e ≤ 311550 := by unfold openIndex; omega
-  have edge : e ≤ 2472503 + 3*openIndex e ∨ 311500 = openIndex e := by unfold openIndex; omega
+  have edge : e ≤ 2482753 + 2*openIndex e ∨ 172416 = openIndex e := by unfold openIndex; omega
   have up := scale.upto
   constructor
-  · by_cases cut0 : e-(min (2*v) 524300-350) ≤ 2607600
+  · by_cases cut0 : e-(min (2*v) 514050-350) ≤ 2494670
     · apply pilot_payment pilot big <;> omega
     · apply range_two_payment two big <;> omega
   refine ⟨big,by omega,scale.lower,up,cap,by omega,by omega,?_,by omega,?_,by omega,?_⟩
@@ -62,20 +62,28 @@ theorem early_payment {χ : ℕ} (pilot : NestedScale t) (two : RangeTwoScale t)
 
 theorem ordinary_payment (pilot : NestedScale t)
     (big : 6000001 ≤ t) (scale : BlockScale t d e) (cap : d ≤ t^3000001)
-    (high : 2472500 ≤ e) (lo : 20 ≤ i) (last : i ≤ 311557)
-    (edge : 2*i ≤ max 2016 (2*((e-2472500)/3)+30)) :
+    (high : 2482750 ≤ e) (lo : 20 ≤ i) (last : i ≤ 311557)
+    (edge : 2*i ≤ min 344862 (max 2016 (e-2482750+30))) :
     LocalPayment t (e-(powerLength t d-150)) (powerLength t d-150+4-i)
-      (e+(2029489-2*i)-i) ∧
+      (e+(2014109-2*i)-i) ∧
     Summand.Parameters t e i d (Rotations.Pace.splitAt e+25) (powerLength t d)
-      (powerLength t d-150) (2029489-2*i) 1 (gapCharge i) := by
+      (powerLength t d-150) (2014109-2*i) 1 (gapCharge i) := by
   have top := scale.hi
   have up := scale.upto
-  have len : powerLength t d = 2*min 264000 (max 1700 ((e-2027199)/2)) := by
+  have len : powerLength t d = 2*min 258875 (max 1700 ((e-2011819)/2)) := by
     rw [powerLength, scale.log_eq]
   generalize powerLength t d = K at len ⊢
   obtain ⟨kmin,kmax⟩ := window_length top high len
-  have ec : 3*i+2469400 ≤ e := by omega
-  have km : K ≤ 528000 := by omega
+  have ec : 3*i+450 ≤ K := by
+    have lim : 2*i ≤ 344862 := edge.trans (min_le_left _ _)
+    have spread : 2*i ≤ max 2016 (e-2482750+30) := edge.trans (min_le_right _ _)
+    clear * - lim spread top high len
+    by_cases full : 258875 ≤ max 1700 ((e-2011819)/2)
+    · rw [len,min_eq_left full]
+      omega
+    · rw [len,min_eq_right (le_of_not_ge full)]
+      omega
+  have km : K ≤ 517750 := by omega
   have reserve : i+1000 ≤ K := by omega
   clear edge len
   constructor
@@ -89,8 +97,8 @@ theorem ordinary_payment (pilot : NestedScale t)
     exact Nat.pow_lt_pow_right (by omega) (by omega)
   · unfold gapCharge; omega
 
-theorem window_edge (scale : BlockScale t d e) (wide : 2031900 ≤ e)
-    (edge : 2*i ≤ max 2016 (2*((e-2472500)/3)+30)) :
+theorem window_edge (scale : BlockScale t d e) (wide : 2016520 ≤ e)
+    (edge : 2*i ≤ min 344862 (max 2016 (e-2482750+30))) :
     Rotations.Pace.splitAt e + 2*i+220 ≤ e := by
   have top := scale.hi
   have base := scale.lo
@@ -309,12 +317,12 @@ namespace Spectrum
 set_option exponentiation.threshold 25000000
 
 theorem weighted_divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
-    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^524362) :
+    (hq : 0 < q) (le : r ≤ q) (cap : r ≤ t^514112) :
     r*q.divisors.card ≤ t^311*q := by
   have big := divisorBase_start.trans base
   have scale : 2^primeCutoff ≤ t :=
     (Nat.le_add_left _ 6000001).trans (divisorBase_eq.ge.trans base)
-  have c : (2:ℕ)^(48792*primeCutoff) ≤ t^740164 := by
+  have c : (2:ℕ)^(48792*primeCutoff) ≤ t^750414 := by
     rw [mul_comm,pow_mul]
     exact (Nat.pow_le_pow_left scale 48792).trans (Nat.pow_le_pow_right (by omega) (by decide))
   apply le_of_pow_le_pow_left₀ (by decide : (4066:ℕ) ≠ 0) (Nat.zero_le _)
@@ -323,7 +331,7 @@ theorem weighted_divisor_limit {t q r : ℕ} (base : divisorBase ≤ t)
     _ ≤ (r*q^4065)*(2^(48792*primeCutoff)*q) := Nat.mul_le_mul (by
       rw [pow_succ' r 4065]
       exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left le _)) (divisor_degree hq.ne')
-    _ ≤ (t^524362*q^4065)*(t^740164*q) := Nat.mul_le_mul
+    _ ≤ (t^514112*q^4065)*(t^750414*q) := Nat.mul_le_mul
       (Nat.mul_le_mul_right _ cap) (Nat.mul_le_mul_right _ c)
     _ = _ := by rw [mul_mul_mul_comm,← pow_add,← pow_succ,← pow_mul]
 
@@ -355,7 +363,7 @@ private theorem weighted_step {j s : ℕ}
 set_option exponentiation.threshold 25000000
 
 theorem weighted_total {L : ℕ} {W : ℕ → ℝ} {S : ℕ → ℕ} (big : 6000001 ≤ t) (scale : divisorBase ≤ t)
-    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^524362)
+    (qp : 0 < q) (rq : r ≤ q) (rm : r ≤ M) (cap : r ≤ t^514112)
     (hp : 0 ≤ a) (wp : ∀ j ∈ range L, 0 ≤ W j)
     (sp : ∀ j ∈ range L, 0 < S j)
     (order : ∀ j ∈ range L, q ∣ (j+1)*S j ∨ S j = M)
@@ -510,7 +518,7 @@ theorem quality_le (A : ℕ → Prop) (W : ℕ → ℝ) (M k : ℕ)
   exact (mul_le_of_le_one_right (Nat.cast_nonneg _) u).trans
     (by exact_mod_cast local_bound A M k)
 
-theorem stable_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^524362)
+theorem stable_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M) (ms : M ≤ t^514112)
     {k L : ℕ} (le : L ≤ M)
     (step : ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
     (gain : ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k) :
@@ -682,15 +690,15 @@ variable {t M B I : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 25000000
 
 theorem balanced_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : t^(2*B+3) ≤ M) (ms : M ≤ t^524362)
+    (room : t^(2*B+3) ≤ M) (ms : M ≤ t^514112)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^524362 →
+    (step : ∀ k, 0 < k → k ≤ M^514112 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^524362 → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^514112 → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^524362 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^514112 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(2*v) < localOrder A M k ∧
       ∑ j ∈ range (t^(2*v)), W (k*(j+1))^2 ≤ (t:ℝ)^315 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
@@ -702,7 +710,7 @@ theorem balanced_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0
     exact score_lower big room start
   have two : (2:ℝ) < (t:ℝ)^3 :=
     tp.trans_le (by simpa only [pow_one] using pow_le_pow_right₀ tp' (show (1:ℕ) ≤ 3 by decide))
-  have cap (i : ℕ) : quality A W M i ≤ (t:ℝ)^524362 :=
+  have cap (i : ℕ) : quality A W M i ≤ (t:ℝ)^514112 :=
     (quality_le _ _ _ _ (unit i).1 (unit i).2).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,h,gain⟩ := local_maximum (by omega : 2 ≤ t) mp
     (one_lt_two.trans (two.trans_le init)) cap
@@ -749,7 +757,7 @@ set_option exponentiation.threshold 25000000
 
 
 theorem quiet_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 < M)
-    (ms : M ≤ t^524362) (le : L ≤ M)
+    (ms : M ≤ t^514112) (le : L ≤ M)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
     (step : ∀ i ≤ M*M, ∀ j < i, A (1*i) → A (1*j) → A (1*(i-j)))
     (gain : ∀ j, 0 < j → j ≤ M → quality A W M j ≤ (t:ℝ)^3) :
@@ -777,10 +785,10 @@ theorem quiet_powers (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (mp : 0 <
   rw [e,one_mul]
   exact gain _ (by omega) ((mem_range.mp hj).trans_le le)
 
-theorem loud_quality (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^524361)
+theorem loud_quality (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^514111)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (high : ∃ j, 0 < j ∧ j ≤ M ∧ (t:ℝ)^3 ≤ quality A W M j) :
-    ∃ k, 0 < k ∧ k ≤ M^524362 ∧ quality A W M 1 ≤ quality A W M k ∧
+    ∃ k, 0 < k ∧ k ≤ M^514112 ∧ quality A W M 1 ≤ quality A W M k ∧
       (t:ℝ)^3 ≤ quality A W M k ∧
       ∀ j < M, quality A W M (k*(j+1)) ≤ (t:ℝ)*quality A W M k := by
   obtain ⟨j,h,d,m⟩ := high
@@ -793,7 +801,7 @@ theorem loud_quality (big : 6000001 ≤ t) (mp : 0 < M) (ms : M ≤ t^524361)
     unfold g
     rw [mul_one]
     exact m.trans (f j (mem_Icc.mpr ⟨h,d⟩))
-  have cap (k : ℕ) : g k ≤ (t:ℝ)^524361 :=
+  have cap (k : ℕ) : g k ≤ (t:ℝ)^514111 :=
     (quality_le _ _ _ _ (unit _).1 (unit _).2).trans (by exact_mod_cast ms)
   obtain ⟨k,kp,km,l,z⟩ := local_maximum (by omega : 2 ≤ t) mp
     ((one_lt_pow₀ tp (by decide : (3:ℕ) ≠ 0)).trans_le good) cap
@@ -829,26 +837,26 @@ variable {t M B I L : ℕ} {A : ℕ → Prop} {W : ℕ → ℝ}
 set_option exponentiation.threshold 25000000
 
 theorem clipped_trace (big : 6000001 ≤ t) (scale : divisorBase ≤ t) (lo : 0 < I) (ib : I ≤ B)
-    (room : 2*t^L < M) (ms : M ≤ t^524361)
+    (room : 2*t^L < M) (ms : M ≤ t^514111)
     (unit : ∀ i, 0 ≤ W i ∧ W i ≤ 1)
     (start : ((t:ℝ)^B)⁻¹ ≤ W 1)
     (clear : ∀ j, 0 < j → j ≤ M → ¬ A j)
-    (step : ∀ k, 0 < k → k ≤ M^524362 →
+    (step : ∀ k, 0 < k → k ≤ M^514112 →
       ∀ i ≤ M*M, ∀ j < i, A (k*i) → A (k*j) → A (k*(i-j)))
-    (low : ∀ k, 0 < k → k ≤ M^524362 → ¬ A k → ¬ A (k*2) →
+    (low : ∀ k, 0 < k → k ≤ M^514112 → ¬ A k → ¬ A (k*2) →
       W k ≤ ((t:ℝ)^I)⁻¹) :
-    ∃ k, 0 < k ∧ k ≤ M^524362 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
+    ∃ k, 0 < k ∧ k ≤ M^514112 ∧ ∃ v, I ≤ v ∧ v ≤ B ∧
       ((t:ℝ)^v)⁻¹ ≤ W k ∧ 2*t^(min (2*v) L) < localOrder A M k ∧
       ∑ j ∈ range (t^(min (2*v) L)), W (k*(j+1))^2 ≤ (t:ℝ)^315 := by
   have tp : (2:ℝ) < t := by exact_mod_cast (by omega : 2 < t)
   have tp' : 1 ≤ (t:ℝ) := one_le_two.trans tp.le
   have p : 0 < t := by omega
   have mp : 0 < M := by omega
-  have top := ms.trans (Nat.pow_le_pow_right p (by decide : 524361 ≤ 524362))
+  have top := ms.trans (Nat.pow_le_pow_right p (by decide : 514111 ≤ 514112))
   by_cases high : ∃ j, 0 < j ∧ j ≤ M ∧ (t:ℝ)^3 ≤ quality A W M j
   case neg =>
     have l := Nat.pow_le_pow_right p (min_le_right (2*B) L)
-    have one : 1 ≤ M^524362 := one_le_pow₀ mp
+    have one : 1 ≤ M^514112 := one_le_pow₀ mp
     refine ⟨1,by decide,one,B,ib,le_rfl,start,?_,?_⟩
     · rw [initial_order clear]
       omega

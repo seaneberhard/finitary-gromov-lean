@@ -477,7 +477,7 @@ end Sketch
 end BGT.Gap.Power.Rotations.Quick.Deep
 end
 
-/-! Numerical cost of the one-sided code when the ambient real dimension is at most t^600002. -/
+/-! Numerical cost of the one-sided code when the ambient real dimension is at most t^1800002. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations.Quick.Deep
@@ -506,16 +506,16 @@ theorem exp_to_two {x : ℝ} (a : 2*x ≤ (n:ℝ)) : Real.exp x ≤ 2^n := by
   rw [← Real.exp_log (by norm_num : (0:ℝ) < 2),← Real.exp_nat_mul]
   exact Real.exp_le_exp.mpr (by linarith only [a,mul_le_mul_of_nonneg_left g (Nat.cast_nonneg n)])
 
-theorem code_estimate (big : 6000001 ≤ t) (size : m ≤ t^600002) :
-    3*(invPower t 33)⁻¹*(1+64*invPower t 33)^m ≤ 2^(t^599972) := by
+theorem code_estimate (big : 6000001 ≤ t) (size : m ≤ t^1800002) :
+    3*(invPower t 33)⁻¹*(1+64*invPower t 33)^m ≤ 2^(t^1799972) := by
   have pos := invPower_pos big 33
-  have a : (m:ℝ) * invPower t 33 ≤ power t 599969 := by
+  have a : (m:ℝ) * invPower t 33 ≤ power t 1799969 := by
     rw [invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),power_mul]
     unfold power
     exact_mod_cast size
-  have cost : 2*(3*power t 33 + (m:ℝ)*(64*invPower t 33)) ≤ power t 599972 := by
-    linarith only [a,power_mono big (by decide : 33 ≤ 599969),
-      power_gain big (by decide : 599969 < 599972) (by norm_num : (134:ℝ) ≤ 6000001)]
+  have cost : 2*(3*power t 33 + (m:ℝ)*(64*invPower t 33)) ≤ power t 1799972 := by
+    linarith only [a,power_mono big (by decide : 33 ≤ 1799969),
+      power_gain big (by decide : 1799969 < 1799972) (by norm_num : (134:ℝ) ≤ 6000001)]
   refine le_trans ?_ (exp_to_two cost)
   rw [Real.exp_add,Real.exp_nat_mul]
   have b : (1+64*invPower t 33)^m ≤ (Real.exp (64*invPower t 33))^m := by
@@ -526,8 +526,8 @@ theorem code_estimate (big : 6000001 ≤ t) (size : m ≤ t^600002) :
   rw [invPower,inv_inv]
   linarith only [Real.add_one_le_exp (3*power t 33)]
 
-theorem SmallAngles.price (big : 6000001 ≤ t) (size : finrank ℝ E ≤ t^600002)
-    (h : SmallAngles s f (invPower t 33)) : s.card ≤ 2^(t^599972) := by
+theorem SmallAngles.price (big : 6000001 ≤ t) (size : finrank ℝ E ≤ t^1800002)
+    (h : SmallAngles s f (invPower t 33)) : s.card ≤ 2^(t^1799972) := by
   have e := h.card (invPower_pos big _)
     ((invPower_tiny big (by decide)).trans (by norm_num))
   exact_mod_cast e.trans (code_estimate big size)
@@ -616,21 +616,21 @@ variable {n k : ℕ}
 set_option exponentiation.threshold 2500000
 variable {t d i j : ℕ}
 
-theorem code_choose_cost (big : 6000001 ≤ t) (hi : i ≤ 600000)
-    (hj : j ≤ 600000) (size : d ≤ t^600000) :
+theorem code_choose_cost (big : 6000001 ≤ t) (hi : i ≤ 1800000)
+    (hj : j ≤ 1800000) (size : d ≤ t^1800000) :
     4*t^i*(d+t^j-1).choose (t^j) ≤ 2^(t^(j+3)) := by
   have tp : 0 < t := by omega
-  have n : d+t^j-1 ≤ 4*t^600000 := by
+  have n : d+t^j-1 ≤ 4*t^1800000 := by
     have := Nat.pow_le_pow_right tp hj
     omega
-  have lim : 4*t^600000 ≤ 2^(t^2) := by
+  have lim : 4*t^1800000 ≤ 2^(t^2) := by
     calc
-      _ ≤ t*t^600000 := Nat.mul_le_mul_right _ (by omega)
-      _ = t^600001 := (pow_succ' _ _).symm
-      _ ≤ (2^t)^600001 := Nat.pow_le_pow_left Nat.lt_two_pow_self.le _
+      _ ≤ t*t^1800000 := Nat.mul_le_mul_right _ (by omega)
+      _ = t^1800001 := (pow_succ' _ _).symm
+      _ ≤ (2^t)^1800001 := Nat.pow_le_pow_left Nat.lt_two_pow_self.le _
       _ ≤ 2^(t^2) := by
         rw [← pow_mul,sq]
-        exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left t (by omega : 600001 ≤ t))
+        exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left t (by omega : 1800001 ≤ t))
   calc
     _ ≤ 2^(t^2) * (2^(t^2))^(t^j) :=
       Nat.mul_le_mul ((Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp hi)).trans lim)
@@ -645,8 +645,8 @@ theorem code_choose_cost (big : 6000001 ≤ t) (hi : i ≤ 600000)
       omega
 
 theorem SmallAngles.power_price [FiniteDimensional ℝ E] (big : 6000001 ≤ t)
-    (size : finrank ℝ E ≤ t^600000) (h : SmallAngles s f (invPower t i))
-    (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 600001) :
+    (size : finrank ℝ E ≤ t^1800000) (h : SmallAngles s f (invPower t i))
+    (hi : 1 ≤ i) (hj : 1 ≤ j) (room : j+(i+i) = 1800001) :
     s.card ≤ 2^(t^(j+3)) := by
   have tp : 0 < t := by omega
   let d := finrank ℝ E
@@ -654,12 +654,12 @@ theorem SmallAngles.power_price [FiniteDimensional ℝ E] (big : 6000001 ≤ t)
   have cheap : 8*((d+t^j-1:ℕ):ℝ)*invPower t i^2 ≤ power t j := by
     rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),
       power_mul,room]
-    have a : 8*(d+t^j-1) ≤ t^600001 := by
-      refine le_trans (b := 16*t^600000) ?_ ?_
-      · have := Nat.pow_le_pow_right tp (show j ≤ 600000 by omega)
+    have a : 8*(d+t^j-1) ≤ t^1800001 := by
+      refine le_trans (b := 16*t^1800000) ?_ ?_
+      · have := Nat.pow_le_pow_right tp (show j ≤ 1800000 by omega)
         unfold d
         omega
-      · rw [pow_succ' t 600000]
+      · rw [pow_succ' t 1800000]
         exact Nat.mul_le_mul_right _ (by omega)
     unfold power
     exact_mod_cast a
@@ -698,20 +698,20 @@ variable {n k : ℕ}
 set_option exponentiation.threshold 2500000
 variable {t d m i j : ℕ}
 
-theorem angular_rectangle_cost (big : 6000001 ≤ t) (hi : i ≤ 600002)
-    (hj : j ≤ 300001) (dim : d ≤ t^300001) (dp : 0 < d) (size : m ≤ d*t^300001) :
+theorem angular_rectangle_cost (big : 6000001 ≤ t) (hi : i ≤ 1800002)
+    (hj : j ≤ 900001) (dim : d ≤ t^900001) (dp : 0 < d) (size : m ≤ d*t^900001) :
     4*t^i*(m+d*t^j-1).choose (d*t^j) ≤ 2^(d*t^(j+3)) := by
   have tp : 0 < t := by omega
-  have n : m+d*t^j-1 ≤ 4*t^600002 := by
-    have h : d*t^300001 ≤ t^600002 :=
-      (Nat.mul_le_mul_right _ dim).trans_eq (pow_add t 300001 300001).symm
+  have n : m+d*t^j-1 ≤ 4*t^1800002 := by
+    have h : d*t^900001 ≤ t^1800002 :=
+      (Nat.mul_le_mul_right _ dim).trans_eq (pow_add t 900001 900001).symm
     have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp hj)
     omega
-  have lim : 4*t^600002 ≤ 2^(t^2) := by
+  have lim : 4*t^1800002 ≤ 2^(t^2) := by
     calc
-      _ ≤ t*t^600002 := Nat.mul_le_mul_right _ (by omega)
-      _ = t^600003 := (pow_succ' _ _).symm
-      _ ≤ (2^(t-2))^600003 := by
+      _ ≤ t*t^1800002 := Nat.mul_le_mul_right _ (by omega)
+      _ = t^1800003 := (pow_succ' _ _).symm
+      _ ≤ (2^(t-2))^1800003 := by
         apply Nat.pow_le_pow_left
         rw [show t-2=t-3+1 by omega,pow_succ']
         have := Nat.lt_two_pow_self (n := t-3)
@@ -719,7 +719,7 @@ theorem angular_rectangle_cost (big : 6000001 ≤ t) (hi : i ≤ 600002)
       _ ≤ 2^(t^2) := by
         rw [← pow_mul,sq]
         apply Nat.pow_le_pow_right (by decide)
-        refine (Nat.mul_le_mul_left (t-2) (show 600003 ≤ t+2 by omega)).trans ?_
+        refine (Nat.mul_le_mul_left (t-2) (show 1800003 ≤ t+2 by omega)).trans ?_
         have ht : t-2+2=t := by omega
         nlinarith
   calc
@@ -737,18 +737,18 @@ theorem angular_rectangle_cost (big : 6000001 ≤ t) (hi : i ≤ 600002)
       omega
 
 theorem SmallAngles.rectangle_price [FiniteDimensional ℝ E] (big : 6000001 ≤ t)
-    (dim : d ≤ t^300001) (dp : 0 < d) (size : finrank ℝ E ≤ d*t^300001)
+    (dim : d ≤ t^900001) (dp : 0 < d) (size : finrank ℝ E ≤ d*t^900001)
     (h : SmallAngles s f (invPower t i)) (hi : 1 ≤ i) (hj : 1 ≤ j)
-    (room : j+(i+i) = 300002) :
+    (room : j+(i+i) = 900002) :
     s.card ≤ 2^(d*t^(j+3)) := by
   have tp : 0 < t := by omega
   have p := invPower_pos big i
   have cheap : 8*((finrank ℝ E+d*t^j-1:ℕ):ℝ)*invPower t i^2 ≤ ((d*t^j:ℕ):ℝ) := by
     rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _)]
     have a : 8*(finrank ℝ E+d*t^j-1) ≤ (d*t^j)*t^(i+i) := by
-      rw [mul_assoc,← pow_add,room,pow_succ' t 300001,mul_left_comm]
-      refine le_trans (b := 16*(d*t^300001)) ?_ ?_
-      · have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp (show j ≤ 300001 by omega))
+      rw [mul_assoc,← pow_add,room,pow_succ' t 900001,mul_left_comm]
+      refine le_trans (b := 16*(d*t^900001)) ?_ ?_
+      · have := Nat.mul_le_mul_left d (Nat.pow_le_pow_right tp (show j ≤ 900001 by omega))
         omega
       · exact Nat.mul_le_mul_right _ (by omega)
     unfold power
@@ -790,24 +790,24 @@ variable [FiniteDimensional ℝ E]
 set_option exponentiation.threshold 2500000
 variable {t m n : ℕ}
 
-theorem angle_net {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^300001)
-    (dp : 0 < d) (size : finrank ℝ E ≤ d*t^300001)
+theorem angle_net {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^900001)
+    (dp : 0 < d) (size : finrank ℝ E ≤ d*t^900001)
     (h : ∀ i ∈ s, ‖f i‖ = 1) :
-    ∃ r ⊆ s, r.card ≤ 2^(d*t^289729) ∧
-      ∀ i ∈ s, ∃ j ∈ r, invPower t 5138 ≤ ⟪f j,f i⟫ := by
-  let x := 2-2*invPower t 5138
+    ∃ r ⊆ s, r.card ≤ 2^(d*t^865575) ∧
+      ∀ i ∈ s, ∃ j ∈ r, invPower t 17215 ≤ ⟪f j,f i⟫ := by
+  let x := 2-2*invPower t 17215
   have p : 0 ≤ x := by
     unfold x
-    linarith only [invPower_tiny big (by decide : 1 ≤ 5138)]
+    linarith only [invPower_tiny big (by decide : 1 ≤ 17215)]
   obtain ⟨r,hr,apart,close⟩ := net_exists s f (Real.sqrt_nonneg x)
-  have code : SmallAngles r f (invPower t 5138) := by
+  have code : SmallAngles r f (invPower t 17215) := by
     refine ⟨fun i hi => h i (hr hi),?_⟩
     intro i hi j hj ne
     have a := pow_le_pow_left₀ (Real.sqrt_nonneg x) (apart i hi j hj ne).le 2
     rw [Real.sq_sqrt p,norm_sub_sq_real,h i (hr hi),h j (hr hj)] at a
     unfold x at a
     linarith
-  refine ⟨r,hr,code.rectangle_price (j := 289726) big dim dp size (by decide) (by decide) (by decide),?_⟩
+  refine ⟨r,hr,code.rectangle_price (j := 865572) big dim dp size (by decide) (by decide) (by decide),?_⟩
   intro i hi
   obtain ⟨j,hj,d⟩ := close i hi
   refine ⟨j,hj,?_⟩
@@ -819,14 +819,14 @@ theorem angle_net {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^300001)
 
 variable [Finite I] {F : Type} [NormedAddCommGroup F]
 
-theorem angle_cluster {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^300001)
-    (dp : 0 < d) (size : finrank ℝ E ≤ d*t^300001)
+theorem angle_cluster {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^900001)
+    (dp : 0 < d) (size : finrank ℝ E ≤ d*t^900001)
     (h : ∀ i ∈ s, ‖f i‖ = 1) (ne : s.Nonempty) (A : I → F) (ρ : ℝ) :
-    ∃ r ⊆ s, ∃ j ∈ s, cost s A ρ ≤ 2^(d*t^289729)*cost r A ρ ∧
-      ∀ i ∈ r, invPower t 5138 ≤ ⟪f j,f i⟫ := by
+    ∃ r ⊆ s, ∃ j ∈ s, cost s A ρ ≤ 2^(d*t^865575)*cost r A ρ ∧
+      ∀ i ∈ r, invPower t 17215 ≤ ⟪f j,f i⟫ := by
   classical
   obtain ⟨b,hb,c,v⟩ := angle_net big dim dp size h
-  have ex (i : I) : ∃ j, i ∈ s → j ∈ b ∧ invPower t 5138 ≤ ⟪f j,f i⟫ := by
+  have ex (i : I) : ∃ j, i ∈ s → j ∈ b ∧ invPower t 17215 ≤ ⟪f j,f i⟫ := by
     by_cases u : i ∈ s
     · obtain ⟨j,hj,w⟩ := v i u
       exact ⟨j,fun _ => ⟨hj,w⟩⟩
@@ -834,7 +834,7 @@ theorem angle_cluster {d : ℕ} (big : 6000001 ≤ t) (dim : d ≤ t^300001)
   choose g hg using ex
   obtain ⟨l,injl⟩ := number_labels I
   obtain ⟨r,sub,⟨i,hi⟩,p,m⟩ := select_color (fun k => l (g k)) s A ρ ne
-  have k : (s.image (fun k => l (g k))).card ≤ 2^(d*t^289729) := by
+  have k : (s.image (fun k => l (g k))).card ≤ 2^(d*t^865575) := by
     refine (card_le_card (t := b.image l) ?_).trans (card_image_le.trans c)
     intro a ha
     obtain ⟨z,hz,rfl⟩ := mem_image.mp ha

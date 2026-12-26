@@ -39,9 +39,9 @@ theorem kernel_action (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (p : P = forbidden J K Q)
     (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (f : ‖A‖ ≤ 1) (cost : ‖frame (A-1)‖^2 ≤ 1/32)
-    (fee : dR E*(tower t 487810)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 495810)⁻¹ ≤ 1/32)
     (unit : ‖x‖ ≤ 1) (hit : ∀ i ∈ law.atoms, ‖adjoint A (i.2⁻¹ x)‖ ≤ δ) :
-    ‖Pᗮ.starProjection x‖^2 ≤ 4*(δ^2 + dR E*(tower t 487810)⁻¹) := by
+    ‖Pᗮ.starProjection x‖^2 ≤ 4*(δ^2 + dR E*(tower t 495810)⁻¹) := by
   have g : ‖adjoint A‖ ≤ 1 := (adjoint.norm_map _).le.trans f
   have a : ‖frame (adjoint A-1)‖^2 ≤ 1/32 := by
     rw [← adjoint_one (𝕜 := ℝ) (E := E),← map_sub,ray_frame_adjoint]
@@ -55,15 +55,15 @@ theorem kernel_action (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
       (pow_le_pow_left₀ (norm_nonneg _) (hit i hi) 2) (law.pos _ hi)
   have w := shift_kernel big h unit g v
   have z := kernel_diff law (adjoint A) q
-  linarith only [d,u,w,z,mul_nonneg (dR_nonneg E) (inv_nonneg.mpr (tower_pos t 487810).le)]
+  linarith only [d,u,w,z,mul_nonneg (dR_nonneg E) (inv_nonneg.mpr (tower_pos t 495810).le)]
 
 theorem kernel_restrict (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (s : ScalarList J K) (p : P = forbidden J K Q)
     (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
     (f : ‖A‖ ≤ 1) (cost : ‖frame (A-1)‖^2 ≤ 1/32)
-    (fee : dR E*(tower t 487810)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 495810)⁻¹ ≤ 1/32)
     (u : ‖M‖ ≤ 2) (hit : ∀ i ∈ law.atoms, ‖M*op i.2*A‖ ≤ δ)
-    (c : 0 ≤ ε) (r : 16*(δ^2 + dR E*(tower t 487810)⁻¹) ≤ ε^2) :
+    (c : 0 ≤ ε) (r : 16*(δ^2 + dR E*(tower t 495810)⁻¹) ≤ ε^2) :
     ‖M*Pᗮ.starProjection‖ ≤ ε := by
   rw [← adjoint.norm_map (M*Pᗮ.starProjection),transpose_mul,proj_adj]
   refine opNorm_le_of_unit_norm c (fun x nx => ?_)
@@ -124,10 +124,10 @@ variable [Nontrivial E] [DecidableEq (Rot E)] {ρ : ℝ}
 theorem ArcControl.uniform (g : ArcControl E C J K r η δ ρ)
     (big : 6000001 ≤ t) (h : MomentLaw law t Q J K)
     (p : P = forbidden J K Q) (dim : 8*finrank ℝ Q + 8 ≤ finrank ℝ E)
-    (fee : dR E*(tower t 487810)⁻¹ ≤ 1/32)
+    (fee : dR E*(tower t 495810)⁻¹ ≤ 1/32)
     (near : NearOn (U⁻¹*V) 1 (r+r) (3*η))
     (inside : ∀ i ∈ law.atoms, (X*i.2)⁻¹*(U⁻¹*V)*(X*i.2) ∈ C)
-    (c : 0 ≤ ε) (a : 16*(δ^2 + dR E*(tower t 487810)⁻¹) ≤ ε^2) :
+    (c : 0 ≤ ε) (a : 16*(δ^2 + dR E*(tower t 495810)⁻¹) ≤ ε^2) :
     ‖(op V-op U)*op X*Pᗮ.starProjection‖ ≤ ε := by
   obtain ⟨A,f,cost,small⟩ := g.stable
   refine kernel_restrict big h g.scalar p dim f cost fee ?_ ?_ c a
@@ -226,7 +226,7 @@ set_option exponentiation.threshold 25000000
 variable {i h e d j N L : ℕ} {big : 6000001 ≤ t}
 
 theorem arc_design_small (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
-    (d:ℝ) * (tower t 487810)⁻¹ ≤ invPower t 5000000 := by
+    (d:ℝ) * (tower t 495810)⁻¹ ≤ invPower t 5000000 := by
   rw [invPower,← div_eq_mul_inv,← one_div,div_le_div_iff₀ (tower_pos _ _) (power_pos big _),one_mul]
   have q : (d:ℝ) ≤ power t 3000001 := Nat.cast_le.mpr hi
   refine (mul_le_mul_of_nonneg_right q (power_pos big _).le).trans ?_
@@ -234,8 +234,8 @@ theorem arc_design_small (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
   exact polynomial_le_tower big (by decide) _ (by decide)
 
 theorem arc_precision (big : 6000001 ≤ t) (hi : d ≤ t^3000001) :
-    (d:ℝ)*(tower t 487810)⁻¹ ≤ 1/32 ∧
-      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 487810)⁻¹) ≤ (invPower t 2108799)^2 := by
+    (d:ℝ)*(tower t 495810)⁻¹ ≤ 1/32 ∧
+      16*(((tower t 40)⁻¹)^2 + (d:ℝ)*(tower t 495810)⁻¹) ≤ (invPower t 2108799)^2 := by
   have h := arc_design_small big hi
   have p : ((tower t 40)⁻¹)^2 ≤ invPower t 5000000 := by
     rw [inv_pow,invPower]
@@ -352,7 +352,7 @@ variable [Finite I] [DecidableEq (Rot E)]
 theorem Design.terminal_crude (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K)
     (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 5110005 ≤ e+k+m)
-    (room : j ≤ t^487650) (mesh : Mesh J ((relatives S R)^orbitLength t q j) b₀) :
+    (room : j ≤ t^495650) (mesh : Mesh J ((relatives S R)^orbitLength t q j) b₀) :
     b₀.card ≤ 2^(finrank ℝ E*t^(k-1)*t^m) := by
   let := Ready.nontrivial p
   have low : fixedR t ≤ 1 := dyadic_small _ _
@@ -400,7 +400,7 @@ theorem Design.telescope_mesh (p : Ready big i h S R J K)
 theorem Design.arc_window (p : Ready big i h S R J K)
     (d : Design law Q q t i h S R J K)
     (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 5110005 ≤ e+k+m)
-    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^487650)
+    (low : 54 ≤ k) (z : ℕ) (room : z+t^m ≤ t^495650)
     (b : Early ((relatives S R)^gapSpan t q (z+t^m)) J (arcThreshold t e) θ) :
     ∃ j, z ≤ j ∧ j < z+t^m ∧ ∃ a c : Finset (Rot E),
       Mesh J ((relatives S R)^orbitLength t q j) a ∧
@@ -755,7 +755,7 @@ variable {i h q j k n : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
 
 structure ArcOrbit (D : Finset (Rot E)) (t q j : ℕ) (P : Submodule ℝ E)
     (b c : Finset (Rot E)) : Prop where
-  step : j < t^487650
+  step : j < t^495650
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b 1
   net : ArcNet D t (orbitLength t q j) P c
@@ -809,7 +809,7 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
   {law : Law E} {i h q : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {a b c D : Finset (Rot E)}
 
-theorem opening_edge (e : ℕ) : 2*openIndex e ≤ max 2016 (2*((e-2513500)/3)+30) := by
+theorem opening_edge (e : ℕ) : 2*openIndex e ≤ max 2016 (2*((e-2505500)/3)+30) := by
   unfold openIndex
   omega
 

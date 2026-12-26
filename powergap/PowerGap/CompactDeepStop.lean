@@ -23,38 +23,38 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {ρ : ℝ}
 variable [DecidableEq (Rot F)]
 
-def deep_start (v : ℕ) := Deep.stageCount v-v^3642
+def deep_start (v : ℕ) := Deep.stageCount v-v^7393
 
-theorem deep_slots (big : 6000001 ≤ v) (lo : v^287231 ≤ d) (hi : d ≤ v^290428) :
+theorem deep_slots (big : 6000001 ≤ v) (lo : v^858165 ≤ d) (hi : d ≤ v^867653) :
     deep_start v + blockDepth v Deep.blockRank d ≤ Deep.stageCount v := by
   let e := Nat.log v d
   have p : 1 < v := by omega
-  have l : 287231 ≤ e := Nat.le_log_of_pow_le p lo
-  have h : e ≤ 290428 := (Nat.log_mono_right hi).trans_eq (Nat.log_pow p _)
-  have z := Deep.rank_time big (by omega : 287229 ≤ e) (by omega : e ≤ 300001)
+  have l : 858165 ≤ e := Nat.le_log_of_pow_le p lo
+  have h : e ≤ 867653 := (Nat.log_mono_right hi).trans_eq (Nat.log_pow p _)
+  have z := Deep.rank_time big (by omega : 858163 ≤ e) (by omega : e ≤ 900001)
     (rfl : Nat.log v d = e)
-  have cost : blockDepth v Deep.blockRank d + 2 ≤ v^3642 := by
+  have cost : blockDepth v Deep.blockRank d + 2 ≤ v^7393 := by
     refine z.trans (Nat.pow_le_pow_right p.le ?_)
     unfold Deep.blockRank Deep.splitAt
     split <;> omega
-  have space : v^3642 ≤ Deep.stageCount v := Nat.pow_le_pow_right p.le (by decide : 3642 ≤ 3642)
+  have space : v^7393 ≤ Deep.stageCount v := Nat.pow_le_pow_right p.le (by decide : 7393 ≤ 7393)
   unfold deep_start
   omega
 
 theorem deep_delta (big : 6000001 ≤ v) (start : deep_start v ≤ j) (hi : j < Deep.stageCount v) :
-    2 ≤ (↑(2^(v^67984):ℕ):ℝ)*(Deep.outer big).δ j := by
+    2 ≤ (↑(2^(v^210715):ℕ):ℝ)*(Deep.outer big).δ j := by
   apply geometric_floor _ hi.le
-  have room : Deep.stageCount v - j + 2 ≤ v^3643 := by
+  have room : Deep.stageCount v - j + 2 ≤ v^7394 := by
     unfold deep_start at start
-    have p := Nat.le_self_pow (by decide : (3642:ℕ) ≠ 0) v
-    have m := Nat.mul_le_mul_right (v^3642) (show 2 ≤ v by omega)
-    rw [pow_succ' v 3642]
+    have p := Nat.le_self_pow (by decide : (7393:ℕ) ≠ 0) v
+    have m := Nat.mul_le_mul_right (v^7393) (show 2 ≤ v by omega)
+    rw [pow_succ' v 7393]
     omega
   refine (Nat.mul_le_mul_right _ room).trans ?_
   rw [← pow_add]
 
 theorem deep_dense (_big : 6000001 ≤ v) (d : ℕ) :
-    d*v^587232 ≤ v^300001*(d*v^287231) := by
+    d*v^1758166 ≤ v^900001*(d*v^858165) := by
   rw [mul_left_comm,← pow_add]
 
 end Sketch

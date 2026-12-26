@@ -167,36 +167,36 @@ theorem tower_mono (big : 6000001 ≤ t) {a b : ℕ} (ab : a ≤ b) :
     tower t a ≤ tower t b :=
   pow_le_pow_right₀ (by norm_num) (Nat.pow_le_pow_right (by omega) ab)
 
-theorem array_size (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (ord : j ≤ t^510230) :
-    (d:ℝ)^j ≤ tower t 510240 := by
+theorem array_size (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (ord : j ≤ t^517330) :
+    (d:ℝ)^j ≤ tower t 517340 := by
   refine (pow_le_pow_left₀ (by positivity) (strong_dim big dim 3 (by decide)) j).trans ?_
   refine (pow_le_pow_right₀ (tower_one _ _) ord).trans ?_
   unfold tower
   rw [← pow_mul,← pow_add]
   exact pow_le_pow_right₀ (by norm_num) (Nat.pow_le_pow_right (by omega) (by decide))
 
-theorem sample_change_cost (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (ord : j ≤ t^510230)
-    {ε : ℝ} (small : ε ≤ (tower t 510250)⁻¹) :
-    ((d:ℝ)^j)^2 * (ε + (d:ℝ)^j*j*(tower t 510250)⁻¹) ≤ (tower t 4)⁻¹ := by
-  let R := tower t 510240
+theorem sample_change_cost (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (ord : j ≤ t^517330)
+    {ε : ℝ} (small : ε ≤ (tower t 517350)⁻¹) :
+    ((d:ℝ)^j)^2 * (ε + (d:ℝ)^j*j*(tower t 517350)⁻¹) ≤ (tower t 4)⁻¹ := by
+  let R := tower t 517340
   have p : 1 ≤ R := tower_one _ _
-  have k : 2 ≤ R := le_trans (by norm_num) (tower_big big 510240 (by decide))
+  have k : 2 ≤ R := le_trans (by norm_num) (tower_big big 517340 (by decide))
   have c : tower t 4 ≤ R := tower_mono big (by decide)
   have a : (d:ℝ)^j ≤ R := array_size big dim ord
   have b : (j:ℝ) ≤ R :=
     (Nat.cast_le.mpr ord).trans (polynomial_le_tower big (by decide) _ (by decide))
-  have z := tower_pos t 510250
+  have z := tower_pos t 517350
   have z' := tower_pos t 4
   have r : 0 < R := by linarith
   have m : (d:ℝ)^j*j ≤ R^2 :=
     (mul_le_mul a b (by positivity) r.le).trans_eq (sq _).symm
   calc
-    _ ≤ ((d:ℝ)^j)^2 * ((tower t 510250)⁻¹ + R^2*(tower t 510250)⁻¹) :=
+    _ ≤ ((d:ℝ)^j)^2 * ((tower t 517350)⁻¹ + R^2*(tower t 517350)⁻¹) :=
       mul_le_mul_of_nonneg_left (add_le_add small
         (mul_le_mul_of_nonneg_right m (by positivity))) (by positivity)
-    _ ≤ R^2*((tower t 510250)⁻¹ + R^2*(tower t 510250)⁻¹) :=
+    _ ≤ R^2*((tower t 517350)⁻¹ + R^2*(tower t 517350)⁻¹) :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) a 2) (by positivity)
-    _ ≤ R^5*(tower t 510250)⁻¹ := by
+    _ ≤ R^5*(tower t 517350)⁻¹ := by
       rw [← one_add_mul,← mul_assoc]
       have q : 1+R^2 ≤ R^3 := by
         nlinarith only [one_le_pow₀ p (n := 2),mul_le_mul_of_nonneg_right k (sq_nonneg R)]
@@ -208,7 +208,7 @@ theorem sample_change_cost (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (ord : 
       exact (mul_le_mul_of_nonneg_left c (by positivity : 0 ≤ R^5)).trans
         ((pow_succ R 5).symm.le.trans (tower_raise big (by decide) (by omega)))
 
-theorem probe_cost (big : 6000001 ≤ t) (ord : j ≤ t^510230) :
+theorem probe_cost (big : 6000001 ≤ t) (ord : j ≤ t^517330) :
     (t^9+3)*((j*t^624000)*d) ≤ d*t^2063968 := by
   have tp : 1 ≤ t := by omega
   have a : t^9+3 ≤ t^10 :=
@@ -233,11 +233,11 @@ theorem probe_cost_pair {m : ℕ} (big : 6000001 ≤ t) (ord : j*t^m ≤ t^20639
   exact Nat.pow_le_pow_right tp (by decide)
 
 theorem test_small (big : 6000001 ≤ t) (hi : i < stageCount t) (h₀ : h ≤ 2) :
-    blockTrack t i h*tower t 510460 ≤ (tower t 510250)⁻¹ := by
-  let B := tower t 510535
+    blockTrack t i h*tower t 517560 ≤ (tower t 517350)⁻¹ := by
+  let B := tower t 517635
   have bp : 1 ≤ B := tower_one _ _
   have p := (block_δ big i).le.trans (block_base big i h)
-  have a := stepError_hold (le_trans (by norm_num) (tower_big big 510535 (by decide)))
+  have a := stepError_hold (le_trans (by norm_num) (tower_big big 517635 (by decide)))
     (block_δ big i).le (block_limit big i) h₀
   have b : 20*B^6*blockTrack t i h ≤ 1 :=
     a.2.trans ((stageCount_range big hi).2.trans (by norm_num))
@@ -578,51 +578,51 @@ theorem capture_dim (big : 6000001 ≤ t) (large : t^2063996 ≤ d) :
     ((pow_succ' t (splitSize t d)).symm.le.trans (split_power big large (by omega)))
 
 theorem capture_cost (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (st : h ≤ 2) :
-    (d:ℝ)^2 * (((tower t 510360)⁻¹)⁻¹*(tower t 510350*(blockTrack t i h*tower t 510460))) ≤
+    (d:ℝ)^2 * (((tower t 517460)⁻¹)⁻¹*(tower t 517450*(blockTrack t i h*tower t 517560))) ≤
       (outer big).τ i-4*blockTrack t i h := by
-  let B := tower t 510535
+  let B := tower t 517635
   let a := blockTrack t i h
   have bp : 1 ≤ B := tower_one _ _
   have b : 0 < B := tower_pos _ _
   have p : 0 ≤ a := (block_δ big i).le.trans (block_base big i h)
   have c : 20*B^6*a ≤ (outer big).τ i :=
-    (stepError_hold (le_trans (by norm_num) (tower_big big 510535 (by decide)))
+    (stepError_hold (le_trans (by norm_num) (tower_big big 517635 (by decide)))
       (block_δ big i).le (block_limit big i) st).2
   rw [inv_inv,le_sub_iff_add_le]
   calc
     _ ≤ B^2 * (B*(B*(a*B))) + 4*a := by
-      have p₁ := tower_pos t 510350
-      have p₂ := tower_pos t 510460
-      have p₃ := tower_pos t 510360
+      have p₁ := tower_pos t 517450
+      have p₂ := tower_pos t 517560
+      have p₃ := tower_pos t 517460
       change _ + 4*a ≤ _
       gcongr
-      · exact strong_dim big dim 510535 (by decide)
+      · exact strong_dim big dim 517635 (by decide)
       all_goals exact tower_mono big (by decide)
     _ = (B^5 + 4)*a := by ring
     _ ≤ _ := le_trans (mul_le_mul_of_nonneg_right (by
       linarith only [one_le_pow₀ bp (n := 5),pow_le_pow_right₀ bp (by decide : 5 ≤ 6)]) p) c
 
 theorem capture_small (big : 6000001 ≤ t) (dim : d ≤ t^3000001) :
-    tower t 510350*((d:ℝ)*(tower t 510360)⁻¹) ≤ ((tower t 510340)⁻¹)^2/4 := by
-  let B := tower t 510350
+    tower t 517450*((d:ℝ)*(tower t 517460)⁻¹) ≤ ((tower t 517440)⁻¹)^2/4 := by
+  let B := tower t 517450
   have bp : 0 < B := tower_pos _ _
-  have c : 4 ≤ B := le_trans (by norm_num) (tower_big big 510350 (by decide))
-  have d' : (d:ℝ) ≤ B := strong_dim big dim 510350 (by decide)
-  have a : tower t 510340 ≤ B := tower_mono big (by decide)
+  have c : 4 ≤ B := le_trans (by norm_num) (tower_big big 517450 (by decide))
+  have d' : (d:ℝ) ≤ B := strong_dim big dim 517450 (by decide)
+  have a : tower t 517440 ≤ B := tower_mono big (by decide)
   rw [inv_pow,← mul_assoc,← div_eq_mul_inv,← one_div,div_div,
     div_le_div_iff₀ (tower_pos _ _) (mul_pos (pow_pos (tower_pos _ _) _) (by norm_num)),one_mul]
-  have p := tower_pos t 510340
+  have p := tower_pos t 517440
   calc
     _ ≤ B*B*(B^2*B) := by gcongr
     _ = B^5 := by ring
     _ ≤ _ := tower_raise big (by decide) (by omega)
 
 theorem capture_large (big : 6000001 ≤ t) (dim : d ≤ t^3000001) :
-    (d:ℝ) < tower t 510350*(((tower t 510340)⁻¹)^2/4) := by
-  let B := tower t 510340
+    (d:ℝ) < tower t 517450*(((tower t 517440)⁻¹)^2/4) := by
+  let B := tower t 517440
   have bp : 0 < B := tower_pos _ _
-  have c : 4 < B := lt_of_lt_of_le (by norm_num) (tower_big big 510340 (by decide))
-  have d' : (d:ℝ) ≤ B := strong_dim big dim 510340 (by decide)
+  have c : 4 < B := lt_of_lt_of_le (by norm_num) (tower_big big 517440 (by decide))
+  have d' : (d:ℝ) ≤ B := strong_dim big dim 517440 (by decide)
   rw [inv_pow,← one_div,div_div,← mul_div_assoc,mul_one,
     lt_div_iff₀ (mul_pos (pow_pos bp _) (by norm_num))]
   calc
@@ -651,7 +651,7 @@ variable {t i h m d : ℕ}
 
 theorem mass_scale_floor (big : 6000001 ≤ t) (i : ℕ) :
     (tower t 2058000)⁻¹ ≤ (outer big).δ i := by
-  let z := tower t 510550
+  let z := tower t 517650
   have p : 1 ≤ z := tower_one _ _
   have tp : 1 ≤ t := by omega
   have cheap := stage_total big
@@ -677,62 +677,62 @@ theorem mass_record {d : ℕ} (big : 6000001 ≤ t) (dim : m ≤ t^(pairIndex t 
   exact Nat.pow_le_pow_right tp (record_index t d)
 
 theorem mass_fit (big : 6000001 ≤ t) (i h : ℕ) :
-    (tower t 2058000)⁻¹+2*(blockTrack t i h*tower t 510510) ≤
-      blockTrack t i h*tower t 510515 := by
+    (tower t 2058000)⁻¹+2*(blockTrack t i h*tower t 517610) ≤
+      blockTrack t i h*tower t 517615 := by
   have a := (mass_scale_floor big i).trans (block_base big i h)
-  have b : 3*tower t 510510 ≤ tower t 510515 := by
-    have e := le_trans (show (3:ℝ) ≤ 80000 by norm_num) (tower_big big 510510 (by decide))
+  have b : 3*tower t 517610 ≤ tower t 517615 := by
+    have e := le_trans (show (3:ℝ) ≤ 80000 by norm_num) (tower_big big 517610 (by decide))
     exact (mul_le_mul_of_nonneg_right e (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
   have p := (block_δ big i).le.trans (block_base big i h)
-  have j := le_mul_of_one_le_right p (tower_one t 510510)
+  have j := le_mul_of_one_le_right p (tower_one t 517610)
   linarith only [a,j,mul_le_mul_of_nonneg_left b p]
 
 theorem mass_fits (big : 6000001 ≤ t) (i h : ℕ) :
-    (tower t 2058000)⁻¹+2*(blockTrack t i h*tower t 510510) ≤
-      blockTrack t i h*tower t 510535 := by
+    (tower t 2058000)⁻¹+2*(blockTrack t i h*tower t 517610) ≤
+      blockTrack t i h*tower t 517635 := by
   have a := (mass_scale_floor big i).trans (block_base big i h)
-  have b : 3*tower t 510510 ≤ tower t 510535 := by
-    have e := le_trans (show (3:ℝ) ≤ 80000 by norm_num) (tower_big big 510510 (by decide))
+  have b : 3*tower t 517610 ≤ tower t 517635 := by
+    have e := le_trans (show (3:ℝ) ≤ 80000 by norm_num) (tower_big big 517610 (by decide))
     exact (mul_le_mul_of_nonneg_right e (tower_pos _ _).le).trans
       ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
   have p := (block_δ big i).le.trans (block_base big i h)
-  have j := le_mul_of_one_le_right p (tower_one t 510510)
+  have j := le_mul_of_one_le_right p (tower_one t 517610)
   linarith only [a,j,mul_le_mul_of_nonneg_left b p]
 
 theorem mass_capture (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (st : h ≤ 2) :
-    (d:ℝ)^2 * (((tower t 510360)⁻¹)⁻¹*(tower t 510350*(blockTrack t i h*tower t 510525))) ≤
+    (d:ℝ)^2 * (((tower t 517460)⁻¹)⁻¹*(tower t 517450*(blockTrack t i h*tower t 517625))) ≤
       (outer big).τ i-4*blockTrack t i h := by
-  let B := tower t 510535
+  let B := tower t 517635
   let a := blockTrack t i h
   have bp : 1 ≤ B := tower_one _ _
   have b : 0 < B := tower_pos _ _
   have p : 0 ≤ a := (block_δ big i).le.trans (block_base big i h)
   have c : 20*B^6*a ≤ (outer big).τ i :=
-    (stepError_hold (le_trans (by norm_num) (tower_big big 510535 (by decide)))
+    (stepError_hold (le_trans (by norm_num) (tower_big big 517635 (by decide)))
       (block_δ big i).le (block_limit big i) st).2
   rw [inv_inv,le_sub_iff_add_le]
   calc
     _ ≤ B^2 * (B*(B*(a*B))) + 4*a := by
-      have p₁ := tower_pos t 510350
-      have p₂ := tower_pos t 510525
-      have p₃ := tower_pos t 510360
+      have p₁ := tower_pos t 517450
+      have p₂ := tower_pos t 517625
+      have p₃ := tower_pos t 517460
       change _ + 4*a ≤ _
       gcongr
-      · exact strong_dim big dim 510535 (by decide)
+      · exact strong_dim big dim 517635 (by decide)
       all_goals exact tower_mono big (by decide)
     _ = (B^5 + 4)*a := by ring
     _ ≤ _ := le_trans (mul_le_mul_of_nonneg_right (by
       linarith only [one_le_pow₀ bp (n := 5),pow_le_pow_right₀ bp (by decide : 5 ≤ 6)]) p) c
 
 theorem mass_peel (big : 6000001 ≤ t) (dim : d ≤ t^3000001) (i h : ℕ) :
-    8*(d:ℝ)^4*(blockTrack t i h*tower t 510515) ≤ blockTrack t i h*tower t 510525 := by
-  let A := tower t 510515
+    8*(d:ℝ)^4*(blockTrack t i h*tower t 517615) ≤ blockTrack t i h*tower t 517625 := by
+  let A := tower t 517615
   let w := blockTrack t i h
   have e : 0 ≤ w := (block_δ big i).le.trans (block_base big i h)
   have p : 0 < A := tower_pos _ _
-  have r : 8 ≤ A := le_trans (by norm_num) (tower_big big 510515 (by decide))
-  have v : (d:ℝ) ≤ A := strong_dim big dim 510515 (by decide)
+  have r : 8 ≤ A := le_trans (by norm_num) (tower_big big 517615 (by decide))
+  have v : (d:ℝ) ≤ A := strong_dim big dim 517615 (by decide)
   calc
     _ ≤ A*A^4*(w*A) := by change 8*(d:ℝ)^4*(w*A) ≤ _; gcongr
     _ = w*A^6 := by ring
@@ -847,9 +847,9 @@ theorem rigid_rel (a : Ready big i h s U J K) :
 
 theorem common (a : Ready big i h s U J K) :
     ∃ Q : Submodule ℝ E, finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)) ∧
-      Captures (relatives s U) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 510460)
-        (tower t 510340)⁻¹ Q := by
-  apply CaptureBudget.common (m := 2^(t^510350)) (g := (tower t 510360)⁻¹)
+      Captures (relatives s U) id (t^(splitSize t (finrank ℝ E))) (blockTrack t i h*tower t 517560)
+        (tower t 517440)⁻¹ Q := by
+  apply CaptureBudget.common (m := 2^(t^517450)) (g := (tower t 517460)⁻¹)
     (τ := (outer big).τ i-4*blockTrack t i h)
   have p := (block_δ big i).le.trans (block_base big i h)
   refine ⟨rigid_rel a,capture_dim big a.rank,mul_nonneg p (tower_pos _ _).le,

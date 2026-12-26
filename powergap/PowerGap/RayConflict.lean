@@ -35,7 +35,7 @@ theorem Design.observed_gap_ascent {s : ℕ} (scale : BlockScale t (finrank ℝ 
     (o : ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c) (step : j ≤ n)
     (res : WindowReserve (relatives s₀ R) t q j s)
     (lo : 50 < b₀) (top : b₀ ≤ 623116)
-    (sharp : 2*gapIndex b₀ ≤ min 510016 (max 2016 (min e 3000001-2234500+16)))
+    (sharp : 2*gapIndex b₀ ≤ min 505266 (max 2016 (min e 3000001-2242000+16)))
     (fit : (gapIndex b₀-3)+8 < 311577)
     (none : GapAt t e (gapIndex b₀) ((relatives s₀ R)^gapSpan t q n) J)
     (price : c.card ≤ 2^(2*(finrank ℝ E*t^(gapCharge (gapIndex b₀)+s)))*b.card)

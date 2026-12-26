@@ -860,17 +860,17 @@ theorem scale_small (big : 6000001 ≤ t) : 2000000*invPower t 100 ≤ 1 := by
   have a := invPower_gain big (by decide : 1 < 100) (by norm_num : (4:ℝ) ≤ 6000001)
   linarith only [a,invPower_tiny big (by decide : 1 ≤ 1)]
 
-theorem steps_fit (big : 6000001 ≤ t) (low : invPower t 28922 ≤ ρ)
+theorem steps_fit (big : 6000001 ≤ t) (low : invPower t 91550 ≤ ρ)
     (small : 1000000*(n:ℝ)*ρ^2 ≤ 1) :
-    n*(4*1+1) ≤ t^57845 := by
+    n*(4*1+1) ≤ t^183101 := by
   have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
-  rw [sq,invPower_mul,show 28922+28922 = 57844 by decide] at a
-  have b : (n:ℝ)*invPower t 57844 ≤ 1 := by
+  rw [sq,invPower_mul,show 91550+91550 = 183100 by decide] at a
+  have b : (n:ℝ)*invPower t 183100 ≤ 1 := by
     linarith only [mul_le_mul_of_nonneg_left a (Nat.cast_nonneg (α := ℝ) n),
       small,mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (sq_nonneg ρ)]
   rw [invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),one_mul] at b
-  have d : n ≤ t^57844 := by unfold power at b; exact_mod_cast b
-  rw [show 57845 = 57844+1 by decide,pow_succ]
+  have d : n ≤ t^183100 := by unfold power at b; exact_mod_cast b
+  rw [show 183101 = 183100+1 by decide,pow_succ]
   exact Nat.mul_le_mul d (by omega)
 
 theorem scale_span {a b : ℕ} (big : 6000001 ≤ t) (ha : 1 ≤ a) (hb : b ≤ t) :

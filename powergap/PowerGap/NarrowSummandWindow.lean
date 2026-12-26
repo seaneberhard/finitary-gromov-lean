@@ -103,7 +103,7 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
     (smin : 1 ≤ i) (smax : i ≤ 3000001)
-    (cap : j+5 ≤ 502360+1579200) (room : 1579222 ≤ j)
+    (cap : j+5 ≤ 503760+1577800) (room : 1577822 ≤ j)
     (size : finrank ℝ F ≤ finrank ℝ E*t^l)
     (lo : j ≤ l) (hi : l ≤ 3000001) (angle : l < j+(i-1+(i-1)))
     (v : I → F) (unit : ∀ x ∈ S, ‖v x‖ = 1)
@@ -112,23 +112,23 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (by decide : 0 < 2)
-    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 498461 ≠ 0) _))
-    (by decide : 3 ≤ 1579200) (by decide)
-    (screen_arithmetic_CheapScreen scale.lo) (by decide : 3 < 502360)
-    (by decide : 502360 < 502361)
+    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 499861 ≠ 0) _))
+    (by decide : 3 ≤ 1577800) (by decide)
+    (screen_arithmetic_CheapScreen scale.lo) (by decide : 3 < 503760)
+    (by decide : 503760 < 503761)
   have safe : EarlyFamily D J (arcLength t) 2 S R := by
     intro x hx y hy
     have u := p x hx y hy
     exact ⟨u.central,fun k hk => u.powers k (hk.trans (Nat.mul_le_mul_right _ (openingPowers_two big)))⟩
-  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 1579200
-  have decay : (tower t 502360)⁻¹^(finrank ℝ E*t^1579200) ≤
+  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 1577800
+  have decay : (tower t 503760)⁻¹^(finrank ℝ E*t^1577800) ≤
       invPower t (i-1+1)^(finrank ℝ E*t^j) := by
     refine le_trans ?_ (resonance_decay_at big (scale.large big) cap (by omega))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
   refine w.card (i := i-1) (j := j) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) S R safe thin v unit scale.max size
-    (by omega : 2+(1579200+1+19) ≤ j) lo hi angle deg decay ?_
+    (by omega : 2+(1577800+1+19) ≤ j) lo hi angle deg decay ?_
   intro x hx y hy ne
   have m := EarlyOrbit.mem (safe x hx y hy) (by decide) (arcLength_pos t)
   rcases le_or_gt (bias J (((R x)⁻¹*R y)^2)) (1/100) with a|a
@@ -554,7 +554,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 25000000
 
 theorem orbit_projected_rank (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
-    (top : e < 2498500) (fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2498500)/3)+16)) (h : SparseAd t e W H) :
+    (top : e < 2497100) (fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2497100)/3)+16)) (h : SparseAd t e W H) :
     finrank ℝ H ≤ finrank ℝ E*t^(2079299-i) := by
   have room := projected_level big top scale.lower fit rank
   refine h.2.1.trans ?_
@@ -569,7 +569,7 @@ variable [Nontrivial E]
 theorem SafeFamily.projected (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
-    (fit : i+2 ≤ 311557) (lo : 1579222 ≤ j) (hi : j ≤ 2079399)
+    (fit : i+2 ≤ 311557) (lo : 1577822 ≤ j) (hi : j ≤ 2079399)
     (pos : 1 ≤ i) (angle : max j (2079299-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
     (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(2079299-i))
     (moved : ∀ x ∈ S, ‖Y (point (R x))-point (R x)‖ ≤ invPower t (i+2)) :
@@ -654,7 +654,7 @@ theorem Ready.gap_orbit (p : Ready big i h s₀ R J K) (step : j ≤ n)
 theorem gap_wide_twelve (big : 6000001 ≤ t) (q : ℕ) (step : j ≤ n) :
     12*orbitLength t q j ≤ gapSpan t q n := by
   have a : 6 ≤ openingPowers t :=
-    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 498363 ≠ 0) _)
+    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 499763 ≠ 0) _)
   have b := a.trans (Nat.le_mul_of_pos_right _
     (Nat.mul_pos (by decide : 0 < 2) (arcLength_pos t)))
   rw [show 12*orbitLength t q j = 2*orbitLength t q j*6 by ring]
@@ -710,7 +710,7 @@ theorem Ready.common (p : Ready big i h s R J K)
   refine pow_subset_pow_right (Ready.has_one p) (le_trans ?_ fits) x
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
-  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 502361)
+  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 503761)
   rw [Nat.sub_add_cancel (show 1 ≤ openingPowers t from le_trans (by decide : 1 ≤ 2)
     (openingPowers_two big))] at v
   exact (Nat.mul_le_mul hk hn).trans v

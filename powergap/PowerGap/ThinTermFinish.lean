@@ -23,11 +23,11 @@ set_option exponentiation.threshold 120000000
 variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
-def lastHorizon (u : ℕ) := (2:ℕ)^(u^172840)
+def lastHorizon (u : ℕ) := (2:ℕ)^(u^168840)
 
 theorem terminal_lengths (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
     bothTurns t ≤ lastHorizon u ∧
-    firstTurn t * 2^(u^172636) + firstTurn t * 2^(u^172636) ≤ lastHorizon u := by
+    firstTurn t * 2^(u^168636) + firstTurn t * 2^(u^168636) ≤ lastHorizon u := by
   have tp : 0 < t := by omega
   have b := big.trans ((Nat.le_self_pow (by decide) _).trans lo)
   have up : 0 < u := by omega
@@ -36,9 +36,9 @@ theorem terminal_lengths (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
   rw [firstTurn,← two_mul,← pow_add,← pow_succ']
   apply Nat.pow_le_pow_right (by decide)
   have e := ((Nat.pow_le_pow_right tp (by decide : 8 ≤ 13700000)).trans lo).trans
-    (Nat.le_self_pow (by decide : (172636:ℕ) ≠ 0) u)
-  have p : 1 ≤ u^172636 := one_le_pow₀ (by omega)
-  have j := Summand.step b (by decide : 172636 < 172840) (by decide : 3 ≤ 6000001)
+    (Nat.le_self_pow (by decide : (168636:ℕ) ≠ 0) u)
+  have p : 1 ≤ u^168636 := one_le_pow₀ (by omega)
+  have j := Summand.step b (by decide : 168636 < 168840) (by decide : 3 ≤ 6000001)
   omega
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -47,9 +47,9 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem terminal_range (one : 1 ∈ T) (sym : T⁻¹ = T)
     (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
     T ⊆ T^(lastHorizon u) ∧ T^(bothTurns t) ⊆ T^(lastHorizon u) ∧
-      (T^(firstTurn t))^(2^(u^172636)) ⊆ T^(lastHorizon u) ∧
-      ∀ U ∈ (T^(firstTurn t))^(2^(u^172636)),
-      ∀ V ∈ (T^(firstTurn t))^(2^(u^172636)), U⁻¹*V ∈ T^(lastHorizon u) := by
+      (T^(firstTurn t))^(2^(u^168636)) ⊆ T^(lastHorizon u) ∧
+      ∀ U ∈ (T^(firstTurn t))^(2^(u^168636)),
+      ∀ V ∈ (T^(firstTurn t))^(2^(u^168636)), U⁻¹*V ∈ T^(lastHorizon u) := by
   obtain ⟨a,b'⟩ := terminal_lengths big lo
   rw [← pow_mul]
   refine ⟨?_,pow_subset_pow_right one a,pow_subset_pow_right one ((Nat.le_add_right _ _).trans b'),
@@ -429,8 +429,8 @@ variable {L : Type} {F'' : L → Type} [DecidableEq L] [∀ i, NormedAddCommGrou
   {H' : Subgroup (Rot E)} {R' : ∀ i, Rot E → Rot (F'' i)} {b' : Finset L}
 
 theorem terminal_window (up : 2 ≤ u) :
-    2^(u^172630)*2^(u^172630) ≤ (2:ℕ)^(u^172636) ∧
-      ((↑(2^(u^172630) : ℕ)):ℝ)*wordEps (u^172648) ≤ wordEps (u^172642) := by
+    2^(u^168630)*2^(u^168630) ≤ (2:ℕ)^(u^168636) ∧
+      ((↑(2^(u^168630) : ℕ)):ℝ)*wordEps (u^168648) ≤ wordEps (u^168642) := by
   have d (x y : ℕ) (h : x < y) : u^x+u^x ≤ u^y := by
     rw [← two_mul]
     exact (Nat.mul_le_mul_right _ up).trans ((pow_succ' u x).symm.trans_le
@@ -439,7 +439,7 @@ theorem terminal_window (up : 2 ≤ u) :
   · rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (d _ _ (by decide))
   exact wordEps_mul le_rfl ((Nat.add_le_add_right
-    (Nat.pow_le_pow_right (by omega : 0 < u) (by decide : 172630 ≤ 172642)) _).trans
+    (Nat.pow_le_pow_right (by omega : 0 < u) (by decide : 168630 ≤ 168642)) _).trans
       (d _ _ (by decide)))
 
 set_option maxHeartbeats 800000 in
@@ -449,8 +449,8 @@ theorem terminal_chain
     (act' : Actions H' R') (sub' : ∀ X ∈ C, X ∈ H')
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^172636)) (invPower (u^18000000) 5) (wordEps (u^172618)))
-    (pay : FineCells (C^(2^(u^172636))) (wordEps (101*u^172600)) (invPower (u^18000000) 5) (2^B))
+    (gap : CentralGap C (2^(u^168636)) (invPower (u^18000000) 5) (wordEps (u^168618)))
+    (pay : FineCells (C^(2^(u^168636))) (wordEps (101*u^168600)) (invPower (u^18000000) 5) (2^B))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^18000000) 5))
     (many : 2^(u^3*(u^3*B)) ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
@@ -458,9 +458,9 @@ theorem terminal_chain
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ n)
     (dims' : ∀ i ∈ b', finrank ℝ (F'' i) ≤ m)
     (rich : u*u^3000001 ≤ B) :
-    ∃ W ⊆ C^(2^(u^172636)), UDSeparated W (invPower (u^18000000) 5) ∧
-      (∀ X ∈ W, Motion P c X (wordEps (u^172642))) ∧
-      (∀ X ∈ W, Motion R' b' X (wordEps (u^172642))) ∧ 2^B ≤ W.card := by
+    ∃ W ⊆ C^(2^(u^168636)), UDSeparated W (invPower (u^18000000) 5) ∧
+      (∀ X ∈ W, Motion P c X (wordEps (u^168642))) ∧
+      (∀ X ∈ W, Motion R' b' X (wordEps (u^168642))) ∧ 2^B ≤ W.card := by
   have tu := (Nat.le_self_pow (by decide : (13700000:ℕ) ≠ 0) t).trans lo
   have up : 2 ≤ u := by omega
   have pos : 0 < u := by omega
@@ -468,23 +468,23 @@ theorem terminal_chain
     Nat.pow_le_pow_right (by decide) (Nat.pow_le_pow_right pos h)
   have b₀ : B ≤ u^3*B := Nat.le_mul_of_pos_left _ (by positivity)
   have b₁ := Nat.mul_le_mul_left (u^3) b₀
-  have smaller := pow_subset_pow_right one (cmp 172630 172636 (by decide))
+  have smaller := pow_subset_pow_right one (cmp 168630 168636 (by decide))
   obtain ⟨T₁,h₁,y₁,e₁⟩ := (first.mono b₀ le_rfl le_rfl).transfer act sub one sym
     big lo hi dim (fun _ x h _ y => gap _ (smaller x) h _ (smaller y))
     (fun A a d X x g => (pay A (a.trans (pow_subset_pow_right one
       (cmp _ _ (by decide)))) d X x g).trans (Nat.pow_le_pow_right (by decide) (b₀.trans b₁)))
     inside sep many norm dims (rich.trans b₀)
-  have a : symmetric T₁ ⊆ C^(2^(u^172630)) :=
+  have a : symmetric T₁ ⊆ C^(2^(u^168630)) :=
     sym_subset one sym (h₁.trans (filter_subset _ _))
   have st : 1 ∈ symmetric T₁ ∧ (symmetric T₁)⁻¹ = symmetric T₁ ∧ T₁ ⊆ symmetric T₁ :=
     addInverses_properties T₁
   obtain ⟨limit,small⟩ := terminal_window up
-  have words : (symmetric T₁)^(2^(u^172630)) ⊆ C^(2^(u^172636)) :=
+  have words : (symmetric T₁)^(2^(u^168630)) ⊆ C^(2^(u^168636)) :=
     fun _ x => pow_subset_pow_right one limit (word_charge a x)
   obtain ⟨W,v,f,r⟩ := second.transfer act' (fun _ x => closed_word sub' (a x))
     st.1 st.2.1 big lo hi dim (gap.words one a limit)
     (fun A l d X x g => (pay A (l.trans ((pow_subset_pow_right st.1
-      (cmp 172618 172630 (by decide))).trans words)) d X x g).trans
+      (cmp 168618 168630 (by decide))).trans words)) d X x g).trans
         (Nat.pow_le_pow_right (by decide) b₀))
     st.2.2 y₁ e₁ norm' dims' rich
   have inside' := v.trans (filter_subset _ _)
@@ -529,12 +529,12 @@ theorem terminal_reject
     (sub' : ∀ X ∈ C, X ∈ subspaceGroup (tailAxes Y c))
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^172636)) (invPower (u^18000000) 5) (wordEps (u^172618)))
-    (pay : FineCells (C^(2^(u^172636))) (wordEps (101*u^172600)) (invPower (u^18000000) 5) (2^B₀))
+    (gap : CentralGap C (2^(u^168636)) (invPower (u^18000000) 5) (wordEps (u^168618)))
+    (pay : FineCells (C^(2^(u^168636))) (wordEps (101*u^168600)) (invPower (u^18000000) 5) (2^B₀))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^18000000) 5))
     (many : 2^(u^3*(u^3*B₀)) ≤ S.card)
     (rich : u*u^3000001 ≤ B₀)
-    (tiny : 2*dR E*wordEps (u^172642) ≤ invPower (u^18000000) 5) :
+    (tiny : 2*dR E*wordEps (u^168642) ≤ invPower (u^18000000) 5) :
     False := by
   have a : TermPayment u B₀ (2*m) (univ : Finset c).card := by
     rwa [card_univ,Fintype.card_coe]
@@ -666,7 +666,7 @@ theorem terminal_end
     [Nontrivial P]
     (p : TerminalScalar D J P ε ρ)
     (one : 1 ∈ T) (sym : T⁻¹ = T)
-    (words : T^(2^(u₀^172636)) ⊆ S) (inside : S ⊆ D)
+    (words : T^(2^(u₀^168636)) ⊆ S) (inside : S ⊆ D)
     (pair : ∀ U ∈ S, ∀ V ∈ S, U⁻¹*V ∈ D)
     (a : ∀ X ∈ F₀, ∃ U ∈ T, Both P U X 1 θ)
     (sub : ∀ X ∈ F₀, X ∈ subspaceGroup (axesIn L c))
@@ -674,17 +674,17 @@ theorem terminal_end
     (f : Spectrum.Selection (angleValues L) g m c)
     (sep : UDSeparated F₀ (invPower (u₀^18000000) 5))
     (sp : 0 ≤ σ) (ep : 0 ≤ ε) (dp : 0 ≤ θ)
-    (lim : ρ ≤ 1) (e : ε ≤ 1) (time : (↑(2^(u₀^172636):ℕ):ℝ)*θ ≤ σ)
+    (lim : ρ ≤ 1) (e : ε ≤ 1) (time : (↑(2^(u₀^168636):ℕ):ℝ)*θ ≤ σ)
     (room : 4*σ+4*invPower (u₀^18000000) 5 ≤ ρ)
-    (margin : 6*σ+2*ε ≤ wordEps (u₀^172618))
-    (fit : 2*σ+(2*ε+((2:ℝ)^l)⁻¹) ≤ wordEps (101*u₀^172600))
+    (margin : 6*σ+2*ε ≤ wordEps (u₀^168618))
+    (fit : 2*σ+(2*ε+((2:ℝ)^l)⁻¹) ≤ wordEps (101*u₀^168600))
     (price : (l+3)*finrank ℝ E ≤ w₀)
     (first : TermPayment u₀ w₀ (2*m) c.card)
     (second : TermPayment u₀ w₀ (univ \ c.biUnion id).card 1)
     (big : 6000001 ≤ t) (lo : t^13700000 ≤ u₀) (hi : u₀^2 ≤ 2^t)
     (dim : finrank ℝ P ≤ u₀^3000001)
     (rich : u₀*u₀^3000001 ≤ w₀)
-    (tiny : 2*dR P*wordEps (u₀^172642) ≤ invPower (u₀^18000000) 5) :
+    (tiny : 2*dR P*wordEps (u₀^168642) ≤ invPower (u₀^18000000) 5) :
     F₀.card < 2^(u₀^3*(u₀^3*w₀)) := by
   have lift := both_alphabet one sym dp a words time
   have h : 0 ≤ invPower (u₀^18000000) 5 := by unfold invPower power;positivity
@@ -692,7 +692,7 @@ theorem terminal_end
     obtain ⟨U,y,z⟩ := lift X x
     exact ⟨U,inside y,z⟩) sp ep lim e
     (show 4*σ+invPower (u₀^18000000) 5 ≤ ρ by linarith only [h,room]) margin
-    (F₀:=addInverses F₀) (k:=2^(u₀^172636))
+    (F₀:=addInverses F₀) (k:=2^(u₀^168636))
   have pay := p.restricted_fine lift pair sp ep room fit price
   obtain ⟨x,y,z⟩ := addInverses_properties F₀
   exact lt_of_not_ge (fun many => terminal_reject first second f
@@ -719,17 +719,17 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
 theorem terminal_adjust_room (big : 6000001 ≤ u) (dim : d ≤ u^3000001)
-    (blocks : b ≤ u^3000001) (lim : x ≤ termE u 173020) :
-    (d:ℝ)^2*((invPower u 6000000)⁻¹*x) ≤ termE u 172768 ∧
-    (b+1:ℝ)*(2*termE u 172768) ≤ 1/2 ∧
-    x+termE u 172780+4*(b+1:ℝ)*termE u 172768 ≤ termE u 172750 := by
+    (blocks : b ≤ u^3000001) (lim : x ≤ termE u 169020) :
+    (d:ℝ)^2*((invPower u 6000000)⁻¹*x) ≤ termE u 168768 ∧
+    (b+1:ℝ)*(2*termE u 168768) ≤ 1/2 ∧
+    x+termE u 168780+4*(b+1:ℝ)*termE u 168768 ≤ termE u 168750 := by
   have f : (d:ℝ) ≤ power u 3000001 := Nat.cast_le.mpr dim
   have v : (b:ℝ) ≤ power u 3000001 := Nat.cast_le.mpr blocks
   have z := power_one big 3000001
   have bd : (b+1:ℝ) ≤ 2*power u 3000001 := by linarith only [v,z]
-  have w := terminal_inter big (by decide : 4 ≤ 172751)
-    (by decide : 172751 < 172768) 3000001 (by decide)
-  have w' : 4*((b:ℝ)+1)*termE u 172768 ≤ termE u 172751 :=
+  have w := terminal_inter big (by decide : 4 ≤ 168751)
+    (by decide : 168751 < 168768) 3000001 (by decide)
+  have w' : 4*((b:ℝ)+1)*termE u 168768 ≤ termE u 168751 :=
     (mul_le_mul_of_nonneg_right (by linarith only [bd,z] :
       4*((b:ℝ)+1) ≤ 100*power u 3000001) (termE_pos _ _).le).trans w
   refine ⟨?_,?_,?_⟩
@@ -743,11 +743,11 @@ theorem terminal_adjust_room (big : 6000001 ≤ u) (dim : d ≤ u^3000001)
       (mul_nonneg (sq_nonneg _) (power_pos big _).le)).trans ?_
     exact (mul_le_mul_of_nonneg_right r (termE_pos _ _).le).trans
       (terminal_inter big (by decide) (by decide) _ (by decide))
-  · have a : termE u 172751 ≤ 1/80000 := Summand.unit big (by decide)
+  · have a : termE u 168751 ≤ 1/80000 := Summand.unit big (by decide)
     linarith only [a,w']
-  linarith only [w',lim,termE_pos u 172751,termE_mono big (by decide : 172751 ≤ 173020),
-    termE_mono big (by decide : 172751 ≤ 172780),
-    termE_gain big (by decide : 172750 < 172751) (by decide)]
+  linarith only [w',lim,termE_pos u 168751,termE_mono big (by decide : 168751 ≤ 169020),
+    termE_mono big (by decide : 168751 ≤ 168780),
+    termE_gain big (by decide : 168750 < 168751) (by decide)]
 
 theorem terminal_conjugates (big : 6000001 ≤ u) (p : 0 ≤ x) (dim : x ≤ power u 3000001) :
     √x*(2*fixedS u) ≤ invPower u 72000000 := by
@@ -796,15 +796,15 @@ variable {u t w : ℕ}
 set_option exponentiation.threshold 120000000
 
 theorem terminal_finish [Nontrivial P]
-    (p : TerminalScalar D J P (termE u 173780) (invPower u 72000000))
+    (p : TerminalScalar D J P (termE u 169780) (invPower u 72000000))
     (one : 1 ∈ T) (sym : T⁻¹ = T)
-    (words : T^(2^(u^172636)) ⊆ S) (inside : S ⊆ D)
+    (words : T^(2^(u^168636)) ⊆ S) (inside : S ⊆ D)
     (pair : ∀ U ∈ S, ∀ V ∈ S, U⁻¹*V ∈ D)
-    (a : ∀ X ∈ C, MatchWord T P L X ε (termE u 172780))
-    (ep : 0 ≤ ε) (cap : ε ≤ termE u 173020)
+    (a : ∀ X ∈ C, MatchWord T P L X ε (termE u 168780))
+    (ep : 0 ≤ ε) (cap : ε ≤ termE u 169020)
     (sep : UDSeparated C (invPower (u^17000000) 5))
     (f : Spectrum.Selection (angleValues L) (invPower u 6000000) m c)
-    (price : finrank ℝ E*u^172691 ≤ w)
+    (price : finrank ℝ E*u^168691 ≤ w)
     (first : TermPayment u w (2*m) c.card)
     (second : TermPayment u w (univ \ c.biUnion id).card 1)
     (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 2^t)

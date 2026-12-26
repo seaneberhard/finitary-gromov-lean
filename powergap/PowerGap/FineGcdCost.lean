@@ -314,12 +314,12 @@ theorem SafeFamily.gap_rank [DecidableEq (Rot E)] (p : SafeFamily t D J S R)
     (guard : Common t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (fit : i+2 ≤ 311557)
-    (many : 2^(finrank ℝ E*t^2749986) < price S R ((weak big).ρ 0)) :
-    2749979+(i+i) ≤ e+1 := by
+    (many : 2^(finrank ℝ E*t^2734986) < price S R ((weak big).ρ 0)) :
+    2734979+(i+i) ≤ e+1 := by
   by_contra! h
   apply many.not_ge
   have lo := scale.lo
-  refine Common.thin guard (j := 2749981) big scale s b
+  refine Common.thin guard (j := 2734981) big scale s b
     ((inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 4 ≤ 39))).trans
       (gap_initial_width big)) (by unfold Rotations.Fine.splitAt; split <;> omega) ?_
   intro T sub thin
@@ -364,14 +364,14 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 25000000
 
 theorem orbit_projected_rank (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
-    (top : e < 2802000) (fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2802000)/3)+16)) (h : SparseAd t e W H) :
-    finrank ℝ H ≤ finrank ℝ E*t^(2749299-i) := by
+    (top : e < 2813000) (fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2813000)/3)+16)) (h : SparseAd t e W H) :
+    finrank ℝ H ≤ finrank ℝ E*t^(2734299-i) := by
   have room := projected_level big top scale.lower fit rank
   refine h.2.1.trans ?_
   calc
     _ ≤ t*t^(2*e+2-(powerLength t (finrank ℝ E))) := Nat.mul_le_mul_right _ (by omega)
     _ = t^(2*e+2-(powerLength t (finrank ℝ E))+1) := (pow_succ' t _).symm
-    _ ≤ t^(e+(2749299-i)) := Nat.pow_le_pow_right (by omega) (by omega)
+    _ ≤ t^(e+(2734299-i)) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ _ := by rw [pow_add]; exact Nat.mul_le_mul_right _ scale.lower
 
 variable [Nontrivial E]
@@ -379,17 +379,17 @@ variable [Nontrivial E]
 theorem SafeFamily.projected (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
-    (fit : i+2 ≤ 311557) (lo : 2549222 ≤ j) (hi : j ≤ 2749399)
-    (pos : 1 ≤ i) (angle : max j (2749299-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
-    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(2749299-i))
+    (fit : i+2 ≤ 311557) (lo : 2545222 ≤ j) (hi : j ≤ 2734399)
+    (pos : 1 ≤ i) (angle : max j (2734299-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
+    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(2734299-i))
     (moved : ∀ x ∈ S, ‖Y (point (R x))-point (R x)‖ ≤ invPower t (i+2)) :
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   obtain ⟨Q,r,v,unit,u⟩ := fixed_images (v := fun x => point (R x)) cut
     (fun _ _ => point_unit _) (gap_tiny big i) moved
   refine p.cheap_count big scale s b thin pos (by omega) (by omega) (by omega)
     (r.trans (rank.trans
-      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (2749299-i))))))
-    (le_max_left j (2749299-i)) (by omega)
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (2734299-i))))))
+    (le_max_left j (2734299-i)) (by omega)
     angle v unit ?_
   intro x hx y hy
   have a := u x hx y hy
@@ -464,7 +464,7 @@ theorem Ready.gap_orbit (p : Ready big i h s₀ R J K) (step : j ≤ n)
 theorem gap_wide_twelve (big : 6000001 ≤ t) (q : ℕ) (step : j ≤ n) :
     12*orbitLength t q j ≤ gapSpan t q n := by
   have a : 6 ≤ openingPowers t :=
-    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 198363 ≠ 0) _)
+    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 187363 ≠ 0) _)
   have b := a.trans (Nat.le_mul_of_pos_right _
     (Nat.mul_pos (by decide : 0 < 2) (arcLength_pos t)))
   rw [show 12*orbitLength t q j = 2*orbitLength t q j*6 by ring]
@@ -520,7 +520,7 @@ theorem Ready.common (p : Ready big i h s R J K)
   refine pow_subset_pow_right (Ready.has_one p) (le_trans ?_ fits) x
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
-  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 202361)
+  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 191361)
   rw [Nat.sub_add_cancel (show 1 ≤ openingPowers t from le_trans (by decide : 1 ≤ 2)
     (openingPowers_two big))] at v
   exact (Nat.mul_le_mul hk hn).trans v
@@ -575,12 +575,12 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-def gapCharge (i : ℕ) := 2749499-(i+i+i)
+def gapCharge (i : ℕ) := 2734499-(i+i+i)
 
 theorem Ready.gap_rank (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 311557)
     (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J) :
-    2749979+(l+l) ≤ e+1 := by
+    2734979+(l+l) ≤ e+1 := by
   let := Ready.nontrivial p
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
@@ -673,31 +673,31 @@ set_option maxHeartbeats 1500000
 
 variable {t d e i v : ℕ}
 
-theorem window_split (lo : 2749995 ≤ e) :
-    2*Rotations.Fine.splitAt e ≤ e + 2747004 := by
+theorem window_split (lo : 2734995 ≤ e) :
+    2*Rotations.Fine.splitAt e ≤ e + 2732004 := by
   rw [splitAt_eq]
   omega
 
-theorem window_length {K : ℕ} (hi : e ≤ 3000001) (lo : 2802000 ≤ e)
-    (len : K = 2*min 101000 (max 1700 ((e-2747199)/2))) :
-    e ≤ K+2798101 ∧ K+2747199 ≤ e := by
+theorem window_length {K : ℕ} (hi : e ≤ 3000001) (lo : 2813000 ≤ e)
+    (len : K = 2*min 95500 (max 1700 ((e-2732199)/2))) :
+    e ≤ K+2809101 ∧ K+2732199 ≤ e := by
   omega
 
 theorem early_payment {χ : ℕ} (pilot : PilotScale t) (rapid : RapidScale t) (big : 6000001 ≤ t)
     (scale : BlockScale t d e) (cap : d ≤ t^3000001)
-    (lo : openIndex e+2 ≤ v) (hi : v ≤ 125016) (sharp : 2*v+2749999 ≤ e+34)
+    (lo : openIndex e+2 ≤ v) (hi : v ≤ 132516) (sharp : 2*v+2734999 ≤ e+34)
     (floor : openIndex e ≤ χ) (_enough : min (v-2) 330000 ≤ χ) (capχ : χ ≤ v) :
-    LocalPayment t (e-(min (2*v) 198300-350)) (min (2*v) 198300-350+4-openIndex e)
-      (e+(2749499+openIndex e+χ-2*v)-openIndex e) ∧
-    Summand.Parameters t e (openIndex e) d (Rotations.Fine.splitAt e+25) (min (2*v) 198300)
-      (min (2*v) 198300-350) (2749499+openIndex e+χ-2*v) (t^316) (χ+2749599-2*v) := by
+    LocalPayment t (e-(min (2*v) 187300-350)) (min (2*v) 187300-350+4-openIndex e)
+      (e+(2734499+openIndex e+χ-2*v)-openIndex e) ∧
+    Summand.Parameters t e (openIndex e) d (Rotations.Fine.splitAt e+25) (min (2*v) 187300)
+      (min (2*v) 187300-350) (2734499+openIndex e+χ-2*v) (t^316) (χ+2734599-2*v) := by
   have top := scale.hi
   have first : 1000 ≤ openIndex e := by unfold openIndex; omega
   have last : openIndex e ≤ 311550 := by unfold openIndex; omega
-  have edge : e ≤ 2802003 + 3*openIndex e ∨ 311500 = openIndex e := by unfold openIndex; omega
+  have edge : e ≤ 2813003 + 3*openIndex e ∨ 311500 = openIndex e := by unfold openIndex; omega
   have up := scale.upto
   constructor
-  · by_cases short : e-(min (2*v) 198300-350) ≤ 2882000
+  · by_cases short : e-(min (2*v) 187300-350) ≤ 2877500
     · apply pilot_payment pilot big <;> omega
     · apply rapid_payment rapid big <;> omega
   refine ⟨big,by omega,scale.lower,up,cap,by omega,by omega,?_,by omega,?_,by omega,?_⟩
@@ -710,20 +710,20 @@ theorem early_payment {χ : ℕ} (pilot : PilotScale t) (rapid : RapidScale t) (
 
 theorem ordinary_payment (pilot : PilotScale t)
     (big : 6000001 ≤ t) (scale : BlockScale t d e) (cap : d ≤ t^3000001)
-    (high : 2802000 ≤ e) (lo : 20 ≤ i) (last : i ≤ 311557)
-    (edge : 2*i ≤ max 2016 (2*((e-2802000)/3)+30)) :
+    (high : 2813000 ≤ e) (lo : 20 ≤ i) (last : i ≤ 311557)
+    (edge : 2*i ≤ max 2016 (2*((e-2813000)/3)+30)) :
     LocalPayment t (e-(powerLength t d-150)) (powerLength t d-150+4-i)
-      (e+(2749489-2*i)-i) ∧
+      (e+(2734489-2*i)-i) ∧
     Summand.Parameters t e i d (Rotations.Fine.splitAt e+25) (powerLength t d)
-      (powerLength t d-150) (2749489-2*i) 1 (gapCharge i) := by
+      (powerLength t d-150) (2734489-2*i) 1 (gapCharge i) := by
   have top := scale.hi
   have up := scale.upto
-  have len : powerLength t d = 2*min 101000 (max 1700 ((e-2747199)/2)) := by
+  have len : powerLength t d = 2*min 95500 (max 1700 ((e-2732199)/2)) := by
     rw [powerLength, scale.log_eq]
   generalize powerLength t d = K at len ⊢
   obtain ⟨kmin,kmax⟩ := window_length top high len
-  have ec : 3*i+2798900 ≤ e := by omega
-  have km : K ≤ 202000 := by omega
+  have ec : 3*i+2809900 ≤ e := by omega
+  have km : K ≤ 191000 := by omega
   have reserve : i+1000 ≤ K := by omega
   clear edge len
   constructor
@@ -737,8 +737,8 @@ theorem ordinary_payment (pilot : PilotScale t)
     exact Nat.pow_lt_pow_right (by omega) (by omega)
   · unfold gapCharge; omega
 
-theorem window_edge (scale : BlockScale t d e) (wide : 2751900 ≤ e)
-    (edge : 2*i ≤ max 2016 (2*((e-2802000)/3)+30)) :
+theorem window_edge (scale : BlockScale t d e) (wide : 2736900 ≤ e)
+    (edge : 2*i ≤ max 2016 (2*((e-2813000)/3)+30)) :
     Rotations.Fine.splitAt e + 2*i+220 ≤ e := by
   have top := scale.hi
   have base := scale.lo

@@ -23,15 +23,15 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {ρ : ℝ}
 variable [DecidableEq (Rot F)]
 
-theorem reserved_precision (big : 6000001 ≤ t) (last : i+t^397670 < stageCount t) :
+theorem reserved_precision (big : 6000001 ≤ t) (last : i+t^385670 < stageCount t) :
     16*(outer big).δ i ≤ (tower t 857220)⁻¹ := by
-  let z := tower t 460050
+  let z := tower t 472050
   have zp : 0 < z := tower_pos _ _
-  have g : 48*tower t 857220 ≤ z^(t^397670) := by
+  have g : 48*tower t 857220 ≤ z^(t^385670) := by
     have x : 48 ≤ tower t 857220 := (by norm_num : (48:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
     refine (mul_le_mul_of_nonneg_right x (tower_pos _ _).le).trans ?_
     rw [← sq]
-    have zt : z^(t^397670) = tower t 857720 := by
+    have zt : z^(t^385670) = tower t 857720 := by
       unfold z tower;rw [← pow_mul,← pow_add]
     rw [zt]
     exact tower_raise big (by decide) (by omega)
@@ -39,12 +39,12 @@ theorem reserved_precision (big : 6000001 ≤ t) (last : i+t^397670 < stageCount
   rw [gap,← one_div,← mul_div_assoc,div_le_div_iff₀ (pow_pos (tower_pos _ _) _) (tower_pos _ _),one_mul]
   calc
     _ = z^i*(48*tower t 857220) := by ring
-    _ ≤ z^i*z^(t^397670) := mul_le_mul_of_nonneg_left g (by positivity)
+    _ ≤ z^i*z^(t^385670) := mul_le_mul_of_nonneg_left g (by positivity)
     _ ≤ z^(reservedStages t+2) := by
       rw [← pow_add]
       exact pow_le_pow_right₀ (tower_one _ _) (by unfold reservedStages;omega)
 
-theorem reserved_width (big : 6000001 ≤ t) (last : i+t^397670 < stageCount t) (qp : 0 < q)
+theorem reserved_width (big : 6000001 ≤ t) (last : i+t^385670 < stageCount t) (qp : 0 < q)
     (less : v^109013 ≤ t^857220) :
     2*(4*(q:ℝ)*(outer big).δ i+(((2^(t^2170975):ℕ):ℝ)^100)⁻¹) ≤
       q*(↑(2^(v^109013):ℕ):ℝ)⁻¹ := by
@@ -67,7 +67,7 @@ theorem reserved_width (big : 6000001 ≤ t) (last : i+t^397670 < stageCount t) 
     mul_le_mul_of_nonneg_right ql pos]
 
 omit [Finite I] [FiniteDimensional ℝ F] in
-theorem pressure_saved (big : 6000001 ≤ t) (last : i+t^397670 < stageCount t)
+theorem pressure_saved (big : 6000001 ≤ t) (last : i+t^385670 < stageCount t)
     (ctrl : Pressure big i s A 4) (qp : 0 < q) (le : 2*q ≤ 2^(t^2170975))
     (less : v^109013 ≤ t^857220) (cap : t^5171004 ≤ v^657726) :
     Cap s A q (2^(v^657726)) (q*(↑(2^(v^109013):ℕ):ℝ)⁻¹) := by

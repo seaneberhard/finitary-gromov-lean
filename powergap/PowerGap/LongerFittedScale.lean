@@ -662,7 +662,7 @@ variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {J K : E →L[ℝ] E} {i : I}
 
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t n h : ℕ} {big : 6000001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
@@ -678,7 +678,7 @@ theorem tier_variance (a : Ready big n h l U J K)
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 200774) (tower t 200654)⁻¹ Q)
+      (blockTrack t n h*tower t 635949) (tower t 635901)⁻¹ Q)
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives l U,
       2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ ε)
@@ -687,7 +687,7 @@ theorem tier_variance (a : Ready big n h l U J K)
     (univ.expect fun u : I → Table (Fin (t^m)) D =>
       ‖sampled (taggedRows f u) ((forbidden J K Q)ᗮ.starProjection ∘ v) -
         raw ((forbidden J K Q)ᗮ.starProjection ∘ v)‖^2) ≤
-        (power t 300521)⁻¹ * samplingScale (power t 300001) (finrank ℝ E) / 2 := by
+        (power t 950521)⁻¹ * samplingScale (power t 950001) (finrank ℝ E) / 2 := by
   have tp : 0 < t := by omega
   have : NeZero (t^m) := ⟨by positivity⟩
   have w := screened_variance (Fin (t^m)) tag ((forbidden J K Q)ᗮ.starProjection ∘ v)
@@ -731,7 +731,7 @@ variable {I D E : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   {J K : E →L[ℝ] E} {i : I}
 
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t n h : ℕ} {big : 6000001 ≤ t} {A : Type} [Finite A] [DecidableEq (Rot E)]
   {l : Finset A} {U : A → Rot E}
@@ -746,7 +746,7 @@ theorem tier_lists (a : Ready big n h l U J K)
     (rank : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (good : Aligned b q (forbidden J K Q))
     (captures : Captures (relatives l U) _root_.id (t^(splitSize t (finrank ℝ E)))
-      (blockTrack t n h*tower t 200774) (tower t 200654)⁻¹ Q)
+      (blockTrack t n h*tower t 635949) (tower t 635901)⁻¹ Q)
     (norm : ∑ x, ‖v x‖^2 ≤ 1) (flat : (finrank ℝ E:ℝ)*‖mat (raw v)‖ ≤ 10)
     (fix : ∀ V ∈ relatives l U,
       2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ ε)
@@ -755,7 +755,7 @@ theorem tier_lists (a : Ready big n h l U J K)
     ∃ u : I → Table (Fin (t^m)) D,
       ‖sampled (taggedRows f u) ((forbidden J K Q)ᗮ.starProjection ∘ v) -
         raw ((forbidden J K Q)ᗮ.starProjection ∘ v)‖^2 ≤
-        (power t 300521)⁻¹ * samplingScale (power t 300001) (finrank ℝ E) ∧
+        (power t 950521)⁻¹ * samplingScale (power t 950001) (finrank ℝ E) ∧
       padEnergy (taggedRows f u) v ≤
         4*Fintype.card (I → Fin (t^m) × (WalshBits D → Bool)) := by
   have tp : 0 < t := by omega
@@ -764,7 +764,7 @@ theorem tier_lists (a : Ready big n h l U J K)
   have d := dim.trans_eq (Module.finrank_eq_card_basis b.toBasis)
   have en := walsh_pad_bound (Fin (t^m)) tag norm (tier_pad big ord rg d)
   have dp := (power_pos big _).trans_le (Nat.cast_le.mpr dim : power t k ≤ (finrank ℝ E:ℝ))
-  have p := mul_pos (inv_pos.mpr (power_pos big 300521)) (div_pos (power_pos big 300001) dp)
+  have p := mul_pos (inv_pos.mpr (power_pos big 950521)) (div_pos (power_pos big 950001) dp)
   obtain ⟨u,x,y⟩ := joint_budget _ _ (half_pos p) (by positivity)
     (fun _ => sq_nonneg _) (fun u => padEnergy_nonneg (taggedRows f u) v) e en
   exact ⟨u,x.trans_eq (mul_div_cancel₀ _ (by norm_num)),y.trans_eq (by ring)⟩
@@ -785,14 +785,14 @@ open Module
 open scoped BigOperators RealInnerProductSpace
 namespace Sketch
 
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {t d r : ℕ}
 
 theorem fitted_scale (big : 6000001 ≤ t) (x : ℝ) :
-    (x * power t 300001 * (power t 300521)⁻¹) * power t 520 = x := by
+    (x * power t 950001 * (power t 950521)⁻¹) * power t 520 = x := by
   rw [mul_assoc x,← div_eq_mul_inv, mul_assoc,div_mul_eq_mul_div,power_mul,
-    div_self (power_pos big 300521).ne',mul_one]
+    div_self (power_pos big 950521).ne',mul_one]
 
 theorem combined_fitted_scale (big : 6000001 ≤ t) {x y : ℝ} {u : ℕ}
     (rank : power t (u+570) ≤ x) (fit : y*power t 520 ≤ x) :
@@ -815,9 +815,9 @@ variable {X L E : Type} [Finite L] [Fintype X] [NormedAddCommGroup E] [InnerProd
 
 theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 200774))
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 635949))
     (near : ‖Y-raw v‖^2 ≤
-      (power t 300521)⁻¹ * samplingScale (power t 300001) (finrank ℝ E)) :
+      (power t 950521)⁻¹ * samplingScale (power t 950001) (finrank ℝ E)) :
     ‖vec (defect Y)‖^2 * power t 519 ≤ (finrank ℝ E:ℝ) := by
   let d : ℝ := finrank ℝ E
   have dp : 0 ≤ d := Nat.cast_nonneg _
@@ -836,7 +836,7 @@ theorem sampled_fitted (a : Ready big i h s U J K) (norm : ∑ x, ‖v x‖^2 = 
     (power_pos big _).le).trans (combined_fitted_scale big h b)
 
 theorem fitted_rank (big : 6000001 ≤ t) {p q : ℕ}
-    (rank : t^241934 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^(splitSize t d)) :
+    (rank : t^763588 ≤ d) (cost : p*t^511 ≤ d) (w : q ≤ t^(splitSize t d)) :
     (p+2*q)*t^508 ≤ d := by
   have a : p*t^509 ≤ d :=
     (Nat.mul_le_mul_left p (Nat.pow_le_pow_right (by omega : 0 < t)

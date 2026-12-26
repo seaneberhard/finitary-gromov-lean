@@ -99,11 +99,11 @@ variable {L : Finset (Rot E)}
 set_option maxHeartbeats 900000 in
 theorem PlaneBounds.total
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^3000001) 5) (wordEps (t^501900)))
+      (invPower (t^3000001) 5) (wordEps (t^503300)))
     (pay : SummandBudget t e i K₁ h₁ J₁ p₁ (finrank ℝ E) r l q ε σ ω ξ χ g w)
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i))
-    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^(2^(t^501900)) ⊆ D)
+    (one : 1 ∈ T) (sym : T⁻¹ = T) (incl : T ⊆ D) (inside : T^(2^(t^503300)) ⊆ D)
     (has : 1 ∈ L) (mem : ∀ U ∈ D, ∀ V ∈ D, U⁻¹*V ∈ L)
     (ctr : ∀ U ∈ L, Commute J (op U)) (bad : ¬ HigherStart t (i-3) J L)
     (y : W ∈ D) (light : PairAllowance (t^K₁) W p₁)
@@ -182,11 +182,11 @@ theorem Parameters.count_on (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J�
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i))
     (sym : A₀⁻¹ = A₀) (u : 1 ∈ A₀^2) (v : (A₀^2)⁻¹ = A₀^2) (f : A₀^2 ⊆ D)
-    (inside : (A₀^2)^(2^(t^501900)) ⊆ D) (h : A₀ ⊆ D) (w : 1 ∈ D) (x : D⁻¹ = D)
+    (inside : (A₀^2)^(2^(t^503300)) ⊆ D) (h : A₀ ⊆ D) (w : 1 ∈ D) (x : D⁻¹ = D)
     (l : ∀ U ∈ D^4, Commute J (op U)) (bad : ¬ HigherStart t (i-3) J (D^4))
-    (p : PlaneBounds J K D (D^4) (D^(2^(t^502280))) P (t^b) (tower t 502270)⁻¹
-      (tower t 502200)⁻¹ (tower t 502240)⁻¹ 1 (tower t 502160)⁻¹
-      (invPower (t^3000001) 5) (wordEps (t^501900)))
+    (p : PlaneBounds J K D (D^4) (D^(2^(t^503680))) P (t^b) (tower t 503670)⁻¹
+      (tower t 503600)⁻¹ (tower t 503640)⁻¹ 1 (tower t 503560)⁻¹
+      (invPower (t^3000001) 5) (wordEps (t^503300)))
     (y : W ∈ A₀) (light : PairAllowance (t^K₁) W p₁)
     (mesh : Mesh J A₀ a₀) (msh : Mesh J (a₀.image (turn W)) b₀) :
     a₀.card ≤ 2^(finrank ℝ E*t^(z₁))*b₀.card := by
@@ -212,10 +212,10 @@ theorem Parameters.count (s : Parameters t e i (finrank ℝ E) b K₁ h₁ J₁ 
     a₀.card ≤ 2^(finrank ℝ E*t^(z₁))*b₀.card := by
   have u : 1 ∈ A₀^2 := one_mem_pow one
   have v := symmetric_powers sym 2
-  have f := inclusion u (show 0 < (2:ℕ)^(t^501900) from Nat.pow_pos (by decide))
+  have f := inclusion u (show 0 < (2:ℕ)^(t^503300) from Nat.pow_pos (by decide))
   have h := (inclusion one (by decide : 0 < 2)).trans f
   exact Exists.elim (s.envelope base u v left sc z) (fun P p =>
-    s.count_on (D := (A₀^2)^(2^(t^501900))) big size fund sym u v f
+    s.count_on (D := (A₀^2)^(2^(t^503300))) big size fund sym u v f
       (Subset.refl _) h (one_mem_pow u) (symmetric_powers v _) (commute_powers left _ 4)
       (no_start s.big span u s.start z) p y light mesh msh)
 
@@ -698,13 +698,13 @@ theorem power_two (big : 6000001 ≤ t) (le : k ≤ 6000000) : t^k ≤ 2^(t^2) :
   rw [← pow_mul,sq]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
-theorem bin_price (big : 6000001 ≤ t) (q : Q ≤ t^498461) :
+theorem bin_price (big : 6000001 ≤ t) (q : Q ≤ t^499861) :
     binCount Q (width t) ≤ 2^(t^8) := by
   have tp : 0 < t := by omega
-  have a : 256*Q+1 ≤ t^498462 := by
-    have v : 0 < t^498461 := by positivity
-    rw [pow_succ' t 498461]
-    exact (show 256*Q+1 ≤ 257*t^498461 by omega).trans (Nat.mul_le_mul_right _ (by omega))
+  have a : 256*Q+1 ≤ t^499862 := by
+    have v : 0 < t^499861 := by positivity
+    rw [pow_succ' t 499861]
+    exact (show 256*Q+1 ≤ 257*t^499861 by omega).trans (Nat.mul_le_mul_right _ (by omega))
   have b : (256*Q+1)*(256*Q+1) ≤ 2^(t^2) :=
     (Nat.mul_le_mul a a).trans (by rw [← pow_add]; exact power_two big (by decide))
   refine (Nat.pow_le_pow_left b _).trans ?_
@@ -714,7 +714,7 @@ theorem bin_price (big : 6000001 ≤ t) (q : Q ≤ t^498461) :
   rw [← pow_add]
   exact Nat.pow_le_pow_right tp (by decide)
 
-theorem bins_fit (big : 6000001 ≤ t) (q : Q ≤ t^498461) (dim : d ≤ t^3000001)
+theorem bins_fit (big : 6000001 ≤ t) (q : Q ≤ t^499861) (dim : d ≤ t^3000001)
     (upper : h ≤ 2110000) :
     32*(d*t^h)*binCount Q (width t) ≤ 2^(t^12) := by
   have tp : 0 < t := by omega
@@ -727,21 +727,21 @@ theorem bins_fit (big : 6000001 ≤ t) (q : Q ≤ t^498461) (dim : d ≤ t^30000
   exact Nat.pow_le_pow_right (by decide)
     (power_add (by omega) (by decide) (by decide))
 
-theorem tests_fit (big : 6000001 ≤ t) (q : Q ≤ t^498461) :
-    Fintype.card (Fin Q × Bool) ≤ t^498462 := by
-  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 498461]
+theorem tests_fit (big : 6000001 ≤ t) (q : Q ≤ t^499861) :
+    Fintype.card (Fin Q × Bool) ≤ t^499862 := by
+  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,pow_succ t 499861]
   exact Nat.mul_le_mul q (by omega)
 
-theorem test_count (big : 6000001 ≤ t) (q : Q ≤ t^498461)
-    (lower : 498463 ≤ h) (d : ℕ) :
+theorem test_count (big : 6000001 ≤ t) (q : Q ≤ t^499861)
+    (lower : 499863 ≤ h) (d : ℕ) :
     d*2 * (1+Fintype.card (Fin Q × Bool)) ≤ d*t^h := by
   have e := tests_fit big q
-  have v : 0 < t^498462 := by exact pow_pos (by omega) _
+  have v : 0 < t^499862 := by exact pow_pos (by omega) _
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
   refine le_trans ?_ (Nat.pow_le_pow_right (by omega : 0 < t) lower)
-  rw [pow_succ' t 498462]
-  exact (show _ ≤ 4*t^498462 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^498462)).trans
+  rw [pow_succ' t 499862]
+  exact (show _ ≤ 4*t^499862 from (by omega : 2*(1+Fintype.card (Fin Q × Bool)) ≤ 4*t^499862)).trans
     (Nat.mul_le_mul_right _ (by omega))
 
 end Spectrum
@@ -790,20 +790,20 @@ theorem arc_sparse (big : 6000001 ≤ t) (high : 4 ≤ k) :
   rw [sq,invPower_mul,invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),one_mul]
   exact e.trans (power_mono big (by omega))
 
-theorem screen_price (big : 6000001 ≤ t) (q : Q ≤ t^498461) (np : 0 < N) :
+theorem screen_price (big : 6000001 ≤ t) (q : Q ≤ t^499861) (np : 0 < N) :
     weight N * ((↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32))) ≤ tower t 3 := by
-  have g : (↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32)) ≤ power t 498480 := by
+  have g : (↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*32)) ≤ power t 499880 := by
     unfold power
-    have h : t^12 * (width t * (128*Q*32)) ≤ t^498480 := by
+    have h : t^12 * (width t * (128*Q*32)) ≤ t^499880 := by
       refine (Nat.mul_le_mul_left _ (Nat.mul_le_mul (width_le big)
         (Nat.mul_le_mul (Nat.mul_le_mul (by omega : 128 ≤ t) q) (by omega : 32 ≤ t)))).trans ?_
-      rw [← pow_succ' t 498461,← pow_succ,← pow_add,← pow_add]
+      rw [← pow_succ' t 499861,← pow_succ,← pow_add,← pow_add]
     exact_mod_cast h
   exact (mul_le_mul (weight_le np) g (by positivity) (by norm_num)).trans
-    ((power_gain big (by decide : 498480 < 498481) (by norm_num)).trans
+    ((power_gain big (by decide : 499880 < 499881) (by norm_num)).trans
       (polynomial_le_tower big (by decide) 3 (by decide)))
 
-theorem screen_room (big : 6000001 ≤ t) (q : Q ≤ t^498461) (np : 0 < N)
+theorem screen_room (big : 6000001 ≤ t) (q : Q ≤ t^499861) (np : 0 < N)
     (long : 3 < l) (span : l < j) :
     weight N * ((↑(t^12:ℕ):ℝ) * (width t * (((128*Q:ℕ):ℝ)*(32/(tower t j))))) ≤
       (tower t l)⁻¹ := by
@@ -841,14 +841,14 @@ variable {B : Type} [Fintype B] {Q t h d : ℕ}
 
 set_option exponentiation.threshold 25000000
 
-theorem stamp_price (big : 6000001 ≤ t) (q : Q ≤ t^498461) (lower : 3 ≤ h)
+theorem stamp_price (big : 6000001 ≤ t) (q : Q ≤ t^499861) (lower : 3 ≤ h)
     (bd : Fintype.card B = d*2) :
     Fintype.card (Finset B × (B → Stamp Q)) ≤ 2^(d*t^h) := by
   have tp : 0 < t := by omega
-  have a : 256*Q+1 ≤ t^498462 := by
-    have v : 0 < t^498461 := by positivity
-    rw [pow_succ' t 498461]
-    exact (show 256*Q+1 ≤ 257*t^498461 by omega).trans (Nat.mul_le_mul_right _ (by omega))
+  have a : 256*Q+1 ≤ t^499862 := by
+    have v : 0 < t^499861 := by positivity
+    rw [pow_succ' t 499861]
+    exact (show 256*Q+1 ≤ 257*t^499861 by omega).trans (Nat.mul_le_mul_right _ (by omega))
   have b : 2*Fintype.card (Stamp Q) ≤ 2^(t^2) := by
     rw [Fintype.card_prod,Fintype.card_fin]
     refine (Nat.mul_le_mul (by omega : 2 ≤ t) (Nat.mul_le_mul a a)).trans ?_
@@ -890,7 +890,7 @@ variable {t d e h i j k l m n Q N : ℕ}
 
 theorem build_screen {B : Type} [Fintype B] (bd : Fintype.card B = d*2)
     (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^3000001)
-    (qp : 0 < Q) (q : Q ≤ t^498461) (lower : 3 ≤ h) (upper : h ≤ 2110000)
+    (qp : 0 < Q) (q : Q ≤ t^499861) (lower : 3 ≤ h) (upper : h ≤ 2110000)
     (high : 4 ≤ k) (long : 3 < l) (span : l < j) :
     Nonempty (Screen B Q (2^(t^j)) (d*t^h) (t^12) t (invPower t k) (tower t l)⁻¹) := by
   have tp : 0 < t := by omega

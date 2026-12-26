@@ -35,12 +35,12 @@ theorem terminal_reject
     (sub' : ∀ X ∈ C, X ∈ subspaceGroup (tailAxes Y c))
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^765616)) (invPower (u^18000000) 5) (wordEps (u^765598)))
-    (pay : FineCells (C^(2^(u^765616))) (wordEps (101*u^765580)) (invPower (u^18000000) 5) (2^B₀))
+    (gap : CentralGap C (2^(u^757586)) (invPower (u^18000000) 5) (wordEps (u^757568)))
+    (pay : FineCells (C^(2^(u^757586))) (wordEps (101*u^757550)) (invPower (u^18000000) 5) (2^B₀))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^18000000) 5))
     (many : 2^(u^3*(u^3*B₀)) ≤ S.card)
     (rich : u*u^3000001 ≤ B₀)
-    (tiny : 2*dR E*wordEps (u^765622) ≤ invPower (u^18000000) 5) :
+    (tiny : 2*dR E*wordEps (u^757592) ≤ invPower (u^18000000) 5) :
     False := by
   have a : TermPayment u B₀ (2*m) (univ : Finset c).card := by
     rwa [card_univ,Fintype.card_coe]

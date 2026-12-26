@@ -69,7 +69,7 @@ theorem Design.adaptive_square (scale : BlockScale t (finrank ℝ E) e)
   have sqr : SquaresBias 0 (2*invPower t (e-((Rotations.splitAt e)+3))) J V ⁅V,U⁆ :=
     ⟨h,fun l => False.elim (high.not_ge l),fun _ => by simp [Disc.Light]⟩
   refine ⟨_,word_commutator (relatives_inv _ _) v u,?_,sqr.upper⟩
-  have lo : 1512395 ≤ e := le_trans (by decide) scale.lo
+  have lo : 1506595 ≤ e := le_trans (by decide) scale.lo
   linarith only [sqr.real,pow_le_pow_left₀ (by norm_num) high.le 2,
     invPower_tiny big (by decide : 1 ≤ 1),invPower_tiny big (by clear * - lo; rw [Rotations.splitAt_eq]; omega : 1 ≤ e-((Rotations.splitAt e)+3))]
 

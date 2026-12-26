@@ -48,7 +48,7 @@ structure SecondBlock (big : 6000001 ≤ t) (i r : ℕ) (ρ : ℝ) (s : Finset I
     (A : I → Rot F) : Prop where
   dim : finrank ℝ F ≤ t^3000001
   index : i < stageCount t
-  reserve : t^2279500 < finrank ℝ F ∨ i+t^455020 < stageCount t
+  reserve : t^2279500 < finrank ℝ F ∨ i+t^447920 < stageCount t
   rank : t^2063997 ≤ finrank ℝ F
   range : r = blockRank (Nat.log t (finrank ℝ F))
   width : 7/20000 ≤ ρ
@@ -71,7 +71,7 @@ theorem second_stable {p k : ℕ} {plan : Schedule (t^3000001) (t^5064000) p (t^
 omit [Finite I] [FiniteDimensional ℝ F] in
 theorem Pressure.weaken (ctrl : Pressure big i s A 2) : Pressure big i s A 4 := by
   have p : 0 ≤ (outer big).δ i := by
-    change 0 ≤ gap (reservedStages t) (2^(t^510550)) _
+    change 0 ≤ gap (reservedStages t) (2^(t^517650)) _
     unfold gap
     positivity
   intro q hq v sub sep

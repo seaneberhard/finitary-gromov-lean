@@ -94,7 +94,7 @@ open BGT.Gap.Power.Rotations.Brief.Sketch.Spectrum
 variable [Nontrivial E] {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
 
-theorem screen_arithmetic_CheapScreen {e : ℕ} (lo : 2488995 ≤ e) :
+theorem screen_arithmetic_CheapScreen {e : ℕ} (lo : 2462045 ≤ e) :
     4 ≤ (e - (Rotations.Brief.splitAt e + 10)) / 2 := by
   unfold Rotations.Brief.splitAt
   split <;> omega
@@ -103,7 +103,7 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
     (smin : 1 ≤ i) (smax : i ≤ 3000001)
-    (cap : j+5 ≤ 317360+2173200) (room : 2173222 ≤ j)
+    (cap : j+5 ≤ 311660+2151950) (room : 2151972 ≤ j)
     (size : finrank ℝ F ≤ finrank ℝ E*t^l)
     (lo : j ≤ l) (hi : l ≤ 3000001) (angle : l < j+(i-1+(i-1)))
     (v : I → F) (unit : ∀ x ∈ S, ‖v x‖ = 1)
@@ -112,23 +112,23 @@ theorem SafeFamily.cheap_count (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   have dp : 0 < finrank ℝ E := finrank_pos
   obtain ⟨w⟩ := build_screen (labels_card E) big dp scale.max (by decide : 0 < 2)
-    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 313461 ≠ 0) _))
-    (by decide : 3 ≤ 2173200) (by decide)
-    (screen_arithmetic_CheapScreen scale.lo) (by decide : 3 < 317360)
-    (by decide : 317360 < 317361)
+    (le_trans (by omega : 2 ≤ t) (Nat.le_self_pow (by decide : 307761 ≠ 0) _))
+    (by decide : 3 ≤ 2151950) (by decide)
+    (screen_arithmetic_CheapScreen scale.lo) (by decide : 3 < 311660)
+    (by decide : 311660 < 311661)
   have safe : EarlyFamily D J (arcLength t) 2 S R := by
     intro x hx y hy
     have u := p x hx y hy
     exact ⟨u.central,fun k hk => u.powers k (hk.trans (Nat.mul_le_mul_right _ (openingPowers_two big)))⟩
-  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 2173200
-  have decay : (tower t 317360)⁻¹^(finrank ℝ E*t^2173200) ≤
+  have deg := degree_price big (show 2 ≤ t^1 by rw [pow_one]; omega) (finrank ℝ E) 2151950
+  have decay : (tower t 311660)⁻¹^(finrank ℝ E*t^2151950) ≤
       invPower t (i-1+1)^(finrank ℝ E*t^j) := by
     refine le_trans ?_ (resonance_decay_at big (scale.large big) cap (by omega))
     exact pow_le_pow_of_le_one (inv_pos.mpr (tower_pos _ _)).le
       (inv_le_one_of_one_le₀ (tower_one _ _)) (Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
   refine w.card (i := i-1) (j := j) big s b (arcThreshold_pos big e).le
     (arcThreshold_small big scale.lo) S R safe thin v unit scale.max size
-    (by omega : 2+(2173200+1+19) ≤ j) lo hi angle deg decay ?_
+    (by omega : 2+(2151950+1+19) ≤ j) lo hi angle deg decay ?_
   intro x hx y hy ne
   have m := EarlyOrbit.mem (safe x hx y hy) (by decide) (arcLength_pos t)
   rcases le_or_gt (bias J (((R x)⁻¹*R y)^2)) (1/100) with a|a
@@ -504,12 +504,12 @@ theorem SafeFamily.gap_rank [DecidableEq (Rot E)] (p : SafeFamily t D J S R)
     (guard : Common t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (fit : i+2 ≤ 311557)
-    (many : 2^(finrank ℝ E*t^2488986) < price S R ((weak big).ρ 0)) :
-    2488979+(i+i) ≤ e+1 := by
+    (many : 2^(finrank ℝ E*t^2462036) < price S R ((weak big).ρ 0)) :
+    2462029+(i+i) ≤ e+1 := by
   by_contra! h
   apply many.not_ge
   have lo := scale.lo
-  refine Common.thin guard (j := 2488981) big scale s b
+  refine Common.thin guard (j := 2462031) big scale s b
     ((inv_anti₀ (tower_pos _ _) (tower_mono big (by decide : 4 ≤ 39))).trans
       (gap_initial_width big)) (by unfold Rotations.Brief.splitAt; split <;> omega) ?_
   intro T sub thin
@@ -554,14 +554,14 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 set_option exponentiation.threshold 25000000
 
 theorem orbit_projected_rank (big : 6000001 ≤ t) (scale : ArcScale t e (finrank ℝ E))
-    (top : e < 2683500) (fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2683500)/3)+16)) (h : SparseAd t e W H) :
-    finrank ℝ H ≤ finrank ℝ E*t^(2488299-i) := by
+    (top : e < 2689200) (fit : i+2 ≤ 311557) (rank : 2*i ≤ max 2016 (2*((min e 3000001-2689200)/3)+16)) (h : SparseAd t e W H) :
+    finrank ℝ H ≤ finrank ℝ E*t^(2461349-i) := by
   have room := projected_level big top scale.lower fit rank
   refine h.2.1.trans ?_
   calc
     _ ≤ t*t^(2*e+2-(powerLength t (finrank ℝ E))) := Nat.mul_le_mul_right _ (by omega)
     _ = t^(2*e+2-(powerLength t (finrank ℝ E))+1) := (pow_succ' t _).symm
-    _ ≤ t^(e+(2488299-i)) := Nat.pow_le_pow_right (by omega) (by omega)
+    _ ≤ t^(e+(2461349-i)) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ _ := by rw [pow_add]; exact Nat.mul_le_mul_right _ scale.lower
 
 variable [Nontrivial E]
@@ -569,17 +569,17 @@ variable [Nontrivial E]
 theorem SafeFamily.projected (p : SafeFamily t D J S R) (big : 6000001 ≤ t)
     (scale : ArcScale t e (finrank ℝ E)) (s : ScalarList J K)
     (b : GapAt t e i D J) (thin : ThinFamily S R J)
-    (fit : i+2 ≤ 311557) (lo : 2173222 ≤ j) (hi : j ≤ 2488399)
-    (pos : 1 ≤ i) (angle : max j (2488299-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
-    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(2488299-i))
+    (fit : i+2 ≤ 311557) (lo : 2151972 ≤ j) (hi : j ≤ 2461449)
+    (pos : 1 ≤ i) (angle : max j (2461349-i) < j+(i-1+(i-1))) {Y : (E ⊗[ℝ] E) →L[ℝ] (E ⊗[ℝ] E)}
+    (cut : ‖Y*Hᗮ.starProjection‖ ≤ 1/2) (rank : finrank ℝ H ≤ finrank ℝ E*t^(2461349-i))
     (moved : ∀ x ∈ S, ‖Y (point (R x))-point (R x)‖ ≤ invPower t (i+2)) :
     S.card ≤ 2^(finrank ℝ E*t^(j+4)) := by
   obtain ⟨Q,r,v,unit,u⟩ := fixed_images (v := fun x => point (R x)) cut
     (fun _ _ => point_unit _) (gap_tiny big i) moved
   refine p.cheap_count big scale s b thin pos (by omega) (by omega) (by omega)
     (r.trans (rank.trans
-      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (2488299-i))))))
-    (le_max_left j (2488299-i)) (by omega)
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega : 0 < t) (le_max_right j (2461349-i))))))
+    (le_max_left j (2461349-i)) (by omega)
     angle v unit ?_
   intro x hx y hy
   have a := u x hx y hy
@@ -654,7 +654,7 @@ theorem Ready.gap_orbit (p : Ready big i h s₀ R J K) (step : j ≤ n)
 theorem gap_wide_twelve (big : 6000001 ≤ t) (q : ℕ) (step : j ≤ n) :
     12*orbitLength t q j ≤ gapSpan t q n := by
   have a : 6 ≤ openingPowers t :=
-    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 313363 ≠ 0) _)
+    le_trans (by omega : 6 ≤ t) (Nat.le_self_pow (by decide : 307663 ≠ 0) _)
   have b := a.trans (Nat.le_mul_of_pos_right _
     (Nat.mul_pos (by decide : 0 < 2) (arcLength_pos t)))
   rw [show 12*orbitLength t q j = 2*orbitLength t q j*6 by ring]
@@ -710,7 +710,7 @@ theorem Ready.common (p : Ready big i h s R J K)
   refine pow_subset_pow_right (Ready.has_one p) (le_trans ?_ fits) x
   rw [mul_assoc]
   apply Nat.mul_le_mul_left
-  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 317361)
+  have v := core_lengths (a := openingPowers t-1) big (by decide : 62 ≤ 311661)
   rw [Nat.sub_add_cancel (show 1 ≤ openingPowers t from le_trans (by decide : 1 ≤ 2)
     (openingPowers_two big))] at v
   exact (Nat.mul_le_mul hk hn).trans v
@@ -765,12 +765,12 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-def gapCharge (i : ℕ) := 2488499-(i+i+i)
+def gapCharge (i : ℕ) := 2461549-(i+i+i)
 
 theorem Ready.gap_rank (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 311557)
     (b : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J) :
-    2488979+(l+l) ≤ e+1 := by
+    2462029+(l+l) ≤ e+1 := by
   let := Ready.nontrivial p
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩

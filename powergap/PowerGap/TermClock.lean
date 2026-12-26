@@ -30,7 +30,7 @@ theorem first_turn_le (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) :
   exact Nat.pow_le_pow_right (by decide) (by rw [sq];omega)
 
 theorem first_clock (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) (hi : u^2 ≤ 2^t) :
-    t^4 ≤ u^17000000 ∧ u^17000000 ≤ (2^t)^14900000 ∧ u^765680+t^7 ≤ 2^(t^2) := by
+    t^4 ≤ u^17000000 ∧ u^17000000 ≤ (2^t)^14900000 ∧ u^757650+t^7 ≤ 2^(t^2) := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo
   have ut := (Nat.le_self_pow (by decide : (2:ℕ) ≠ 0) u).trans hi
@@ -41,24 +41,24 @@ theorem first_clock (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) (hi : u^2 ≤ 
   · refine (Nat.pow_le_pow_right up (by decide : 17000000 ≤ 2*14900000)).trans ?_
     rw [pow_mul]
     exact Nat.pow_le_pow_left hi _
-  have c := Nat.le_self_pow (by decide : (765680:ℕ) ≠ 0) u
-  have d := Nat.mul_le_mul_right (u^765680) (show 2 ≤ u by omega)
-  refine (show u^765680+t^7 ≤ u*u^765680 by omega).trans ?_
+  have c := Nat.le_self_pow (by decide : (757650:ℕ) ≠ 0) u
+  have d := Nat.mul_le_mul_right (u^757650) (show 2 ≤ u by omega)
+  refine (show u^757650+t^7 ≤ u*u^757650 by omega).trans ?_
   rw [← pow_succ']
   refine (Nat.pow_le_pow_left ut _).trans ?_
   rw [← pow_mul,sq t]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
 theorem first_errors (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) :
-    (bothTurns t:ℝ)*termE u 765730+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
-    6*((bothTurns t:ℝ)*termE u 765730)+2*termE u 765770+
+    (bothTurns t:ℝ)*termE u 757700+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
+    6*((bothTurns t:ℝ)*termE u 757700)+2*termE u 757740+
       ((bothTurns t:ℝ)*termE u 40+(bothTurns t:ℝ)*termE u 40) ≤ ((2:ℝ)^(t^8))⁻¹ ∧
-    (firstTurn t:ℝ)*termE u 765730 ≤ termE u 765710 := by
+    (firstTurn t:ℝ)*termE u 757700 ≤ termE u 757680 := by
   have b := big.trans ((Nat.le_self_pow (by decide) _).trans lo)
   have f : (bothTurns t:ℝ) ≤ tower u 2 := by
     rw [← Summand.tower_nat]
     exact Nat.cast_le.mpr (first_turn_le big lo)
-  have h : (bothTurns t:ℝ)*termE u 765730 ≤ termE u 765710 :=
+  have h : (bothTurns t:ℝ)*termE u 757700 ≤ termE u 757680 :=
     tower_fraction b (by decide) (by decide) f
   have a : (bothTurns t:ℝ)*termE u 40 ≤ termE u 4 :=
     tower_fraction b (by decide) (by decide) f
@@ -69,8 +69,8 @@ theorem first_errors (big : 6000001 ≤ t) (lo : t^14900000 ≤ u) :
     (by decide : 8 ≤ 14900000)).trans lo).trans (Nat.le_self_pow (by decide) _)
   refine le_trans ?_ (wordEps_mono j)
   change _ ≤ termE u 2
-  linarith only [a,h,termE_mono b (by decide : 4 ≤ 765710),
-    termE_mono b (by decide : 4 ≤ 765770),
+  linarith only [a,h,termE_mono b (by decide : 4 ≤ 757680),
+    termE_mono b (by decide : 4 ≤ 757740),
     termE_gain b (by decide : 2 < 4) (by decide),termE_pos u 4]
 
 end Sketch

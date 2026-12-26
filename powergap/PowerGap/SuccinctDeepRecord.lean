@@ -29,41 +29,41 @@ set_option exponentiation.threshold 2500000
 variable {t i j d : ℕ}
 
 
-def splitAt (e : ℕ) := if 300001 < e then 281187 else
-  max 271981 (min (e-2050) (272531+(e-274031)/3))
+def splitAt (e : ℕ) := if 900001 < e then 844107 else
+  max 815701 (min (e-2050) (816691+(e-817751)/3))
 def blockRank (e : ℕ) := splitAt (e-1)
 def splitSize (t d : ℕ) := splitAt (Nat.log t d)
-def stageCount (t : ℕ) := t^6840
+def stageCount (t : ℕ) := t^17911
 
 def outer (big : 6000001 ≤ t) :
-    Schedule (t^300001) (t^574032) (t^293161) (t^545832) :=
-  geometric (j := stageCount t) (z := 2^(t^109992)) (D := 31/8)
+    Schedule (t^900001) (t^1717752) (t^882090) (t^1633272) :=
+  geometric (j := stageCount t) (z := 2^(t^330363)) (D := 31/8)
     (by have : 0 < t := by omega
         positivity)
     (by have : 0 < t := by omega
         positivity)
     (by have : 0 < t := by omega
         positivity)
-    (projected_power_room big (by decide))
+    (adjusted_power_room big (by decide))
     (by unfold stageCount;rw [← pow_add])
-    (projected_huge_ratio big _ (by decide)) (by norm_num)
+    (adjusted_huge_ratio big _ (by decide)) (by norm_num)
 
 theorem stageCount_range (big : 6000001 ≤ t) (hi : i < stageCount t) :
     0 ≤ (outer big).τ i ∧ (outer big).τ i ≤ 1/80000 := by
   have tp : 1 ≤ t := by omega
-  have np : 1 ≤ t^300001 := one_le_pow₀ tp
-  have np' : 1 ≤ (↑(t^300001:ℕ):ℝ) := by exact_mod_cast np
-  refine ⟨by change 0 ≤ cut (stageCount t) (2^(t^109992)) i; unfold cut; positivity,
-    (cut_small np (projected_huge_ratio big 109992 (by decide)) hi).trans ?_⟩
+  have np : 1 ≤ t^900001 := one_le_pow₀ tp
+  have np' : 1 ≤ (↑(t^900001:ℕ):ℝ) := by exact_mod_cast np
+  refine ⟨by change 0 ≤ cut (stageCount t) (2^(t^330363)) i; unfold cut; positivity,
+    (cut_small np (adjusted_huge_ratio big 330363 (by decide)) hi).trans ?_⟩
   rw [← one_div]
   exact one_div_le_one_div_of_le (by norm_num)
     (le_mul_of_one_le_right (by norm_num) np')
 
-theorem splitSize_lo (t d : ℕ) : 271981 ≤ splitSize t d := by
+theorem splitSize_lo (t d : ℕ) : 815701 ≤ splitSize t d := by
   unfold splitSize splitAt
   split <;> omega
 
-theorem splitSize_hi (t d : ℕ) : splitSize t d ≤ 281187 := by
+theorem splitSize_hi (t d : ℕ) : splitSize t d ≤ 844107 := by
   unfold splitSize splitAt
   split <;> omega
 
@@ -77,31 +77,31 @@ theorem blockRank_steps : RankSteps blockRank := by
   unfold blockRank splitAt
   split_ifs <;> omega
 
-theorem blockRank_base (e : ℕ) : 271981 ≤ blockRank e := by
+theorem blockRank_base (e : ℕ) : 815701 ≤ blockRank e := by
   unfold blockRank splitAt
   split <;> omega
 
-theorem blockRank_budget {e : ℕ} (lo : 274029 ≤ e) (hi : e ≤ 300001) :
-    blockRank e + 1 < e ∧ blockRank e + blockRank e + 1 ≤ e+274029 := by
+theorem blockRank_budget {e : ℕ} (lo : 817749 ≤ e) (hi : e ≤ 900001) :
+    blockRank e + 1 < e ∧ blockRank e + blockRank e + 1 ≤ e+817749 := by
   unfold blockRank splitAt
   split <;> omega
 
-theorem split_room (big : 6000001 ≤ t) (dim : t^274028 ≤ d) :
+theorem split_room (big : 6000001 ≤ t) (dim : t^817748 ≤ d) :
     splitSize t d + 2047 ≤ Nat.log t d := by
   have := Nat.le_log_of_pow_le (by omega : 1 < t) dim
   unfold splitSize splitAt
   split <;> omega
 
-theorem split_power (big : 6000001 ≤ t) (dim : t^274028 ≤ d) {k : ℕ}
+theorem split_power (big : 6000001 ≤ t) (dim : t^817748 ≤ d) {k : ℕ}
     (fit : k ≤ splitSize t d + 2047) : t^k ≤ d := by
   have p := (pow_pos (by omega : 0 < t) _).trans_le dim
   exact (Nat.pow_le_pow_right (by omega : 0 < t) (fit.trans (split_room big dim))).trans
     (Nat.pow_log_le_self t p.ne')
 
-theorem stage_total (big : 6000001 ≤ t) : stageCount t + 2 ≤ t^6841 := by
+theorem stage_total (big : 6000001 ≤ t) : stageCount t + 2 ≤ t^17912 := by
   have p : 1 ≤ t := by omega
-  have a : 1 ≤ t^6840 := one_le_pow₀ p
-  exact le_trans (by unfold stageCount; omega : stageCount t+2 ≤ 4*t^6840)
+  have a : 1 ≤ t^17911 := one_le_pow₀ p
+  exact le_trans (by unfold stageCount; omega : stageCount t+2 ≤ 4*t^17911)
     ((Nat.mul_le_mul_right _ (show 4 ≤ t by omega)).trans_eq (pow_succ' _ _).symm)
 
 end BGT.Gap.Power.Rotations.Succinct.Deep
@@ -122,16 +122,16 @@ set_option exponentiation.threshold 2500000
 variable {u d e : ℕ}
 
 theorem rank_entry (big : 6000001 ≤ u) (d : ℕ)
-    (limit : u^574032 ≤ 32*u^300001*d) : u^274029 ≤ d := by
+    (limit : u^1717752 ≤ 32*u^900001*d) : u^817749 ≤ d := by
   have p : 0 < u := by omega
-  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < 32*u^300001)
+  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < 32*u^900001)
   apply le_trans _ limit
   calc
-    _ ≤ u*u^300001*u^274029 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
-    _ = u^(300001+1+274029) := by rw [← pow_succ',← pow_add]
-    _ ≤ u^574032 := Nat.pow_le_pow_right p (by decide)
+    _ ≤ u*u^900001*u^817749 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
+    _ = u^(900001+1+817749) := by rw [← pow_succ',← pow_add]
+    _ ≤ u^1717752 := Nat.pow_le_pow_right p (by decide)
 
-theorem rank_time (big : 6000001 ≤ u) (lo : 274029 ≤ e) (hi : e ≤ 300001)
+theorem rank_time (big : 6000001 ≤ u) (lo : 817749 ≤ e) (hi : e ≤ 900001)
     (x : Nat.log u d = e) : blockDepth u blockRank d + 2 ≤ u^(e+2-blockRank e) := by
   have room := blockRank_budget lo hi
   have a := depth_digits (a := blockRank) (by omega) x
@@ -144,19 +144,19 @@ theorem rank_time (big : 6000001 ≤ u) (lo : 274029 ≤ e) (hi : e ≤ 300001)
   omega
 
 theorem rank_volume (big : 6000001 ≤ u) {m : ℕ} (pos : 0 < m) (dim : d ≤ m)
-    (limit : m*u^274031 ≤ 16*d^2) : u^274029 ≤ d := by
+    (limit : m*u^817751 ≤ 16*d^2) : u^817749 ≤ d := by
   have tp : 0 < u := by omega
   have p : 0 < d := by
     by_contra! h
     rw [show d=0 by omega] at limit
-    have a : 0 < m*u^274031 := by positivity
+    have a : 0 < m*u^817751 := by positivity
     simp only [ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,zero_pow,mul_zero] at limit
     omega
   apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < 16*d)
   calc
-    _ = d*(16*u^274029) := by ring
-    _ ≤ d*(u*u^274029) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
-    _ ≤ m*u^274031 := by
+    _ = d*(16*u^817749) := by ring
+    _ ≤ d*(u*u^817749) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
+    _ ≤ m*u^817751 := by
       rw [← pow_succ']
       exact Nat.mul_le_mul dim (Nat.pow_le_pow_right tp (by decide))
     _ ≤ _ := limit.trans_eq (by ring)
@@ -203,12 +203,12 @@ theorem width_eighth {n r : ℕ} (np : 0 < n) (rp : 8 ≤ r) (space : i*r < n) :
   rw [div_le_div_iff₀ (by positivity) (by norm_num),one_mul]
   exact_mod_cast (Nat.mul_le_mul_left _ rp).trans space.le
 
-theorem outer_width (big : 6000001 ≤ t) (space : i*t^293161 < t^300001) :
+theorem outer_width (big : 6000001 ≤ t) (space : i*t^882090 < t^900001) :
     15/40000 ≤ (outer big).ρ i := by
   have p : 1 ≤ t := by omega
   have z := width_eighth (pow_pos p _) ((by omega : 8 ≤ t).trans
     (le_self_pow₀ p (by decide))) space
-  change 15/40000 ≤ widthAt (t^300001) (31/8) i
+  change 15/40000 ≤ widthAt (t^900001) (31/8) i
   unfold widthAt
   linarith only [z]
 
@@ -219,26 +219,26 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
 variable [DecidableEq (Rot F)]
 
 def Pressure (big : 6000001 ≤ t) (i : ℕ) (s : Finset I) (A : I → Rot F) (c : ℝ) :=
-  ∀ q : ℕ, 2*q ≤ 2^(t^274007) →
-    Cap s A q (2^(t^661294))
-      (2*(c*(q:ℝ)*(outer big).δ i+(((2^(t^274007):ℕ):ℝ)^100)⁻¹))
+  ∀ q : ℕ, 2*q ≤ 2^(t^817727) →
+    Cap s A q (2^(t^1978227))
+      (2*(c*(q:ℝ)*(outer big).δ i+(((2^(t^817727):ℕ):ℝ)^100)⁻¹))
 
 structure SecondBlock (big : 6000001 ≤ t) (i r : ℕ) (ρ : ℝ) (s : Finset I)
     (A : I → Rot F) : Prop where
-  dim : finrank ℝ F ≤ t^300001
+  dim : finrank ℝ F ≤ t^900001
   index : i < stageCount t
-  rank : t^274029 ≤ finrank ℝ F
+  rank : t^817749 ≤ finrank ℝ F
   range : r = blockRank (Nat.log t (finrank ℝ F))
   width : 15/40000 ≤ ρ
-  bits : 2^(2*(finrank ℝ F*t^274029)) ≤ price s A ρ
-  stable : NoSplitAfter s A (t^r) (3*t^545802) ρ ((outer big).τ i)
+  bits : 2^(2*(finrank ℝ F*t^817749)) ≤ price s A ρ
+  stable : NoSplitAfter s A (t^r) (3*t^1633242) ρ ((outer big).τ i)
   control : Pressure big i s A 4
 
 omit [DecidableEq (Rot F)] in
-theorem second_stable {m n p k : ℕ} {plan : Schedule n m p (t^545832)}
-    (big : 6000001 ≤ t) (stop : ¬ RankSplit plan (t^271981) t blockRank k s A) :
-    NoSplitAfter s A (t^blockRank (Nat.log t (finrank ℝ F))) (3*t^545802) (plan.ρ k) (plan.τ k) := by
-  have price : 3*t^545802 ≤ splitPrice n m (t^271981) (t^545832) (finrank ℝ F) := by
+theorem second_stable {m n p k : ℕ} {plan : Schedule n m p (t^1633272)}
+    (big : 6000001 ≤ t) (stop : ¬ RankSplit plan (t^815701) t blockRank k s A) :
+    NoSplitAfter s A (t^blockRank (Nat.log t (finrank ℝ F))) (3*t^1633242) (plan.ρ k) (plan.τ k) := by
+  have price : 3*t^1633242 ≤ splitPrice n m (t^815701) (t^1633272) (finrank ℝ F) := by
     refine le_trans ?_ split_base
     exact (Nat.mul_le_mul_right _ (by omega : 3 ≤ t)).trans
       ((pow_succ' _ _).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide)))
@@ -248,7 +248,7 @@ theorem second_stable {m n p k : ℕ} {plan : Schedule n m p (t^545832)}
 omit [Finite I] [FiniteDimensional ℝ F] in
 theorem Pressure.weaken (ctrl : Pressure big i s A 2) : Pressure big i s A 4 := by
   have p : 0 ≤ (outer big).δ i := by
-    change 0 ≤ gap (stageCount t) (2^(t^109992)) _
+    change 0 ≤ gap (stageCount t) (2^(t^330363)) _
     unfold gap
     positivity
   intro q hq v sub sep
@@ -279,15 +279,15 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {J K : E →L[ℝ] E} {big : 6000001 ≤ t} {ρ : ℝ} {r h : ℕ}
 variable [DecidableEq (Rot F)]
 
-theorem rank_stop (dim : finrank ℝ F ≤ t^300001) (idx : i < stageCount t)
-    (bits : t^574032 ≤ 32*t^300001*finrank ℝ F)
-    (dens : Dense (t^300001) (t^574032) (t^271981)
+theorem rank_stop (dim : finrank ℝ F ≤ t^900001) (idx : i < stageCount t)
+    (bits : t^1717752 ≤ 32*t^900001*finrank ℝ F)
+    (dens : Dense (t^900001) (t^1717752) (t^815701)
       (finrank ℝ F) (price s A ((outer big).ρ i)))
-    (stop : ¬ RankSplit (outer big) (t^271981) t blockRank i s A) (ctrl : Pressure big i s A 2) :
+    (stop : ¬ RankSplit (outer big) (t^815701) t blockRank i s A) (ctrl : Pressure big i s A 2) :
     SecondBlock big i (blockRank (Nat.log t (finrank ℝ F))) ((outer big).ρ i) s A := by
   have p : 0 < t := by omega
-  have hi : i*t^293161 < t^300001 := by
-    refine (Nat.mul_lt_mul_of_pos_right idx (by positivity : 0 < t^293161)).trans_eq ?_
+  have hi : i*t^882090 < t^900001 := by
+    refine (Nat.mul_lt_mul_of_pos_right idx (by positivity : 0 < t^882090)).trans_eq ?_
     unfold stageCount
     rw [← pow_add]
   have width := outer_width big hi
@@ -312,14 +312,14 @@ variable {t i j d : ℕ}
 
 variable {n : ℕ}
 
-def blockTrack (t i h : ℕ) := stepError (gap (stageCount t) (tower t 109992) i) (tower t 109977) h
+def blockTrack (t i h : ℕ) := stepError (gap (stageCount t) (tower t 330363) i) (tower t 330353) h
 theorem block_limit (big : 6000001 ≤ t) (i : ℕ) :
-    (outer big).δ i*(tower t 109977)^24 ≤ (outer big).τ i := by
-  let z := tower t 109992
-  let B := tower t 109977
+    (outer big).δ i*(tower t 330353)^24 ≤ (outer big).τ i := by
+  let z := tower t 330363
+  let B := tower t 330353
   change gap _ z i*B^24 ≤ cut _ z i
   have zp : 0 < z := tower_pos _ _
-  have b : 3 ≤ B := le_trans (by norm_num) (tower_big big 109977 (by decide))
+  have b : 3 ≤ B := le_trans (by norm_num) (tower_big big 330353 (by decide))
   have fit : 3*B^24 ≤ z := (mul_le_mul_of_nonneg_right b
     (by positivity : 0 ≤ B^24)).trans
       ((pow_succ' B 24).symm.le.trans (tower_raise big (by decide) (by omega)))
@@ -330,15 +330,15 @@ theorem block_limit (big : 6000001 ≤ t) (i : ℕ) :
 
 
 theorem block_δ (big : 6000001 ≤ t) (i : ℕ) : 0 < (outer big).δ i := by
-  change 0 < gap _ (tower t 109992) i
-  have p := tower_pos t 109992
+  change 0 < gap _ (tower t 330363) i
+  have p := tower_pos t 330363
   unfold gap
   positivity
 
-def blockStages (r : ℕ) (big : 6000001 ≤ t) (dim : n ≤ t^300001) (hi : i < stageCount t) :
+def blockStages (r : ℕ) (big : 6000001 ≤ t) (dim : n ≤ t^900001) (hi : i < stageCount t) :
     Stages n (t^r) ((outer big).τ i) :=
-  scaleStages (pow_pos (by omega : 0 < t) _) (tower_one t 4) (projected_dim big dim 4 (by decide))
-    (le_trans (by norm_num) (tower_big big 109977 (by decide)))
+  scaleStages (pow_pos (by omega : 0 < t) _) (tower_one t 4) (adjusted_dim big dim 4 (by decide))
+    (le_trans (by norm_num) (tower_big big 330353 (by decide)))
     (tower_raise big (by decide) (by omega)) (block_δ big i).le (block_limit big i)
     ((stageCount_range big hi).2.trans (by norm_num))
 
@@ -350,19 +350,19 @@ theorem block_base (big : 6000001 ≤ t) (i h : ℕ) :
 theorem block_width {ρ : ℝ} (big : 6000001 ≤ t) (hi : i < stageCount t)
     (w : 7/20000 ≤ ρ) {h : ℕ} (low : h ≤ 2) :
     (weak big).ρ 0 + 4*blockTrack t i h + ((2:ℝ)^18)⁻¹ ≤ ρ := by
-  have b := tower_big big 109977 (by decide)
+  have b := tower_big big 330353 (by decide)
   have a := stepError_hold (le_trans (by norm_num) b) (block_δ big i).le (block_limit big i) low
   have l := (stageCount_range big hi).2
   have u : (weak big).ρ 0 = 3/10000 := by
     change widthAt (t^300000) 3 0 = _
     norm_num [widthAt]
   have e : blockTrack t i h ≤ 1/1600000 := by
-    change stepError ((outer big).δ i) (tower t 109977) h ≤ _
+    change stepError ((outer big).δ i) (tower t 330353) h ≤ _
     linarith only [a.1,a.2,l]
   linarith only [w,u,e]
 
 def adjustedWidth (t i h q : ℕ) : ℝ :=
-  16*(q:ℝ)*blockTrack t i h + 2*(((2^(t^274007):ℕ):ℝ)^100)⁻¹
+  16*(q:ℝ)*blockTrack t i h + 2*(((2^(t^817727):ℕ):ℝ)^100)⁻¹
 
 end BGT.Gap.Power.Rotations.Succinct.Deep
 end
@@ -383,15 +383,15 @@ variable {t i j d : ℕ}
 
 variable {v r h : ℕ}
 
-theorem second_price (big : 6000001 ≤ t) (rank : t^v ≤ d) (lo : 274029 ≤ v)
-    (fit : r+r+1 ≤ v+274029) (low : h ≤ 2) :
-    h*t^545802+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^274029 := by
+theorem second_price (big : 6000001 ≤ t) (rank : t^v ≤ d) (lo : 817749 ≤ v)
+    (fit : r+r+1 ≤ v+817749) (low : h ≤ 2) :
+    h*t^1633242+(18+3)*(h*t^r*(h*t^r)) ≤ d*t^817749 := by
   have tp : 0 < t := by omega
-  have first : 2*(h*t^545802) ≤ t^v*t^274029 := by
+  have first : 2*(h*t^1633242) ≤ t^v*t^817749 := by
     rw [← mul_assoc,← pow_add]
     exact (Nat.mul_le_mul_right _ (by omega : 2*h ≤ t)).trans
-      ((pow_succ' t 545802).symm.le.trans (Nat.pow_le_pow_right tp (by omega)))
-  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^274029 := by
+      ((pow_succ' t 1633242).symm.le.trans (Nat.pow_le_pow_right tp (by omega)))
+  have last : 2*((18+3)*(h*t^r*(h*t^r))) ≤ t^v*t^817749 := by
     rw [show 2*((18+3)*(h*t^r*(h*t^r))) = (42*h*h)*(t^r*t^r) by ring,
       ← pow_add,← pow_add]
     have b : 42*h*h ≤ t := by
@@ -399,7 +399,7 @@ theorem second_price (big : 6000001 ≤ t) (rank : t^v ≤ d) (lo : 274029 ≤ v
       omega
     exact (Nat.mul_le_mul_right _ b).trans
       ((pow_succ' t _).symm.le.trans (Nat.pow_le_pow_right tp fit))
-  exact le_trans (by omega : h*t^545802+(18+3)*(h*t^r*(h*t^r)) ≤ t^v*t^274029)
+  exact le_trans (by omega : h*t^1633242+(18+3)*(h*t^r*(h*t^r)) ≤ t^v*t^817749)
     (Nat.mul_le_mul_right _ rank)
 
 theorem second_room (big : 6000001 ≤ t) (rank : t^v ≤ d) (fit : r < v) :
@@ -425,10 +425,10 @@ variable [DecidableEq (Rot F)]
 
 theorem SecondBlock.scale (a : SecondBlock big i r ρ s A) :
     let e := Nat.log t (finrank ℝ F)
-    t^e ≤ finrank ℝ F ∧ 274029 ≤ e ∧ r + 1 < e ∧ r + r + 1 ≤ e + 274029 := by
+    t^e ≤ finrank ℝ F ∧ 817749 ≤ e ∧ r + 1 < e ∧ r + r + 1 ≤ e + 817749 := by
   have p : 1 < t := by omega
   have lo := Nat.le_log_of_pow_le p a.rank
-  have hi := (Nat.log_mono_right (b := t) a.dim).trans_eq (Nat.log_pow p 300001)
+  have hi := (Nat.log_mono_right (b := t) a.dim).trans_eq (Nat.log_pow p 900001)
   have pos : 0 < finrank ℝ F := (pow_pos (by omega : 0 < t) _).trans_le a.rank
   rw [a.range]
   exact ⟨Nat.pow_log_le_self _ pos.ne',lo,blockRank_budget lo hi⟩
@@ -438,13 +438,13 @@ theorem SecondBlock.room (a : SecondBlock big i r ρ s A) : 3*t^r ≤ finrank �
   exact second_room big base (by omega)
 
 theorem SecondBlock.price (a : SecondBlock big i r ρ s A) (low : h ≤ 2) :
-    h*t^545802+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^274029 := by
+    h*t^1633242+(18+3)*(h*t^r*(h*t^r)) ≤ finrank ℝ F*t^817749 := by
   obtain ⟨base,lo,_,fit⟩ := a.scale
   exact second_price big base lo fit low
 
 theorem SecondBlock.remaining (a : SecondBlock big i r ρ s A) (low : h ≤ 2)
-    (high : t^276034 ≤ finrank ℝ F) (loss : finrank ℝ F ≤ d+h*t^r) :
-    t^276033 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
+    (high : t^824027 ≤ finrank ℝ F) (loss : finrank ℝ F ≤ d+h*t^r) :
+    t^824026 ≤ d ∧ t^r ≤ t^(splitSize t d) := by
   obtain ⟨base,lo,small,_⟩ := a.scale
   have p : 1 < t := by omega
   let e := Nat.log t (finrank ℝ F)
@@ -574,9 +574,9 @@ theorem primeCutoff_large : 2^64 ≤ primeCutoff := by
   rw [primeCutoff_eq]
   exact Nat.pow_le_pow_right (by decide) (by decide)
 
-theorem divisorBase_three : 600003 ≤ divisorBase :=
-  (by decide : 600003 ≤ (2:ℕ)^20).trans ((Nat.pow_le_pow_right (by decide)
-    ((by decide : 20 ≤ (2:ℕ)^64).trans primeCutoff_large)).trans divisorBase_log)
+theorem divisorBase_three : 1800003 ≤ divisorBase :=
+  (by decide : 1800003 ≤ (2:ℕ)^21).trans ((Nat.pow_le_pow_right (by decide)
+    ((by decide : 21 ≤ (2:ℕ)^64).trans primeCutoff_large)).trans divisorBase_log)
 
 end Sketch
 end BGT.Gap.Power.Rotations.Succinct.Deep
@@ -636,18 +636,18 @@ structure Ready [DecidableEq (Rot E)] (big : 6000001 ≤ t) (i h : ℕ) (s : Fin
   scale : Sketch.divisorBase ≤ t
   index : i < stageCount t
   stage : h ≤ 2
-  dim : finrank ℝ E ≤ t^300001
-  rank : t^274028 ≤ finrank ℝ E
-  high : t^276033 ≤ finrank ℝ E
-  size : 2^(t^548058) ≤ price s B ((weak big).ρ 0)
-  bits : 2^(finrank ℝ E*t^274029) ≤ price s B ((weak big).ρ 0)
+  dim : finrank ℝ E ≤ t^900001
+  rank : t^817748 ≤ finrank ℝ E
+  high : t^824026 ≤ finrank ℝ E
+  size : 2^(t^1635498) ≤ price s B ((weak big).ρ 0)
+  bits : 2^(finrank ℝ E*t^817749) ≤ price s B ((weak big).ρ 0)
   units : ScalarList J K
   left : Central s B J
   right : Central s B K
-  cells : ScalarCells s B J K (t^(splitSize t (finrank ℝ E))) (t^545802)
-    ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 109977) (tower t 4)⁻¹
-  cap : ∀ q : ℕ, 2*q ≤ 2^(t^274007) →
-    Cap s B q (2^(t^661294)) (adjustedWidth t i h q)
+  cells : ScalarCells s B J K (t^(splitSize t (finrank ℝ E))) (t^1633242)
+    ((outer big).τ i-4*blockTrack t i h) (blockTrack t i h*tower t 330353) (tower t 4)⁻¹
+  cap : ∀ q : ℕ, 2*q ≤ 2^(t^817727) →
+    Cap s B q (2^(t^1978227)) (adjustedWidth t i h q)
 
 def ReadyBlock (t : ℕ) : Prop :=
   ∃ (big : 6000001 ≤ t) (I E : Type) (_ : Finite I) (_ : NormedAddCommGroup E)
@@ -692,10 +692,10 @@ variable {big : 6000001 ≤ t} [DecidableEq (Rot F)]
 
 omit [FiniteDimensional ℝ E] in
 theorem SecondBlock.mass (a : SecondBlock big i r ρ s A)
-    (b : Retained s A (t^545802) ρ (blockStages r big a.dim a.index) h u B L R) :
-    2^(finrank ℝ F*t^274029) ≤ Rotations.price u B ((weak big).ρ 0) := by
+    (b : Retained s A (t^1633242) ρ (blockStages r big a.dim a.index) h u B L R) :
+    2^(finrank ℝ F*t^817749) ≤ Rotations.price u B ((weak big).ρ 0) := by
   have ne : u.Nonempty := by
-    have e := (by positivity : 0 < (2:ℕ)^(2*(finrank ℝ F*t^274029))).trans_le
+    have e := (by positivity : 0 < (2:ℕ)^(2*(finrank ℝ F*t^817749))).trans_le
       (a.bits.trans b.price_ok)
     exact card_pos.mp ((Nat.pos_of_mul_pos_left e).trans_le (cost_le_card _ _ _))
   have dp := (block_δ big i).le.trans (block_base big i h)
@@ -704,9 +704,9 @@ theorem SecondBlock.mass (a : SecondBlock big i r ρ s A)
     norm_num [widthAt]
   have f := b.track.square_price ne wp dp (block_width (ρ:=ρ) big a.index (by linarith only [a.width]) b.stage) b.rank
   have cost := a.bits.trans (b.price_ok.trans (Nat.mul_le_mul_left _ f))
-  rw [← mul_assoc (2^(h*t^545802)),← pow_add] at cost
+  rw [← mul_assoc (2^(h*t^1633242)),← pow_add] at cost
   apply Nat.le_of_mul_le_mul_left _ (by positivity :
-    0 < (2:ℕ)^(h*t^545802+(18+3)*(h*t^r*(h*t^r))))
+    0 < (2:ℕ)^(h*t^1633242+(18+3)*(h*t^r*(h*t^r))))
   rw [← pow_add]
   refine le_trans (Nat.pow_le_pow_right (by decide) ?_) cost
   have k := a.price b.stage
@@ -715,7 +715,7 @@ theorem SecondBlock.mass (a : SecondBlock big i r ρ s A)
 omit [Finite I] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem Pressure.adjust [DecidableEq (Rot E)] (cap : Pressure big i s A 4)
     (sub : u ⊆ s) (a : Tracks u A B L R (blockTrack t i h))
-    (q : ℕ) (len : 2*q ≤ 2^(t^274007)) : Cap u B q (2^(t^661294)) (adjustedWidth t i h q) := by
+    (q : ℕ) (len : 2*q ≤ 2^(t^817727)) : Cap u B q (2^(t^1978227)) (adjustedWidth t i h q) := by
   have p := block_δ big i
   have d := block_base big i h
   refine (cap q len).pullback a sub (p.le.trans d) (by positivity) ?_
@@ -745,45 +745,45 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {J K : E →L[ℝ] E} {big : 6000001 ≤ t} {ρ : ℝ} {r h : ℕ}
 variable [DecidableEq (Rot F)]
 
-theorem inner_precision (big : 6000001 ≤ t) (last : i+t^6798 < stageCount t) :
-    16*(outer big).δ i ≤ (tower t 116789)⁻¹ := by
-  let z := tower t 109992
+theorem inner_precision (big : 6000001 ≤ t) (last : i+t^17905 < stageCount t) :
+    16*(outer big).δ i ≤ (tower t 348267)⁻¹ := by
+  let z := tower t 330363
   have zp : 0 < z := tower_pos _ _
-  have g : 48*tower t 116789 ≤ z^(t^6798) := by
-    have x : 48 ≤ tower t 116789 := (by norm_num : (48:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
+  have g : 48*tower t 348267 ≤ z^(t^17905) := by
+    have x : 48 ≤ tower t 348267 := (by norm_num : (48:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
     refine (mul_le_mul_of_nonneg_right x (tower_pos _ _).le).trans ?_
     rw [← sq]
-    have zt : z^(t^6798) = tower t 116790 := by
+    have zt : z^(t^17905) = tower t 348268 := by
       unfold z tower;rw [← pow_mul,← pow_add]
     rw [zt]
     exact tower_raise big (by decide) (by omega)
   change 16*gap (stageCount t) z i ≤ _
   rw [gap,← one_div,← mul_div_assoc,div_le_div_iff₀ (pow_pos (tower_pos _ _) _) (tower_pos _ _),one_mul]
   calc
-    _ = z^i*(48*tower t 116789) := by ring
-    _ ≤ z^i*z^(t^6798) := mul_le_mul_of_nonneg_left g (by positivity)
+    _ = z^i*(48*tower t 348267) := by ring
+    _ ≤ z^i*z^(t^17905) := mul_le_mul_of_nonneg_left g (by positivity)
     _ ≤ z^(stageCount t+2) := by
       rw [← pow_add]
       exact pow_le_pow_right₀ (tower_one _ _) (by omega)
 
-theorem inner_width {v q : ℕ} (big : 6000001 ≤ t) (last : i+t^6798 < stageCount t) (qp : 0 < q)
-    (less : v^116789 ≤ t^116789) :
-    2*(4*(q:ℝ)*(outer big).δ i+(((2^(t^274007):ℕ):ℝ)^100)⁻¹) ≤
-      q*(↑(2^(v^116789):ℕ):ℝ)⁻¹ := by
+theorem inner_width {v q : ℕ} (big : 6000001 ≤ t) (last : i+t^17905 < stageCount t) (qp : 0 < q)
+    (less : v^348267 ≤ t^348267) :
+    2*(4*(q:ℝ)*(outer big).δ i+(((2^(t^817727):ℕ):ℝ)^100)⁻¹) ≤
+      q*(↑(2^(v^348267):ℕ):ℝ)⁻¹ := by
   have x := inner_precision big last
-  have y : 4*((((2^(t^274007):ℕ):ℝ)^100)⁻¹) ≤ (tower t 116789)⁻¹ := by
-    have p : 4 ≤ tower t 116789 := (by norm_num : (4:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
+  have y : 4*((((2^(t^817727):ℕ):ℝ)^100)⁻¹) ≤ (tower t 348267)⁻¹ := by
+    have p : 4 ≤ tower t 348267 := (by norm_num : (4:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
     rw [Nat.cast_pow,Nat.cast_ofNat,← div_eq_mul_inv,← one_div]
-    change 4/(tower t 274007)^100 ≤ _
+    change 4/(tower t 817727)^100 ≤ _
     rw [div_le_div_iff₀ (pow_pos (tower_pos _ _) _) (tower_pos _ _),one_mul]
     exact (mul_le_mul_of_nonneg_right p (tower_pos _ _).le).trans
-      ((sq _).symm.le.trans ((tower_raise big (by decide : 116789 < 274007) (by omega)).trans
+      ((sq _).symm.le.trans ((tower_raise big (by decide : 348267 < 817727) (by omega)).trans
         (le_self_pow₀ (tower_one _ _) (by decide))))
-  have pos := (inv_pos.mpr (tower_pos t 116789)).le
+  have pos := (inv_pos.mpr (tower_pos t 348267)).le
   have ql : 1 ≤ (q:ℝ) := by exact_mod_cast qp
   refine le_trans ?_ (mul_le_mul_of_nonneg_left (inv_anti₀
-    (by positivity : 0 < (↑(2^(v^116789):ℕ):ℝ))
-    (show (↑(2^(v^116789):ℕ):ℝ) ≤ tower t 116789 by
+    (by positivity : 0 < (↑(2^(v^348267):ℕ):ℝ))
+    (show (↑(2^(v^348267):ℕ):ℝ) ≤ tower t 348267 by
       rw [Nat.cast_pow,Nat.cast_ofNat];exact pow_le_pow_right₀ (by norm_num) less)) (Nat.cast_nonneg q))
   linarith only [mul_le_mul_of_nonneg_left x (Nat.cast_nonneg q),y,
     mul_le_mul_of_nonneg_right ql pos]
@@ -791,23 +791,23 @@ theorem inner_width {v q : ℕ} (big : 6000001 ≤ t) (last : i+t^6798 < stageCo
 
 set_option maxHeartbeats 400000 in
 theorem SecondBlock.high (a : SecondBlock big i r ρ s A)
-    (scale : Sketch.divisorBase ≤ t) (late : i+t^6798 < stageCount t) :
-    t^276034 ≤ finrank ℝ F := by
+    (scale : Sketch.divisorBase ≤ t) (late : i+t^17905 < stageCount t) :
+    t^824027 ≤ finrank ℝ F := by
   by_contra! dim
   have pos : 0 < t := by omega
-  have low : t^274025 ≤ finrank ℝ F :=
-    (Nat.pow_le_pow_right pos (by decide : 274025 ≤ 274029)).trans a.rank
-  have seed : 2^(finrank ℝ F*t^274025) ≤
+  have low : t^817745 ≤ finrank ℝ F :=
+    (Nat.pow_le_pow_right pos (by decide : 817745 ≤ 817749)).trans a.rank
+  have seed : 2^(finrank ℝ F*t^817745) ≤
       Rotations.price s A ((LastPass.outer big).ρ (BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_start t)) := by
     have w : (LastPass.outer big).ρ (BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_start t) ≤ ρ := by
       refine le_trans ?_ a.width
-      change widthAt (t^300001) (15/4) (BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_start t) ≤ _
+      change widthAt (t^900001) (15/4) (BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_start t) ≤ _
       unfold widthAt
-      have x : 0 ≤ (↑(BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_start t):ℝ)/(↑(t^300001:ℕ):ℝ) := by positivity
+      have x : 0 ≤ (↑(BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_start t):ℝ)/(↑(t^900001:ℕ):ℝ) := by positivity
       linarith only [x]
     refine le_trans ?_ (a.bits.trans ?_)
     · exact Nat.pow_le_pow_right (by decide)
-        ((Nat.mul_le_mul_left _ (Nat.pow_le_pow_right pos (by decide : 274025 ≤ 274029))).trans
+        ((Nat.mul_le_mul_left _ (Nat.pow_le_pow_right pos (by decide : 817745 ≤ 817749))).trans
           (Nat.le_mul_of_pos_left _ (by decide)))
     obtain ⟨g,card,col⟩ := realization s (fun x => op (A x)) ((LastPass.outer big).ρ (BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_start t))
     exact cells.bound ⟨g,card,fun x h y h' ne eq => (col x h y h' ne eq).trans w⟩
@@ -815,17 +815,17 @@ theorem SecondBlock.high (a : SecondBlock big i r ρ s A)
     rw [LastPass.Sketch.divisorBase_eq,Sketch.divisorBase_eq,LastPass.Sketch.primeCutoff_eq,
       Sketch.primeCutoff_eq]
   obtain ⟨q,qp,len,bad⟩ := BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_select big low dim.le
-    (LastPass.no_ready (m:=t^300001) big (base.trans scale)
+    (LastPass.no_ready (m:=t^900001) big (base.trans scale)
       (fun z => LastPass.Sketch.no_design t (LastPass.Sketch.design_block z))) seed
   apply bad
   intro w h sep
   refine a.control q (len.trans (Nat.pow_le_pow_right (by decide)
-    (Nat.pow_le_pow_right pos (by decide : 274001 ≤ 274007)))) w h ?_
+    (Nat.pow_le_pow_right pos (by decide : 817721 ≤ 817727)))) w h ?_
   intro X hx Y hy ne
   exact (inner_width big late qp le_rfl).trans_lt (sep X hx Y hy ne)
 
 theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
-    (scale : Sketch.divisorBase ≤ t) (late : i+t^6798 < stageCount t) : ReadyBlock t := by
+    (scale : Sketch.divisorBase ≤ t) (late : i+t^17905 < stageCount t) : ReadyBlock t := by
   classical
   have tp : 0 < t := by omega
   obtain ⟨h,E,e₁,e₂,e₃,u,B,L,R,J,K,b⟩ :=
@@ -833,20 +833,20 @@ theorem SecondBlock.ready (a : SecondBlock big i r ρ s A)
   obtain ⟨rank,allow⟩ := a.remaining b.stage (a.high scale late) b.rank
   have out := a.mass b.toRetained
   have size := (Nat.pow_le_pow_right (by decide : 0 < 2)
-    (show t^548058 ≤ finrank ℝ F*t^274029 from
-      (pow_add t 274029 274029).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
+    (show t^1635498 ≤ finrank ℝ F*t^817749 from
+      (pow_add t 817749 817749).le.trans (Nat.mul_le_mul_right _ a.rank))).trans out
   have inc := LinearMap.finrank_le_finrank_of_injective (f := L.toLinearMap) L.injective
   have bits := (Nat.pow_le_pow_right (by decide : 0 < 2)
     (Nat.mul_le_mul_right _ inc)).trans out
-  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^548058)).trans_le
+  have ne : u.Nonempty := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^1635498)).trans_le
     (size.trans (cost_le_card _ _ _)))
   exact ⟨big,I,E,_,e₁,e₂,e₃,_,i,h,u,B,J,K,scale,a.index,b.stage,inc.trans a.dim,
-    (Nat.pow_le_pow_right tp (by decide : 274028 ≤ 276033)).trans rank,rank,size,bits,b.units,b.left,b.right,(ScalarBlock.cells b a.stable a.room ne).widen allow,
+    (Nat.pow_le_pow_right tp (by decide : 817748 ≤ 824026)).trans rank,rank,size,bits,b.units,b.left,b.right,(ScalarBlock.cells b a.stable a.room ne).widen allow,
     a.control.adjust b.sub b.track⟩
 
 omit [DecidableEq (Rot F)] in
 theorem no_ready {m : ℕ} (big : 6000001 ≤ t) (scale : Sketch.divisorBase ≤ t) (h : ¬ ReadyBlock t) :
-    Sketch.RankExpansion (outer big) (t^271981) t (stageCount t-t^6798) blockRank (2^(t^274007)) (t^661294) m := by
+    Sketch.RankExpansion (outer big) (t^815701) t (stageCount t-t^17905) blockRank (2^(t^817727)) (t^1978227) m := by
   intro I E f e₁ e₂ e₃ d i s U _ dim subm idx bits dens _ stop
   by_contra! no
   have ctrl : Pressure big i s U 2 := by

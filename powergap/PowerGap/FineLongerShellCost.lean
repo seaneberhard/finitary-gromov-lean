@@ -861,17 +861,17 @@ theorem scale_small (big : 6000001 ≤ t) : 2000000*invPower t 100 ≤ 1 := by
   have a := invPower_gain big (by decide : 1 < 100) (by norm_num : (4:ℝ) ≤ 6000001)
   linarith only [a,invPower_tiny big (by decide : 1 ≤ 1)]
 
-theorem steps_fit (big : 6000001 ≤ t) (low : invPower t 2087 ≤ ρ)
+theorem steps_fit (big : 6000001 ≤ t) (low : invPower t 2761 ≤ ρ)
     (small : 1000000*(n:ℝ)*ρ^2 ≤ 1) :
-    n*(4*1+1) ≤ t^4175 := by
+    n*(4*1+1) ≤ t^5523 := by
   have a := pow_le_pow_left₀ (invPower_pos big _).le low 2
-  rw [sq,invPower_mul,show 2087+2087 = 4174 by decide] at a
-  have b : (n:ℝ)*invPower t 4174 ≤ 1 := by
+  rw [sq,invPower_mul,show 2761+2761 = 5522 by decide] at a
+  have b : (n:ℝ)*invPower t 5522 ≤ 1 := by
     linarith only [mul_le_mul_of_nonneg_left a (Nat.cast_nonneg (α := ℝ) n),
       small,mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (sq_nonneg ρ)]
   rw [invPower,← div_eq_mul_inv,div_le_iff₀ (power_pos big _),one_mul] at b
-  have d : n ≤ t^4174 := by unfold power at b; exact_mod_cast b
-  rw [show 4175 = 4174+1 by decide,pow_succ]
+  have d : n ≤ t^5522 := by unfold power at b; exact_mod_cast b
+  rw [show 5523 = 5522+1 by decide,pow_succ]
   exact Nat.mul_le_mul d (by omega)
 
 theorem scale_span {a b : ℕ} (big : 6000001 ≤ t) (ha : 1 ≤ a) (hb : b ≤ t) :

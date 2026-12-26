@@ -116,18 +116,18 @@ theorem columns_projected
   exact (opNorm_comp_le _ _).trans ((mul_le_of_le_one_right (norm_nonneg _)
     P.orthogonalProjectionOnto_norm_le).trans recorded)
 
-theorem moved_scaled (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem moved_scaled (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (near : ‖D*mat Y‖ ≤ (tower t 4)⁻¹) :
     ‖D*((finrank ℝ E:ℝ) • mat Y)‖ ≤ 1/10000 := by
   rw [mul_smul_comm,norm_smul,Real.norm_of_nonneg (by positivity)]
   refine (mul_le_mul_of_nonneg_left near (by positivity)).trans ?_
   rw [← div_eq_mul_inv,div_le_div_iff₀ (tower_pos _ _) (by norm_num),one_mul]
-  have h := projected_dim big dim 3 (by decide)
+  have h := adjusted_dim big dim 3 (by decide)
   have b : (10000:ℝ) ≤ tower t 3 := le_trans (by norm_num) (tower_big big 3 (by decide))
   exact (mul_le_mul h b (by norm_num) (tower_pos _ _).le).trans
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
-theorem recovered (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem recovered (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ 1/100000)
     (recorded : ‖columns P V-columns P W‖ ≤ ((2:ℝ)^18)⁻¹)
     (near : ‖(op V-op W)*mat Y‖ ≤ (tower t 4)⁻¹) :
@@ -182,21 +182,21 @@ variable {t : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {D : E →L[ℝ] E} {Y : E ⊗[ℝ] E}
   {V W : Rot E} {P : Submodule ℝ E} {δ : ℝ}
 
-theorem moved_refined (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem moved_refined (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (near : ‖D*mat Y‖ ≤ (tower t 4)⁻¹) :
     ‖D*((finrank ℝ E:ℝ) • mat Y)‖ ≤ 1/100000 := by
   rw [mul_smul_comm,norm_smul,Real.norm_of_nonneg (by positivity)]
   refine (mul_le_mul_of_nonneg_left near (by positivity)).trans ?_
   rw [← div_eq_mul_inv,div_le_div_iff₀ (tower_pos _ _) (by norm_num),one_mul]
-  have h := projected_dim big dim 3 (by decide)
+  have h := adjusted_dim big dim 3 (by decide)
   have b : (100000:ℝ) ≤ tower t 3 := by
-    have aux : 100000 ≤ t^300001 := (show 100000 ≤ t by omega).trans
+    have aux : 100000 ≤ t^900001 := (show 100000 ≤ t by omega).trans
       (Nat.le_self_pow (by decide) t)
-    simpa using projected_dim big aux 3 (by decide)
+    simpa using adjusted_dim big aux 3 (by decide)
   exact (mul_le_mul h b (by norm_num) (tower_pos _ _).le).trans
     ((sq _).symm.le.trans (tower_raise big (by decide) (by omega)))
 
-theorem seen_complement (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem seen_complement (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (cut : ‖defect Y*Pᗮ.starProjection‖ ≤ 1/100000)
     (near : ‖(op V-op W)*mat Y‖ ≤ (tower t 4)⁻¹) :
     ‖(op V-op W)*Pᗮ.starProjection‖ ≤ 3/100000 := by
@@ -717,34 +717,34 @@ theorem turn_positive (big : 6000001 ≤ t) (i h : ℕ) : 0 < blockTrack t i h :
   (block_δ big i).trans_le (block_base big i h)
 
 theorem turn_box (big : 6000001 ≤ t) (i h : ℕ) :
-    2+blockTrack t i h ≤ tower t 287195*blockTrack t i h := by
+    2+blockTrack t i h ≤ tower t 858129*blockTrack t i h := by
   have p := turn_positive big i h
   have v := stage_total big
-  have e : (tower t 64341)^(stageCount t+2) ≤ tower t 287195 := by
+  have e : (tower t 203321)^(stageCount t+2) ≤ tower t 858129 := by
     rw [tower,tower,← pow_mul]
     exact pow_le_pow_right₀ (by norm_num) ((Nat.mul_le_mul_left _ v).trans
       ((pow_add _ _ _).symm.le.trans (Nat.pow_le_pow_right (by omega) (by decide))))
-  have k : 3 ≤ tower t 287195*blockTrack t i h := by
+  have k : 3 ≤ tower t 858129*blockTrack t i h := by
     refine le_trans ?_ (mul_le_mul e (block_base big i h) (block_δ big i).le (tower_pos _ _).le)
-    change 3 ≤ (tower t 64341)^(stageCount t+2) * gap _ (tower t 64341) i
+    change 3 ≤ (tower t 203321)^(stageCount t+2) * gap _ (tower t 203321) i
     unfold gap
     rw [mul_div_cancel₀ _ (pow_ne_zero _ (tower_pos _ _).ne')]
     exact le_mul_of_one_le_right (by norm_num) (one_le_pow₀ (tower_one _ _))
-  have w := mul_le_mul_of_nonneg_right (tower_big big 287195 (by decide)) p.le
+  have w := mul_le_mul_of_nonneg_right (tower_big big 858129 (by decide)) p.le
   linarith only [k,w]
 
-theorem turn_fee (big : 6000001 ≤ t) (dim : n ≤ t^300001) :
-    2*(↑(t^287195*n^2+0+1:ℕ):ℝ) * tower t 64281 ≤ tower t 64301 := by
-  let B := tower t 64281
+theorem turn_fee (big : 6000001 ≤ t) (dim : n ≤ t^900001) :
+    2*(↑(t^858129*n^2+0+1:ℕ):ℝ) * tower t 203295 ≤ tower t 203299 := by
+  let B := tower t 203295
   have p : 1 ≤ B := tower_one _ _
   have g : 4 ≤ B := le_trans (by norm_num) (tower_big big _ (by decide))
-  have l : (↑(t^287195:ℕ):ℝ) ≤ B :=
-    projected_dim big (Nat.pow_le_pow_right (by omega) (by decide : 287195 ≤ 300001)) _ (by decide)
-  have n' : (n:ℝ) ≤ B := projected_dim big dim _ (by decide)
+  have l : (↑(t^858129:ℕ):ℝ) ≤ B :=
+    adjusted_dim big (Nat.pow_le_pow_right (by omega) (by decide : 858129 ≤ 900001)) _ (by decide)
+  have n' : (n:ℝ) ≤ B := adjusted_dim big dim _ (by decide)
   rw [add_zero,Nat.cast_add,Nat.cast_one,Nat.cast_mul,Nat.cast_pow n]
   have k := (mul_le_mul l (pow_le_pow_left₀ (by positivity) n' 2)
     (by positivity) (zero_le_one.trans p)).trans_eq (pow_succ' _ 2).symm
-  change (↑(t^287195:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
+  change (↑(t^858129:ℕ):ℝ)*(n:ℝ)^2 ≤ B^3 at k
   calc
     _ ≤ B^4*B := by
       apply mul_le_mul_of_nonneg_right _ (tower_pos _ _).le
@@ -763,22 +763,22 @@ theorem turn_integer (p : 0 < ε) (sm : ε ≤ 1) :
   rw [inv_mul_cancel₀ p.ne'] at k m
   exact ⟨k,by linarith⟩
 
-theorem turn_length (big : 6000001 ≤ t) (dim : n ≤ t^300001) (i h : ℕ)
-    (step : (q:ℝ)*(blockTrack t i h*tower t 64301) ≤ 2) :
-    let L := t^287195*n^2+0+1
-    (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 64281)⁻¹ ∧ q*L ≤ 2^(t^287195) := by
+theorem turn_length (big : 6000001 ≤ t) (dim : n ≤ t^900001) (i h : ℕ)
+    (step : (q:ℝ)*(blockTrack t i h*tower t 203299) ≤ 2) :
+    let L := t^858129*n^2+0+1
+    (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 203295)⁻¹ ∧ q*L ≤ 2^(t^858129) := by
   intro L
   have p := turn_positive big i h
-  have width : (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 64281)⁻¹ := by
+  have width : (↑(q*L:ℕ):ℝ)*blockTrack t i h ≤ (tower t 203295)⁻¹ := by
     rw [← one_div,le_div_iff₀ (tower_pos _ _)]
-    apply le_of_mul_le_mul_right _ (tower_pos t 64301)
+    apply le_of_mul_le_mul_right _ (tower_pos t 203299)
     calc
-      _ = (q*(blockTrack t i h*tower t 64301))*(L*tower t 64281) := by rw [Nat.cast_mul]; ring
-      _ ≤ 2*(L*tower t 64281) :=
+      _ = (q*(blockTrack t i h*tower t 203299))*(L*tower t 203295) := by rw [Nat.cast_mul]; ring
+      _ ≤ 2*(L*tower t 203295) :=
         mul_le_mul_of_nonneg_right step (mul_nonneg (by positivity) (tower_pos _ _).le)
       _ ≤ _ := by rw [← mul_assoc,one_mul]; exact turn_fee big dim
   refine ⟨width,?_⟩
-  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 287195 := by
+  have le : (↑(q*L:ℕ):ℝ) ≤ tower t 858129 := by
     apply le_of_mul_le_mul_right _ p
     exact width.trans ((inv_le_one_of_one_le₀ (tower_one _ _)).trans
       ((by linarith : 1 ≤ 2+blockTrack t i h).trans (turn_box big i h)))
@@ -805,11 +805,11 @@ set_option exponentiation.threshold 2500000
 
 variable {t i n h q : ℕ} {big : 6000001 ≤ t} {ε : ℝ}
 theorem turn_tiny (big : 6000001 ≤ t) (hi : i < stageCount t) (h₀ : h ≤ 2) :
-    blockTrack t i h*tower t 64301 ≤ (tower t 64041)⁻¹ := by
-  let B := tower t 64326
+    blockTrack t i h*tower t 203299 ≤ (tower t 203199)⁻¹ := by
+  let B := tower t 203311
   have bp : 1 ≤ B := tower_one _ _
   have p := (block_δ big i).le.trans (block_base big i h)
-  have a := stepError_hold (le_trans (by norm_num) (tower_big big 64326 (by decide)))
+  have a := stepError_hold (le_trans (by norm_num) (tower_big big 203311 (by decide)))
     (block_δ big i).le (block_limit big i) h₀
   have b : 20*B^6*blockTrack t i h ≤ 1 :=
     a.2.trans ((stageCount_range big hi).2.trans (by norm_num))
@@ -822,23 +822,23 @@ theorem turn_tiny (big : 6000001 ≤ t) (hi : i < stageCount t) (h₀ : h ≤ 2)
     _ ≤ _ := le_mul_of_one_le_left (by positivity) (by norm_num)
 
 theorem turn_short_move (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (bound : (q:ℝ)*blockTrack t i h ≤ (tower t 64281)⁻¹) :
-    (2*(q:ℝ)+1)*(blockTrack t i h*tower t 64266) ≤ (tower t 64041)⁻¹ := by
+    (bound : (q:ℝ)*blockTrack t i h ≤ (tower t 203295)⁻¹) :
+    (2*(q:ℝ)+1)*(blockTrack t i h*tower t 203291) ≤ (tower t 203199)⁻¹ := by
   have p := turn_positive big i h
   have a := turn_tiny big hi st
-  have b : blockTrack t i h ≤ (tower t 64281)⁻¹ := by
+  have b : blockTrack t i h ≤ (tower t 203295)⁻¹ := by
     rw [← one_div,le_div_iff₀ (tower_pos _ _)]
     exact (mul_le_mul_of_nonneg_left (tower_mono big (by decide)) p.le).trans
       (a.trans (inv_le_one_of_one_le₀ (tower_one _ _)))
-  have g : (2*(q:ℝ)+1)*blockTrack t i h ≤ 3*(tower t 64281)⁻¹ := by
+  have g : (2*(q:ℝ)+1)*blockTrack t i h ≤ 3*(tower t 203295)⁻¹ := by
     linarith only [b,bound]
   rw [← mul_assoc]
   refine (mul_le_mul_of_nonneg_right g (tower_pos _ _).le).trans ?_
   rw [mul_right_comm,← div_eq_mul_inv,← one_div,
     div_le_div_iff₀ (tower_pos _ _) (tower_pos _ _),one_mul]
-  have e := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 64266 (by decide))
+  have e := (by norm_num : (3:ℝ) ≤ 80000).trans (tower_big big 203291 (by decide))
   refine (mul_le_mul (mul_le_mul_of_nonneg_right e (tower_pos _ _).le)
-    (tower_mono big (by decide : 64041 ≤ 64266)) (tower_pos _ _).le
+    (tower_mono big (by decide : 203199 ≤ 203291)) (tower_pos _ _).le
     (mul_nonneg (tower_pos _ _).le (tower_pos _ _).le)).trans ?_
   rw [← sq,← pow_succ]
   exact tower_raise big (by decide) (by omega)

@@ -22,23 +22,23 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
 variable [DecidableEq (Rot F)]
 
 theorem rank_stop (dim : finrank ℝ F ≤ t^3000001) (idx : i < stageCount t)
-    (bits : t^4512400 ≤ 32*t^3000001*finrank ℝ F)
-    (dens : Dense (t^3000001) (t^4512400) (finrank ℝ F)
+    (bits : t^4506600 ≤ 32*t^3000001*finrank ℝ F)
+    (dens : Dense (t^3000001) (t^4506600) (finrank ℝ F)
       (finrank ℝ F) (price s A ((outer big).ρ i)))
-    (reserve : i+t^740550 < stageCount t ∨ i+t^721450 < stageCount t ∧
-      t^4521900 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4521900)
+    (reserve : i+t^743375 < stageCount t ∨ i+t^725041 < stageCount t ∧
+      t^4515693 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4515693)
         (finrank ℝ F) (finrank ℝ F) (price s A ((outer big).ρ i)) ∨
-      i+t^691350 < stageCount t ∧
-      t^4560000 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4560000)
+      i+t^699680 < stageCount t ∧
+      t^4552201 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4552201)
         (finrank ℝ F) (finrank ℝ F) (price s A ((outer big).ρ i)) ∨
-      i+t^568950 < stageCount t ∧
-      t^4617300 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4617300)
+      i+t^594723 < stageCount t ∧
+      t^4602702 ≤ 32*t^3000001*finrank ℝ F ∧ Dense (t^3000001) (t^4602702)
         (finrank ℝ F) (finrank ℝ F) (price s A ((outer big).ρ i)))
-    (stop : ¬ ConvexSplit (outer big) (t^1510349) t blockRank i s A) (ctrl : Pressure big i s A 2) :
+    (stop : ¬ ConvexSplit (outer big) (t^1504549) t blockRank i s A) (ctrl : Pressure big i s A 2) :
     SecondBlock big i (blockRank (Nat.log t (finrank ℝ F))) ((outer big).ρ i) s A := by
   have p : 0 < t := by omega
-  have hi : i*t^2255641 < t^3000001 := by
-    refine (Nat.mul_lt_mul_of_pos_right idx (by positivity : 0 < t^2255641)).trans_eq ?_
+  have hi : i*t^2252831 < t^3000001 := by
+    refine (Nat.mul_lt_mul_of_pos_right idx (by positivity : 0 < t^2252831)).trans_eq ?_
     unfold stageCount
     rw [← pow_add]
   have width := outer_width big hi

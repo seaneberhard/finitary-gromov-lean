@@ -110,9 +110,9 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
   [DecidableEq (Rot E)] {b : OrthonormalBasis D ℝ E} {v : (I → D) → E}
 
 theorem turned_price [Nonempty D] (a : Ready big i h s U J K)
-    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^493730)
+    (b : OrthonormalBasis D ℝ E) (ord : Fintype.card I ≤ t^497730)
     {samples : ℕ} (ys : samples ≤ 3000001) (fee : Fintype.card I*t^samples ≤ t^2094939)
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 493960))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 497960))
     (u : I → Table (Fin (t^samples)) D)
     (energy : padEnergy u v ≤ 4*Fintype.card (I → Fin (t^samples)))
     (small : ∃ W : Submodule ℝ E, finrank ℝ W * t^508 ≤ finrank ℝ E ∧
@@ -128,7 +128,7 @@ theorem turned_price [Nonempty D] (a : Ready big i h s U J K)
     exact mem_image.mpr ⟨(x,x),mem_product.mpr ⟨hx,hx⟩,inv_mul_cancel (U x)⟩
   obtain ⟨q,bd,drop⟩ := auxiliary_drops a one rank
   have bd' := (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-    (tower_mono big (by decide : 493960 ≤ 493975)) (turn_positive big i h).le)
+    (tower_mono big (by decide : 497960 ≤ 497975)) (turn_positive big i h).le)
     (by positivity : (0:ℝ) ≤ 2*(q:ℝ)+1)).trans bd
   have record : ∀ W ∈ (relatives s U)^q, ∀ r ⊆ s, r.Nonempty →
       ∃ z ⊆ r, z.Nonempty ∧
@@ -228,11 +228,11 @@ variable {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D]
 theorem no_sample (a : Ready big i h s U J K)
     (ord : Fintype.card I ≤ t^65) (norm : ∑ x, ‖v x‖^2 = 1)
     (flat : (finrank ℝ E : ℝ)*‖mat (raw v)‖ ≤ 10)
-    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 493960))
-    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 493960))
+    (fixed : moves (relatives s U) id v (blockTrack t i h*tower t 497960))
+    (test : ∀ V ∈ relatives s U, TracksTest b v V (blockTrack t i h*tower t 497960))
     (pairs : ∀ j : I,
       moves (relatives s U) (fun V => congrIsometry V V) (reframe (splitAt j D) b v)
-        (blockTrack t i h*tower t 493960))
+        (blockTrack t i h*tower t 497960))
     (harm : ∀ j : I, ∀ y, PairHarmonic J K (reframe (splitAt j D) b v y)) :
     False := by
   have tp : 0 < t := by omega
@@ -241,7 +241,7 @@ theorem no_sample (a : Ready big i h s U J K)
       (Module.finrank_eq_card_basis b.toBasis))
   obtain ⟨u,near,en⟩ := mass_lists a b ord norm.le flat pairs harm
   have small := sampled_fit a norm flat fixed near
-  have allowed : Fintype.card I ≤ t^493730 := ord.trans (Nat.pow_le_pow_right tp (by decide))
+  have allowed : Fintype.card I ≤ t^497730 := ord.trans (Nat.pow_le_pow_right tp (by decide))
   have fee : Fintype.card I*t^2094864 ≤ t^2094939 := by
     refine (Nat.mul_le_mul_right _ ord).trans ?_
     rw [← pow_add]
@@ -518,13 +518,13 @@ theorem no_flat (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^65)
     (norm : ‖T‖ = 1) (flat : (finrank ℝ E : ℝ)*‖marginal T‖ ≤ 10)
     (harm : FirstHarmonic b c J K T) :
     ∃ V ∈ relatives s U,
-      blockTrack t i h*tower t 493960 < 2*‖T-rotateFirst b c V T‖ := by
+      blockTrack t i h*tower t 497960 < 2*‖T-rotateFirst b c V T‖ := by
   by_contra! fixed
   let v := fun x => mat T (c x)
   have p : pack c v = T := rebuild c _
   have m : ∑ x, ‖v x‖^2 = 1 := by rw [← pack_norm c,p,norm,one_pow]
   have f (V) (hV : V ∈ relatives s U) :
-      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 493960 := by
+      2*‖pack c v - rotateFirst b c V (pack c v)‖ ≤ blockTrack t i h*tower t 497960 := by
     rw [p]
     exact fixed V hV
   rw [← p,pack_cov] at flat
@@ -736,7 +736,7 @@ theorem return_small (a : Ready big i h s U J K) (ord : Fintype.card I ≤ t^65)
     (spread : StableSpread L (power t 920) (t^(splitSize t (finrank ℝ E))))
     (rank : finrank ℝ P ≤ t^(splitSize t (finrank ℝ E))) (hz : Z ∈ Lᗮ) (norm : ‖Z‖ ≤ 1)
     (hw : W = firstOp Pᗮ.starProjection Z) (flat : √(finrank ℝ E:ℝ)*‖mat W‖ ≤ 3/2)
-    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ blockTrack t i h*tower t 493960) :
+    (fixed : InPlace b c s U W ε) (cost : 4*ε ≤ blockTrack t i h*tower t 497960) :
     ‖W‖ ≤ 2/3 := by
   obtain ⟨small,low⟩ := spread.return_flat rank (power_one big _)
     hz norm hw flat
@@ -801,16 +801,16 @@ theorem removal_factor {n : ℕ} (big : 6000001 ≤ t) (dim : n ≤ t^3000001) :
   linarith only [k,one_le_pow₀ p (n := 4),mul_le_mul_of_nonneg_right q (show 0 ≤ B^4 by positivity)]
 
 theorem removal_limit (big : 6000001 ≤ t) (st : h ≤ 2) (i : ℕ) :
-    blockTrack t i h*tower t 493960 ≤ (outer big).τ i-4*blockTrack t i h := by
-  let B := tower t 494035
+    blockTrack t i h*tower t 497960 ≤ (outer big).τ i-4*blockTrack t i h := by
+  let B := tower t 498035
   have a := (block_δ big i).le.trans (block_base big i h)
   have p : 1 ≤ B := tower_one _ _
   have e : 20*B^6*blockTrack t i h ≤ (outer big).τ i :=
-    (stepError_hold (le_trans (by norm_num) (tower_big big 494035 (by decide)))
+    (stepError_hold (le_trans (by norm_num) (tower_big big 498035 (by decide)))
       (block_δ big i).le (block_limit big i) st).2
   rw [le_sub_iff_add_le,mul_comm,← add_mul]
   refine (mul_le_mul_of_nonneg_right ?_ a).trans e
-  have k : tower t 493960 ≤ B := tower_mono big (by decide)
+  have k : tower t 497960 ≤ B := tower_mono big (by decide)
   linarith only [k,one_le_pow₀ p (n := 6),le_self_pow₀ p (by decide : 6 ≠ 0)]
 
 end Sketch

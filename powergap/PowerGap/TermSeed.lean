@@ -37,19 +37,28 @@ set_option exponentiation.threshold 120000000
 
 omit [DecidableEq (Rot E)] in
 theorem TerminalSize.choose [Nontrivial E] (p : TerminalSize u (finrank ℝ E) e h)
-    (sh : Shadows P.subtypeₗᵢ W L (4*termE u 765770))
-    (light : Disc.AtLevel u 766030 W)
-    (near : commError P.starProjection W ≤ termE u 765770)
-    (tiny : termE u 765770 < 1) (pilot : FastPilot u) :
+    (sh : Shadows P.subtypeₗᵢ W L (4*termE u 757740))
+    (light : Disc.AtLevel u 758000 W)
+    (near : commError P.starProjection W ≤ termE u 757740)
+    (tiny : termE u 757740 < 1) (pilot : FastPilot u) :
     ∃ c : Finset (Finset (Spectrum.Axis P)),
-      Spectrum.Selection (angleValues L) (invPower u 6000000) (u^(e-765930)) c ∧
-      TermPayment u (finrank ℝ E*u^1511791) (2*u^(e-765930)) c.card ∧
-      TermPayment u (finrank ℝ E*u^1511791) (univ \ c.biUnion id).card 1 := by
+      Spectrum.Selection (angleValues L) (invPower u 6000000) (u^(e-757900)) c ∧
+      TermPayment u (finrank ℝ E*u^1505991) (2*u^(e-757900)) c.card ∧
+      TermPayment u (finrank ℝ E*u^1505991) (univ \ c.biUnion id).card 1 := by
   have b := p.big
   have y := p.room P.finrank_le
-  have thin := Spectrum.independent_scattering b (κ := 765770) (L₀ := 766030)
-    (r := 765930) (M := 382915) (by decide) (by decide) p.ceil
-    (by decide) (by decide) near tiny sh light
+  have bound : bulkSaving e + Disc.excessDegree u (finrank ℝ E) 758000 + 3 ≤ 758000 := by
+    unfold bulkSaving Disc.excessDegree Disc.prefixDegree
+    by_cases high : 2850000 ≤ e
+    · have many : u^2850000 ≤ finrank ℝ E :=
+        (Nat.pow_le_pow_right (by omega : 0 < u) high).trans p.floor
+      rw [if_pos high,if_pos many]
+      decide
+    rw [if_neg high]
+    split <;> decide
+  have thin := Spectrum.independent_scattering b (κ := 757740) (L₀ := 758000)
+    (r := 757900) (M := bulkSaving e) (by decide) (by decide) p.ceil
+    (by decide) bound near tiny sh light
   have f : Rotations.Separated univ (angleValues L) (invPower u 6000000) :=
     fun _ _ j z => (z (mem_univ _)).elim
   have size : (Fintype.card (Spectrum.Axis P):ℝ)*invPower u 6000000 ≤ invPower u 2600000 := by

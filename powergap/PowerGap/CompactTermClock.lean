@@ -443,45 +443,45 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
 theorem end_tolls (big : 6000001 ≤ u) (d : ℕ) :
-    (↑(2^(u^330586):ℕ):ℝ)*termE u 330630 ≤ termE u 330620 ∧
-    6*termE u 330620+2*termE u 330740 ≤ wordEps (u^330568) ∧
-    2*termE u 330620+(2*termE u 330740+((2:ℝ)^(u^330610))⁻¹) ≤
-      wordEps (101*u^330550) ∧
-    (u^330610+3)*d ≤ d*u^330611 := by
+    (↑(2^(u^334886):ℕ):ℝ)*termE u 334930 ≤ termE u 334920 ∧
+    6*termE u 334920+2*termE u 335040 ≤ wordEps (u^334868) ∧
+    2*termE u 334920+(2*termE u 335040+((2:ℝ)^(u^334910))⁻¹) ≤
+      wordEps (101*u^334850) ∧
+    (u^334910+3)*d ≤ d*u^334911 := by
   constructor
   · rw [Summand.tower_nat]
-    exact tower_fraction big (by decide : 330586 < 330630)
-      (by decide : 330620 < 330630) le_rfl
-  have a := termE_mono big (by decide : 330610 ≤ 330620)
-  have b := termE_mono big (by decide : 330610 ≤ 330740)
-  have c := termE_gain big (by decide : 330568 < 330610) (by decide)
-  have f := termE_pos u 330610
+    exact tower_fraction big (by decide : 334886 < 334930)
+      (by decide : 334920 < 334930) le_rfl
+  have a := termE_mono big (by decide : 334910 ≤ 334920)
+  have b := termE_mono big (by decide : 334910 ≤ 335040)
+  have c := termE_gain big (by decide : 334868 < 334910) (by decide)
+  have f := termE_pos u 334910
   refine ⟨?_,?_,?_⟩
-  · change _ ≤ termE u 330568
+  · change _ ≤ termE u 334868
     linarith only [a,b,c,f]
-  · have g := Summand.step big (by decide : 330550 < 330568)
+  · have g := Summand.step big (by decide : 334850 < 334868)
       (by decide : 101 ≤ 6000001)
     refine le_trans ?_ (wordEps_mono g)
-    change 2*termE u 330620+(2*termE u 330740+termE u 330610) ≤ termE u 330568
+    change 2*termE u 334920+(2*termE u 335040+termE u 334910) ≤ termE u 334868
     linarith only [a,b,c,f]
   rw [Nat.mul_comm]
-  have v := Summand.step big (by decide : 330610 < 330611)
+  have v := Summand.step big (by decide : 334910 < 334911)
     (by decide : 4 ≤ 6000001)
-  have w : 1 ≤ u^330610 := one_le_pow₀ (by omega)
+  have w : 1 ≤ u^334910 := one_le_pow₀ (by omega)
   exact Nat.mul_le_mul_left _ (by omega)
 
 theorem termE_small (big : 6000001 ≤ u) :
-    termE u 330740 ≤ 1 ∧ invPower u 72000000 ≤ 1 ∧
-    2*termE u 330740 ≤ 1/2 ∧ 4*termE u 330740+4*termE u 330740 ≤ termE u 330700 ∧
-    6*(4*termE u 330740)+2*termE u 330740+2*((2:ℝ)^(u^40))⁻¹ ≤ fixedR u ∧
-    6*(4*termE u 330740)+2*termE u 330740+((2:ℝ)^(u^330720))⁻¹ ≤ termE u 330700 ∧
+    termE u 335040 ≤ 1 ∧ invPower u 72000000 ≤ 1 ∧
+    2*termE u 335040 ≤ 1/2 ∧ 4*termE u 335040+4*termE u 335040 ≤ termE u 335000 ∧
+    6*(4*termE u 335040)+2*termE u 335040+2*((2:ℝ)^(u^40))⁻¹ ≤ fixedR u ∧
+    6*(4*termE u 335040)+2*termE u 335040+((2:ℝ)^(u^335020))⁻¹ ≤ termE u 335000 ∧
     termE u 40 ≤ 1/4 := by
-  have v := termE_mono big (by decide : 40 ≤ 330740)
-  have w := termE_mono big (by decide : 330720 ≤ 330740)
-  have h := termE_gain big (by decide : 330700 < 330720) (by decide)
+  have v := termE_mono big (by decide : 40 ≤ 335040)
+  have w := termE_mono big (by decide : 335020 ≤ 335040)
+  have h := termE_gain big (by decide : 335000 < 335020) (by decide)
   have j := termE_gain big (by decide : 39 < 40) (by decide)
   have r : termE u 39 ≤ fixedR u := fixed_floor big _ (by omega)
-  have p := termE_pos u 330740
+  have p := termE_pos u 335040
   have m : termE u 40 ≤ 1/80000 := Summand.unit big (by decide)
   refine ⟨?_,(invPower_tiny big (by decide)).trans (by norm_num),?_,?_,?_,?_,?_⟩
   · linarith only [v,m]
@@ -489,7 +489,7 @@ theorem termE_small (big : 6000001 ≤ u) :
   · linarith only [w,h,p]
   · change _+2*termE u 40 ≤ fixedR u
     linarith only [r,v,j,p]
-  · change _+termE u 330720 ≤ termE u 330700
+  · change _+termE u 335020 ≤ termE u 335000
     linarith only [w,h,p]
   linarith only [m]
 
@@ -513,24 +513,24 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
 theorem terminal_radius (big : 6000001 ≤ u) :
-    4*termE u 330620+4*invPower (u^18000000) 5 ≤ invPower u 72000000 ∧
-    4*termE u 330630+invPower (u^18000000) 5 ≤ invPower (u^17000000) 5 ∧
-    2*(4*termE u 330740)+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
-    termE u 330680+invPower (u^17000000) 5 ≤ invPower u 72000000 := by
+    4*termE u 334920+4*invPower (u^18000000) 5 ≤ invPower u 72000000 ∧
+    4*termE u 334930+invPower (u^18000000) 5 ≤ invPower (u^17000000) 5 ∧
+    2*(4*termE u 335040)+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
+    termE u 334980+invPower (u^17000000) 5 ≤ invPower u 72000000 := by
   rw [terminal_metric,terminal_metric]
-  have a := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 330620)
+  have a := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 334920)
   have b := invPower_gain big (by decide : 85000000 < 90000000)
     (by norm_num : (100:ℝ) ≤ 6000001)
   have c := invPower_gain big (by decide : 72000000 < 85000000)
     (by norm_num : (100:ℝ) ≤ 6000001)
-  have p := termE_pos u 330620
-  have v := termE_mono big (by decide : 330620 ≤ 330630)
-  have w := termE_mono big (by decide : 330620 ≤ 330740)
-  have z := termE_mono big (by decide : 330620 ≤ 330680)
-  change 4*termE u 330620+4*invPower u 90000000 ≤ invPower u 72000000 ∧
-    4*termE u 330630+invPower u 90000000 ≤ invPower u 85000000 ∧
-    2*(4*termE u 330740)+invPower u 85000000 ≤ invPower u 72000000 ∧
-    termE u 330680+invPower u 85000000 ≤ invPower u 72000000
+  have p := termE_pos u 334920
+  have v := termE_mono big (by decide : 334920 ≤ 334930)
+  have w := termE_mono big (by decide : 334920 ≤ 335040)
+  have z := termE_mono big (by decide : 334920 ≤ 334980)
+  change 4*termE u 334920+4*invPower u 90000000 ≤ invPower u 72000000 ∧
+    4*termE u 334930+invPower u 90000000 ≤ invPower u 85000000 ∧
+    2*(4*termE u 335040)+invPower u 85000000 ≤ invPower u 72000000 ∧
+    termE u 334980+invPower u 85000000 ≤ invPower u 72000000
   constructor <;> [skip;constructor <;> [skip;constructor]] <;>
     linarith only [a,b,c,p,v,w,z]
 
@@ -564,24 +564,24 @@ variable {I : Type} [Finite I] {s b : Finset I} {f g' : I → Rot E}
 variable [DecidableEq (Rot E)] {t u w : ℕ}
 set_option exponentiation.threshold 120000000
 
-def frontPrice (u r d : ℕ) := (u^40+3)*(d+r^2)+(u^330720+3)*d
+def frontPrice (u r d : ℕ) := (u^40+3)*(d+r^2)+(u^335020+3)*d
 
 set_option maxHeartbeats 750000 in
 theorem terminal_front
-    (p : TerminalScalar D J P (termE u 330740) (invPower u 72000000))
-    (big : 6000001 ≤ u) (z : Shadows P.subtypeₗᵢ W L (4*termE u 330740))
+    (p : TerminalScalar D J P (termE u 335040) (invPower u 72000000))
+    (big : 6000001 ≤ u) (z : Shadows P.subtypeₗᵢ W L (4*termE u 335040))
     (pair : ∀ i ∈ s, ∀ j ∈ s, (f i)⁻¹*f j ∈ T) (inside : T ⊆ D)
     (turns : ∀ i ∈ s, ∀ j ∈ s, (turn W (f i))⁻¹*turn W (f j) ∈ D)
     (left : ∀ i ∈ s, g' i ∈ halfGroup P) (right : ∀ i ∈ s, g' i ∈ halfGroup Pᗮ)
-    (corr : ∀ i ∈ s, ud (f i) (g' i) ≤ 4*termE u 330740)
+    (corr : ∀ i ∈ s, ud (f i) (g' i) ≤ 4*termE u 335040)
     (ne : s.Nonempty)
     (sep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → fixedR u < ud (f i) (f j))
     (tight : ∀ i ∈ s, ∀ j ∈ s, ud (turn W (f i)) (turn W (f j)) ≤ invPower u 72000000) :
     ∃ b, Shrink s b (2^(frontPrice u (finrank ℝ Pᗮ) (finrank ℝ E))) ∧
       (∀ i ∈ b, ∀ j ∈ b, i ≠ j → invPower (u^17000000) 5 < ud (g' i) (g' j)) ∧
-      ∀ X ∈ relatives b g', MatchWord T P L X (termE u 330700) (termE u 40) := by
+      ∀ X ∈ relatives b g', MatchWord T P L X (termE u 335000) (termE u 40) := by
   obtain ⟨_,_,_,bound,fine,margin,_⟩ := termE_small big
-  have e := (termE_pos u 330740).le
+  have e := (termE_pos u 335040).le
   have r := mul_nonneg (by norm_num : (0:ℝ) ≤ 4) e
   obtain ⟨h,v,y,d⟩ := p.keep (f:=f) e r (fun i x j b => inside (pair i x j b))
     left right corr ne sep (terminal_radius big).2.2.1 fine
@@ -805,7 +805,7 @@ theorem first_turn_le (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
   exact Nat.pow_le_pow_right (by decide) (by rw [sq];omega)
 
 theorem first_clock (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 2^t) :
-    t^4 ≤ u^17000000 ∧ u^17000000 ≤ (2^t)^13700000 ∧ u^330650+t^7 ≤ 2^(t^2) := by
+    t^4 ≤ u^17000000 ∧ u^17000000 ≤ (2^t)^13700000 ∧ u^334950+t^7 ≤ 2^(t^2) := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo
   have ut := (Nat.le_self_pow (by decide : (2:ℕ) ≠ 0) u).trans hi
@@ -816,24 +816,24 @@ theorem first_clock (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 
   · refine (Nat.pow_le_pow_right up (by decide : 17000000 ≤ 2*13700000)).trans ?_
     rw [pow_mul]
     exact Nat.pow_le_pow_left hi _
-  have c := Nat.le_self_pow (by decide : (330650:ℕ) ≠ 0) u
-  have d := Nat.mul_le_mul_right (u^330650) (show 2 ≤ u by omega)
-  refine (show u^330650+t^7 ≤ u*u^330650 by omega).trans ?_
+  have c := Nat.le_self_pow (by decide : (334950:ℕ) ≠ 0) u
+  have d := Nat.mul_le_mul_right (u^334950) (show 2 ≤ u by omega)
+  refine (show u^334950+t^7 ≤ u*u^334950 by omega).trans ?_
   rw [← pow_succ']
   refine (Nat.pow_le_pow_left ut _).trans ?_
   rw [← pow_mul,sq t]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
 theorem first_errors (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
-    (bothTurns t:ℝ)*termE u 330700+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
-    6*((bothTurns t:ℝ)*termE u 330700)+2*termE u 330740+
+    (bothTurns t:ℝ)*termE u 335000+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
+    6*((bothTurns t:ℝ)*termE u 335000)+2*termE u 335040+
       ((bothTurns t:ℝ)*termE u 40+(bothTurns t:ℝ)*termE u 40) ≤ ((2:ℝ)^(t^8))⁻¹ ∧
-    (firstTurn t:ℝ)*termE u 330700 ≤ termE u 330680 := by
+    (firstTurn t:ℝ)*termE u 335000 ≤ termE u 334980 := by
   have b := big.trans ((Nat.le_self_pow (by decide) _).trans lo)
   have f : (bothTurns t:ℝ) ≤ tower u 2 := by
     rw [← Summand.tower_nat]
     exact Nat.cast_le.mpr (first_turn_le big lo)
-  have h : (bothTurns t:ℝ)*termE u 330700 ≤ termE u 330680 :=
+  have h : (bothTurns t:ℝ)*termE u 335000 ≤ termE u 334980 :=
     tower_fraction b (by decide) (by decide) f
   have a : (bothTurns t:ℝ)*termE u 40 ≤ termE u 4 :=
     tower_fraction b (by decide) (by decide) f
@@ -844,8 +844,8 @@ theorem first_errors (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) :
     (by decide : 8 ≤ 13700000)).trans lo).trans (Nat.le_self_pow (by decide) _)
   refine le_trans ?_ (wordEps_mono j)
   change _ ≤ termE u 2
-  linarith only [a,h,termE_mono b (by decide : 4 ≤ 330680),
-    termE_mono b (by decide : 4 ≤ 330740),
+  linarith only [a,h,termE_mono b (by decide : 4 ≤ 334980),
+    termE_mono b (by decide : 4 ≤ 335040),
     termE_gain b (by decide : 2 < 4) (by decide),termE_pos u 4]
 
 end Sketch

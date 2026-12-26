@@ -134,14 +134,14 @@ theorem collect_double (law : Law E) (f : Rot E → ℝ)
   simp only [fullDiff,mul_left_comm (f _) (-8*(dR E)⁻¹)] at p ⊢
   exact p
 
-theorem skew_rule (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem skew_rule (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1)
     (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) (i j : I) :
     ∃ g : Rot E → ℝ, (∀ U, |g U| ≤ (k+1:ℝ)*(k+2)*16*(dR E)⁻¹ *
         |tau (B*crossGen (b i) (b j)*altWord X (spun Z U) k)|) ∧
       |law.mean (fun U => g U + loopSum (units4 J K) B X (spun Z U) k *
-        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 52239)⁻¹ := by
+        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 164958)⁻¹ := by
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)
   have r := cross_thin (b.orthonormal.1 i) (b.orthonormal.1 j)
   have h := p.tangent s (cross_skew _ _) c
@@ -276,14 +276,14 @@ theorem trace_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (hδ : δ ≤ d�
 
 variable [Nontrivial E]
 
-theorem stride_dimension (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001) :
-    (tower t 52239)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
+theorem stride_dimension (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001) :
+    (tower t 164958)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ := by
   rw [← sq,inv_pow]
   apply inv_anti₀ (pow_pos dR_pos _)
-  exact (pow_le_pow_left₀ (dR_nonneg E) (projected_dim big dim 4 (by decide)) 2).trans
+  exact (pow_le_pow_left₀ (dR_nonneg E) (adjusted_dim big dim 4 (by decide)) 2).trans
     (tower_raise big (by decide) (by omega))
 
-theorem trace_residual_square (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem trace_residual_square (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) :
     law.mean (fun U => (loopSum (units4 J K) B X (spun Z U) k)^2) ≤
@@ -331,13 +331,13 @@ variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E] {c : ℝ}
 
-theorem loop_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem loop_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 0 < c) (fit : c^2 ≤ dR E) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 52239)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 164958)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   choose g h e using skew_rule b big dim a s p x z y small
   refine collect_double b law _ g e ?_
   intro U
@@ -360,13 +360,13 @@ theorem collected_budget {d r δ : ℝ} (hd : 0 < d) (hr : 0 ≤ r) (cp : 0 < c)
   ring_nf
   gcongr <;> norm_num
 
-theorem collected_stride (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem collected_stride (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (cp : 0 < c) (fit : c ≤ dR E) :
-    (tower t 52239)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ * c⁻¹ := by
+    (tower t 164958)⁻¹ ≤ (dR E)⁻¹ * (dR E)⁻¹ * c⁻¹ := by
   rw [← mul_inv,← mul_inv]
   apply inv_anti₀ (by have := dR_pos (E := E); positivity)
-  have d := projected_dim big dim 4 (by decide)
-  refine le_trans ?_ (tower_raise big (by decide : 4 < 52239) (by omega : 3 ≤ t))
+  have d := adjusted_dim big dim 4 (by decide)
+  refine le_trans ?_ (tower_raise big (by decide : 4 < 164958) (by omega : 3 ≤ t))
   rw [show 3 = 2+1 by decide,pow_succ,sq]
   have e := dR_pos (E := E)
   exact mul_le_mul (mul_le_mul d d e.le (e.le.trans d)) (fit.trans d) cp.le
@@ -408,7 +408,7 @@ variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E] {c : ℝ}
 
-theorem sharp_loop_square (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem sharp_loop_square (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 1 ≤ c) (fit : c^2 ≤ dR E) :
@@ -471,11 +471,11 @@ set_option exponentiation.threshold 2500000
 
 variable [Nontrivial E]
 
-theorem loop_unweighted (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem loop_unweighted (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E * (tower t 52239)⁻¹ := by
+      8*dR E * (tower t 164958)⁻¹ := by
   apply expect_double b law (fun i j U =>
     localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))
   intro i j
@@ -491,7 +491,7 @@ theorem first_cost {d r δ : ℝ} (hd : 0 < d) (hδ : δ ≤ d⁻¹*d⁻¹) (k :
   ring_nf
   gcongr <;> norm_num
 
-theorem trace_residual_mean (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem trace_residual_mean (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 5*k+4 ≤ momentOrder t (finrank ℝ E)) :
     |law.mean (fun U => loopSum (units4 J K) B X (spun Z U) k)| ≤
@@ -584,7 +584,7 @@ theorem loop_zero (s : ScalarList J K) (p : adjoint Y = Y) (B X : E →L[ℝ] E)
       zero_mul,sub_self]
   simp
 
-theorem symmetric_average (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem symmetric_average (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (z : ‖Z‖ ≤ 1)
     (p : adjoint Z = Z) (b : ‖B‖ ≤ 1) :
     |law.mean (fun U => tau (B*spun Z U)) - tau B * tau Z| ≤ 64*(dR Q+1)*(dR E)⁻¹ := by
@@ -655,7 +655,7 @@ theorem atom_witness {f : Rot E → ℝ} (h : law.mean f ≤ ε) :
 
 variable [Nontrivial E]
 
-theorem error_expectation (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem error_expectation (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ momentOrder t (finrank ℝ E)) :
     law.mean (sumErrors L (units4 J K) X Z) ≤
@@ -681,7 +681,7 @@ theorem error_expectation (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^30000
     sum_le_sum fun k hk => aux m i k hk).trans_eq ?_
   simp only [sum_const,card_range,nsmul_eq_mul,card_univ,Fintype.card_fin,Nat.cast_ofNat]
 
-theorem sample_errors (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem sample_errors (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ momentOrder t (finrank ℝ E)) :
     ∃ u ∈ law.atoms,
@@ -753,7 +753,7 @@ theorem discounted_cost (big : 6000001 ≤ t)
 
 variable [Nontrivial E]
 
-theorem fast_expectation {c : ℝ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem fast_expectation {c : ℝ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 1 ≤ c) (fit : c^2 ≤ dR E) :
@@ -888,7 +888,7 @@ theorem scaledErrors_nonneg (big : 6000001 ≤ t) (h s : ℕ) :
 
 variable [Nontrivial E]
 
-theorem scaledErrors_mean {i h l u : ℕ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem scaledErrors_mean {i h l u : ℕ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ momentOrder t (finrank ℝ E))
     (hi : power t i ≤ dR E) (fit : (power t u)^2 ≤ dR E)

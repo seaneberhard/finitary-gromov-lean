@@ -473,14 +473,14 @@ theorem screened_diff [Nontrivial E] (p : ‖P‖ ≤ 1) (r : ∀ i, ‖R i‖ �
 
 variable [Nontrivial E] {c : ℝ}
 
-theorem shielded_rule (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem shielded_rule (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1)
     (small : 10*k+17 ≤ momentOrder t (finrank ℝ E)) (i j : I) :
     ∃ g : Rot E → ℝ, (∀ U, |g U| ≤ (k+1:ℝ)*(k+2)*16*(dR E)⁻¹ *
         |tau (B*crossGen (b i) (b j)*altWord X (spun Z U) k)|) ∧
       |law.mean (fun U => g U + loopSum (screen P (units4 J K)) B X (spun Z U) k *
-        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 50774)⁻¹ := by
+        localDiff (units4 J K) P B X (spun Z U) k (crossGen (b i) (b j)))| ≤ (tower t 157309)⁻¹ := by
   have c := cross_bound (b.orthonormal.1 i) (b.orthonormal.1 j)
   have r := cross_thin (b.orthonormal.1 i) (b.orthonormal.1 j)
   have h := p.tangent s (cross_skew _ _) c
@@ -493,13 +493,13 @@ theorem shielded_rule (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
   exact (u.mul (h.trace big dim x z (mul_small y c) k) big).mean big a
     (h.admissible _) (by omega)
 
-theorem shielded_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem shielded_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 0 < c) (fit : c^2 ≤ dR E) :
     |law.mean (fun U => loopSum (screen P (units4 J K)) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 50774)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 157309)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   choose g h e using shielded_rule b big dim a s p x z y small
   refine collect_double b law _ g e ?_
   intro U

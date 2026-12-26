@@ -21,32 +21,32 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {ρ : ℝ}
 variable [DecidableEq (Rot F)]
 
-theorem near_deep_slots (big : 6000001 ≤ v) (lo : v^243449 ≤ d) (hi : d ≤ v^261832) :
-    0 + blockDepth v NearDeep.blockRank d ≤ NearDeep.stageCount v-v^13742 := by
+theorem near_deep_slots (big : 6000001 ≤ v) (lo : v^768193 ≤ d) (hi : d ≤ v^827259) :
+    0 + blockDepth v NearDeep.blockRank d ≤ NearDeep.stageCount v-v^40368 := by
   let e := Nat.log v d
   have p : 1 < v := by omega
-  have l : 243449 ≤ e := Nat.le_log_of_pow_le p lo
-  have h : e ≤ 261832 := (Nat.log_mono_right hi).trans_eq (Nat.log_pow p 261832)
-  have z := NearDeep.rank_time big (by omega : 243447 ≤ e) (by omega : e ≤ 300001) (rfl : Nat.log v d = e)
-  have cost : blockDepth v NearDeep.blockRank d + 2 ≤ v^13765 := by
+  have l : 768193 ≤ e := Nat.le_log_of_pow_le p lo
+  have h : e ≤ 827259 := (Nat.log_mono_right hi).trans_eq (Nat.log_pow p 827259)
+  have z := NearDeep.rank_time big (by omega : 768191 ≤ e) (by omega : e ≤ 950001) (rfl : Nat.log v d = e)
+  have cost : blockDepth v NearDeep.blockRank d + 2 ≤ v^40370 := by
     refine z.trans (Nat.pow_le_pow_right p.le ?_)
     unfold NearDeep.blockRank NearDeep.splitAt
     split <;> omega
-  have fit : v^13742 ≤ v^13765 := Nat.pow_le_pow_right p.le (by decide)
-  have w := Nat.mul_le_mul_right (v^13765) (show 2 ≤ v by omega)
+  have fit : v^40368 ≤ v^40370 := Nat.pow_le_pow_right p.le (by decide)
+  have w := Nat.mul_le_mul_right (v^40370) (show 2 ≤ v by omega)
   unfold NearDeep.stageCount
-  rw [pow_succ' v 13765]
+  rw [pow_succ' v 40370]
   omega
 
 theorem near_deep_delta (big : 6000001 ≤ v) (hi : j < NearDeep.stageCount v) :
-    2 ≤ (↑(2^(v^237992):ℕ):ℝ)*(NearDeep.outer big).δ j := by
+    2 ≤ (↑(2^(v^751958):ℕ):ℝ)*(NearDeep.outer big).δ j := by
   apply geometric_floor _ hi.le
   refine (Nat.mul_le_mul_right _ ((Nat.add_le_add_right (Nat.sub_le _ _) 2).trans
     (NearDeep.stage_total big))).trans ?_
   rw [← pow_add]
 
 theorem near_deep_dense (_big : 6000001 ≤ v) (d : ℕ) :
-    d*v^543450 ≤ v^300001*(d*v^243449) := by
+    d*v^1718194 ≤ v^950001*(d*v^768193) := by
   rw [mul_left_comm,← pow_add]
 
 end Sketch

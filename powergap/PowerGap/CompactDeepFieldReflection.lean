@@ -242,16 +242,16 @@ namespace Sketch
 set_option exponentiation.threshold 2500000
 variable {t d e n j i k m l r M L H a : ℕ}
 
-theorem coordinate_price_bound (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
+theorem coordinate_price_bound (big : 6000001 ≤ t) (dim : d ≤ t^900001) :
     d^2+1 ≤ 2^(t^2) := by
-  have a : d^2 ≤ t^600002 :=
-    (Nat.pow_le_pow_left dim 2).trans_eq (pow_mul t 300001 2).symm
-  have p : 0 < t^600002 := pow_pos (by omega) _
+  have a : d^2 ≤ t^1800002 :=
+    (Nat.pow_le_pow_left dim 2).trans_eq (pow_mul t 900001 2).symm
+  have p : 0 < t^1800002 := pow_pos (by omega) _
   calc
-    _ ≤ 2*t^600002 := by omega
-    _ ≤ t*t^600002 := Nat.mul_le_mul_right _ (by omega)
-    _ = t^600003 := (pow_succ' _ _).symm
-    _ ≤ (2^(t-2))^600003 := by
+    _ ≤ 2*t^1800002 := by omega
+    _ ≤ t*t^1800002 := Nat.mul_le_mul_right _ (by omega)
+    _ = t^1800003 := (pow_succ' _ _).symm
+    _ ≤ (2^(t-2))^1800003 := by
       apply Nat.pow_le_pow_left
       rw [show t-2=t-3+1 by omega,pow_succ']
       have := Nat.lt_two_pow_self (n := t-3)
@@ -259,11 +259,11 @@ theorem coordinate_price_bound (big : 6000001 ≤ t) (dim : d ≤ t^300001) :
     _ ≤ 2^(t^2) := by
       rw [← pow_mul,sq]
       apply Nat.pow_le_pow_right (by decide)
-      refine (Nat.mul_le_mul_left (t-2) (show 600003 ≤ t+2 by omega)).trans ?_
+      refine (Nat.mul_le_mul_left (t-2) (show 1800003 ≤ t+2 by omega)).trans ?_
       have ht : t-2+2=t := by omega
       nlinarith
 
-theorem sieve_price_bound (big : 6000001 ≤ t) (dim : d ≤ t^300001)
+theorem sieve_price_bound (big : 6000001 ≤ t) (dim : d ≤ t^900001)
     (deg : M ≤ d*t^m) (room : 2+m ≤ j) :
     (d^2+1)^M ≤ 2^(d*t^j) := by
   refine (Nat.pow_le_pow_left (coordinate_price_bound big dim) _).trans ?_
@@ -285,7 +285,7 @@ theorem filter_discount (big : 6000001 ≤ t) {N : ℕ} (cost : N ≤ 2^k) (i : 
   rw [← mul_pow,← invPower_mul,mul_left_comm,show invPower t 1 = (power t 1)⁻¹ from rfl,
     mul_inv_cancel₀ (power_pos big _).ne',mul_one]
 
-theorem filter_small (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
+theorem filter_small (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^900001)
     (size : e ≤ d*t^l) (deg : M ≤ d*t^m) (room : 2+m ≤ j) (cap : j ≤ l)
     (angle : l < j+(i+i)) :
     2*(filterRank d e (d*t^j) M:ℝ)*(invPower t (i+1)^(d*t^j))^2 ≤ 1 := by
@@ -332,11 +332,11 @@ namespace Sketch
 set_option exponentiation.threshold 2500000
 variable {t d e n j i k m l r M L H a : ℕ}
 
-theorem filter_price (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^300001)
-    (size : e ≤ d*t^l) (deg : M ≤ d*t^m) (room : 2+m ≤ j) (cap : j ≤ l) (hi : l ≤ 300001) :
+theorem filter_price (big : 6000001 ≤ t) (dp : 0 < d) (dim : d ≤ t^900001)
+    (size : e ≤ d*t^l) (deg : M ≤ d*t^m) (room : 2+m ≤ j) (cap : j ≤ l) (hi : l ≤ 900001) :
     2*filterRank d e (d*t^j) M ≤ 2^(d*t^(j+4)) := by
   have tp : 0 < t := by omega
-  have a := angular_rectangle_cost big (by decide : 0 ≤ 600002) (cap.trans hi) dim dp
+  have a := angular_rectangle_cost big (by decide : 0 ≤ 1800002) (cap.trans hi) dim dp
     (size.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right tp hi)))
   have w : 2 ≤ 4*t^0 := by simp
   rw [filterRank,← Nat.mul_assoc]
@@ -354,8 +354,8 @@ variable {I E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
     {P : Finset ℕ} {Q h : ℕ}
 
 theorem filter_card (big : 6000001 ≤ t) (dp : 0 < finrank ℝ E)
-    (dim : finrank ℝ E ≤ t^300001) (size : finrank ℝ F ≤ finrank ℝ E*t^l)
-    (room : 2+m ≤ j) (cap : j ≤ l) (hi : l ≤ 300001) (angle : l < j+(i+i))
+    (dim : finrank ℝ E ≤ t^900001) (size : finrank ℝ F ≤ finrank ℝ E*t^l)
+    (room : 2+m ≤ j) (cap : j ≤ l) (hi : l ≤ 900001) (angle : l < j+(i+i))
     (S : Finset I) (f : I → Rot E) (v : I → F) (unit : ∀ i ∈ S, ‖v i‖ = 1)
     (pos : ∀ j ∈ P, 0 < j) (top : ∀ j ∈ P, j ≤ Q) (lim : h ≤ finrank ℝ E)
     (deg : Q*finrank ℝ E*h*P.card ≤ finrank ℝ E*t^m)
@@ -756,7 +756,7 @@ theorem residual_rotate (lawtest : MomentLaw law t Q J K)
     (ord : 4 ≤ momentOrder t (finrank ℝ E)) (x : ‖X‖ ≤ 1) (v : Admissible Q J K V)
     (T : Submodule ℝ (E ⊗[ℝ] E)) :
     residualAd law T (adRot V X) ≤ residualAd law T X +
-      (dR Tᗮ*dR E^6)*(tower t 64101)⁻¹ := by
+      (dR Tᗮ*dR E^6)*(tower t 203227)⁻¹ := by
   have h := (abs_le.mp (lawtest.poly v.inverse ord (polynomial_projection Tᗮ x))).2
   change law.mean (fun U => ‖Tᗮ.starProjection (adRot (V⁻¹ * U)⁻¹ X)‖^2)
     - residualAd law T X ≤ _ at h

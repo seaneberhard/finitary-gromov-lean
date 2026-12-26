@@ -38,7 +38,7 @@ theorem pilot_scale {u : ℕ} (base : divisorBase ≤ u) : NestedScale u := by
     rw [Pace.Sketch.primeCutoff_eq,primeCutoff_eq]
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
-  have start : 2*5030004+1 ≤ Pace.Sketch.divisorBase ∧ Pace.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5014624+1 ≤ Pace.Sketch.divisorBase ∧ Pace.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Pace.Sketch.divisorBase_eq,divisorBase_eq]
     exact cutoff_power ha hb
   apply nested_scale start.1 (start.2.trans base)
@@ -134,7 +134,7 @@ theorem range_seven_law {u : ℕ} (base : divisorBase ≤ u) : RangeSevenScale u
     refine (Nat.mul_le_mul_right _ (by decide : (14:ℕ) ≤ 2^4)).trans ?_
     rw [← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by decide)
-  have start : 2*5123004+1 ≤ Succinct.Sketch.divisorBase ∧ Succinct.Sketch.divisorBase^7 ≤ divisorBase := by
+  have start : 2*5114054+1 ≤ Succinct.Sketch.divisorBase ∧ Succinct.Sketch.divisorBase^7 ≤ divisorBase := by
     rw [Succinct.Sketch.divisorBase_eq,divisorBase_eq]
     exact range_seven_cutoff_power ha hb
   apply range_seven_scale start.1 (start.2.trans base)

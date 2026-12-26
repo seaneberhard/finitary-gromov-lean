@@ -31,16 +31,16 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 structure TerminalSize (u d e a : ℕ) : Prop where
   big : 6000001 ≤ u
-  high : 2585500 ≤ e
+  high : 2589500 ≤ e
   stop : e ≤ 3000001
   floor : u^e ≤ d
   ceil : d ≤ u^(e+1)
   dim : d ≤ u^3000001
-  pulse : 2*a+493000+2 ≤ 2*e
+  pulse : 2*a+497000+2 ≤ 2*e
   cost : 2*a+2 ≤ e+2092900
 
 theorem TerminalSize.prices (p : TerminalSize u d e a) (h : n ≤ 160*u^a) :
-    u*u^3000001 ≤ d*u^2092900 ∧ d*u^492720 ≤ d*u^2092900 ∧
+    u*u^3000001 ≤ d*u^2092900 ∧ d*u^496720 ≤ d*u^2092900 ∧
     n^2 ≤ d*u^2092900 ∧ n < d := by
   have b := p.big
   have up : 0 < u := by omega
@@ -218,18 +218,18 @@ set_option exponentiation.threshold 120000000
 
 omit [DecidableEq (Rot E)] in
 theorem TerminalSize.choose [Nontrivial E] (p : TerminalSize u (finrank ℝ E) e h)
-    (sh : Shadows P.subtypeₗᵢ W L (4*termE u 492740))
-    (light : Disc.AtLevel u 493000 W)
-    (near : commError P.starProjection W ≤ termE u 492740)
-    (tiny : termE u 492740 < 1) (pilot : FastPilot u) :
+    (sh : Shadows P.subtypeₗᵢ W L (4*termE u 496740))
+    (light : Disc.AtLevel u 497000 W)
+    (near : commError P.starProjection W ≤ termE u 496740)
+    (tiny : termE u 496740 < 1) (pilot : FastPilot u) :
     ∃ c : Finset (Finset (Spectrum.Axis P)),
-      Spectrum.Selection (angleValues L) (invPower u 6000000) (u^(e-492900)) c ∧
-      TermPayment u (finrank ℝ E*u^2092900) (2*u^(e-492900)) c.card ∧
+      Spectrum.Selection (angleValues L) (invPower u 6000000) (u^(e-496900)) c ∧
+      TermPayment u (finrank ℝ E*u^2092900) (2*u^(e-496900)) c.card ∧
       TermPayment u (finrank ℝ E*u^2092900) (univ \ c.biUnion id).card 1 := by
   have b := p.big
   have y := p.room P.finrank_le
-  have thin := Spectrum.independent_scattering b (κ := 492740) (L₀ := 493000)
-    (r := 492900) (M := 246400) (by decide) (by decide) p.ceil
+  have thin := Spectrum.independent_scattering b (κ := 496740) (L₀ := 497000)
+    (r := 496900) (M := 248400) (by decide) (by decide) p.ceil
     (by decide) (by decide) near tiny sh light
   have f : Rotations.Separated univ (angleValues L) (invPower u 6000000) :=
     fun _ _ j z => (z (mem_univ _)).elim
@@ -744,45 +744,45 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
 theorem end_tolls (big : 6000001 ≤ u) (d : ℕ) :
-    (↑(2^(u^492586):ℕ):ℝ)*termE u 492630 ≤ termE u 492620 ∧
-    6*termE u 492620+2*termE u 492740 ≤ wordEps (u^492568) ∧
-    2*termE u 492620+(2*termE u 492740+((2:ℝ)^(u^492610))⁻¹) ≤
-      wordEps (101*u^492550) ∧
-    (u^492610+3)*d ≤ d*u^492611 := by
+    (↑(2^(u^496586):ℕ):ℝ)*termE u 496630 ≤ termE u 496620 ∧
+    6*termE u 496620+2*termE u 496740 ≤ wordEps (u^496568) ∧
+    2*termE u 496620+(2*termE u 496740+((2:ℝ)^(u^496610))⁻¹) ≤
+      wordEps (101*u^496550) ∧
+    (u^496610+3)*d ≤ d*u^496611 := by
   constructor
   · rw [Summand.tower_nat]
-    exact tower_fraction big (by decide : 492586 < 492630)
-      (by decide : 492620 < 492630) le_rfl
-  have a := termE_mono big (by decide : 492610 ≤ 492620)
-  have b := termE_mono big (by decide : 492610 ≤ 492740)
-  have c := termE_gain big (by decide : 492568 < 492610) (by decide)
-  have f := termE_pos u 492610
+    exact tower_fraction big (by decide : 496586 < 496630)
+      (by decide : 496620 < 496630) le_rfl
+  have a := termE_mono big (by decide : 496610 ≤ 496620)
+  have b := termE_mono big (by decide : 496610 ≤ 496740)
+  have c := termE_gain big (by decide : 496568 < 496610) (by decide)
+  have f := termE_pos u 496610
   refine ⟨?_,?_,?_⟩
-  · change _ ≤ termE u 492568
+  · change _ ≤ termE u 496568
     linarith only [a,b,c,f]
-  · have g := Summand.step big (by decide : 492550 < 492568)
+  · have g := Summand.step big (by decide : 496550 < 496568)
       (by decide : 101 ≤ 6000001)
     refine le_trans ?_ (wordEps_mono g)
-    change 2*termE u 492620+(2*termE u 492740+termE u 492610) ≤ termE u 492568
+    change 2*termE u 496620+(2*termE u 496740+termE u 496610) ≤ termE u 496568
     linarith only [a,b,c,f]
   rw [Nat.mul_comm]
-  have v := Summand.step big (by decide : 492610 < 492611)
+  have v := Summand.step big (by decide : 496610 < 496611)
     (by decide : 4 ≤ 6000001)
-  have w : 1 ≤ u^492610 := one_le_pow₀ (by omega)
+  have w : 1 ≤ u^496610 := one_le_pow₀ (by omega)
   exact Nat.mul_le_mul_left _ (by omega)
 
 theorem termE_small (big : 6000001 ≤ u) :
-    termE u 492740 ≤ 1 ∧ invPower u 72000000 ≤ 1 ∧
-    2*termE u 492740 ≤ 1/2 ∧ 4*termE u 492740+4*termE u 492740 ≤ termE u 492700 ∧
-    6*(4*termE u 492740)+2*termE u 492740+2*((2:ℝ)^(u^40))⁻¹ ≤ fixedR u ∧
-    6*(4*termE u 492740)+2*termE u 492740+((2:ℝ)^(u^492720))⁻¹ ≤ termE u 492700 ∧
+    termE u 496740 ≤ 1 ∧ invPower u 72000000 ≤ 1 ∧
+    2*termE u 496740 ≤ 1/2 ∧ 4*termE u 496740+4*termE u 496740 ≤ termE u 496700 ∧
+    6*(4*termE u 496740)+2*termE u 496740+2*((2:ℝ)^(u^40))⁻¹ ≤ fixedR u ∧
+    6*(4*termE u 496740)+2*termE u 496740+((2:ℝ)^(u^496720))⁻¹ ≤ termE u 496700 ∧
     termE u 40 ≤ 1/4 := by
-  have v := termE_mono big (by decide : 40 ≤ 492740)
-  have w := termE_mono big (by decide : 492720 ≤ 492740)
-  have h := termE_gain big (by decide : 492700 < 492720) (by decide)
+  have v := termE_mono big (by decide : 40 ≤ 496740)
+  have w := termE_mono big (by decide : 496720 ≤ 496740)
+  have h := termE_gain big (by decide : 496700 < 496720) (by decide)
   have j := termE_gain big (by decide : 39 < 40) (by decide)
   have r : termE u 39 ≤ fixedR u := fixed_floor big _ (by omega)
-  have p := termE_pos u 492740
+  have p := termE_pos u 496740
   have m : termE u 40 ≤ 1/80000 := Summand.unit big (by decide)
   refine ⟨?_,(invPower_tiny big (by decide)).trans (by norm_num),?_,?_,?_,?_,?_⟩
   · linarith only [v,m]
@@ -790,7 +790,7 @@ theorem termE_small (big : 6000001 ≤ u) :
   · linarith only [w,h,p]
   · change _+2*termE u 40 ≤ fixedR u
     linarith only [r,v,j,p]
-  · change _+termE u 492720 ≤ termE u 492700
+  · change _+termE u 496720 ≤ termE u 496700
     linarith only [w,h,p]
   linarith only [m]
 
@@ -814,24 +814,24 @@ variable {u t d e k j i l n w a b : ℕ} {x y : ℝ}
 
 
 theorem terminal_radius (big : 6000001 ≤ u) :
-    4*termE u 492620+4*invPower (u^18000000) 5 ≤ invPower u 72000000 ∧
-    4*termE u 492630+invPower (u^18000000) 5 ≤ invPower (u^17000000) 5 ∧
-    2*(4*termE u 492740)+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
-    termE u 492680+invPower (u^17000000) 5 ≤ invPower u 72000000 := by
+    4*termE u 496620+4*invPower (u^18000000) 5 ≤ invPower u 72000000 ∧
+    4*termE u 496630+invPower (u^18000000) 5 ≤ invPower (u^17000000) 5 ∧
+    2*(4*termE u 496740)+invPower (u^17000000) 5 ≤ invPower u 72000000 ∧
+    termE u 496680+invPower (u^17000000) 5 ≤ invPower u 72000000 := by
   rw [terminal_metric,terminal_metric]
-  have a := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 492620)
+  have a := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 496620)
   have b := invPower_gain big (by decide : 85000000 < 90000000)
     (by norm_num : (100:ℝ) ≤ 6000001)
   have c := invPower_gain big (by decide : 72000000 < 85000000)
     (by norm_num : (100:ℝ) ≤ 6000001)
-  have p := termE_pos u 492620
-  have v := termE_mono big (by decide : 492620 ≤ 492630)
-  have w := termE_mono big (by decide : 492620 ≤ 492740)
-  have z := termE_mono big (by decide : 492620 ≤ 492680)
-  change 4*termE u 492620+4*invPower u 90000000 ≤ invPower u 72000000 ∧
-    4*termE u 492630+invPower u 90000000 ≤ invPower u 85000000 ∧
-    2*(4*termE u 492740)+invPower u 85000000 ≤ invPower u 72000000 ∧
-    termE u 492680+invPower u 85000000 ≤ invPower u 72000000
+  have p := termE_pos u 496620
+  have v := termE_mono big (by decide : 496620 ≤ 496630)
+  have w := termE_mono big (by decide : 496620 ≤ 496740)
+  have z := termE_mono big (by decide : 496620 ≤ 496680)
+  change 4*termE u 496620+4*invPower u 90000000 ≤ invPower u 72000000 ∧
+    4*termE u 496630+invPower u 90000000 ≤ invPower u 85000000 ∧
+    2*(4*termE u 496740)+invPower u 85000000 ≤ invPower u 72000000 ∧
+    termE u 496680+invPower u 85000000 ≤ invPower u 72000000
   constructor <;> [skip;constructor <;> [skip;constructor]] <;>
     linarith only [a,b,c,p,v,w,z]
 

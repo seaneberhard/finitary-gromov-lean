@@ -32,7 +32,7 @@ variable [FiniteDimensional ℝ E] {Q W : Submodule ℝ E} {R : Fin 4 → E →L
 variable {S A : E →L[ℝ] E}
 
 variable {Z : E →L[ℝ] E} {k t : ℕ} {law : Law E}
-set_option exponentiation.threshold 1500000
+set_option exponentiation.threshold 25000000
 
 variable {U : Rot E} {m L : ℕ}
 
@@ -70,7 +70,7 @@ theorem room_for_loops (big : 6000001 ≤ t)
 
 variable [Nontrivial E]
 
-theorem relaxed_errors {i h l u : ℕ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem relaxed_errors {i h l u : ℕ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ momentOrder t (finrank ℝ E))
     (hi : power t i ≤ dR E)

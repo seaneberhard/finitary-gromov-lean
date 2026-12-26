@@ -126,7 +126,7 @@ def squareFee (t w d : ℕ) := t^52*((4*w)^2+4*d)
 
 theorem Design.fine_compare (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
-    (step : j ≤ t^459650)
+    (step : j ≤ t^471650)
     (coarse : Net ((relatives S R)^orbitLength t q j) (fixedR t) a)
     (fine : Net ((relatives S R)^orbitLength t q j) (fixedFine t) b) :
     b.card ≤ 2^(squareFee t (finrank ℝ Q) (finrank ℝ E))*a.card := by
@@ -228,11 +228,11 @@ variable {t i h e j : ℕ} {big : 6000001 ≤ t} {law : Law E}
 variable {w k : ℕ}
 
 theorem fixed_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2)
-    (error : q*blockTrack t i h ≤ (tower t 459925)⁻¹) (step : j ≤ t^459650) :
+    (error : q*blockTrack t i h ≤ (tower t 471925)⁻¹) (step : j ≤ t^471650) :
     adjustedWidth t i h (orbitLength t q j) ≤ fixedR t := by
-  have r : tower t 459925 ≤ ((↑(2^(t^2170975):ℕ):ℝ)^100) := by
+  have r : tower t 471925 ≤ ((↑(2^(t^2170975):ℕ):ℝ)^100) := by
     rw [Nat.cast_pow,Nat.cast_ofNat]
-    exact (tower_mono big (by decide : 459925 ≤ 2170975)).trans
+    exact (tower_mono big (by decide : 471925 ≤ 2170975)).trans
       (le_self_pow₀ (tower_one _ _) (by decide))
   have c := (inv_le_inv₀ ((tower_pos _ _).trans_le r) (tower_pos _ _)).mpr r
   unfold adjustedWidth
@@ -241,13 +241,13 @@ theorem fixed_margin (big : 6000001 ≤ t) (hi : i < stageCount t) (st : h ≤ 2
     (by norm_num : (0:ℝ) ≤ 16)) (mul_le_mul_of_nonneg_left c (by norm_num : (0:ℝ) ≤ 2))).trans ?_
   exact (small_margin (tower_big big _ (by decide)) (tower_raise big (by decide)
     (by omega))).trans (((inv_le_inv₀ (tower_pos _ _) (tower_pos _ _)).mpr
-      (tower_mono big (by decide : 39 ≤ 459810))).trans (fixed_floor big _ (by omega)))
+      (tower_mono big (by decide : 39 ≤ 471810))).trans (fixed_floor big _ (by omega)))
 
 
 theorem Design.fixed_window (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (scale : BlockScale t (finrank ℝ E) e) (fee : min (2*e+55) 5171005 ≤ e+k+w)
-    (square : 2*(splitSize t (finrank ℝ E))+54 ≤ e+k) (low : 54 ≤ k) (_ww : w ≤ 459650)
-    (z : ℕ) (room : z+t^w ≤ t^459650) :
+    (square : 2*(splitSize t (finrank ℝ E))+54 ≤ e+k) (low : 54 ≤ k) (_ww : w ≤ 471650)
+    (z : ℕ) (room : z+t^w ≤ t^471650) :
     ∃ j, z ≤ j ∧ j < z+t^w ∧ ∃ a c : Finset (Rot E),
       Net ((relatives S R)^orbitLength t q j) (fixedR t) a ∧
       Net ((relatives S R)^(32*orbitLength t q j)) (fixedFine t) c ∧
@@ -321,7 +321,7 @@ theorem fixed_fit (big : 6000001 ≤ t) :
   unfold tower at w
   linarith only [d,w]
 
-theorem fixed_rank_bound {d : ℕ} (big : 6000001 ≤ t) (scale : BlockScale t d e) (top : e < 2627500) :
+theorem fixed_rank_bound {d : ℕ} (big : 6000001 ≤ t) (scale : BlockScale t d e) (top : e < 2639500) :
     t^40*(8*t^(2*e+2-powerLength t d)) ≤ d*t^2168999 := by
   have g := projected_band big top scale.lower
   rw [Nat.mul_left_comm,← pow_add]
@@ -348,7 +348,7 @@ theorem orbit_bound {r δ : ℝ} {l L : ℕ} [Nontrivial E]
 
 omit [DecidableEq (Rot E)] in
 theorem SparseAd.fixed_cell [Nontrivial E] (big : 6000001 ≤ t) (w : SparseAd t e W H)
-    (scale : BlockScale t (finrank ℝ E) e) (top : e < 2627500)
+    (scale : BlockScale t (finrank ℝ E) e) (top : e < 2639500)
     (h : Apart a (fixedR t)) (U : Rot E) (v : ∀ V ∈ a, separation (turn W U) (turn W V) ≤ fixedS t) :
     a.card ≤ 2^(finrank ℝ E*t^2168999) := by
   exact (orbit_bound w.2.2 (pow_pos (by omega : 0 < t) _) (show 0 < fixedR t from dyadic_pos _ _) (fixed_fit big)
@@ -356,7 +356,7 @@ theorem SparseAd.fixed_cell [Nontrivial E] (big : 6000001 ≤ t) (w : SparseAd t
     (Nat.pow_le_pow_right (by decide) ((Nat.mul_le_mul_left _ w.2.1).trans (fixed_rank_bound big scale top)))
 
 theorem SparseAd.fixed_orbit [Nontrivial E] (big : 6000001 ≤ t)
-    (scale : BlockScale t (finrank ℝ E) e) (top : e < 2627500) (apart : Apart a (fixedR t)) (main : SparseAd t e W H)
+    (scale : BlockScale t (finrank ℝ E) e) (top : e < 2639500) (apart : Apart a (fixedR t)) (main : SparseAd t e W H)
     (net : Net (a.image (turn W)) (fixedS t) b) :
     a.card ≤ 2^(finrank ℝ E*t^2168999)*b.card := by
   classical
@@ -425,7 +425,7 @@ theorem turn_word (sym : D⁻¹ = D) (w : W ∈ D^m) (u : U ∈ D^n) :
   exact mul_mem_mul (mul_mem_mul u w) (word_inv sym u)
 
 structure LargeOrbit (D : Finset (Rot E)) (t q j : ℕ) (b c : Finset (Rot E)) : Prop where
-  step : j < t^459650
+  step : j < t^471650
   words : b ⊆ D^(3*orbitLength t q j)
   apart : Apart b (fixedS t)
   net : Net (D^(32*orbitLength t q j)) (fixedFine t) c

@@ -45,7 +45,7 @@ def insertLinear (X Y B : E →L[ℝ] E) (k : ℕ) : (E →L[ℝ] E) →ₗ[ℝ]
 variable [Nontrivial E]
 
 theorem joined_trace (h : ∀ i j, Tangent Q J K (H i j)) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+    (dim : finrank ℝ E ≤ t^900001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (k : ℕ) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*altWord X (spun Z U) k)) := by
@@ -86,7 +86,7 @@ variable [FiniteDimensional ℝ E] {Q : Submodule ℝ E} {R : Fin 4 → E →L[�
 variable [Nontrivial E]
 
 theorem joined_power_right (h : ∀ i j, Tangent Q J K (H i j)) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+    (dim : finrank ℝ E ≤ t^900001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (k : ℕ) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*(X*Sketch.spun Z U)^k)) := by
@@ -100,7 +100,7 @@ theorem joined_power_right (h : ∀ i j, Tangent Q J K (H i j)) (big : 6000001 �
       (mul_le_mul_of_nonneg_right (by push_cast; linarith) (by positivity))
 
 theorem joined_power_left (h : ∀ i j, Tangent Q J K (H i j)) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+    (dim : finrank ℝ E ≤ t^900001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (k : ℕ) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+4) ((k+1:ℝ)*(2*ε))
       (fun U => tau (B*(Sketch.spun Z U*X)^k)) := by
@@ -144,7 +144,7 @@ set_option exponentiation.threshold 2500000
 variable [Nontrivial E]
 
 theorem joined_loop_term (h : ∀ i j, Tangent Q J K (H i j)) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+    (dim : finrank ℝ E ≤ t^900001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (s : ‖S‖ ≤ 1) (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (i j : ℕ) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*(i+j)+10) ((i+j+2:ℝ)*(4*ε))
       (fun U => loopTerm S B X (Sketch.spun Z U) i j) := by
@@ -159,13 +159,13 @@ theorem joined_loop_term (h : ∀ i j, Tangent Q J K (H i j)) (big : 6000001 ≤
   exact (p.sub q big).weaken (by omega) (le_of_eq (by ring))
 
 theorem joined_loop_weight (h : ∀ i j, Tangent Q J K (H i j)) (big : 6000001 ≤ t)
-    (dim : finrank ℝ E ≤ t^300001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
+    (dim : finrank ℝ E ≤ t^900001) (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (b : ‖B‖ ≤ 1)
     (r : ∀ i, ‖R i‖ ≤ 1) (e : 0 ≤ ε) (l : ∀ U, Thin (∑ i, ∑ j, A i j U • H i j) ε) (small : k+1 ≤ momentOrder t (finrank ℝ E)) :
     Joined (fun i j => (h i j).cayley (stride t)) A t (5*k+12) ((k+1:ℝ)*(k+2)*16*ε)
       (fun U => loopSum R B X (Sketch.spun Z U) k) := by
   have d : (↑(range (k+1)).card:ℝ) ≤ tower t 4 := by
     rw [card_range]
-    exact projected_dim big ((small.trans (moment_order_le big _)).trans (Nat.pow_le_pow_right (by omega) (by decide))) _ (by decide)
+    exact adjusted_dim big ((small.trans (moment_order_le big _)).trans (Nat.pow_le_pow_right (by omega) (by decide))) _ (by decide)
   have c : (↑(univ : Finset (Fin 4)).card:ℝ) ≤ tower t 4 := by
     simpa using four_cost big
   have p (i : ℕ) (hi : i ∈ range (k+1)) (j : Fin 4) (_ : j ∈ (univ : Finset (Fin 4))) :
@@ -216,13 +216,13 @@ variable {U : Rot E} {m L : ℕ}
 variable [Nontrivial E] {c : ℝ}
 
 set_option maxHeartbeats 1000000 in
-theorem joined_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem joined_collected (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 0 < c) (fit : c ≤ dR E) :
     |law.mean (fun U => loopSum (screen P (units4 J K)) B X (spun Z U) k *
       fullDiff b (units4 J K) P B X (spun Z U) k)| ≤
-      8*dR E*(tower t 129573)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
+      8*dR E*(tower t 397353)⁻¹ + 8*(dR E)⁻¹*((k+1:ℝ)*(k+2)*16*(dR E)⁻¹*(dR E/c)) := by
   let T (i j : I) := crossGen (b i) (b j)
   let H (i j : I) := tiltGen (units4 J K) P (T i j)
   let A (i j : I) (U : Rot E) := tau (B*T i j*altWord X (spun Z U) k)
@@ -276,7 +276,7 @@ variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E] {c : ℝ}
 
-theorem joined_loop_square (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem joined_loop_square (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (y : ‖B‖ ≤ 1) (small : 10*k+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 1 ≤ c) (fit : c ≤ dR E) :
@@ -289,7 +289,7 @@ theorem joined_loop_square (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^3000
     (fun U => screened_diff e p.bound (units4_bound s) y x (spun_small z U) k) l
   exact u.trans (collected_budget dR_pos le_rfl q (collected_stride big dim q fit) k)
 
-theorem joined_expectation {c : ℝ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem joined_expectation {c : ℝ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*L+17 ≤ momentOrder t (finrank ℝ E))
     (cp : 1 ≤ c) (fit : c ≤ dR E) :
@@ -317,7 +317,7 @@ theorem joined_expectation {c : ℝ} (big : 6000001 ≤ t) (dim : finrank ℝ E 
     sum_le_sum fun k hk => aux m i k hk).trans_eq ?_
   simp only [sum_const,card_range,nsmul_eq_mul,card_univ,Fintype.card_fin,Nat.cast_ofNat]
 
-theorem joined_scaled {i h l u : ℕ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^300001)
+theorem joined_scaled {i h l u : ℕ} (big : 6000001 ≤ t) (dim : finrank ℝ E ≤ t^900001)
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K) (p : Shield Q (units4 J K) P ε)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (small : 10*t^h+17 ≤ momentOrder t (finrank ℝ E))
     (hi : power t i ≤ dR E) (fit : power t u ≤ dR E)
@@ -369,7 +369,7 @@ variable {U : Rot E} {m L : ℕ}
 
 variable [Nontrivial E]
 
-theorem sample_floor {n : ℕ} (big : 6000001 ≤ t) (rk : t^270218 ≤ n) :
+theorem sample_floor {n : ℕ} (big : 6000001 ≤ t) (rk : t^805656 ≤ n) :
     power t (2*powerLength t n+40) ≤ (n:ℝ) := by
   have nh := Nat.le_log_of_pow_le (by omega : 1 < t) rk
   have ne : n ≠ 0 := ((pow_pos (by omega : 0 < t) _).trans_le rk).ne'
@@ -378,8 +378,8 @@ theorem sample_floor {n : ℕ} (big : 6000001 ≤ t) (rk : t^270218 ≤ n) :
   omega
 
 theorem shielded_joint (big : 6000001 ≤ t) {τ : ℕ}
-    (cut : τ ≤ 30378) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
-    (dim : finrank ℝ E ≤ t^300001) (rk : t^270218 ≤ finrank ℝ E)
+    (cut : τ ≤ 94940) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    (dim : finrank ℝ E ≤ t^900001) (rk : t^805656 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E)))
     (a : MomentLaw law t Q J K) (rev : Reversible law) (s : ScalarList J K)
     {P : E →L[ℝ] E} (p : Shield Q (units4 J K) P ε)
@@ -439,24 +439,24 @@ set_option exponentiation.threshold 2500000
 
 variable {U : Rot E} {m L : ℕ}
 
-theorem prefix_cost {d : ℕ} (big : 6000001 ≤ t) (rank : t^270218 ≤ d) :
+theorem prefix_cost {d : ℕ} (big : 6000001 ≤ t) (rank : t^805656 ≤ d) :
     4000*power t (Disc.prefixDegree (powerLength t d)+40)*power t (splitSize t d) ≤ (d:ℝ) := by
   rw [mul_assoc,power_mul]
   have h := Nat.le_log_of_pow_le (by omega : 1 < t) rank
-  have v : 0 < d := (pow_pos (by omega : 0 < t) 270218).trans_le rank
+  have v : 0 < d := (pow_pos (by omega : 0 < t) 805656).trans_le rank
   obtain ⟨r₁,r₂⟩ := rank_lines h
   exact (power_gain big (by unfold Disc.prefixDegree powerLength; omega :
       Disc.prefixDegree (powerLength t d)+40+(splitSize t d) < Nat.log t d)
     (by norm_num)).trans (Nat.cast_le.mpr (Nat.pow_log_le_self t v.ne'))
 
 omit [FiniteDimensional ℝ E] in
-theorem screen_budget (big : 6000001 ≤ t) (rk : t^270218 ≤ finrank ℝ E)
+theorem screen_budget (big : 6000001 ≤ t) (rk : t^805656 ≤ finrank ℝ E)
     (q : finrank ℝ Q ≤ t^(splitSize t (finrank ℝ E))) :
     let f := 4*dR Q*(dR E)⁻¹
     0 ≤ f ∧ (↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f ≤ 1 ∧
       (power t 2)⁻¹ + 96*((↑(t^(Disc.prefixDegree (powerLength t (finrank ℝ E))):ℕ):ℝ)*f) ≤ (power t 1)⁻¹ := by
   intro f
-  have b : power t 270218 ≤ dR E := by unfold power dR; exact_mod_cast rk
+  have b : power t 805656 ≤ dR E := by unfold power dR; exact_mod_cast rk
   have c : dR Q ≤ power t (splitSize t (finrank ℝ E)) := by unfold power dR; exact_mod_cast q
   have dp := (power_pos big _).trans_le b
   have rp := dR_nonneg Q
@@ -516,7 +516,7 @@ variable [Nontrivial E]
   {s : Finset A₀} {T : A₀ → Rot E}
 
 theorem Design.shielded (a : Ready big i h s T J K) (d : Design law Q q t i h s T J K)
-    {τ : ℕ} (cut : τ ≤ 30378) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    {τ : ℕ} (cut : τ ≤ 94940) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
     (x : ‖X‖ ≤ 1) (z : ‖Z‖ ≤ 1) (cx : Commute J X) (cz : Commute J Z) :
     ∃ U ∈ (relatives s T)^(2*q), Commute J (op U) ∧
       Meets 1 (2*(power t τ)⁻¹) (momentsOf J X (spun Z U)) (momentsOf J (spun Z U) X) ∧
@@ -591,7 +591,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Ready.has_one (p : Ready big i h a R J K) : 1 ∈ relatives a R := by
-  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^540438)).trans_le
+  obtain ⟨y,hy⟩ := card_pos.mp ((by positivity : 0 < (2:ℕ)^(t^1611314)).trans_le
     (p.size.trans (cost_le_card _ _ _)))
   exact mem_image.mpr ⟨(y,y),mem_product.mpr ⟨hy,hy⟩,inv_mul_cancel _⟩
 
@@ -599,7 +599,7 @@ theorem Ready.nontrivial (p : Ready big i h a R J K) : Nontrivial E :=
   finrank_pos_iff.mp ((pow_pos (by omega : 0 < t) _).trans_le p.rank)
 
 theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 30378) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
+    {τ : ℕ} (cut : τ ≤ 94940) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E)
     (v : V ∈ (relatives a R)^n) :
     ∃ U ∈ (relatives a R)^(2*q), SquaresBias (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) J V ⁅V,U⁆ := by
   let := Ready.nontrivial p
@@ -615,7 +615,7 @@ theorem Design.commutator (p : Ready big i h a R J K) (d : Design law Q q t i h 
   exact ⟨U,hu,h,tail.second,f.commutator p.units c⟩
 
 theorem Design.can_square (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 30378) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
+    {τ : ℕ} (cut : τ ≤ 94940) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
     CanSquare (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) := by
   intro n V v
   obtain ⟨U,hu,u⟩ := d.commutator p cut ok v
@@ -740,7 +740,7 @@ variable {I : Type} [Finite I] {a : Finset I} {R : I → Rot E}
   {law : Law E} {Q : Submodule ℝ E}
 
 theorem Design.can_mix (p : Ready big i h a R J K) (d : Design law Q q t i h a R J K)
-    {τ : ℕ} (cut : τ ≤ 30378) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
+    {τ : ℕ} (cut : τ ≤ 94940) (ok : t^(((splitSize t (finrank ℝ E))+10)+τ) ≤ finrank ℝ E) :
     CanMix (relatives a R) J q (t^(powerLength t (finrank ℝ E))) (2*(power t τ)⁻¹) := by
   let := Ready.nontrivial p
   intro n m V W v w b e
@@ -844,7 +844,7 @@ set_option exponentiation.threshold 2500000
 variable {t i h q n : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)] {D : Finset (Rot E)}
 
 def BiasedWord (t L : ℕ) (_J : E →L[ℝ] E) (W : Rot E) : Prop :=
-  invPower t 20442 ≤ tau (op W) ∧ Disc.Light L W
+  invPower t 63484 ≤ tau (op W) ∧ Disc.Light L W
 
 end Sketch
 end BGT.Gap.Power.Rotations.Pace.LastPass

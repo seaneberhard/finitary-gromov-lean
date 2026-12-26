@@ -23,54 +23,54 @@ variable {I F E : Type} [Finite I] [NormedAddCommGroup F] [InnerProductSpace ℝ
   {L R : E →ₗᵢ[ℝ] F} {ρ : ℝ}
 variable [DecidableEq (Rot F)]
 
-theorem reserved_precision (big : 6000001 ≤ t) (last : i+t^210630 < stageCount t) :
-    16*(outer big).δ i ≤ (tower t 490680)⁻¹ := by
-  let z := tower t 280550
+theorem reserved_precision (big : 6000001 ≤ t) (last : i+t^221604 < stageCount t) :
+    16*(outer big).δ i ≤ (tower t 499854)⁻¹ := by
+  let z := tower t 278750
   have zp : 0 < z := tower_pos _ _
-  have g : 48*tower t 490680 ≤ z^(t^210630) := by
-    have x : 48 ≤ tower t 490680 := (by norm_num : (48:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
+  have g : 48*tower t 499854 ≤ z^(t^221604) := by
+    have x : 48 ≤ tower t 499854 := (by norm_num : (48:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
     refine (mul_le_mul_of_nonneg_right x (tower_pos _ _).le).trans ?_
     rw [← sq]
-    have zt : z^(t^210630) = tower t 491180 := by
+    have zt : z^(t^221604) = tower t 500354 := by
       unfold z tower;rw [← pow_mul,← pow_add]
     rw [zt]
     exact tower_raise big (by decide) (by omega)
   change 16*gap (reservedStages t) z i ≤ _
   rw [gap,← one_div,← mul_div_assoc,div_le_div_iff₀ (pow_pos (tower_pos _ _) _) (tower_pos _ _),one_mul]
   calc
-    _ = z^i*(48*tower t 490680) := by ring
-    _ ≤ z^i*z^(t^210630) := mul_le_mul_of_nonneg_left g (by positivity)
+    _ = z^i*(48*tower t 499854) := by ring
+    _ ≤ z^i*z^(t^221604) := mul_le_mul_of_nonneg_left g (by positivity)
     _ ≤ z^(reservedStages t+2) := by
       rw [← pow_add]
       exact pow_le_pow_right₀ (tower_one _ _) (by unfold reservedStages;omega)
 
-theorem reserved_width (big : 6000001 ≤ t) (last : i+t^210630 < stageCount t) (qp : 0 < q)
-    (less : v^55760 ≤ t^490680) :
-    2*(4*(q:ℝ)*(outer big).δ i+(((2^(t^2544975):ℕ):ℝ)^100)⁻¹) ≤
-      q*(↑(2^(v^55760):ℕ):ℝ)⁻¹ := by
+theorem reserved_width (big : 6000001 ≤ t) (last : i+t^221604 < stageCount t) (qp : 0 < q)
+    (less : v^171313 ≤ t^499854) :
+    2*(4*(q:ℝ)*(outer big).δ i+(((2^(t^2525555):ℕ):ℝ)^100)⁻¹) ≤
+      q*(↑(2^(v^171313):ℕ):ℝ)⁻¹ := by
   have x := reserved_precision big last
-  have y : 4*((((2^(t^2544975):ℕ):ℝ)^100)⁻¹) ≤ (tower t 490680)⁻¹ := by
-    have p : 4 ≤ tower t 490680 := (by norm_num : (4:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
+  have y : 4*((((2^(t^2525555):ℕ):ℝ)^100)⁻¹) ≤ (tower t 499854)⁻¹ := by
+    have p : 4 ≤ tower t 499854 := (by norm_num : (4:ℝ) ≤ 80000).trans (tower_big big _ (by decide))
     rw [Nat.cast_pow,Nat.cast_ofNat,← div_eq_mul_inv,← one_div]
-    change 4/(tower t 2544975)^100 ≤ _
+    change 4/(tower t 2525555)^100 ≤ _
     rw [div_le_div_iff₀ (pow_pos (tower_pos _ _) _) (tower_pos _ _),one_mul]
     exact (mul_le_mul_of_nonneg_right p (tower_pos _ _).le).trans
-      ((sq _).symm.le.trans ((tower_raise big (by decide : 490680 < 2544975) (by omega)).trans
+      ((sq _).symm.le.trans ((tower_raise big (by decide : 499854 < 2525555) (by omega)).trans
         (le_self_pow₀ (tower_one _ _) (by decide))))
-  have pos := (inv_pos.mpr (tower_pos t 490680)).le
+  have pos := (inv_pos.mpr (tower_pos t 499854)).le
   have ql : 1 ≤ (q:ℝ) := by exact_mod_cast qp
   refine le_trans ?_ (mul_le_mul_of_nonneg_left (inv_anti₀
-    (by positivity : 0 < (↑(2^(v^55760):ℕ):ℝ))
-    (show (↑(2^(v^55760):ℕ):ℝ) ≤ tower t 490680 by
+    (by positivity : 0 < (↑(2^(v^171313):ℕ):ℝ))
+    (show (↑(2^(v^171313):ℕ):ℝ) ≤ tower t 499854 by
       rw [Nat.cast_pow,Nat.cast_ofNat];exact pow_le_pow_right₀ (by norm_num) less)) (Nat.cast_nonneg q))
   linarith only [mul_le_mul_of_nonneg_left x (Nat.cast_nonneg q),y,
     mul_le_mul_of_nonneg_right ql pos]
 
 omit [Finite I] [FiniteDimensional ℝ F] in
-theorem pressure_saved (big : 6000001 ≤ t) (last : i+t^210630 < stageCount t)
-    (ctrl : Pressure big i s A 4) (qp : 0 < q) (le : 2*q ≤ 2^(t^2544975))
-    (less : v^55760 ≤ t^490680) (cap : t^5545004 ≤ v^631291) :
-    Cap s A q (2^(v^631291)) (q*(↑(2^(v^55760):ℕ):ℝ)⁻¹) := by
+theorem pressure_saved (big : 6000001 ≤ t) (last : i+t^221604 < stageCount t)
+    (ctrl : Pressure big i s A 4) (qp : 0 < q) (le : 2*q ≤ 2^(t^2525555))
+    (less : v^171313 ≤ t^499854) (cap : t^5525584 ≤ v^1893773) :
+    Cap s A q (2^(v^1893773)) (q*(↑(2^(v^171313):ℕ):ℝ)⁻¹) := by
   intro w h sep
   refine le_trans ?_ (Nat.pow_le_pow_right (by decide) cap)
   apply ctrl q le w h

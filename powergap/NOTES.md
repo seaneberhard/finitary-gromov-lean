@@ -111,7 +111,7 @@ The proof uses the integer parameter in
 [ExactPacking](PowerGap/ExactPacking.lean) directly. For $T_*=6000001+2^{2^{4070}}$ and $t\ge T_*$ put
 
 $$
-n=t^{3000000},\qquad m=t^{1512400},\qquad h=t^{4512400}.
+n=t^{3000000},\qquad m=t^{1506600},\qquad h=t^{4506600}.
 $$
 
 Let $W$ be a finite set of orthogonal matrices in dimension at most $n$,
@@ -123,7 +123,7 @@ $1/1000$. The conclusion of `packing_exact` is $|W|<2^h$.
 See [RotationPacking](PowerGap/Rotations.lean).
 
 [DimensionTransfer](PowerGap/DimensionTransfer.lean) converts this to the
-common exponent $1+3000000/1512400$. The
+common exponent $1+3000000/1506600$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
 inequalities and the explicit coefficient.
 
@@ -149,17 +149,17 @@ group action.
 
 ## Comparing product lengths
 
-For $Q=6000001+2^{2^{4070}}$ and $T\ge Q$ set $P=2^{T^{1512398}}$.
+For $Q=6000001+2^{2^{4070}}$ and $T\ge Q$ set $P=2^{T^{1506598}}$.
 In [LocalPrior](PowerGap/LocalPrior.lean) take $u\ge T$.
 Suppose a $1/2000$-separated alphabet in dimension at most
 $T^{3000000}$ has all symmetric products through length $P$ covered
-at operator radius $P^{-100}$ by at most $2^{u^{4512404}}$ balls.
-Then its cardinality is less than $2^{u^{4512400}}$. There is no
+at operator radius $P^{-100}$ by at most $2^{u^{4506604}}$ balls.
+Then its cardinality is less than $2^{u^{4506600}}$. There is no
 separation assumption on these centers.
 
-For $t\ge T_*$ take $T=t$. Set $r=2256200$, $j=743801$ and $l=768596$, so that
-$l+j+1=1512398$ and
-$2r=4512400$. Given the separated centers in the outer theorem,
+For $t\ge T_*$ take $T=t$. Set $r=2253300$, $j=746701$ and $l=759896$, so that
+$l+j+1=1506598$ and
+$2r=4506600$. Given the separated centers in the outer theorem,
 apply this result at successive cardinality scales
 $u_i$ with $t^{r+i}\le u_i^r\le 2t^{r+i}$, starting at $u_0=t$.
 If the alphabet has at least $2^{u_i^{2r}}$ letters, its words
@@ -167,14 +167,14 @@ of length at most $P$ must occupy more than $2^{u_i^{2r+4}}$
 centers, since the outer radius is smaller. Choose one actual
 word near each occupied center. The new letters are separated
 by more than $1/2000$ and their number suffices for scale $i+1$.
-At the end $r+j>3000000$ and $P^j\le2^{t^{1512400}}$, a
+At the end $r+j>3000000$ and $P^j\le2^{t^{1506600}}$, a
 contradiction. See [PackingScale](PowerGap/PackingScale.lean)
 and [FixedScales](PowerGap/FixedScales.lean).
 
 [SmallInitial](PowerGap/SmallInitial.lean) and
 [InitialRescale](PowerGap/InitialRescale.lean) apply
 [Pace](PowerGap/PaceOrbitExclusion.lean) directly in dimension at most
-$u^{2690000}$. For higher dimensions
+$u^{2694900}$. For higher dimensions
 [ConvexSelection](PowerGap/ConvexSelection.lean) chooses a block
 with many separated words per dimension. Write $e=\lfloor\log_u d\rfloor$
 at dimension $d$. If the block splits, the price we can afford for a
@@ -183,31 +183,31 @@ record depends on the drop in the sum of the squared dimensions.
 columns to record using that drop.
 
 The logarithm to base two of the ratio between successive scales
-is $u^{766830}$. There are $u^{744360}$ stages. For initial dimension
+is $u^{758615}$. There are $u^{747170}$ stages. For initial dimension
 $d$ use the first applicable row of the following table.
 [ReserveExpansion](PowerGap/ReserveExpansion.lean) reserves $u^v$
 stages and gives at least $2u^g$ bits per dimension in the selected block.
 
 | Initial dimension | $v$ | $g$ | Further selections, in order |
 | --- | ---: | ---: | --- |
-| $d>u^{2990400}$ | 740550 | 1512397 | [Longer](PowerGap/LongerSelect.lean), [Deep](PowerGap/DeepSelect.lean), [NextPass](PowerGap/NextPassSelect.lean), [LastPass](PowerGap/LastPassSelect.lean) |
-| $d>u^{2952300}$ | 721450 | 1521897 | [NearLong](PowerGap/NearLongSelect.lean), [NearDeep](PowerGap/NearDeepSelect.lean), [NearNext](PowerGap/NearNextSelect.lean), [NearLast](PowerGap/NearLastSelect.lean) |
-| $d>u^{2895000}$ | 691350 | 1559997 | [MidLong](PowerGap/MidLongSelect.lean), [MidDeep](PowerGap/MidDeepSelect.lean) |
-| Remaining dimensions | 568950 | 1617297 | [LowLong](PowerGap/LowLongSelect.lean), [LowDeep](PowerGap/LowDeepSelect.lean) |
+| $d>u^{2990907}$ | 743375 | 1506597 | [Longer](PowerGap/LongerSelect.lean), [Deep](PowerGap/DeepSelect.lean), [NextPass](PowerGap/NextPassSelect.lean), [LastPass](PowerGap/LastPassSelect.lean) |
+| $d>u^{2954399}$ | 725041 | 1515690 | [NearLong](PowerGap/NearLongSelect.lean), [NearDeep](PowerGap/NearDeepSelect.lean), [NearNext](PowerGap/NearNextSelect.lean), [NearLast](PowerGap/NearLastSelect.lean) |
+| $d>u^{2903898}$ | 699680 | 1552198 | [MidLong](PowerGap/MidLongSelect.lean), [MidDeep](PowerGap/MidDeepSelect.lean) |
+| Remaining dimensions | 594723 | 1602699 | [LowLong](PowerGap/LowLongSelect.lean), [LowDeep](PowerGap/LowDeepSelect.lean) |
 
-If the selected block has dimension at most $u^{1875300}$, take $x$
-least with $x^{300001}\ge u^{1875340}$. The fine count is at most
-$x^{721920}$ bits. Each of the twelve selections in the table
+If the selected block has dimension at most $u^{1874380}$, take $x$
+least with $x^{950001}\ge u^{1874390}$. The fine count is at most
+$x^{2284092}$ bits. Each of the twelve selections in the table
 uses a ratio $2^{x^S}$, with a different $S$ in each row of the
 second table in Section 24.2. For the dimension index $q_0$ left
 after the scalar cuts, the digit estimate uses
 
 $$
-721916-2q_0+22<S-408<S-398<S-390.
+2284088-2q_0+22<S-168<S-158<S-150.
 $$
 
 The first bound permits rounding and taking a fourth power at the
-intermediate exponent $S-398$. The final inequality pays for the
+intermediate exponent $S-158$. The final inequality pays for the
 resolution in [LongerFieldSquareRecord](PowerGap/LongerFieldSquareRecord.lean)
 and its counterparts. The additional selections rule out all these
 small blocks. [RankLength](PowerGap/RankLength.lean) and
@@ -217,18 +217,18 @@ changes using the actual starting dimension.
 ## Amplifying separation
 
 [SpreadLetters](PowerGap/SpreadLetters.lean) produces a family of
-short products of cardinality greater than $2^{d u^{1512209}}$ at
+short products of cardinality greater than $2^{d u^{1506409}}$ at
 normalized Hilbert–Schmidt separation $u^{-100}$.
 [SpreadJump](PowerGap/SpreadJump.lean) records a compression and
 chooses a distribution of conjugators that works for all pairs
 in one cell. Repeating the argument amplifies the separation.
 
 The tensor estimate uses a number of orientations that varies with $e$.
-With $m=\min(1960,\max(2,1+\lfloor(e-1512301)_+/780\rfloor))$,
+With $m=\min(1960,\max(2,1+\lfloor(e-1506501)_+/780\rfloor))$,
 [TurnBands](PowerGap/TurnBands.lean) takes rank exponent $390m-8$.
-If $k$ is the remaining dimension then $k^2\le d u^{1512319}$.
+If $k$ is the remaining dimension then $k^2\le d u^{1506519}$.
 [TurnPrice](PowerGap/TurnPrice.lean) bounds the cost of all records by
-$m d u^{1512368}+21k^2<d u^{1512397}$ bits.
+$m d u^{1506568}+21k^2<d u^{1506597}$ bits.
 
 ## Counting with the current trace bound
 
@@ -242,24 +242,35 @@ first row whose dimension allowance suffices.
 For the ordinary argument put
 
 $$
- i_0=\min(255000,\max(1000,\lfloor(e-2234500)_+/2\rfloor)).
+ i_0=\min(252625,\max(1000,\lfloor(e-2242000)_+/2\rfloor)).
 $$
 
 If $50<b\le 2i_0+16$, take $i=\lfloor(b-6)/2\rfloor$,
-$c_i=1511899-3i$ and $w=2b+2-i$. A conjugacy cell costs at most
-$d u^{c_i}$ bits. For $e<2234500$ the estimate follows directly
-from [GapImages](PowerGap/GapImages.lean). For $e\ge2234500$ we
+$c_i=1506099-3i$ and $w=2b+2-i$. A conjugacy cell costs at most
+$d u^{c_i}$ bits. For $e<2242000$ the estimate follows directly
+from [GapImages](PowerGap/GapImages.lean). For $e\ge2242000$ we
 use the shorter packing estimate C1 on summands and combine the
 restrictions as in [KernelUnion](PowerGap/KernelUnion.lean).
 [GapStep](PowerGap/GapStep.lean) lets us reduce $b$ by one.
 
 ### The last interval
 
-For $b\le50$ the charge is $d u^{1511845}$ bits.
-For $e<2276000$ we again use the direct bound. In higher dimensions
+For $b\le50$ the charge is $d u^{1506045}$ bits.
+For $e<2262350$ we again use the direct bound. In higher dimensions
 [TermFees](PowerGap/TermFees.lean) applies C1 to the groups of
 spectral components and C8 to the remainder. Their dimension bounds
-are $2u^{e-765930}$ and $2u^{e-382915}$ respectively.
+are $2u^{e-757900}$ and $2u^{e-M}$ respectively. Below $e=2850000$
+we take $M=378900$. From that point on, $M=500000$.
+
+For the second choice the rank $r$ is at most $u^{2260000}$, so
+$\epsilon=4r/d$ satisfies $u^{570000}\epsilon\le1$.
+[BulkStrong](PowerGap/BulkStrong.lean) applies this to the entire sum
+of excesses. The exponential part is at most one and twice the
+other part is at most $u^{820000}\epsilon\le u^{250000}$.
+Thus the whole sum is at most $u^{250000}$.
+[BulkIndependent](PowerGap/BulkIndependent.lean) requires
+$M+250000+3\le758000$, which holds with the larger choice of $M$.
+
 [TermChain](PowerGap/TermChain.lean) first obtains small displacements
 on the selected groups and then preserves this information while
 treating the remainder.
@@ -274,7 +285,7 @@ Bernoulli's inequality gives $(15999/8000)^{8000}\ge2^{7999}$.
 Hence $(15999/8000)^N>u^w$. Also $7999N\le8000(a+2)$, so
 $2^N\le u^z$ if $8000(w+42)\le7999z$.
 In the last interval $w=2b+201\le301$ permits $z=350$.
-The inequality $350+1511845+1<1512209$ leaves enough room to
+The inequality $350+1506045+1<1506409$ leaves enough room to
 compare the price with the separated family. See
 [SecondAscent](PowerGap/SecondAscent.lean) and Section 24.6 of the
 [paper](../paper/growth-gap.pdf).

@@ -25,18 +25,18 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {i h q j k n e v z : ℕ} {big : 6000001 ≤ t} [DecidableEq (Rot E)]
   {I : Type} [Finite I] {S : Finset I} {R : I → Rot E}
 
-def windowPrice (χ v : ℕ) := χ+1511999-2*v
+def windowPrice (χ v : ℕ) := χ+1506199-2*v
 
 theorem Design.preliminary {χ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h S R J K) (d : Design law Q q t i h S R J K)
     (none : NoStart t e ((relatives S R)^openingSpan t q) J)
     (w : W ∈ (relatives S R)^orbitLength t q n)
-    (lo : openIndex e+2 ≤ v) (sharp : 2*v+1512399 ≤ e+34) (start : OpeningWord t v J W)
-    (fit : n+t^763531 ≤ t^763532)
-    (floor : openIndex e ≤ χ) (enough : min (v-2) 735000 ≤ χ) (capχ : χ ≤ v)
-    (fee : ∀ a : Finset (Rot E), Mesh J ((relatives S R)^orbitLength t q (n+t^763531)) a →
-      a.card ≤ 2^(finrank ℝ E*t^(windowPrice χ v-1)*t^763531)) :
-    ∃ j < n+t^763531, ∃ b c : Finset (Rot E),
+    (lo : openIndex e+2 ≤ v) (sharp : 2*v+1506599 ≤ e+34) (start : OpeningWord t v J W)
+    (fit : n+t^755501 ≤ t^755502)
+    (floor : openIndex e ≤ χ) (enough : min (v-2) 740000 ≤ χ) (capχ : χ ≤ v)
+    (fee : ∀ a : Finset (Rot E), Mesh J ((relatives S R)^orbitLength t q (n+t^755501)) a →
+      a.card ≤ 2^(finrank ℝ E*t^(windowPrice χ v-1)*t^755501)) :
+    ∃ j < n+t^755501, ∃ b c : Finset (Rot E),
       ArcOrbit (relatives S R) t q j (forbidden J K Q) b c ∧
       (∀ U ∈ b, ∀ V ∈ b, U ≠ V → bias J (U⁻¹*V) < 1/50) ∧
       c.card ≤ 2^(2*(finrank ℝ E*t^(windowPrice χ v)))*b.card ∧
@@ -44,8 +44,8 @@ theorem Design.preliminary {χ : ℕ} (scale : BlockScale t (finrank ℝ E) e)
   let := Ready.nontrivial p
   have high := Ready.gap_initial scale p none
   have top := start.hi
-  have room := fit.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 763532 ≤ 766580))
-  have span : gapSpan t q (n+t^763531) ≤ openingSpan t q :=
+  have room := fit.trans (Nat.pow_le_pow_right (by omega : 0 < t) (by decide : 755502 ≤ 758365))
+  have span : gapSpan t q (n+t^755501) ≤ openingSpan t q :=
     Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (length_mono _ _ fit))
   obtain ⟨j,zj,step,a,c,g,f,hi⟩ := d.telescope_mesh p scale
     (by unfold windowPrice; omega) n fee

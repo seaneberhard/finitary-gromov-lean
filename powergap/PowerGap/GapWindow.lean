@@ -34,8 +34,8 @@ variable {I : Type} [Finite I] {s₀ : Finset I} {R : I → Rot E}
 
 variable {b₀ r₀ z w : ℕ}
 
-theorem gap_window_room (low : 1512395 ≤ e) (h : ¬ 2234500 ≤ e)
-    (sharp : 2*l ≤ min 510016 (max 2016 (min e 3000001-2234500+16))) :
+theorem gap_window_room (low : 1506595 ≤ e) (h : ¬ 2242000 ≤ e)
+    (sharp : 2*l ≤ min 505266 (max 2016 (min e 3000001-2242000+16))) :
     Rotations.splitAt e + 25 + (l+2)+(l+2) < e := by
   have a : 2*l ≤ 2016 := by omega
   clear sharp h
@@ -49,10 +49,10 @@ theorem Ready.arc_generic_count (arc : ArcScale t e (finrank ℝ E)) (_small : l
     (z' : W ∈ (relatives s₀ R)^orbitLength t q j)
     (pos : 0 < L) (len : L ≤ finrank ℝ E)
     (cut : ‖adAverage W L*Hᗮ.starProjection‖ ≤ 1/2)
-    (rk : finrank ℝ H ≤ finrank ℝ E*t^(1511699-l))
+    (rk : finrank ℝ H ≤ finrank ℝ E*t^(1505899-l))
     (g : Mesh J ((relatives s₀ R)^orbitLength t q j) a)
     (v : Mesh J (a.image (turn W)) b) :
-    a.card ≤ 2^(finrank ℝ E*t^((1511799-(l+l+l))+4+1))*b.card := by
+    a.card ≤ 2^(finrank ℝ E*t^((1505999-(l+l+l))+4+1))*b.card := by
   let := Ready.nontrivial p
   refine Ready.mesh_count p arc jw none dim (by omega) pos len z' g v ?_
   intro B F safe thin moved
@@ -61,7 +61,7 @@ theorem Ready.arc_generic_count (arc : ArcScale t e (finrank ℝ E)) (_small : l
 
 theorem Ready.arc_gap_count (pilot : NestedScale t) (scale : BlockScale t (finrank ℝ E) e)
     (p : Ready big i h s₀ R J K) (fit : l+2 ≤ 311557) (lo : 20 ≤ l)
-    (sharp : 2*l ≤ min 510016 (max 2016 (min e 3000001-2234500+16))) (jw : j ≤ n)
+    (sharp : 2*l ≤ min 505266 (max 2016 (min e 3000001-2242000+16))) (jw : j ≤ n)
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q n) J)
     (z' : W ∈ (relatives s₀ R)^orbitLength t q j) (u : SparseAd t e W H)
     (light : Disc.Light (t^(powerLength t (finrank ℝ E))) W)
@@ -72,24 +72,24 @@ theorem Ready.arc_gap_count (pilot : NestedScale t) (scale : BlockScale t (finra
   have rank := Ready.gap_rank scale p fit none
   have arc : ArcScale t e (finrank ℝ E) :=
     ⟨(le_trans (by decide) scale.lo),scale.lower,scale.upto,p.dim⟩
-  by_cases high : 2234500 ≤ e
+  by_cases high : 2242000 ≤ e
   · have top := scale.hi
     obtain ⟨fund,par⟩ := ordinary_payment pilot big scale p.dim high lo (by omega) (by omega)
     exact Ready.high_gap p fund par (window_edge scale (by omega) (by omega))
       jw none z' (Disc.Light.allowance light) g v
   have len : t^(powerLength t (finrank ℝ E)) ≤ finrank ℝ E :=
     (Nat.pow_le_pow_right (by omega) ((powerLength_hi _ _).trans
-      ((by decide : 766030 ≤ 1512395).trans scale.lo))).trans scale.lower
+      ((by decide : 758000 ≤ 1506595).trans scale.lo))).trans scale.lower
   refine le_trans (Ready.arc_generic_count arc (by omega) p fit lo jw (gap_window_room scale.lo high sharp) none z'
     (pow_pos (by omega) _) len u.2.2 (orbit_projected_rank big arc (by omega) fit sharp u) g v) ?_
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _
     (Nat.pow_le_pow_right (by omega) (by unfold gapCharge; omega))))
 
 theorem Design.observed_gap_window (pilot : NestedScale t) (scale : BlockScale t (finrank ℝ E) e) (p : Ready big i h s₀ R J K) (d : Design law Q q t i h s₀ R J K)
-    {r z : ℕ} (fee : 1512209+3 ≤ gapCharge l+r)
-    (fit : l+2 ≤ 311557) (lo : 20 ≤ l) (sharp : 2*l ≤ min 510016 (max 2016 (min e 3000001-2234500+16)))
+    {r z : ℕ} (fee : 1506409+3 ≤ gapCharge l+r)
+    (fit : l+2 ≤ 311557) (lo : 20 ≤ l) (sharp : 2*l ≤ min 505266 (max 2016 (min e 3000001-2242000+16)))
     (none : GapAt t e l ((relatives s₀ R)^gapSpan t q (z+t^r)) J)
-    (room : z+t^r ≤ t^766580) {W : Rot E}
+    (room : z+t^r ≤ t^758365) {W : Rot E}
     (w : W ∈ (relatives s₀ R)^orbitLength t q z) (seed : BiasedWord t (powerLength t (finrank ℝ E)) J W) :
     ∃ j, z ≤ j ∧ j < z+t^r ∧ ∃ s, WindowReserve (relatives s₀ R) t q j s ∧
     ∃ b c, ArcOrbit (relatives s₀ R) t q j (forbidden J K Q) b c ∧

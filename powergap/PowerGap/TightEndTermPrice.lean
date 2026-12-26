@@ -51,14 +51,14 @@ dimension at most 2u^r. The precision and the payment are separate requirements.
 def LocalPayment (u r b B : ℕ) :=
   3000013 ≤ B ∧ b ≤ 3000001 ∧
   ∃ v p D R : ℕ, 0 < R ∧ R ≤ 3000001 ∧ D < R+905003 ∧
-    u ≤ v^2 ∧ 0 < p ∧ p ≤ 2^(u^492700) ∧ 2*u^r ≤ v^D ∧
+    u ≤ v^2 ∧ 0 < p ∧ p ≤ 2^(u^496700) ∧ 2*u^r ≤ v^D ∧
     (∀ x ≥ v, CoveredProducts p (2*u^r) (2^(2*u^r*x^R)) (fineBits (2*u^r) v R x)) ∧
     (2*u^r*(2*v^R)+u^3000009)*u < u^B
 
 theorem make_payment {b₁ B₁ x : ℕ}
     (big : 6000001 ≤ u) (sz : 3000013 ≤ B₁) (ct : b₁ ≤ 3000001)
     (pr : 0 < R) (top : R ≤ 3000001) (depth : D < R+905003)
-    (base : u ≤ v^2) (pp : 0 < p) (words : p ≤ 2^(u^492700)) (fit : 2*u^r ≤ v^D)
+    (base : u ≤ v^2) (pp : 0 < p) (words : p ≤ 2^(u^496700)) (fit : 2*u^r ≤ v^D)
     (ind : ∀ y ≥ v, CoveredProducts p (2*u^r) (2^(2*u^r*y^R)) (fineBits (2*u^r) v R y))
     (cost : v^R ≤ u^x) (budget : r+x+3 ≤ B₁) :
     LocalPayment u r b₁ B₁ := by
@@ -83,16 +83,16 @@ theorem chunk_induction (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (big : 2^k ≤ u) (size : 2^64 ≤ k)
     {b₁ r₁ B₁ : ℕ} (prior : LocalPayment u r₁ b₁ B₁)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^492900)) (invPower (u^3000001) 5) (wordEps (u^492900)))
-    (pay : FineCells (C^(2^(u^492900))) (wordEps (101*u^492700))
+    (gap : CentralGap C (2^(u^496900)) (invPower (u^3000001) 5) (wordEps (u^496900)))
+    (pay : FineCells (C^(2^(u^496900))) (wordEps (101*u^496700))
       (invPower (u^3000001) 5) (2^(u^(B₁))))
-    (sparse : SparseWords C (2^(u^492900)) (invPower (u^3000001) 5) (2^(u^3000004)))
+    (sparse : SparseWords C (2^(u^496900)) (invPower (u^3000001) 5) (2^(u^3000004)))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^3000001) 5))
     (many : 2^(u^(B₁)) ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ 2*u^(r₁))
     (blocks : c.card ≤ u^(b₁)) :
-    ∃ A ⊆ C^(2^(u^492900)), UDSeparated A (invPower (u^3000001) 5) ∧
+    ∃ A ⊆ C^(2^(u^496900)), UDSeparated A (invPower (u^3000001) 5) ∧
       Cluster P c A (1/2000+1/2000) ∧ 2^(u^3000004) < A.card := by
   obtain ⟨t,s,g,h⟩ := choose_local_log big size
   obtain ⟨sz,ct,v,p,D,R,rp,rt,dep,base,pp,lw,fit,ind,spend⟩ := prior
@@ -103,17 +103,17 @@ theorem chunk_induction (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
   obtain ⟨_,_,ep,win,acc,tm,_⟩ := local_inputs s g h
   have ub : 2 ≤ u := (by omega : 2 ≤ t).trans
     ((Nat.le_self_pow (by decide : (13700000:ℕ) ≠ 0) t).trans g)
-  have len : u^492875 ≤ u^492900 := Nat.pow_le_pow_right up (by decide)
-  have subw : C^(2^(u^492875)) ⊆ C^(2^(u^492900)) :=
+  have len : u^496875 ≤ u^496900 := Nat.pow_le_pow_right up (by decide)
+  have subw : C^(2^(u^496875)) ⊆ C^(2^(u^496900)) :=
     pow_subset_pow_right one (Nat.pow_le_pow_right (by decide) len)
-  have cg : CentralGap C (2^(u^492875)) (invPower (u^3000001) 5) (wordEps (u^492875)) :=
+  have cg : CentralGap C (2^(u^496875)) (invPower (u^3000001) 5) (wordEps (u^496875)) :=
     fun X x z Y y => (gap X (subw x) z Y (subw y)).trans (wordEps_mono len)
-  have fc : FineCells (C^(2^(u^492875))) (wordEps (101*u^492700))
+  have fc : FineCells (C^(2^(u^496875))) (wordEps (101*u^496700))
       (invPower (u^3000001) 5) (2^(u^B₁)) := fun A a => pay A (a.trans subw)
   have ok := blocks.trans (Nat.pow_le_pow_right up ct)
   obtain ⟨W,z,a₁,q,j⟩ := all_small_chunks act sub one sym s g h dim cg fc inside sep many
     norm rp rt dep fit ind dims ok base pp lw pr
-  have time : 2^(u^492875+u^492875) ≤ 2^(u^492900) := by
+  have time : 2^(u^496875+u^496875) ≤ 2^(u^496900) := by
     apply Nat.pow_le_pow_right (by decide)
     rw [← two_mul]
     refine (Nat.mul_le_mul_right _ ub).trans ?_
@@ -159,16 +159,16 @@ set_option exponentiation.threshold 25000000
 
 theorem PlaneBounds.induct
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^3000001) 5) (wordEps (t^492900)))
+      (invPower (t^3000001) 5) (wordEps (t^496900)))
     (act : Actions H₀ R) (sub : ∀ X ∈ C₀, X ∈ H₀)
-    (lift : ∀ X ∈ (addInverses C₀)^(2^(t^492900)),
+    (lift : ∀ X ∈ (addInverses C₀)^(2^(t^496900)),
       ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ)
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i)) (dim : finrank ℝ E ≤ t^3000001)
-    (precision : wordEps (t^492900) ≤ wordEps (101*t^492700))
+    (precision : wordEps (t^496900) ≤ wordEps (101*t^496700))
     (price : (l+3)*2 ≤ t^(e+J₁-i))
     (b₁ : 500*dR Pᗮ ≤ dR P) (sm : σ ≤ 1/1000)
-    (ok : wordEps (t^492900) ≤ invPower (t^3000001) 5)
+    (ok : wordEps (t^496900) ≤ invPower (t^3000001) 5)
     (cheap : (l+3)*2+8 ≤ t^3000004)
     (sep : UDSeparated C₀ (invPower (t^3000001) 5))
     (many : 2^(t^(e+J₁-i)) ≤ C₀.card)
@@ -224,19 +224,19 @@ variable [DecidableEq (Rot P)] [Nontrivial P] {Q₀ T₀ e i : ℕ}
 set_option maxHeartbeats 600000 in
 theorem PlaneBounds.no_cluster
     (p : PlaneBounds J K D S C P r ((2:ℝ)^l)⁻¹ ε δ ρ σ
-      (invPower (t^3000001) 5) (wordEps (t^492900)))
+      (invPower (t^3000001) 5) (wordEps (t^496900)))
     (f : Spectrum.Selection (angleValues N) g (t^(e-h₁)) c)
     (sub : ∀ X ∈ B₀, X ∈ subspaceGroup (axesIn N c))
-    (lift : ∀ X ∈ (addInverses B₀)^(2^(t^492900)),
+    (lift : ∀ X ∈ (addInverses B₀)^(2^(t^496900)),
       ∃ U ∈ D, Shadows P.subtypeₗᵢ U X σ)
     (big : 2^k ≤ t) (size : 2^64 ≤ k)
     (fund : LocalPayment t (e-h₁) (h₁+4-i) (e+J₁-i)) (dim : finrank ℝ E ≤ t^3000001)
-    (precision : wordEps (t^492900) ≤ wordEps (101*t^492700))
+    (precision : wordEps (t^496900) ≤ wordEps (101*t^496700))
     (price : (l+3)*2 ≤ t^(e+J₁-i))
     (sep : UDSeparated B₀ (invPower (t^3000001) 5))
     (blocks : c.card ≤ t^(h₁+4-i))
     (code : 1000000*r ≤ finrank ℝ E) (tiny : σ ≤ 1/1000)
-    (fit : 2*σ+1/1000 ≤ 1/2) (ok : wordEps (t^492900) ≤ invPower (t^3000001) 5)
+    (fit : 2*σ+1/1000 ≤ 1/2) (ok : wordEps (t^496900) ≤ invPower (t^3000001) 5)
     (test : 4*(dR E*invPower t (ℓ+3)) ≤ (c.card:ℝ)*(t^(e-h₁):ℕ))
     (cheap : 20*finrank ℝ E+(l+3)*2 ≤ t^3000004)
     (room : ℓ+8 < 311577) (rank : t^2094996 ≤ finrank ℝ E)
@@ -310,14 +310,14 @@ structure SummandBudget (t e i K₁ h₁ J₁ p₁ d r l q : ℕ) (ε σ ω ξ �
   price : 2*ε+4*q*ξ ≤ ω
   nn : 0 ≤ ω
   single : ω ≤ σ
-  length : ((2^(t^492900):ℕ):ℝ)*ω ≤ σ
-  precision : wordEps (t^492900) ≤ wordEps (101*t^492700)
+  length : ((2^(t^496900):ℕ):ℝ)*ω ≤ σ
+  precision : wordEps (t^496900) ≤ wordEps (101*t^496700)
   labels : (l+3)*2 ≤ t^(e+J₁-i)
   blocks : q ≤ t^(h₁+4-i)
   codim : 1000000*r ≤ d
   tiny : σ ≤ 1/1000
   relax : 2*σ+1/1000 ≤ 1/2
-  slack : wordEps (t^492900) ≤ invPower (t^3000001) 5
+  slack : wordEps (t^496900) ≤ invPower (t^3000001) 5
   test : 4*((d:ℝ)*invPower t (i-3+3)) ≤ (q:ℝ)*(t^(e-h₁):ℕ)
   cheap : 20*d+(l+3)*2 ≤ t^3000004
   room : (i-3)+8 < 311577
@@ -356,7 +356,7 @@ structure Parameters (t e i d a K₁ h₁ J₁ p₁ z₁ : ℕ) : Prop where
   start : 20 ≤ i
   stop : i ≤ 311557
   span : 2*a+K₁+2 ≤ 2*e
-  ranges : i ≤ h₁ ∧ h₁ ≤ K₁ ∧ K₁ ≤ 493000
+  ranges : i ≤ h₁ ∧ h₁ ≤ K₁ ∧ K₁ ≤ 497000
   mass : 384*d*p₁ < t^(e-h₁)*t^K₁
   reserve : 3000013 ≤ e+J₁-i
   fee : e+J₁-i < e+z₁
@@ -450,11 +450,11 @@ theorem terminal_metric (u k : ℕ) : invPower (u^k) 5 = invPower u (k*5) := by
   rw [invPower,invPower,power,power,pow_mul]
 
 theorem terminal_count (big : 6000001 ≤ u) (h : d ≤ u^3000001) :
-    2*(d:ℝ)*wordEps (u^492592) ≤ invPower (u^18000000) 5 := by
+    2*(d:ℝ)*wordEps (u^496592) ≤ invPower (u^18000000) 5 := by
   rw [terminal_metric]
-  change 2*(d:ℝ)*termE u 492592 ≤ invPower u 90000000
+  change 2*(d:ℝ)*termE u 496592 ≤ invPower u 90000000
   have w : (d:ℝ) ≤ power u 3000001 := Nat.cast_le.mpr h
-  have v := terminal_inter big (by decide : 4 ≤ 10) (by decide : 10 < 492592)
+  have v := terminal_inter big (by decide : 4 ≤ 10) (by decide : 10 < 496592)
     3000001 (by decide)
   have z := termE_power big (by decide : 90000000 ≤ 120000000) (by decide : 4 ≤ 10)
   refine le_trans (mul_le_mul_of_nonneg_right
@@ -668,20 +668,20 @@ theorem terminal_endpoint (vg : 16 ≤ v) (reach : u^3 ≤ v) (b : 0 < B) :
     (by decide : 2*18000000 < 40000000)).trans_le (Nat.le_mul_of_pos_right _ b))
 
 theorem terminal_inputs (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 2^t) :
-    t^4 ≤ u^18000000 ∧ u^18000000 ≤ (2^t)^13700000 ∧ t^12 ≤ u^492550 ∧
-    120000000*u^492550 ≤ u^492568 ∧ 104*u^492550+t^7 ≤ 2^(t^2) ∧
-    t^8 ≤ u^492568 ∧ 0 < u^492550 := by
+    t^4 ≤ u^18000000 ∧ u^18000000 ≤ (2^t)^13700000 ∧ t^12 ≤ u^496550 ∧
+    120000000*u^496550 ≤ u^496568 ∧ 104*u^496550+t^7 ≤ 2^(t^2) ∧
+    t^8 ≤ u^496568 ∧ 0 < u^496550 := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo
   have weak := (Nat.le_self_pow (by decide : (2:ℕ) ≠ 0) u).trans hi
-  have b : t^12 ≤ u^492550 := (Nat.pow_le_pow_right tp
+  have b : t^12 ≤ u^496550 := (Nat.pow_le_pow_right tp
     (by decide : 12 ≤ 13700000)).trans (lo.trans (Nat.le_self_pow
-      (by decide : (492550:ℕ) ≠ 0) u))
+      (by decide : (496550:ℕ) ≠ 0) u))
   have q : 120000000 ≤ u := (by decide : 120000000 ≤ 6000001^2).trans ((Nat.pow_le_pow_left
     big 2).trans ((Nat.pow_le_pow_right tp (by decide : 2 ≤ 13700000)).trans lo))
-  have c : 120000000*u^492550 ≤ u^492568 :=
-    (Nat.mul_le_mul_right (u^492550) q).trans ((pow_succ' u 492550).symm.trans_le
-      (Nat.pow_le_pow_right up (by decide : 492550+1 ≤ 492568)))
+  have c : 120000000*u^496550 ≤ u^496568 :=
+    (Nat.mul_le_mul_right (u^496550) q).trans ((pow_succ' u 496550).symm.trans_le
+      (Nat.pow_le_pow_right up (by decide : 496550+1 ≤ 496568)))
   refine ⟨(Nat.pow_le_pow_right tp (by decide : 4 ≤ 13700000)).trans (lo.trans
       (Nat.le_self_pow (by decide : (18000000:ℕ) ≠ 0) u)),
     ?_, b,c,?_,(Nat.pow_le_pow_right tp (by decide : 8 ≤ 12)).trans (b.trans
@@ -689,7 +689,7 @@ theorem terminal_inputs (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 
   · rw [show 18000000 = 2*9000000 by decide,pow_mul]
     exact (Nat.pow_le_pow_left hi _).trans (Nat.pow_le_pow_right (by positivity) (by decide))
   have w := (Nat.pow_le_pow_right tp (by decide : 7 ≤ 12)).trans b
-  refine le_trans (by omega : 104*u^492550+t^7 ≤ u^492568) ((Nat.pow_le_pow_left weak _).trans ?_)
+  refine le_trans (by omega : 104*u^496550+t^7 ≤ u^496568) ((Nat.pow_le_pow_left weak _).trans ?_)
   rw [← pow_mul,sq t]
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ (by omega))
 
@@ -732,8 +732,8 @@ set_option exponentiation.threshold 90000000
 theorem terminal_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (one : 1 ∈ C) (sym : C⁻¹ = C) (big : 6000001 ≤ t) (lo : t^13700000 ≤ u) (hi : u^2 ≤ 2^t)
     (dim : finrank ℝ E ≤ u^3000001)
-    (gap : CentralGap C (2^(u^492568)) (invPower (u^18000000) 5) (wordEps (u^492568)))
-    (pay : FineCells (C^(2^(u^492568))) (wordEps (101*u^492550)) (invPower (u^18000000) 5) (2^B))
+    (gap : CentralGap C (2^(u^496568)) (invPower (u^18000000) 5) (wordEps (u^496568)))
+    (pay : FineCells (C^(2^(u^496568))) (wordEps (101*u^496550)) (invPower (u^18000000) 5) (2^B))
     (inside : S ⊆ C) (sep : UDSeparated S (invPower (u^18000000) 5)) (many : 2^B ≤ S.card)
     (norm : ∀ i ∈ c, ∀ U ∈ H, ∀ V ∈ H, ud (P i U) (P i V) ≤ ud U V)
     (rp : 0 < R) (rmax : R ≤ 3000001) (start : D < R+905003)
@@ -741,8 +741,8 @@ theorem terminal_chunks (act : Actions H P) (sub : ∀ X ∈ C, X ∈ H)
     (ind : ∀ x ≥ v, CoveredProducts p boundDim (2^(boundDim*x^R)) (fineBits boundDim v R x))
     (dims : ∀ i ∈ c, finrank ℝ (F' i) ≤ boundDim)
     (blocks : c.card ≤ u^3000001)
-    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^492550)) (rich : u*u^3000001 ≤ B) :
-    ∃ T ⊆ C^(2^(u^492568)), UDSeparated T (invPower (u^18000000) 5) ∧
+    (reach : u^3 ≤ v) (pp : 0 < p) (cost : p ≤ 2^(u^496550)) (rich : u*u^3000001 ≤ B) :
+    ∃ T ⊆ C^(2^(u^496568)), UDSeparated T (invPower (u^18000000) 5) ∧
       (∀ i ∈ c, Shadow P i T (1/2000) (2^(boundDim*(2*v^R)))) ∧ 2^B ≤ T.card^u := by
   have tp : 0 < t := by omega
   have up := (pow_pos tp _).trans_le lo

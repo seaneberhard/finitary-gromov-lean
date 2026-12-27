@@ -36,7 +36,7 @@ structure Parameters (R m k e L j : ℕ) (H : ℝ) : Prop where
   rad : 0 < R
   init : 100 ≤ m
   pos : 0 < k
-  small : k ≤ m^2
+  small : k ≤ m^3
   far : 10000000*m ≤ e
   radix : L = 2^e
   low : 1000000000*log L ≤ log R
@@ -47,7 +47,7 @@ structure Parameters (R m k e L j : ℕ) (H : ℝ) : Prop where
   rank : j*(998800000*log L) ≤ H+998800000*log L
 
 theorem parameters (pos : 0 < R) (init : 100 ≤ m)
-    (kp : 0 < k) (small : k ≤ m^2) (lim : 10^6*(m:ℝ)*10^10 ≤ log R)
+    (kp : 0 < k) (small : k ≤ m^3) (lim : 10^6*(m:ℝ)*10^10 ≤ log R)
     (lower : 10^7*log R ≤ H) (upper : H < log (((2^m)^k:ℕ):ℝ)) :
     ∃ e L j, Parameters R m k e L j H := by
   have a : 0 < (1000000000:ℝ)*log 2 := by have := two_pos; positivity

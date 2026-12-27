@@ -61,7 +61,7 @@ theorem Works.series (h : Works α c b) (p : 0 < c) (hp : 0 < α) :
   exact ShortChain.mono good (pow_subset_pow_right s.unit (by omega))
 
 theorem series_of_split {A B H T : ℕ} {C : ℝ}
-    (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 2*B) (len : H ≤ B)
+    (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 3*B) (len : H ≤ B)
     (start : 2*A+1 ≤ T)
     (packing : ∀ t, T ≤ t → RotationPacking (2^(t^H)) (t^A) (2^(t^(A+B))))
     (p : 1 ≤ C) (power : 51/25 ≤ 1+(A:ℝ)/B) (alt : Split C) :

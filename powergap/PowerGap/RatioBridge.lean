@@ -23,8 +23,8 @@ def Works (α c b : ℝ) : Prop :=
   ∀ {K : Type} [Group K] [DecidableEq K] {X : Finset K} {r : ℕ} {v : ℝ},
     Admissible X r v α c b → Good X r
 
-theorem range (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 2*B) :
-    1 ≤ (A:ℝ)/B ∧ (A:ℝ)/B ≤ 2 := by
+theorem range (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 3*B) :
+    1 ≤ (A:ℝ)/B ∧ (A:ℝ)/B ≤ 3 := by
   have p : 0 < (B:ℝ) := by exact_mod_cast bp
   constructor
   · rw [le_div_iff₀ p,one_mul]
@@ -32,8 +32,8 @@ theorem range (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 2*B) :
   rw [div_le_iff₀ p]
   exact_mod_cast lim
 
-theorem bridge (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 2*B) (len : H ≤ B)
-    (start : 2*A+1 ≤ T) (early : T^A ≤ N) (big : 2000000000 ≤ N)
+theorem bridge (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 3*B) (len : H ≤ B)
+    (start : 2*A+1 ≤ T) (early : T^A ≤ N) (big : 20000000000000 ≤ N)
     (packing : ∀ t, T ≤ t → RotationPacking (2^(t^H)) (t^A) (2^(t^(A+B))))
     (p : 1 ≤ C) (power : 51/25 ≤ 1+(A:ℝ)/B) (alt : Split C) :
     Works (1+(A:ℝ)/B) (price (4*N^2) (1+(A:ℝ)/B) C) (lowerScale (4*N^2) C (1+(A:ℝ)/B)) := by
@@ -44,21 +44,21 @@ theorem bridge (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 2*B) (len : H ≤ B)
   obtain ⟨F,f,e,S,D,v,h,top⟩ := choose_first failure
   obtain ⟨_,vl⟩ := range bp le lim
   have hi : 100 ≤ 4*N^2 := by have := Nat.le_self_pow (by decide : 2 ≠ 0) N; omega
-  obtain ⟨i,fit,model⟩ := h.realized hi big p vl power top alt
+  obtain ⟨i,fit,model⟩ := h.realized hi (le_trans (by decide) big) p vl power top alt
   have wp := Fractional.positive (by linarith : 0 ≤ (A:ℝ)/B) i
   apply h.bad
   refine stop (k := weight ((A:ℝ)/B) i) h.letters fit model ?_ ?_
   · exact Fractional.tight bp le len start early (by omega) packing wp
       (Fractional.power bp A i)
-  exact Fractional.levels bp le lim len start early big packing i
+  exact Fractional.levels_wide bp le lim len start early big packing i
 
-theorem exists_working (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 2*B) (len : H ≤ B)
+theorem exists_working (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 3*B) (len : H ≤ B)
     (start : 2*A+1 ≤ T)
     (packing : ∀ t, T ≤ t → RotationPacking (2^(t^H)) (t^A) (2^(t^(A+B))))
     (p : 1 ≤ C) (power : 51/25 ≤ 1+(A:ℝ)/B) (alt : Split C) :
     ∃ c > 0, ∃ b, Works (1+(A:ℝ)/B) c b := by
-  let N := 2000000000+T^A
-  have big : 2000000000 ≤ N := Nat.le_add_right _ _
+  let N := 20000000000000+T^A
+  have big : 20000000000000 ≤ N := Nat.le_add_right _ _
   have hi : 100 ≤ 4*N^2 := by have := Nat.le_self_pow (by decide : 2 ≠ 0) N; omega
   exact ⟨_,price_pos hi p,_,bridge bp le lim len start (Nat.le_add_left _ _) big packing p power alt⟩
 

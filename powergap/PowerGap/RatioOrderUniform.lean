@@ -21,7 +21,7 @@ variable {H K U : Subgroup G} {a h : ℕ} {x y t : G}
 
 def Complete (α c : ℝ) : Prop := Full α c ∧ ∀ {R : ℝ}, 2 ≤ R → OrderTest α c R
 
-theorem Full.complete {c₀ : ℝ} (h : Full α c₀) (p : 51/25 ≤ α) (up : α ≤ 3)
+theorem Full.complete {c₀ : ℝ} (h : Full α c₀) (p : 51/25 ≤ α) (up : α ≤ 4)
     (cp : 0 < c₀) : ∃ c > 0, Complete α c := by
   have a := price_pos (α := α) (M := 100) le_rfl (by norm_num : (1:ℝ) ≤ 10^10)
   obtain ⟨b,bp,test⟩ := h.returns p up (lt_min cp a) (min_le_left _ _) (min_le_right _ _)

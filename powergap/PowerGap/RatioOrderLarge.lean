@@ -25,7 +25,7 @@ def OrderTest (α c R : ℝ) : Prop :=
       rel X R ≤ c*(log R)^β → ∀ {D o : ℕ}, OrderRange R D o →
         ShortOrders (X^D) o → ∀ x ∈ gen X, x ∈ X^D
 
-theorem Full.returns {c₀ : ℝ} (h : Full α c₀) (p : 51/25 ≤ α) (up : α ≤ 3)
+theorem Full.returns {c₀ : ℝ} (h : Full α c₀) (p : 51/25 ≤ α) (up : α ≤ 4)
     (cp : 0 < c) (small : c ≤ c₀) (cost : c ≤ price 100 α (10^10)) :
     ∃ a > 0, ∀ᶠ R : ℝ in atTop, OrderTest α a R := by
   let a := c*(1/20:ℝ)^α/2

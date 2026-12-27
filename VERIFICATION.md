@@ -3,7 +3,7 @@
 **Common logarithmic exponent**
 
 $$
-0<\alpha\le 2+\frac{2489}{2511}.
+0<\alpha\le \frac{22}{7}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -31,14 +31,14 @@ with a cutoff of two, and the comparison with
 `endpoint_relative_diameter` in [Main](powergap/PowerGap/Main.lean)
 specializes the $|A|$ bound to the endpoint.
 
-## Checks completed on 26 December 2026
+## Checks completed on 27 December 2026
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 462,493 theorems across 7,201 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 465,933 theorems across 7,897 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The [audit](powergap/scripts/Audit.lean) includes 1,034 individual type and
+The [audit](powergap/scripts/Audit.lean) includes 2,211 individual type and
 axiom reports. This list includes selected reports on the public theorems and
 the packing argument. A separate pass checks the axioms of every local
 declaration, including definitions and private lemmas. The only axioms reported by `certified_upto`,
@@ -84,6 +84,73 @@ toolchains set `VTLEAN_BIN` and `POWERGAP_BIN` to the two absolute
 `bin` directories. For PowerGap alone run `bash scripts/check.sh --fresh`
 inside `powergap/`.
 
+## Replaying on a machine with a low memory map limit
+
+The build and declaration audit succeeded. In the initial replay the
+loader reached the host’s limit of 65,530 memory mappings and stopped
+while reading a private olean. We ran the fresh replay separately on the
+same build, leaving out the optional compiler IR for PowerGap.
+The command below uses the stock Lean checker. It requires every
+PowerGap olean file, including the server and private parts, and verifies
+file identity before and after replay. It leaves dependencies on their
+original search paths. The [Lean importer](https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Environment.lean)
+loads module data when no separate IR files are present. The checker
+replays all constants in a fresh kernel environment.
+
+Use Python 3 and a filesystem that supports hard links. Run from
+`powergap/` after installing the pinned toolchain and dependencies.
+
+```sh
+bash scripts/check.sh && lake env python3 -B - <<'PY'
+#!/usr/bin/env python3
+"""Run the stock Lean checker on the complete set of PowerGap olean files.
+
+Invoke from powergap with lake env python3 <path to this file>. All built
+PowerGap modules, including server and private parts, are required. This
+changes only where the checker finds those files. There is no compiler IR
+in the temporary directory. The project build, imports of dependencies,
+and the checker binary are unchanged.
+"""
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+def require(ok, msg):
+    if not ok:
+        raise RuntimeError(msg)
+
+def main():
+    build = Path.cwd() / ".lake/build/lib/lean"
+    paths = os.environ["LEAN_PATH"].split(os.pathsep)
+    require(paths.count(str(build)) == 1, "unexpected Lean search path")
+    modules = [Path("PowerGap")] + sorted(p.with_suffix("") for p in Path("PowerGap").glob("*.lean"))
+    parts = [m.with_suffix(s) for m in modules for s in (".olean", ".olean.server", ".olean.private")]
+    found = {p.relative_to(build) for p in (build / "PowerGap").glob("*.olean")}
+    require(found == {p.with_suffix(".olean") for p in modules[1:]}, "source/build module mismatch")
+    with tempfile.TemporaryDirectory(prefix="powergap-replay-", dir=".lake/build") as d:
+        mirror = Path(d).absolute()
+        (mirror / "PowerGap").mkdir()
+        def verify():
+            for f in parts:
+                require((mirror / f).samefile(build / f), "file identity mismatch for " + str(f))
+            print("Verified all", len(parts), "olean parts for", len(modules), "PowerGap modules, including the root.", flush=True)
+        for f in parts:
+            os.link(build / f, mirror / f)
+        verify()
+        paths[paths.index(str(build))] = str(mirror)
+        print("Running leanchecker --fresh -v PowerGap with every olean part and no project compiler IR", flush=True)
+        env = dict(os.environ, LEAN_PATH=os.pathsep.join(paths))
+        ret = subprocess.run(["leanchecker", "--fresh", "-v", "PowerGap"], env=env)
+        verify()
+        return ret.returncode
+
+if __name__ == "__main__":
+    sys.exit(main())
+PY
+```
+
 ## Identify the checked files
 
 These SHA-256 digests identify the files at this milestone. Run the
@@ -101,9 +168,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-b2bdd2086730160979d05065153fbde5ed8478dbe08630dfd112ef9714915c38  -
-17ffca7f2144bc1f272b588a69a888b968b304fe9cb0a43de76eb31a17d05332  paper/growth-gap.pdf
-715acd9377968fe6146b6f68d5a1b116ff5edb612d56d99747c48e35e2313383  paper/growth-gap.tex
+7fb952c2bc0257e9287bd0a6b098ea8ea3e1d9c05ca9ea2ea0fd7c0a24673e70  -
+7e564ef5c6d13faea21fc1b163b6811ee74567ba42e012ca12749c60889a2809  paper/growth-gap.pdf
+ad7159ebfc270f42e2562a1bee578dbe1dcd7726d4d44bdb96cd5006bc521cc7  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -112,5 +179,5 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-The [preceding public snapshot](https://github.com/seaneberhard/finitary-gromov-lean/blob/3f7506fbe3c6f11c07b5372cbbdb876ca492cae3/VERIFICATION.md)
-records the verification of the common exponent $2+3719/3781$.
+The [preceding public snapshot](https://github.com/seaneberhard/finitary-gromov-lean/blob/f707bada76d75802e905ea557ca57d7bdc76d298/VERIFICATION.md)
+records the verification of the common exponent $2+2489/2511$.

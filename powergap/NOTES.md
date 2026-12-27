@@ -111,7 +111,7 @@ The proof uses the integer parameter in
 [ExactPacking](PowerGap/ExactPacking.lean) directly. For $T_*=6000001+2^{2^{4070}}$ and $t\ge T_*$ put
 
 $$
-n=t^{3000000},\qquad m=t^{1506600},\qquad h=t^{4506600}.
+n=t^{58260000},\qquad m=t^{27188000},\qquad h=t^{85448000}.
 $$
 
 Let $W$ be a finite set of orthogonal matrices in dimension at most $n$,
@@ -122,8 +122,9 @@ can be arbitrary endomorphisms at pairwise distances greater than
 $1/1000$. The conclusion of `packing_exact` is $|W|<2^h$.
 See [RotationPacking](PowerGap/Rotations.lean).
 
-[DimensionTransfer](PowerGap/DimensionTransfer.lean) converts this to the
-common exponent $1+3000000/1506600$. The
+[WideTransfer](PowerGap/WideTransfer.lean) and
+[RatioGeometric](PowerGap/RatioGeometric.lean) convert this to the
+common exponent $1+58260000/27188000=22/7$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
 inequalities and the explicit coefficient.
 
@@ -139,7 +140,7 @@ error for symmetric words, giving a cover by $B$ at
 $(2p+1)\epsilon$ for $p=J$. The old one-scale estimate gives
 $|B|\le 2^{16(2k+4)^2}$.
 
-At step $i$ take $t$ least with $Nk_i\le t^{3000000}$ using the
+At step $i$ take $t$ least with $Nk_i\le t^{58260000}$ using the
 dimension multiplier $N$ in the proof guide. The bound
 $4(2k+4)\le Nk_i$ ensures enough room for this cover.
 Also $2^m\le J$, so the error is at most $2^{-100m}$. Finally,
@@ -148,6 +149,13 @@ inductive step for the compressed letters that arise from the
 group action.
 
 ## Comparing product lengths
+
+The rest of this section explains the preliminary estimate in
+[PriorPacking](PowerGap/PriorPacking.lean). Its separated-center form
+uses $n=t^{3000000}$, $m=t^{1506600}$, $h=t^{4506600}$. The
+[next step](README.md#crossing-three) uses the arbitrary-center
+form below and [a second bound](PowerGap/PaceOrbitExclusion.lean).
+Neither requires any conclusion about the larger dimension.
 
 For $Q=6000001+2^{2^{4070}}$ and $T\ge Q$ set $P=2^{T^{1506598}}$.
 In [LocalPrior](PowerGap/LocalPrior.lean) take $u\ge T$.
@@ -857,8 +865,8 @@ The relative endpoint in [Main](PowerGap/Main.lean) uses the same
 [rotation estimate](PowerGap/ExactPacking.lean) as the absolute one.
 [RatioGeometric](PowerGap/RatioGeometric.lean) proves the general transfer
 `relative_of_rotation` with its precise hypotheses. In particular the
-analytic comparison works from $51/25$ through $3$ for the indicated
-rotation parameters. [RatioCertified](PowerGap/RatioCertified.lean)
+analytic comparison works from $51/25$ through $4$ for the indicated
+rotation parameters. [RatioExact](PowerGap/RatioExact.lean)
 specializes it to the actual endpoint. All smaller positive exponents
 use the same positive coefficient, by monotonicity at large radii and
 a separate bounded-radius argument.

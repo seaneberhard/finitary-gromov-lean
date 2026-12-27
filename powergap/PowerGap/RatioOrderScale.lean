@@ -23,7 +23,7 @@ open Fractional
 
 def orderStart (c : ℝ) := max (startAt 100 (10^10)) (max 1 (10^7/c))
 
-theorem order_parameters (p : 51/25 ≤ α) (up : α ≤ 3)
+theorem order_parameters (p : 51/25 ≤ α) (up : α ≤ 4)
     (cp : 0 < c) (cost : c ≤ price 100 α (10^10))
     (dp : 2 ≤ D) (big : orderStart c ≤ log D) :
     ∃ m k e L j, Parameters D m k e L j (c*(log D)^α) := by

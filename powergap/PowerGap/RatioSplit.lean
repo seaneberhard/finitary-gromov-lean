@@ -2,6 +2,7 @@
 Apache-2.0. See LICENSE and the source credits in the accompanying README. -/
 module
 public import PowerGap.RatioScales
+public import PowerGap.WideTransfer
 
 /-! Geometric alternatives for a relative argument. Neither of them assumes a bound on the size of the initial alphabet. A return through an abelian tower rules out any nonidentity kernel in a first failure. -/
 
@@ -43,24 +44,24 @@ theorem First.no_through (h : First S D u α c b) (cp : 0 ≤ c) :
 
 /-- A geometric assertion sufficient for transfer. The logarithmic scale
 m of the inner ball is much smaller than log D, and k lies between 1
-and m². The relative mass alone is required to be small. -/
+and m³. The relative mass alone is required to be small. -/
 def Split (C : ℝ) : Prop :=
   ∀ {K : Type} [Group K] [DecidableEq K] {A : Finset K} {R m k : ℕ} {α budget : ℝ},
     51/25 ≤ α →
     Alphabet A → gen A = ⊤ → 0 < R → (∃ x ∈ A^(R/2+1), x ∉ A^(R/2)) →
-    100 ≤ m → 0 < k → k ≤ m^2 → 10^6*(m:ℝ)*C ≤ log R →
+    100 ≤ m → 0 < k → k ≤ m^3 → 10^6*(m:ℝ)*C ≤ log R →
     mass A R ≤ budget → 10^7*log R ≤ budget → budget < log (((2^m)^k:ℕ):ℝ) →
     Through A R α budget ∨ Realized (A^(2*(2^m)^5021)).card (2^m) (2000000000*k)
 
-theorem weight_count {M i : ℕ} (hi : 100 ≤ M) (hv : v ≤ 2) :
-    weight v i ≤ level M i ^ 2 := by
-  apply (Fractional.bound hv i).trans
-  exact Nat.pow_le_pow_left (Nat.le_mul_of_pos_left _ (by omega : 0 < M)) 2
+theorem weight_count {M i : ℕ} (hi : 100 ≤ M) (hv : v ≤ 3) :
+    weight v i ≤ level M i ^ 3 := by
+  apply (Fractional.cube_bound hv i).trans
+  exact Nat.pow_le_pow_left (Nat.le_mul_of_pos_left _ (by omega : 0 < M)) 3
 
 def lowerScale (M : ℕ) (C α : ℝ) := max (startAt M C) (max 10 (10^8/price M α C))
 
 theorem First.realized {N : ℕ} {C : ℝ} (hi : 100 ≤ 4*N^2) (big : 2000000000 ≤ N)
-    (p : 1 ≤ C) (vl : v ≤ 2) (power : 51/25 ≤ 1+v)
+    (p : 1 ≤ C) (vl : v ≤ 3) (power : 51/25 ≤ 1+v)
     (h : First S D u (1+v) (price (4*N^2) (1+v) C) (lowerScale (4*N^2) C (1+v)))
     (top : gen S = ⊤) (alt : Split C) :
     ∃ i, target (baseAt (4*N^2) i) ≤ D/2 ∧ Realized

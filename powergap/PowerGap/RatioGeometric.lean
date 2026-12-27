@@ -44,7 +44,7 @@ theorem split : Split (10^10) := by
   exact h.dichotomy s top power cap esc
 
 theorem relative_of_rotation {A B h T : ℕ}
-    (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 2*B) (len : h ≤ B)
+    (bp : 0 < B) (le : B ≤ A) (lim : A ≤ 3*B) (len : h ≤ B)
     (start : 2*A+1 ≤ T)
     (packing : ∀ t, T ≤ t → RotationPacking (2^(t^h)) (t^A) (2^(t^(A+B))))
     (power : 51/25 ≤ 1+(A:ℝ)/B) :

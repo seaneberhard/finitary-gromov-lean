@@ -67,19 +67,19 @@ theorem dense : ((e*4003*(2*j+4):ℕ):ℝ)*log 2 ≤ 8050/1000000000*H := by
   push_cast at c ⊢
   linarith only [h.hp,c]
 
-theorem aux : 2*j+4 ≤ e^2 := h.dk.trans (h.small.trans (Nat.pow_le_pow_left h.me _))
+theorem aux : 2*j+4 ≤ e^3 := h.dk.trans (h.small.trans (Nat.pow_le_pow_left h.me _))
 
 theorem dsmall : 2*j+4 ≤ L := by
-  have u := Nat.pow_le_pow_right (by have := h.high_e; omega : 0 < e) (by decide : 2 ≤ 8)
+  have u := Nat.pow_le_pow_right (by have := h.high_e; omega : 0 < e) (by decide : 3 ≤ 8)
   have := h.poly
   have := h.aux
   omega
 
-theorem words : m*k ≤ e^3 := by
+theorem words : m*k ≤ e^4 := by
   rw [pow_succ']
-  exact Nat.mul_le_mul h.me (h.small.trans (Nat.pow_le_pow_left h.me 2))
+  exact Nat.mul_le_mul h.me (h.small.trans (Nat.pow_le_pow_left h.me 3))
 
-theorem hsmall : H ≤ ((e^3:ℕ):ℝ) :=
+theorem hsmall : H ≤ ((e^4:ℕ):ℝ) :=
   h.upper.le.trans ((mul_le_of_le_one_right (Nat.cast_nonneg _) two_high).trans
     (Nat.cast_le.mpr h.words))
 

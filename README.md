@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=2+\frac{2489}{2511}\approx2.99123855
+\alpha_{\ast}=\frac{22}{7}\approx 3.142857
 $$
 
-[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (91 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
+[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (131 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+3000000/1506600$ in
+Lean proves $\alpha_{\ast}=1+58260000/27188000$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The fraction is exact.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
@@ -100,38 +100,31 @@ The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
 [rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
-The rotation estimate uses sixteen [shorter packing estimates](powergap/README.md#the-rotation-bound).
-Each supplies a bound for smaller subspaces at a word length that
-is independent of the precision parameter. This lets us
-[combine restrictions to several subspaces](powergap/PowerGap/KernelUnion.lean)
-without spending the full length again on each one.
+The [preliminary packing bounds](powergap/README.md#the-rotation-bound)
+also apply to covers whose centers need not be separated. This matters
+when we compress to a subspace.
 
-[ConvexSelection](powergap/PowerGap/ConvexSelection.lean) chooses a block
-with many separated words per dimension. The loss in the sum of squared
-dimensions at a split pays for a more accurate record.
-[VariableRecords](powergap/PowerGap/VariableRecords.lean) chooses how many columns to record.
-A smaller initial dimension gives a higher density of words and needs
-fewer stages. [ReserveExpansion](powergap/PowerGap/ReserveExpansion.lean)
-divides the initial dimensions into four ranges. The two largest ranges
-allow up to five selections in all, ending with
-[LastPassSelect](powergap/PowerGap/LastPassSelect.lean) or
-[NearLastSelect](powergap/PowerGap/NearLastSelect.lean).
-This raises the lower bound on the dimension available for the digit count.
+**How the proof crosses three.** Write $\alpha=1+1/\gamma$. In ambient
+dimension $n$, suppose the exceptional space has dimension $n^a$ and the
+logarithm of the available word length on a selected block is $n^s$.
+Recording the entire exceptional matrix costs $n^{2a}$ entries. Together
+with the cost of choosing the block and the initial trace estimate, this
+would require
 
-[TurnBands](powergap/PowerGap/TurnBands.lean) adjusts the number of
-orientations used in the tensor estimate to the selected dimension.
-In each preliminary interval we either find a word with a better
-trace or [bound the number of rotations](powergap/PowerGap/TraceBudget.lean).
-[AscentCost](powergap/PowerGap/AscentCost.lean) accounts for rounding the
-number of averaging steps to an integer. At termination
-[TermFees](powergap/PowerGap/TermFees.lean) checks separate length and
-counting estimates for the groups of spectral components and the remainder.
-In high dimension [BulkStrong](powergap/PowerGap/BulkStrong.lean)
-uses the actual ratio of rank to dimension in the trace estimate.
-This reduces the number of exceptional directions.
-In two of the shorter estimates the proof also
-[chooses an interval according to the size of the mesh](powergap/PowerGap/DensityJump.lean).
-A large mesh allows a larger charge at the next step.
+$$
+\frac{1-\gamma}{2}\le s\le\frac{3\gamma-1}{2}.
+$$
+
+For $\gamma=7/15$ the interval is empty. The proof instead uses
+[estimates for products](powergap/PowerGap/FrontExact.lean) on those
+smaller spaces. The selected block may retain real, complex or quaternionic
+symmetries. We [average on a large projection](powergap/PowerGap/FrontTwirlFactor.lean)
+of that block and find a commutator that keeps a positive projected
+trace while very little of its [spectrum lies in large bands](powergap/PowerGap/FrontSpreadEnd.lean).
+[Counting its conjugates](powergap/PowerGap/FrontGridEnd.lean) then gives
+more separated words than the assumed cover permits.
+See the [proof guide](powergap/README.md#crossing-three) for the
+steps leading to the [packing theorem](powergap/PowerGap/FrontPackingEnd.lean).
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is
@@ -150,7 +143,8 @@ cd powergap
 bash scripts/check.sh
 ```
 
-Add `--fresh` for a full kernel replay including dependencies.
+Add `--fresh` for a full kernel replay including dependencies. On machines
+with a low memory map limit see [the alternative replay command](VERIFICATION.md#replaying-on-a-machine-with-a-low-memory-map-limit).
 The [formal statement](powergap/PowerGap/Certificate.lean) and the
 [proof of the endpoint](powergap/PowerGap/Main.lean) can be inspected with
 
@@ -163,6 +157,8 @@ open BGT.Gap.Power
 #print endpoint
 #print commonCoefficient
 #check endpoint_eq
+#check endpoint_above_three
+#check packing_exact
 #check endpoint_improves
 #check certified_upto
 #check certified_endpoint

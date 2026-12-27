@@ -21,7 +21,7 @@ variable {H K U : Subgroup G} {a h : ℕ} {x y t : G}
 
 set_option exponentiation.threshold 25000000
 
-theorem order_cover {c₀ : ℝ} (full : Full α c₀) (p : 51/25 ≤ α) (up : α ≤ 3)
+theorem order_cover {c₀ : ℝ} (full : Full α c₀) (p : 51/25 ≤ α) (up : α ≤ 4)
     (cp : 0 < c) (small : c ≤ c₀) (cost : c ≤ price 100 α (10^10))
     (op : 0 < o) (s : Alphabet S) (dp : 2 ≤ D) (big : orderStart c ≤ log D)
     (size : mass S D ≤ c*(log D)^α)

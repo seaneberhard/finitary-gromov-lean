@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{3000000}{1506600}=2+\frac{2489}{2511}.
+\alpha_{\ast}=1+\frac{58260000}{27188000}=\frac{22}{7}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -46,27 +46,27 @@ below applies to the absolute theorem.
 | Restart | [Lost](PowerGap/Lost.lean), [Reentry](PowerGap/Reentry.lean), [LayersCost](PowerGap/LayersCost.lean), [Angles](PowerGap/Angles.lean) | A generating set obtained by taking commutators admits a full ball in the old short ball. |
 | Least counterexample | [Trial](PowerGap/Trial.lean), [TwoSides](PowerGap/TwoSides.lean), [Discrete](PowerGap/Discrete.lean), [Obstruction](PowerGap/Obstruction.lean) | Short words near the identity in the compressed action would permit descent on both the kernel and the quotient. |
 | Operators | [Local](PowerGap/Local.lean), [Matrices](PowerGap/Matrices.lean) | The compressed words give separated contractions. The operator norm covering estimate costs at most $16(2k+4)^2$ bits. |
-| Rotations | [OrbitExclusion](PowerGap/OrbitExclusion.lean), [ExactPacking](PowerGap/ExactPacking.lean) | A cover of long products saves a fixed power of the dimension in the logarithm of the packing number. |
+| Preliminary bounds | [OrbitExclusion](PowerGap/OrbitExclusion.lean), [PriorPacking](PowerGap/PriorPacking.lean), [PaceOrbitExclusion](PowerGap/PaceOrbitExclusion.lean) | Covers of products control the number of separated letters on smaller spaces. |
+| Rotations | [FrontExact](PowerGap/FrontExact.lean), [FrontCutoff](PowerGap/FrontCutoff.lean), [ExactPacking](PowerGap/ExactPacking.lean) | The dimension and length exponents have ratio $15/7$. |
 | Induction | [StepSize](PowerGap/StepSize.lean), [Fractional](PowerGap/Fractional.lean), [TightRound](PowerGap/TightRound.lean) | Round each dimension separately to retain the full power saving. |
 | Real radii | [Slots](PowerGap/Slots.lean), [FractionalExchange](PowerGap/FractionalExchange.lean), [DimensionTransfer](PowerGap/DimensionTransfer.lean) | The discrete conclusions imply a certificate for every eligible real exponent. |
 | Deductions | [Common](PowerGap/Common.lean), [Ascent](PowerGap/Ascent.lean), [Metric](PowerGap/Metric.lean), [Both](PowerGap/Both.lean) | Ascent gives virtual nilpotence. Collapse of the series in a simple group gives growth through the diameter. |
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=3000000$, $E=1506600$, and $H=1506600$.
+Put $q=10000$, $D=58260000$, $E=27188000$, and $H=27188000$.
 Put $Q=6000001+2^{2^{4070}}$ and $T_*=Q$. The definitions
-are in [DivisorScale](PowerGap/DivisorScale.lean) and
-[ExactPacking](PowerGap/ExactPacking.lean). At each integer $t\ge T_*$
+are in [DivisorScale](PowerGap/DivisorScale.lean), [PaceSmallInitial](PowerGap/PaceSmallInitial.lean)
+and [ExactPacking](PowerGap/ExactPacking.lean). The maximum defining
+$T_*$ reduces to $Q$ since $10^{160}<2^{4070}$. At each integer $t\ge T_*$
 the rotation theorem has dimension bound $t^D$, word horizon $2^{t^H}$
 and packing bound $2^{t^{D+E}}$.
 
-[LocalPrior](PowerGap/LocalPrior.lean) states the estimate for
-arbitrary centers. Let $T\ge Q$, $u\ge T$ and $P=2^{T^{1506598}}$.
-In dimension at most $T^{3000000}$ the initial and final counts
-in bits are $u^{4506600}$ and $u^{4506604}$. The
-[change of scale](NOTES.md#comparing-product-lengths)
-gives the required estimate with the separated centers supplied by
-the group action.
+For the precise quantifiers see [RotationPacking](PowerGap/Rotations.lean).
+The letters are $1/2000$-separated orthogonal maps. Products through
+the word horizon $p$ are covered at operator radius $p^{-100}$ by at
+most $2^{(t^D)^2}$ endomorphisms separated at $1/1000$. The packing bound
+is strict.
 
 Set
 
@@ -79,7 +79,7 @@ witnesses in $S^{2L_i^{5020}}$. The starting parameters and coefficient
 are explicit in [ExactPacking](PowerGap/ExactPacking.lean).
 
 $$
-N=2\cdot10^9+T_*^D,\quad M=4N^2,\quad
+N=2\cdot10^{13}+T_*^D,\quad M=4N^2,\quad
 c=\frac{M}{100(10^{10} M)^{\alpha_{\ast}}}.
 $$
 
@@ -87,19 +87,30 @@ At the step from $i$ to $i+1$ choose the least $t$ with $Nk_i\le t^D$.
 Then $t^D\le 2Nk_i$. From $k_i^E\le q^{iD}$ we get
 $t^H\le t^E\le 2Nq^i\le m_i$ and $t^{D+E}\le m_i k_i$.
 Thus the same $t$ meets the requirements on the word horizon
-and packing number. [DimensionTransfer](PowerGap/DimensionTransfer.lean)
-gives the exact exponent $1+D/E$. The argument works whenever
-$1\le H\le E\le D\le 2E$ and the corresponding rotation estimate holds
-for all integers $t\ge T$, taking $T\ge 2D+1$ and $N=2\cdot10^9+T^D$.
-The implications `cubic_of_packing` and `quartic_of_packing`
-remain conditional on stronger matrix estimates.
+and packing number. [WideTransfer](PowerGap/WideTransfer.lean)
+gives the exact exponent $1+D/E$ when $1\le H\le E\le D\le3E$
+and the corresponding rotation estimate holds for all integers
+$t\ge T$, with $T\ge 2D+1$ and $N=2\cdot10^{13}+T^D$.
+In fact $k_{i+1}\le2q^3 k_i$ and $4(2k_{i+1}+4)\le Nk_i$.
+The [relative transfer](PowerGap/RatioGeometric.lean) also uses
+$1+D/E\ge51/25$. Its polynomial error bounds are in
+[RatioCharge](PowerGap/RatioCharge.lean) and
+[RatioPolynomial](PowerGap/RatioPolynomial.lean).
+The matrix estimate needed to reach exponent four remains open.
 
 ## The rotation bound
 
-The finite estimates are in Section 24 of the [paper](../paper/growth-gap.pdf).
+Section 24 of the [paper](../paper/growth-gap.pdf) supplies two
+preliminary bounds on products. In dimension at most $T^{3000000}$
+and with word length $2^{T^{1506598}}$, take any $u\ge T\ge Q$.
+The initial and final counts in bits are $u^{4506600}$ and
+$u^{4506604}$, respectively. This version allows arbitrary centers.
+[PriorPacking](PowerGap/PriorPacking.lean) proves this statement
+and its [separated-center consequence](NOTES.md#comparing-product-lengths).
+The second preliminary bound we need is row C1 below.
 [LocalPrior](PowerGap/LocalPrior.lean) and
 [FixedScales](PowerGap/FixedScales.lean) separate the word length from
-the scale used to count centers. For the outer estimate this leaves
+the scale used to count centers. For the preliminary argument this leaves
 two tasks. First find a block of large enough dimension. Then count
 how many rotations can act on that block.
 
@@ -173,6 +184,44 @@ outer theorem. [FineShadow](PowerGap/FineShadow.lean) and
 [NestedScale](PowerGap/NestedScale.lean) give examples of how a
 shorter estimate is rescaled.
 
+## Crossing three
+
+Sections 25–57 of the [paper](../paper/growth-gap.pdf) give the next
+packing argument. It uses the preceding bounds before they are
+converted to growth estimates. For the exact inputs and the final
+implication see [FrontExact](PowerGap/FrontExact.lean).
+
+1. [FrontProfile](PowerGap/FrontProfile.lean) checks how to rescale
+   the product estimates. A small summand can have dimension as large
+   as $t^{54000000}$. A quadratic record on that summand would cost
+   $t^{108000000}$ entries, exceeding the initial budget of $t^{85448000}$
+   bits. The product estimate at the smallest scale costs at most
+   $2t^{81118818}$ bits per small summand. There are at most
+   $t^{4325000}$ summands, so even after the losses from marking and
+   averaging, the total fits the original budget. Section 28 gives the
+   calculation.
+2. [FrontFieldCase](PowerGap/FrontFieldCase.lean) reduces a counterexample
+   to a family with a real, complex or quaternionic scalar action.
+   [FrontFieldData](PowerGap/FrontFieldData.lean) specifies which properties
+   persist under restriction. Low-order tensor tests give approximate
+   symmetry of moments, and [FrontTwirlEnd](PowerGap/FrontTwirlEnd.lean)
+   supplies an averaging law and a large projection.
+3. [FrontGridEnd](PowerGap/FrontGridEnd.lean) counts separated conjugates
+   at two word lengths. The exceptional spectral bands must occupy
+   at most $10^{-24}$ of the dimension. The trace used in the averaging
+   argument is taken on a projection, while the count uses the entire space.
+4. [FrontSelectBoost](PowerGap/FrontSelectBoost.lean) and
+   [FrontSpreadEnd](PowerGap/FrontSpreadEnd.lean) retain the projected
+   trace and supply the required spectral spreading. The key bounds are
+   [the mass at exceptional phases](PowerGap/FrontPeakMass.lean)
+   and [the resulting rank estimate](PowerGap/FrontPeakLight.lean).
+   [FrontFieldEnd](PowerGap/FrontFieldEnd.lean) rules out the family.
+5. [FrontPackingEnd](PowerGap/FrontPackingEnd.lean) is conditional on
+   the two product estimates. [FrontExact](PowerGap/FrontExact.lean)
+   supplies both. [FrontCutoff](PowerGap/FrontCutoff.lean) gives the
+   explicit scale used by [ExactPacking](PowerGap/ExactPacking.lean)
+   and [RatioExact](PowerGap/RatioExact.lean).
+
 ## Reproduction
 
 Starting from the repository root with Git and elan installed, run
@@ -188,6 +237,7 @@ local theorems for nonstandard axioms. The allowed ones are
 `propext`, `Classical.choice` and `Quot.sound`. An optional full replay
 of the imported library in Lean’s kernel is available with
 `bash scripts/check.sh --fresh`. It may take substantially longer.
+See [the replay command for a low memory map limit](../VERIFICATION.md#replaying-on-a-machine-with-a-low-memory-map-limit) if needed.
 Keep [lake-manifest.json](lake-manifest.json) unchanged. A first build needs
 network access for the pinned Git sources and may require substantial
 time and disk space. The root-level `lake build` checks Vtlean separately.

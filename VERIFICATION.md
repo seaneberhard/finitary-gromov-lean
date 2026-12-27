@@ -153,6 +153,11 @@ PY
 
 ## Identify the checked files
 
+The ascent estimate in Section 60.1 of the paper was corrected on
+27 December 2026. For the fixed exponent $\lambda=22/7$ the bound
+$j=O((\log R)^\lambda)$ gives $50j^3U=o(R)$, as required.
+All Lean inputs and the verification results above are unchanged.
+
 These SHA-256 digests identify the files at this milestone. Run the
 commands from the repository root with Bash and GNU coreutils.
 
@@ -169,8 +174,8 @@ PDF, source and lock files.
 
 ```text
 7fb952c2bc0257e9287bd0a6b098ea8ea3e1d9c05ca9ea2ea0fd7c0a24673e70  -
-7e564ef5c6d13faea21fc1b163b6811ee74567ba42e012ca12749c60889a2809  paper/growth-gap.pdf
-ad7159ebfc270f42e2562a1bee578dbe1dcd7726d4d44bdb96cd5006bc521cc7  paper/growth-gap.tex
+f3cebd432e0497e45879e14f67b20496a7b1e746c928b8e4629b744a4aa3d1e3  paper/growth-gap.pdf
+ebef2857930268dc897b1c7192864133883a43a8f728979abddcd26d64563dfb  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```

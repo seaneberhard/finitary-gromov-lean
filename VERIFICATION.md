@@ -1,23 +1,30 @@
-# Verification of the growth milestone
+# Verification of the growth theorem
 
-**Common logarithmic exponent**
+**Common range for the absolute and relative bounds**
 
 $$
-0<\alpha\le \frac{15}{4}.
+0<\alpha<4.
 $$
 
-The [Lean certificate](powergap/PowerGap/Main.lean),
-[statement](powergap/PowerGap/Certificate.lean),
+The [Lean statements](powergap/PowerGap/UniformAssemble.lean),
 [proof in natural language](paper/growth-gap.pdf) and
 [TeX source](paper/growth-gap.tex) belong to the same snapshot.
-The absolute and relative results reach the same endpoint. The absolute
-theorem uses one coefficient for the
-full range of exponents. Its explicit value is given in
-[ExactPacking](powergap/PowerGap/ExactPacking.lean) and equation (1)
-of the PDF. The [relative theorem](powergap/PowerGap/RatioComplete.lean)
-uses a second positive coefficient throughout that same range, chosen in
-[RatioCertified](powergap/PowerGap/RatioCertified.lean). See also the
-[two-radius statements](powergap/PowerGap/RatioBetween.lean).
+Theorem 1.4 corresponds to `Growth.Uniform.common_below_four`.
+It gives one pair of positive coefficients on each interval
+$0<\alpha\le\beta$ with fixed $0<\beta<4$. Corollary 1.5
+corresponds to `Growth.Uniform.uniform_rate` and
+`Growth.Uniform.common_diameter_rate`. In particular the common
+asymptotic exponent is $4-o(1)$. This leaves open exponent four
+with a positive constant.
+
+For $0<\alpha\le15/4$, [Main](powergap/PowerGap/Main.lean) supplies
+the [absolute certificate](powergap/PowerGap/Certificate.lean)
+with the coefficient in [ExactPacking](powergap/PowerGap/ExactPacking.lean)
+and equation (1) of the PDF. The
+[relative certificate](powergap/PowerGap/RatioComplete.lean) uses
+a second coefficient throughout that interval, chosen in
+[RatioCertified](powergap/PowerGap/RatioCertified.lean). See also
+the [two-radius statements](powergap/PowerGap/RatioBetween.lean).
 
 ## Relative diameter of finite simple groups
 
@@ -29,19 +36,25 @@ proves the version with $|A|$, the two statements for all diameters
 with a cutoff of two, and the comparison with
 [Breuillard–Tointon, Corollary 1.4](https://arxiv.org/pdf/1506.00886#page=3).
 `endpoint_relative_diameter` in [Main](powergap/PowerGap/Main.lean)
-specializes the $|A|$ bound to the endpoint.
+specializes the $|A|$ bound to $15/4$. For the full range use
+[UniformAssemble](powergap/PowerGap/UniformAssemble.lean).
+[UniformIndex](powergap/PowerGap/UniformIndex.lean) proves the
+asymptotic diameter statement for $y=\log(|G|/|A|)$ and
+its generalization using $|B_A(r)|$.
 
 ## Checks completed on 28 December 2026
 
 The Lake build, axiom audit and fresh kernel replay all passed under Lean 4.36.0.
-The axiom audit covered 558,850 theorems across 11,267 modules.
+The axiom audit covered 562,945 theorems across 11,286 modules.
 
-The [audit](powergap/scripts/Audit.lean) includes 9,427 individual type and
+The [audit](powergap/scripts/Audit.lean) includes 11,089 individual type and
 axiom reports. This list includes selected reports on the public theorems and
 the packing argument. A separate pass checks the axioms of every local
 declaration, including definitions and private lemmas. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
-`certified_relative_endpoint`, `endpoint_diameter` and `endpoint_relative_diameter` are `propext`, `Classical.choice`
+`certified_relative_endpoint`, `endpoint_diameter`, `endpoint_relative_diameter`,
+`Growth.Uniform.common_below_four`, `Growth.Uniform.uniform_rate` and
+`Growth.Uniform.common_diameter_rate` are `propext`, `Classical.choice`
 and `Quot.sound`. The build reported deprecation and linter warnings.
 The fresh replay includes PowerGap and all its dependencies.
 The accompanying PDF is a mathematical
@@ -80,7 +93,7 @@ loads the module data when no separate IR files are present. The checker
 uses Lean's fresh kernel replay, which checks safe, non-partial
 declarations starting from an empty environment.
 
-The audit looks up 9,427 distinct fully qualified names in a batch.
+The audit looks up 11,089 distinct fully qualified names in a batch.
 For each it retrieves the complete signature and calls Lean's
 `collectAxioms`. The raw display used on this machine writes
 the type expressions without notation. The order of the names and
@@ -94,6 +107,14 @@ No arguments are needed for a single checkout.
 The four mimalloc settings below control the stock
 allocator on this machine. These settings can be omitted on machines
 with more memory.
+
+After the successful audit, the first attempt at the fresh replay
+stopped with exit code 247 during memory pressure. The kernel replay
+was run again from the beginning. We checked all 33,861 olean
+parts against the inventory from the original build by device,
+inode, size and modification time before and after this separate run.
+It used the same hard-link method, imports and stock checker command shown
+below, with `MIMALLOC_PURGE_DELAY=8` for this run.
 
 Use Python 3 and a filesystem that supports hard links. Run from
 `powergap/` after installing the pinned toolchain and dependencies.
@@ -209,9 +230,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, TeX source and Lake manifest.
 
 ```text
-c270812f77222032db938fc8391f56b57b62add4ab9e5677df572bb17f548756  -
-5886fe7fafb4c0722059248758cad7a389c7fa37e8994124fb31f4b783de3a25  paper/growth-gap.pdf
-bb67f6c9a8bc9237b774081402c4a8cd1185682f3067194ecd2827cc82b8d35a  paper/growth-gap.tex
+c67d5bbd81d81b89be5f70ea076a1ffffca928bca6ebffaee696a7c9c5a5ce92  -
+4d7c826b028b6d1ae3b7df6607d3a634187c18a0c35f06f67d4c14a2b67413e0  paper/growth-gap.pdf
+ad3136bb4f8dd30359cc373b55110a5dc1721b5ef11ea01a09ec7f4978224238  paper/growth-gap.tex
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
 
@@ -219,5 +240,5 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-The [preceding public snapshot](https://github.com/seaneberhard/finitary-gromov-lean/blob/1ac7e05248e886713d75c35ee10bfeb0aad432a6/VERIFICATION.md)
-records the verification of the common exponent $22/7$.
+The [preceding public snapshot](https://github.com/seaneberhard/finitary-gromov-lean/blob/f3553aaa6a5b2cc8a667a9a2f283d9f6a10bd385/VERIFICATION.md)
+records the verification of the common exponent $15/4$.

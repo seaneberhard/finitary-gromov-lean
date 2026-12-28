@@ -1,17 +1,24 @@
 # Growth of finitely generated groups
 
-**Largest certified exponent for absolute and relative growth**
+**Absolute and relative growth for every fixed logarithmic exponent below four**
 
 $$
-\alpha_{\ast}=\frac{15}{4}=3.75.
+0<\alpha<4.
 $$
 
-[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (220 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
+[Lean theorems](powergap/PowerGap/UniformAssemble.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (239 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
-The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean verifies [the value of the exponent](powergap/PowerGap/ExactPacking.lean#L59-L64).
-The [proof guide](powergap/README.md#where-the-exponent-enters) explains how the
-rotation estimate gives this exponent and specifies the absolute coefficient $c$.
+For each fixed $0<\beta<4$ there are constants $c,c_{\rm rel}>0$ that
+work for **all** $0<\alpha\le\beta$ in the bounds below. They are
+independent of the group, generators and radii. The same proof gives
+growth with logarithmic exponent $4-o(1)$ uniformly in those data.
+The case $\alpha=4$ with a fixed positive constant remains open.
+
+For $\beta=\frac{15}{4}$, [ExactPacking](powergap/PowerGap/ExactPacking.lean)
+gives an explicit formula for the absolute coefficient $c$.
+The [proof guide](powergap/README.md#where-the-exponent-enters)
+explains that formula and the [iteration](powergap/README.md#the-iteration-below-four)
+which extends the range.
 
 ## Growth and diameter
 
@@ -19,8 +26,8 @@ Let $A$ be any finite generating set of $G$. Write $B_A(R)$ for the set of
 elements represented by words of length at most $\lfloor R\rfloor$ in
 $A\cup A^{-1}$. All logarithms are natural.
 
-**Relative growth.** For real $r\ge1$ and an absolute constant $c_{\rm rel}>0$,
-the [relative certificate](powergap/PowerGap/RatioCertified.lean) gives
+**Relative growth.** For real $r\ge1$ and a constant $c_{\rm rel}>0$,
+[the relative certificate](powergap/PowerGap/UniformAssemble.lean) gives
 the following [two-radius bound](powergap/PowerGap/RatioBetween.lean) uniformly in the size of $A$.
 
 $$
@@ -35,8 +42,8 @@ $$
 **Absolute growth.** Taking $r=1$ gives a lower bound for growth
 relative to the size of $B_A(1)=\lbrace 1\rbrace\cup A\cup A^{-1}$. Dropping the
 denominator gives the usual lower bound on the same range. The
-[absolute certificate](powergap/PowerGap/Main.lean) also covers the
-small radii and gives an explicit constant $c>0$ such that
+[absolute certificate](powergap/PowerGap/UniformAssemble.lean) also covers the
+small radii and gives a constant $c>0$ such that
 
 $$
 \log |B_A(R)|>c(\log R)^\alpha .
@@ -49,7 +56,7 @@ $1\le R\le\mathrm{diam}(G,A)$ in the second.
 $\Delta=\mathrm{diam}(G,A)$ and $S=B_A(1)=\lbrace 1\rbrace\cup A\cup A^{-1}$.
 Taking $r=1$ and $R=\Delta$ gives the
 [relative diameter bound](powergap/PowerGap/RatioBetween.lean#L47-L66)
-for $\Delta>2$ and every $0<\alpha\le\alpha_{\ast}$. Since $A\subseteq S$,
+for $\Delta>2$ and every $0<\alpha\le\beta$. Since $A\subseteq S$,
 [the same conclusion holds with the original generators](powergap/PowerGap/RatioDiameterConsequences.lean).
 
 $$
@@ -61,15 +68,34 @@ $$
 For all diameters, with $X=|G|/|S|$ or $X=|G|/|A|$, this gives
 
 $$
-\Delta\le\max\left\lbrace 2,\exp\left((c_{\rm rel}^{-1}\log X)^{1/\alpha_{\ast}}\right)\right\rbrace.
+\Delta\le\max\left\lbrace 2,\exp\left((c_{\rm rel}^{-1}\log X)^{1/\beta}\right)\right\rbrace.
 $$
 
 This sharpens [Breuillard–Tointon, Corollary 1.4](https://arxiv.org/pdf/1506.00886#page=3),
 which gives $\Delta\le\max\lbrace C_{\varepsilon},X^{\varepsilon}\rbrace$ for
-every $\varepsilon>0$ with $X=|G|/|S|$. Since $\alpha_{\ast}>1$, the new bound
+every $\varepsilon>0$ with $X=|G|/|S|$. For any fixed $\beta>1$ the new bound
 grows more slowly than every positive power of $X$. The cutoff at two is
 necessary. Removing one involution from the full marking of an alternating
 group gives diameter two with $X$ tending to one as the degree grows.
+
+**Uniform asymptotics.** There is a single nonincreasing function
+$\varepsilon(x)>0$ tending to zero for which we can use
+$(\log x)^{4-\varepsilon(x)}$ as the strict lower bound for large $x$.
+Here $x=R/r$ for relative growth and $x=R$ for absolute growth.
+The [relative diameter consequence](powergap/PowerGap/UniformIndex.lean)
+can also be written, with $y=\log(|G|/|A|)$, as
+
+$$
+\log\Delta<y^{1/4+o(1)}\qquad (y\to\infty).
+$$
+
+More generally, there are $Y\ge1$ and a nonincreasing $\rho(y)>0$
+tending to zero such that for $r\ge1$ and
+$y\ge\max\lbrace Y,\log(|G|/|B_A(r)|)\rbrace$,
+
+$$
+\Delta<r\exp\left(y^{1/4+\rho(y)}\right).
+$$
 
 ## The common short series
 
@@ -98,7 +124,7 @@ $B_A(R^{1/10})$ have order at most $R^{1/16}$, that ball covers the group.
 The [proof](paper/growth-gap.pdf) compresses translations on one ball.
 A least counterexample would yield many separated rotations whose
 long products admit a small cover. The
-[rotation estimate](powergap/PowerGap/ExactPacking.lean) rules this out.
+[rotation estimates](powergap/PowerGap/UniformBasis.lean) rule this out.
 The [preliminary packing bounds](powergap/README.md#the-rotation-bound)
 also apply to covers whose centers need not be separated. This matters
 when we compress to a subspace.
@@ -180,7 +206,7 @@ Two earlier savings come from a
 and a bound on the
 [energy in the exceptional directions](powergap/PowerGap/FrontThirtySecondRenewCharge.lean).
 
-**The last four ranges.** Most powers of a word with a late scalar
+**The final four ranges of the explicit estimate.** Most powers of a word with a late scalar
 return have very small projected trace. A few powers may themselves
 return to a scalar early. We bound the
 [sum of their absolute traces](powergap/PowerGap/FourierPadCycle.lean)
@@ -191,6 +217,16 @@ uses only the original matrix entries. The
 [proof guide](powergap/README.md#using-the-estimate-on-smaller-spaces)
 explains how this gives the
 [rotation estimate](powergap/PowerGap/CadenceEntry.lean).
+
+**The iteration.** The [starting estimate](powergap/PowerGap/CadenceExact.lean)
+allows arbitrary centers. The [next estimate](powergap/PowerGap/UniformConclusion.lean)
+uses that freedom on smaller subspaces. A change of base lets us
+halve the remaining distance to four each time. In particular,
+the [integer indices](powergap/PowerGap/UniformScale.lean) produce
+$4-1/(8\cdot2^m)$ for each integer $m\ge0$. The thresholds can grow
+with $m$. The [transfer](powergap/PowerGap/UniformBelow.lean)
+turns these estimates into the group theorems and a single rate
+for both bounds.
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is
@@ -212,10 +248,18 @@ bash scripts/check.sh
 Add `--fresh` for a full kernel replay including dependencies. On machines
 with a low memory map limit see [the alternative replay command](VERIFICATION.md#replaying-on-a-machine-with-a-low-memory-map-limit).
 The [formal statement](powergap/PowerGap/Certificate.lean) and the
-[proof of the endpoint](powergap/PowerGap/Main.lean) can be inspected with
+[proof of the full range](powergap/PowerGap/UniformAssemble.lean) can be inspected with
 
 ```lean
 import PowerGap.Main
+import PowerGap.UniformAssemble
+
+#check Growth.Uniform.common_below_four
+#check Growth.Uniform.uniform_rate
+#check Growth.Uniform.common_diameter_rate
+#print axioms Growth.Uniform.common_below_four
+#print axioms Growth.Uniform.uniform_rate
+#print axioms Growth.Uniform.common_diameter_rate
 
 open BGT.Gap.Power
 

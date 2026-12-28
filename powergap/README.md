@@ -1,7 +1,22 @@
 # PowerGap
 
-The [Lean certificate](PowerGap/Main.lean) and the
-[natural-language proof](../paper/growth-gap.pdf) give the same endpoint
+The [uniform theorems](PowerGap/UniformAssemble.lean) and the
+[natural-language proof](../paper/growth-gap.pdf) cover all real
+$0<\alpha<4$. In the namespace `Growth.Uniform` the result
+`common_below_four` supplies a single pair of positive coefficients
+for all $0<\alpha\le\beta$ once $0<\beta<4$ is fixed. It covers the
+absolute certificate and the complete relative certificate, including
+the two-radius bounds. The coefficients can depend on $\beta$.
+
+- `uniform_rate` gives a common exponent $4-\varepsilon(x)$ at large
+  scales, where $\varepsilon(x)\to0$ is positive and nonincreasing.
+  See [UniformBelow](PowerGap/UniformBelow.lean) for `SharedRate`.
+- `common_diameter_rate` gives the corresponding inverse bound for
+  nonabelian finite simple groups. See [UniformIndex](PowerGap/UniformIndex.lean)
+  for `DiameterRate.marked` with denominator $|B_A(r)|$ and
+  `DiameterRate.diameter` with denominator $|A|$.
+
+The [explicit bound](PowerGap/Main.lean) gives a starting point at
 
 $$
 \alpha_{\ast}=\frac{15}{4}.
@@ -10,7 +25,7 @@ $$
 `certified_upto` proves the three conclusions of
 [Certificate](PowerGap/Certificate.lean) with a single absolute
 $c>0$ for all $0<\alpha\le\alpha_{\ast}$. `certified_endpoint`
-specializes to the endpoint and `endpoint_diameter` bounds the
+specializes to the explicit exponent and `endpoint_diameter` bounds the
 Cayley diameter. The namespace is `BGT.Gap.Power`.
 
 ## The relative certificate
@@ -29,7 +44,7 @@ below applies to the absolute theorem.
 * [RatioDiameterConsequences](PowerGap/RatioDiameterConsequences.lean) gives
   the bound in terms of $\log(|G|/|A|)$, both versions with a cutoff of two
   for arbitrary diameters, and the comparison with every positive power of
-  $|G|/|B_A(1)|$. The specialization to the endpoint with denominator $|A|$
+  $|G|/|B_A(1)|$. The specialization to the explicit exponent with denominator $|A|$
   is `endpoint_relative_diameter` in [Main](PowerGap/Main.lean).
 * [RatioComplete](PowerGap/RatioComplete.lean) includes the local order
   test. [RatioUniverse](PowerGap/RatioUniverse.lean) defines the short
@@ -54,7 +69,7 @@ below applies to the absolute theorem.
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=74767000$, $E=H=27188000$,
+For the explicit estimate put $q=10000$, $D=74767000$, $E=H=27188000$,
 $T_{\mathrm{loc}}=2^{2^{100000}}$ and $T_*=T_{\mathrm{loc}}^{167587200}$.
 The cutoff in [RampFloor](PowerGap/RampFloor.lean) takes the maximum
 of $2\cdot10^9$, the two input parameters, the divisor scale,
@@ -428,6 +443,54 @@ arbitrary endomorphisms as centers.
     [CadenceUpgrade](PowerGap/CadenceUpgrade.lean) gives the separated bound.
     [CadenceEntry](PowerGap/CadenceEntry.lean) supplies the starting scale for
     [ExactPacking](PowerGap/ExactPacking.lean) and [RatioExact](PowerGap/RatioExact.lean).
+
+## The iteration below four
+
+Sections 108–116 use positive integers $u,v$ with $u\ge50000$ and
+$8u\le v\le u^2$. Set $E=220000v$ and $b=220000u$. The implication
+between arbitrary-center covering estimates is
+
+$$
+\mathsf P(E,3E-2b)\quad\Longrightarrow\quad\mathsf P(E,3E-b).
+$$
+
+[UniformBasis](PowerGap/UniformBasis.lean) defines the covering
+property and [UniformDirect](PowerGap/UniformDirect.lean) reduces
+the step to estimates on the selected block.
+[UniformOrbit](PowerGap/UniformOrbit.lean) and
+[CadenceExact](PowerGap/CadenceExact.lean) give the inputs from the
+earlier argument.
+
+1. [UniformScale](PowerGap/UniformScale.lean) gives the integer
+   iteration. [UniformAdaptive](PowerGap/UniformAdaptive.lean) tracks
+   the changes of scale. Rescaling both original indices by a common
+   integer lets us keep $v$ fixed and halve $u$ in successive steps.
+2. [UniformSelected](PowerGap/UniformSelected.lean),
+   [UniformSlots](PowerGap/UniformSlots.lean) and
+   [UniformProbes](PowerGap/UniformProbes.lean) select the block and
+   give the precision and moments for the two averaging laws.
+3. [UniformRemoval](PowerGap/UniformRemoval.lean) and
+   [UniformWeight](PowerGap/UniformWeight.lean) bound the losses
+   from removing subspaces and choosing the second averaging interval.
+   [UniformScreen](PowerGap/UniformScreen.lean) and
+   [UniformAscent](PowerGap/UniformAscent.lean) control powers and
+   the repeated trace test.
+4. [UniformDigit](PowerGap/UniformDigit.lean) and
+   [UniformTests](PowerGap/UniformTests.lean) adapt the polynomial
+   tests. [UniformDetector](PowerGap/UniformDetector.lean) deals
+   with large Fourier coefficients.
+   [UniformConclusion](PowerGap/UniformConclusion.lean) closes
+   the descents. The result `single_holds` supplies the last input
+   to `cover_step` in [UniformAssemble](PowerGap/UniformAssemble.lean).
+5. For each $m\ge0$ fix $v=8\cdot2^m u$ with $u$ sufficiently large
+   and divisible by $6797$. The input ratio $1+D/E$ starts at $15/4$.
+   After $m+1$ applications the ratio is $4-1/(8\cdot2^m)$.
+   [UniformBelow](PowerGap/UniformBelow.lean) applies the group
+   transfer on each interval and then chooses a common rate.
+   [UniformIndex](PowerGap/UniformIndex.lean) inverts the relative
+   growth estimate in terms of $y=\log(|G|/|B_A(r)|)$.
+   The iteration allows its threshold to depend on $m$, so the
+   case $\alpha=4$ itself remains open.
 
 ## Reproduction
 

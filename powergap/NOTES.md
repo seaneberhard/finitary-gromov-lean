@@ -1,7 +1,8 @@
 # Additional results and source credits
 
 The main logarithmic growth theorems and the checked exponent range
-are in [Main.lean](PowerGap/Main.lean). The proofs below are covered by the same audit. The matrix question
+are in [UniformAssemble](PowerGap/UniformAssemble.lean). The explicit case
+is in [Main](PowerGap/Main.lean). The proofs below are covered by the same audit. The matrix question
 is stated with the full set of hypotheses needed for the conditional reductions.
 
 ## Low-rank approximation from a single ball
@@ -126,7 +127,9 @@ See [RotationPacking](PowerGap/Rotations.lean).
 [RatioGeometric](PowerGap/RatioGeometric.lean) convert this to the
 common exponent $1+74767000/27188000=15/4$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
-inequalities and the explicit coefficient.
+inequalities and the explicit coefficient. The
+[iteration](README.md#the-iteration-below-four) gives every fixed
+exponent below four by varying the indices and the initial scale.
 
 The inverse condition is supplied by the original action. It is an
 extra property of the compressed letters beyond the hypotheses of
@@ -861,13 +864,13 @@ $$
 M_R=\log\frac{|B_A(R)|}{|S|},\qquad U=\max(2,\lfloor R^{1/10}\rfloor).
 $$
 
-The relative endpoint in [Main](PowerGap/Main.lean) uses the same
+The explicit relative bound in [Main](PowerGap/Main.lean) uses the same
 [rotation estimate](PowerGap/ExactPacking.lean) as the absolute one.
 [RatioGeometric](PowerGap/RatioGeometric.lean) proves the general transfer
 `relative_of_rotation` with its precise hypotheses. In particular the
 analytic comparison works from $51/25$ through $4$ for the indicated
 rotation parameters. [RatioExact](PowerGap/RatioExact.lean)
-specializes it to the actual endpoint. All smaller positive exponents
+specializes it to $15/4$. All smaller positive exponents
 use the same positive coefficient, by monotonicity at large radii and
 a separate bounded-radius argument.
 

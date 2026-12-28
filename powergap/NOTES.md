@@ -108,10 +108,10 @@ The construction uses Gupta’s `GrowthGap.ShortTower` and
 ## A sufficient estimate for a strict gain
 
 The proof uses the integer parameter in
-[ExactPacking](PowerGap/ExactPacking.lean) directly. For $T_*=6000001+2^{2^{4070}}$ and $t\ge T_*$ put
+[ExactPacking](PowerGap/ExactPacking.lean) directly. For $T_*=(2^{2^{100000}})^{167587200}$ and $t\ge T_*$ put
 
 $$
-n=t^{58260000},\qquad m=t^{27188000},\qquad h=t^{85448000}.
+n=t^{74767000},\qquad m=t^{27188000},\qquad h=t^{101955000}.
 $$
 
 Let $W$ be a finite set of orthogonal matrices in dimension at most $n$,
@@ -124,7 +124,7 @@ See [RotationPacking](PowerGap/Rotations.lean).
 
 [WideTransfer](PowerGap/WideTransfer.lean) and
 [RatioGeometric](PowerGap/RatioGeometric.lean) convert this to the
-common exponent $1+58260000/27188000=22/7$. The
+common exponent $1+74767000/27188000=15/4$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
 inequalities and the explicit coefficient.
 
@@ -140,7 +140,7 @@ error for symmetric words, giving a cover by $B$ at
 $(2p+1)\epsilon$ for $p=J$. The old one-scale estimate gives
 $|B|\le 2^{16(2k+4)^2}$.
 
-At step $i$ take $t$ least with $Nk_i\le t^{58260000}$ using the
+At step $i$ take $t$ least with $Nk_i\le t^{74767000}$ using the
 dimension multiplier $N$ in the proof guide. The bound
 $4(2k+4)\le Nk_i$ ensures enough room for this cover.
 Also $2^m\le J$, so the error is at most $2^{-100m}$. Finally,

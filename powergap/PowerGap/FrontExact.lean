@@ -1,6 +1,8 @@
 /- Growth project. 26 December 2026. Apache-2.0. -/
 module
-public import PowerGap.FrontPackingEnd
+public import PowerGap.FrontTwinPacking
+public import PowerGap.FrontThirdPacking
+public import PowerGap.FrontSixthPacking
 public import PowerGap.PaceOrbitExclusion
 public import PowerGap.PriorPacking
 
@@ -29,8 +31,8 @@ theorem prior_exact : Prior priorParam 1506598 4506600 :=
 
 theorem packing_unconditional :
     ∃ T : ℕ, 120000000 ≤ T ∧ ∀ t ≥ T,
-      RotationPacking (2^(t^27188000)) (t^58260000) (2^(t^85448000)) :=
-  packing_above earlier_exact prior_exact
+      RotationPacking (2^(t^27188000)) (t^63438669) (2^(t^90626670)) :=
+  sixth_above earlier_exact prior_exact
 
 end Front
 end BGT.Gap.Power.Rotations

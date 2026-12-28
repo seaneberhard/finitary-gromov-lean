@@ -3,7 +3,7 @@
 **Common logarithmic exponent**
 
 $$
-0<\alpha\le \frac{22}{7}.
+0<\alpha\le \frac{15}{4}.
 $$
 
 The [Lean certificate](powergap/PowerGap/Main.lean),
@@ -31,14 +31,14 @@ with a cutoff of two, and the comparison with
 `endpoint_relative_diameter` in [Main](powergap/PowerGap/Main.lean)
 specializes the $|A|$ bound to the endpoint.
 
-## Checks completed on 27 December 2026
+## Checks completed on 28 December 2026
 
 | Project | Toolchain | Checks passed |
 | --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 465,933 theorems across 7,897 modules, fresh kernel replay including dependencies |
+| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 558,850 theorems across 11,267 modules, fresh kernel replay including dependencies |
 | Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
 
-The [audit](powergap/scripts/Audit.lean) includes 2,211 individual type and
+The [audit](powergap/scripts/Audit.lean) includes 9,427 individual type and
 axiom reports. This list includes selected reports on the public theorems and
 the packing argument. A separate pass checks the axioms of every local
 declaration, including definitions and private lemmas. The only axioms reported by `certified_upto`,
@@ -86,28 +86,60 @@ inside `powergap/`.
 
 ## Replaying on a machine with a low memory map limit
 
-The build and declaration audit succeeded. In the initial replay the
-loader reached the host’s limit of 65,530 memory mappings and stopped
-while reading a private olean. We ran the fresh replay separately on the
-same build, leaving out the optional compiler IR for PowerGap.
-The command below uses the stock Lean checker. It requires every
-PowerGap olean file, including the server and private parts, and verifies
-file identity before and after replay. It leaves dependencies on their
-original search paths. The [Lean importer](https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Environment.lean)
-loads module data when no separate IR files are present. The checker
-replays all constants in a fresh kernel environment.
+The verification machine allows 65,530 memory mappings per process.
+We ran the source checks and Lake build from the original check script.
+To stay below this limit, we then left the optional PowerGap compiler IR
+off the Lean search path for both the audit and the fresh kernel replay.
+The commands below use the stock Lean tools. They require every PowerGap
+olean file, including the server and private parts, and verify file
+identity before the audit, between checks and after replay. All
+dependencies stay on their original search paths.
+The [Lean importer](https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Environment.lean)
+loads the module data when no separate IR files are present. The checker
+uses Lean's fresh kernel replay, which checks safe, non-partial
+declarations starting from an empty environment.
+
+The audit looks up 9,427 distinct fully qualified names in a batch.
+For each it retrieves the complete signature and calls Lean's
+`collectAxioms`. The raw display used on this machine writes
+the type expressions without notation. The order of the names and
+every axiom list are checked. A separate traversal still checks
+the dependencies of every local declaration. The audit runs with
+warnings treated as errors.
+On the shared verification machine the second Python script accepted
+optional paths to the resource logs of other checks, to stagger the
+starts of memory-intensive replays. This only affects the start time.
+No arguments are needed for a single checkout.
+The four mimalloc settings below control the stock
+allocator on this machine. These settings can be omitted on machines
+with more memory.
 
 Use Python 3 and a filesystem that supports hard links. Run from
 `powergap/` after installing the pinned toolchain and dependencies.
 
 ```sh
-bash scripts/check.sh && lake env python3 -B - <<'PY'
+set -e
+export MIMALLOC_ALLOW_THP=0 MIMALLOC_PURGE_DECOMMITS=1 MIMALLOC_PURGE_DELAY=30
+export MIMALLOC_ARENA_MAX_OBJECT_SIZE=4096KiB
+python3 -B - <<'PY'
+from pathlib import Path
+import subprocess
+path = "scripts/check.sh"
+text = Path(path).read_text()
+prefix, sep, tail = text.partition("lake env lean -DwarningAsError=true scripts/Audit.lean\n")
+if not sep or tail != "if [[ \"${1:-}\" = \"--fresh\" ]]; then\n  lake env leanchecker --fresh -v PowerGap\nfi\n":
+    raise ValueError("Unexpected check script")
+# Run the complete source checks and Lake build from the original script.
+subprocess.run(["bash", "-c", prefix, path], check=True)
+print("Completed scripts/check.sh source checks and Lake build with exit status 0", flush=True)
+PY
+lake env python3 -B - <<'PY'
 #!/usr/bin/env python3
-"""Run the stock Lean checker on the complete set of PowerGap olean files.
+"""Run the stock Lean audit and fresh checker on the complete set of PowerGap olean files.
 
 Invoke from powergap with lake env python3 <path to this file>. All built
 PowerGap modules, including server and private parts, are required. This
-changes only where the checker finds those files. There is no compiler IR
+sets two display options for the audit and changes where the checker finds those files. There is no compiler IR
 in the temporary directory. The project build, imports of dependencies,
 and the checker binary are unchanged.
 """
@@ -116,6 +148,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 
 def require(ok, msg):
     if not ok:
@@ -140,8 +173,35 @@ def main():
             os.link(build / f, mirror / f)
         verify()
         paths[paths.index(str(build))] = str(mirror)
-        print("Running leanchecker --fresh -v PowerGap with every olean part and no project compiler IR", flush=True)
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(paths))
+        print("Running lean -DwarningAsError=true -Dpp.fullNames=true -Dpp.raw=true scripts/Audit.lean with every olean part and no project compiler IR", flush=True)
+        result = subprocess.run(["lean", "-DwarningAsError=true", "-Dpp.fullNames=true", "-Dpp.raw=true", "scripts/Audit.lean"], env=env)
+        verify()
+        if result.returncode:
+            return result.returncode
+        print("Completed lean -DwarningAsError=true -Dpp.fullNames=true -Dpp.raw=true scripts/Audit.lean with exit status 0", flush=True)
+        if len(sys.argv) > 1:
+            # Optional resource scheduling on a shared build machine.
+            print("Waiting for a staggered start for the kernel replay", flush=True)
+            while True:
+                waiting = [log for log in sys.argv[1:] if ' UTC Exit ' not in Path(log).read_text()]
+                if len(waiting) > 1:
+                    time.sleep(20)
+                    continue
+                for log in waiting:
+                    lines = Path(log).read_text().splitlines()
+                    if any(" UTC Exit " in line for line in lines):
+                        continue
+                    samples = [line for line in lines if " leanchecker RSS," in line]
+                    ticks = int(samples[-1].split()[-2]) if samples else 0
+                    break
+                else:
+                    break
+                if 345000 <= ticks <= 510000:
+                    break
+                time.sleep(20)
+            print("Resource scheduling complete", flush=True)
+        print("Running leanchecker --fresh -v PowerGap with every olean part and no project compiler IR", flush=True)
         ret = subprocess.run(["leanchecker", "--fresh", "-v", "PowerGap"], env=env)
         verify()
         return ret.returncode
@@ -152,11 +212,6 @@ PY
 ```
 
 ## Identify the checked files
-
-The ascent estimate in Section 60.1 of the paper was corrected on
-27 December 2026. For the fixed exponent $\lambda=22/7$ the bound
-$j=O((\log R)^\lambda)$ gives $50j^3U=o(R)$, as required.
-All Lean inputs and the verification results above are unchanged.
 
 These SHA-256 digests identify the files at this milestone. Run the
 commands from the repository root with Bash and GNU coreutils.
@@ -173,9 +228,9 @@ and its verification scripts. The remaining lines identify the supplied
 PDF, source and lock files.
 
 ```text
-7fb952c2bc0257e9287bd0a6b098ea8ea3e1d9c05ca9ea2ea0fd7c0a24673e70  -
-f3cebd432e0497e45879e14f67b20496a7b1e746c928b8e4629b744a4aa3d1e3  paper/growth-gap.pdf
-ebef2857930268dc897b1c7192864133883a43a8f728979abddcd26d64563dfb  paper/growth-gap.tex
+c270812f77222032db938fc8391f56b57b62add4ab9e5677df572bb17f548756  -
+5886fe7fafb4c0722059248758cad7a389c7fa37e8994124fb31f4b783de3a25  paper/growth-gap.pdf
+bb67f6c9a8bc9237b774081402c4a8cd1185682f3067194ecd2827cc82b8d35a  paper/growth-gap.tex
 9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
@@ -184,5 +239,5 @@ To typeset the proof run `latexmk -pdf -no-shell-escape growth-gap.tex`
 inside `paper/`. A rebuilt PDF may differ in metadata or fonts.
 The digest above is for the committed PDF.
 
-The [preceding public snapshot](https://github.com/seaneberhard/finitary-gromov-lean/blob/f707bada76d75802e905ea557ca57d7bdc76d298/VERIFICATION.md)
-records the verification of the common exponent $2+2489/2511$.
+The [preceding public snapshot](https://github.com/seaneberhard/finitary-gromov-lean/blob/1ac7e05248e886713d75c35ee10bfeb0aad432a6/VERIFICATION.md)
+records the verification of the common exponent $22/7$.

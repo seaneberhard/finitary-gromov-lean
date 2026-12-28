@@ -38,16 +38,16 @@ include cut
 variable [FiniteDimensional ℝ F] [DecidableEq (Rot E')]
 
 theorem Chosen.fine (u : v₂ ⊆ v₁) (le : (q:ℝ) ≤ tower t 22830000) :
-    ∃ C : Finset (E' →L[ℝ] E'), C.card ≤ 2^(t^100292480) ∧
+    ∃ C : Finset (E' →L[ℝ] E'), C.card ≤ 2^(t^106700000) ∧
       ∀ X ∈ (relatives v₂ D₁)^(q*reach st h), ∃ A ∈ C,
         ‖op X-A‖ ≤ 5*(tower t 22830000)⁻¹ := by
   classical
   obtain ⟨l,b⟩ := cut.long_fit le
   have d := cut.time.1
-  have a := projected st.data.full.2 (cut.lifted u) (by positivity) l
+  have a := projected st.full.2 (cut.lifted u) (by positivity) l
   have f : relatives v₂ D₁ ⊆ symmetric (relatives v₂ D₁) :=
     fun _ m => mem_insert_of_mem (mem_union_left _ m)
-  refine ⟨W.image (compress (L.comp M)),card_image_le.trans st.data.num,?_⟩
+  refine ⟨W.image (compress (L.comp M)),card_image_le.trans st.num,?_⟩
   intro X hx
   obtain ⟨A,m,z⟩ := a X (pow_subset_pow_left f hx)
   rw [Nat.cast_pow,Nat.cast_ofNat] at z
@@ -56,7 +56,7 @@ theorem Chosen.fine (u : v₂ ⊆ v₁) (le : (q:ℝ) ≤ tower t 22830000) :
 theorem Chosen.long_cover (u : v₂ ⊆ v₁) (ne : v₂.Nonempty)
     {Z : Finset (Rot E')} (sub : Z ⊆ (relatives v₂ D₁)^(reach st h))
     (le : (q:ℝ) ≤ tower t 22830000) :
-    ∃ C : Finset (E' →L[ℝ] E'), C.card ≤ 2^(t^100292480) ∧
+    ∃ C : Finset (E' →L[ℝ] E'), C.card ≤ 2^(t^106700000) ∧
       LongCover Z C q (5*(tower t 22830000)⁻¹) := by
   have g := sym_sub (W:=relatives v₂ D₁) (D:=Z) (a:=reach st h)
     (by rw [relative_symmetric ne]; exact sub)

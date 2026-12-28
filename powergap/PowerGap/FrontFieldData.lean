@@ -58,7 +58,7 @@ structure FieldData (t p : ℕ) (s : Finset I) (B : I → Rot E)
       Fits Y J K (t^53935000) (tower t 22830000)⁻¹
   words : ∀ u, Shrink s u (2^(t^81122800)) →
     CommonWords t p (relatives u B) J K η
-  cover : ∃ C : Finset (E →L[ℝ] E), C.card ≤ 2^(t^100292480) ∧
+  cover : ∃ C : Finset (E →L[ℝ] E), C.card ≤ 2^(t^106700000) ∧
     ∀ X ∈ (relatives s B)^((2^(t^22830000))*reachField η (tower t 22830000)),
       ∃ A ∈ C, ‖op X-A‖ ≤ 5*(tower t 22830000)⁻¹
 

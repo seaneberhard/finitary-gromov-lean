@@ -20,7 +20,7 @@ variable {t d u n k m j l : ℕ} {a b δ ε : ℝ}
 def reachLong (t : ℕ) (η : ℝ) : ℕ := 2^(t^22726000)*reachField η (tower t 22830000)
 
 theorem pulse_span (big : 120000000 ≤ t) :
-    3*(16^(t^10+1)*reachLong t a)*(t^101000000*2) ≤
+    3*(16^(t^10+1)*reachLong t a)*(t^106800000*2) ≤
       2^(t^22830000)*reachField a (tower t 22830000) := by
   have h : 6000001 ≤ t := by omega
   have tp : 0 < t := by omega
@@ -36,10 +36,10 @@ theorem pulse_span (big : 120000000 ≤ t) :
     change 8*t^10 ≤ t^11 at e
     exact Nat.pow_le_pow_right (by decide) ((by omega : 4*(t^10+1) ≤ t^11).trans
       (Nat.pow_le_pow_right tp (by decide)))
-  have p₂ : t^101000000*2 ≤ (2:ℕ)^(t^22726000) := by
-    have d := (Nat.mul_le_mul_left (t^101000000) (by omega : 2 ≤ t)).trans_eq
+  have p₂ : t^106800000*2 ≤ (2:ℕ)^(t^22726000) := by
+    have d := (Nat.mul_le_mul_left (t^106800000) (by omega : 2 ≤ t)).trans_eq
       (pow_succ _ _).symm
-    have l := poly_under big d ((by omega : 101000001 ≤ t).trans
+    have l := poly_under big d ((by omega : 106800001 ≤ t).trans
       (Nat.le_self_pow (by decide) _)) (by decide : 3 ≤ 22726000)
     unfold tower at l
     exact_mod_cast l

@@ -41,7 +41,7 @@ theorem FieldDesign.pulse_data (m : FieldDesign t p D T J K Q law η)
 
 theorem FieldDesign.pulse_cut (m : FieldDesign t p D T J K Q law η)
     (z : FieldData t p s B J K η) (a : RootWindow t u) :
-    PulseCut u (finrank ℝ E) (finrank ℝ Q) (t^10) (t^101000000) 2 (t^53000000)
+    PulseCut u (finrank ℝ E) (finrank ℝ Q) (t^10) (t^106800000) 2 (t^53500000)
       (power t 400000000) (tower t 22724000)⁻¹ (tower t 10)⁻¹ (10*(tower t 22830000)⁻¹) := by
   have g := z.big
   have b : 6000001 ≤ t := by omega

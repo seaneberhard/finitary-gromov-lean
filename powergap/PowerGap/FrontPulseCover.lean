@@ -36,7 +36,7 @@ theorem FieldDesign.atom (m : FieldDesign t p D T J K Q law η) (one : 1 ∈ D)
 
 theorem FieldData.pulse_pack (z : FieldData t p s B J K η) :
     SmallPacking ((relatives s B)^(3*(16^(t^10+1)*reachLong t η)))
-      (t^101000000) 2 (10*(tower t 22830000)⁻¹) := by
+      (t^106800000) 2 (10*(tower t 22830000)⁻¹) := by
   intro S sub apart
   rw [← pow_mul] at sub
   obtain ⟨C,size,c⟩ := z.cover

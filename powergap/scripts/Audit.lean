@@ -7898,4435 +7898,12839 @@ import all PowerGap.FrontCutoff
 import all PowerGap.PriorPacking
 import all PowerGap.FrontExact
 import all PowerGap.WideTransfer
+import all PowerGap.FrontGate
+import all PowerGap.FrontPairEvade
+import all PowerGap.FrontTwinFine
+import all PowerGap.FrontGateAttach
+import all PowerGap.FrontPairSmall
+import all PowerGap.FrontPairMerge
+import all PowerGap.FrontPairTest
+import all PowerGap.FrontGateHalt
+import all PowerGap.FrontPairGrid
+import all PowerGap.FrontTwinCost
+import all PowerGap.FrontTwinHit
+import all PowerGap.FrontTwinRatio
+import all PowerGap.FrontUpperStage
+import all PowerGap.FrontUpperCapture
+import all PowerGap.FrontUpperCommonScale
+import all PowerGap.FrontUpperFieldFine
+import all PowerGap.FrontUpperFieldCase
+import all PowerGap.FrontUpperRankMotion
+import all PowerGap.FrontUpperRankConclusion
+import all PowerGap.FrontUpperResidualRank
+import all PowerGap.FrontUpperHarmonic
+import all PowerGap.FrontUpperFourthMass
+import all PowerGap.FrontUpperOneSlot
+import all PowerGap.FrontUpperPairSlots
+import all PowerGap.FrontUpperPairPurity
+import all PowerGap.FrontUpperPairProjection
+import all PowerGap.FrontUpperTiltFit
+import all PowerGap.FrontUpperTurnBad
+import all PowerGap.FrontUpperNoSample
+import all PowerGap.FrontUpperSampleError
+import all PowerGap.FrontUpperLowOrders
+import all PowerGap.FrontUpperWideRank
+import all PowerGap.FrontUpperForbidCuts
+import all PowerGap.FrontUpperSumOperator
+import all PowerGap.FrontUpperTileBound
+import all PowerGap.FrontUpperThreeMass
+import all PowerGap.FrontUpperNoFourth
+import all PowerGap.FrontUpperChartEnergy
+import all PowerGap.FrontUpperAcrossChart
+import all PowerGap.FrontUpperNoHarmonic
+import all PowerGap.FrontUpperResidualSpread
+import all PowerGap.FrontUpperLowFit
+import all PowerGap.FrontUpperAddedFee
+import all PowerGap.FrontUpperFullRemoval
+import all PowerGap.FrontUpperOrderInvariant
+import all PowerGap.FrontUpperRootLaw
+import all PowerGap.FrontUpperLineScalar
+import all PowerGap.FrontUpperQuietStep
+import all PowerGap.FrontUpperTurnPrice
+import all PowerGap.FrontUpperBallConj
+import all PowerGap.FrontUpperBallEnd
+import all PowerGap.FrontUpperSignSpace
+import all PowerGap.FrontUpperResidualPath
+import all PowerGap.FrontUpperRotationTail
+import all PowerGap.FrontUpperTravelDesign
+import all PowerGap.FrontUpperTravelEnd
+import all PowerGap.FrontUpperNormalSpread
+import all PowerGap.FrontUpperNormalProduct
+import all PowerGap.FrontUpperNormalEnd
+import all PowerGap.FrontUpperNormalInitial
+import all PowerGap.FrontUpperTurnTiny
+import all PowerGap.FrontUpperSpectralCode
+import all PowerGap.FrontUpperBandAction
+import all PowerGap.FrontUpperMotionNorm
+import all PowerGap.FrontUpperBandCap
+import all PowerGap.FrontUpperCellPower
+import all PowerGap.FrontUpperGridDepth
+import all PowerGap.FrontUpperGridSavings
+import all PowerGap.FrontUpperGridEnd
+import all PowerGap.FrontUpperWindowPair
+import all PowerGap.FrontUpperSeedScreen
+import all PowerGap.FrontUpperTwirlShield
+import all PowerGap.FrontUpperTwirlEnd
+import all PowerGap.FrontUpperEnergyBucket
+import all PowerGap.FrontUpperEnergyTariff
+import all PowerGap.FrontUpperTraceEnd
+import all PowerGap.FrontUpperExternalEnd
+import all PowerGap.FrontUpperReturnFlat
+import all PowerGap.FrontUpperDetectRebase
+import all PowerGap.FrontUpperDetectStart
+import all PowerGap.FrontUpperSelectEnd
+import all PowerGap.FrontUpperPowerLight
+import all PowerGap.FrontUpperPowerEnd
+import all PowerGap.FrontUpperDescentEnd
+import all PowerGap.FrontUpperSquareEnd
+import all PowerGap.FrontUpperExactBand
+import all PowerGap.FrontUpperPeakLight
+import all PowerGap.FrontUpperArcResult
+import all PowerGap.FrontUpperFieldEnd
+import all PowerGap.FrontTwinReduce
+import all PowerGap.FrontTwinPacking
+import all PowerGap.FrontLayerBranch
+import all PowerGap.FrontLayerBudget
+import all PowerGap.FrontLayerCost
+import all PowerGap.FrontLayerGrid
+import all PowerGap.FrontLayerGrow
+import all PowerGap.FrontLayerPanel
+import all PowerGap.FrontLayerPromote
+import all PowerGap.FrontLayerRoot
+import all PowerGap.FrontLayerSize
+import all PowerGap.FrontLayered
+import all PowerGap.FrontQuietAttach
+import all PowerGap.FrontQuietCluster
+import all PowerGap.FrontQuietCount
+import all PowerGap.FrontQuietLift
+import all PowerGap.FrontQuietPath
+import all PowerGap.FrontQuietSum
+import all PowerGap.FrontThirdAcrossChart
+import all PowerGap.FrontThirdAddedFee
+import all PowerGap.FrontThirdArcResult
+import all PowerGap.FrontThirdBallConj
+import all PowerGap.FrontThirdBallEnd
+import all PowerGap.FrontThirdBandAction
+import all PowerGap.FrontThirdBandCap
+import all PowerGap.FrontThirdCapture
+import all PowerGap.FrontThirdCellPower
+import all PowerGap.FrontThirdChartEnergy
+import all PowerGap.FrontThirdCommonScale
+import all PowerGap.FrontThirdDescentEnd
+import all PowerGap.FrontThirdDetectRebase
+import all PowerGap.FrontThirdDetectStart
+import all PowerGap.FrontThirdEnergyBucket
+import all PowerGap.FrontThirdEnergyTariff
+import all PowerGap.FrontThirdExactBand
+import all PowerGap.FrontThirdExternalEnd
+import all PowerGap.FrontThirdFieldCase
+import all PowerGap.FrontThirdFieldEnd
+import all PowerGap.FrontThirdFieldFine
+import all PowerGap.FrontThirdFine
+import all PowerGap.FrontThirdForbidCuts
+import all PowerGap.FrontThirdFourthMass
+import all PowerGap.FrontThirdFullRemoval
+import all PowerGap.FrontThirdGridDepth
+import all PowerGap.FrontThirdGridEnd
+import all PowerGap.FrontThirdGridSavings
+import all PowerGap.FrontThirdHarmonic
+import all PowerGap.FrontThirdHit
+import all PowerGap.FrontThirdLineScalar
+import all PowerGap.FrontThirdLowFit
+import all PowerGap.FrontThirdLowOrders
+import all PowerGap.FrontThirdMotionNorm
+import all PowerGap.FrontThirdNoFourth
+import all PowerGap.FrontThirdNoHarmonic
+import all PowerGap.FrontThirdNoSample
+import all PowerGap.FrontThirdNormalEnd
+import all PowerGap.FrontThirdNormalInitial
+import all PowerGap.FrontThirdNormalProduct
+import all PowerGap.FrontThirdNormalSpread
+import all PowerGap.FrontThirdOneSlot
+import all PowerGap.FrontThirdOrderInvariant
+import all PowerGap.FrontThirdPairProjection
+import all PowerGap.FrontThirdPairPurity
+import all PowerGap.FrontThirdPairSlots
+import all PowerGap.FrontThirdPeakLight
+import all PowerGap.FrontThirdPowerEnd
+import all PowerGap.FrontThirdPowerLight
+import all PowerGap.FrontThirdQuietStep
+import all PowerGap.FrontThirdRankConclusion
+import all PowerGap.FrontThirdRankMotion
+import all PowerGap.FrontThirdResidualPath
+import all PowerGap.FrontThirdResidualRank
+import all PowerGap.FrontThirdResidualSpread
+import all PowerGap.FrontThirdReturnFlat
+import all PowerGap.FrontThirdRootLaw
+import all PowerGap.FrontThirdRotationTail
+import all PowerGap.FrontThirdSampleError
+import all PowerGap.FrontThirdSeedScreen
+import all PowerGap.FrontThirdSelectEnd
+import all PowerGap.FrontThirdSignSpace
+import all PowerGap.FrontThirdSpectralCode
+import all PowerGap.FrontThirdSquareEnd
+import all PowerGap.FrontThirdStage
+import all PowerGap.FrontThirdSumOperator
+import all PowerGap.FrontThirdThreeMass
+import all PowerGap.FrontThirdTileBound
+import all PowerGap.FrontThirdTiltFit
+import all PowerGap.FrontThirdTraceEnd
+import all PowerGap.FrontThirdTravelDesign
+import all PowerGap.FrontThirdTravelEnd
+import all PowerGap.FrontThirdTurnBad
+import all PowerGap.FrontThirdTurnPrice
+import all PowerGap.FrontThirdTurnTiny
+import all PowerGap.FrontThirdTwirlEnd
+import all PowerGap.FrontThirdTwirlShield
+import all PowerGap.FrontThirdWideRank
+import all PowerGap.FrontThirdWindowPair
+import all PowerGap.FrontThirdReduce
+import all PowerGap.FrontThirdPacking
+import all PowerGap.FrontFifthAcrossChart
+import all PowerGap.FrontFifthAddedFee
+import all PowerGap.FrontFifthArcResult
+import all PowerGap.FrontFifthBallConj
+import all PowerGap.FrontFifthBallEnd
+import all PowerGap.FrontFifthBandAction
+import all PowerGap.FrontFifthBandCap
+import all PowerGap.FrontFifthCapture
+import all PowerGap.FrontFifthCellPower
+import all PowerGap.FrontFifthChartEnergy
+import all PowerGap.FrontFifthCommonScale
+import all PowerGap.FrontFifthDescentEnd
+import all PowerGap.FrontFifthDetectRebase
+import all PowerGap.FrontFifthDetectStart
+import all PowerGap.FrontFifthEnergyBucket
+import all PowerGap.FrontFifthEnergyTariff
+import all PowerGap.FrontFifthExactBand
+import all PowerGap.FrontFifthExternalEnd
+import all PowerGap.FrontFifthFieldCase
+import all PowerGap.FrontFifthFieldEnd
+import all PowerGap.FrontFifthFieldFine
+import all PowerGap.FrontFifthForbidCuts
+import all PowerGap.FrontFifthFourthMass
+import all PowerGap.FrontFifthFullRemoval
+import all PowerGap.FrontFifthGridDepth
+import all PowerGap.FrontFifthGridEnd
+import all PowerGap.FrontFifthGridSavings
+import all PowerGap.FrontFifthHarmonic
+import all PowerGap.FrontFifthHit
+import all PowerGap.FrontFifthLineScalar
+import all PowerGap.FrontFifthLowFit
+import all PowerGap.FrontFifthLowOrders
+import all PowerGap.FrontFifthMassCut
+import all PowerGap.FrontFifthMassEnd
+import all PowerGap.FrontFifthMassSlots
+import all PowerGap.FrontFifthMassSquare
+import all PowerGap.FrontFifthMassTravel
+import all PowerGap.FrontFifthMotionNorm
+import all PowerGap.FrontFifthNoFourth
+import all PowerGap.FrontFifthNoSample
+import all PowerGap.FrontFifthNormalEnd
+import all PowerGap.FrontFifthNormalInitial
+import all PowerGap.FrontFifthNormalProduct
+import all PowerGap.FrontFifthNormalSpread
+import all PowerGap.FrontFifthOneSlot
+import all PowerGap.FrontFifthOrderInvariant
+import all PowerGap.FrontFifthPairProjection
+import all PowerGap.FrontFifthPairPurity
+import all PowerGap.FrontFifthPairSlots
+import all PowerGap.FrontFifthPeakLight
+import all PowerGap.FrontFifthPowerEnd
+import all PowerGap.FrontFifthPowerLight
+import all PowerGap.FrontFifthQuietStep
+import all PowerGap.FrontFifthRankConclusion
+import all PowerGap.FrontFifthRankMotion
+import all PowerGap.FrontFifthResidualPath
+import all PowerGap.FrontFifthResidualRank
+import all PowerGap.FrontFifthResidualSpread
+import all PowerGap.FrontFifthReturnFlat
+import all PowerGap.FrontFifthRootLaw
+import all PowerGap.FrontFifthRotationTail
+import all PowerGap.FrontFifthSampleError
+import all PowerGap.FrontFifthSeedScreen
+import all PowerGap.FrontFifthSelectEnd
+import all PowerGap.FrontFifthSignSpace
+import all PowerGap.FrontFifthSpectralCode
+import all PowerGap.FrontFifthSquareEnd
+import all PowerGap.FrontFifthStage
+import all PowerGap.FrontFifthSumOperator
+import all PowerGap.FrontFifthThreeMass
+import all PowerGap.FrontFifthTileBound
+import all PowerGap.FrontFifthTiltFit
+import all PowerGap.FrontFifthTraceEnd
+import all PowerGap.FrontFifthTravelDesign
+import all PowerGap.FrontFifthTravelEnd
+import all PowerGap.FrontFifthTurnBad
+import all PowerGap.FrontFifthTurnPrice
+import all PowerGap.FrontFifthTurnTiny
+import all PowerGap.FrontFifthTwirlEnd
+import all PowerGap.FrontFifthTwirlShield
+import all PowerGap.FrontFifthTwoScreens
+import all PowerGap.FrontFifthWideRank
+import all PowerGap.FrontFifthWindowPair
+import all PowerGap.FrontFourthAcrossChart
+import all PowerGap.FrontFourthAddedFee
+import all PowerGap.FrontFourthArcResult
+import all PowerGap.FrontFourthBallConj
+import all PowerGap.FrontFourthBallEnd
+import all PowerGap.FrontFourthBandAction
+import all PowerGap.FrontFourthBandCap
+import all PowerGap.FrontFourthCapture
+import all PowerGap.FrontFourthCellPower
+import all PowerGap.FrontFourthChartEnergy
+import all PowerGap.FrontFourthCommonScale
+import all PowerGap.FrontFourthDescentEnd
+import all PowerGap.FrontFourthDetectRebase
+import all PowerGap.FrontFourthDetectStart
+import all PowerGap.FrontFourthEnergyBucket
+import all PowerGap.FrontFourthEnergyTariff
+import all PowerGap.FrontFourthExactBand
+import all PowerGap.FrontFourthExternalEnd
+import all PowerGap.FrontFourthFieldCase
+import all PowerGap.FrontFourthFieldEnd
+import all PowerGap.FrontFourthFieldFine
+import all PowerGap.FrontFourthForbidCuts
+import all PowerGap.FrontFourthFourthMass
+import all PowerGap.FrontFourthFullRemoval
+import all PowerGap.FrontFourthGridDepth
+import all PowerGap.FrontFourthGridEnd
+import all PowerGap.FrontFourthGridSavings
+import all PowerGap.FrontFourthHarmonic
+import all PowerGap.FrontFourthHit
+import all PowerGap.FrontFourthLineScalar
+import all PowerGap.FrontFourthLowFit
+import all PowerGap.FrontFourthLowOrders
+import all PowerGap.FrontFourthMassCut
+import all PowerGap.FrontFourthMassEnd
+import all PowerGap.FrontFourthMassSlots
+import all PowerGap.FrontFourthMassSquare
+import all PowerGap.FrontFourthMassTravel
+import all PowerGap.FrontFourthMotionNorm
+import all PowerGap.FrontFourthNoFourth
+import all PowerGap.FrontFourthNoSample
+import all PowerGap.FrontFourthNormalEnd
+import all PowerGap.FrontFourthNormalInitial
+import all PowerGap.FrontFourthNormalProduct
+import all PowerGap.FrontFourthNormalSpread
+import all PowerGap.FrontFourthOneSlot
+import all PowerGap.FrontFourthOrderInvariant
+import all PowerGap.FrontFourthPairProjection
+import all PowerGap.FrontFourthPairPurity
+import all PowerGap.FrontFourthPairSlots
+import all PowerGap.FrontFourthPeakLight
+import all PowerGap.FrontFourthPowerEnd
+import all PowerGap.FrontFourthPowerLight
+import all PowerGap.FrontFourthQuietStep
+import all PowerGap.FrontFourthRankConclusion
+import all PowerGap.FrontFourthRankMotion
+import all PowerGap.FrontFourthResidualPath
+import all PowerGap.FrontFourthResidualRank
+import all PowerGap.FrontFourthResidualSpread
+import all PowerGap.FrontFourthReturnFlat
+import all PowerGap.FrontFourthRootLaw
+import all PowerGap.FrontFourthRotationTail
+import all PowerGap.FrontFourthSampleError
+import all PowerGap.FrontFourthSeedScreen
+import all PowerGap.FrontFourthSelectEnd
+import all PowerGap.FrontFourthSignSpace
+import all PowerGap.FrontFourthSpectralCode
+import all PowerGap.FrontFourthSquareEnd
+import all PowerGap.FrontFourthStage
+import all PowerGap.FrontFourthSumOperator
+import all PowerGap.FrontFourthThreeMass
+import all PowerGap.FrontFourthTileBound
+import all PowerGap.FrontFourthTiltFit
+import all PowerGap.FrontFourthTraceEnd
+import all PowerGap.FrontFourthTravelDesign
+import all PowerGap.FrontFourthTravelEnd
+import all PowerGap.FrontFourthTurnBad
+import all PowerGap.FrontFourthTurnPrice
+import all PowerGap.FrontFourthTurnTiny
+import all PowerGap.FrontFourthTwirlEnd
+import all PowerGap.FrontFourthTwirlShield
+import all PowerGap.FrontFourthTwoScreens
+import all PowerGap.FrontFourthWideRank
+import all PowerGap.FrontFourthWindowPair
+import all PowerGap.FrontSixthAcrossChart
+import all PowerGap.FrontSixthAddedFee
+import all PowerGap.FrontSixthArcResult
+import all PowerGap.FrontSixthBallConj
+import all PowerGap.FrontSixthBallEnd
+import all PowerGap.FrontSixthBandAction
+import all PowerGap.FrontSixthBandCap
+import all PowerGap.FrontSixthCapture
+import all PowerGap.FrontSixthCellPower
+import all PowerGap.FrontSixthChartEnergy
+import all PowerGap.FrontSixthCommonScale
+import all PowerGap.FrontSixthDescentEnd
+import all PowerGap.FrontSixthDetectRebase
+import all PowerGap.FrontSixthDetectStart
+import all PowerGap.FrontSixthEnergyBucket
+import all PowerGap.FrontSixthEnergyTariff
+import all PowerGap.FrontSixthExactBand
+import all PowerGap.FrontSixthExternalEnd
+import all PowerGap.FrontSixthFieldCase
+import all PowerGap.FrontSixthFieldEnd
+import all PowerGap.FrontSixthFieldFine
+import all PowerGap.FrontSixthForbidCuts
+import all PowerGap.FrontSixthFourthMass
+import all PowerGap.FrontSixthFullRemoval
+import all PowerGap.FrontSixthGridDepth
+import all PowerGap.FrontSixthGridEnd
+import all PowerGap.FrontSixthGridSavings
+import all PowerGap.FrontSixthHarmonic
+import all PowerGap.FrontSixthHit
+import all PowerGap.FrontSixthLineScalar
+import all PowerGap.FrontSixthLowFit
+import all PowerGap.FrontSixthLowOrders
+import all PowerGap.FrontSixthMassCut
+import all PowerGap.FrontSixthMassEnd
+import all PowerGap.FrontSixthMassSlots
+import all PowerGap.FrontSixthMassSquare
+import all PowerGap.FrontSixthMassTravel
+import all PowerGap.FrontSixthMotionNorm
+import all PowerGap.FrontSixthNoFourth
+import all PowerGap.FrontSixthNoSample
+import all PowerGap.FrontSixthNormalEnd
+import all PowerGap.FrontSixthNormalInitial
+import all PowerGap.FrontSixthNormalProduct
+import all PowerGap.FrontSixthNormalSpread
+import all PowerGap.FrontSixthOneSlot
+import all PowerGap.FrontSixthOrderInvariant
+import all PowerGap.FrontSixthPairProjection
+import all PowerGap.FrontSixthPairPurity
+import all PowerGap.FrontSixthPairSlots
+import all PowerGap.FrontSixthPeakLight
+import all PowerGap.FrontSixthPowerEnd
+import all PowerGap.FrontSixthPowerLight
+import all PowerGap.FrontSixthQuietStep
+import all PowerGap.FrontSixthRankConclusion
+import all PowerGap.FrontSixthRankMotion
+import all PowerGap.FrontSixthResidualPath
+import all PowerGap.FrontSixthResidualRank
+import all PowerGap.FrontSixthResidualSpread
+import all PowerGap.FrontSixthReturnFlat
+import all PowerGap.FrontSixthRootLaw
+import all PowerGap.FrontSixthRotationTail
+import all PowerGap.FrontSixthSampleError
+import all PowerGap.FrontSixthSeedScreen
+import all PowerGap.FrontSixthSelectEnd
+import all PowerGap.FrontSixthSignSpace
+import all PowerGap.FrontSixthSpectralCode
+import all PowerGap.FrontSixthSquareEnd
+import all PowerGap.FrontSixthStage
+import all PowerGap.FrontSixthSumOperator
+import all PowerGap.FrontSixthThreeMass
+import all PowerGap.FrontSixthTileBound
+import all PowerGap.FrontSixthTiltFit
+import all PowerGap.FrontSixthTraceEnd
+import all PowerGap.FrontSixthTravelDesign
+import all PowerGap.FrontSixthTravelEnd
+import all PowerGap.FrontSixthTurnBad
+import all PowerGap.FrontSixthTurnPrice
+import all PowerGap.FrontSixthTurnTiny
+import all PowerGap.FrontSixthTwirlEnd
+import all PowerGap.FrontSixthTwirlShield
+import all PowerGap.FrontSixthTwoScreens
+import all PowerGap.FrontSixthWideRank
+import all PowerGap.FrontSixthWindowPair
+import all PowerGap.FrontSixthFine
+import all PowerGap.FrontSixthReduce
+import all PowerGap.FrontSixthPacking
+import all PowerGap.FoldAdaptive
+import all PowerGap.FoldAdjoint
+import all PowerGap.FoldAmplify
+import all PowerGap.FoldBands
+import all PowerGap.FoldBatch
+import all PowerGap.FoldBill
+import all PowerGap.FoldBound
+import all PowerGap.FoldCarry
+import all PowerGap.FoldCell
+import all PowerGap.FoldCenter
+import all PowerGap.FoldChain
+import all PowerGap.FoldChunk
+import all PowerGap.FoldCombined
+import all PowerGap.FoldCost
+import all PowerGap.FoldData
+import all PowerGap.FoldDirect
+import all PowerGap.FoldEnergy
+import all PowerGap.FoldFamily
+import all PowerGap.FoldFine
+import all PowerGap.FoldFreeze
+import all PowerGap.FoldHS
+import all PowerGap.FoldHalt
+import all PowerGap.FoldLedger
+import all PowerGap.FoldLocal
+import all PowerGap.FoldMeans
+import all PowerGap.FoldMotion
+import all PowerGap.FoldNear
+import all PowerGap.FoldPack
+import all PowerGap.FoldPair
+import all PowerGap.FoldPrice
+import all PowerGap.FoldRecord
+import all PowerGap.FoldRefine
+import all PowerGap.FoldScale
+import all PowerGap.FoldScore
+import all PowerGap.FoldSmall
+import all PowerGap.FoldStep
+import all PowerGap.FoldTimes
+import all PowerGap.FoldTimetable
+import all PowerGap.FoldToll
+import all PowerGap.FoldTransfer
+import all PowerGap.FoldTree
+import all PowerGap.FoldTrials
+import all PowerGap.FoldUpgrade
+import all PowerGap.FoldWindow
+import all PowerGap.CapAfter
+import all PowerGap.CapBroad
+import all PowerGap.CapBudget
+import all PowerGap.CapCeiling
+import all PowerGap.CapChain
+import all PowerGap.CapChoose
+import all PowerGap.CapClock
+import all PowerGap.CapClose
+import all PowerGap.CapConclude
+import all PowerGap.CapCosts
+import all PowerGap.CapEnv
+import all PowerGap.CapExact
+import all PowerGap.CapFinish
+import all PowerGap.CapFirst
+import all PowerGap.CapGrid
+import all PowerGap.CapLength
+import all PowerGap.CapLink
+import all PowerGap.CapMake
+import all PowerGap.CapModel
+import all PowerGap.CapMove
+import all PowerGap.CapPacking
+import all PowerGap.CapPrec
+import all PowerGap.CapPrior
+import all PowerGap.CapPull
+import all PowerGap.CapReal
+import all PowerGap.CapReduce
+import all PowerGap.CapRepeat
+import all PowerGap.CapRowFifth
+import all PowerGap.CapRowFirst
+import all PowerGap.CapRowFourth
+import all PowerGap.CapRowSixth
+import all PowerGap.CapRowThird
+import all PowerGap.CapRowUpper
+import all PowerGap.CapScale
+import all PowerGap.CapSelect
+import all PowerGap.CapSeries
+import all PowerGap.CapTally
+import all PowerGap.CapTools
+import all PowerGap.CapUnit
+import all PowerGap.CapWide
+import all PowerGap.FrontEighthAcrossChart
+import all PowerGap.FrontEighthAddedFee
+import all PowerGap.FrontEighthArcResult
+import all PowerGap.FrontEighthBallConj
+import all PowerGap.FrontEighthBallEnd
+import all PowerGap.FrontEighthBandAction
+import all PowerGap.FrontEighthBandCap
+import all PowerGap.FrontEighthCapture
+import all PowerGap.FrontEighthCellPower
+import all PowerGap.FrontEighthChartEnergy
+import all PowerGap.FrontEighthCommonScale
+import all PowerGap.FrontEighthDescentEnd
+import all PowerGap.FrontEighthDetectRebase
+import all PowerGap.FrontEighthDetectStart
+import all PowerGap.FrontEighthEnergyBucket
+import all PowerGap.FrontEighthEnergyTariff
+import all PowerGap.FrontEighthExactBand
+import all PowerGap.FrontEighthExternalEnd
+import all PowerGap.FrontEighthFieldCase
+import all PowerGap.FrontEighthFieldEnd
+import all PowerGap.FrontEighthFieldFine
+import all PowerGap.FrontEighthForbidCuts
+import all PowerGap.FrontEighthFourthMass
+import all PowerGap.FrontEighthFullRemoval
+import all PowerGap.FrontEighthGridDepth
+import all PowerGap.FrontEighthGridEnd
+import all PowerGap.FrontEighthGridSavings
+import all PowerGap.FrontEighthHarmonic
+import all PowerGap.FrontEighthHit
+import all PowerGap.FrontEighthLineScalar
+import all PowerGap.FrontEighthLowFit
+import all PowerGap.FrontEighthLowOrders
+import all PowerGap.FrontEighthMassCut
+import all PowerGap.FrontEighthMassEnd
+import all PowerGap.FrontEighthMassSlots
+import all PowerGap.FrontEighthMassSquare
+import all PowerGap.FrontEighthMassTravel
+import all PowerGap.FrontEighthMotionNorm
+import all PowerGap.FrontEighthNoFourth
+import all PowerGap.FrontEighthNoSample
+import all PowerGap.FrontEighthNormalEnd
+import all PowerGap.FrontEighthNormalInitial
+import all PowerGap.FrontEighthNormalProduct
+import all PowerGap.FrontEighthNormalSpread
+import all PowerGap.FrontEighthOneSlot
+import all PowerGap.FrontEighthOrderInvariant
+import all PowerGap.FrontEighthPairProjection
+import all PowerGap.FrontEighthPairPurity
+import all PowerGap.FrontEighthPairSlots
+import all PowerGap.FrontEighthPeakLight
+import all PowerGap.FrontEighthPowerEnd
+import all PowerGap.FrontEighthPowerLight
+import all PowerGap.FrontEighthQuietStep
+import all PowerGap.FrontEighthRankConclusion
+import all PowerGap.FrontEighthRankMotion
+import all PowerGap.FrontEighthResidualPath
+import all PowerGap.FrontEighthResidualRank
+import all PowerGap.FrontEighthResidualSpread
+import all PowerGap.FrontEighthReturnFlat
+import all PowerGap.FrontEighthRootLaw
+import all PowerGap.FrontEighthRotationTail
+import all PowerGap.FrontEighthSampleError
+import all PowerGap.FrontEighthSeedScreen
+import all PowerGap.FrontEighthSelectEnd
+import all PowerGap.FrontEighthSignSpace
+import all PowerGap.FrontEighthSpectralCode
+import all PowerGap.FrontEighthSquareEnd
+import all PowerGap.FrontEighthStage
+import all PowerGap.FrontEighthSumOperator
+import all PowerGap.FrontEighthThreeMass
+import all PowerGap.FrontEighthTileBound
+import all PowerGap.FrontEighthTiltFit
+import all PowerGap.FrontEighthTraceEnd
+import all PowerGap.FrontEighthTravelDesign
+import all PowerGap.FrontEighthTravelEnd
+import all PowerGap.FrontEighthTurnBad
+import all PowerGap.FrontEighthTurnPrice
+import all PowerGap.FrontEighthTurnTiny
+import all PowerGap.FrontEighthTwirlEnd
+import all PowerGap.FrontEighthTwirlShield
+import all PowerGap.FrontEighthTwoScreens
+import all PowerGap.FrontEighthWideRank
+import all PowerGap.FrontEighthWindowPair
+import all PowerGap.FrontEleventhAcrossChart
+import all PowerGap.FrontEleventhAddedFee
+import all PowerGap.FrontEleventhArcResult
+import all PowerGap.FrontEleventhBallConj
+import all PowerGap.FrontEleventhBallEnd
+import all PowerGap.FrontEleventhBandAction
+import all PowerGap.FrontEleventhBandCap
+import all PowerGap.FrontEleventhCapture
+import all PowerGap.FrontEleventhCellPower
+import all PowerGap.FrontEleventhChartEnergy
+import all PowerGap.FrontEleventhCommonScale
+import all PowerGap.FrontEleventhDescentEnd
+import all PowerGap.FrontEleventhDetectRebase
+import all PowerGap.FrontEleventhDetectStart
+import all PowerGap.FrontEleventhEnergyBucket
+import all PowerGap.FrontEleventhEnergyTariff
+import all PowerGap.FrontEleventhExactBand
+import all PowerGap.FrontEleventhExternalEnd
+import all PowerGap.FrontEleventhFieldCase
+import all PowerGap.FrontEleventhFieldEnd
+import all PowerGap.FrontEleventhFieldFine
+import all PowerGap.FrontEleventhForbidCuts
+import all PowerGap.FrontEleventhFourthMass
+import all PowerGap.FrontEleventhFullRemoval
+import all PowerGap.FrontEleventhGridDepth
+import all PowerGap.FrontEleventhGridEnd
+import all PowerGap.FrontEleventhGridSavings
+import all PowerGap.FrontEleventhHarmonic
+import all PowerGap.FrontEleventhHit
+import all PowerGap.FrontEleventhLineScalar
+import all PowerGap.FrontEleventhLowFit
+import all PowerGap.FrontEleventhLowOrders
+import all PowerGap.FrontEleventhMassCut
+import all PowerGap.FrontEleventhMassEnd
+import all PowerGap.FrontEleventhMassSlots
+import all PowerGap.FrontEleventhMassSquare
+import all PowerGap.FrontEleventhMassTravel
+import all PowerGap.FrontEleventhMotionNorm
+import all PowerGap.FrontEleventhNoFourth
+import all PowerGap.FrontEleventhNoSample
+import all PowerGap.FrontEleventhNormalEnd
+import all PowerGap.FrontEleventhNormalInitial
+import all PowerGap.FrontEleventhNormalProduct
+import all PowerGap.FrontEleventhNormalSpread
+import all PowerGap.FrontEleventhOneSlot
+import all PowerGap.FrontEleventhOrderInvariant
+import all PowerGap.FrontEleventhPairProjection
+import all PowerGap.FrontEleventhPairPurity
+import all PowerGap.FrontEleventhPairSlots
+import all PowerGap.FrontEleventhPeakLight
+import all PowerGap.FrontEleventhPowerEnd
+import all PowerGap.FrontEleventhPowerLight
+import all PowerGap.FrontEleventhQuietStep
+import all PowerGap.FrontEleventhRankConclusion
+import all PowerGap.FrontEleventhRankMotion
+import all PowerGap.FrontEleventhResidualPath
+import all PowerGap.FrontEleventhResidualRank
+import all PowerGap.FrontEleventhResidualSpread
+import all PowerGap.FrontEleventhReturnFlat
+import all PowerGap.FrontEleventhRootLaw
+import all PowerGap.FrontEleventhRotationTail
+import all PowerGap.FrontEleventhSampleError
+import all PowerGap.FrontEleventhSeedScreen
+import all PowerGap.FrontEleventhSelectEnd
+import all PowerGap.FrontEleventhSignSpace
+import all PowerGap.FrontEleventhSpectralCode
+import all PowerGap.FrontEleventhSquareEnd
+import all PowerGap.FrontEleventhStage
+import all PowerGap.FrontEleventhSumOperator
+import all PowerGap.FrontEleventhThreeMass
+import all PowerGap.FrontEleventhTileBound
+import all PowerGap.FrontEleventhTiltFit
+import all PowerGap.FrontEleventhTraceEnd
+import all PowerGap.FrontEleventhTravelDesign
+import all PowerGap.FrontEleventhTravelEnd
+import all PowerGap.FrontEleventhTurnBad
+import all PowerGap.FrontEleventhTurnPrice
+import all PowerGap.FrontEleventhTurnTiny
+import all PowerGap.FrontEleventhTwirlEnd
+import all PowerGap.FrontEleventhTwirlShield
+import all PowerGap.FrontEleventhTwoScreens
+import all PowerGap.FrontEleventhWideRank
+import all PowerGap.FrontEleventhWindowPair
+import all PowerGap.FrontNinthAcrossChart
+import all PowerGap.FrontNinthAddedFee
+import all PowerGap.FrontNinthArcResult
+import all PowerGap.FrontNinthBallConj
+import all PowerGap.FrontNinthBallEnd
+import all PowerGap.FrontNinthBandAction
+import all PowerGap.FrontNinthBandCap
+import all PowerGap.FrontNinthCapture
+import all PowerGap.FrontNinthCellPower
+import all PowerGap.FrontNinthChartEnergy
+import all PowerGap.FrontNinthCommonScale
+import all PowerGap.FrontNinthDescentEnd
+import all PowerGap.FrontNinthDetectRebase
+import all PowerGap.FrontNinthDetectStart
+import all PowerGap.FrontNinthEnergyBucket
+import all PowerGap.FrontNinthEnergyTariff
+import all PowerGap.FrontNinthExactBand
+import all PowerGap.FrontNinthExternalEnd
+import all PowerGap.FrontNinthFieldCase
+import all PowerGap.FrontNinthFieldEnd
+import all PowerGap.FrontNinthFieldFine
+import all PowerGap.FrontNinthForbidCuts
+import all PowerGap.FrontNinthFourthMass
+import all PowerGap.FrontNinthFullRemoval
+import all PowerGap.FrontNinthGridDepth
+import all PowerGap.FrontNinthGridEnd
+import all PowerGap.FrontNinthGridSavings
+import all PowerGap.FrontNinthHarmonic
+import all PowerGap.FrontNinthHit
+import all PowerGap.FrontNinthLineScalar
+import all PowerGap.FrontNinthLowFit
+import all PowerGap.FrontNinthLowOrders
+import all PowerGap.FrontNinthMassCut
+import all PowerGap.FrontNinthMassEnd
+import all PowerGap.FrontNinthMassSlots
+import all PowerGap.FrontNinthMassSquare
+import all PowerGap.FrontNinthMassTravel
+import all PowerGap.FrontNinthMotionNorm
+import all PowerGap.FrontNinthNoFourth
+import all PowerGap.FrontNinthNoSample
+import all PowerGap.FrontNinthNormalEnd
+import all PowerGap.FrontNinthNormalInitial
+import all PowerGap.FrontNinthNormalProduct
+import all PowerGap.FrontNinthNormalSpread
+import all PowerGap.FrontNinthOneSlot
+import all PowerGap.FrontNinthOrderInvariant
+import all PowerGap.FrontNinthPairProjection
+import all PowerGap.FrontNinthPairPurity
+import all PowerGap.FrontNinthPairSlots
+import all PowerGap.FrontNinthPeakLight
+import all PowerGap.FrontNinthPowerEnd
+import all PowerGap.FrontNinthPowerLight
+import all PowerGap.FrontNinthQuietStep
+import all PowerGap.FrontNinthRankConclusion
+import all PowerGap.FrontNinthRankMotion
+import all PowerGap.FrontNinthResidualPath
+import all PowerGap.FrontNinthResidualRank
+import all PowerGap.FrontNinthResidualSpread
+import all PowerGap.FrontNinthReturnFlat
+import all PowerGap.FrontNinthRootLaw
+import all PowerGap.FrontNinthRotationTail
+import all PowerGap.FrontNinthSampleError
+import all PowerGap.FrontNinthSeedScreen
+import all PowerGap.FrontNinthSelectEnd
+import all PowerGap.FrontNinthSignSpace
+import all PowerGap.FrontNinthSpectralCode
+import all PowerGap.FrontNinthSquareEnd
+import all PowerGap.FrontNinthStage
+import all PowerGap.FrontNinthSumOperator
+import all PowerGap.FrontNinthThreeMass
+import all PowerGap.FrontNinthTileBound
+import all PowerGap.FrontNinthTiltFit
+import all PowerGap.FrontNinthTraceEnd
+import all PowerGap.FrontNinthTravelDesign
+import all PowerGap.FrontNinthTravelEnd
+import all PowerGap.FrontNinthTurnBad
+import all PowerGap.FrontNinthTurnPrice
+import all PowerGap.FrontNinthTurnTiny
+import all PowerGap.FrontNinthTwirlEnd
+import all PowerGap.FrontNinthTwirlShield
+import all PowerGap.FrontNinthTwoScreens
+import all PowerGap.FrontNinthWideRank
+import all PowerGap.FrontNinthWindowPair
+import all PowerGap.FrontSeventhAcrossChart
+import all PowerGap.FrontSeventhAddedFee
+import all PowerGap.FrontSeventhArcResult
+import all PowerGap.FrontSeventhBallConj
+import all PowerGap.FrontSeventhBallEnd
+import all PowerGap.FrontSeventhBandAction
+import all PowerGap.FrontSeventhBandCap
+import all PowerGap.FrontSeventhCapture
+import all PowerGap.FrontSeventhCellPower
+import all PowerGap.FrontSeventhChartEnergy
+import all PowerGap.FrontSeventhCommonScale
+import all PowerGap.FrontSeventhDescentEnd
+import all PowerGap.FrontSeventhDetectRebase
+import all PowerGap.FrontSeventhDetectStart
+import all PowerGap.FrontSeventhEnergyBucket
+import all PowerGap.FrontSeventhEnergyTariff
+import all PowerGap.FrontSeventhExactBand
+import all PowerGap.FrontSeventhExternalEnd
+import all PowerGap.FrontSeventhFieldCase
+import all PowerGap.FrontSeventhFieldEnd
+import all PowerGap.FrontSeventhFieldFine
+import all PowerGap.FrontSeventhForbidCuts
+import all PowerGap.FrontSeventhFourthMass
+import all PowerGap.FrontSeventhFullRemoval
+import all PowerGap.FrontSeventhGridDepth
+import all PowerGap.FrontSeventhGridEnd
+import all PowerGap.FrontSeventhGridSavings
+import all PowerGap.FrontSeventhHarmonic
+import all PowerGap.FrontSeventhHit
+import all PowerGap.FrontSeventhLineScalar
+import all PowerGap.FrontSeventhLowFit
+import all PowerGap.FrontSeventhLowOrders
+import all PowerGap.FrontSeventhMassCut
+import all PowerGap.FrontSeventhMassEnd
+import all PowerGap.FrontSeventhMassSlots
+import all PowerGap.FrontSeventhMassSquare
+import all PowerGap.FrontSeventhMassTravel
+import all PowerGap.FrontSeventhMotionNorm
+import all PowerGap.FrontSeventhNoFourth
+import all PowerGap.FrontSeventhNoSample
+import all PowerGap.FrontSeventhNormalEnd
+import all PowerGap.FrontSeventhNormalInitial
+import all PowerGap.FrontSeventhNormalProduct
+import all PowerGap.FrontSeventhNormalSpread
+import all PowerGap.FrontSeventhOneSlot
+import all PowerGap.FrontSeventhOrderInvariant
+import all PowerGap.FrontSeventhPairProjection
+import all PowerGap.FrontSeventhPairPurity
+import all PowerGap.FrontSeventhPairSlots
+import all PowerGap.FrontSeventhPeakLight
+import all PowerGap.FrontSeventhPowerEnd
+import all PowerGap.FrontSeventhPowerLight
+import all PowerGap.FrontSeventhQuietStep
+import all PowerGap.FrontSeventhRankConclusion
+import all PowerGap.FrontSeventhRankMotion
+import all PowerGap.FrontSeventhResidualPath
+import all PowerGap.FrontSeventhResidualRank
+import all PowerGap.FrontSeventhResidualSpread
+import all PowerGap.FrontSeventhReturnFlat
+import all PowerGap.FrontSeventhRootLaw
+import all PowerGap.FrontSeventhRotationTail
+import all PowerGap.FrontSeventhSampleError
+import all PowerGap.FrontSeventhSeedScreen
+import all PowerGap.FrontSeventhSelectEnd
+import all PowerGap.FrontSeventhSignSpace
+import all PowerGap.FrontSeventhSpectralCode
+import all PowerGap.FrontSeventhSquareEnd
+import all PowerGap.FrontSeventhStage
+import all PowerGap.FrontSeventhSumOperator
+import all PowerGap.FrontSeventhThreeMass
+import all PowerGap.FrontSeventhTileBound
+import all PowerGap.FrontSeventhTiltFit
+import all PowerGap.FrontSeventhTraceEnd
+import all PowerGap.FrontSeventhTravelDesign
+import all PowerGap.FrontSeventhTravelEnd
+import all PowerGap.FrontSeventhTurnBad
+import all PowerGap.FrontSeventhTurnPrice
+import all PowerGap.FrontSeventhTurnTiny
+import all PowerGap.FrontSeventhTwirlEnd
+import all PowerGap.FrontSeventhTwirlShield
+import all PowerGap.FrontSeventhTwoScreens
+import all PowerGap.FrontSeventhWideRank
+import all PowerGap.FrontSeventhWindowPair
+import all PowerGap.FrontTenthAcrossChart
+import all PowerGap.FrontTenthAddedFee
+import all PowerGap.FrontTenthArcResult
+import all PowerGap.FrontTenthBallConj
+import all PowerGap.FrontTenthBallEnd
+import all PowerGap.FrontTenthBandAction
+import all PowerGap.FrontTenthBandCap
+import all PowerGap.FrontTenthCapture
+import all PowerGap.FrontTenthCellPower
+import all PowerGap.FrontTenthChartEnergy
+import all PowerGap.FrontTenthCommonScale
+import all PowerGap.FrontTenthDescentEnd
+import all PowerGap.FrontTenthDetectRebase
+import all PowerGap.FrontTenthDetectStart
+import all PowerGap.FrontTenthEnergyBucket
+import all PowerGap.FrontTenthEnergyTariff
+import all PowerGap.FrontTenthExactBand
+import all PowerGap.FrontTenthExternalEnd
+import all PowerGap.FrontTenthFieldCase
+import all PowerGap.FrontTenthFieldEnd
+import all PowerGap.FrontTenthFieldFine
+import all PowerGap.FrontTenthForbidCuts
+import all PowerGap.FrontTenthFourthMass
+import all PowerGap.FrontTenthFullRemoval
+import all PowerGap.FrontTenthGridDepth
+import all PowerGap.FrontTenthGridEnd
+import all PowerGap.FrontTenthGridSavings
+import all PowerGap.FrontTenthHarmonic
+import all PowerGap.FrontTenthHit
+import all PowerGap.FrontTenthLineScalar
+import all PowerGap.FrontTenthLowFit
+import all PowerGap.FrontTenthLowOrders
+import all PowerGap.FrontTenthMassCut
+import all PowerGap.FrontTenthMassEnd
+import all PowerGap.FrontTenthMassSlots
+import all PowerGap.FrontTenthMassSquare
+import all PowerGap.FrontTenthMassTravel
+import all PowerGap.FrontTenthMotionNorm
+import all PowerGap.FrontTenthNoFourth
+import all PowerGap.FrontTenthNoSample
+import all PowerGap.FrontTenthNormalEnd
+import all PowerGap.FrontTenthNormalInitial
+import all PowerGap.FrontTenthNormalProduct
+import all PowerGap.FrontTenthNormalSpread
+import all PowerGap.FrontTenthOneSlot
+import all PowerGap.FrontTenthOrderInvariant
+import all PowerGap.FrontTenthPairProjection
+import all PowerGap.FrontTenthPairPurity
+import all PowerGap.FrontTenthPairSlots
+import all PowerGap.FrontTenthPeakLight
+import all PowerGap.FrontTenthPowerEnd
+import all PowerGap.FrontTenthPowerLight
+import all PowerGap.FrontTenthQuietStep
+import all PowerGap.FrontTenthRankConclusion
+import all PowerGap.FrontTenthRankMotion
+import all PowerGap.FrontTenthResidualPath
+import all PowerGap.FrontTenthResidualRank
+import all PowerGap.FrontTenthResidualSpread
+import all PowerGap.FrontTenthReturnFlat
+import all PowerGap.FrontTenthRootLaw
+import all PowerGap.FrontTenthRotationTail
+import all PowerGap.FrontTenthSampleError
+import all PowerGap.FrontTenthSeedScreen
+import all PowerGap.FrontTenthSelectEnd
+import all PowerGap.FrontTenthSignSpace
+import all PowerGap.FrontTenthSpectralCode
+import all PowerGap.FrontTenthSquareEnd
+import all PowerGap.FrontTenthStage
+import all PowerGap.FrontTenthSumOperator
+import all PowerGap.FrontTenthThreeMass
+import all PowerGap.FrontTenthTileBound
+import all PowerGap.FrontTenthTiltFit
+import all PowerGap.FrontTenthTraceEnd
+import all PowerGap.FrontTenthTravelDesign
+import all PowerGap.FrontTenthTravelEnd
+import all PowerGap.FrontTenthTurnBad
+import all PowerGap.FrontTenthTurnPrice
+import all PowerGap.FrontTenthTurnTiny
+import all PowerGap.FrontTenthTwirlEnd
+import all PowerGap.FrontTenthTwirlShield
+import all PowerGap.FrontTenthTwoScreens
+import all PowerGap.FrontTenthWideRank
+import all PowerGap.FrontTenthWindowPair
+import all PowerGap.RampCeiling
+import all PowerGap.RampClock
+import all PowerGap.RampCosts
+import all PowerGap.RampEntry
+import all PowerGap.RampEnv
+import all PowerGap.RampExact
+import all PowerGap.RampFinish
+import all PowerGap.RampFloor
+import all PowerGap.RampGrid
+import all PowerGap.RampLength
+import all PowerGap.RampMake
+import all PowerGap.RampPacking
+import all PowerGap.RampPrec
+import all PowerGap.RampPrice
+import all PowerGap.RampPrior
+import all PowerGap.RampReal
+import all PowerGap.RampReduce
+import all PowerGap.RampScale
+import all PowerGap.RampSelect
+import all PowerGap.RampTally
+import all PowerGap.RampTools
+import all PowerGap.RampUnit
+import all PowerGap.RampUpgrade
+import all PowerGap.RampWide
+import all PowerGap.FrontFifteenthAcrossChart
+import all PowerGap.FrontFifteenthAddedFee
+import all PowerGap.FrontFifteenthArcResult
+import all PowerGap.FrontFifteenthBallConj
+import all PowerGap.FrontFifteenthBallEnd
+import all PowerGap.FrontFifteenthBandAction
+import all PowerGap.FrontFifteenthBandCap
+import all PowerGap.FrontFifteenthCapture
+import all PowerGap.FrontFifteenthCellPower
+import all PowerGap.FrontFifteenthChartEnergy
+import all PowerGap.FrontFifteenthCommonScale
+import all PowerGap.FrontFifteenthDescentEnd
+import all PowerGap.FrontFifteenthDetectRebase
+import all PowerGap.FrontFifteenthDetectStart
+import all PowerGap.FrontFifteenthEnergyBucket
+import all PowerGap.FrontFifteenthEnergyTariff
+import all PowerGap.FrontFifteenthExactBand
+import all PowerGap.FrontFifteenthExternalEnd
+import all PowerGap.FrontFifteenthFieldCase
+import all PowerGap.FrontFifteenthFieldEnd
+import all PowerGap.FrontFifteenthFieldFine
+import all PowerGap.FrontFifteenthForbidCuts
+import all PowerGap.FrontFifteenthFourthMass
+import all PowerGap.FrontFifteenthFullRemoval
+import all PowerGap.FrontFifteenthGridDepth
+import all PowerGap.FrontFifteenthGridEnd
+import all PowerGap.FrontFifteenthGridSavings
+import all PowerGap.FrontFifteenthHarmonic
+import all PowerGap.FrontFifteenthHit
+import all PowerGap.FrontFifteenthLineScalar
+import all PowerGap.FrontFifteenthLowFit
+import all PowerGap.FrontFifteenthLowOrders
+import all PowerGap.FrontFifteenthMassCut
+import all PowerGap.FrontFifteenthMassDiscard
+import all PowerGap.FrontFifteenthMassEnd
+import all PowerGap.FrontFifteenthMassFinal
+import all PowerGap.FrontFifteenthMassFrame
+import all PowerGap.FrontFifteenthMassScale
+import all PowerGap.FrontFifteenthMassSlots
+import all PowerGap.FrontFifteenthMassTravel
+import all PowerGap.FrontFifteenthMotionNorm
+import all PowerGap.FrontFifteenthNoFourth
+import all PowerGap.FrontFifteenthNoSample
+import all PowerGap.FrontFifteenthNormalEnd
+import all PowerGap.FrontFifteenthNormalInitial
+import all PowerGap.FrontFifteenthNormalProduct
+import all PowerGap.FrontFifteenthNormalSpread
+import all PowerGap.FrontFifteenthOneSlot
+import all PowerGap.FrontFifteenthOrderInvariant
+import all PowerGap.FrontFifteenthPairProjection
+import all PowerGap.FrontFifteenthPairPurity
+import all PowerGap.FrontFifteenthPairSlots
+import all PowerGap.FrontFifteenthPeakLight
+import all PowerGap.FrontFifteenthPowerEnd
+import all PowerGap.FrontFifteenthPowerLight
+import all PowerGap.FrontFifteenthQuietStep
+import all PowerGap.FrontFifteenthRankConclusion
+import all PowerGap.FrontFifteenthRankMotion
+import all PowerGap.FrontFifteenthResidualPath
+import all PowerGap.FrontFifteenthResidualRank
+import all PowerGap.FrontFifteenthResidualSpread
+import all PowerGap.FrontFifteenthReturnFlat
+import all PowerGap.FrontFifteenthRootLaw
+import all PowerGap.FrontFifteenthRotationTail
+import all PowerGap.FrontFifteenthSampleError
+import all PowerGap.FrontFifteenthSeedScreen
+import all PowerGap.FrontFifteenthSelectEnd
+import all PowerGap.FrontFifteenthSignSpace
+import all PowerGap.FrontFifteenthSpectralCode
+import all PowerGap.FrontFifteenthSquareEnd
+import all PowerGap.FrontFifteenthStage
+import all PowerGap.FrontFifteenthSumOperator
+import all PowerGap.FrontFifteenthThreeMass
+import all PowerGap.FrontFifteenthTileBound
+import all PowerGap.FrontFifteenthTiltFit
+import all PowerGap.FrontFifteenthTraceEnd
+import all PowerGap.FrontFifteenthTravelDesign
+import all PowerGap.FrontFifteenthTravelEnd
+import all PowerGap.FrontFifteenthTurnBad
+import all PowerGap.FrontFifteenthTurnPrice
+import all PowerGap.FrontFifteenthTurnTiny
+import all PowerGap.FrontFifteenthTwirlEnd
+import all PowerGap.FrontFifteenthTwirlShield
+import all PowerGap.FrontFifteenthTwoScreens
+import all PowerGap.FrontFifteenthWideRank
+import all PowerGap.FrontFifteenthWindowPair
+import all PowerGap.FrontFourteenthAcrossChart
+import all PowerGap.FrontFourteenthAddedFee
+import all PowerGap.FrontFourteenthArcResult
+import all PowerGap.FrontFourteenthBallConj
+import all PowerGap.FrontFourteenthBallEnd
+import all PowerGap.FrontFourteenthBandAction
+import all PowerGap.FrontFourteenthBandCap
+import all PowerGap.FrontFourteenthCapture
+import all PowerGap.FrontFourteenthCellPower
+import all PowerGap.FrontFourteenthChartEnergy
+import all PowerGap.FrontFourteenthCommonScale
+import all PowerGap.FrontFourteenthDescentEnd
+import all PowerGap.FrontFourteenthDetectRebase
+import all PowerGap.FrontFourteenthDetectStart
+import all PowerGap.FrontFourteenthEnergyBucket
+import all PowerGap.FrontFourteenthEnergyTariff
+import all PowerGap.FrontFourteenthExactBand
+import all PowerGap.FrontFourteenthExternalEnd
+import all PowerGap.FrontFourteenthFieldCase
+import all PowerGap.FrontFourteenthFieldEnd
+import all PowerGap.FrontFourteenthFieldFine
+import all PowerGap.FrontFourteenthForbidCuts
+import all PowerGap.FrontFourteenthFourthMass
+import all PowerGap.FrontFourteenthFullRemoval
+import all PowerGap.FrontFourteenthGridDepth
+import all PowerGap.FrontFourteenthGridEnd
+import all PowerGap.FrontFourteenthGridSavings
+import all PowerGap.FrontFourteenthHarmonic
+import all PowerGap.FrontFourteenthHit
+import all PowerGap.FrontFourteenthLineScalar
+import all PowerGap.FrontFourteenthLowFit
+import all PowerGap.FrontFourteenthLowOrders
+import all PowerGap.FrontFourteenthMassCut
+import all PowerGap.FrontFourteenthMassDiscard
+import all PowerGap.FrontFourteenthMassEnd
+import all PowerGap.FrontFourteenthMassFinal
+import all PowerGap.FrontFourteenthMassFrame
+import all PowerGap.FrontFourteenthMassScale
+import all PowerGap.FrontFourteenthMassSlots
+import all PowerGap.FrontFourteenthMassTravel
+import all PowerGap.FrontFourteenthMotionNorm
+import all PowerGap.FrontFourteenthNoFourth
+import all PowerGap.FrontFourteenthNoSample
+import all PowerGap.FrontFourteenthNormalEnd
+import all PowerGap.FrontFourteenthNormalInitial
+import all PowerGap.FrontFourteenthNormalProduct
+import all PowerGap.FrontFourteenthNormalSpread
+import all PowerGap.FrontFourteenthOneSlot
+import all PowerGap.FrontFourteenthOrderInvariant
+import all PowerGap.FrontFourteenthPairProjection
+import all PowerGap.FrontFourteenthPairPurity
+import all PowerGap.FrontFourteenthPairSlots
+import all PowerGap.FrontFourteenthPeakLight
+import all PowerGap.FrontFourteenthPowerEnd
+import all PowerGap.FrontFourteenthPowerLight
+import all PowerGap.FrontFourteenthQuietStep
+import all PowerGap.FrontFourteenthRankConclusion
+import all PowerGap.FrontFourteenthRankMotion
+import all PowerGap.FrontFourteenthResidualPath
+import all PowerGap.FrontFourteenthResidualRank
+import all PowerGap.FrontFourteenthResidualSpread
+import all PowerGap.FrontFourteenthReturnFlat
+import all PowerGap.FrontFourteenthRootLaw
+import all PowerGap.FrontFourteenthRotationTail
+import all PowerGap.FrontFourteenthSampleError
+import all PowerGap.FrontFourteenthSeedScreen
+import all PowerGap.FrontFourteenthSelectEnd
+import all PowerGap.FrontFourteenthSignSpace
+import all PowerGap.FrontFourteenthSpectralCode
+import all PowerGap.FrontFourteenthSquareEnd
+import all PowerGap.FrontFourteenthStage
+import all PowerGap.FrontFourteenthSumOperator
+import all PowerGap.FrontFourteenthThreeMass
+import all PowerGap.FrontFourteenthTileBound
+import all PowerGap.FrontFourteenthTiltFit
+import all PowerGap.FrontFourteenthTraceEnd
+import all PowerGap.FrontFourteenthTravelDesign
+import all PowerGap.FrontFourteenthTravelEnd
+import all PowerGap.FrontFourteenthTurnBad
+import all PowerGap.FrontFourteenthTurnPrice
+import all PowerGap.FrontFourteenthTurnTiny
+import all PowerGap.FrontFourteenthTwirlEnd
+import all PowerGap.FrontFourteenthTwirlShield
+import all PowerGap.FrontFourteenthTwoScreens
+import all PowerGap.FrontFourteenthWideRank
+import all PowerGap.FrontFourteenthWindowPair
+import all PowerGap.FrontSixteenthAcrossChart
+import all PowerGap.FrontSixteenthAddedFee
+import all PowerGap.FrontSixteenthArcResult
+import all PowerGap.FrontSixteenthBallConj
+import all PowerGap.FrontSixteenthBallEnd
+import all PowerGap.FrontSixteenthBandAction
+import all PowerGap.FrontSixteenthBandCap
+import all PowerGap.FrontSixteenthCapture
+import all PowerGap.FrontSixteenthCellPower
+import all PowerGap.FrontSixteenthChartEnergy
+import all PowerGap.FrontSixteenthCommonScale
+import all PowerGap.FrontSixteenthDescentEnd
+import all PowerGap.FrontSixteenthDetectRebase
+import all PowerGap.FrontSixteenthDetectStart
+import all PowerGap.FrontSixteenthEnergyBucket
+import all PowerGap.FrontSixteenthEnergyTariff
+import all PowerGap.FrontSixteenthExactBand
+import all PowerGap.FrontSixteenthExternalEnd
+import all PowerGap.FrontSixteenthFieldCase
+import all PowerGap.FrontSixteenthFieldEnd
+import all PowerGap.FrontSixteenthFieldFine
+import all PowerGap.FrontSixteenthForbidCuts
+import all PowerGap.FrontSixteenthFourthMass
+import all PowerGap.FrontSixteenthFullRemoval
+import all PowerGap.FrontSixteenthGridDepth
+import all PowerGap.FrontSixteenthGridEnd
+import all PowerGap.FrontSixteenthGridSavings
+import all PowerGap.FrontSixteenthHarmonic
+import all PowerGap.FrontSixteenthHit
+import all PowerGap.FrontSixteenthLineScalar
+import all PowerGap.FrontSixteenthLowFit
+import all PowerGap.FrontSixteenthLowOrders
+import all PowerGap.FrontSixteenthMassCut
+import all PowerGap.FrontSixteenthMassDiscard
+import all PowerGap.FrontSixteenthMassEnd
+import all PowerGap.FrontSixteenthMassFinal
+import all PowerGap.FrontSixteenthMassFrame
+import all PowerGap.FrontSixteenthMassScale
+import all PowerGap.FrontSixteenthMassSlots
+import all PowerGap.FrontSixteenthMassTravel
+import all PowerGap.FrontSixteenthMotionNorm
+import all PowerGap.FrontSixteenthNoFourth
+import all PowerGap.FrontSixteenthNoSample
+import all PowerGap.FrontSixteenthNormalEnd
+import all PowerGap.FrontSixteenthNormalInitial
+import all PowerGap.FrontSixteenthNormalProduct
+import all PowerGap.FrontSixteenthNormalSpread
+import all PowerGap.FrontSixteenthOneSlot
+import all PowerGap.FrontSixteenthOrderInvariant
+import all PowerGap.FrontSixteenthPairProjection
+import all PowerGap.FrontSixteenthPairPurity
+import all PowerGap.FrontSixteenthPairSlots
+import all PowerGap.FrontSixteenthPeakLight
+import all PowerGap.FrontSixteenthPowerEnd
+import all PowerGap.FrontSixteenthPowerLight
+import all PowerGap.FrontSixteenthQuietStep
+import all PowerGap.FrontSixteenthRankConclusion
+import all PowerGap.FrontSixteenthRankMotion
+import all PowerGap.FrontSixteenthResidualPath
+import all PowerGap.FrontSixteenthResidualRank
+import all PowerGap.FrontSixteenthResidualSpread
+import all PowerGap.FrontSixteenthReturnFlat
+import all PowerGap.FrontSixteenthRootLaw
+import all PowerGap.FrontSixteenthRotationTail
+import all PowerGap.FrontSixteenthSampleError
+import all PowerGap.FrontSixteenthSeedScreen
+import all PowerGap.FrontSixteenthSelectEnd
+import all PowerGap.FrontSixteenthSignSpace
+import all PowerGap.FrontSixteenthSpectralCode
+import all PowerGap.FrontSixteenthSquareEnd
+import all PowerGap.FrontSixteenthStage
+import all PowerGap.FrontSixteenthSumOperator
+import all PowerGap.FrontSixteenthThreeMass
+import all PowerGap.FrontSixteenthTileBound
+import all PowerGap.FrontSixteenthTiltFit
+import all PowerGap.FrontSixteenthTraceEnd
+import all PowerGap.FrontSixteenthTravelDesign
+import all PowerGap.FrontSixteenthTravelEnd
+import all PowerGap.FrontSixteenthTurnBad
+import all PowerGap.FrontSixteenthTurnPrice
+import all PowerGap.FrontSixteenthTurnTiny
+import all PowerGap.FrontSixteenthTwirlEnd
+import all PowerGap.FrontSixteenthTwirlShield
+import all PowerGap.FrontSixteenthTwoScreens
+import all PowerGap.FrontSixteenthWideRank
+import all PowerGap.FrontSixteenthWindowPair
+import all PowerGap.FrontThirteenthAcrossChart
+import all PowerGap.FrontThirteenthAddedFee
+import all PowerGap.FrontThirteenthArcResult
+import all PowerGap.FrontThirteenthBallConj
+import all PowerGap.FrontThirteenthBallEnd
+import all PowerGap.FrontThirteenthBandAction
+import all PowerGap.FrontThirteenthBandCap
+import all PowerGap.FrontThirteenthCapture
+import all PowerGap.FrontThirteenthCellPower
+import all PowerGap.FrontThirteenthChartEnergy
+import all PowerGap.FrontThirteenthCommonScale
+import all PowerGap.FrontThirteenthDescentEnd
+import all PowerGap.FrontThirteenthDetectRebase
+import all PowerGap.FrontThirteenthDetectStart
+import all PowerGap.FrontThirteenthEnergyBucket
+import all PowerGap.FrontThirteenthEnergyTariff
+import all PowerGap.FrontThirteenthExactBand
+import all PowerGap.FrontThirteenthExternalEnd
+import all PowerGap.FrontThirteenthFieldCase
+import all PowerGap.FrontThirteenthFieldEnd
+import all PowerGap.FrontThirteenthFieldFine
+import all PowerGap.FrontThirteenthForbidCuts
+import all PowerGap.FrontThirteenthFourthMass
+import all PowerGap.FrontThirteenthFullRemoval
+import all PowerGap.FrontThirteenthGridDepth
+import all PowerGap.FrontThirteenthGridEnd
+import all PowerGap.FrontThirteenthGridSavings
+import all PowerGap.FrontThirteenthHarmonic
+import all PowerGap.FrontThirteenthHit
+import all PowerGap.FrontThirteenthLineScalar
+import all PowerGap.FrontThirteenthLowFit
+import all PowerGap.FrontThirteenthLowOrders
+import all PowerGap.FrontThirteenthMassCut
+import all PowerGap.FrontThirteenthMassDiscard
+import all PowerGap.FrontThirteenthMassEnd
+import all PowerGap.FrontThirteenthMassFinal
+import all PowerGap.FrontThirteenthMassFrame
+import all PowerGap.FrontThirteenthMassScale
+import all PowerGap.FrontThirteenthMassSlots
+import all PowerGap.FrontThirteenthMassTravel
+import all PowerGap.FrontThirteenthMotionNorm
+import all PowerGap.FrontThirteenthNoFourth
+import all PowerGap.FrontThirteenthNoSample
+import all PowerGap.FrontThirteenthNormalEnd
+import all PowerGap.FrontThirteenthNormalInitial
+import all PowerGap.FrontThirteenthNormalProduct
+import all PowerGap.FrontThirteenthNormalSpread
+import all PowerGap.FrontThirteenthOneSlot
+import all PowerGap.FrontThirteenthOrderInvariant
+import all PowerGap.FrontThirteenthPairProjection
+import all PowerGap.FrontThirteenthPairPurity
+import all PowerGap.FrontThirteenthPairSlots
+import all PowerGap.FrontThirteenthPeakLight
+import all PowerGap.FrontThirteenthPowerEnd
+import all PowerGap.FrontThirteenthPowerLight
+import all PowerGap.FrontThirteenthQuietStep
+import all PowerGap.FrontThirteenthRankConclusion
+import all PowerGap.FrontThirteenthRankMotion
+import all PowerGap.FrontThirteenthResidualPath
+import all PowerGap.FrontThirteenthResidualRank
+import all PowerGap.FrontThirteenthResidualSpread
+import all PowerGap.FrontThirteenthReturnFlat
+import all PowerGap.FrontThirteenthRootLaw
+import all PowerGap.FrontThirteenthRotationTail
+import all PowerGap.FrontThirteenthSampleError
+import all PowerGap.FrontThirteenthSeedScreen
+import all PowerGap.FrontThirteenthSelectEnd
+import all PowerGap.FrontThirteenthSignSpace
+import all PowerGap.FrontThirteenthSpectralCode
+import all PowerGap.FrontThirteenthSquareEnd
+import all PowerGap.FrontThirteenthStage
+import all PowerGap.FrontThirteenthSumOperator
+import all PowerGap.FrontThirteenthThreeMass
+import all PowerGap.FrontThirteenthTileBound
+import all PowerGap.FrontThirteenthTiltFit
+import all PowerGap.FrontThirteenthTraceEnd
+import all PowerGap.FrontThirteenthTravelDesign
+import all PowerGap.FrontThirteenthTravelEnd
+import all PowerGap.FrontThirteenthTurnBad
+import all PowerGap.FrontThirteenthTurnPrice
+import all PowerGap.FrontThirteenthTurnTiny
+import all PowerGap.FrontThirteenthTwirlEnd
+import all PowerGap.FrontThirteenthTwirlShield
+import all PowerGap.FrontThirteenthTwoScreens
+import all PowerGap.FrontThirteenthWideRank
+import all PowerGap.FrontThirteenthWindowPair
+import all PowerGap.FrontTwelfthAcrossChart
+import all PowerGap.FrontTwelfthAddedFee
+import all PowerGap.FrontTwelfthArcResult
+import all PowerGap.FrontTwelfthBallConj
+import all PowerGap.FrontTwelfthBallEnd
+import all PowerGap.FrontTwelfthBandAction
+import all PowerGap.FrontTwelfthBandCap
+import all PowerGap.FrontTwelfthCapture
+import all PowerGap.FrontTwelfthCellPower
+import all PowerGap.FrontTwelfthChartEnergy
+import all PowerGap.FrontTwelfthCommonScale
+import all PowerGap.FrontTwelfthDescentEnd
+import all PowerGap.FrontTwelfthDetectRebase
+import all PowerGap.FrontTwelfthDetectStart
+import all PowerGap.FrontTwelfthEnergyBucket
+import all PowerGap.FrontTwelfthEnergyTariff
+import all PowerGap.FrontTwelfthExactBand
+import all PowerGap.FrontTwelfthExternalEnd
+import all PowerGap.FrontTwelfthFieldCase
+import all PowerGap.FrontTwelfthFieldEnd
+import all PowerGap.FrontTwelfthFieldFine
+import all PowerGap.FrontTwelfthForbidCuts
+import all PowerGap.FrontTwelfthFourthMass
+import all PowerGap.FrontTwelfthFullRemoval
+import all PowerGap.FrontTwelfthGridDepth
+import all PowerGap.FrontTwelfthGridEnd
+import all PowerGap.FrontTwelfthGridSavings
+import all PowerGap.FrontTwelfthHarmonic
+import all PowerGap.FrontTwelfthHit
+import all PowerGap.FrontTwelfthLineScalar
+import all PowerGap.FrontTwelfthLowFit
+import all PowerGap.FrontTwelfthLowOrders
+import all PowerGap.FrontTwelfthMassCut
+import all PowerGap.FrontTwelfthMassDiscard
+import all PowerGap.FrontTwelfthMassEnd
+import all PowerGap.FrontTwelfthMassFinal
+import all PowerGap.FrontTwelfthMassFrame
+import all PowerGap.FrontTwelfthMassScale
+import all PowerGap.FrontTwelfthMassSlots
+import all PowerGap.FrontTwelfthMassTravel
+import all PowerGap.FrontTwelfthMotionNorm
+import all PowerGap.FrontTwelfthNoFourth
+import all PowerGap.FrontTwelfthNoSample
+import all PowerGap.FrontTwelfthNormalEnd
+import all PowerGap.FrontTwelfthNormalInitial
+import all PowerGap.FrontTwelfthNormalProduct
+import all PowerGap.FrontTwelfthNormalSpread
+import all PowerGap.FrontTwelfthOneSlot
+import all PowerGap.FrontTwelfthOrderInvariant
+import all PowerGap.FrontTwelfthPairProjection
+import all PowerGap.FrontTwelfthPairPurity
+import all PowerGap.FrontTwelfthPairSlots
+import all PowerGap.FrontTwelfthPeakLight
+import all PowerGap.FrontTwelfthPowerEnd
+import all PowerGap.FrontTwelfthPowerLight
+import all PowerGap.FrontTwelfthQuietStep
+import all PowerGap.FrontTwelfthRankConclusion
+import all PowerGap.FrontTwelfthRankMotion
+import all PowerGap.FrontTwelfthResidualPath
+import all PowerGap.FrontTwelfthResidualRank
+import all PowerGap.FrontTwelfthResidualSpread
+import all PowerGap.FrontTwelfthReturnFlat
+import all PowerGap.FrontTwelfthRootLaw
+import all PowerGap.FrontTwelfthRotationTail
+import all PowerGap.FrontTwelfthSampleError
+import all PowerGap.FrontTwelfthSeedScreen
+import all PowerGap.FrontTwelfthSelectEnd
+import all PowerGap.FrontTwelfthSignSpace
+import all PowerGap.FrontTwelfthSpectralCode
+import all PowerGap.FrontTwelfthSquareEnd
+import all PowerGap.FrontTwelfthStage
+import all PowerGap.FrontTwelfthSumOperator
+import all PowerGap.FrontTwelfthThreeMass
+import all PowerGap.FrontTwelfthTileBound
+import all PowerGap.FrontTwelfthTiltFit
+import all PowerGap.FrontTwelfthTraceEnd
+import all PowerGap.FrontTwelfthTravelDesign
+import all PowerGap.FrontTwelfthTravelEnd
+import all PowerGap.FrontTwelfthTurnBad
+import all PowerGap.FrontTwelfthTurnPrice
+import all PowerGap.FrontTwelfthTurnTiny
+import all PowerGap.FrontTwelfthTwirlEnd
+import all PowerGap.FrontTwelfthTwirlShield
+import all PowerGap.FrontTwelfthTwoScreens
+import all PowerGap.FrontTwelfthWideRank
+import all PowerGap.FrontTwelfthWindowPair
+import all PowerGap.RiseCeiling
+import all PowerGap.RiseClock
+import all PowerGap.RiseCosts
+import all PowerGap.RiseEntry
+import all PowerGap.RiseEnv
+import all PowerGap.RiseExact
+import all PowerGap.RiseFinish
+import all PowerGap.RiseFloor
+import all PowerGap.RiseGrid
+import all PowerGap.RiseLength
+import all PowerGap.RiseMake
+import all PowerGap.RisePacking
+import all PowerGap.RisePrec
+import all PowerGap.RisePrice
+import all PowerGap.RisePrior
+import all PowerGap.RiseReal
+import all PowerGap.RiseReduce
+import all PowerGap.RiseScale
+import all PowerGap.RiseSelect
+import all PowerGap.RiseTally
+import all PowerGap.RiseTools
+import all PowerGap.RiseUnit
+import all PowerGap.RiseUpgrade
+import all PowerGap.RiseWide
+import all PowerGap.FrontEighteenthAcrossChart
+import all PowerGap.FrontEighteenthAddedFee
+import all PowerGap.FrontEighteenthArcResult
+import all PowerGap.FrontEighteenthBallConj
+import all PowerGap.FrontEighteenthBallEnd
+import all PowerGap.FrontEighteenthBandAction
+import all PowerGap.FrontEighteenthBandCap
+import all PowerGap.FrontEighteenthCapture
+import all PowerGap.FrontEighteenthCellPower
+import all PowerGap.FrontEighteenthChartEnergy
+import all PowerGap.FrontEighteenthCommonScale
+import all PowerGap.FrontEighteenthDescentEnd
+import all PowerGap.FrontEighteenthDetectRebase
+import all PowerGap.FrontEighteenthDetectStart
+import all PowerGap.FrontEighteenthEnergyBucket
+import all PowerGap.FrontEighteenthEnergyTariff
+import all PowerGap.FrontEighteenthExactBand
+import all PowerGap.FrontEighteenthExternalEnd
+import all PowerGap.FrontEighteenthFieldCase
+import all PowerGap.FrontEighteenthFieldEnd
+import all PowerGap.FrontEighteenthFieldFine
+import all PowerGap.FrontEighteenthForbidCuts
+import all PowerGap.FrontEighteenthFourthMass
+import all PowerGap.FrontEighteenthFullRemoval
+import all PowerGap.FrontEighteenthGridDepth
+import all PowerGap.FrontEighteenthGridEnd
+import all PowerGap.FrontEighteenthGridSavings
+import all PowerGap.FrontEighteenthHarmonic
+import all PowerGap.FrontEighteenthHit
+import all PowerGap.FrontEighteenthLineScalar
+import all PowerGap.FrontEighteenthLowFit
+import all PowerGap.FrontEighteenthLowOrders
+import all PowerGap.FrontEighteenthMassCut
+import all PowerGap.FrontEighteenthMassDiscard
+import all PowerGap.FrontEighteenthMassEnd
+import all PowerGap.FrontEighteenthMassFinal
+import all PowerGap.FrontEighteenthMassFrame
+import all PowerGap.FrontEighteenthMassScale
+import all PowerGap.FrontEighteenthMassSlots
+import all PowerGap.FrontEighteenthMassTravel
+import all PowerGap.FrontEighteenthMotionNorm
+import all PowerGap.FrontEighteenthNoFourth
+import all PowerGap.FrontEighteenthNoSample
+import all PowerGap.FrontEighteenthNormalEnd
+import all PowerGap.FrontEighteenthNormalInitial
+import all PowerGap.FrontEighteenthNormalProduct
+import all PowerGap.FrontEighteenthNormalSpread
+import all PowerGap.FrontEighteenthOneSlot
+import all PowerGap.FrontEighteenthOrderInvariant
+import all PowerGap.FrontEighteenthPairProjection
+import all PowerGap.FrontEighteenthPairPurity
+import all PowerGap.FrontEighteenthPairSlots
+import all PowerGap.FrontEighteenthPeakLight
+import all PowerGap.FrontEighteenthPowerEnd
+import all PowerGap.FrontEighteenthPowerLight
+import all PowerGap.FrontEighteenthQuietStep
+import all PowerGap.FrontEighteenthRankConclusion
+import all PowerGap.FrontEighteenthRankMotion
+import all PowerGap.FrontEighteenthResidualPath
+import all PowerGap.FrontEighteenthResidualRank
+import all PowerGap.FrontEighteenthResidualSpread
+import all PowerGap.FrontEighteenthReturnFlat
+import all PowerGap.FrontEighteenthRootLaw
+import all PowerGap.FrontEighteenthRotationTail
+import all PowerGap.FrontEighteenthSampleError
+import all PowerGap.FrontEighteenthSeedScreen
+import all PowerGap.FrontEighteenthSelectEnd
+import all PowerGap.FrontEighteenthSignSpace
+import all PowerGap.FrontEighteenthSpectralCode
+import all PowerGap.FrontEighteenthSquareEnd
+import all PowerGap.FrontEighteenthStage
+import all PowerGap.FrontEighteenthSumOperator
+import all PowerGap.FrontEighteenthThreeMass
+import all PowerGap.FrontEighteenthTileBound
+import all PowerGap.FrontEighteenthTiltFit
+import all PowerGap.FrontEighteenthTraceEnd
+import all PowerGap.FrontEighteenthTravelDesign
+import all PowerGap.FrontEighteenthTravelEnd
+import all PowerGap.FrontEighteenthTurnBad
+import all PowerGap.FrontEighteenthTurnPrice
+import all PowerGap.FrontEighteenthTurnTiny
+import all PowerGap.FrontEighteenthTwirlEnd
+import all PowerGap.FrontEighteenthTwirlShield
+import all PowerGap.FrontEighteenthTwoScreens
+import all PowerGap.FrontEighteenthWideRank
+import all PowerGap.FrontEighteenthWindowPair
+import all PowerGap.FrontNineteenthAcrossChart
+import all PowerGap.FrontNineteenthAddedFee
+import all PowerGap.FrontNineteenthArcResult
+import all PowerGap.FrontNineteenthBallConj
+import all PowerGap.FrontNineteenthBallEnd
+import all PowerGap.FrontNineteenthBandAction
+import all PowerGap.FrontNineteenthBandCap
+import all PowerGap.FrontNineteenthCapture
+import all PowerGap.FrontNineteenthCellPower
+import all PowerGap.FrontNineteenthChartEnergy
+import all PowerGap.FrontNineteenthCommonScale
+import all PowerGap.FrontNineteenthDescentEnd
+import all PowerGap.FrontNineteenthDetectRebase
+import all PowerGap.FrontNineteenthDetectStart
+import all PowerGap.FrontNineteenthEnergyBucket
+import all PowerGap.FrontNineteenthEnergyTariff
+import all PowerGap.FrontNineteenthExactBand
+import all PowerGap.FrontNineteenthExternalEnd
+import all PowerGap.FrontNineteenthFieldCase
+import all PowerGap.FrontNineteenthFieldEnd
+import all PowerGap.FrontNineteenthFieldFine
+import all PowerGap.FrontNineteenthForbidCuts
+import all PowerGap.FrontNineteenthFourthMass
+import all PowerGap.FrontNineteenthFullRemoval
+import all PowerGap.FrontNineteenthGridDepth
+import all PowerGap.FrontNineteenthGridEnd
+import all PowerGap.FrontNineteenthGridSavings
+import all PowerGap.FrontNineteenthHarmonic
+import all PowerGap.FrontNineteenthHit
+import all PowerGap.FrontNineteenthLineScalar
+import all PowerGap.FrontNineteenthLowFit
+import all PowerGap.FrontNineteenthLowOrders
+import all PowerGap.FrontNineteenthMassCut
+import all PowerGap.FrontNineteenthMassDiscard
+import all PowerGap.FrontNineteenthMassEnd
+import all PowerGap.FrontNineteenthMassFinal
+import all PowerGap.FrontNineteenthMassFrame
+import all PowerGap.FrontNineteenthMassScale
+import all PowerGap.FrontNineteenthMassSlots
+import all PowerGap.FrontNineteenthMassTravel
+import all PowerGap.FrontNineteenthMotionNorm
+import all PowerGap.FrontNineteenthNoFourth
+import all PowerGap.FrontNineteenthNoSample
+import all PowerGap.FrontNineteenthNormalEnd
+import all PowerGap.FrontNineteenthNormalInitial
+import all PowerGap.FrontNineteenthNormalProduct
+import all PowerGap.FrontNineteenthNormalSpread
+import all PowerGap.FrontNineteenthOneSlot
+import all PowerGap.FrontNineteenthOrderInvariant
+import all PowerGap.FrontNineteenthPairProjection
+import all PowerGap.FrontNineteenthPairPurity
+import all PowerGap.FrontNineteenthPairSlots
+import all PowerGap.FrontNineteenthPeakLight
+import all PowerGap.FrontNineteenthPowerEnd
+import all PowerGap.FrontNineteenthPowerLight
+import all PowerGap.FrontNineteenthQuietStep
+import all PowerGap.FrontNineteenthRankConclusion
+import all PowerGap.FrontNineteenthRankMotion
+import all PowerGap.FrontNineteenthResidualPath
+import all PowerGap.FrontNineteenthResidualRank
+import all PowerGap.FrontNineteenthResidualSpread
+import all PowerGap.FrontNineteenthReturnFlat
+import all PowerGap.FrontNineteenthRootLaw
+import all PowerGap.FrontNineteenthRotationTail
+import all PowerGap.FrontNineteenthSampleError
+import all PowerGap.FrontNineteenthSeedScreen
+import all PowerGap.FrontNineteenthSelectEnd
+import all PowerGap.FrontNineteenthSignSpace
+import all PowerGap.FrontNineteenthSpectralCode
+import all PowerGap.FrontNineteenthSquareEnd
+import all PowerGap.FrontNineteenthStage
+import all PowerGap.FrontNineteenthSumOperator
+import all PowerGap.FrontNineteenthThreeMass
+import all PowerGap.FrontNineteenthTileBound
+import all PowerGap.FrontNineteenthTiltFit
+import all PowerGap.FrontNineteenthTraceEnd
+import all PowerGap.FrontNineteenthTravelDesign
+import all PowerGap.FrontNineteenthTravelEnd
+import all PowerGap.FrontNineteenthTurnBad
+import all PowerGap.FrontNineteenthTurnPrice
+import all PowerGap.FrontNineteenthTurnTiny
+import all PowerGap.FrontNineteenthTwirlEnd
+import all PowerGap.FrontNineteenthTwirlShield
+import all PowerGap.FrontNineteenthTwoScreens
+import all PowerGap.FrontNineteenthWideRank
+import all PowerGap.FrontNineteenthWindowPair
+import all PowerGap.FrontSeventeenthAcrossChart
+import all PowerGap.FrontSeventeenthAddedFee
+import all PowerGap.FrontSeventeenthArcResult
+import all PowerGap.FrontSeventeenthBallConj
+import all PowerGap.FrontSeventeenthBallEnd
+import all PowerGap.FrontSeventeenthBandAction
+import all PowerGap.FrontSeventeenthBandCap
+import all PowerGap.FrontSeventeenthCapture
+import all PowerGap.FrontSeventeenthCellPower
+import all PowerGap.FrontSeventeenthChartEnergy
+import all PowerGap.FrontSeventeenthCommonScale
+import all PowerGap.FrontSeventeenthDescentEnd
+import all PowerGap.FrontSeventeenthDetectRebase
+import all PowerGap.FrontSeventeenthDetectStart
+import all PowerGap.FrontSeventeenthEnergyBucket
+import all PowerGap.FrontSeventeenthEnergyTariff
+import all PowerGap.FrontSeventeenthExactBand
+import all PowerGap.FrontSeventeenthExternalEnd
+import all PowerGap.FrontSeventeenthFieldCase
+import all PowerGap.FrontSeventeenthFieldEnd
+import all PowerGap.FrontSeventeenthFieldFine
+import all PowerGap.FrontSeventeenthForbidCuts
+import all PowerGap.FrontSeventeenthFourthMass
+import all PowerGap.FrontSeventeenthFullRemoval
+import all PowerGap.FrontSeventeenthGridDepth
+import all PowerGap.FrontSeventeenthGridEnd
+import all PowerGap.FrontSeventeenthGridSavings
+import all PowerGap.FrontSeventeenthHarmonic
+import all PowerGap.FrontSeventeenthHit
+import all PowerGap.FrontSeventeenthLineScalar
+import all PowerGap.FrontSeventeenthLowFit
+import all PowerGap.FrontSeventeenthLowOrders
+import all PowerGap.FrontSeventeenthMassCut
+import all PowerGap.FrontSeventeenthMassDiscard
+import all PowerGap.FrontSeventeenthMassEnd
+import all PowerGap.FrontSeventeenthMassFinal
+import all PowerGap.FrontSeventeenthMassFrame
+import all PowerGap.FrontSeventeenthMassScale
+import all PowerGap.FrontSeventeenthMassSlots
+import all PowerGap.FrontSeventeenthMassTravel
+import all PowerGap.FrontSeventeenthMotionNorm
+import all PowerGap.FrontSeventeenthNoFourth
+import all PowerGap.FrontSeventeenthNoSample
+import all PowerGap.FrontSeventeenthNormalEnd
+import all PowerGap.FrontSeventeenthNormalInitial
+import all PowerGap.FrontSeventeenthNormalProduct
+import all PowerGap.FrontSeventeenthNormalSpread
+import all PowerGap.FrontSeventeenthOneSlot
+import all PowerGap.FrontSeventeenthOrderInvariant
+import all PowerGap.FrontSeventeenthPairProjection
+import all PowerGap.FrontSeventeenthPairPurity
+import all PowerGap.FrontSeventeenthPairSlots
+import all PowerGap.FrontSeventeenthPeakLight
+import all PowerGap.FrontSeventeenthPowerEnd
+import all PowerGap.FrontSeventeenthPowerLight
+import all PowerGap.FrontSeventeenthQuietStep
+import all PowerGap.FrontSeventeenthRankConclusion
+import all PowerGap.FrontSeventeenthRankMotion
+import all PowerGap.FrontSeventeenthResidualPath
+import all PowerGap.FrontSeventeenthResidualRank
+import all PowerGap.FrontSeventeenthResidualSpread
+import all PowerGap.FrontSeventeenthReturnFlat
+import all PowerGap.FrontSeventeenthRootLaw
+import all PowerGap.FrontSeventeenthRotationTail
+import all PowerGap.FrontSeventeenthSampleError
+import all PowerGap.FrontSeventeenthSeedScreen
+import all PowerGap.FrontSeventeenthSelectEnd
+import all PowerGap.FrontSeventeenthSignSpace
+import all PowerGap.FrontSeventeenthSpectralCode
+import all PowerGap.FrontSeventeenthSquareEnd
+import all PowerGap.FrontSeventeenthStage
+import all PowerGap.FrontSeventeenthSumOperator
+import all PowerGap.FrontSeventeenthThreeMass
+import all PowerGap.FrontSeventeenthTileBound
+import all PowerGap.FrontSeventeenthTiltFit
+import all PowerGap.FrontSeventeenthTraceEnd
+import all PowerGap.FrontSeventeenthTravelDesign
+import all PowerGap.FrontSeventeenthTravelEnd
+import all PowerGap.FrontSeventeenthTurnBad
+import all PowerGap.FrontSeventeenthTurnPrice
+import all PowerGap.FrontSeventeenthTurnTiny
+import all PowerGap.FrontSeventeenthTwirlEnd
+import all PowerGap.FrontSeventeenthTwirlShield
+import all PowerGap.FrontSeventeenthTwoScreens
+import all PowerGap.FrontSeventeenthWideRank
+import all PowerGap.FrontSeventeenthWindowPair
+import all PowerGap.FrontTwentiethAcrossChart
+import all PowerGap.FrontTwentiethAddedFee
+import all PowerGap.FrontTwentiethArcResult
+import all PowerGap.FrontTwentiethBallConj
+import all PowerGap.FrontTwentiethBallEnd
+import all PowerGap.FrontTwentiethBandAction
+import all PowerGap.FrontTwentiethBandCap
+import all PowerGap.FrontTwentiethCapture
+import all PowerGap.FrontTwentiethCellPower
+import all PowerGap.FrontTwentiethChartEnergy
+import all PowerGap.FrontTwentiethCommonScale
+import all PowerGap.FrontTwentiethDescentEnd
+import all PowerGap.FrontTwentiethDetectRebase
+import all PowerGap.FrontTwentiethDetectStart
+import all PowerGap.FrontTwentiethEnergyBucket
+import all PowerGap.FrontTwentiethEnergyTariff
+import all PowerGap.FrontTwentiethExactBand
+import all PowerGap.FrontTwentiethExternalEnd
+import all PowerGap.FrontTwentiethFieldCase
+import all PowerGap.FrontTwentiethFieldEnd
+import all PowerGap.FrontTwentiethFieldFine
+import all PowerGap.FrontTwentiethForbidCuts
+import all PowerGap.FrontTwentiethFourthMass
+import all PowerGap.FrontTwentiethFullRemoval
+import all PowerGap.FrontTwentiethGridDepth
+import all PowerGap.FrontTwentiethGridEnd
+import all PowerGap.FrontTwentiethGridSavings
+import all PowerGap.FrontTwentiethHarmonic
+import all PowerGap.FrontTwentiethHit
+import all PowerGap.FrontTwentiethLineScalar
+import all PowerGap.FrontTwentiethLowFit
+import all PowerGap.FrontTwentiethLowOrders
+import all PowerGap.FrontTwentiethMassCut
+import all PowerGap.FrontTwentiethMassDiscard
+import all PowerGap.FrontTwentiethMassEnd
+import all PowerGap.FrontTwentiethMassFinal
+import all PowerGap.FrontTwentiethMassFrame
+import all PowerGap.FrontTwentiethMassScale
+import all PowerGap.FrontTwentiethMassSlots
+import all PowerGap.FrontTwentiethMassTravel
+import all PowerGap.FrontTwentiethMotionNorm
+import all PowerGap.FrontTwentiethNoFourth
+import all PowerGap.FrontTwentiethNoSample
+import all PowerGap.FrontTwentiethNormalEnd
+import all PowerGap.FrontTwentiethNormalInitial
+import all PowerGap.FrontTwentiethNormalProduct
+import all PowerGap.FrontTwentiethNormalSpread
+import all PowerGap.FrontTwentiethOneSlot
+import all PowerGap.FrontTwentiethOrderInvariant
+import all PowerGap.FrontTwentiethPairProjection
+import all PowerGap.FrontTwentiethPairPurity
+import all PowerGap.FrontTwentiethPairSlots
+import all PowerGap.FrontTwentiethPeakLight
+import all PowerGap.FrontTwentiethPowerEnd
+import all PowerGap.FrontTwentiethPowerLight
+import all PowerGap.FrontTwentiethQuietStep
+import all PowerGap.FrontTwentiethRankConclusion
+import all PowerGap.FrontTwentiethRankMotion
+import all PowerGap.FrontTwentiethResidualPath
+import all PowerGap.FrontTwentiethResidualRank
+import all PowerGap.FrontTwentiethResidualSpread
+import all PowerGap.FrontTwentiethReturnFlat
+import all PowerGap.FrontTwentiethRootLaw
+import all PowerGap.FrontTwentiethRotationTail
+import all PowerGap.FrontTwentiethSampleError
+import all PowerGap.FrontTwentiethSeedScreen
+import all PowerGap.FrontTwentiethSelectEnd
+import all PowerGap.FrontTwentiethSignSpace
+import all PowerGap.FrontTwentiethSpectralCode
+import all PowerGap.FrontTwentiethSquareEnd
+import all PowerGap.FrontTwentiethStage
+import all PowerGap.FrontTwentiethSumOperator
+import all PowerGap.FrontTwentiethThreeMass
+import all PowerGap.FrontTwentiethTileBound
+import all PowerGap.FrontTwentiethTiltFit
+import all PowerGap.FrontTwentiethTraceEnd
+import all PowerGap.FrontTwentiethTravelDesign
+import all PowerGap.FrontTwentiethTravelEnd
+import all PowerGap.FrontTwentiethTurnBad
+import all PowerGap.FrontTwentiethTurnPrice
+import all PowerGap.FrontTwentiethTurnTiny
+import all PowerGap.FrontTwentiethTwirlEnd
+import all PowerGap.FrontTwentiethTwirlShield
+import all PowerGap.FrontTwentiethTwoScreens
+import all PowerGap.FrontTwentiethWideRank
+import all PowerGap.FrontTwentiethWindowPair
+import all PowerGap.FrontTwentyFirstAcrossChart
+import all PowerGap.FrontTwentyFirstAddedFee
+import all PowerGap.FrontTwentyFirstArcResult
+import all PowerGap.FrontTwentyFirstBallConj
+import all PowerGap.FrontTwentyFirstBallEnd
+import all PowerGap.FrontTwentyFirstBandAction
+import all PowerGap.FrontTwentyFirstBandCap
+import all PowerGap.FrontTwentyFirstCapture
+import all PowerGap.FrontTwentyFirstCellPower
+import all PowerGap.FrontTwentyFirstChartEnergy
+import all PowerGap.FrontTwentyFirstCommonScale
+import all PowerGap.FrontTwentyFirstDescentEnd
+import all PowerGap.FrontTwentyFirstDetectRebase
+import all PowerGap.FrontTwentyFirstDetectStart
+import all PowerGap.FrontTwentyFirstEnergyBucket
+import all PowerGap.FrontTwentyFirstEnergyTariff
+import all PowerGap.FrontTwentyFirstExactBand
+import all PowerGap.FrontTwentyFirstExternalEnd
+import all PowerGap.FrontTwentyFirstFieldCase
+import all PowerGap.FrontTwentyFirstFieldEnd
+import all PowerGap.FrontTwentyFirstFieldFine
+import all PowerGap.FrontTwentyFirstForbidCuts
+import all PowerGap.FrontTwentyFirstFourthMass
+import all PowerGap.FrontTwentyFirstFullRemoval
+import all PowerGap.FrontTwentyFirstGridDepth
+import all PowerGap.FrontTwentyFirstGridEnd
+import all PowerGap.FrontTwentyFirstGridSavings
+import all PowerGap.FrontTwentyFirstHarmonic
+import all PowerGap.FrontTwentyFirstHit
+import all PowerGap.FrontTwentyFirstLineScalar
+import all PowerGap.FrontTwentyFirstLowFit
+import all PowerGap.FrontTwentyFirstLowOrders
+import all PowerGap.FrontTwentyFirstMassCut
+import all PowerGap.FrontTwentyFirstMassDiscard
+import all PowerGap.FrontTwentyFirstMassEnd
+import all PowerGap.FrontTwentyFirstMassFinal
+import all PowerGap.FrontTwentyFirstMassFrame
+import all PowerGap.FrontTwentyFirstMassScale
+import all PowerGap.FrontTwentyFirstMassSlots
+import all PowerGap.FrontTwentyFirstMassTravel
+import all PowerGap.FrontTwentyFirstMotionNorm
+import all PowerGap.FrontTwentyFirstNoFourth
+import all PowerGap.FrontTwentyFirstNoSample
+import all PowerGap.FrontTwentyFirstNormalEnd
+import all PowerGap.FrontTwentyFirstNormalInitial
+import all PowerGap.FrontTwentyFirstNormalProduct
+import all PowerGap.FrontTwentyFirstNormalSpread
+import all PowerGap.FrontTwentyFirstOneSlot
+import all PowerGap.FrontTwentyFirstOrderInvariant
+import all PowerGap.FrontTwentyFirstPairProjection
+import all PowerGap.FrontTwentyFirstPairPurity
+import all PowerGap.FrontTwentyFirstPairSlots
+import all PowerGap.FrontTwentyFirstPeakLight
+import all PowerGap.FrontTwentyFirstPowerEnd
+import all PowerGap.FrontTwentyFirstPowerLight
+import all PowerGap.FrontTwentyFirstQuietStep
+import all PowerGap.FrontTwentyFirstRankConclusion
+import all PowerGap.FrontTwentyFirstRankMotion
+import all PowerGap.FrontTwentyFirstResidualPath
+import all PowerGap.FrontTwentyFirstResidualRank
+import all PowerGap.FrontTwentyFirstResidualSpread
+import all PowerGap.FrontTwentyFirstReturnFlat
+import all PowerGap.FrontTwentyFirstRootLaw
+import all PowerGap.FrontTwentyFirstRotationTail
+import all PowerGap.FrontTwentyFirstSampleError
+import all PowerGap.FrontTwentyFirstSeedScreen
+import all PowerGap.FrontTwentyFirstSelectEnd
+import all PowerGap.FrontTwentyFirstSignSpace
+import all PowerGap.FrontTwentyFirstSpectralCode
+import all PowerGap.FrontTwentyFirstSquareEnd
+import all PowerGap.FrontTwentyFirstStage
+import all PowerGap.FrontTwentyFirstSumOperator
+import all PowerGap.FrontTwentyFirstThreeMass
+import all PowerGap.FrontTwentyFirstTileBound
+import all PowerGap.FrontTwentyFirstTiltFit
+import all PowerGap.FrontTwentyFirstTraceEnd
+import all PowerGap.FrontTwentyFirstTravelDesign
+import all PowerGap.FrontTwentyFirstTravelEnd
+import all PowerGap.FrontTwentyFirstTurnBad
+import all PowerGap.FrontTwentyFirstTurnPrice
+import all PowerGap.FrontTwentyFirstTurnTiny
+import all PowerGap.FrontTwentyFirstTwirlEnd
+import all PowerGap.FrontTwentyFirstTwirlShield
+import all PowerGap.FrontTwentyFirstTwoScreens
+import all PowerGap.FrontTwentyFirstWideRank
+import all PowerGap.FrontTwentyFirstWindowPair
+import all PowerGap.StrideCeiling
+import all PowerGap.StrideClock
+import all PowerGap.StrideCosts
+import all PowerGap.StrideEntry
+import all PowerGap.StrideEnv
+import all PowerGap.StrideExact
+import all PowerGap.StrideFinish
+import all PowerGap.StrideFloor
+import all PowerGap.StrideGrid
+import all PowerGap.StrideLength
+import all PowerGap.StrideMake
+import all PowerGap.StridePacking
+import all PowerGap.StridePrec
+import all PowerGap.StridePrice
+import all PowerGap.StridePrior
+import all PowerGap.StrideReal
+import all PowerGap.StrideReduce
+import all PowerGap.StrideScale
+import all PowerGap.StrideSelect
+import all PowerGap.StrideTally
+import all PowerGap.StrideTools
+import all PowerGap.StrideUnit
+import all PowerGap.StrideUpgrade
+import all PowerGap.StrideWide
+import all PowerGap.FrontJoinedLaw
+import all PowerGap.FrontProjected
+import all PowerGap.FrontTwentyFifthAcrossChart
+import all PowerGap.FrontTwentyFifthAddedFee
+import all PowerGap.FrontTwentyFifthArcResult
+import all PowerGap.FrontTwentyFifthBallConj
+import all PowerGap.FrontTwentyFifthBallEnd
+import all PowerGap.FrontTwentyFifthBandAction
+import all PowerGap.FrontTwentyFifthBandCap
+import all PowerGap.FrontTwentyFifthCapture
+import all PowerGap.FrontTwentyFifthCellPower
+import all PowerGap.FrontTwentyFifthChartEnergy
+import all PowerGap.FrontTwentyFifthCommEnd
+import all PowerGap.FrontTwentyFifthCommonScale
+import all PowerGap.FrontTwentyFifthDescentEnd
+import all PowerGap.FrontTwentyFifthDetectRebase
+import all PowerGap.FrontTwentyFifthDetectStart
+import all PowerGap.FrontTwentyFifthEnergyBucket
+import all PowerGap.FrontTwentyFifthEnergyTariff
+import all PowerGap.FrontTwentyFifthExactBand
+import all PowerGap.FrontTwentyFifthExternalEnd
+import all PowerGap.FrontTwentyFifthFieldCase
+import all PowerGap.FrontTwentyFifthFieldEnd
+import all PowerGap.FrontTwentyFifthFieldFine
+import all PowerGap.FrontTwentyFifthForbidCuts
+import all PowerGap.FrontTwentyFifthFourthMass
+import all PowerGap.FrontTwentyFifthFullRemoval
+import all PowerGap.FrontTwentyFifthGridDepth
+import all PowerGap.FrontTwentyFifthGridEnd
+import all PowerGap.FrontTwentyFifthGridSavings
+import all PowerGap.FrontTwentyFifthHarmonic
+import all PowerGap.FrontTwentyFifthHit
+import all PowerGap.FrontTwentyFifthLateScreen
+import all PowerGap.FrontTwentyFifthLineScalar
+import all PowerGap.FrontTwentyFifthLowFit
+import all PowerGap.FrontTwentyFifthLowOrders
+import all PowerGap.FrontTwentyFifthMassCut
+import all PowerGap.FrontTwentyFifthMassDiscard
+import all PowerGap.FrontTwentyFifthMassEnd
+import all PowerGap.FrontTwentyFifthMassFinal
+import all PowerGap.FrontTwentyFifthMassFrame
+import all PowerGap.FrontTwentyFifthMassScale
+import all PowerGap.FrontTwentyFifthMassSlots
+import all PowerGap.FrontTwentyFifthMassTravel
+import all PowerGap.FrontTwentyFifthMotionNorm
+import all PowerGap.FrontTwentyFifthNoFourth
+import all PowerGap.FrontTwentyFifthNoSample
+import all PowerGap.FrontTwentyFifthNormalEnd
+import all PowerGap.FrontTwentyFifthNormalInitial
+import all PowerGap.FrontTwentyFifthNormalProduct
+import all PowerGap.FrontTwentyFifthNormalSpread
+import all PowerGap.FrontTwentyFifthOneSlot
+import all PowerGap.FrontTwentyFifthOrderInvariant
+import all PowerGap.FrontTwentyFifthPairProjection
+import all PowerGap.FrontTwentyFifthPairPurity
+import all PowerGap.FrontTwentyFifthPairSlots
+import all PowerGap.FrontTwentyFifthPeakLight
+import all PowerGap.FrontTwentyFifthPhaseUnit
+import all PowerGap.FrontTwentyFifthPowerEnd
+import all PowerGap.FrontTwentyFifthPowerLight
+import all PowerGap.FrontTwentyFifthQuietBoth
+import all PowerGap.FrontTwentyFifthQuietStep
+import all PowerGap.FrontTwentyFifthRankConclusion
+import all PowerGap.FrontTwentyFifthRankMotion
+import all PowerGap.FrontTwentyFifthRenewal
+import all PowerGap.FrontTwentyFifthResidualPath
+import all PowerGap.FrontTwentyFifthResidualRank
+import all PowerGap.FrontTwentyFifthResidualSpread
+import all PowerGap.FrontTwentyFifthReturnFlat
+import all PowerGap.FrontTwentyFifthRootLaw
+import all PowerGap.FrontTwentyFifthRotationTail
+import all PowerGap.FrontTwentyFifthSampleError
+import all PowerGap.FrontTwentyFifthSeedScreen
+import all PowerGap.FrontTwentyFifthSelectEnd
+import all PowerGap.FrontTwentyFifthSignSpace
+import all PowerGap.FrontTwentyFifthSpectralCode
+import all PowerGap.FrontTwentyFifthSquareEnd
+import all PowerGap.FrontTwentyFifthStage
+import all PowerGap.FrontTwentyFifthStrongLaw
+import all PowerGap.FrontTwentyFifthSumOperator
+import all PowerGap.FrontTwentyFifthThreeMass
+import all PowerGap.FrontTwentyFifthTileBound
+import all PowerGap.FrontTwentyFifthTiltFit
+import all PowerGap.FrontTwentyFifthTraceEnd
+import all PowerGap.FrontTwentyFifthTravelDesign
+import all PowerGap.FrontTwentyFifthTravelEnd
+import all PowerGap.FrontTwentyFifthTurnBad
+import all PowerGap.FrontTwentyFifthTurnPrice
+import all PowerGap.FrontTwentyFifthTurnTiny
+import all PowerGap.FrontTwentyFifthTwirlEnd
+import all PowerGap.FrontTwentyFifthTwirlShield
+import all PowerGap.FrontTwentyFifthTwoScreens
+import all PowerGap.FrontTwentyFifthWideRank
+import all PowerGap.FrontTwentyFifthWindowPair
+import all PowerGap.FrontTwentyFourthAcrossChart
+import all PowerGap.FrontTwentyFourthAddedFee
+import all PowerGap.FrontTwentyFourthArcResult
+import all PowerGap.FrontTwentyFourthBallConj
+import all PowerGap.FrontTwentyFourthBallEnd
+import all PowerGap.FrontTwentyFourthBandAction
+import all PowerGap.FrontTwentyFourthBandCap
+import all PowerGap.FrontTwentyFourthCapture
+import all PowerGap.FrontTwentyFourthCellPower
+import all PowerGap.FrontTwentyFourthChartEnergy
+import all PowerGap.FrontTwentyFourthCommEnd
+import all PowerGap.FrontTwentyFourthCommonScale
+import all PowerGap.FrontTwentyFourthDescentEnd
+import all PowerGap.FrontTwentyFourthDetectRebase
+import all PowerGap.FrontTwentyFourthDetectStart
+import all PowerGap.FrontTwentyFourthEnergyBucket
+import all PowerGap.FrontTwentyFourthEnergyTariff
+import all PowerGap.FrontTwentyFourthExactBand
+import all PowerGap.FrontTwentyFourthExternalEnd
+import all PowerGap.FrontTwentyFourthFieldCase
+import all PowerGap.FrontTwentyFourthFieldEnd
+import all PowerGap.FrontTwentyFourthFieldFine
+import all PowerGap.FrontTwentyFourthForbidCuts
+import all PowerGap.FrontTwentyFourthFourthMass
+import all PowerGap.FrontTwentyFourthFullRemoval
+import all PowerGap.FrontTwentyFourthGridDepth
+import all PowerGap.FrontTwentyFourthGridEnd
+import all PowerGap.FrontTwentyFourthGridSavings
+import all PowerGap.FrontTwentyFourthHarmonic
+import all PowerGap.FrontTwentyFourthHit
+import all PowerGap.FrontTwentyFourthLateScreen
+import all PowerGap.FrontTwentyFourthLineScalar
+import all PowerGap.FrontTwentyFourthLowFit
+import all PowerGap.FrontTwentyFourthLowOrders
+import all PowerGap.FrontTwentyFourthMassCut
+import all PowerGap.FrontTwentyFourthMassDiscard
+import all PowerGap.FrontTwentyFourthMassEnd
+import all PowerGap.FrontTwentyFourthMassFinal
+import all PowerGap.FrontTwentyFourthMassFrame
+import all PowerGap.FrontTwentyFourthMassScale
+import all PowerGap.FrontTwentyFourthMassSlots
+import all PowerGap.FrontTwentyFourthMassTravel
+import all PowerGap.FrontTwentyFourthMotionNorm
+import all PowerGap.FrontTwentyFourthNoFourth
+import all PowerGap.FrontTwentyFourthNoSample
+import all PowerGap.FrontTwentyFourthNormalEnd
+import all PowerGap.FrontTwentyFourthNormalInitial
+import all PowerGap.FrontTwentyFourthNormalProduct
+import all PowerGap.FrontTwentyFourthNormalSpread
+import all PowerGap.FrontTwentyFourthOneSlot
+import all PowerGap.FrontTwentyFourthOrderInvariant
+import all PowerGap.FrontTwentyFourthPairProjection
+import all PowerGap.FrontTwentyFourthPairPurity
+import all PowerGap.FrontTwentyFourthPairSlots
+import all PowerGap.FrontTwentyFourthPeakLight
+import all PowerGap.FrontTwentyFourthPhaseUnit
+import all PowerGap.FrontTwentyFourthPowerEnd
+import all PowerGap.FrontTwentyFourthPowerLight
+import all PowerGap.FrontTwentyFourthQuietBoth
+import all PowerGap.FrontTwentyFourthQuietStep
+import all PowerGap.FrontTwentyFourthRankConclusion
+import all PowerGap.FrontTwentyFourthRankMotion
+import all PowerGap.FrontTwentyFourthRenewal
+import all PowerGap.FrontTwentyFourthResidualPath
+import all PowerGap.FrontTwentyFourthResidualRank
+import all PowerGap.FrontTwentyFourthResidualSpread
+import all PowerGap.FrontTwentyFourthReturnFlat
+import all PowerGap.FrontTwentyFourthRootLaw
+import all PowerGap.FrontTwentyFourthRotationTail
+import all PowerGap.FrontTwentyFourthSampleError
+import all PowerGap.FrontTwentyFourthSeedScreen
+import all PowerGap.FrontTwentyFourthSelectEnd
+import all PowerGap.FrontTwentyFourthSignSpace
+import all PowerGap.FrontTwentyFourthSpectralCode
+import all PowerGap.FrontTwentyFourthSquareEnd
+import all PowerGap.FrontTwentyFourthStage
+import all PowerGap.FrontTwentyFourthStrongLaw
+import all PowerGap.FrontTwentyFourthSumOperator
+import all PowerGap.FrontTwentyFourthThreeMass
+import all PowerGap.FrontTwentyFourthTileBound
+import all PowerGap.FrontTwentyFourthTiltFit
+import all PowerGap.FrontTwentyFourthTraceEnd
+import all PowerGap.FrontTwentyFourthTravelDesign
+import all PowerGap.FrontTwentyFourthTravelEnd
+import all PowerGap.FrontTwentyFourthTurnBad
+import all PowerGap.FrontTwentyFourthTurnPrice
+import all PowerGap.FrontTwentyFourthTurnTiny
+import all PowerGap.FrontTwentyFourthTwirlEnd
+import all PowerGap.FrontTwentyFourthTwirlShield
+import all PowerGap.FrontTwentyFourthTwoScreens
+import all PowerGap.FrontTwentyFourthWideRank
+import all PowerGap.FrontTwentyFourthWindowPair
+import all PowerGap.FrontTwentySecondAcrossChart
+import all PowerGap.FrontTwentySecondAddedFee
+import all PowerGap.FrontTwentySecondArcResult
+import all PowerGap.FrontTwentySecondBallConj
+import all PowerGap.FrontTwentySecondBallEnd
+import all PowerGap.FrontTwentySecondBandAction
+import all PowerGap.FrontTwentySecondBandCap
+import all PowerGap.FrontTwentySecondCapture
+import all PowerGap.FrontTwentySecondCellPower
+import all PowerGap.FrontTwentySecondChartEnergy
+import all PowerGap.FrontTwentySecondCommEnd
+import all PowerGap.FrontTwentySecondCommonScale
+import all PowerGap.FrontTwentySecondDescentEnd
+import all PowerGap.FrontTwentySecondDetectRebase
+import all PowerGap.FrontTwentySecondDetectStart
+import all PowerGap.FrontTwentySecondEnergyBucket
+import all PowerGap.FrontTwentySecondEnergyTariff
+import all PowerGap.FrontTwentySecondExactBand
+import all PowerGap.FrontTwentySecondExternalEnd
+import all PowerGap.FrontTwentySecondFieldCase
+import all PowerGap.FrontTwentySecondFieldEnd
+import all PowerGap.FrontTwentySecondFieldFine
+import all PowerGap.FrontTwentySecondForbidCuts
+import all PowerGap.FrontTwentySecondFourthMass
+import all PowerGap.FrontTwentySecondFullRemoval
+import all PowerGap.FrontTwentySecondGridDepth
+import all PowerGap.FrontTwentySecondGridEnd
+import all PowerGap.FrontTwentySecondGridSavings
+import all PowerGap.FrontTwentySecondHarmonic
+import all PowerGap.FrontTwentySecondHit
+import all PowerGap.FrontTwentySecondLateScreen
+import all PowerGap.FrontTwentySecondLineScalar
+import all PowerGap.FrontTwentySecondLowFit
+import all PowerGap.FrontTwentySecondLowOrders
+import all PowerGap.FrontTwentySecondMassCut
+import all PowerGap.FrontTwentySecondMassDiscard
+import all PowerGap.FrontTwentySecondMassEnd
+import all PowerGap.FrontTwentySecondMassFinal
+import all PowerGap.FrontTwentySecondMassFrame
+import all PowerGap.FrontTwentySecondMassScale
+import all PowerGap.FrontTwentySecondMassSlots
+import all PowerGap.FrontTwentySecondMassTravel
+import all PowerGap.FrontTwentySecondMotionNorm
+import all PowerGap.FrontTwentySecondNoFourth
+import all PowerGap.FrontTwentySecondNoSample
+import all PowerGap.FrontTwentySecondNormalEnd
+import all PowerGap.FrontTwentySecondNormalInitial
+import all PowerGap.FrontTwentySecondNormalProduct
+import all PowerGap.FrontTwentySecondNormalSpread
+import all PowerGap.FrontTwentySecondOneSlot
+import all PowerGap.FrontTwentySecondOrderInvariant
+import all PowerGap.FrontTwentySecondPairProjection
+import all PowerGap.FrontTwentySecondPairPurity
+import all PowerGap.FrontTwentySecondPairSlots
+import all PowerGap.FrontTwentySecondPeakLight
+import all PowerGap.FrontTwentySecondPhaseUnit
+import all PowerGap.FrontTwentySecondPowerEnd
+import all PowerGap.FrontTwentySecondPowerLight
+import all PowerGap.FrontTwentySecondQuietBoth
+import all PowerGap.FrontTwentySecondQuietStep
+import all PowerGap.FrontTwentySecondRankConclusion
+import all PowerGap.FrontTwentySecondRankMotion
+import all PowerGap.FrontTwentySecondRenewal
+import all PowerGap.FrontTwentySecondResidualPath
+import all PowerGap.FrontTwentySecondResidualRank
+import all PowerGap.FrontTwentySecondResidualSpread
+import all PowerGap.FrontTwentySecondReturnFlat
+import all PowerGap.FrontTwentySecondRootLaw
+import all PowerGap.FrontTwentySecondRotationTail
+import all PowerGap.FrontTwentySecondSampleError
+import all PowerGap.FrontTwentySecondSeedScreen
+import all PowerGap.FrontTwentySecondSelectEnd
+import all PowerGap.FrontTwentySecondSignSpace
+import all PowerGap.FrontTwentySecondSpectralCode
+import all PowerGap.FrontTwentySecondSquareEnd
+import all PowerGap.FrontTwentySecondStage
+import all PowerGap.FrontTwentySecondStrongLaw
+import all PowerGap.FrontTwentySecondSumOperator
+import all PowerGap.FrontTwentySecondThreeMass
+import all PowerGap.FrontTwentySecondTileBound
+import all PowerGap.FrontTwentySecondTiltFit
+import all PowerGap.FrontTwentySecondTraceEnd
+import all PowerGap.FrontTwentySecondTravelDesign
+import all PowerGap.FrontTwentySecondTravelEnd
+import all PowerGap.FrontTwentySecondTurnBad
+import all PowerGap.FrontTwentySecondTurnPrice
+import all PowerGap.FrontTwentySecondTurnTiny
+import all PowerGap.FrontTwentySecondTwirlEnd
+import all PowerGap.FrontTwentySecondTwirlShield
+import all PowerGap.FrontTwentySecondTwoScreens
+import all PowerGap.FrontTwentySecondWideRank
+import all PowerGap.FrontTwentySecondWindowPair
+import all PowerGap.FrontTwentySixthAcrossChart
+import all PowerGap.FrontTwentySixthAddedFee
+import all PowerGap.FrontTwentySixthArcResult
+import all PowerGap.FrontTwentySixthBallConj
+import all PowerGap.FrontTwentySixthBallEnd
+import all PowerGap.FrontTwentySixthBandAction
+import all PowerGap.FrontTwentySixthBandCap
+import all PowerGap.FrontTwentySixthCapture
+import all PowerGap.FrontTwentySixthCellPower
+import all PowerGap.FrontTwentySixthChartEnergy
+import all PowerGap.FrontTwentySixthCommEnd
+import all PowerGap.FrontTwentySixthCommonScale
+import all PowerGap.FrontTwentySixthDescentEnd
+import all PowerGap.FrontTwentySixthDetectRebase
+import all PowerGap.FrontTwentySixthDetectStart
+import all PowerGap.FrontTwentySixthEnergyBucket
+import all PowerGap.FrontTwentySixthEnergyTariff
+import all PowerGap.FrontTwentySixthExactBand
+import all PowerGap.FrontTwentySixthExternalEnd
+import all PowerGap.FrontTwentySixthFieldCase
+import all PowerGap.FrontTwentySixthFieldEnd
+import all PowerGap.FrontTwentySixthFieldFine
+import all PowerGap.FrontTwentySixthForbidCuts
+import all PowerGap.FrontTwentySixthFourthMass
+import all PowerGap.FrontTwentySixthFullRemoval
+import all PowerGap.FrontTwentySixthGridDepth
+import all PowerGap.FrontTwentySixthGridEnd
+import all PowerGap.FrontTwentySixthGridSavings
+import all PowerGap.FrontTwentySixthHarmonic
+import all PowerGap.FrontTwentySixthHit
+import all PowerGap.FrontTwentySixthLateScreen
+import all PowerGap.FrontTwentySixthLineScalar
+import all PowerGap.FrontTwentySixthLowFit
+import all PowerGap.FrontTwentySixthLowOrders
+import all PowerGap.FrontTwentySixthMassCut
+import all PowerGap.FrontTwentySixthMassDiscard
+import all PowerGap.FrontTwentySixthMassEnd
+import all PowerGap.FrontTwentySixthMassFinal
+import all PowerGap.FrontTwentySixthMassFrame
+import all PowerGap.FrontTwentySixthMassScale
+import all PowerGap.FrontTwentySixthMassSlots
+import all PowerGap.FrontTwentySixthMassTravel
+import all PowerGap.FrontTwentySixthMotionNorm
+import all PowerGap.FrontTwentySixthNoFourth
+import all PowerGap.FrontTwentySixthNoSample
+import all PowerGap.FrontTwentySixthNormalEnd
+import all PowerGap.FrontTwentySixthNormalInitial
+import all PowerGap.FrontTwentySixthNormalProduct
+import all PowerGap.FrontTwentySixthNormalSpread
+import all PowerGap.FrontTwentySixthOneSlot
+import all PowerGap.FrontTwentySixthOrderInvariant
+import all PowerGap.FrontTwentySixthPairProjection
+import all PowerGap.FrontTwentySixthPairPurity
+import all PowerGap.FrontTwentySixthPairSlots
+import all PowerGap.FrontTwentySixthPeakLight
+import all PowerGap.FrontTwentySixthPhaseUnit
+import all PowerGap.FrontTwentySixthPowerEnd
+import all PowerGap.FrontTwentySixthPowerLight
+import all PowerGap.FrontTwentySixthQuietBoth
+import all PowerGap.FrontTwentySixthQuietStep
+import all PowerGap.FrontTwentySixthRankConclusion
+import all PowerGap.FrontTwentySixthRankMotion
+import all PowerGap.FrontTwentySixthRenewal
+import all PowerGap.FrontTwentySixthResidualPath
+import all PowerGap.FrontTwentySixthResidualRank
+import all PowerGap.FrontTwentySixthResidualSpread
+import all PowerGap.FrontTwentySixthReturnFlat
+import all PowerGap.FrontTwentySixthRootLaw
+import all PowerGap.FrontTwentySixthRotationTail
+import all PowerGap.FrontTwentySixthSampleError
+import all PowerGap.FrontTwentySixthSeedScreen
+import all PowerGap.FrontTwentySixthSelectEnd
+import all PowerGap.FrontTwentySixthSignSpace
+import all PowerGap.FrontTwentySixthSpectralCode
+import all PowerGap.FrontTwentySixthSquareEnd
+import all PowerGap.FrontTwentySixthStage
+import all PowerGap.FrontTwentySixthStrongLaw
+import all PowerGap.FrontTwentySixthSumOperator
+import all PowerGap.FrontTwentySixthThreeMass
+import all PowerGap.FrontTwentySixthTileBound
+import all PowerGap.FrontTwentySixthTiltFit
+import all PowerGap.FrontTwentySixthTraceEnd
+import all PowerGap.FrontTwentySixthTravelDesign
+import all PowerGap.FrontTwentySixthTravelEnd
+import all PowerGap.FrontTwentySixthTurnBad
+import all PowerGap.FrontTwentySixthTurnPrice
+import all PowerGap.FrontTwentySixthTurnTiny
+import all PowerGap.FrontTwentySixthTwirlEnd
+import all PowerGap.FrontTwentySixthTwirlShield
+import all PowerGap.FrontTwentySixthTwoScreens
+import all PowerGap.FrontTwentySixthWideRank
+import all PowerGap.FrontTwentySixthWindowPair
+import all PowerGap.FrontTwentyThirdAcrossChart
+import all PowerGap.FrontTwentyThirdAddedFee
+import all PowerGap.FrontTwentyThirdArcResult
+import all PowerGap.FrontTwentyThirdBallConj
+import all PowerGap.FrontTwentyThirdBallEnd
+import all PowerGap.FrontTwentyThirdBandAction
+import all PowerGap.FrontTwentyThirdBandCap
+import all PowerGap.FrontTwentyThirdCapture
+import all PowerGap.FrontTwentyThirdCellPower
+import all PowerGap.FrontTwentyThirdChartEnergy
+import all PowerGap.FrontTwentyThirdCommEnd
+import all PowerGap.FrontTwentyThirdCommonScale
+import all PowerGap.FrontTwentyThirdDescentEnd
+import all PowerGap.FrontTwentyThirdDetectRebase
+import all PowerGap.FrontTwentyThirdDetectStart
+import all PowerGap.FrontTwentyThirdEnergyBucket
+import all PowerGap.FrontTwentyThirdEnergyTariff
+import all PowerGap.FrontTwentyThirdExactBand
+import all PowerGap.FrontTwentyThirdExternalEnd
+import all PowerGap.FrontTwentyThirdFieldCase
+import all PowerGap.FrontTwentyThirdFieldEnd
+import all PowerGap.FrontTwentyThirdFieldFine
+import all PowerGap.FrontTwentyThirdForbidCuts
+import all PowerGap.FrontTwentyThirdFourthMass
+import all PowerGap.FrontTwentyThirdFullRemoval
+import all PowerGap.FrontTwentyThirdGridDepth
+import all PowerGap.FrontTwentyThirdGridEnd
+import all PowerGap.FrontTwentyThirdGridSavings
+import all PowerGap.FrontTwentyThirdHarmonic
+import all PowerGap.FrontTwentyThirdHit
+import all PowerGap.FrontTwentyThirdLateScreen
+import all PowerGap.FrontTwentyThirdLineScalar
+import all PowerGap.FrontTwentyThirdLowFit
+import all PowerGap.FrontTwentyThirdLowOrders
+import all PowerGap.FrontTwentyThirdMassCut
+import all PowerGap.FrontTwentyThirdMassDiscard
+import all PowerGap.FrontTwentyThirdMassEnd
+import all PowerGap.FrontTwentyThirdMassFinal
+import all PowerGap.FrontTwentyThirdMassFrame
+import all PowerGap.FrontTwentyThirdMassScale
+import all PowerGap.FrontTwentyThirdMassSlots
+import all PowerGap.FrontTwentyThirdMassTravel
+import all PowerGap.FrontTwentyThirdMotionNorm
+import all PowerGap.FrontTwentyThirdNoFourth
+import all PowerGap.FrontTwentyThirdNoSample
+import all PowerGap.FrontTwentyThirdNormalEnd
+import all PowerGap.FrontTwentyThirdNormalInitial
+import all PowerGap.FrontTwentyThirdNormalProduct
+import all PowerGap.FrontTwentyThirdNormalSpread
+import all PowerGap.FrontTwentyThirdOneSlot
+import all PowerGap.FrontTwentyThirdOrderInvariant
+import all PowerGap.FrontTwentyThirdPairProjection
+import all PowerGap.FrontTwentyThirdPairPurity
+import all PowerGap.FrontTwentyThirdPairSlots
+import all PowerGap.FrontTwentyThirdPeakLight
+import all PowerGap.FrontTwentyThirdPhaseUnit
+import all PowerGap.FrontTwentyThirdPowerEnd
+import all PowerGap.FrontTwentyThirdPowerLight
+import all PowerGap.FrontTwentyThirdQuietBoth
+import all PowerGap.FrontTwentyThirdQuietStep
+import all PowerGap.FrontTwentyThirdRankConclusion
+import all PowerGap.FrontTwentyThirdRankMotion
+import all PowerGap.FrontTwentyThirdRenewal
+import all PowerGap.FrontTwentyThirdResidualPath
+import all PowerGap.FrontTwentyThirdResidualRank
+import all PowerGap.FrontTwentyThirdResidualSpread
+import all PowerGap.FrontTwentyThirdReturnFlat
+import all PowerGap.FrontTwentyThirdRootLaw
+import all PowerGap.FrontTwentyThirdRotationTail
+import all PowerGap.FrontTwentyThirdSampleError
+import all PowerGap.FrontTwentyThirdSeedScreen
+import all PowerGap.FrontTwentyThirdSelectEnd
+import all PowerGap.FrontTwentyThirdSignSpace
+import all PowerGap.FrontTwentyThirdSpectralCode
+import all PowerGap.FrontTwentyThirdSquareEnd
+import all PowerGap.FrontTwentyThirdStage
+import all PowerGap.FrontTwentyThirdStrongLaw
+import all PowerGap.FrontTwentyThirdSumOperator
+import all PowerGap.FrontTwentyThirdThreeMass
+import all PowerGap.FrontTwentyThirdTileBound
+import all PowerGap.FrontTwentyThirdTiltFit
+import all PowerGap.FrontTwentyThirdTraceEnd
+import all PowerGap.FrontTwentyThirdTravelDesign
+import all PowerGap.FrontTwentyThirdTravelEnd
+import all PowerGap.FrontTwentyThirdTurnBad
+import all PowerGap.FrontTwentyThirdTurnPrice
+import all PowerGap.FrontTwentyThirdTurnTiny
+import all PowerGap.FrontTwentyThirdTwirlEnd
+import all PowerGap.FrontTwentyThirdTwirlShield
+import all PowerGap.FrontTwentyThirdTwoScreens
+import all PowerGap.FrontTwentyThirdWideRank
+import all PowerGap.FrontTwentyThirdWindowPair
+import all PowerGap.PairedCeiling
+import all PowerGap.PairedClock
+import all PowerGap.PairedCosts
+import all PowerGap.PairedEntry
+import all PowerGap.PairedEnv
+import all PowerGap.PairedExact
+import all PowerGap.PairedFinish
+import all PowerGap.PairedFloor
+import all PowerGap.PairedGrid
+import all PowerGap.PairedLength
+import all PowerGap.PairedMake
+import all PowerGap.PairedPacking
+import all PowerGap.PairedPrec
+import all PowerGap.PairedPrice
+import all PowerGap.PairedPrior
+import all PowerGap.PairedReal
+import all PowerGap.PairedReduce
+import all PowerGap.PairedScale
+import all PowerGap.PairedSelect
+import all PowerGap.PairedTally
+import all PowerGap.PairedTools
+import all PowerGap.PairedUnit
+import all PowerGap.PairedUpgrade
+import all PowerGap.PairedWide
+import all PowerGap.GridJetAsk
+import all PowerGap.GridJetAxis
+import all PowerGap.GridJetBase
+import all PowerGap.GridJetBoth
+import all PowerGap.GridJetBridgeMap
+import all PowerGap.GridJetBridgeNorm
+import all PowerGap.GridJetBridgeRec
+import all PowerGap.GridJetBridgeScale
+import all PowerGap.GridJetBudget
+import all PowerGap.GridJetCard
+import all PowerGap.GridJetCoverCharge
+import all PowerGap.GridJetCoverExact
+import all PowerGap.GridJetCoverInput
+import all PowerGap.GridJetCoverLoop
+import all PowerGap.GridJetCoverMass
+import all PowerGap.GridJetCoverMean
+import all PowerGap.GridJetCoverMesh
+import all PowerGap.GridJetCoverRate
+import all PowerGap.GridJetCoverRoots
+import all PowerGap.GridJetCoverScale
+import all PowerGap.GridJetCoverTop
+import all PowerGap.GridJetCoverWave
+import all PowerGap.GridJetEnd
+import all PowerGap.GridJetInputs
+import all PowerGap.GridJetLift
+import all PowerGap.GridJetNorm
+import all PowerGap.GridJetOperator
+import all PowerGap.GridJetPack
+import all PowerGap.GridJetPlaneFactor
+import all PowerGap.GridJetPlaneMass
+import all PowerGap.GridJetPlaneRoots
+import all PowerGap.GridJetPrice
+import all PowerGap.GridJetReal
+import all PowerGap.GridJetRoom
+import all PowerGap.GridJetSeamBounds
+import all PowerGap.GridJetSeamBox
+import all PowerGap.GridJetSeamProduct
+import all PowerGap.GridJetSeamValue
+import all PowerGap.GridJetSeriesCoordinates
+import all PowerGap.GridJetSeriesCost
+import all PowerGap.GridJetSeriesExtend
+import all PowerGap.GridJetSeriesFinal
+import all PowerGap.GridJetSeriesFinite
+import all PowerGap.GridJetSeriesFlat
+import all PowerGap.GridJetSeriesReserve
+import all PowerGap.GridJetSeriesWeighted
+import all PowerGap.GridJetShiftDegree
+import all PowerGap.GridJetShiftFrame
+import all PowerGap.GridJetShiftInverse
+import all PowerGap.GridJetStrong
+import all PowerGap.GridJetTopDouble
+import all PowerGap.GridJetTopInclusion
+import all PowerGap.GridJetTopPerturb
+import all PowerGap.GridJetTopRound
+import all PowerGap.GridJetTopSlots
+import all PowerGap.GridJetTopUnif
+import all PowerGap.GridJetTracePowers
+import all PowerGap.GridJetTraceSample
+import all PowerGap.GridJetTraceSelect
+import all PowerGap.FrontThirtiethAcrossChart
+import all PowerGap.FrontThirtiethAddedFee
+import all PowerGap.FrontThirtiethArcResult
+import all PowerGap.FrontThirtiethBallConj
+import all PowerGap.FrontThirtiethBallEnd
+import all PowerGap.FrontThirtiethBandAction
+import all PowerGap.FrontThirtiethBandCap
+import all PowerGap.FrontThirtiethCapture
+import all PowerGap.FrontThirtiethCellPower
+import all PowerGap.FrontThirtiethChartEnergy
+import all PowerGap.FrontThirtiethCommEnd
+import all PowerGap.FrontThirtiethCommonScale
+import all PowerGap.FrontThirtiethDescentEnd
+import all PowerGap.FrontThirtiethDetectRebase
+import all PowerGap.FrontThirtiethDetectStart
+import all PowerGap.FrontThirtiethEnergyBucket
+import all PowerGap.FrontThirtiethEnergyTariff
+import all PowerGap.FrontThirtiethExactBand
+import all PowerGap.FrontThirtiethExternalEnd
+import all PowerGap.FrontThirtiethFieldCase
+import all PowerGap.FrontThirtiethFieldEnd
+import all PowerGap.FrontThirtiethFieldFine
+import all PowerGap.FrontThirtiethForbidCuts
+import all PowerGap.FrontThirtiethFourthMass
+import all PowerGap.FrontThirtiethFullRemoval
+import all PowerGap.FrontThirtiethGridDepth
+import all PowerGap.FrontThirtiethGridEnd
+import all PowerGap.FrontThirtiethGridSavings
+import all PowerGap.FrontThirtiethHarmonic
+import all PowerGap.FrontThirtiethHit
+import all PowerGap.FrontThirtiethLateScreen
+import all PowerGap.FrontThirtiethLineScalar
+import all PowerGap.FrontThirtiethLowFit
+import all PowerGap.FrontThirtiethLowOrders
+import all PowerGap.FrontThirtiethMassCut
+import all PowerGap.FrontThirtiethMassDiscard
+import all PowerGap.FrontThirtiethMassEnd
+import all PowerGap.FrontThirtiethMassFinal
+import all PowerGap.FrontThirtiethMassFrame
+import all PowerGap.FrontThirtiethMassScale
+import all PowerGap.FrontThirtiethMassSlots
+import all PowerGap.FrontThirtiethMassTravel
+import all PowerGap.FrontThirtiethMotionNorm
+import all PowerGap.FrontThirtiethNoFourth
+import all PowerGap.FrontThirtiethNoSample
+import all PowerGap.FrontThirtiethNormalEnd
+import all PowerGap.FrontThirtiethNormalInitial
+import all PowerGap.FrontThirtiethNormalProduct
+import all PowerGap.FrontThirtiethNormalSpread
+import all PowerGap.FrontThirtiethOneSlot
+import all PowerGap.FrontThirtiethOrderInvariant
+import all PowerGap.FrontThirtiethPairProjection
+import all PowerGap.FrontThirtiethPairPurity
+import all PowerGap.FrontThirtiethPairSlots
+import all PowerGap.FrontThirtiethPeakLight
+import all PowerGap.FrontThirtiethPhaseUnit
+import all PowerGap.FrontThirtiethPowerEnd
+import all PowerGap.FrontThirtiethPowerLight
+import all PowerGap.FrontThirtiethQuietBoth
+import all PowerGap.FrontThirtiethQuietStep
+import all PowerGap.FrontThirtiethRankConclusion
+import all PowerGap.FrontThirtiethRankMotion
+import all PowerGap.FrontThirtiethRenewCharge
+import all PowerGap.FrontThirtiethRenewClose
+import all PowerGap.FrontThirtiethRenewFlat
+import all PowerGap.FrontThirtiethRenewPrice
+import all PowerGap.FrontThirtiethRenewTensor
+import all PowerGap.FrontThirtiethRenewTransfer
+import all PowerGap.FrontThirtiethRenewUniform
+import all PowerGap.FrontThirtiethRenewal
+import all PowerGap.FrontThirtiethResidualPath
+import all PowerGap.FrontThirtiethResidualRank
+import all PowerGap.FrontThirtiethResidualSpread
+import all PowerGap.FrontThirtiethReturnFlat
+import all PowerGap.FrontThirtiethRootLaw
+import all PowerGap.FrontThirtiethRotationTail
+import all PowerGap.FrontThirtiethSampleError
+import all PowerGap.FrontThirtiethSeedScreen
+import all PowerGap.FrontThirtiethSelectEnd
+import all PowerGap.FrontThirtiethSharpCross
+import all PowerGap.FrontThirtiethSharpCut
+import all PowerGap.FrontThirtiethSharpExpansion
+import all PowerGap.FrontThirtiethSharpMass
+import all PowerGap.FrontThirtiethSharpMatrix
+import all PowerGap.FrontThirtiethSharpPick
+import all PowerGap.FrontThirtiethSharpScale
+import all PowerGap.FrontThirtiethSharpThreshold
+import all PowerGap.FrontThirtiethSignSpace
+import all PowerGap.FrontThirtiethSpectralCode
+import all PowerGap.FrontThirtiethSquareEnd
+import all PowerGap.FrontThirtiethStage
+import all PowerGap.FrontThirtiethStrongLaw
+import all PowerGap.FrontThirtiethSumOperator
+import all PowerGap.FrontThirtiethTailAdvance
+import all PowerGap.FrontThirtiethTailClique
+import all PowerGap.FrontThirtiethTailEnd
+import all PowerGap.FrontThirtiethThreeMass
+import all PowerGap.FrontThirtiethTileBound
+import all PowerGap.FrontThirtiethTiltFit
+import all PowerGap.FrontThirtiethTraceEnd
+import all PowerGap.FrontThirtiethTravelDesign
+import all PowerGap.FrontThirtiethTravelEnd
+import all PowerGap.FrontThirtiethTurnBad
+import all PowerGap.FrontThirtiethTurnPrice
+import all PowerGap.FrontThirtiethTurnTiny
+import all PowerGap.FrontThirtiethTwirlEnd
+import all PowerGap.FrontThirtiethTwirlShield
+import all PowerGap.FrontThirtiethTwoScreens
+import all PowerGap.FrontThirtiethWideRank
+import all PowerGap.FrontThirtiethWindowPair
+import all PowerGap.FrontThirtyFirstAcrossChart
+import all PowerGap.FrontThirtyFirstAddedFee
+import all PowerGap.FrontThirtyFirstArcResult
+import all PowerGap.FrontThirtyFirstBallConj
+import all PowerGap.FrontThirtyFirstBallEnd
+import all PowerGap.FrontThirtyFirstBandAction
+import all PowerGap.FrontThirtyFirstBandCap
+import all PowerGap.FrontThirtyFirstCapture
+import all PowerGap.FrontThirtyFirstCellPower
+import all PowerGap.FrontThirtyFirstChartEnergy
+import all PowerGap.FrontThirtyFirstCommEnd
+import all PowerGap.FrontThirtyFirstCommonScale
+import all PowerGap.FrontThirtyFirstDescentEnd
+import all PowerGap.FrontThirtyFirstDetectRebase
+import all PowerGap.FrontThirtyFirstDetectStart
+import all PowerGap.FrontThirtyFirstEnergyBucket
+import all PowerGap.FrontThirtyFirstEnergyTariff
+import all PowerGap.FrontThirtyFirstExactBand
+import all PowerGap.FrontThirtyFirstExternalEnd
+import all PowerGap.FrontThirtyFirstFieldCase
+import all PowerGap.FrontThirtyFirstFieldEnd
+import all PowerGap.FrontThirtyFirstFieldFine
+import all PowerGap.FrontThirtyFirstForbidCuts
+import all PowerGap.FrontThirtyFirstFourthMass
+import all PowerGap.FrontThirtyFirstFullRemoval
+import all PowerGap.FrontThirtyFirstGridDepth
+import all PowerGap.FrontThirtyFirstGridEnd
+import all PowerGap.FrontThirtyFirstGridSavings
+import all PowerGap.FrontThirtyFirstHarmonic
+import all PowerGap.FrontThirtyFirstHit
+import all PowerGap.FrontThirtyFirstLateScreen
+import all PowerGap.FrontThirtyFirstLineScalar
+import all PowerGap.FrontThirtyFirstLowFit
+import all PowerGap.FrontThirtyFirstLowOrders
+import all PowerGap.FrontThirtyFirstMassCut
+import all PowerGap.FrontThirtyFirstMassDiscard
+import all PowerGap.FrontThirtyFirstMassEnd
+import all PowerGap.FrontThirtyFirstMassFinal
+import all PowerGap.FrontThirtyFirstMassFrame
+import all PowerGap.FrontThirtyFirstMassScale
+import all PowerGap.FrontThirtyFirstMassSlots
+import all PowerGap.FrontThirtyFirstMassTravel
+import all PowerGap.FrontThirtyFirstMotionNorm
+import all PowerGap.FrontThirtyFirstNoFourth
+import all PowerGap.FrontThirtyFirstNoSample
+import all PowerGap.FrontThirtyFirstNormalEnd
+import all PowerGap.FrontThirtyFirstNormalInitial
+import all PowerGap.FrontThirtyFirstNormalProduct
+import all PowerGap.FrontThirtyFirstNormalSpread
+import all PowerGap.FrontThirtyFirstOneSlot
+import all PowerGap.FrontThirtyFirstOrderInvariant
+import all PowerGap.FrontThirtyFirstPairProjection
+import all PowerGap.FrontThirtyFirstPairPurity
+import all PowerGap.FrontThirtyFirstPairSlots
+import all PowerGap.FrontThirtyFirstPeakLight
+import all PowerGap.FrontThirtyFirstPhaseUnit
+import all PowerGap.FrontThirtyFirstPowerEnd
+import all PowerGap.FrontThirtyFirstPowerLight
+import all PowerGap.FrontThirtyFirstQuietBoth
+import all PowerGap.FrontThirtyFirstQuietStep
+import all PowerGap.FrontThirtyFirstRankConclusion
+import all PowerGap.FrontThirtyFirstRankMotion
+import all PowerGap.FrontThirtyFirstRenewCharge
+import all PowerGap.FrontThirtyFirstRenewClose
+import all PowerGap.FrontThirtyFirstRenewFlat
+import all PowerGap.FrontThirtyFirstRenewPrice
+import all PowerGap.FrontThirtyFirstRenewTensor
+import all PowerGap.FrontThirtyFirstRenewTransfer
+import all PowerGap.FrontThirtyFirstRenewUniform
+import all PowerGap.FrontThirtyFirstRenewal
+import all PowerGap.FrontThirtyFirstResidualPath
+import all PowerGap.FrontThirtyFirstResidualRank
+import all PowerGap.FrontThirtyFirstResidualSpread
+import all PowerGap.FrontThirtyFirstReturnFlat
+import all PowerGap.FrontThirtyFirstRootLaw
+import all PowerGap.FrontThirtyFirstRotationTail
+import all PowerGap.FrontThirtyFirstSampleError
+import all PowerGap.FrontThirtyFirstSeedScreen
+import all PowerGap.FrontThirtyFirstSelectEnd
+import all PowerGap.FrontThirtyFirstSharpCross
+import all PowerGap.FrontThirtyFirstSharpCut
+import all PowerGap.FrontThirtyFirstSharpExpansion
+import all PowerGap.FrontThirtyFirstSharpMass
+import all PowerGap.FrontThirtyFirstSharpMatrix
+import all PowerGap.FrontThirtyFirstSharpPick
+import all PowerGap.FrontThirtyFirstSharpScale
+import all PowerGap.FrontThirtyFirstSharpThreshold
+import all PowerGap.FrontThirtyFirstSignSpace
+import all PowerGap.FrontThirtyFirstSpectralCode
+import all PowerGap.FrontThirtyFirstSquareEnd
+import all PowerGap.FrontThirtyFirstStage
+import all PowerGap.FrontThirtyFirstStrongLaw
+import all PowerGap.FrontThirtyFirstSumOperator
+import all PowerGap.FrontThirtyFirstTailAdvance
+import all PowerGap.FrontThirtyFirstTailClique
+import all PowerGap.FrontThirtyFirstTailEnd
+import all PowerGap.FrontThirtyFirstThreeMass
+import all PowerGap.FrontThirtyFirstTileBound
+import all PowerGap.FrontThirtyFirstTiltFit
+import all PowerGap.FrontThirtyFirstTraceEnd
+import all PowerGap.FrontThirtyFirstTravelDesign
+import all PowerGap.FrontThirtyFirstTravelEnd
+import all PowerGap.FrontThirtyFirstTurnBad
+import all PowerGap.FrontThirtyFirstTurnPrice
+import all PowerGap.FrontThirtyFirstTurnTiny
+import all PowerGap.FrontThirtyFirstTwirlEnd
+import all PowerGap.FrontThirtyFirstTwirlShield
+import all PowerGap.FrontThirtyFirstTwoScreens
+import all PowerGap.FrontThirtyFirstWideRank
+import all PowerGap.FrontThirtyFirstWindowPair
+import all PowerGap.FrontThirtySecondAcrossChart
+import all PowerGap.FrontThirtySecondAddedFee
+import all PowerGap.FrontThirtySecondArcResult
+import all PowerGap.FrontThirtySecondBallConj
+import all PowerGap.FrontThirtySecondBallEnd
+import all PowerGap.FrontThirtySecondBandAction
+import all PowerGap.FrontThirtySecondBandCap
+import all PowerGap.FrontThirtySecondCapture
+import all PowerGap.FrontThirtySecondCellPower
+import all PowerGap.FrontThirtySecondChartEnergy
+import all PowerGap.FrontThirtySecondCommEnd
+import all PowerGap.FrontThirtySecondCommonScale
+import all PowerGap.FrontThirtySecondDescentEnd
+import all PowerGap.FrontThirtySecondDetectRebase
+import all PowerGap.FrontThirtySecondDetectStart
+import all PowerGap.FrontThirtySecondEnergyBucket
+import all PowerGap.FrontThirtySecondEnergyTariff
+import all PowerGap.FrontThirtySecondExactBand
+import all PowerGap.FrontThirtySecondExternalEnd
+import all PowerGap.FrontThirtySecondFieldCase
+import all PowerGap.FrontThirtySecondFieldEnd
+import all PowerGap.FrontThirtySecondFieldFine
+import all PowerGap.FrontThirtySecondForbidCuts
+import all PowerGap.FrontThirtySecondFourthMass
+import all PowerGap.FrontThirtySecondFullRemoval
+import all PowerGap.FrontThirtySecondGridDepth
+import all PowerGap.FrontThirtySecondGridEnd
+import all PowerGap.FrontThirtySecondGridSavings
+import all PowerGap.FrontThirtySecondHarmonic
+import all PowerGap.FrontThirtySecondHit
+import all PowerGap.FrontThirtySecondLateScreen
+import all PowerGap.FrontThirtySecondLineScalar
+import all PowerGap.FrontThirtySecondLowFit
+import all PowerGap.FrontThirtySecondLowOrders
+import all PowerGap.FrontThirtySecondMassCut
+import all PowerGap.FrontThirtySecondMassDiscard
+import all PowerGap.FrontThirtySecondMassEnd
+import all PowerGap.FrontThirtySecondMassFinal
+import all PowerGap.FrontThirtySecondMassFrame
+import all PowerGap.FrontThirtySecondMassScale
+import all PowerGap.FrontThirtySecondMassSlots
+import all PowerGap.FrontThirtySecondMassTravel
+import all PowerGap.FrontThirtySecondMotionNorm
+import all PowerGap.FrontThirtySecondNoFourth
+import all PowerGap.FrontThirtySecondNoSample
+import all PowerGap.FrontThirtySecondNormalEnd
+import all PowerGap.FrontThirtySecondNormalInitial
+import all PowerGap.FrontThirtySecondNormalProduct
+import all PowerGap.FrontThirtySecondNormalSpread
+import all PowerGap.FrontThirtySecondOneSlot
+import all PowerGap.FrontThirtySecondOrderInvariant
+import all PowerGap.FrontThirtySecondPairProjection
+import all PowerGap.FrontThirtySecondPairPurity
+import all PowerGap.FrontThirtySecondPairSlots
+import all PowerGap.FrontThirtySecondPeakLight
+import all PowerGap.FrontThirtySecondPhaseUnit
+import all PowerGap.FrontThirtySecondPowerEnd
+import all PowerGap.FrontThirtySecondPowerLight
+import all PowerGap.FrontThirtySecondQuietBoth
+import all PowerGap.FrontThirtySecondQuietStep
+import all PowerGap.FrontThirtySecondRankConclusion
+import all PowerGap.FrontThirtySecondRankMotion
+import all PowerGap.FrontThirtySecondRenewCharge
+import all PowerGap.FrontThirtySecondRenewClose
+import all PowerGap.FrontThirtySecondRenewFlat
+import all PowerGap.FrontThirtySecondRenewPrice
+import all PowerGap.FrontThirtySecondRenewTensor
+import all PowerGap.FrontThirtySecondRenewTransfer
+import all PowerGap.FrontThirtySecondRenewUniform
+import all PowerGap.FrontThirtySecondRenewal
+import all PowerGap.FrontThirtySecondResidualPath
+import all PowerGap.FrontThirtySecondResidualRank
+import all PowerGap.FrontThirtySecondResidualSpread
+import all PowerGap.FrontThirtySecondReturnFlat
+import all PowerGap.FrontThirtySecondRootLaw
+import all PowerGap.FrontThirtySecondRotationTail
+import all PowerGap.FrontThirtySecondSampleError
+import all PowerGap.FrontThirtySecondSeedScreen
+import all PowerGap.FrontThirtySecondSelectEnd
+import all PowerGap.FrontThirtySecondSharpCross
+import all PowerGap.FrontThirtySecondSharpCut
+import all PowerGap.FrontThirtySecondSharpExpansion
+import all PowerGap.FrontThirtySecondSharpMass
+import all PowerGap.FrontThirtySecondSharpMatrix
+import all PowerGap.FrontThirtySecondSharpPick
+import all PowerGap.FrontThirtySecondSharpScale
+import all PowerGap.FrontThirtySecondSharpThreshold
+import all PowerGap.FrontThirtySecondSignSpace
+import all PowerGap.FrontThirtySecondSpectralCode
+import all PowerGap.FrontThirtySecondSquareEnd
+import all PowerGap.FrontThirtySecondStage
+import all PowerGap.FrontThirtySecondStrongLaw
+import all PowerGap.FrontThirtySecondSumOperator
+import all PowerGap.FrontThirtySecondTailAdvance
+import all PowerGap.FrontThirtySecondTailClique
+import all PowerGap.FrontThirtySecondTailEnd
+import all PowerGap.FrontThirtySecondThreeMass
+import all PowerGap.FrontThirtySecondTileBound
+import all PowerGap.FrontThirtySecondTiltFit
+import all PowerGap.FrontThirtySecondTraceEnd
+import all PowerGap.FrontThirtySecondTravelDesign
+import all PowerGap.FrontThirtySecondTravelEnd
+import all PowerGap.FrontThirtySecondTurnBad
+import all PowerGap.FrontThirtySecondTurnPrice
+import all PowerGap.FrontThirtySecondTurnTiny
+import all PowerGap.FrontThirtySecondTwirlEnd
+import all PowerGap.FrontThirtySecondTwirlShield
+import all PowerGap.FrontThirtySecondTwoScreens
+import all PowerGap.FrontThirtySecondWideRank
+import all PowerGap.FrontThirtySecondWindowPair
+import all PowerGap.FrontTwentyEighthAcrossChart
+import all PowerGap.FrontTwentyEighthAddedFee
+import all PowerGap.FrontTwentyEighthArcResult
+import all PowerGap.FrontTwentyEighthBallConj
+import all PowerGap.FrontTwentyEighthBallEnd
+import all PowerGap.FrontTwentyEighthBandAction
+import all PowerGap.FrontTwentyEighthBandCap
+import all PowerGap.FrontTwentyEighthCapture
+import all PowerGap.FrontTwentyEighthCellPower
+import all PowerGap.FrontTwentyEighthChartEnergy
+import all PowerGap.FrontTwentyEighthCommEnd
+import all PowerGap.FrontTwentyEighthCommonScale
+import all PowerGap.FrontTwentyEighthDescentEnd
+import all PowerGap.FrontTwentyEighthDetectRebase
+import all PowerGap.FrontTwentyEighthDetectStart
+import all PowerGap.FrontTwentyEighthEnergyBucket
+import all PowerGap.FrontTwentyEighthEnergyTariff
+import all PowerGap.FrontTwentyEighthExactBand
+import all PowerGap.FrontTwentyEighthExternalEnd
+import all PowerGap.FrontTwentyEighthFieldCase
+import all PowerGap.FrontTwentyEighthFieldEnd
+import all PowerGap.FrontTwentyEighthFieldFine
+import all PowerGap.FrontTwentyEighthForbidCuts
+import all PowerGap.FrontTwentyEighthFourthMass
+import all PowerGap.FrontTwentyEighthFullRemoval
+import all PowerGap.FrontTwentyEighthGridDepth
+import all PowerGap.FrontTwentyEighthGridEnd
+import all PowerGap.FrontTwentyEighthGridSavings
+import all PowerGap.FrontTwentyEighthHarmonic
+import all PowerGap.FrontTwentyEighthHit
+import all PowerGap.FrontTwentyEighthLateScreen
+import all PowerGap.FrontTwentyEighthLineScalar
+import all PowerGap.FrontTwentyEighthLowFit
+import all PowerGap.FrontTwentyEighthLowOrders
+import all PowerGap.FrontTwentyEighthMassCut
+import all PowerGap.FrontTwentyEighthMassDiscard
+import all PowerGap.FrontTwentyEighthMassEnd
+import all PowerGap.FrontTwentyEighthMassFinal
+import all PowerGap.FrontTwentyEighthMassFrame
+import all PowerGap.FrontTwentyEighthMassScale
+import all PowerGap.FrontTwentyEighthMassSlots
+import all PowerGap.FrontTwentyEighthMassTravel
+import all PowerGap.FrontTwentyEighthMotionNorm
+import all PowerGap.FrontTwentyEighthNoFourth
+import all PowerGap.FrontTwentyEighthNoSample
+import all PowerGap.FrontTwentyEighthNormalEnd
+import all PowerGap.FrontTwentyEighthNormalInitial
+import all PowerGap.FrontTwentyEighthNormalProduct
+import all PowerGap.FrontTwentyEighthNormalSpread
+import all PowerGap.FrontTwentyEighthOneSlot
+import all PowerGap.FrontTwentyEighthOrderInvariant
+import all PowerGap.FrontTwentyEighthPairProjection
+import all PowerGap.FrontTwentyEighthPairPurity
+import all PowerGap.FrontTwentyEighthPairSlots
+import all PowerGap.FrontTwentyEighthPeakLight
+import all PowerGap.FrontTwentyEighthPhaseUnit
+import all PowerGap.FrontTwentyEighthPowerEnd
+import all PowerGap.FrontTwentyEighthPowerLight
+import all PowerGap.FrontTwentyEighthQuietBoth
+import all PowerGap.FrontTwentyEighthQuietStep
+import all PowerGap.FrontTwentyEighthRankConclusion
+import all PowerGap.FrontTwentyEighthRankMotion
+import all PowerGap.FrontTwentyEighthRenewCharge
+import all PowerGap.FrontTwentyEighthRenewClose
+import all PowerGap.FrontTwentyEighthRenewFlat
+import all PowerGap.FrontTwentyEighthRenewPrice
+import all PowerGap.FrontTwentyEighthRenewTensor
+import all PowerGap.FrontTwentyEighthRenewTransfer
+import all PowerGap.FrontTwentyEighthRenewUniform
+import all PowerGap.FrontTwentyEighthRenewal
+import all PowerGap.FrontTwentyEighthResidualPath
+import all PowerGap.FrontTwentyEighthResidualRank
+import all PowerGap.FrontTwentyEighthResidualSpread
+import all PowerGap.FrontTwentyEighthReturnFlat
+import all PowerGap.FrontTwentyEighthRootLaw
+import all PowerGap.FrontTwentyEighthRotationTail
+import all PowerGap.FrontTwentyEighthSampleError
+import all PowerGap.FrontTwentyEighthSeedScreen
+import all PowerGap.FrontTwentyEighthSelectEnd
+import all PowerGap.FrontTwentyEighthSharpCross
+import all PowerGap.FrontTwentyEighthSharpCut
+import all PowerGap.FrontTwentyEighthSharpExpansion
+import all PowerGap.FrontTwentyEighthSharpMass
+import all PowerGap.FrontTwentyEighthSharpMatrix
+import all PowerGap.FrontTwentyEighthSharpPick
+import all PowerGap.FrontTwentyEighthSharpScale
+import all PowerGap.FrontTwentyEighthSharpThreshold
+import all PowerGap.FrontTwentyEighthSignSpace
+import all PowerGap.FrontTwentyEighthSpectralCode
+import all PowerGap.FrontTwentyEighthSquareEnd
+import all PowerGap.FrontTwentyEighthStage
+import all PowerGap.FrontTwentyEighthStrongLaw
+import all PowerGap.FrontTwentyEighthSumOperator
+import all PowerGap.FrontTwentyEighthTailAdvance
+import all PowerGap.FrontTwentyEighthTailClique
+import all PowerGap.FrontTwentyEighthTailEnd
+import all PowerGap.FrontTwentyEighthThreeMass
+import all PowerGap.FrontTwentyEighthTileBound
+import all PowerGap.FrontTwentyEighthTiltFit
+import all PowerGap.FrontTwentyEighthTraceEnd
+import all PowerGap.FrontTwentyEighthTravelDesign
+import all PowerGap.FrontTwentyEighthTravelEnd
+import all PowerGap.FrontTwentyEighthTurnBad
+import all PowerGap.FrontTwentyEighthTurnPrice
+import all PowerGap.FrontTwentyEighthTurnTiny
+import all PowerGap.FrontTwentyEighthTwirlEnd
+import all PowerGap.FrontTwentyEighthTwirlShield
+import all PowerGap.FrontTwentyEighthTwoScreens
+import all PowerGap.FrontTwentyEighthWideRank
+import all PowerGap.FrontTwentyEighthWindowPair
+import all PowerGap.FrontTwentyNinthAcrossChart
+import all PowerGap.FrontTwentyNinthAddedFee
+import all PowerGap.FrontTwentyNinthArcResult
+import all PowerGap.FrontTwentyNinthBallConj
+import all PowerGap.FrontTwentyNinthBallEnd
+import all PowerGap.FrontTwentyNinthBandAction
+import all PowerGap.FrontTwentyNinthBandCap
+import all PowerGap.FrontTwentyNinthCapture
+import all PowerGap.FrontTwentyNinthCellPower
+import all PowerGap.FrontTwentyNinthChartEnergy
+import all PowerGap.FrontTwentyNinthCommEnd
+import all PowerGap.FrontTwentyNinthCommonScale
+import all PowerGap.FrontTwentyNinthDescentEnd
+import all PowerGap.FrontTwentyNinthDetectRebase
+import all PowerGap.FrontTwentyNinthDetectStart
+import all PowerGap.FrontTwentyNinthEnergyBucket
+import all PowerGap.FrontTwentyNinthEnergyTariff
+import all PowerGap.FrontTwentyNinthExactBand
+import all PowerGap.FrontTwentyNinthExternalEnd
+import all PowerGap.FrontTwentyNinthFieldCase
+import all PowerGap.FrontTwentyNinthFieldEnd
+import all PowerGap.FrontTwentyNinthFieldFine
+import all PowerGap.FrontTwentyNinthForbidCuts
+import all PowerGap.FrontTwentyNinthFourthMass
+import all PowerGap.FrontTwentyNinthFullRemoval
+import all PowerGap.FrontTwentyNinthGridDepth
+import all PowerGap.FrontTwentyNinthGridEnd
+import all PowerGap.FrontTwentyNinthGridSavings
+import all PowerGap.FrontTwentyNinthHarmonic
+import all PowerGap.FrontTwentyNinthHit
+import all PowerGap.FrontTwentyNinthLateScreen
+import all PowerGap.FrontTwentyNinthLineScalar
+import all PowerGap.FrontTwentyNinthLowFit
+import all PowerGap.FrontTwentyNinthLowOrders
+import all PowerGap.FrontTwentyNinthMassCut
+import all PowerGap.FrontTwentyNinthMassDiscard
+import all PowerGap.FrontTwentyNinthMassEnd
+import all PowerGap.FrontTwentyNinthMassFinal
+import all PowerGap.FrontTwentyNinthMassFrame
+import all PowerGap.FrontTwentyNinthMassScale
+import all PowerGap.FrontTwentyNinthMassSlots
+import all PowerGap.FrontTwentyNinthMassTravel
+import all PowerGap.FrontTwentyNinthMotionNorm
+import all PowerGap.FrontTwentyNinthNoFourth
+import all PowerGap.FrontTwentyNinthNoSample
+import all PowerGap.FrontTwentyNinthNormalEnd
+import all PowerGap.FrontTwentyNinthNormalInitial
+import all PowerGap.FrontTwentyNinthNormalProduct
+import all PowerGap.FrontTwentyNinthNormalSpread
+import all PowerGap.FrontTwentyNinthOneSlot
+import all PowerGap.FrontTwentyNinthOrderInvariant
+import all PowerGap.FrontTwentyNinthPairProjection
+import all PowerGap.FrontTwentyNinthPairPurity
+import all PowerGap.FrontTwentyNinthPairSlots
+import all PowerGap.FrontTwentyNinthPeakLight
+import all PowerGap.FrontTwentyNinthPhaseUnit
+import all PowerGap.FrontTwentyNinthPowerEnd
+import all PowerGap.FrontTwentyNinthPowerLight
+import all PowerGap.FrontTwentyNinthQuietBoth
+import all PowerGap.FrontTwentyNinthQuietStep
+import all PowerGap.FrontTwentyNinthRankConclusion
+import all PowerGap.FrontTwentyNinthRankMotion
+import all PowerGap.FrontTwentyNinthRenewCharge
+import all PowerGap.FrontTwentyNinthRenewClose
+import all PowerGap.FrontTwentyNinthRenewFlat
+import all PowerGap.FrontTwentyNinthRenewPrice
+import all PowerGap.FrontTwentyNinthRenewTensor
+import all PowerGap.FrontTwentyNinthRenewTransfer
+import all PowerGap.FrontTwentyNinthRenewUniform
+import all PowerGap.FrontTwentyNinthRenewal
+import all PowerGap.FrontTwentyNinthResidualPath
+import all PowerGap.FrontTwentyNinthResidualRank
+import all PowerGap.FrontTwentyNinthResidualSpread
+import all PowerGap.FrontTwentyNinthReturnFlat
+import all PowerGap.FrontTwentyNinthRootLaw
+import all PowerGap.FrontTwentyNinthRotationTail
+import all PowerGap.FrontTwentyNinthSampleError
+import all PowerGap.FrontTwentyNinthSeedScreen
+import all PowerGap.FrontTwentyNinthSelectEnd
+import all PowerGap.FrontTwentyNinthSharpCross
+import all PowerGap.FrontTwentyNinthSharpCut
+import all PowerGap.FrontTwentyNinthSharpExpansion
+import all PowerGap.FrontTwentyNinthSharpMass
+import all PowerGap.FrontTwentyNinthSharpMatrix
+import all PowerGap.FrontTwentyNinthSharpPick
+import all PowerGap.FrontTwentyNinthSharpScale
+import all PowerGap.FrontTwentyNinthSharpThreshold
+import all PowerGap.FrontTwentyNinthSignSpace
+import all PowerGap.FrontTwentyNinthSpectralCode
+import all PowerGap.FrontTwentyNinthSquareEnd
+import all PowerGap.FrontTwentyNinthStage
+import all PowerGap.FrontTwentyNinthStrongLaw
+import all PowerGap.FrontTwentyNinthSumOperator
+import all PowerGap.FrontTwentyNinthTailAdvance
+import all PowerGap.FrontTwentyNinthTailClique
+import all PowerGap.FrontTwentyNinthTailEnd
+import all PowerGap.FrontTwentyNinthThreeMass
+import all PowerGap.FrontTwentyNinthTileBound
+import all PowerGap.FrontTwentyNinthTiltFit
+import all PowerGap.FrontTwentyNinthTraceEnd
+import all PowerGap.FrontTwentyNinthTravelDesign
+import all PowerGap.FrontTwentyNinthTravelEnd
+import all PowerGap.FrontTwentyNinthTurnBad
+import all PowerGap.FrontTwentyNinthTurnPrice
+import all PowerGap.FrontTwentyNinthTurnTiny
+import all PowerGap.FrontTwentyNinthTwirlEnd
+import all PowerGap.FrontTwentyNinthTwirlShield
+import all PowerGap.FrontTwentyNinthTwoScreens
+import all PowerGap.FrontTwentyNinthWideRank
+import all PowerGap.FrontTwentyNinthWindowPair
+import all PowerGap.FrontTwentySeventhAcrossChart
+import all PowerGap.FrontTwentySeventhAddedFee
+import all PowerGap.FrontTwentySeventhArcResult
+import all PowerGap.FrontTwentySeventhBallConj
+import all PowerGap.FrontTwentySeventhBallEnd
+import all PowerGap.FrontTwentySeventhBandAction
+import all PowerGap.FrontTwentySeventhBandCap
+import all PowerGap.FrontTwentySeventhCapture
+import all PowerGap.FrontTwentySeventhCellPower
+import all PowerGap.FrontTwentySeventhChartEnergy
+import all PowerGap.FrontTwentySeventhCommEnd
+import all PowerGap.FrontTwentySeventhCommonScale
+import all PowerGap.FrontTwentySeventhDescentEnd
+import all PowerGap.FrontTwentySeventhDetectRebase
+import all PowerGap.FrontTwentySeventhDetectStart
+import all PowerGap.FrontTwentySeventhEnergyBucket
+import all PowerGap.FrontTwentySeventhEnergyTariff
+import all PowerGap.FrontTwentySeventhExactBand
+import all PowerGap.FrontTwentySeventhExternalEnd
+import all PowerGap.FrontTwentySeventhFieldCase
+import all PowerGap.FrontTwentySeventhFieldEnd
+import all PowerGap.FrontTwentySeventhFieldFine
+import all PowerGap.FrontTwentySeventhForbidCuts
+import all PowerGap.FrontTwentySeventhFourthMass
+import all PowerGap.FrontTwentySeventhFullRemoval
+import all PowerGap.FrontTwentySeventhGridDepth
+import all PowerGap.FrontTwentySeventhGridEnd
+import all PowerGap.FrontTwentySeventhGridSavings
+import all PowerGap.FrontTwentySeventhHarmonic
+import all PowerGap.FrontTwentySeventhHit
+import all PowerGap.FrontTwentySeventhLateScreen
+import all PowerGap.FrontTwentySeventhLineScalar
+import all PowerGap.FrontTwentySeventhLowFit
+import all PowerGap.FrontTwentySeventhLowOrders
+import all PowerGap.FrontTwentySeventhMassCut
+import all PowerGap.FrontTwentySeventhMassDiscard
+import all PowerGap.FrontTwentySeventhMassEnd
+import all PowerGap.FrontTwentySeventhMassFinal
+import all PowerGap.FrontTwentySeventhMassFrame
+import all PowerGap.FrontTwentySeventhMassScale
+import all PowerGap.FrontTwentySeventhMassSlots
+import all PowerGap.FrontTwentySeventhMassTravel
+import all PowerGap.FrontTwentySeventhMotionNorm
+import all PowerGap.FrontTwentySeventhNoFourth
+import all PowerGap.FrontTwentySeventhNoSample
+import all PowerGap.FrontTwentySeventhNormalEnd
+import all PowerGap.FrontTwentySeventhNormalInitial
+import all PowerGap.FrontTwentySeventhNormalProduct
+import all PowerGap.FrontTwentySeventhNormalSpread
+import all PowerGap.FrontTwentySeventhOneSlot
+import all PowerGap.FrontTwentySeventhOrderInvariant
+import all PowerGap.FrontTwentySeventhPairProjection
+import all PowerGap.FrontTwentySeventhPairPurity
+import all PowerGap.FrontTwentySeventhPairSlots
+import all PowerGap.FrontTwentySeventhPeakLight
+import all PowerGap.FrontTwentySeventhPhaseUnit
+import all PowerGap.FrontTwentySeventhPowerEnd
+import all PowerGap.FrontTwentySeventhPowerLight
+import all PowerGap.FrontTwentySeventhQuietBoth
+import all PowerGap.FrontTwentySeventhQuietStep
+import all PowerGap.FrontTwentySeventhRankConclusion
+import all PowerGap.FrontTwentySeventhRankMotion
+import all PowerGap.FrontTwentySeventhRenewCharge
+import all PowerGap.FrontTwentySeventhRenewClose
+import all PowerGap.FrontTwentySeventhRenewFlat
+import all PowerGap.FrontTwentySeventhRenewPrice
+import all PowerGap.FrontTwentySeventhRenewTensor
+import all PowerGap.FrontTwentySeventhRenewTransfer
+import all PowerGap.FrontTwentySeventhRenewUniform
+import all PowerGap.FrontTwentySeventhRenewal
+import all PowerGap.FrontTwentySeventhResidualPath
+import all PowerGap.FrontTwentySeventhResidualRank
+import all PowerGap.FrontTwentySeventhResidualSpread
+import all PowerGap.FrontTwentySeventhReturnFlat
+import all PowerGap.FrontTwentySeventhRootLaw
+import all PowerGap.FrontTwentySeventhRotationTail
+import all PowerGap.FrontTwentySeventhSampleError
+import all PowerGap.FrontTwentySeventhSeedScreen
+import all PowerGap.FrontTwentySeventhSelectEnd
+import all PowerGap.FrontTwentySeventhSharpCross
+import all PowerGap.FrontTwentySeventhSharpCut
+import all PowerGap.FrontTwentySeventhSharpExpansion
+import all PowerGap.FrontTwentySeventhSharpMass
+import all PowerGap.FrontTwentySeventhSharpMatrix
+import all PowerGap.FrontTwentySeventhSharpPick
+import all PowerGap.FrontTwentySeventhSharpScale
+import all PowerGap.FrontTwentySeventhSharpThreshold
+import all PowerGap.FrontTwentySeventhSignSpace
+import all PowerGap.FrontTwentySeventhSpectralCode
+import all PowerGap.FrontTwentySeventhSquareEnd
+import all PowerGap.FrontTwentySeventhStage
+import all PowerGap.FrontTwentySeventhStrongLaw
+import all PowerGap.FrontTwentySeventhSumOperator
+import all PowerGap.FrontTwentySeventhTailAdvance
+import all PowerGap.FrontTwentySeventhTailClique
+import all PowerGap.FrontTwentySeventhTailEnd
+import all PowerGap.FrontTwentySeventhThreeMass
+import all PowerGap.FrontTwentySeventhTileBound
+import all PowerGap.FrontTwentySeventhTiltFit
+import all PowerGap.FrontTwentySeventhTraceEnd
+import all PowerGap.FrontTwentySeventhTravelDesign
+import all PowerGap.FrontTwentySeventhTravelEnd
+import all PowerGap.FrontTwentySeventhTurnBad
+import all PowerGap.FrontTwentySeventhTurnPrice
+import all PowerGap.FrontTwentySeventhTurnTiny
+import all PowerGap.FrontTwentySeventhTwirlEnd
+import all PowerGap.FrontTwentySeventhTwirlShield
+import all PowerGap.FrontTwentySeventhTwoScreens
+import all PowerGap.FrontTwentySeventhWideRank
+import all PowerGap.FrontTwentySeventhWindowPair
+import all PowerGap.CrossingCeiling
+import all PowerGap.CrossingClock
+import all PowerGap.CrossingCosts
+import all PowerGap.CrossingEntry
+import all PowerGap.CrossingEnv
+import all PowerGap.CrossingExact
+import all PowerGap.CrossingFinish
+import all PowerGap.CrossingFloor
+import all PowerGap.CrossingGrid
+import all PowerGap.CrossingLength
+import all PowerGap.CrossingMake
+import all PowerGap.CrossingPacking
+import all PowerGap.CrossingPrec
+import all PowerGap.CrossingPrice
+import all PowerGap.CrossingPrior
+import all PowerGap.CrossingReal
+import all PowerGap.CrossingReduce
+import all PowerGap.CrossingScale
+import all PowerGap.CrossingSelect
+import all PowerGap.CrossingTally
+import all PowerGap.CrossingTools
+import all PowerGap.CrossingUnit
+import all PowerGap.CrossingUpgrade
+import all PowerGap.CrossingWide
+import all PowerGap.CadenceCeiling
+import all PowerGap.CadenceClock
+import all PowerGap.CadenceCosts
+import all PowerGap.CadenceEntry
+import all PowerGap.CadenceEnv
+import all PowerGap.CadenceExact
+import all PowerGap.CadenceFinish
+import all PowerGap.CadenceFloor
+import all PowerGap.CadenceGrid
+import all PowerGap.CadenceLength
+import all PowerGap.CadenceMake
+import all PowerGap.CadencePacking
+import all PowerGap.CadencePrec
+import all PowerGap.CadencePrice
+import all PowerGap.CadencePrior
+import all PowerGap.CadenceReal
+import all PowerGap.CadenceReduce
+import all PowerGap.CadenceScale
+import all PowerGap.CadenceSelect
+import all PowerGap.CadenceTally
+import all PowerGap.CadenceTools
+import all PowerGap.CadenceUnit
+import all PowerGap.CadenceUpgrade
+import all PowerGap.CadenceWide
+import all PowerGap.FourierPadBound
+import all PowerGap.FourierPadBuffer
+import all PowerGap.FourierPadComplete
+import all PowerGap.FourierPadCost
+import all PowerGap.FourierPadCycle
+import all PowerGap.FourierPadDivide
+import all PowerGap.FourierPadEnd
+import all PowerGap.FourierPadKernel
+import all PowerGap.FourierPadLift
+import all PowerGap.FourierPadLongBase
+import all PowerGap.FourierPadLongBudget
+import all PowerGap.FourierPadLongInputs
+import all PowerGap.FourierPadLongPrice
+import all PowerGap.FourierPadLongRoom
+import all PowerGap.FourierPadLongStrong
+import all PowerGap.FourierPadMatrix
+import all PowerGap.FourierPadMiddleBase
+import all PowerGap.FourierPadMiddleBudget
+import all PowerGap.FourierPadMiddleInputs
+import all PowerGap.FourierPadMiddlePrice
+import all PowerGap.FourierPadMiddleRoom
+import all PowerGap.FourierPadMiddleStrong
+import all PowerGap.FourierPadOperator
+import all PowerGap.FourierPadPack
+import all PowerGap.FourierPadPolynomial
+import all PowerGap.FourierPadReal
+import all PowerGap.FourierPadRealTest
+import all PowerGap.FourierPadReserve
+import all PowerGap.FourierPadRound
+import all PowerGap.FourierPadSelect
+import all PowerGap.FourierPadSpectrum
+import all PowerGap.FourierPadTriple
+import all PowerGap.FourierPadWeights
+import all PowerGap.FrontExtended
+import all PowerGap.FrontThirtyFifthRanks
+import all PowerGap.FrontThirtyFifthTravel
+import all PowerGap.FrontThirtyFifthHit
+import all PowerGap.FrontThirtyFifthSampling
+import all PowerGap.FrontThirtyFifthSpectra
+import all PowerGap.FrontThirtyFifthOrders
+import all PowerGap.FrontThirtyFifthRemoval
+import all PowerGap.FrontThirtyFifthStage
+import all PowerGap.FrontThirtyFifthFieldEnd
+import all PowerGap.FrontThirtyFifthScores
+import all PowerGap.FrontThirtyFourthAcrossChart
+import all PowerGap.FrontThirtyFourthAddedFee
+import all PowerGap.FrontThirtyFourthBallConj
+import all PowerGap.FrontThirtyFourthBallEnd
+import all PowerGap.FrontThirtyFourthBands
+import all PowerGap.FrontThirtyFourthCapture
+import all PowerGap.FrontThirtyFourthChartEnergy
+import all PowerGap.FrontThirtyFourthCommonScale
+import all PowerGap.FrontThirtyFourthFieldCase
+import all PowerGap.FrontThirtyFourthFieldFine
+import all PowerGap.FrontThirtyFourthForbidCuts
+import all PowerGap.FrontThirtyFourthFourthMass
+import all PowerGap.FrontThirtyFourthFullRemoval
+import all PowerGap.FrontThirtyFourthGridDepth
+import all PowerGap.FrontThirtyFourthHarmonic
+import all PowerGap.FrontThirtyFourthHit
+import all PowerGap.FrontThirtyFourthLineScalar
+import all PowerGap.FrontThirtyFourthLowFit
+import all PowerGap.FrontThirtyFourthLowOrders
+import all PowerGap.FrontThirtyFourthMassCut
+import all PowerGap.FrontThirtyFourthMassDiscard
+import all PowerGap.FrontThirtyFourthMassEnd
+import all PowerGap.FrontThirtyFourthMassFinal
+import all PowerGap.FrontThirtyFourthMassFrame
+import all PowerGap.FrontThirtyFourthMassScale
+import all PowerGap.FrontThirtyFourthMassSlots
+import all PowerGap.FrontThirtyFourthMassTravel
+import all PowerGap.FrontThirtyFourthNoFourth
+import all PowerGap.FrontThirtyFourthNoSample
+import all PowerGap.FrontThirtyFourthNormalEnd
+import all PowerGap.FrontThirtyFourthNormalInitial
+import all PowerGap.FrontThirtyFourthNormalProduct
+import all PowerGap.FrontThirtyFourthNormalSpread
+import all PowerGap.FrontThirtyFourthOneSlot
+import all PowerGap.FrontThirtyFourthOrderInvariant
+import all PowerGap.FrontThirtyFourthPairProjection
+import all PowerGap.FrontThirtyFourthPairPurity
+import all PowerGap.FrontThirtyFourthPairSlots
+import all PowerGap.FrontThirtyFourthOrders
+import all PowerGap.FrontThirtyFourthQuietStep
+import all PowerGap.FrontThirtyFourthRankConclusion
+import all PowerGap.FrontThirtyFourthRankMotion
+import all PowerGap.FrontThirtyFourthRenewCharge
+import all PowerGap.FrontThirtyFourthRenewClose
+import all PowerGap.FrontThirtyFourthRenewFlat
+import all PowerGap.FrontThirtyFourthRenewPrice
+import all PowerGap.FrontThirtyFourthRenewTensor
+import all PowerGap.FrontThirtyFourthRenewTransfer
+import all PowerGap.FrontThirtyFourthRenewUniform
+import all PowerGap.FrontThirtyFourthResidualPath
+import all PowerGap.FrontThirtyFourthResidualRank
+import all PowerGap.FrontThirtyFourthResidualSpread
+import all PowerGap.FrontThirtyFourthRootLaw
+import all PowerGap.FrontThirtyFourthRotationTail
+import all PowerGap.FrontThirtyFourthSampleError
+import all PowerGap.FrontThirtyFourthSharpCross
+import all PowerGap.FrontThirtyFourthSharpCut
+import all PowerGap.FrontThirtyFourthSharpExpansion
+import all PowerGap.FrontThirtyFourthSharpMass
+import all PowerGap.FrontThirtyFourthSharpMatrix
+import all PowerGap.FrontThirtyFourthSharpPick
+import all PowerGap.FrontThirtyFourthSharpScale
+import all PowerGap.FrontThirtyFourthSharpThreshold
+import all PowerGap.FrontThirtyFourthSignSpace
+import all PowerGap.FrontThirtyFourthSpectralCode
+import all PowerGap.FrontThirtyFourthStage
+import all PowerGap.FrontThirtyFourthSumOperator
+import all PowerGap.FrontThirtyFourthFieldEnd
+import all PowerGap.FrontThirtyFourthThreeMass
+import all PowerGap.FrontThirtyFourthTileBound
+import all PowerGap.FrontThirtyFourthTiltFit
+import all PowerGap.FrontThirtyFourthTravelDesign
+import all PowerGap.FrontThirtyFourthTravelEnd
+import all PowerGap.FrontThirtyFourthTurnBad
+import all PowerGap.FrontThirtyFourthTurnPrice
+import all PowerGap.FrontThirtyFourthTurnTiny
+import all PowerGap.FrontThirtyFourthTwoScreens
+import all PowerGap.FrontThirtyFourthWideRank
+import all PowerGap.FrontThirtyFourthScores
+import all PowerGap.FrontThirtySixthRanks
+import all PowerGap.FrontThirtySixthTravel
+import all PowerGap.FrontThirtySixthHit
+import all PowerGap.FrontThirtySixthSampling
+import all PowerGap.FrontThirtySixthSpectra
+import all PowerGap.FrontThirtySixthOrders
+import all PowerGap.FrontThirtySixthRemoval
+import all PowerGap.FrontThirtySixthStage
+import all PowerGap.FrontThirtySixthFieldEnd
+import all PowerGap.FrontThirtySixthScores
+import all PowerGap.FrontThirtyThirdAcrossChart
+import all PowerGap.FrontThirtyThirdAddedFee
+import all PowerGap.FrontThirtyThirdArcResult
+import all PowerGap.FrontThirtyThirdBallConj
+import all PowerGap.FrontThirtyThirdBallEnd
+import all PowerGap.FrontThirtyThirdBandAction
+import all PowerGap.FrontThirtyThirdBandCap
+import all PowerGap.FrontThirtyThirdCapture
+import all PowerGap.FrontThirtyThirdCellPower
+import all PowerGap.FrontThirtyThirdChartEnergy
+import all PowerGap.FrontThirtyThirdCommEnd
+import all PowerGap.FrontThirtyThirdCommonScale
+import all PowerGap.FrontThirtyThirdDescentEnd
+import all PowerGap.FrontThirtyThirdDetectRebase
+import all PowerGap.FrontThirtyThirdDetectStart
+import all PowerGap.FrontThirtyThirdEnergyBucket
+import all PowerGap.FrontThirtyThirdEnergyTariff
+import all PowerGap.FrontThirtyThirdExactBand
+import all PowerGap.FrontThirtyThirdExternalEnd
+import all PowerGap.FrontThirtyThirdFieldCase
+import all PowerGap.FrontThirtyThirdFieldEnd
+import all PowerGap.FrontThirtyThirdFieldFine
+import all PowerGap.FrontThirtyThirdFine
+import all PowerGap.FrontThirtyThirdForbidCuts
+import all PowerGap.FrontThirtyThirdFourthMass
+import all PowerGap.FrontThirtyThirdFullRemoval
+import all PowerGap.FrontThirtyThirdGridDepth
+import all PowerGap.FrontThirtyThirdGridEnd
+import all PowerGap.FrontThirtyThirdGridSavings
+import all PowerGap.FrontThirtyThirdHarmonic
+import all PowerGap.FrontThirtyThirdHit
+import all PowerGap.FrontThirtyThirdLateScreen
+import all PowerGap.FrontThirtyThirdLineScalar
+import all PowerGap.FrontThirtyThirdLowFit
+import all PowerGap.FrontThirtyThirdLowOrders
+import all PowerGap.FrontThirtyThirdMassCut
+import all PowerGap.FrontThirtyThirdMassDiscard
+import all PowerGap.FrontThirtyThirdMassEnd
+import all PowerGap.FrontThirtyThirdMassFinal
+import all PowerGap.FrontThirtyThirdMassFrame
+import all PowerGap.FrontThirtyThirdMassScale
+import all PowerGap.FrontThirtyThirdMassSlots
+import all PowerGap.FrontThirtyThirdMassTravel
+import all PowerGap.FrontThirtyThirdMotionNorm
+import all PowerGap.FrontThirtyThirdNoFourth
+import all PowerGap.FrontThirtyThirdNoSample
+import all PowerGap.FrontThirtyThirdNormalEnd
+import all PowerGap.FrontThirtyThirdNormalInitial
+import all PowerGap.FrontThirtyThirdNormalProduct
+import all PowerGap.FrontThirtyThirdNormalSpread
+import all PowerGap.FrontThirtyThirdOneSlot
+import all PowerGap.FrontThirtyThirdOrderInvariant
+import all PowerGap.FrontThirtyThirdPairProjection
+import all PowerGap.FrontThirtyThirdPairPurity
+import all PowerGap.FrontThirtyThirdPairSlots
+import all PowerGap.FrontThirtyThirdPeakLight
+import all PowerGap.FrontThirtyThirdPhaseUnit
+import all PowerGap.FrontThirtyThirdPowerEnd
+import all PowerGap.FrontThirtyThirdPowerLight
+import all PowerGap.FrontThirtyThirdQuietBoth
+import all PowerGap.FrontThirtyThirdQuietStep
+import all PowerGap.FrontThirtyThirdRaise
+import all PowerGap.FrontThirtyThirdRankConclusion
+import all PowerGap.FrontThirtyThirdRankMotion
+import all PowerGap.FrontThirtyThirdRenewCharge
+import all PowerGap.FrontThirtyThirdRenewClose
+import all PowerGap.FrontThirtyThirdRenewFlat
+import all PowerGap.FrontThirtyThirdRenewPrice
+import all PowerGap.FrontThirtyThirdRenewTensor
+import all PowerGap.FrontThirtyThirdRenewTransfer
+import all PowerGap.FrontThirtyThirdRenewUniform
+import all PowerGap.FrontThirtyThirdRenewal
+import all PowerGap.FrontThirtyThirdResidualPath
+import all PowerGap.FrontThirtyThirdResidualRank
+import all PowerGap.FrontThirtyThirdResidualSpread
+import all PowerGap.FrontThirtyThirdReturnFlat
+import all PowerGap.FrontThirtyThirdRootLaw
+import all PowerGap.FrontThirtyThirdRotationTail
+import all PowerGap.FrontThirtyThirdSampleError
+import all PowerGap.FrontThirtyThirdSeedScreen
+import all PowerGap.FrontThirtyThirdSelectEnd
+import all PowerGap.FrontThirtyThirdSharpCross
+import all PowerGap.FrontThirtyThirdSharpCut
+import all PowerGap.FrontThirtyThirdSharpExpansion
+import all PowerGap.FrontThirtyThirdSharpMass
+import all PowerGap.FrontThirtyThirdSharpMatrix
+import all PowerGap.FrontThirtyThirdSharpPick
+import all PowerGap.FrontThirtyThirdSharpScale
+import all PowerGap.FrontThirtyThirdSharpThreshold
+import all PowerGap.FrontThirtyThirdSignSpace
+import all PowerGap.FrontThirtyThirdSpectralCode
+import all PowerGap.FrontThirtyThirdSquareEnd
+import all PowerGap.FrontThirtyThirdStage
+import all PowerGap.FrontThirtyThirdStrongLaw
+import all PowerGap.FrontThirtyThirdSumOperator
+import all PowerGap.FrontThirtyThirdTailAdvance
+import all PowerGap.FrontThirtyThirdTailClique
+import all PowerGap.FrontThirtyThirdTailEnd
+import all PowerGap.FrontThirtyThirdTestSeed
+import all PowerGap.FrontThirtyThirdThreeMass
+import all PowerGap.FrontThirtyThirdTileBound
+import all PowerGap.FrontThirtyThirdTiltFit
+import all PowerGap.FrontThirtyThirdTraceEnd
+import all PowerGap.FrontThirtyThirdTravelDesign
+import all PowerGap.FrontThirtyThirdTravelEnd
+import all PowerGap.FrontThirtyThirdTurnBad
+import all PowerGap.FrontThirtyThirdTurnPrice
+import all PowerGap.FrontThirtyThirdTurnTiny
+import all PowerGap.FrontThirtyThirdTwirlEnd
+import all PowerGap.FrontThirtyThirdTwirlShield
+import all PowerGap.FrontThirtyThirdTwoScreens
+import all PowerGap.FrontThirtyThirdWideRank
+import all PowerGap.FrontThirtyThirdWindowPair
 import Lean
 
-/- The reports below display the main statements and selected inputs.
-The final traversal checks every declaration of every local proof module,
-including private lemmas and definitions, independently of these reports. -/
-#check BGT.Gap.Power.criterion_squared
-#print axioms BGT.Gap.Power.criterion_squared
-#check BGT.Gap.Power.growth_squared
-#print axioms BGT.Gap.Power.growth_squared
-#check BGT.Gap.Power.growth_squared_log_ratio
-#print axioms BGT.Gap.Power.growth_squared_log_ratio
-#check BGT.Gap.Power.growth_squared_relative
-#print axioms BGT.Gap.Power.growth_squared_relative
-#check BGT.Gap.Power.image_reserve
-#print axioms BGT.Gap.Power.image_reserve
-#check BGT.Gap.Power.ascent
-#print axioms BGT.Gap.Power.ascent
-#check BGT.Gap.Power.ascent_binary
-#print axioms BGT.Gap.Power.ascent_binary
-#check BGT.Gap.Power.ascent_generated
-#print axioms BGT.Gap.Power.ascent_generated
-#check BGT.Gap.Power.SeriesCriterion.transfer
-#print axioms BGT.Gap.Power.SeriesCriterion.transfer
-#check BGT.Gap.Power.growth_from_series
-#print axioms BGT.Gap.Power.growth_from_series
-#check BGT.Gap.Power.grid_growth
-#print axioms BGT.Gap.Power.grid_growth
-#check BGT.Gap.Power.growth_short_series
-#print axioms BGT.Gap.Power.growth_short_series
-#check BGT.Gap.Power.splice
-#print axioms BGT.Gap.Power.splice
-#check BGT.Gap.Power.rebase
-#print axioms BGT.Gap.Power.rebase
-#check BGT.Gap.Power.escape_power
-#print axioms BGT.Gap.Power.escape_power
-#check BGT.Gap.Power.section_powers
-#print axioms BGT.Gap.Power.section_powers
-#check BGT.Gap.Power.restart_section
-#print axioms BGT.Gap.Power.restart_section
-#check BGT.Gap.Power.growth_subquotient
-#print axioms BGT.Gap.Power.growth_subquotient
-#check BGT.Gap.Power.normal_generators
-#print axioms BGT.Gap.Power.normal_generators
-#check BGT.Gap.Power.commutator_generators
-#print axioms BGT.Gap.Power.commutator_generators
-#check BGT.Gap.Power.derived_generators
-#print axioms BGT.Gap.Power.derived_generators
-#check BGT.Gap.Power.finite_down_test
-#print axioms BGT.Gap.Power.finite_down_test
-#check BGT.Gap.Power.growth_derived
-#print axioms BGT.Gap.Power.growth_derived
-#check BGT.Gap.Power.soluble_growth
-#print axioms BGT.Gap.Power.soluble_growth
-#check BGT.Gap.Power.Length.pair_not_prime
-#print axioms BGT.Gap.Power.Length.pair_not_prime
-#check BGT.Gap.Power.Length.weight_lower
-#print axioms BGT.Gap.Power.Length.weight_lower
-#check BGT.Gap.Power.Length.image_weight
-#print axioms BGT.Gap.Power.Length.image_weight
-#check BGT.Gap.Power.Length.auto_dvd
-#print axioms BGT.Gap.Power.Length.auto_dvd
-#check BGT.Gap.Power.Length.projective_degree
-#print axioms BGT.Gap.Power.Length.projective_degree
-#check BGT.Gap.Power.Length.Earlier.stabilizer
-#print axioms BGT.Gap.Power.Length.Earlier.stabilizer
-#check BGT.Gap.Power.Length.action_fee
-#print axioms BGT.Gap.Power.Length.action_fee
-#check BGT.Gap.Power.Length.reduce_prime
-#print axioms BGT.Gap.Power.Length.reduce_prime
-#check BGT.Gap.Power.two_layers_at
-#print axioms BGT.Gap.Power.two_layers_at
-#check BGT.Gap.Power.commute_step
-#print axioms BGT.Gap.Power.commute_step
-#check BGT.Gap.Power.uniform_separation
-#print axioms BGT.Gap.Power.uniform_separation
-#check BGT.Gap.Power.stationary_layer
-#print axioms BGT.Gap.Power.stationary_layer
-#check BGT.Gap.Power.Path.double
-#print axioms BGT.Gap.Power.Path.double
-#check BGT.Gap.Power.Path.count
-#print axioms BGT.Gap.Power.Path.count
-#check BGT.Gap.Power.Thin.stabilize
-#print axioms BGT.Gap.Power.Thin.stabilize
-#check BGT.Gap.Power.action_budget
-#print axioms BGT.Gap.Power.action_budget
-#check BGT.Gap.Power.perfect_reduction
-#print axioms BGT.Gap.Power.perfect_reduction
-#check BGT.Gap.Power.reach_bracket
-#print axioms BGT.Gap.Power.reach_bracket
-#check BGT.Gap.Power.Thin.finite_end
-#print axioms BGT.Gap.Power.Thin.finite_end
-#check BGT.Gap.Power.Thin.image_vn
-#print axioms BGT.Gap.Power.Thin.image_vn
-#check BGT.Gap.Power.perfect_quotient
-#print axioms BGT.Gap.Power.perfect_quotient
-#check BGT.Gap.Power.ball_linear
-#print axioms BGT.Gap.Power.ball_linear
-#check BGT.Gap.Power.log_budget
-#print axioms BGT.Gap.Power.log_budget
-#check BGT.Gap.Power.growth_or_perfect
-#print axioms BGT.Gap.Power.growth_or_perfect
-#check BGT.Gap.Power.growth_outside
-#print axioms BGT.Gap.Power.growth_outside
-#check BGT.Gap.Power.growth_residually_soluble
-#print axioms BGT.Gap.Power.growth_residually_soluble
-#check BGT.Gap.Power.SeriesAt.simple
-#print axioms BGT.Gap.Power.SeriesAt.simple
-#check BGT.Gap.Power.Common.series
-#print axioms BGT.Gap.Power.Common.series
-#check BGT.Gap.Power.Common.virtual
-#print axioms BGT.Gap.Power.Common.virtual
-#check BGT.Gap.Power.Common.through_diameter
-#print axioms BGT.Gap.Power.Common.through_diameter
-#check BGT.Gap.Power.common_square
-#print axioms BGT.Gap.Power.common_square
-#check BGT.Gap.Power.short_series_squared
-#print axioms BGT.Gap.Power.short_series_squared
-#check BGT.Gap.Power.group_square
-#print axioms BGT.Gap.Power.group_square
-#check BGT.Gap.Power.simple_square
-#print axioms BGT.Gap.Power.simple_square
-#check BGT.Gap.Power.Certificate.lower
-#print axioms BGT.Gap.Power.Certificate.lower
-#check BGT.Gap.Power.Certificate.diameter
-#print axioms BGT.Gap.Power.Certificate.diameter
-#check BGT.Gap.Power.Test.test_point
-#print axioms BGT.Gap.Power.Test.test_point
-#check BGT.Gap.Power.Test.select
-#print axioms BGT.Gap.Power.Test.select
-#check BGT.Gap.Power.Test.clipped_residual
-#print axioms BGT.Gap.Power.Test.clipped_residual
-#check BGT.Gap.Power.Test.letter_tail
-#print axioms BGT.Gap.Power.Test.letter_tail
-#check BGT.Gap.Power.Test.scale_cut
-#print axioms BGT.Gap.Power.Test.scale_cut
-#check BGT.Gap.Power.Wave.smooth
-#print axioms BGT.Gap.Power.Wave.smooth
-#check BGT.Gap.Power.Wave.smoothing
-#print axioms BGT.Gap.Power.Wave.smoothing
-#check BGT.Gap.Power.Wave.reach
-#print axioms BGT.Gap.Power.Wave.reach
-#check BGT.Gap.Power.Test.score_bound
-#print axioms BGT.Gap.Power.Test.score_bound
-#check BGT.Gap.Power.Test.trace_test
-#print axioms BGT.Gap.Power.Test.trace_test
-#check BGT.Gap.Power.Test.trace_rank
-#print axioms BGT.Gap.Power.Test.trace_rank
-#check BGT.Gap.Power.Test.letter_window
-#print axioms BGT.Gap.Power.Test.letter_window
-#check BGT.Gap.Power.compression
-#print axioms BGT.Gap.Power.compression
-#check BGT.Gap.Power.Compression.leak_word
-#print axioms BGT.Gap.Power.Compression.leak_word
-#check BGT.Gap.Power.Displacement.loss_word
-#print axioms BGT.Gap.Power.Displacement.loss_word
-#check BGT.Gap.Power.Displacement.bracket_small
-#print axioms BGT.Gap.Power.Displacement.bracket_small
-#check BGT.Gap.Power.Compression.restart
-#print axioms BGT.Gap.Power.Compression.restart
-#check BGT.Gap.Power.TowerRoom.reentry
-#print axioms BGT.Gap.Power.TowerRoom.reentry
-#check BGT.Gap.Power.Least.detects
-#print axioms BGT.Gap.Power.Least.detects
-#check BGT.Gap.Power.Scale.witness
-#print axioms BGT.Gap.Power.Scale.witness
-#check BGT.Gap.Power.Separated.family
-#print axioms BGT.Gap.Power.Separated.family
-#check BGT.Gap.Power.ProductCover.quadratic
-#print axioms BGT.Gap.Power.ProductCover.quadratic
-#check BGT.Gap.Power.quadratic_packing
-#print axioms BGT.Gap.Power.quadratic_packing
-#check BGT.Gap.Power.Scale.operator_step
-#print axioms BGT.Gap.Power.Scale.operator_step
-#check BGT.Gap.Power.MatrixBound.iterate
-#print axioms BGT.Gap.Power.MatrixBound.iterate
-#check BGT.Gap.Power.quadratic_matrix_bound
-#print axioms BGT.Gap.Power.quadratic_matrix_bound
-#check BGT.Gap.Power.MatrixBound.certificate
-#print axioms BGT.Gap.Power.MatrixBound.certificate
-#check BGT.Gap.Power.certified_two
-#print axioms BGT.Gap.Power.certified_two
-#check BGT.Gap.Power.certified_range
-#print axioms BGT.Gap.Power.certified_range
-#check BGT.Gap.Power.simple_diameter
-#print axioms BGT.Gap.Power.simple_diameter
-#check BGT.Gap.Power.cubic_of_packing
-#print axioms BGT.Gap.Power.cubic_of_packing
-#check BGT.Gap.Power.quartic_of_packing
-#print axioms BGT.Gap.Power.quartic_of_packing
-#check BGT.Gap.Power.ProductCover.from_rotations
-#print axioms BGT.Gap.Power.ProductCover.from_rotations
-#check BGT.Gap.Power.Compression.reciprocal
-#print axioms BGT.Gap.Power.Compression.reciprocal
-#check BGT.Gap.Power.Scale.from_rotations
-#print axioms BGT.Gap.Power.Scale.from_rotations
-#check BGT.Gap.Power.Sequence.certificate
-#print axioms BGT.Gap.Power.Sequence.certificate
-#check BGT.Gap.Power.RotationSaving.levels
-#print axioms BGT.Gap.Power.RotationSaving.levels
-#check BGT.Gap.Power.gain_gt
-#print axioms BGT.Gap.Power.gain_gt
-#check BGT.Gap.Power.gain_of_rotations
-#print axioms BGT.Gap.Power.gain_of_rotations
-#check BGT.Gap.Power.certified_gain_range
-#print axioms BGT.Gap.Power.certified_gain_range
-#check BGT.Gap.Power.certified_gain
-#print axioms BGT.Gap.Power.certified_gain
-#check BGT.Gap.Power.gain_diameter
-#print axioms BGT.Gap.Power.gain_diameter
-#check BGT.Gap.Power.Fractional.step
-#print axioms BGT.Gap.Power.Fractional.step
-#check BGT.Gap.Power.Fractional.power
-#print axioms BGT.Gap.Power.Fractional.power
-#check BGT.Gap.Power.Fractional.round
-#print axioms BGT.Gap.Power.Fractional.round
-#check BGT.Gap.Power.Fractional.saved
-#print axioms BGT.Gap.Power.Fractional.saved
-#check BGT.Gap.Power.Fractional.tight
-#print axioms BGT.Gap.Power.Fractional.tight
-#check BGT.Gap.Power.Fractional.Levels.common
-#print axioms BGT.Gap.Power.Fractional.Levels.common
-#check BGT.Gap.Power.Fractional.levels
-#print axioms BGT.Gap.Power.Fractional.levels
-#check BGT.Gap.Power.Fractional.Levels.certificate
-#print axioms BGT.Gap.Power.Fractional.Levels.certificate
-#check BGT.Gap.Power.exclude_ready
-#print axioms BGT.Gap.Power.exclude_ready
-#check BGT.Gap.Power.packing_exact
-#print axioms BGT.Gap.Power.packing_exact
-#check BGT.Gap.Power.endpoint_gt
-#print axioms BGT.Gap.Power.endpoint_gt
-#check BGT.Gap.Power.commonCoefficient_small
-#print axioms BGT.Gap.Power.commonCoefficient_small
-#check BGT.Gap.Power.endpoint_certificate
-#print axioms BGT.Gap.Power.endpoint_certificate
-#check BGT.Gap.Power.certified_endpoint
-#print axioms BGT.Gap.Power.certified_endpoint
-#check BGT.Gap.Power.certified_upto
-#print axioms BGT.Gap.Power.certified_upto
-#check BGT.Gap.Power.endpoint_diameter
-#print axioms BGT.Gap.Power.endpoint_diameter
-#check BGT.Gap.Power.endpoint_eq
-#print axioms BGT.Gap.Power.endpoint_eq
-#check BGT.Gap.Power.endpoint_improves
-#print axioms BGT.Gap.Power.endpoint_improves
-#check BGT.Gap.Power.endpoint_above_previous
-#print axioms BGT.Gap.Power.endpoint_above_previous
-#check BGT.Gap.Power.Rotations.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Sketch.two_ascents
-#check BGT.Gap.Power.certified_relative_endpoint
-#print axioms BGT.Gap.Power.certified_relative_endpoint
-#check BGT.Gap.Power.certified_relative_upto
-#print axioms BGT.Gap.Power.certified_relative_upto
-#check BGT.Gap.Power.Ratio.relative_series
-#print axioms BGT.Gap.Power.Ratio.relative_series
-#check BGT.Gap.Power.Ratio.relative_of_rotation
-#print axioms BGT.Gap.Power.Ratio.relative_of_rotation
-#check BGT.Gap.Power.Ratio.Result.short
-#print axioms BGT.Gap.Power.Ratio.Result.short
-#check BGT.Gap.Power.Ratio.RelativeCertificate.growth
-#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.growth
-#check BGT.Gap.Power.Ratio.RelativeCertificate.simple
-#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.simple
-#check BGT.Gap.Power.Ratio.RelativeCertificate.growth_between
-#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.growth_between
-#check BGT.Gap.Power.Ratio.RelativeCertificate.simple_between
-#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.simple_between
-#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter
-#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter
-#check BGT.Gap.Power.Ratio.subpower_bound
-#print axioms BGT.Gap.Power.Ratio.subpower_bound
-#check BGT.Gap.Power.endpoint_relative_diameter
-#print axioms BGT.Gap.Power.endpoint_relative_diameter
-#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators
-#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators
-#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter_all
-#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter_all
-#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators_all
-#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators_all
-#check BGT.Gap.Power.Ratio.RelativeCertificate.diameter_subpower
-#print axioms BGT.Gap.Power.Ratio.RelativeCertificate.diameter_subpower
-#check BGT.Gap.Power.Ratio.CompleteCertificate.local_orders
-#print axioms BGT.Gap.Power.Ratio.CompleteCertificate.local_orders
-#check BGT.Gap.Power.Ratio.relative_diameter
-#print axioms BGT.Gap.Power.Ratio.relative_diameter
-#check BGT.Gap.Power.Ratio.order_cover
-#print axioms BGT.Gap.Power.Ratio.order_cover
-#check BGT.Gap.Power.Ratio.large_rank
-#print axioms BGT.Gap.Power.Ratio.large_rank
-#check BGT.Gap.Power.Ratio.split
-#print axioms BGT.Gap.Power.Ratio.split
-#check BGT.Gap.Power.Ratio.Parameters.ball_return
-#print axioms BGT.Gap.Power.Ratio.Parameters.ball_return
-#check BGT.Gap.Power.Ratio.Complete.certificate
-#print axioms BGT.Gap.Power.Ratio.Complete.certificate
-#check BGT.Gap.Power.Ratio.coefficient_spec
-#print axioms BGT.Gap.Power.Ratio.coefficient_spec
-#check BGT.Gap.Power.Rotations.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.no_ready
-#print axioms BGT.Gap.Power.Rotations.no_ready
-#check BGT.Gap.Power.four_square_large
-#print axioms BGT.Gap.Power.four_square_large
-#check BGT.Gap.Power.initialDim_large
-#print axioms BGT.Gap.Power.initialDim_large
-#check BGT.Gap.Power.initialLevel_large
-#print axioms BGT.Gap.Power.initialLevel_large
-#check BGT.Gap.Power.Rotations.pack_ready
-#print axioms BGT.Gap.Power.Rotations.pack_ready
-#check BGT.Gap.Power.Rotations.rank_cost
-#print axioms BGT.Gap.Power.Rotations.rank_cost
-#check BGT.Gap.Power.Rotations.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Sketch.rank_floor
-#check BGT.Gap.Power.covered_products_exact
-#print axioms BGT.Gap.Power.covered_products_exact
-#check BGT.Gap.Power.Rotations.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Sketch.rank_scale
-#check BGT.Gap.Power.level_start_eq
-#print axioms BGT.Gap.Power.level_start_eq
-#check BGT.Gap.Power.level_start_exists
-#print axioms BGT.Gap.Power.level_start_exists
-#check BGT.Gap.Power.startParam_large
-#print axioms BGT.Gap.Power.startParam_large
-#check BGT.Gap.Power.Test.comm_control
-#print axioms BGT.Gap.Power.Test.comm_control
-#check BGT.Gap.Power.Test.comm_cost
-#print axioms BGT.Gap.Power.Test.comm_cost
-#check BGT.Gap.Power.Test.tail_cost
-#print axioms BGT.Gap.Power.Test.tail_cost
-#check BGT.Gap.Power.Wave.cost_wave
-#print axioms BGT.Gap.Power.Wave.cost_wave
-#check BGT.Gap.Power.Wave.room_wave
-#print axioms BGT.Gap.Power.Wave.room_wave
-#check BGT.Gap.Power.Wave.start_wave
-#print axioms BGT.Gap.Power.Wave.start_wave
-#check BGT.Gap.Power.Test.charge
-#print axioms BGT.Gap.Power.Test.charge
-#check BGT.Gap.Power.Test.charge_exp
-#print axioms BGT.Gap.Power.Test.charge_exp
-#check BGT.Gap.Power.Test.charge_low
-#print axioms BGT.Gap.Power.Test.charge_low
-#check BGT.Gap.Power.Test.signal_cost
-#print axioms BGT.Gap.Power.Test.signal_cost
-#check BGT.Gap.Power.Test.size_fit
-#print axioms BGT.Gap.Power.Test.size_fit
-#check BGT.Gap.Power.Compression.jump_word
-#print axioms BGT.Gap.Power.Compression.jump_word
-#check BGT.Gap.Power.Compression.return_cost
-#print axioms BGT.Gap.Power.Compression.return_cost
-#check BGT.Gap.Power.Wave.Source.inside
-#print axioms BGT.Gap.Power.Wave.Source.inside
-#check BGT.Gap.Power.Wave.Source.norm_lower
-#print axioms BGT.Gap.Power.Wave.Source.norm_lower
-#check BGT.Gap.Power.Wave.Source.return_ball
-#print axioms BGT.Gap.Power.Wave.Source.return_ball
-#check BGT.Gap.Power.TowerRoom.angle_cost
-#print axioms BGT.Gap.Power.TowerRoom.angle_cost
-#check BGT.Gap.Power.TowerRoom.big_cast
-#print axioms BGT.Gap.Power.TowerRoom.big_cast
-#check BGT.Gap.Power.TowerRoom.last_cost
-#print axioms BGT.Gap.Power.TowerRoom.last_cost
-#check BGT.Gap.Power.TowerRoom.last_small
-#print axioms BGT.Gap.Power.TowerRoom.last_small
-#check BGT.Gap.Power.TowerRoom.room
-#print axioms BGT.Gap.Power.TowerRoom.room
-#check BGT.Gap.Power.TowerRoom.seed_len
-#print axioms BGT.Gap.Power.TowerRoom.seed_len
-#check BGT.Gap.Power.TowerRoom.spin_len
-#print axioms BGT.Gap.Power.TowerRoom.spin_len
-#check BGT.Gap.Power.TowerRoom.tier_len
-#print axioms BGT.Gap.Power.TowerRoom.tier_len
-#check BGT.Gap.Power.TowerRoom.all_small
-#print axioms BGT.Gap.Power.TowerRoom.all_small
-#check BGT.Gap.Power.TowerRoom.decay
-#print axioms BGT.Gap.Power.TowerRoom.decay
-#check BGT.Gap.Power.TowerRoom.start_angle
-#print axioms BGT.Gap.Power.TowerRoom.start_angle
-#check BGT.Gap.Power.Least.base
-#print axioms BGT.Gap.Power.Least.base
-#check BGT.Gap.Power.Least.miss
-#print axioms BGT.Gap.Power.Least.miss
-#check BGT.Gap.Power.Least.out
-#print axioms BGT.Gap.Power.Least.out
-#check BGT.Gap.Power.Least.prior_series
-#print axioms BGT.Gap.Power.Least.prior_series
-#check BGT.Gap.Power.Least.thin
-#print axioms BGT.Gap.Power.Least.thin
-#check BGT.Gap.Power.Least.wp
-#print axioms BGT.Gap.Power.Least.wp
-#check BGT.Gap.Power.least
-#print axioms BGT.Gap.Power.least
-#check BGT.Gap.Power.Least.ker_chain
-#print axioms BGT.Gap.Power.Least.ker_chain
-#check BGT.Gap.Power.Least.no_normal
-#print axioms BGT.Gap.Power.Least.no_normal
-#check BGT.Gap.Power.Least.quotient_chain
-#print axioms BGT.Gap.Power.Least.quotient_chain
-#check BGT.Gap.Power.Least.spin_bound
-#print axioms BGT.Gap.Power.Least.spin_bound
-#check BGT.Gap.Power.Scale.big
-#print axioms BGT.Gap.Power.Scale.big
-#check BGT.Gap.Power.Scale.bit_size
-#print axioms BGT.Gap.Power.Scale.bit_size
-#check BGT.Gap.Power.Scale.enough
-#print axioms BGT.Gap.Power.Scale.enough
-#check BGT.Gap.Power.Scale.fail
-#print axioms BGT.Gap.Power.Scale.fail
-#check BGT.Gap.Power.Scale.full
-#print axioms BGT.Gap.Power.Scale.full
-#check BGT.Gap.Power.TowerRoom.lower
-#print axioms BGT.Gap.Power.TowerRoom.lower
-#check BGT.Gap.Power.Scale.from_operators
-#print axioms BGT.Gap.Power.Scale.from_operators
-#check BGT.Gap.Power.Separated.apart
-#print axioms BGT.Gap.Power.Separated.apart
-#check BGT.Gap.Power.compress_precision
-#print axioms BGT.Gap.Power.compress_precision
-#check BGT.Gap.Power.build_room
-#print axioms BGT.Gap.Power.build_room
-#check BGT.Gap.Power.horizon
-#print axioms BGT.Gap.Power.horizon
-#check BGT.Gap.Power.power_room
-#print axioms BGT.Gap.Power.power_room
-#check BGT.Gap.Power.level_high
-#print axioms BGT.Gap.Power.level_high
-#check BGT.Gap.Power.level_step
-#print axioms BGT.Gap.Power.level_step
-#check BGT.Gap.Power.scale_power
-#print axioms BGT.Gap.Power.scale_power
-#check BGT.Gap.Power.unit_criterion
-#print axioms BGT.Gap.Power.unit_criterion
-#check BGT.Gap.Power.MatrixBound.common
-#print axioms BGT.Gap.Power.MatrixBound.common
-#check BGT.Gap.Power.Sequence.common
-#print axioms BGT.Gap.Power.Sequence.common
-#check BGT.Gap.Power.power_exchange
-#print axioms BGT.Gap.Power.power_exchange
-#check BGT.Gap.Power.rotation_precision
-#print axioms BGT.Gap.Power.rotation_precision
-#check BGT.Gap.Power.Fractional.exchange
-#print axioms BGT.Gap.Power.Fractional.exchange
-#check BGT.Gap.Power.Fractional.scale
-#print axioms BGT.Gap.Power.Fractional.scale
-#check BGT.Gap.Power.Ratio.price_pos
-#print axioms BGT.Gap.Power.Ratio.price_pos
-#check BGT.Gap.Power.Ratio.select_scale
-#print axioms BGT.Gap.Power.Ratio.select_scale
-#check BGT.Gap.Power.Ratio.stop
-#print axioms BGT.Gap.Power.Ratio.stop
-#check BGT.Gap.Power.Ratio.target_fit
-#print axioms BGT.Gap.Power.Ratio.target_fit
-#check BGT.Gap.Power.Ratio.First.no_through
-#print axioms BGT.Gap.Power.Ratio.First.no_through
-#check BGT.Gap.Power.Ratio.First.realized
-#print axioms BGT.Gap.Power.Ratio.First.realized
-#check BGT.Gap.Power.Ratio.weight_count
-#print axioms BGT.Gap.Power.Ratio.weight_count
-#check BGT.Gap.Power.Ratio.average_cut
-#print axioms BGT.Gap.Power.Ratio.average_cut
-#check BGT.Gap.Power.Ratio.ratio_comm
-#print axioms BGT.Gap.Power.Ratio.ratio_comm
-#check BGT.Gap.Power.Ratio.relative_cut
-#print axioms BGT.Gap.Power.Ratio.relative_cut
-#check BGT.Gap.Power.Ratio.residual_cost
-#print axioms BGT.Gap.Power.Ratio.residual_cost
-#check BGT.Gap.Power.Ratio.Frame.alpha
-#print axioms BGT.Gap.Power.Ratio.Frame.alpha
-#check BGT.Gap.Power.Ratio.Frame.from_tests
-#print axioms BGT.Gap.Power.Ratio.Frame.from_tests
-#check BGT.Gap.Power.Ratio.Frame.all_small
-#print axioms BGT.Gap.Power.Ratio.Frame.all_small
-#check BGT.Gap.Power.Ratio.Frame.decay
-#print axioms BGT.Gap.Power.Ratio.Frame.decay
-#check BGT.Gap.Power.Ratio.Frame.last_small
-#print axioms BGT.Gap.Power.Ratio.Frame.last_small
-#check BGT.Gap.Power.Ratio.Frame.start_angle
-#print axioms BGT.Gap.Power.Ratio.Frame.start_angle
-#check BGT.Gap.Power.Ratio.Frame.apart
-#print axioms BGT.Gap.Power.Ratio.Frame.apart
-#check BGT.Gap.Power.Ratio.Frame.realize
-#print axioms BGT.Gap.Power.Ratio.Frame.realize
-#check BGT.Gap.Power.Ratio.Frame.angle_close
-#print axioms BGT.Gap.Power.Ratio.Frame.angle_close
-#check BGT.Gap.Power.Ratio.Frame.coord_bound
-#print axioms BGT.Gap.Power.Ratio.Frame.coord_bound
-#check BGT.Gap.Power.Ratio.Frame.coord_close
-#print axioms BGT.Gap.Power.Ratio.Frame.coord_close
-#check BGT.Gap.Power.Ratio.Frame.coord_eq
-#print axioms BGT.Gap.Power.Ratio.Frame.coord_eq
-#check BGT.Gap.Power.Ratio.Frame.dim
-#print axioms BGT.Gap.Power.Ratio.Frame.dim
-#check BGT.Gap.Power.Ratio.Frame.diff_est
-#print axioms BGT.Gap.Power.Ratio.Frame.diff_est
-#check BGT.Gap.Power.Ratio.Frame.fine
-#print axioms BGT.Gap.Power.Ratio.Frame.fine
-#check BGT.Gap.Power.Ratio.Frame.wide
-#print axioms BGT.Gap.Power.Ratio.Frame.wide
-#check BGT.Gap.Power.Ratio.Frame.conjugate_cost
-#print axioms BGT.Gap.Power.Ratio.Frame.conjugate_cost
-#check BGT.Gap.Power.Ratio.Frame.fine_conjugate
-#print axioms BGT.Gap.Power.Ratio.Frame.fine_conjugate
-#check BGT.Gap.Power.Ratio.Frame.kernel
-#print axioms BGT.Gap.Power.Ratio.Frame.kernel
-#check BGT.Gap.Power.Ratio.Frame.through
-#print axioms BGT.Gap.Power.Ratio.Frame.through
-#check BGT.Gap.Power.Ratio.Frame.alternative
-#print axioms BGT.Gap.Power.Ratio.Frame.alternative
-#check BGT.Gap.Power.Ratio.parameters
-#print axioms BGT.Gap.Power.Ratio.parameters
-#check BGT.Gap.Power.Ratio.polynomial
-#print axioms BGT.Gap.Power.Ratio.polynomial
-#check BGT.Gap.Power.Ratio.two_high
-#print axioms BGT.Gap.Power.Ratio.two_high
-#check BGT.Gap.Power.Ratio.two_pos
-#print axioms BGT.Gap.Power.Ratio.two_pos
-#check BGT.Gap.Power.Ratio.Parameters.big
-#print axioms BGT.Gap.Power.Ratio.Parameters.big
-#check BGT.Gap.Power.Ratio.Parameters.cap
-#print axioms BGT.Gap.Power.Ratio.Parameters.cap
-#check BGT.Gap.Power.Ratio.Parameters.cast
-#print axioms BGT.Gap.Power.Ratio.Parameters.cast
-#check BGT.Gap.Power.Ratio.Parameters.dense
-#print axioms BGT.Gap.Power.Ratio.Parameters.dense
-#check BGT.Gap.Power.Ratio.Parameters.dimension
-#print axioms BGT.Gap.Power.Ratio.Parameters.dimension
-#check BGT.Gap.Power.Ratio.Parameters.dk
-#print axioms BGT.Gap.Power.Ratio.Parameters.dk
-#check BGT.Gap.Power.Ratio.Parameters.dsmall
-#print axioms BGT.Gap.Power.Ratio.Parameters.dsmall
-#check BGT.Gap.Power.Ratio.Parameters.enough
-#print axioms BGT.Gap.Power.Ratio.Parameters.enough
-#check BGT.Gap.Power.Ratio.Parameters.high_e
-#print axioms BGT.Gap.Power.Ratio.Parameters.high_e
-#check BGT.Gap.Power.Ratio.Parameters.hp
-#print axioms BGT.Gap.Power.Ratio.Parameters.hp
-#check BGT.Gap.Power.Ratio.Parameters.hsmall
-#print axioms BGT.Gap.Power.Ratio.Parameters.hsmall
-#check BGT.Gap.Power.Ratio.Parameters.jp
-#print axioms BGT.Gap.Power.Ratio.Parameters.jp
-#check BGT.Gap.Power.Ratio.Parameters.logeq
-#print axioms BGT.Gap.Power.Ratio.Parameters.logeq
-#check BGT.Gap.Power.Ratio.Parameters.logle
-#print axioms BGT.Gap.Power.Ratio.Parameters.logle
-#check BGT.Gap.Power.Ratio.Parameters.logp
-#print axioms BGT.Gap.Power.Ratio.Parameters.logp
-#check BGT.Gap.Power.Ratio.Parameters.lp
-#print axioms BGT.Gap.Power.Ratio.Parameters.lp
-#check BGT.Gap.Power.Ratio.Parameters.me
-#print axioms BGT.Gap.Power.Ratio.Parameters.me
-#check BGT.Gap.Power.Ratio.Parameters.poly
-#print axioms BGT.Gap.Power.Ratio.Parameters.poly
-#check BGT.Gap.Power.Ratio.Parameters.words
-#print axioms BGT.Gap.Power.Ratio.Parameters.words
-#check BGT.Gap.Power.Ratio.Parameters.epos
-#print axioms BGT.Gap.Power.Ratio.Parameters.epos
-#check BGT.Gap.Power.Ratio.Parameters.fine_size
-#print axioms BGT.Gap.Power.Ratio.Parameters.fine_size
-#check BGT.Gap.Power.Ratio.Parameters.hj
-#print axioms BGT.Gap.Power.Ratio.Parameters.hj
-#check BGT.Gap.Power.Ratio.Parameters.hle
-#print axioms BGT.Gap.Power.Ratio.Parameters.hle
-#check BGT.Gap.Power.Ratio.Parameters.init_size
-#print axioms BGT.Gap.Power.Ratio.Parameters.init_size
-#check BGT.Gap.Power.Ratio.Parameters.inner
-#print axioms BGT.Gap.Power.Ratio.Parameters.inner
-#check BGT.Gap.Power.Ratio.Parameters.jb
-#print axioms BGT.Gap.Power.Ratio.Parameters.jb
-#check BGT.Gap.Power.Ratio.Parameters.jl
-#print axioms BGT.Gap.Power.Ratio.Parameters.jl
-#check BGT.Gap.Power.Ratio.Parameters.linear_cost
-#print axioms BGT.Gap.Power.Ratio.Parameters.linear_cost
-#check BGT.Gap.Power.Ratio.Parameters.num
-#print axioms BGT.Gap.Power.Ratio.Parameters.num
-#check BGT.Gap.Power.Ratio.Parameters.thick
-#print axioms BGT.Gap.Power.Ratio.Parameters.thick
-#check BGT.Gap.Power.Ratio.Parameters.one
-#print axioms BGT.Gap.Power.Ratio.Parameters.one
-#check BGT.Gap.Power.Ratio.Parameters.posL
-#print axioms BGT.Gap.Power.Ratio.Parameters.posL
-#check BGT.Gap.Power.Ratio.Parameters.test_high
-#print axioms BGT.Gap.Power.Ratio.Parameters.test_high
-#check BGT.Gap.Power.Ratio.Parameters.test_low
-#print axioms BGT.Gap.Power.Ratio.Parameters.test_low
-#check BGT.Gap.Power.Ratio.Parameters.trace_price
-#print axioms BGT.Gap.Power.Ratio.Parameters.trace_price
-#check BGT.Gap.Power.Ratio.Parameters.comparison
-#print axioms BGT.Gap.Power.Ratio.Parameters.comparison
-#check BGT.Gap.Power.Ratio.Parameters.radius
-#print axioms BGT.Gap.Power.Ratio.Parameters.radius
-#check BGT.Gap.Power.Ratio.Parameters.room
-#print axioms BGT.Gap.Power.Ratio.Parameters.room
-#check BGT.Gap.Power.Ratio.Parameters.spin_room
-#print axioms BGT.Gap.Power.Ratio.Parameters.spin_room
-#check BGT.Gap.Power.Ratio.Parameters.volume
-#print axioms BGT.Gap.Power.Ratio.Parameters.volume
-#check BGT.Gap.Power.Ratio.Parameters.within
-#print axioms BGT.Gap.Power.Ratio.Parameters.within
-#check BGT.Gap.Power.Ratio.Parameters.scale
-#print axioms BGT.Gap.Power.Ratio.Parameters.scale
-#check BGT.Gap.Power.Ratio.Parameters.times
-#print axioms BGT.Gap.Power.Ratio.Parameters.times
-#check BGT.Gap.Power.Ratio.Parameters.tower
-#print axioms BGT.Gap.Power.Ratio.Parameters.tower
-#check BGT.Gap.Power.Ratio.Parameters.fine
-#print axioms BGT.Gap.Power.Ratio.Parameters.fine
-#check BGT.Gap.Power.Ratio.Parameters.long
-#print axioms BGT.Gap.Power.Ratio.Parameters.long
-#check BGT.Gap.Power.Ratio.Parameters.net
-#print axioms BGT.Gap.Power.Ratio.Parameters.net
-#check BGT.Gap.Power.Ratio.Parameters.return_cost
-#print axioms BGT.Gap.Power.Ratio.Parameters.return_cost
-#check BGT.Gap.Power.Ratio.Parameters.tiny
-#print axioms BGT.Gap.Power.Ratio.Parameters.tiny
-#check BGT.Gap.Power.Ratio.Parameters.tiny_last
-#print axioms BGT.Gap.Power.Ratio.Parameters.tiny_last
-#check BGT.Gap.Power.Ratio.pay_return
-#print axioms BGT.Gap.Power.Ratio.pay_return
-#check BGT.Gap.Power.Ratio.Parameters.trace_room
-#print axioms BGT.Gap.Power.Ratio.Parameters.trace_room
-#check BGT.Gap.Power.Ratio.Parameters.wave_cost
-#print axioms BGT.Gap.Power.Ratio.Parameters.wave_cost
-#check BGT.Gap.Power.Ratio.Parameters.wave_large
-#print axioms BGT.Gap.Power.Ratio.Parameters.wave_large
-#check BGT.Gap.Power.Ratio.Parameters.wave_start
-#print axioms BGT.Gap.Power.Ratio.Parameters.wave_start
-#check BGT.Gap.Power.Ratio.Parameters.wave_time
-#print axioms BGT.Gap.Power.Ratio.Parameters.wave_time
-#check BGT.Gap.Power.Ratio.Parameters.drift
-#print axioms BGT.Gap.Power.Ratio.Parameters.drift
-#check BGT.Gap.Power.Ratio.Parameters.fit
-#print axioms BGT.Gap.Power.Ratio.Parameters.fit
-#check BGT.Gap.Power.Ratio.Parameters.score_size
-#print axioms BGT.Gap.Power.Ratio.Parameters.score_size
-#check BGT.Gap.Power.Ratio.Parameters.score_time
-#print axioms BGT.Gap.Power.Ratio.Parameters.score_time
-#check BGT.Gap.Power.Ratio.Parameters.cap_bit
-#print axioms BGT.Gap.Power.Ratio.Parameters.cap_bit
-#check BGT.Gap.Power.Ratio.Parameters.cap_test
-#print axioms BGT.Gap.Power.Ratio.Parameters.cap_test
-#check BGT.Gap.Power.Ratio.Parameters.cap_wave
-#print axioms BGT.Gap.Power.Ratio.Parameters.cap_wave
-#check BGT.Gap.Power.Ratio.Parameters.out
-#print axioms BGT.Gap.Power.Ratio.Parameters.out
-#check BGT.Gap.Power.Ratio.Parameters.overlap
-#print axioms BGT.Gap.Power.Ratio.Parameters.overlap
-#check BGT.Gap.Power.Ratio.Parameters.base_room
-#print axioms BGT.Gap.Power.Ratio.Parameters.base_room
-#check BGT.Gap.Power.Ratio.Parameters.estimate
-#print axioms BGT.Gap.Power.Ratio.Parameters.estimate
-#check BGT.Gap.Power.Ratio.Parameters.dichotomy
-#print axioms BGT.Gap.Power.Ratio.Parameters.dichotomy
-#check BGT.Gap.Power.Ratio.Parameters.wide_cost
-#print axioms BGT.Gap.Power.Ratio.Parameters.wide_cost
-#check BGT.Gap.Power.Ratio.Parameters.fit_orders
-#print axioms BGT.Gap.Power.Ratio.Parameters.fit_orders
-#check BGT.Gap.Power.Ratio.diameter_room
-#print axioms BGT.Gap.Power.Ratio.diameter_room
-#check BGT.Gap.Power.Ratio.ten_bound
-#print axioms BGT.Gap.Power.Ratio.ten_bound
-#check BGT.Gap.Power.Rotations.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Sketch.ordinary_payment
-#check BGT.Gap.Power.adjusted_pack
-#print axioms BGT.Gap.Power.adjusted_pack
-#check BGT.Gap.Power.Rotations.Sketch.initial_cover
-#print axioms BGT.Gap.Power.Rotations.Sketch.initial_cover
-#check BGT.Gap.Power.Rotations.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Sketch.nested_scale
-#print axioms BGT.Gap.Power.Rotations.Sketch.nested_scale
-#check BGT.Gap.Power.Rotations.Shorter.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Shorter.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Shorter.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Shorter.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Faster.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Faster.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Faster.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Faster.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Closing.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Closing.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Closing.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Closing.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Pace.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Pace.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Pace.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Pace.Sketch.pilot_scale
-#check BGT.Gap.Power.Reserve.bound
-#print axioms BGT.Gap.Power.Reserve.bound
-#check BGT.Gap.Power.Reserve.fresh
-#print axioms BGT.Gap.Power.Reserve.fresh
-#check BGT.Gap.Power.Reserve.log_le
-#print axioms BGT.Gap.Power.Reserve.log_le
-#check BGT.Gap.Power.Reserve.quotient
-#print axioms BGT.Gap.Power.Reserve.quotient
-#check BGT.Gap.Power.eventually_log_power
-#print axioms BGT.Gap.Power.eventually_log_power
-#check BGT.Gap.Power.fresh_room
-#print axioms BGT.Gap.Power.fresh_room
-#check BGT.Gap.Power.SmallCriterion.any_universe
-#print axioms BGT.Gap.Power.SmallCriterion.any_universe
-#check BGT.Gap.Power.countable_marking
-#print axioms BGT.Gap.Power.countable_marking
-#check BGT.Gap.Power.mark_gen
-#print axioms BGT.Gap.Power.mark_gen
-#check BGT.Gap.Power.mark_inv
-#print axioms BGT.Gap.Power.mark_inv
-#check BGT.Gap.Power.mark_sub
-#print axioms BGT.Gap.Power.mark_sub
-#check BGT.Gap.Power.mark_unit
-#print axioms BGT.Gap.Power.mark_unit
-#check BGT.Gap.Power.image_drop
-#print axioms BGT.Gap.Power.image_drop
-#check BGT.Gap.Power.image_half
-#print axioms BGT.Gap.Power.image_half
-#check BGT.Gap.Power.image_mass
-#print axioms BGT.Gap.Power.image_mass
-#check BGT.Gap.Power.mass_eq
-#print axioms BGT.Gap.Power.mass_eq
-#check BGT.Gap.Power.mass_iff
-#print axioms BGT.Gap.Power.mass_iff
-#check BGT.Gap.Power.mass_min
-#print axioms BGT.Gap.Power.mass_min
-#check BGT.Gap.Power.mass_mono
-#print axioms BGT.Gap.Power.mass_mono
-#check BGT.Gap.Power.pos_ball
-#print axioms BGT.Gap.Power.pos_ball
-#check BGT.Gap.Power.pos_size
-#print axioms BGT.Gap.Power.pos_size
-#check BGT.Gap.Power.strict_card
-#print axioms BGT.Gap.Power.strict_card
-#check BGT.Gap.Power.volume_mono
-#print axioms BGT.Gap.Power.volume_mono
-#check BGT.Gap.Power.volume_nonneg
-#print axioms BGT.Gap.Power.volume_nonneg
-#check BGT.Gap.Power.Code.limit
-#print axioms BGT.Gap.Power.Code.limit
-#check BGT.Gap.Power.Code.mono
-#print axioms BGT.Gap.Power.Code.mono
-#check BGT.Gap.Power.Code.start
-#print axioms BGT.Gap.Power.Code.start
-#check BGT.Gap.Power.Code.step
-#print axioms BGT.Gap.Power.Code.step
-#check BGT.Gap.Power.size_at_least_two
-#print axioms BGT.Gap.Power.size_at_least_two
-#check BGT.Gap.Power.count_cap
-#print axioms BGT.Gap.Power.count_cap
-#check BGT.Gap.Power.polylog_room
-#print axioms BGT.Gap.Power.polylog_room
-#check BGT.Gap.Power.transfer_power
-#print axioms BGT.Gap.Power.transfer_power
-#check BGT.Gap.Power.grid_interval
-#print axioms BGT.Gap.Power.grid_interval
-#check BGT.Gap.Power.grid_scale
-#print axioms BGT.Gap.Power.grid_scale
-#check BGT.Gap.Power.pull_cyclic
-#print axioms BGT.Gap.Power.pull_cyclic
-#check BGT.Gap.Power.pull_series
-#print axioms BGT.Gap.Power.pull_series
-#check BGT.Gap.Power.push_series
-#print axioms BGT.Gap.Power.push_series
-#check BGT.Gap.Power.before_shell
-#print axioms BGT.Gap.Power.before_shell
-#check BGT.Gap.Power.before_spaced
-#print axioms BGT.Gap.Power.before_spaced
-#check BGT.Gap.Power.escape_mass
-#print axioms BGT.Gap.Power.escape_mass
-#check BGT.Gap.Power.count_section
-#print axioms BGT.Gap.Power.count_section
-#check BGT.Gap.Power.mass_compare
-#print axioms BGT.Gap.Power.mass_compare
-#check BGT.Gap.Power.mass_section
-#print axioms BGT.Gap.Power.mass_section
-#check BGT.Gap.Power.section_stabilizes
-#print axioms BGT.Gap.Power.section_stabilizes
-#check BGT.Gap.Power.derived_budget
-#print axioms BGT.Gap.Power.derived_budget
-#check BGT.Gap.Power.derived_series
-#print axioms BGT.Gap.Power.derived_series
-#check BGT.Gap.Power.fourth_interval
-#print axioms BGT.Gap.Power.fourth_interval
-#check BGT.Gap.Power.fourth_scale
-#print axioms BGT.Gap.Power.fourth_scale
-#check BGT.Gap.Power.Length.abelian_step
-#print axioms BGT.Gap.Power.Length.abelian_step
-#check BGT.Gap.Power.Length.central_of_cyclic
-#print axioms BGT.Gap.Power.Length.central_of_cyclic
-#check BGT.Gap.Power.Length.index_gain
-#print axioms BGT.Gap.Power.Length.index_gain
-#check BGT.Gap.Power.Length.pair_gain
-#print axioms BGT.Gap.Power.Length.pair_gain
-#check BGT.Gap.Power.Length.prime_of_weight
-#print axioms BGT.Gap.Power.Length.prime_of_weight
-#check BGT.Gap.Power.Length.split_weight
-#print axioms BGT.Gap.Power.Length.split_weight
-#check BGT.Gap.Power.Length.weight_mono
-#print axioms BGT.Gap.Power.Length.weight_mono
-#check BGT.Gap.Power.Length.weight_mul
-#print axioms BGT.Gap.Power.Length.weight_mul
-#check BGT.Gap.Power.Length.weight_pos
-#print axioms BGT.Gap.Power.Length.weight_pos
-#check BGT.Gap.Power.Length.matrixOrder22
-#print axioms BGT.Gap.Power.Length.matrixOrder22
-#check BGT.Gap.Power.Length.matrixOrder24
-#print axioms BGT.Gap.Power.Length.matrixOrder24
-#check BGT.Gap.Power.Length.matrixOrder32
-#print axioms BGT.Gap.Power.Length.matrixOrder32
-#check BGT.Gap.Power.Length.matrixWeight22
-#print axioms BGT.Gap.Power.Length.matrixWeight22
-#check BGT.Gap.Power.Length.matrixWeight24
-#print axioms BGT.Gap.Power.Length.matrixWeight24
-#check BGT.Gap.Power.Length.matrixWeight32
-#print axioms BGT.Gap.Power.Length.matrixWeight32
-#check BGT.Gap.Power.Length.weight_of_prime
-#print axioms BGT.Gap.Power.Length.weight_of_prime
-#check BGT.Gap.Power.Length.deg_bound
-#print axioms BGT.Gap.Power.Length.deg_bound
-#check BGT.Gap.Power.Length.deg_mono
-#print axioms BGT.Gap.Power.Length.deg_mono
-#check BGT.Gap.Power.Length.deg_pair
-#print axioms BGT.Gap.Power.Length.deg_pair
-#check BGT.Gap.Power.Length.fee_double
-#print axioms BGT.Gap.Power.Length.fee_double
-#check BGT.Gap.Power.Length.fee_mono
-#print axioms BGT.Gap.Power.Length.fee_mono
-#check BGT.Gap.Power.Length.large_deg
-#print axioms BGT.Gap.Power.Length.large_deg
-#check BGT.Gap.Power.Length.matrixWeight23
-#print axioms BGT.Gap.Power.Length.matrixWeight23
-#check BGT.Gap.Power.Length.orbit_degree
-#print axioms BGT.Gap.Power.Length.orbit_degree
-#check BGT.Gap.Power.Length.pays21
-#print axioms BGT.Gap.Power.Length.pays21
-#check BGT.Gap.Power.Length.pays22
-#print axioms BGT.Gap.Power.Length.pays22
-#check BGT.Gap.Power.Length.pays23
-#print axioms BGT.Gap.Power.Length.pays23
-#check BGT.Gap.Power.Length.pays24
-#print axioms BGT.Gap.Power.Length.pays24
-#check BGT.Gap.Power.Length.pays32
-#print axioms BGT.Gap.Power.Length.pays32
-#check BGT.Gap.Power.Length.pays_mono
-#print axioms BGT.Gap.Power.Length.pays_mono
-#check BGT.Gap.Power.Length.projective_large
-#print axioms BGT.Gap.Power.Length.projective_large
-#check BGT.Gap.Power.Length.small_deg
-#print axioms BGT.Gap.Power.Length.small_deg
-#check BGT.Gap.Power.Length.wide_fee
-#print axioms BGT.Gap.Power.Length.wide_fee
-#check BGT.Gap.Power.Length.Earlier.half
-#print axioms BGT.Gap.Power.Length.Earlier.half
-#check BGT.Gap.Power.Length.Earlier.mono
-#print axioms BGT.Gap.Power.Length.Earlier.mono
-#check BGT.Gap.Power.Length.by_flag
-#print axioms BGT.Gap.Power.Length.by_flag
-#check BGT.Gap.Power.Length.elementary_step
-#print axioms BGT.Gap.Power.Length.elementary_step
-#check BGT.Gap.Power.Length.maximal_case
-#print axioms BGT.Gap.Power.Length.maximal_case
-#check BGT.Gap.Power.Length.primitive_case
-#print axioms BGT.Gap.Power.Length.primitive_case
-#check BGT.Gap.Power.Length.core_bound
-#print axioms BGT.Gap.Power.Length.core_bound
-#check BGT.Gap.Power.Length.earlier
-#print axioms BGT.Gap.Power.Length.earlier
-#check BGT.Gap.Power.Length.kill_weight
-#print axioms BGT.Gap.Power.Length.kill_weight
-#check BGT.Gap.Power.Length.nonscalar
-#print axioms BGT.Gap.Power.Length.nonscalar
-#check BGT.Gap.Power.Length.projective
-#print axioms BGT.Gap.Power.Length.projective
-#check BGT.Gap.Power.Length.simple_case
-#print axioms BGT.Gap.Power.Length.simple_case
-#check BGT.Gap.Power.Length.step_dimension
-#print axioms BGT.Gap.Power.Length.step_dimension
-#check BGT.Gap.Power.Length.field_bound
-#print axioms BGT.Gap.Power.Length.field_bound
-#check BGT.Gap.Power.Length.prime_bound
-#print axioms BGT.Gap.Power.Length.prime_bound
-#check BGT.Gap.Power.two_layers
-#print axioms BGT.Gap.Power.two_layers
-#check BGT.Gap.Power.commute_powers
-#print axioms BGT.Gap.Power.commute_powers
-#check BGT.Gap.Power.generatedPowers_le
-#print axioms BGT.Gap.Power.generatedPowers_le
-#check BGT.Gap.Power.step_le
-#print axioms BGT.Gap.Power.step_le
-#check BGT.Gap.Power.step_mono
-#print axioms BGT.Gap.Power.step_mono
-#check BGT.Gap.Power.zero_of_prime_powers
-#print axioms BGT.Gap.Power.zero_of_prime_powers
-#check BGT.Gap.Power.first_layer
-#print axioms BGT.Gap.Power.first_layer
-#check BGT.Gap.Power.symbol_pow
-#print axioms BGT.Gap.Power.symbol_pow
-#check BGT.Gap.Power.trivialMod.bound
-#print axioms BGT.Gap.Power.trivialMod.bound
-#check BGT.Gap.Power.trivialMod.descend
-#print axioms BGT.Gap.Power.trivialMod.descend
-#check BGT.Gap.Power.trivialMod.shift
-#print axioms BGT.Gap.Power.trivialMod.shift
-#check BGT.Gap.Power.zero_symbol
-#print axioms BGT.Gap.Power.zero_symbol
-#check BGT.Gap.Power.Path.bracket
-#print axioms BGT.Gap.Power.Path.bracket
-#check BGT.Gap.Power.Path.down
-#print axioms BGT.Gap.Power.Path.down
-#check BGT.Gap.Power.Path.mono
-#print axioms BGT.Gap.Power.Path.mono
-#check BGT.Gap.Power.Path.smaller
-#print axioms BGT.Gap.Power.Path.smaller
-#check BGT.Gap.Power.shortAt.comm
-#print axioms BGT.Gap.Power.shortAt.comm
-#check BGT.Gap.Power.shortAt.mono
-#print axioms BGT.Gap.Power.shortAt.mono
-#check BGT.Gap.Power.Path.stop
-#print axioms BGT.Gap.Power.Path.stop
-#check BGT.Gap.Power.Thin.actions
-#print axioms BGT.Gap.Power.Thin.actions
-#check BGT.Gap.Power.Thin.chain
-#print axioms BGT.Gap.Power.Thin.chain
-#check BGT.Gap.Power.Thin.derived_eq
-#print axioms BGT.Gap.Power.Thin.derived_eq
-#check BGT.Gap.Power.Thin.early
-#print axioms BGT.Gap.Power.Thin.early
-#check BGT.Gap.Power.Thin.relative
-#print axioms BGT.Gap.Power.Thin.relative
-#check BGT.Gap.Power.Thin.stationary
-#print axioms BGT.Gap.Power.Thin.stationary
-#check BGT.Gap.Power.shortAt.layer
-#print axioms BGT.Gap.Power.shortAt.layer
-#check BGT.Gap.Power.width_mono
-#print axioms BGT.Gap.Power.width_mono
-#check BGT.Gap.Power.width_succ
-#print axioms BGT.Gap.Power.width_succ
-#check BGT.Gap.Power.Thin.fg
-#print axioms BGT.Gap.Power.Thin.fg
-#check BGT.Gap.Power.Thin.perfect
-#print axioms BGT.Gap.Power.Thin.perfect
-#check BGT.Gap.Power.Thin.short
-#print axioms BGT.Gap.Power.Thin.short
-#check BGT.Gap.Power.Thin.stationary_at
-#print axioms BGT.Gap.Power.Thin.stationary_at
-#check BGT.Gap.Power.depth_bound
-#print axioms BGT.Gap.Power.depth_bound
-#check BGT.Gap.Power.depth_split
-#print axioms BGT.Gap.Power.depth_split
-#check BGT.Gap.Power.generator_budget
-#print axioms BGT.Gap.Power.generator_budget
-#check BGT.Gap.Power.product_budget
-#print axioms BGT.Gap.Power.product_budget
-#check BGT.Gap.Power.width_bound
-#print axioms BGT.Gap.Power.width_bound
-#check BGT.Gap.Power.Thin.early_finite_down
-#print axioms BGT.Gap.Power.Thin.early_finite_down
-#check BGT.Gap.Power.Thin.quotient
-#print axioms BGT.Gap.Power.Thin.quotient
-#check BGT.Gap.Power.Thin.reach
-#print axioms BGT.Gap.Power.Thin.reach
-#check BGT.Gap.Power.Thin.virtually_nilpotent
-#print axioms BGT.Gap.Power.Thin.virtually_nilpotent
-#check BGT.Gap.Power.early_budget
-#print axioms BGT.Gap.Power.early_budget
-#check BGT.Gap.Power.radius_test
-#print axioms BGT.Gap.Power.radius_test
-#check BGT.Gap.Power.PerfectTerm.transfer
-#print axioms BGT.Gap.Power.PerfectTerm.transfer
-#check BGT.Gap.Power.term_from_ball
-#print axioms BGT.Gap.Power.term_from_ball
-#check BGT.Gap.Power.transfer_vn
-#print axioms BGT.Gap.Power.transfer_vn
-#check BGT.Gap.Power.ResiduallySoluble.perfect
-#print axioms BGT.Gap.Power.ResiduallySoluble.perfect
-#check BGT.Gap.Power.growth_without_term
-#print axioms BGT.Gap.Power.growth_without_term
-#check BGT.Gap.Power.perfect_inside
-#print axioms BGT.Gap.Power.perfect_inside
-#check BGT.Gap.Power.SeriesAt.inside
-#print axioms BGT.Gap.Power.SeriesAt.inside
-#check BGT.Gap.Power.SeriesAt.map
-#print axioms BGT.Gap.Power.SeriesAt.map
-#check BGT.Gap.Power.SeriesAt.mono
-#print axioms BGT.Gap.Power.SeriesAt.mono
-#check BGT.Gap.Power.series_of_short
-#print axioms BGT.Gap.Power.series_of_short
-#check BGT.Gap.Power.short_of_series
-#print axioms BGT.Gap.Power.short_of_series
-#check BGT.Gap.Power.Common.simple
-#print axioms BGT.Gap.Power.Common.simple
-#check BGT.Gap.Power.small_model
-#print axioms BGT.Gap.Power.small_model
-#check BGT.Gap.Power.square_at_tenth
-#print axioms BGT.Gap.Power.square_at_tenth
-#check BGT.Gap.Power.square_small
-#print axioms BGT.Gap.Power.square_small
-#check BGT.Gap.Power.tenth_le
-#print axioms BGT.Gap.Power.tenth_le
-#check BGT.Gap.Power.tenth_log
-#print axioms BGT.Gap.Power.tenth_log
-#check BGT.Gap.Power.tenth_lt
-#print axioms BGT.Gap.Power.tenth_lt
-#check BGT.Gap.Power.tenth_one
-#print axioms BGT.Gap.Power.tenth_one
-#check BGT.Gap.Power.ball_le_order
-#print axioms BGT.Gap.Power.ball_le_order
-#check BGT.Gap.Power.ball_mono
-#print axioms BGT.Gap.Power.ball_mono
-#check BGT.Gap.Power.ball_pos
-#print axioms BGT.Gap.Power.ball_pos
-#check BGT.Gap.Power.ball_two
-#print axioms BGT.Gap.Power.ball_two
-#check BGT.Gap.Power.diam_of_cover
-#print axioms BGT.Gap.Power.diam_of_cover
-#check BGT.Gap.Power.walk_of_ball
-#print axioms BGT.Gap.Power.walk_of_ball
-#check BGT.Gap.Power.square_room
-#print axioms BGT.Gap.Power.square_room
-#check BGT.Gap.Power.Test.Potential.at_minimum
-#print axioms BGT.Gap.Power.Test.Potential.at_minimum
-#check BGT.Gap.Power.Test.Potential.exists_good
-#print axioms BGT.Gap.Power.Test.Potential.exists_good
-#check BGT.Gap.Power.Test.Potential.op_add
-#print axioms BGT.Gap.Power.Test.Potential.op_add
-#check BGT.Gap.Power.Test.Potential.op_total
-#print axioms BGT.Gap.Power.Test.Potential.op_total
-#check BGT.Gap.Power.Test.Potential.quadratic_bound
-#print axioms BGT.Gap.Power.Test.Potential.quadratic_bound
-#check BGT.Gap.Power.Test.line_deriv
-#print axioms BGT.Gap.Power.Test.line_deriv
-#check BGT.Gap.Power.Test.line_zero
-#print axioms BGT.Gap.Power.Test.line_zero
-#check BGT.Gap.Power.Test.second_nonneg
-#print axioms BGT.Gap.Power.Test.second_nonneg
-#check BGT.Gap.Power.Test.Potential.deriv_inv_pow
-#print axioms BGT.Gap.Power.Test.Potential.deriv_inv_pow
-#check BGT.Gap.Power.Test.Potential.dot_deriv
-#print axioms BGT.Gap.Power.Test.Potential.dot_deriv
-#check BGT.Gap.Power.Test.Potential.linear_bound
-#print axioms BGT.Gap.Power.Test.Potential.linear_bound
-#check BGT.Gap.Power.Test.Potential.linear_drop
-#print axioms BGT.Gap.Power.Test.Potential.linear_drop
-#check BGT.Gap.Power.Test.Potential.op_linear
-#print axioms BGT.Gap.Power.Test.Potential.op_linear
-#check BGT.Gap.Power.Test.Potential.op_reciprocal
-#print axioms BGT.Gap.Power.Test.Potential.op_reciprocal
-#check BGT.Gap.Power.Test.Potential.Spread.bound
-#print axioms BGT.Gap.Power.Test.Potential.Spread.bound
-#check BGT.Gap.Power.Test.Potential.Spread.cost
-#print axioms BGT.Gap.Power.Test.Potential.Spread.cost
-#check BGT.Gap.Power.Test.Potential.Spread.drop
-#print axioms BGT.Gap.Power.Test.Potential.Spread.drop
-#check BGT.Gap.Power.Test.sum_forced
-#print axioms BGT.Gap.Power.Test.sum_forced
-#check BGT.Gap.Power.Test.Form.component
-#print axioms BGT.Gap.Power.Test.Form.component
-#check BGT.Gap.Power.Test.Form.cont
-#print axioms BGT.Gap.Power.Test.Form.cont
-#check BGT.Gap.Power.Test.Form.deriv
-#print axioms BGT.Gap.Power.Test.Form.deriv
-#check BGT.Gap.Power.Test.Form.nonneg
-#print axioms BGT.Gap.Power.Test.Form.nonneg
-#check BGT.Gap.Power.Test.Form.op_shifted
-#print axioms BGT.Gap.Power.Test.Form.op_shifted
-#check BGT.Gap.Power.Test.Form.prod
-#print axioms BGT.Gap.Power.Test.Form.prod
-#check BGT.Gap.Power.Test.Form.spread
-#print axioms BGT.Gap.Power.Test.Form.spread
-#check BGT.Gap.Power.Test.Form.rotate_apply
-#print axioms BGT.Gap.Power.Test.Form.rotate_apply
-#check BGT.Gap.Power.Test.Form.rotate_energy
-#print axioms BGT.Gap.Power.Test.Form.rotate_energy
-#check BGT.Gap.Power.Test.Form.rotate_trace
-#print axioms BGT.Gap.Power.Test.Form.rotate_trace
-#check BGT.Gap.Power.Test.Form.rotate_value
-#print axioms BGT.Gap.Power.Test.Form.rotate_value
-#check BGT.Gap.Power.Test.from_signed
-#print axioms BGT.Gap.Power.Test.from_signed
-#check BGT.Gap.Power.Test.back_diag
-#print axioms BGT.Gap.Power.Test.back_diag
-#check BGT.Gap.Power.Test.back_len
-#print axioms BGT.Gap.Power.Test.back_len
-#check BGT.Gap.Power.Test.back_sym
-#print axioms BGT.Gap.Power.Test.back_sym
-#check BGT.Gap.Power.Test.clip_nonneg
-#print axioms BGT.Gap.Power.Test.clip_nonneg
-#check BGT.Gap.Power.Test.clipped_energy
-#print axioms BGT.Gap.Power.Test.clipped_energy
-#check BGT.Gap.Power.Test.clipped_rank
-#print axioms BGT.Gap.Power.Test.clipped_rank
-#check BGT.Gap.Power.Test.clipped_trace
-#print axioms BGT.Gap.Power.Test.clipped_trace
-#check BGT.Gap.Power.Test.contract_diag
-#print axioms BGT.Gap.Power.Test.contract_diag
-#check BGT.Gap.Power.Test.residual_laws
-#print axioms BGT.Gap.Power.Test.residual_laws
-#check BGT.Gap.Power.Test.residual_minimal
-#print axioms BGT.Gap.Power.Test.residual_minimal
-#check BGT.Gap.Power.Test.triangular_tail
-#print axioms BGT.Gap.Power.Test.triangular_tail
-#check BGT.Gap.Power.Test.retain
-#print axioms BGT.Gap.Power.Test.retain
-#check BGT.Gap.Power.Test.slice_energy
-#print axioms BGT.Gap.Power.Test.slice_energy
-#check BGT.Gap.Power.Wave.drift_add
-#print axioms BGT.Gap.Power.Wave.drift_add
-#check BGT.Gap.Power.Wave.drift_eq
-#print axioms BGT.Gap.Power.Wave.drift_eq
-#check BGT.Gap.Power.Wave.drift_zero
-#print axioms BGT.Gap.Power.Wave.drift_zero
-#check BGT.Gap.Power.Wave.pair_bound
-#print axioms BGT.Gap.Power.Wave.pair_bound
-#check BGT.Gap.Power.Wave.pair_comm
-#print axioms BGT.Gap.Power.Wave.pair_comm
-#check BGT.Gap.Power.Wave.pair_eq
-#print axioms BGT.Gap.Power.Wave.pair_eq
-#check BGT.Gap.Power.Wave.pair_step
-#print axioms BGT.Gap.Power.Wave.pair_step
-#check BGT.Gap.Power.Wave.step_diff
-#print axioms BGT.Gap.Power.Wave.step_diff
-#check BGT.Gap.Power.Wave.support_add
-#print axioms BGT.Gap.Power.Wave.support_add
-#check BGT.Gap.Power.Wave.support_mean
-#print axioms BGT.Gap.Power.Wave.support_mean
-#check BGT.Gap.Power.Wave.support_step
-#print axioms BGT.Gap.Power.Wave.support_step
-#check BGT.Gap.Power.Wave.state
-#print axioms BGT.Gap.Power.Wave.state
-#check BGT.Gap.Power.Wave.jump_support
-#print axioms BGT.Gap.Power.Wave.jump_support
-#check BGT.Gap.Power.Wave.ramp_en
-#print axioms BGT.Gap.Power.Wave.ramp_en
-#check BGT.Gap.Power.Wave.ramp_jump
-#print axioms BGT.Gap.Power.Wave.ramp_jump
-#check BGT.Gap.Power.Wave.ramp_mass
-#print axioms BGT.Gap.Power.Wave.ramp_mass
-#check BGT.Gap.Power.Wave.ramp_support
-#print axioms BGT.Gap.Power.Wave.ramp_support
-#check BGT.Gap.Power.Wave.slide
-#print axioms BGT.Gap.Power.Wave.slide
-#check BGT.Gap.Power.Wave.block
-#print axioms BGT.Gap.Power.Wave.block
-#check BGT.Gap.Power.Wave.initial
-#print axioms BGT.Gap.Power.Wave.initial
-#check BGT.Gap.Power.Wave.Source.positive
-#print axioms BGT.Gap.Power.Wave.Source.positive
-#check BGT.Gap.Power.Wave.disjoint
-#print axioms BGT.Gap.Power.Wave.disjoint
-#check BGT.Gap.Power.Wave.escape
-#print axioms BGT.Gap.Power.Wave.escape
-#check BGT.Gap.Power.Wave.normalized
-#print axioms BGT.Gap.Power.Wave.normalized
-#check BGT.Gap.Power.Wave.source
-#print axioms BGT.Gap.Power.Wave.source
-#check BGT.Gap.Power.Test.Score.first
-#print axioms BGT.Gap.Power.Test.Score.first
-#check BGT.Gap.Power.Test.Score.second
-#print axioms BGT.Gap.Power.Test.Score.second
-#check BGT.Gap.Power.Test.triangle_bound
-#print axioms BGT.Gap.Power.Test.triangle_bound
-#check BGT.Gap.Power.Test.adjoint
-#print axioms BGT.Gap.Power.Test.adjoint
-#check BGT.Gap.Power.Test.center_dot
-#print axioms BGT.Gap.Power.Test.center_dot
-#check BGT.Gap.Power.Test.center_len
-#print axioms BGT.Gap.Power.Test.center_len
-#check BGT.Gap.Power.Test.center_zero
-#print axioms BGT.Gap.Power.Test.center_zero
-#check BGT.Gap.Power.Test.peak
-#print axioms BGT.Gap.Power.Test.peak
-#check BGT.Gap.Power.Test.test_bound
-#print axioms BGT.Gap.Power.Test.test_bound
-#check BGT.Gap.Power.Test.shifted_increment
-#print axioms BGT.Gap.Power.Test.shifted_increment
-#check BGT.Gap.Power.Test.shifted_score
-#print axioms BGT.Gap.Power.Test.shifted_score
-#check BGT.Gap.Power.Test.count_probes
-#print axioms BGT.Gap.Power.Test.count_probes
-#check BGT.Gap.Power.Displacement.bracket_diff
-#print axioms BGT.Gap.Power.Displacement.bracket_diff
-#check BGT.Gap.Power.Displacement.loss_step
-#print axioms BGT.Gap.Power.Displacement.loss_step
-#check BGT.Gap.Power.compress_lower
-#print axioms BGT.Gap.Power.compress_lower
-#check BGT.Gap.Power.compress_one
-#print axioms BGT.Gap.Power.compress_one
-#check BGT.Gap.Power.compress_pair
-#print axioms BGT.Gap.Power.compress_pair
-#check BGT.Gap.Power.compress_products
-#print axioms BGT.Gap.Power.compress_products
-#check BGT.Gap.Power.small_power
-#print axioms BGT.Gap.Power.small_power
-#check BGT.Gap.Power.choose_level
-#print axioms BGT.Gap.Power.choose_level
-#check BGT.Gap.Power.coefficient_at
-#print axioms BGT.Gap.Power.coefficient_at
-#check BGT.Gap.Power.coefficient_pos
-#print axioms BGT.Gap.Power.coefficient_pos
-#check BGT.Gap.Power.coefficient_small
-#print axioms BGT.Gap.Power.coefficient_small
-#check BGT.Gap.Power.low_volume
-#print axioms BGT.Gap.Power.low_volume
-#check BGT.Gap.Power.scale_fit
-#print axioms BGT.Gap.Power.scale_fit
-#check BGT.Gap.Power.power_room_real
-#print axioms BGT.Gap.Power.power_room_real
-#check BGT.Gap.Power.gain_le
-#print axioms BGT.Gap.Power.gain_le
-#check BGT.Gap.Power.gain_ratio
-#print axioms BGT.Gap.Power.gain_ratio
-#check BGT.Gap.Power.Fractional.bound
-#print axioms BGT.Gap.Power.Fractional.bound
-#check BGT.Gap.Power.Fractional.dim
-#print axioms BGT.Gap.Power.Fractional.dim
-#check BGT.Gap.Power.Fractional.high
-#print axioms BGT.Gap.Power.Fractional.high
-#check BGT.Gap.Power.Fractional.low
-#print axioms BGT.Gap.Power.Fractional.low
-#check BGT.Gap.Power.Fractional.positive
-#print axioms BGT.Gap.Power.Fractional.positive
-#check BGT.Gap.Power.Fractional.start
-#print axioms BGT.Gap.Power.Fractional.start
-#check BGT.Gap.Power.Ratio.First.earlier
-#print axioms BGT.Gap.Power.Ratio.First.earlier
-#check BGT.Gap.Power.Ratio.First.escape
-#print axioms BGT.Gap.Power.Ratio.First.escape
-#check BGT.Gap.Power.Ratio.First.log_lower
-#print axioms BGT.Gap.Power.Ratio.First.log_lower
-#check BGT.Gap.Power.Ratio.First.lower
-#print axioms BGT.Gap.Power.Ratio.First.lower
-#check BGT.Gap.Power.Ratio.First.miss
-#print axioms BGT.Gap.Power.Ratio.First.miss
-#check BGT.Gap.Power.Ratio.First.positive
-#print axioms BGT.Gap.Power.Ratio.First.positive
-#check BGT.Gap.Power.Ratio.First.strict
-#print axioms BGT.Gap.Power.Ratio.First.strict
-#check BGT.Gap.Power.Ratio.choose_first
-#print axioms BGT.Gap.Power.Ratio.choose_first
-#check BGT.Gap.Power.Ratio.First.close_radius
-#print axioms BGT.Gap.Power.Ratio.First.close_radius
-#check BGT.Gap.Power.Ratio.First.factor
-#print axioms BGT.Gap.Power.Ratio.First.factor
-#check BGT.Gap.Power.Ratio.First.return_chain
-#print axioms BGT.Gap.Power.Ratio.First.return_chain
-#check BGT.Gap.Power.Ratio.First.spend
-#print axioms BGT.Gap.Power.Ratio.First.spend
-#check BGT.Gap.Power.Ratio.First.trivial
-#print axioms BGT.Gap.Power.Ratio.First.trivial
-#check BGT.Gap.Power.Ratio.pay
-#print axioms BGT.Gap.Power.Ratio.pay
-#check BGT.Gap.Power.Ratio.Data.centers
-#print axioms BGT.Gap.Power.Ratio.Data.centers
-#check BGT.Gap.Power.Ratio.Data.short
-#print axioms BGT.Gap.Power.Ratio.Data.short
-#check BGT.Gap.Power.Ratio.Realized.short
-#print axioms BGT.Gap.Power.Ratio.Realized.short
-#check BGT.Gap.Power.Ratio.bridge
-#print axioms BGT.Gap.Power.Ratio.bridge
-#check BGT.Gap.Power.Ratio.exists_working
-#print axioms BGT.Gap.Power.Ratio.exists_working
-#check BGT.Gap.Power.Ratio.range
-#print axioms BGT.Gap.Power.Ratio.range
-#check BGT.Gap.Power.Ratio.Works.series
-#print axioms BGT.Gap.Power.Ratio.Works.series
-#check BGT.Gap.Power.Ratio.series_of_split
-#print axioms BGT.Gap.Power.Ratio.series_of_split
-#check BGT.Gap.Power.Ratio.digit_room
-#print axioms BGT.Gap.Power.Ratio.digit_room
-#check BGT.Gap.Power.Ratio.digits
-#print axioms BGT.Gap.Power.Ratio.digits
-#check BGT.Gap.Power.Ratio.rank_of_chain
-#print axioms BGT.Gap.Power.Ratio.rank_of_chain
-#check BGT.Gap.Power.Ratio.Overlap.alpha
-#print axioms BGT.Gap.Power.Ratio.Overlap.alpha
-#check BGT.Gap.Power.Ratio.Overlap.card_pos
-#print axioms BGT.Gap.Power.Ratio.Overlap.card_pos
-#check BGT.Gap.Power.Ratio.Overlap.pair
-#print axioms BGT.Gap.Power.Ratio.Overlap.pair
-#check BGT.Gap.Power.Ratio.Overlap.sub
-#print axioms BGT.Gap.Power.Ratio.Overlap.sub
-#check BGT.Gap.Power.Ratio.Overlap.typical
-#print axioms BGT.Gap.Power.Ratio.Overlap.typical
-#check BGT.Gap.Power.Ratio.short_overlap
-#print axioms BGT.Gap.Power.Ratio.short_overlap
-#check BGT.Gap.Power.Ratio.Overlap.compare
-#print axioms BGT.Gap.Power.Ratio.Overlap.compare
-#check BGT.Gap.Power.Ratio.Overlap.motion
-#print axioms BGT.Gap.Power.Ratio.Overlap.motion
-#check BGT.Gap.Power.Ratio.Overlap.power_le
-#print axioms BGT.Gap.Power.Ratio.Overlap.power_le
-#check BGT.Gap.Power.Ratio.Overlap.jump
-#print axioms BGT.Gap.Power.Ratio.Overlap.jump
-#check BGT.Gap.Power.Ratio.Overlap.shifted
-#print axioms BGT.Gap.Power.Ratio.Overlap.shifted
-#check BGT.Gap.Power.Ratio.Overlap.wave_pair
-#print axioms BGT.Gap.Power.Ratio.Overlap.wave_pair
-#check BGT.Gap.Power.Ratio.smooth
-#print axioms BGT.Gap.Power.Ratio.smooth
-#check BGT.Gap.Power.Ratio.state
-#print axioms BGT.Gap.Power.Ratio.state
-#check BGT.Gap.Power.Ratio.Overlap.escape
-#print axioms BGT.Gap.Power.Ratio.Overlap.escape
-#check BGT.Gap.Power.Ratio.Overlap.smooth_wave
-#print axioms BGT.Gap.Power.Ratio.Overlap.smooth_wave
-#check BGT.Gap.Power.Ratio.Overlap.word
-#print axioms BGT.Gap.Power.Ratio.Overlap.word
-#check BGT.Gap.Power.Ratio.relative_block
-#print axioms BGT.Gap.Power.Ratio.relative_block
-#check BGT.Gap.Power.Ratio.drift_scale
-#print axioms BGT.Gap.Power.Ratio.drift_scale
-#check BGT.Gap.Power.Ratio.mean_contraction
-#print axioms BGT.Gap.Power.Ratio.mean_contraction
-#check BGT.Gap.Power.Ratio.mean_drift
-#print axioms BGT.Gap.Power.Ratio.mean_drift
-#check BGT.Gap.Power.Ratio.mean_low
-#print axioms BGT.Gap.Power.Ratio.mean_low
-#check BGT.Gap.Power.Ratio.mean_smul
-#print axioms BGT.Gap.Power.Ratio.mean_smul
-#check BGT.Gap.Power.Ratio.mean_step
-#print axioms BGT.Gap.Power.Ratio.mean_step
-#check BGT.Gap.Power.Ratio.unit_en
-#print axioms BGT.Gap.Power.Ratio.unit_en
-#check BGT.Gap.Power.Ratio.Overlap.gain
-#print axioms BGT.Gap.Power.Ratio.Overlap.gain
-#check BGT.Gap.Power.Ratio.Overlap.normalized
-#print axioms BGT.Gap.Power.Ratio.Overlap.normalized
-#check BGT.Gap.Power.Ratio.double_loss
-#print axioms BGT.Gap.Power.Ratio.double_loss
-#check BGT.Gap.Power.Ratio.loss
-#print axioms BGT.Gap.Power.Ratio.loss
-#check BGT.Gap.Power.Ratio.neg_direction
-#print axioms BGT.Gap.Power.Ratio.neg_direction
-#check BGT.Gap.Power.Ratio.penalty_nonneg
-#print axioms BGT.Gap.Power.Ratio.penalty_nonneg
-#check BGT.Gap.Power.Ratio.test_budget
-#print axioms BGT.Gap.Power.Ratio.test_budget
-#check BGT.Gap.Power.Ratio.Overlap.read_pair
-#print axioms BGT.Gap.Power.Ratio.Overlap.read_pair
-#check BGT.Gap.Power.Ratio.Overlap.rectangle
-#print axioms BGT.Gap.Power.Ratio.Overlap.rectangle
-#check BGT.Gap.Power.Ratio.avg_abs
-#print axioms BGT.Gap.Power.Ratio.avg_abs
-#check BGT.Gap.Power.Ratio.penalty_dot
-#print axioms BGT.Gap.Power.Ratio.penalty_dot
-#check BGT.Gap.Power.Ratio.differ
-#print axioms BGT.Gap.Power.Ratio.differ
-#check BGT.Gap.Power.Ratio.left_mean
-#print axioms BGT.Gap.Power.Ratio.left_mean
-#check BGT.Gap.Power.Ratio.place
-#print axioms BGT.Gap.Power.Ratio.place
-#check BGT.Gap.Power.Ratio.read
-#print axioms BGT.Gap.Power.Ratio.read
-#check BGT.Gap.Power.Ratio.read_diff
-#print axioms BGT.Gap.Power.Ratio.read_diff
-#check BGT.Gap.Power.Ratio.Averaged.gather
-#print axioms BGT.Gap.Power.Ratio.Averaged.gather
-#check BGT.Gap.Power.Ratio.Averaged.seen
-#print axioms BGT.Gap.Power.Ratio.Averaged.seen
-#check BGT.Gap.Power.Ratio.product_test
-#print axioms BGT.Gap.Power.Ratio.product_test
-#check BGT.Gap.Power.Ratio.shifted_avg
-#print axioms BGT.Gap.Power.Ratio.shifted_avg
-#check BGT.Gap.Power.Ratio.step_bound
-#print axioms BGT.Gap.Power.Ratio.step_bound
-#check BGT.Gap.Power.Ratio.Averaged.peak_score
-#print axioms BGT.Gap.Power.Ratio.Averaged.peak_score
-#check BGT.Gap.Power.Ratio.Averaged.bulk
-#print axioms BGT.Gap.Power.Ratio.Averaged.bulk
-#check BGT.Gap.Power.Ratio.Averaged.relative_trace
-#print axioms BGT.Gap.Power.Ratio.Averaged.relative_trace
-#check BGT.Gap.Power.Ratio.residual_pair
-#print axioms BGT.Gap.Power.Ratio.residual_pair
-#check BGT.Gap.Power.Ratio.residual_power
-#print axioms BGT.Gap.Power.Ratio.residual_power
-#check BGT.Gap.Power.Ratio.bracket_back
-#print axioms BGT.Gap.Power.Ratio.bracket_back
-#check BGT.Gap.Power.Ratio.bracket_in
-#print axioms BGT.Gap.Power.Ratio.bracket_in
-#check BGT.Gap.Power.Ratio.join_alpha
-#print axioms BGT.Gap.Power.Ratio.join_alpha
-#check BGT.Gap.Power.Ratio.spin_join
-#print axioms BGT.Gap.Power.Ratio.spin_join
-#check BGT.Gap.Power.Ratio.thick_normal
-#print axioms BGT.Gap.Power.Ratio.thick_normal
-#check BGT.Gap.Power.Ratio.Padded.derived
-#print axioms BGT.Gap.Power.Ratio.Padded.derived
-#check BGT.Gap.Power.Ratio.Padded.descend
-#print axioms BGT.Gap.Power.Ratio.Padded.descend
-#check BGT.Gap.Power.Ratio.Padded.full
-#print axioms BGT.Gap.Power.Ratio.Padded.full
-#check BGT.Gap.Power.Ratio.Padded.initial
-#print axioms BGT.Gap.Power.Ratio.Padded.initial
-#check BGT.Gap.Power.Ratio.Padded.level
-#print axioms BGT.Gap.Power.Ratio.Padded.level
-#check BGT.Gap.Power.Ratio.Padded.lift
-#print axioms BGT.Gap.Power.Ratio.Padded.lift
-#check BGT.Gap.Power.Ratio.Padded.pad
-#print axioms BGT.Gap.Power.Ratio.Padded.pad
-#check BGT.Gap.Power.Ratio.Padded.steady
-#print axioms BGT.Gap.Power.Ratio.Padded.steady
-#check BGT.Gap.Power.Ratio.cell
-#print axioms BGT.Gap.Power.Ratio.cell
-#check BGT.Gap.Power.Ratio.differences
-#print axioms BGT.Gap.Power.Ratio.differences
-#check BGT.Gap.Power.Ratio.log_dense
-#print axioms BGT.Gap.Power.Ratio.log_dense
-#check BGT.Gap.Power.Ratio.log_dense_power
-#print axioms BGT.Gap.Power.Ratio.log_dense_power
-#check BGT.Gap.Power.Ratio.log_image
-#print axioms BGT.Gap.Power.Ratio.log_image
-#check BGT.Gap.Power.Ratio.log_power
-#print axioms BGT.Gap.Power.Ratio.log_power
-#check BGT.Gap.Power.Ratio.power_sub
-#print axioms BGT.Gap.Power.Ratio.power_sub
-#check BGT.Gap.Power.Ratio.small_cover
-#print axioms BGT.Gap.Power.Ratio.small_cover
-#check BGT.Gap.Power.Ratio.small_shift
-#print axioms BGT.Gap.Power.Ratio.small_shift
-#check BGT.Gap.Power.Ratio.small_square
-#print axioms BGT.Gap.Power.Ratio.small_square
-#check BGT.Gap.Power.Ratio.by_two
-#print axioms BGT.Gap.Power.Ratio.by_two
-#check BGT.Gap.Power.Ratio.rel_nn
-#print axioms BGT.Gap.Power.Ratio.rel_nn
-#check BGT.Gap.Power.Ratio.eventually_ready
-#print axioms BGT.Gap.Power.Ratio.eventually_ready
-#check BGT.Gap.Power.Ratio.witness_eq
-#print axioms BGT.Gap.Power.Ratio.witness_eq
-#check BGT.Gap.Power.Ratio.witness_lt
-#print axioms BGT.Gap.Power.Ratio.witness_lt
-#check BGT.Gap.Power.Ratio.trim
-#print axioms BGT.Gap.Power.Ratio.trim
-#check BGT.Gap.Power.Ratio.full_of_uniform
-#print axioms BGT.Gap.Power.Ratio.full_of_uniform
-#check BGT.Gap.Power.Ratio.large_conclusion
-#print axioms BGT.Gap.Power.Ratio.large_conclusion
-#check BGT.Gap.Power.Ratio.Full.result
-#print axioms BGT.Gap.Power.Ratio.Full.result
-#check BGT.Gap.Power.Ratio.model_ratio
-#print axioms BGT.Gap.Power.Ratio.model_ratio
-#check BGT.Gap.Power.Ratio.push_powers
-#print axioms BGT.Gap.Power.Ratio.push_powers
-#check BGT.Gap.Power.Ratio.push_virtual
-#print axioms BGT.Gap.Power.Ratio.push_virtual
-#check BGT.Gap.Power.Ratio.Full.certificate
-#print axioms BGT.Gap.Power.Ratio.Full.certificate
-#check BGT.Gap.Power.Ratio.certified_upto
-#print axioms BGT.Gap.Power.Ratio.certified_upto
-#check BGT.Gap.Power.Ratio.exists_complete
-#print axioms BGT.Gap.Power.Ratio.exists_complete
-#check BGT.Gap.Power.Ratio.Meets.double
-#print axioms BGT.Gap.Power.Ratio.Meets.double
-#check BGT.Gap.Power.Ratio.Meets.lift
-#print axioms BGT.Gap.Power.Ratio.Meets.lift
-#check BGT.Gap.Power.Ratio.Meets.overlap
-#print axioms BGT.Gap.Power.Ratio.Meets.overlap
-#check BGT.Gap.Power.Ratio.Meets.shift
-#print axioms BGT.Gap.Power.Ratio.Meets.shift
-#check BGT.Gap.Power.Ratio.missing_letter
-#print axioms BGT.Gap.Power.Ratio.missing_letter
-#check BGT.Gap.Power.Ratio.Counted.step
-#print axioms BGT.Gap.Power.Ratio.Counted.step
-#check BGT.Gap.Power.Ratio.same_cover
-#print axioms BGT.Gap.Power.Ratio.same_cover
-#check BGT.Gap.Power.Ratio.order_long
-#print axioms BGT.Gap.Power.Ratio.order_long
-#check BGT.Gap.Power.Ratio.order_parameters
-#print axioms BGT.Gap.Power.Ratio.order_parameters
-#check BGT.Gap.Power.Ratio.OrderRange.bounds
-#print axioms BGT.Gap.Power.Ratio.OrderRange.bounds
-#check BGT.Gap.Power.Ratio.OrderRange.tenth_power
-#print axioms BGT.Gap.Power.Ratio.OrderRange.tenth_power
-#check BGT.Gap.Power.Ratio.Full.returns
-#print axioms BGT.Gap.Power.Ratio.Full.returns
-#check BGT.Gap.Power.Ratio.Full.complete
-#print axioms BGT.Gap.Power.Ratio.Full.complete
-#check BGT.Gap.Power.Ratio.gen_ball
-#print axioms BGT.Gap.Power.Ratio.gen_ball
-#check BGT.Gap.Power.Ratio.mark_ball
-#print axioms BGT.Gap.Power.Ratio.mark_ball
-#check BGT.Gap.Power.Ratio.remark_ball
-#print axioms BGT.Gap.Power.Ratio.remark_ball
-#check BGT.Gap.Power.Ratio.remark_ratio
-#print axioms BGT.Gap.Power.Ratio.remark_ratio
-#check BGT.Gap.Power.Rotations.Brief.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Brief.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Brief.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Brief.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Brisk.Deep.no_ready
-#print axioms BGT.Gap.Power.Rotations.Brisk.Deep.no_ready
-#check BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.deep_select
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.deep_select
-#check BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Brisk.Longer.no_ready
-#print axioms BGT.Gap.Power.Rotations.Brisk.Longer.no_ready
-#check BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Brisk.no_ready
-#print axioms BGT.Gap.Power.Rotations.Brisk.no_ready
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Brisk.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Brisk.rank_cost
-#check BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.nested_scale
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.nested_scale
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Brisk.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Brisk.Sketch.ordinary_payment
-#check BGT.Gap.Power.Rotations.Compact.Deep.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Compact.Deep.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Compact.Deep.no_ready
-#print axioms BGT.Gap.Power.Rotations.Compact.Deep.no_ready
-#check BGT.Gap.Power.Rotations.Compact.Deep.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Compact.Deep.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Compact.Sketch.deep_select
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.deep_select
-#check BGT.Gap.Power.Rotations.Compact.Deep.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Compact.Deep.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Compact.Longer.no_ready
-#print axioms BGT.Gap.Power.Rotations.Compact.Longer.no_ready
-#check BGT.Gap.Power.Rotations.Compact.Longer.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Compact.Longer.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Compact.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Compact.Longer.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Compact.Longer.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Compact.no_ready
-#print axioms BGT.Gap.Power.Rotations.Compact.no_ready
-#check BGT.Gap.Power.Rotations.Compact.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Compact.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Compact.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Compact.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Compact.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Compact.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Compact.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Compact.rank_cost
-#check BGT.Gap.Power.Rotations.Compact.Longer.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Compact.Longer.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Compact.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Compact.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Compact.Sketch.nested_scale
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.nested_scale
-#check BGT.Gap.Power.Rotations.Compact.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Compact.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Compact.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Compact.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Compact.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Compact.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Compact.Sketch.ordinary_payment
-#check BGT.Gap.Power.Rotations.Sketch.density_rescale
-#print axioms BGT.Gap.Power.Rotations.Sketch.density_rescale
-#check BGT.Gap.Power.Rotations.Sketch.density_threshold
-#print axioms BGT.Gap.Power.Rotations.Sketch.density_threshold
-#check BGT.Gap.Power.Rotations.Fine.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Fine.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.ordinary_payment
-#check BGT.Gap.Power.Rotations.Fine.Longer.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Fine.Longer.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Fine.Longer.no_ready
-#print axioms BGT.Gap.Power.Rotations.Fine.Longer.no_ready
-#check BGT.Gap.Power.Rotations.Fine.Longer.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Fine.Longer.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Fine.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Fine.Longer.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Fine.Longer.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Fine.no_ready
-#print axioms BGT.Gap.Power.Rotations.Fine.no_ready
-#check BGT.Gap.Power.Rotations.Fine.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Fine.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Fine.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Fine.Pilot.no_ready
-#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.no_ready
-#check BGT.Gap.Power.Rotations.Fine.Pilot.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.rank_cost
-#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Fine.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Fine.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Fine.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Fine.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Fine.rank_cost
-#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.projected_packing
-#print axioms BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.projected_packing
-#check BGT.Gap.Power.Rotations.Fine.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Fine.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Fine.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Fine.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Fine.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Fine.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Fine.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Sketch.initial_rescale
-#print axioms BGT.Gap.Power.Rotations.Sketch.initial_rescale
-#check BGT.Gap.Power.Rotations.Latest.Deep.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Latest.Deep.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Latest.Deep.no_ready
-#print axioms BGT.Gap.Power.Rotations.Latest.Deep.no_ready
-#check BGT.Gap.Power.Rotations.Latest.Deep.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Latest.Deep.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Latest.Sketch.deep_select
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.deep_select
-#check BGT.Gap.Power.Rotations.Latest.Deep.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Latest.Deep.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Latest.Longer.no_ready
-#print axioms BGT.Gap.Power.Rotations.Latest.Longer.no_ready
-#check BGT.Gap.Power.Rotations.Latest.Longer.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Latest.Longer.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Latest.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Latest.Longer.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Latest.Longer.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Latest.no_ready
-#print axioms BGT.Gap.Power.Rotations.Latest.no_ready
-#check BGT.Gap.Power.Rotations.Latest.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Latest.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Latest.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Latest.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Latest.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Latest.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Latest.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Latest.rank_cost
-#check BGT.Gap.Power.Rotations.Latest.Longer.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Latest.Longer.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Latest.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Latest.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Latest.Sketch.nested_scale
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.nested_scale
-#check BGT.Gap.Power.Rotations.Latest.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Latest.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Latest.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Latest.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Latest.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Latest.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Latest.Sketch.ordinary_payment
-#check BGT.Gap.Power.Rotations.Narrow.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Narrow.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Narrow.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Narrow.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.NearDeep.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.NearDeep.Sketch.no_design
-#check BGT.Gap.Power.Rotations.NearDeep.no_ready
-#print axioms BGT.Gap.Power.Rotations.NearDeep.no_ready
-#check BGT.Gap.Power.Rotations.NearDeep.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.NearDeep.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.NearDeep.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.NearDeep.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.NearLast.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.NearLast.Sketch.no_design
-#check BGT.Gap.Power.Rotations.NearLast.no_ready
-#print axioms BGT.Gap.Power.Rotations.NearLast.no_ready
-#check BGT.Gap.Power.Rotations.NearLast.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.NearLast.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.NearLast.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.NearLast.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.NearLong.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.NearLong.Sketch.no_design
-#check BGT.Gap.Power.Rotations.NearLong.no_ready
-#print axioms BGT.Gap.Power.Rotations.NearLong.no_ready
-#check BGT.Gap.Power.Rotations.NearLong.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.NearLong.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.NearLong.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.NearLong.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.NearNext.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.NearNext.Sketch.no_design
-#check BGT.Gap.Power.Rotations.NearNext.no_ready
-#print axioms BGT.Gap.Power.Rotations.NearNext.no_ready
-#check BGT.Gap.Power.Rotations.NearNext.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.NearNext.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.NearNext.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.NearNext.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Quick.Deep.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Quick.Deep.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Quick.Deep.no_ready
-#print axioms BGT.Gap.Power.Rotations.Quick.Deep.no_ready
-#check BGT.Gap.Power.Rotations.Quick.Deep.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Quick.Deep.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Quick.Sketch.deep_select
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.deep_select
-#check BGT.Gap.Power.Rotations.Quick.Deep.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Quick.Deep.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Quick.Longer.no_ready
-#print axioms BGT.Gap.Power.Rotations.Quick.Longer.no_ready
-#check BGT.Gap.Power.Rotations.Quick.Longer.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Quick.Longer.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Quick.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Quick.Longer.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Quick.Longer.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Quick.no_ready
-#print axioms BGT.Gap.Power.Rotations.Quick.no_ready
-#check BGT.Gap.Power.Rotations.Quick.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Quick.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Quick.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Quick.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Quick.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Quick.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Quick.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Quick.rank_cost
-#check BGT.Gap.Power.Rotations.Quick.Longer.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Quick.Longer.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Quick.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Quick.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Quick.Sketch.nested_scale
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.nested_scale
-#check BGT.Gap.Power.Rotations.Quick.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Quick.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Quick.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Quick.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Quick.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Quick.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Quick.Sketch.ordinary_payment
-#check BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Shifted.Deep.no_ready
-#print axioms BGT.Gap.Power.Rotations.Shifted.Deep.no_ready
-#check BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.deep_select
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.deep_select
-#check BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Shifted.LastPass.no_ready
-#print axioms BGT.Gap.Power.Rotations.Shifted.LastPass.no_ready
-#check BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.last_pass_select
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.last_pass_select
-#check BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Shifted.Longer.no_ready
-#print axioms BGT.Gap.Power.Rotations.Shifted.Longer.no_ready
-#check BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Shifted.no_ready
-#print axioms BGT.Gap.Power.Rotations.Shifted.no_ready
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Shifted.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Shifted.rank_cost
-#check BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.nested_scale
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.nested_scale
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.ordinary_payment
-#check BGT.Gap.Power.Rotations.Shifted.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Shifted.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Succinct.Deep.no_ready
-#print axioms BGT.Gap.Power.Rotations.Succinct.Deep.no_ready
-#check BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.deep_select
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.deep_select
-#check BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Succinct.LastPass.no_ready
-#print axioms BGT.Gap.Power.Rotations.Succinct.LastPass.no_ready
-#check BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_select
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_select
-#check BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Succinct.Longer.no_ready
-#print axioms BGT.Gap.Power.Rotations.Succinct.Longer.no_ready
-#check BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Succinct.no_ready
-#print axioms BGT.Gap.Power.Rotations.Succinct.no_ready
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.ordinary_payment
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Succinct.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Succinct.rank_cost
-#check BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.nested_scale
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.nested_scale
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Succinct.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Succinct.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Swift.Deep.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Swift.Deep.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Swift.Deep.no_ready
-#print axioms BGT.Gap.Power.Rotations.Swift.Deep.no_ready
-#check BGT.Gap.Power.Rotations.Swift.Deep.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Swift.Deep.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Swift.Sketch.deep_select
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.deep_select
-#check BGT.Gap.Power.Rotations.Swift.Deep.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Swift.Deep.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Swift.Longer.no_ready
-#print axioms BGT.Gap.Power.Rotations.Swift.Longer.no_ready
-#check BGT.Gap.Power.Rotations.Swift.Longer.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Swift.Longer.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Swift.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Swift.Longer.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Swift.Longer.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Swift.no_ready
-#print axioms BGT.Gap.Power.Rotations.Swift.no_ready
-#check BGT.Gap.Power.Rotations.Swift.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Swift.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Swift.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Swift.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Swift.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Swift.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Swift.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Swift.rank_cost
-#check BGT.Gap.Power.Rotations.Swift.Longer.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Swift.Longer.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Swift.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Swift.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Swift.Sketch.nested_scale
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.nested_scale
-#check BGT.Gap.Power.Rotations.Swift.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Swift.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Swift.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Swift.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Swift.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Swift.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Swift.Sketch.ordinary_payment
-#check BGT.Gap.Power.Rotations.Thin.Sketch.early_payment
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.early_payment
-#check BGT.Gap.Power.Rotations.Thin.Sketch.ordinary_payment
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.ordinary_payment
-#check BGT.Gap.Power.Rotations.Thin.Longer.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Thin.Longer.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Thin.Longer.no_ready
-#print axioms BGT.Gap.Power.Rotations.Thin.Longer.no_ready
-#check BGT.Gap.Power.Rotations.Thin.Longer.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Thin.Longer.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Thin.Sketch.longer_select
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.longer_select
-#check BGT.Gap.Power.Rotations.Thin.Longer.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Thin.Longer.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Thin.no_ready
-#print axioms BGT.Gap.Power.Rotations.Thin.no_ready
-#check BGT.Gap.Power.Rotations.Thin.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Thin.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.Thin.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Thin.Pilot.no_ready
-#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.no_ready
-#check BGT.Gap.Power.Rotations.Thin.Pilot.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.rank_cost
-#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.opening_angle_bound
-#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.opening_angle_bound
-#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.Thin.Sketch.convex_packing
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.convex_packing
-#check BGT.Gap.Power.Rotations.Thin.Sketch.rank_floor
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.rank_floor
-#check BGT.Gap.Power.Rotations.Thin.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Thin.rank_cost
-#print axioms BGT.Gap.Power.Rotations.Thin.rank_cost
-#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.no_design
-#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.no_design
-#check BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.projected_packing
-#print axioms BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.projected_packing
-#check BGT.Gap.Power.Rotations.Thin.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Thin.Sketch.fast_fee
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.fast_fee
-#check BGT.Gap.Power.Rotations.Thin.Sketch.first_fee
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.first_fee
-#check BGT.Gap.Power.Rotations.Thin.Sketch.pilot_payment
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.pilot_payment
-#check BGT.Gap.Power.Rotations.Thin.Sketch.second_fee
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.second_fee
-#check BGT.Gap.Power.Rotations.Thin.Sketch.two_ascents
-#print axioms BGT.Gap.Power.Rotations.Thin.Sketch.two_ascents
-#check BGT.Gap.Power.Rotations.TightEnd.Sketch.uniform_packing
-#print axioms BGT.Gap.Power.Rotations.TightEnd.Sketch.uniform_packing
-#check BGT.Gap.Power.Rotations.TightEnd.Sketch.pilot_scale
-#print axioms BGT.Gap.Power.Rotations.TightEnd.Sketch.pilot_scale
-#check BGT.Gap.Power.Rotations.Brief.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Brief.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Closing.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Closing.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Faster.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Faster.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Narrow.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Narrow.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Pace.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Pace.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.Shorter.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.Shorter.Sketch.rank_scale
-#check BGT.Gap.Power.Rotations.TightEnd.Sketch.rank_scale
-#print axioms BGT.Gap.Power.Rotations.TightEnd.Sketch.rank_scale
+set_option pp.fullNames true
 
-/- Additional checks for the proof above the cubic threshold. -/
-#check BGT.Gap.Power.Rotations.Front.Bounded.fine
-#print axioms BGT.Gap.Power.Rotations.Front.Bounded.fine
-#check BGT.Gap.Power.Rotations.Front.projected_price
-#print axioms BGT.Gap.Power.Rotations.Front.projected_price
-#check BGT.Gap.Power.Rotations.Front.corner_price
-#print axioms BGT.Gap.Power.Rotations.Front.corner_price
-#check BGT.Gap.Power.Rotations.Front.economy
-#print axioms BGT.Gap.Power.Rotations.Front.economy
-#check BGT.Gap.Power.Rotations.Front.Case.large
-#print axioms BGT.Gap.Power.Rotations.Front.Case.large
-#check BGT.Gap.Power.Rotations.Front.Trouble.reduced
-#print axioms BGT.Gap.Power.Rotations.Front.Trouble.reduced
-#check BGT.Gap.Power.Rotations.Front.Plan.opening
-#print axioms BGT.Gap.Power.Rotations.Front.Plan.opening
-#check BGT.Gap.Power.Rotations.Front.previous_plan
-#print axioms BGT.Gap.Power.Rotations.Front.previous_plan
-#check BGT.Gap.Power.Rotations.Front.second_plan
-#print axioms BGT.Gap.Power.Rotations.Front.second_plan
-#check BGT.Gap.Power.Rotations.Front.plan_comparison
-#print axioms BGT.Gap.Power.Rotations.Front.plan_comparison
-#check BGT.Gap.Power.Rotations.Front.pair_mul
-#print axioms BGT.Gap.Power.Rotations.Front.pair_mul
-#check BGT.Gap.Power.Rotations.Front.Model.actions
-#print axioms BGT.Gap.Power.Rotations.Front.Model.actions
-#check BGT.Gap.Power.Rotations.Front.Model.detect
-#print axioms BGT.Gap.Power.Rotations.Front.Model.detect
-#check BGT.Gap.Power.Rotations.Front.Leaves.merge
-#print axioms BGT.Gap.Power.Rotations.Front.Leaves.merge
-#check BGT.Gap.Power.Rotations.Front.freeze
-#print axioms BGT.Gap.Power.Rotations.Front.freeze
-#check BGT.Gap.Power.Rotations.Front.cascade
-#print axioms BGT.Gap.Power.Rotations.Front.cascade
-#check BGT.Gap.Power.Rotations.Front.dichotomy
-#print axioms BGT.Gap.Power.Rotations.Front.dichotomy
-#check BGT.Gap.Power.Rotations.Front.Narrow.gap
-#print axioms BGT.Gap.Power.Rotations.Front.Narrow.gap
-#check BGT.Gap.Power.Rotations.Front.Case.shadow
-#print axioms BGT.Gap.Power.Rotations.Front.Case.shadow
-#check BGT.Gap.Power.Rotations.Front.Approx.admits
-#print axioms BGT.Gap.Power.Rotations.Front.Approx.admits
-#check BGT.Gap.Power.Rotations.Front.Model.cluster_limit
-#print axioms BGT.Gap.Power.Rotations.Front.Model.cluster_limit
-#check BGT.Gap.Power.Rotations.Front.Grid.exclude
-#print axioms BGT.Gap.Power.Rotations.Front.Grid.exclude
-#check BGT.Gap.Power.Rotations.Front.Grid.forbid
-#print axioms BGT.Gap.Power.Rotations.Front.Grid.forbid
-#check BGT.Gap.Power.Rotations.Front.Grid.no_leaves
-#print axioms BGT.Gap.Power.Rotations.Front.Grid.no_leaves
-#check BGT.Gap.Power.Rotations.Front.Grid.find
-#print axioms BGT.Gap.Power.Rotations.Front.Grid.find
-#check BGT.Gap.Power.Rotations.Front.previous_window
-#print axioms BGT.Gap.Power.Rotations.Front.previous_window
-#check BGT.Gap.Power.Rotations.Front.second_window
-#print axioms BGT.Gap.Power.Rotations.Front.second_window
-#check BGT.Gap.Power.Rotations.Front.Prior.proportional
-#print axioms BGT.Gap.Power.Rotations.Front.Prior.proportional
-#check BGT.Gap.Power.Rotations.Front.build_grid
-#print axioms BGT.Gap.Power.Rotations.Front.build_grid
-#check BGT.Gap.Power.Rotations.Front.max_error
-#print axioms BGT.Gap.Power.Rotations.Front.max_error
-#check BGT.Gap.Power.Rotations.Front.margins
-#print axioms BGT.Gap.Power.Rotations.Front.margins
-#check BGT.Gap.Power.Rotations.Front.Case.select
-#print axioms BGT.Gap.Power.Rotations.Front.Case.select
-#check BGT.Gap.Power.Rotations.Front.Case.core
-#print axioms BGT.Gap.Power.Rotations.Front.Case.core
-#check BGT.Gap.Power.Rotations.Front.Plan.bottleneck
-#print axioms BGT.Gap.Power.Rotations.Front.Plan.bottleneck
-#check BGT.Gap.Power.Rotations.Front.previous_reduction
-#print axioms BGT.Gap.Power.Rotations.Front.previous_reduction
-#check BGT.Gap.Power.Rotations.Front.second_reduction
-#print axioms BGT.Gap.Power.Rotations.Front.second_reduction
-#check BGT.Gap.Power.Rotations.Front.Model.represent
-#print axioms BGT.Gap.Power.Rotations.Front.Model.represent
-#check BGT.Gap.Power.Rotations.Front.Capped.both
-#print axioms BGT.Gap.Power.Rotations.Front.Capped.both
-#check BGT.Gap.Power.Rotations.Front.Controlled.merge
-#print axioms BGT.Gap.Power.Rotations.Front.Controlled.merge
-#check BGT.Gap.Power.Rotations.Front.Force
-#print axioms BGT.Gap.Power.Rotations.Front.Force
-#check BGT.Gap.Power.Rotations.Front.charge_all
-#print axioms BGT.Gap.Power.Rotations.Front.charge_all
-#check BGT.Gap.Power.Rotations.Front.test_all
-#print axioms BGT.Gap.Power.Rotations.Front.test_all
-#check BGT.Gap.Power.Rotations.Front.Capped.count
-#print axioms BGT.Gap.Power.Rotations.Front.Capped.count
-#check BGT.Gap.Power.Rotations.Front.Model.count_marked
-#print axioms BGT.Gap.Power.Rotations.Front.Model.count_marked
-#check BGT.Gap.Power.Rotations.Front.Grid.exclude_part
-#print axioms BGT.Gap.Power.Rotations.Front.Grid.exclude_part
-#check BGT.Gap.Power.Rotations.Front.Grid.forbid_part
-#print axioms BGT.Gap.Power.Rotations.Front.Grid.forbid_part
-#check BGT.Gap.Power.Rotations.Front.Grid.no_control
-#print axioms BGT.Gap.Power.Rotations.Front.Grid.no_control
-#check BGT.Gap.Power.Rotations.Front.Grid.find_hit
-#print axioms BGT.Gap.Power.Rotations.Front.Grid.find_hit
-#check BGT.Gap.Power.Rotations.Front.Base.total_part
-#print axioms BGT.Gap.Power.Rotations.Front.Base.total_part
-#check BGT.Gap.Power.Rotations.Front.Case.choose_block
-#print axioms BGT.Gap.Power.Rotations.Front.Case.choose_block
-#check BGT.Gap.Power.Rotations.Front.Case.rich
-#print axioms BGT.Gap.Power.Rotations.Front.Case.rich
-#check BGT.Gap.Power.Rotations.Front.Plan.obstacle
-#print axioms BGT.Gap.Power.Rotations.Front.Plan.obstacle
-#check BGT.Gap.Power.Rotations.Front.previous_obstacle
-#print axioms BGT.Gap.Power.Rotations.Front.previous_obstacle
-#check BGT.Gap.Power.Rotations.Front.second_obstacle
-#print axioms BGT.Gap.Power.Rotations.Front.second_obstacle
-#check BGT.Gap.Power.Rotations.Front.uncapped
-#print axioms BGT.Gap.Power.Rotations.Front.uncapped
-#check BGT.Gap.Power.Rotations.Front.Approx.word
-#print axioms BGT.Gap.Power.Rotations.Front.Approx.word
-#check BGT.Gap.Power.Rotations.Front.Force.two
-#print axioms BGT.Gap.Power.Rotations.Front.Force.two
-#check BGT.Gap.Power.Rotations.Front.Force.quiet
-#print axioms BGT.Gap.Power.Rotations.Front.Force.quiet
-#check BGT.Gap.Power.Rotations.Front.Force.near_corner
-#print axioms BGT.Gap.Power.Rotations.Front.Force.near_corner
-#check BGT.Gap.Power.Rotations.Front.Force.tracked
-#print axioms BGT.Gap.Power.Rotations.Front.Force.tracked
-#check BGT.Gap.Power.Rotations.Front.track_relatives
-#print axioms BGT.Gap.Power.Rotations.Front.track_relatives
-#check BGT.Gap.Power.Rotations.Front.Quiet.moves
-#print axioms BGT.Gap.Power.Rotations.Front.Quiet.moves
-#check BGT.Gap.Power.Rotations.Front.track_packed
-#print axioms BGT.Gap.Power.Rotations.Front.track_packed
-#check BGT.Gap.Power.Rotations.Front.inner_displacement
-#print axioms BGT.Gap.Power.Rotations.Front.inner_displacement
-#check BGT.Gap.Power.Rotations.Front.Force.constrained
-#print axioms BGT.Gap.Power.Rotations.Front.Force.constrained
-#check BGT.Gap.Power.Rotations.Front.Grid.direct
-#print axioms BGT.Gap.Power.Rotations.Front.Grid.direct
-#check BGT.Gap.Power.Rotations.Front.next_profile
-#print axioms BGT.Gap.Power.Rotations.Front.next_profile
-#check BGT.Gap.Power.Rotations.Front.Base.endpt_p
-#print axioms BGT.Gap.Power.Rotations.Front.Base.endpt_p
-#check BGT.Gap.Power.Rotations.Front.Base.total_part_p
-#print axioms BGT.Gap.Power.Rotations.Front.Base.total_part_p
-#check BGT.Gap.Power.Rotations.Front.Prior.proportional_p
-#print axioms BGT.Gap.Power.Rotations.Front.Prior.proportional_p
-#check BGT.Gap.Power.Rotations.Front.build_grid_p
-#print axioms BGT.Gap.Power.Rotations.Front.build_grid_p
-#check BGT.Gap.Power.Rotations.Front.max_error_p
-#print axioms BGT.Gap.Power.Rotations.Front.max_error_p
-#check BGT.Gap.Power.Rotations.Front.margins_p
-#print axioms BGT.Gap.Power.Rotations.Front.margins_p
-#check BGT.Gap.Power.Rotations.Front.Case.choose_block_p
-#print axioms BGT.Gap.Power.Rotations.Front.Case.choose_block_p
-#check BGT.Gap.Power.Rotations.Front.Earlier.cap
-#print axioms BGT.Gap.Power.Rotations.Front.Earlier.cap
-#check BGT.Gap.Power.Rotations.Front.Case.stage
-#print axioms BGT.Gap.Power.Rotations.Front.Case.stage
-#check BGT.Gap.Power.Rotations.Front.next_15
-#print axioms BGT.Gap.Power.Rotations.Front.next_15
-#check BGT.Gap.Power.Rotations.Front.price_labels
-#print axioms BGT.Gap.Power.Rotations.Front.price_labels
-#check BGT.Gap.Power.Rotations.Front.Resists.stable
-#print axioms BGT.Gap.Power.Rotations.Front.Resists.stable
-#check BGT.Gap.Power.Rotations.Front.Stage.powers
-#print axioms BGT.Gap.Power.Rotations.Front.Stage.powers
-#check BGT.Gap.Power.Rotations.Front.Stage.scalar
-#print axioms BGT.Gap.Power.Rotations.Front.Stage.scalar
-#check BGT.Gap.Power.Rotations.Front.Chosen.size
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.size
-#check BGT.Gap.Power.Rotations.Front.Chosen.cells_all
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.cells_all
-#check BGT.Gap.Power.Rotations.Front.Chosen.family
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.family
-#check BGT.Gap.Power.Rotations.Front.field_capture
-#print axioms BGT.Gap.Power.Rotations.Front.field_capture
-#check BGT.Gap.Power.Rotations.Front.Chosen.quiet
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.quiet
-#check BGT.Gap.Power.Rotations.Front.Chosen.capture
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.capture
-#check BGT.Gap.Power.Rotations.Front.simultaneous
-#print axioms BGT.Gap.Power.Rotations.Front.simultaneous
-#check BGT.Gap.Power.Rotations.Front.Chosen.simultaneous
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.simultaneous
-#check BGT.Gap.Power.Rotations.Front.Chosen.lifted
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.lifted
-#check BGT.Gap.Power.Rotations.Front.reach_lower
-#print axioms BGT.Gap.Power.Rotations.Front.reach_lower
-#check BGT.Gap.Power.Rotations.Front.Chosen.long_fit
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.long_fit
-#check BGT.Gap.Power.Rotations.Front.Chosen.long_cover
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.long_cover
-#check BGT.Gap.Power.Rotations.Front.Chosen.residual
-#print axioms BGT.Gap.Power.Rotations.Front.Chosen.residual
-#check BGT.Gap.Power.Rotations.Front.Remains.scalar
-#print axioms BGT.Gap.Power.Rotations.Front.Remains.scalar
-#check BGT.Gap.Power.Rotations.Front.next_field
-#print axioms BGT.Gap.Power.Rotations.Front.next_field
-#check BGT.Gap.Power.Rotations.Front.rank_increment
-#print axioms BGT.Gap.Power.Rotations.Front.rank_increment
-#check BGT.Gap.Power.Rotations.Front.AlmostIn.rank_sum
-#print axioms BGT.Gap.Power.Rotations.Front.AlmostIn.rank_sum
-#check BGT.Gap.Power.Rotations.Front.AlmostIn.merge_rank
-#print axioms BGT.Gap.Power.Rotations.Front.AlmostIn.merge_rank
-#check BGT.Gap.Power.Rotations.Front.AlmostIn.merge_away
-#print axioms BGT.Gap.Power.Rotations.Front.AlmostIn.merge_away
-#check BGT.Gap.Power.Rotations.Front.AlmostIn.merge_capture
-#print axioms BGT.Gap.Power.Rotations.Front.AlmostIn.merge_capture
-#check BGT.Gap.Power.Rotations.Front.AlmostIn.extra_fixed
-#print axioms BGT.Gap.Power.Rotations.Front.AlmostIn.extra_fixed
-#check BGT.Gap.Power.Rotations.Front.AlmostIn.merge_fixed
-#print axioms BGT.Gap.Power.Rotations.Front.AlmostIn.merge_fixed
-#check BGT.Gap.Power.Rotations.Front.merge_field
-#print axioms BGT.Gap.Power.Rotations.Front.merge_field
-#check BGT.Gap.Power.Rotations.Front.select_window
-#print axioms BGT.Gap.Power.Rotations.Front.select_window
-#check BGT.Gap.Power.Rotations.Front.WindowAt.capture
-#print axioms BGT.Gap.Power.Rotations.Front.WindowAt.capture
-#check BGT.Gap.Power.Rotations.Front.Extension.residual_rank
-#print axioms BGT.Gap.Power.Rotations.Front.Extension.residual_rank
-#check BGT.Gap.Power.Rotations.Front.rank_width
-#print axioms BGT.Gap.Power.Rotations.Front.rank_width
-#check BGT.Gap.Power.Rotations.Front.rank_adjacent
-#print axioms BGT.Gap.Power.Rotations.Front.rank_adjacent
-#check BGT.Gap.Power.Rotations.Front.FieldData.rank_choice
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.rank_choice
-#check BGT.Gap.Power.Rotations.Front.FieldData.rank_fixed
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.rank_fixed
-#check BGT.Gap.Power.Rotations.Front.Selected.extension
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.extension
-#check BGT.Gap.Power.Rotations.Front.Selected.additional
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.additional
-#check BGT.Gap.Power.Rotations.Front.Selected.small
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.small
-#check BGT.Gap.Power.Rotations.Front.support_cut
-#print axioms BGT.Gap.Power.Rotations.Front.support_cut
-#check BGT.Gap.Power.Rotations.Front.gram_projection
-#print axioms BGT.Gap.Power.Rotations.Front.gram_projection
-#check BGT.Gap.Power.Rotations.Front.residual_cut
-#print axioms BGT.Gap.Power.Rotations.Front.residual_cut
-#check BGT.Gap.Power.Rotations.Front.FieldData.test_room
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.test_room
-#check BGT.Gap.Power.Rotations.Front.Selected.rank_error
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.rank_error
-#check BGT.Gap.Power.Rotations.Front.Selected.scalar
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.scalar
-#check BGT.Gap.Power.Rotations.Front.scalar_small
-#print axioms BGT.Gap.Power.Rotations.Front.scalar_small
-#check BGT.Gap.Power.Rotations.Front.harmonic_rank
-#print axioms BGT.Gap.Power.Rotations.Front.harmonic_rank
-#check BGT.Gap.Power.Rotations.Front.Selected.harmonic
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.harmonic
-#check BGT.Gap.Power.Rotations.Front.shrink_record
-#print axioms BGT.Gap.Power.Rotations.Front.shrink_record
-#check BGT.Gap.Power.Rotations.Front.fix_matrix
-#print axioms BGT.Gap.Power.Rotations.Front.fix_matrix
-#check BGT.Gap.Power.Rotations.Front.Selected.matrix_space
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.matrix_space
-#check BGT.Gap.Power.Rotations.Front.crossed
-#print axioms BGT.Gap.Power.Rotations.Front.crossed
-#check BGT.Gap.Power.Rotations.Front.potential_step
-#print axioms BGT.Gap.Power.Rotations.Front.potential_step
-#check BGT.Gap.Power.Rotations.Front.fourth_sum_shift
-#print axioms BGT.Gap.Power.Rotations.Front.fourth_sum_shift
-#check BGT.Gap.Power.Rotations.Front.fourth_sum
-#print axioms BGT.Gap.Power.Rotations.Front.fourth_sum
-#check BGT.Gap.Power.Rotations.Front.gram_sum
-#print axioms BGT.Gap.Power.Rotations.Front.gram_sum
-#check BGT.Gap.Power.Rotations.Front.ApproxRank.quadratic
-#print axioms BGT.Gap.Power.Rotations.Front.ApproxRank.quadratic
-#check BGT.Gap.Power.Rotations.Front.ApproxRank.shrink
-#print axioms BGT.Gap.Power.Rotations.Front.ApproxRank.shrink
-#check BGT.Gap.Power.Rotations.Front.rank_all
-#print axioms BGT.Gap.Power.Rotations.Front.rank_all
-#check BGT.Gap.Power.Rotations.Front.rank_line
-#print axioms BGT.Gap.Power.Rotations.Front.rank_line
-#check BGT.Gap.Power.Rotations.Front.rank_mass
-#print axioms BGT.Gap.Power.Rotations.Front.rank_mass
-#check BGT.Gap.Power.Rotations.Front.fourth_mass
-#print axioms BGT.Gap.Power.Rotations.Front.fourth_mass
-#check BGT.Gap.Power.Rotations.Front.Selected.pair_mass
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.pair_mass
-#check BGT.Gap.Power.Rotations.Front.cut_bound
-#print axioms BGT.Gap.Power.Rotations.Front.cut_bound
-#check BGT.Gap.Power.Rotations.Front.peak_control
-#print axioms BGT.Gap.Power.Rotations.Front.peak_control
-#check BGT.Gap.Power.Rotations.Front.peak_budget
-#print axioms BGT.Gap.Power.Rotations.Front.peak_budget
-#check BGT.Gap.Power.Rotations.Front.Selected.enlarge
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.enlarge
-#check BGT.Gap.Power.Rotations.Front.Selected.captured
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.captured
-#check BGT.Gap.Power.Rotations.Front.Selected.one_slot
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.one_slot
-#check BGT.Gap.Power.Rotations.Front.slot_cov
-#print axioms BGT.Gap.Power.Rotations.Front.slot_cov
-#check BGT.Gap.Power.Rotations.Front.Decomposes.partial_trace
-#print axioms BGT.Gap.Power.Rotations.Front.Decomposes.partial_trace
-#check BGT.Gap.Power.Rotations.Front.move_of_test
-#print axioms BGT.Gap.Power.Rotations.Front.move_of_test
-#check BGT.Gap.Power.Rotations.Front.Decomposes.slot_fixed
-#print axioms BGT.Gap.Power.Rotations.Front.Decomposes.slot_fixed
-#check BGT.Gap.Power.Rotations.Front.slot_dominate
-#print axioms BGT.Gap.Power.Rotations.Front.slot_dominate
-#check BGT.Gap.Power.Rotations.Front.Selected.slot
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.slot
-#check BGT.Gap.Power.Rotations.Front.Selected.pair_slots
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.pair_slots
-#check BGT.Gap.Power.Rotations.Front.weighted_at
-#print axioms BGT.Gap.Power.Rotations.Front.weighted_at
-#check BGT.Gap.Power.Rotations.Front.decomp_diag
-#print axioms BGT.Gap.Power.Rotations.Front.decomp_diag
-#check BGT.Gap.Power.Rotations.Front.packet_low
-#print axioms BGT.Gap.Power.Rotations.Front.packet_low
-#check BGT.Gap.Power.Rotations.Front.compress_packet
-#print axioms BGT.Gap.Power.Rotations.Front.compress_packet
-#check BGT.Gap.Power.Rotations.Front.cut_positive
-#print axioms BGT.Gap.Power.Rotations.Front.cut_positive
-#check BGT.Gap.Power.Rotations.Front.packet_cut
-#print axioms BGT.Gap.Power.Rotations.Front.packet_cut
-#check BGT.Gap.Power.Rotations.Front.clip_norm
-#print axioms BGT.Gap.Power.Rotations.Front.clip_norm
-#check BGT.Gap.Power.Rotations.Front.clip_adjoint
-#print axioms BGT.Gap.Power.Rotations.Front.clip_adjoint
-#check BGT.Gap.Power.Rotations.Front.Selected.compress_pair
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.compress_pair
-#check BGT.Gap.Power.Rotations.Front.pair_budget
-#print axioms BGT.Gap.Power.Rotations.Front.pair_budget
-#check BGT.Gap.Power.Rotations.Front.pair_save
-#print axioms BGT.Gap.Power.Rotations.Front.pair_save
-#check BGT.Gap.Power.Rotations.Front.Selected.pair_purity
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.pair_purity
-#check BGT.Gap.Power.Rotations.Front.FieldData.pair_projection
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.pair_projection
-#check BGT.Gap.Power.Rotations.Front.trace_tilt
-#print axioms BGT.Gap.Power.Rotations.Front.trace_tilt
-#check BGT.Gap.Power.Rotations.Front.trace_tilt_mean
-#print axioms BGT.Gap.Power.Rotations.Front.trace_tilt_mean
-#check BGT.Gap.Power.Rotations.Front.tilt_cov
-#print axioms BGT.Gap.Power.Rotations.Front.tilt_cov
-#check BGT.Gap.Power.Rotations.Front.tilt_shrink
-#print axioms BGT.Gap.Power.Rotations.Front.tilt_shrink
-#check BGT.Gap.Power.Rotations.Front.mean_limit
-#print axioms BGT.Gap.Power.Rotations.Front.mean_limit
-#check BGT.Gap.Power.Rotations.Front.turn_pick
-#print axioms BGT.Gap.Power.Rotations.Front.turn_pick
-#check BGT.Gap.Power.Rotations.Front.orient_length
-#print axioms BGT.Gap.Power.Rotations.Front.orient_length
-#check BGT.Gap.Power.Rotations.Front.orient_law
-#print axioms BGT.Gap.Power.Rotations.Front.orient_law
-#check BGT.Gap.Power.Rotations.Front.orient_count
-#print axioms BGT.Gap.Power.Rotations.Front.orient_count
-#check BGT.Gap.Power.Rotations.Front.orient_box
-#print axioms BGT.Gap.Power.Rotations.Front.orient_box
-#check BGT.Gap.Power.Rotations.Front.clock_add
-#print axioms BGT.Gap.Power.Rotations.Front.clock_add
-#check BGT.Gap.Power.Rotations.Front.FieldData.later
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.later
-#check BGT.Gap.Power.Rotations.Front.FieldData.positive
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.positive
-#check BGT.Gap.Power.Rotations.Front.FieldData.orient
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.orient
-#check BGT.Gap.Power.Rotations.Front.FieldData.clock_slot
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.clock_slot
-#check BGT.Gap.Power.Rotations.Front.tilt_fit
-#print axioms BGT.Gap.Power.Rotations.Front.tilt_fit
-#check BGT.Gap.Power.Rotations.Front.normalize_fix
-#print axioms BGT.Gap.Power.Rotations.Front.normalize_fix
-#check BGT.Gap.Power.Rotations.Front.FieldData.turning
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.turning
-#check BGT.Gap.Power.Rotations.Front.quiet_pair
-#print axioms BGT.Gap.Power.Rotations.Front.quiet_pair
-#check BGT.Gap.Power.Rotations.Front.end_record
-#print axioms BGT.Gap.Power.Rotations.Front.end_record
-#check BGT.Gap.Power.Rotations.Front.Turning.repeat
-#print axioms BGT.Gap.Power.Rotations.Front.Turning.repeat
-#check BGT.Gap.Power.Rotations.Front.turn_small
-#print axioms BGT.Gap.Power.Rotations.Front.turn_small
-#check BGT.Gap.Power.Rotations.Front.turn_fee_fit
-#print axioms BGT.Gap.Power.Rotations.Front.turn_fee_fit
-#check BGT.Gap.Power.Rotations.Front.turn_close
-#print axioms BGT.Gap.Power.Rotations.Front.turn_close
-#check BGT.Gap.Power.Rotations.Front.factor_close
-#print axioms BGT.Gap.Power.Rotations.Front.factor_close
-#check BGT.Gap.Power.Rotations.Front.Turning.no_records
-#print axioms BGT.Gap.Power.Rotations.Front.Turning.no_records
-#check BGT.Gap.Power.Rotations.Front.Turning.rotated
-#print axioms BGT.Gap.Power.Rotations.Front.Turning.rotated
-#check BGT.Gap.Power.Rotations.Front.probe_large
-#print axioms BGT.Gap.Power.Rotations.Front.probe_large
-#check BGT.Gap.Power.Rotations.Front.probe_power
-#print axioms BGT.Gap.Power.Rotations.Front.probe_power
-#check BGT.Gap.Power.Rotations.Front.probe_fee
-#print axioms BGT.Gap.Power.Rotations.Front.probe_fee
-#check BGT.Gap.Power.Rotations.Front.probe_margin
-#print axioms BGT.Gap.Power.Rotations.Front.probe_margin
-#check BGT.Gap.Power.Rotations.Front.probes_short
-#print axioms BGT.Gap.Power.Rotations.Front.probes_short
-#check BGT.Gap.Power.Rotations.Front.Turning.tracks
-#print axioms BGT.Gap.Power.Rotations.Front.Turning.tracks
-#check BGT.Gap.Power.Rotations.Front.Turning.probe_cell
-#print axioms BGT.Gap.Power.Rotations.Front.Turning.probe_cell
-#check BGT.Gap.Power.Rotations.Front.probe_output
-#print axioms BGT.Gap.Power.Rotations.Front.probe_output
-#check BGT.Gap.Power.Rotations.Front.Visible.image
-#print axioms BGT.Gap.Power.Rotations.Front.Visible.image
-#check BGT.Gap.Power.Rotations.Front.image_record
-#print axioms BGT.Gap.Power.Rotations.Front.image_record
-#check BGT.Gap.Power.Rotations.Front.probe_resolution
-#print axioms BGT.Gap.Power.Rotations.Front.probe_resolution
-#check BGT.Gap.Power.Rotations.Front.probe_factor
-#print axioms BGT.Gap.Power.Rotations.Front.probe_factor
-#check BGT.Gap.Power.Rotations.Front.Turning.no_sample
-#print axioms BGT.Gap.Power.Rotations.Front.Turning.no_sample
-#check BGT.Gap.Power.Rotations.Front.Spread.lower
-#print axioms BGT.Gap.Power.Rotations.Front.Spread.lower
-#check BGT.Gap.Power.Rotations.Front.FieldData.spectral_room
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.spectral_room
-#check BGT.Gap.Power.Rotations.Front.FieldData.spread_lower
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.spread_lower
-#check BGT.Gap.Power.Rotations.Front.sample_fit
-#print axioms BGT.Gap.Power.Rotations.Front.sample_fit
-#check BGT.Gap.Power.Rotations.Front.probe_headroom
-#print axioms BGT.Gap.Power.Rotations.Front.probe_headroom
-#check BGT.Gap.Power.Rotations.Front.lower_displacement
-#print axioms BGT.Gap.Power.Rotations.Front.lower_displacement
-#check BGT.Gap.Power.Rotations.Front.sample_lower
-#print axioms BGT.Gap.Power.Rotations.Front.sample_lower
-#check BGT.Gap.Power.Rotations.Front.FieldData.visible
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.visible
-#check BGT.Gap.Power.Rotations.Front.sample_error
-#print axioms BGT.Gap.Power.Rotations.Front.sample_error
-#check BGT.Gap.Power.Rotations.Front.sign_list
-#print axioms BGT.Gap.Power.Rotations.Front.sign_list
-#check BGT.Gap.Power.Rotations.Front.raw_total
-#print axioms BGT.Gap.Power.Rotations.Front.raw_total
-#check BGT.Gap.Power.Rotations.Front.raw_cov
-#print axioms BGT.Gap.Power.Rotations.Front.raw_cov
-#check BGT.Gap.Power.Rotations.Front.variance_budget
-#print axioms BGT.Gap.Power.Rotations.Front.variance_budget
-#check BGT.Gap.Power.Rotations.Front.FieldData.sign_criterion
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.sign_criterion
-#check BGT.Gap.Power.Rotations.Front.trace_little
-#print axioms BGT.Gap.Power.Rotations.Front.trace_little
-#check BGT.Gap.Power.Rotations.Front.flat_spread
-#print axioms BGT.Gap.Power.Rotations.Front.flat_spread
-#check BGT.Gap.Power.Rotations.Front.trace_shift
-#print axioms BGT.Gap.Power.Rotations.Front.trace_shift
-#check BGT.Gap.Power.Rotations.Front.nearby_spread
-#print axioms BGT.Gap.Power.Rotations.Front.nearby_spread
-#check BGT.Gap.Power.Rotations.Front.flat_room
-#print axioms BGT.Gap.Power.Rotations.Front.flat_room
-#check BGT.Gap.Power.Rotations.Front.shift_flat
-#print axioms BGT.Gap.Power.Rotations.Front.shift_flat
-#check BGT.Gap.Power.Rotations.Front.level_nonneg
-#print axioms BGT.Gap.Power.Rotations.Front.level_nonneg
-#check BGT.Gap.Power.Rotations.Front.level_series
-#print axioms BGT.Gap.Power.Rotations.Front.level_series
-#check BGT.Gap.Power.Rotations.Front.screen_norm
-#print axioms BGT.Gap.Power.Rotations.Front.screen_norm
-#check BGT.Gap.Power.Rotations.Front.sign_sum
-#print axioms BGT.Gap.Power.Rotations.Front.sign_sum
-#check BGT.Gap.Power.Rotations.Front.few_probes
-#print axioms BGT.Gap.Power.Rotations.Front.few_probes
-#check BGT.Gap.Power.Rotations.Front.few_budget
-#print axioms BGT.Gap.Power.Rotations.Front.few_budget
-#check BGT.Gap.Power.Rotations.Front.FieldData.low_orders
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.low_orders
-#check BGT.Gap.Power.Rotations.Front.raw_transport
-#print axioms BGT.Gap.Power.Rotations.Front.raw_transport
-#check BGT.Gap.Power.Rotations.Front.raw_clip
-#print axioms BGT.Gap.Power.Rotations.Front.raw_clip
-#check BGT.Gap.Power.Rotations.Front.raw_harmonic
-#print axioms BGT.Gap.Power.Rotations.Front.raw_harmonic
-#check BGT.Gap.Power.Rotations.Front.raw_rows
-#print axioms BGT.Gap.Power.Rotations.Front.raw_rows
-#check BGT.Gap.Power.Rotations.Front.reframe_rows_off
-#print axioms BGT.Gap.Power.Rotations.Front.reframe_rows_off
-#check BGT.Gap.Power.Rotations.Front.one_mask
-#print axioms BGT.Gap.Power.Rotations.Front.one_mask
-#check BGT.Gap.Power.Rotations.Front.one_purity
-#print axioms BGT.Gap.Power.Rotations.Front.one_purity
-#check BGT.Gap.Power.Rotations.Front.Selected.one_variance
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.one_variance
-#check BGT.Gap.Power.Rotations.Front.Selected.force_triple
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.force_triple
-#check BGT.Gap.Power.Rotations.Front.WindowAt.reduce
-#print axioms BGT.Gap.Power.Rotations.Front.WindowAt.reduce
-#check BGT.Gap.Power.Rotations.Front.Selected.tight
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.tight
-#check BGT.Gap.Power.Rotations.Front.wide_budget
-#print axioms BGT.Gap.Power.Rotations.Front.wide_budget
-#check BGT.Gap.Power.Rotations.Front.Selected.wide_small
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.wide_small
-#check BGT.Gap.Power.Rotations.Front.band_quad
-#print axioms BGT.Gap.Power.Rotations.Front.band_quad
-#check BGT.Gap.Power.Rotations.Front.trace_band
-#print axioms BGT.Gap.Power.Rotations.Front.trace_band
-#check BGT.Gap.Power.Rotations.Front.band_rank
-#print axioms BGT.Gap.Power.Rotations.Front.band_rank
-#check BGT.Gap.Power.Rotations.Front.band_spread
-#print axioms BGT.Gap.Power.Rotations.Front.band_spread
-#check BGT.Gap.Power.Rotations.Front.pass_budget
-#print axioms BGT.Gap.Power.Rotations.Front.pass_budget
-#check BGT.Gap.Power.Rotations.Front.pass_room
-#print axioms BGT.Gap.Power.Rotations.Front.pass_room
-#check BGT.Gap.Power.Rotations.Front.Selected.wide_spread
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.wide_spread
-#check BGT.Gap.Power.Rotations.Front.Steady.relax
-#print axioms BGT.Gap.Power.Rotations.Front.Steady.relax
-#check BGT.Gap.Power.Rotations.Front.Steady.tracks
-#print axioms BGT.Gap.Power.Rotations.Front.Steady.tracks
-#check BGT.Gap.Power.Rotations.Front.Steady.first
-#print axioms BGT.Gap.Power.Rotations.Front.Steady.first
-#check BGT.Gap.Power.Rotations.Front.Steady.pairs
-#print axioms BGT.Gap.Power.Rotations.Front.Steady.pairs
-#check BGT.Gap.Power.Rotations.Front.Steady.twin
-#print axioms BGT.Gap.Power.Rotations.Front.Steady.twin
-#check BGT.Gap.Power.Rotations.Front.Selected.time_cost
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.time_cost
-#check BGT.Gap.Power.Rotations.Front.Selected.steady_triple
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.steady_triple
-#check BGT.Gap.Power.Rotations.Front.full_screen
-#print axioms BGT.Gap.Power.Rotations.Front.full_screen
-#check BGT.Gap.Power.Rotations.Front.Selected.forbid_cuts
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.forbid_cuts
-#check BGT.Gap.Power.Rotations.Front.raw_gram
-#print axioms BGT.Gap.Power.Rotations.Front.raw_gram
-#check BGT.Gap.Power.Rotations.Front.raw_unit
-#print axioms BGT.Gap.Power.Rotations.Front.raw_unit
-#check BGT.Gap.Power.Rotations.Front.weighted_energy
-#print axioms BGT.Gap.Power.Rotations.Front.weighted_energy
-#check BGT.Gap.Power.Rotations.Front.trace_loss
-#print axioms BGT.Gap.Power.Rotations.Front.trace_loss
-#check BGT.Gap.Power.Rotations.Front.tuple_energy
-#print axioms BGT.Gap.Power.Rotations.Front.tuple_energy
-#check BGT.Gap.Power.Rotations.Front.Mixing.lower
-#print axioms BGT.Gap.Power.Rotations.Front.Mixing.lower
-#check BGT.Gap.Power.Rotations.Front.weight_vector
-#print axioms BGT.Gap.Power.Rotations.Front.weight_vector
-#check BGT.Gap.Power.Rotations.Front.mixture_mono
-#print axioms BGT.Gap.Power.Rotations.Front.mixture_mono
-#check BGT.Gap.Power.Rotations.Front.Mixing.linear
-#print axioms BGT.Gap.Power.Rotations.Front.Mixing.linear
-#check BGT.Gap.Power.Rotations.Front.sq_inner_bound
-#print axioms BGT.Gap.Power.Rotations.Front.sq_inner_bound
-#check BGT.Gap.Power.Rotations.Front.FrameBound.of_sum
-#print axioms BGT.Gap.Power.Rotations.Front.FrameBound.of_sum
-#check BGT.Gap.Power.Rotations.Front.FrameBound.op
-#print axioms BGT.Gap.Power.Rotations.Front.FrameBound.op
-#check BGT.Gap.Power.Rotations.Front.Mixing.slices
-#print axioms BGT.Gap.Power.Rotations.Front.Mixing.slices
-#check BGT.Gap.Power.Rotations.Front.Mixing.frame
-#print axioms BGT.Gap.Power.Rotations.Front.Mixing.frame
-#check BGT.Gap.Power.Rotations.Front.Mixing.slots
-#print axioms BGT.Gap.Power.Rotations.Front.Mixing.slots
-#check BGT.Gap.Power.Rotations.Front.sum_inner_square
-#print axioms BGT.Gap.Power.Rotations.Front.sum_inner_square
-#check BGT.Gap.Power.Rotations.Front.operator_sum
-#print axioms BGT.Gap.Power.Rotations.Front.operator_sum
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.row
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.row
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.column
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.column
-#check BGT.Gap.Power.Rotations.Front.double_pairing
-#print axioms BGT.Gap.Power.Rotations.Front.double_pairing
-#check BGT.Gap.Power.Rotations.Front.double_vector
-#print axioms BGT.Gap.Power.Rotations.Front.double_vector
-#check BGT.Gap.Power.Rotations.Front.double_left
-#print axioms BGT.Gap.Power.Rotations.Front.double_left
-#check BGT.Gap.Power.Rotations.Front.double_mass
-#print axioms BGT.Gap.Power.Rotations.Front.double_mass
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.direct
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.direct
-#check BGT.Gap.Power.Rotations.Front.hit_eval
-#print axioms BGT.Gap.Power.Rotations.Front.hit_eval
-#check BGT.Gap.Power.Rotations.Front.double_middle
-#print axioms BGT.Gap.Power.Rotations.Front.double_middle
-#check BGT.Gap.Power.Rotations.Front.double_last
-#print axioms BGT.Gap.Power.Rotations.Front.double_last
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.hit_total
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.hit_total
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.middle
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.middle
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.last
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.last
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.first_sq
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.first_sq
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.next_sq
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.next_sq
-#check BGT.Gap.Power.Rotations.Front.double_flip
-#print axioms BGT.Gap.Power.Rotations.Front.double_flip
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.output
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.output
-#check BGT.Gap.Power.Rotations.Front.lin_entry
-#print axioms BGT.Gap.Power.Rotations.Front.lin_entry
-#check BGT.Gap.Power.Rotations.Front.lin_norm
-#print axioms BGT.Gap.Power.Rotations.Front.lin_norm
-#check BGT.Gap.Power.Rotations.Front.double_first_vector
-#print axioms BGT.Gap.Power.Rotations.Front.double_first_vector
-#check BGT.Gap.Power.Rotations.Front.double_second_vector
-#print axioms BGT.Gap.Power.Rotations.Front.double_second_vector
-#check BGT.Gap.Power.Rotations.Front.double_third_vector
-#print axioms BGT.Gap.Power.Rotations.Front.double_third_vector
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.first_vector
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.first_vector
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.middle_vector
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.middle_vector
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.last_vector
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.last_vector
-#check BGT.Gap.Power.Rotations.Front.tile_bound
-#print axioms BGT.Gap.Power.Rotations.Front.tile_bound
-#check BGT.Gap.Power.Rotations.Front.vector_cut
-#print axioms BGT.Gap.Power.Rotations.Front.vector_cut
-#check BGT.Gap.Power.Rotations.Front.reverse_frame
-#print axioms BGT.Gap.Power.Rotations.Front.reverse_frame
-#check BGT.Gap.Power.Rotations.Front.scalar_cut
-#print axioms BGT.Gap.Power.Rotations.Front.scalar_cut
-#check BGT.Gap.Power.Rotations.Front.ThreeIndex.swap
-#print axioms BGT.Gap.Power.Rotations.Front.ThreeIndex.swap
-#check BGT.Gap.Power.Rotations.Front.ThreeIndex.last
-#print axioms BGT.Gap.Power.Rotations.Front.ThreeIndex.last
-#check BGT.Gap.Power.Rotations.Front.ThreeIndex.coop
-#print axioms BGT.Gap.Power.Rotations.Front.ThreeIndex.coop
-#check BGT.Gap.Power.Rotations.Front.ThreeIndex.bounds
-#print axioms BGT.Gap.Power.Rotations.Front.ThreeIndex.bounds
-#check BGT.Gap.Power.Rotations.Front.ThreeIndex.index
-#print axioms BGT.Gap.Power.Rotations.Front.ThreeIndex.index
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.cuts
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.cuts
-#check BGT.Gap.Power.Rotations.Front.ThreeIndex.sum
-#print axioms BGT.Gap.Power.Rotations.Front.ThreeIndex.sum
-#check BGT.Gap.Power.Rotations.Front.ThreeIndex.energy
-#print axioms BGT.Gap.Power.Rotations.Front.ThreeIndex.energy
-#check BGT.Gap.Power.Rotations.Front.TripleFlat.first_bound
-#print axioms BGT.Gap.Power.Rotations.Front.TripleFlat.first_bound
-#check BGT.Gap.Power.Rotations.Front.scale_energy
-#print axioms BGT.Gap.Power.Rotations.Front.scale_energy
-#check BGT.Gap.Power.Rotations.Front.FrameBound.scale
-#print axioms BGT.Gap.Power.Rotations.Front.FrameBound.scale
-#check BGT.Gap.Power.Rotations.Front.scale_purity
-#print axioms BGT.Gap.Power.Rotations.Front.scale_purity
-#check BGT.Gap.Power.Rotations.Front.Steady.scale
-#print axioms BGT.Gap.Power.Rotations.Front.Steady.scale
-#check BGT.Gap.Power.Rotations.Front.normalization
-#print axioms BGT.Gap.Power.Rotations.Front.normalization
-#check BGT.Gap.Power.Rotations.Front.normalization_cut
-#print axioms BGT.Gap.Power.Rotations.Front.normalization_cut
-#check BGT.Gap.Power.Rotations.Front.normalization_margin
-#print axioms BGT.Gap.Power.Rotations.Front.normalization_margin
-#check BGT.Gap.Power.Rotations.Front.normalized_tensor
-#print axioms BGT.Gap.Power.Rotations.Front.normalized_tensor
-#check BGT.Gap.Power.Rotations.Front.normal_motion
-#print axioms BGT.Gap.Power.Rotations.Front.normal_motion
-#check BGT.Gap.Power.Rotations.Front.enough_mass
-#print axioms BGT.Gap.Power.Rotations.Front.enough_mass
-#check BGT.Gap.Power.Rotations.Front.ThreeIndex.card
-#print axioms BGT.Gap.Power.Rotations.Front.ThreeIndex.card
-#check BGT.Gap.Power.Rotations.Front.Selected.no_fourth
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.no_fourth
-#check BGT.Gap.Power.Rotations.Front.lone_eq
-#print axioms BGT.Gap.Power.Rotations.Front.lone_eq
-#check BGT.Gap.Power.Rotations.Front.lone_chart
-#print axioms BGT.Gap.Power.Rotations.Front.lone_chart
-#check BGT.Gap.Power.Rotations.Front.Listed.coord
-#print axioms BGT.Gap.Power.Rotations.Front.Listed.coord
-#check BGT.Gap.Power.Rotations.Front.Listed.energy
-#print axioms BGT.Gap.Power.Rotations.Front.Listed.energy
-#check BGT.Gap.Power.Rotations.Front.lone_three
-#print axioms BGT.Gap.Power.Rotations.Front.lone_three
-#check BGT.Gap.Power.Rotations.Front.Listed.twin
-#print axioms BGT.Gap.Power.Rotations.Front.Listed.twin
-#check BGT.Gap.Power.Rotations.Front.twin_support
-#print axioms BGT.Gap.Power.Rotations.Front.twin_support
-#check BGT.Gap.Power.Rotations.Front.Selected.no_listed
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.no_listed
-#check BGT.Gap.Power.Rotations.Front.choose_pair
-#print axioms BGT.Gap.Power.Rotations.Front.choose_pair
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.swap
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.swap
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.read
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.read
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.listed
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.listed
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.source_energy
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.source_energy
-#check BGT.Gap.Power.Rotations.Front.columns_energy
-#print axioms BGT.Gap.Power.Rotations.Front.columns_energy
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.mixing
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.mixing
-#check BGT.Gap.Power.Rotations.Front.Selected.no_triple_flat
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.no_triple_flat
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.diff
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.diff
-#check BGT.Gap.Power.Rotations.Front.vacant_ne
-#print axioms BGT.Gap.Power.Rotations.Front.vacant_ne
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.combine
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.combine
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.single
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.single
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.flip
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.flip
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.across
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.across
-#check BGT.Gap.Power.Rotations.Front.slot_acts
-#print axioms BGT.Gap.Power.Rotations.Front.slot_acts
-#check BGT.Gap.Power.Rotations.Front.Selected.moving_slots
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.moving_slots
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.pair
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.pair
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.gate
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.gate
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.masked
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.masked
-#check BGT.Gap.Power.Rotations.Front.TwoIndex.project
-#print axioms BGT.Gap.Power.Rotations.Front.TwoIndex.project
-#check BGT.Gap.Power.Rotations.Front.masked_energy
-#print axioms BGT.Gap.Power.Rotations.Front.masked_energy
-#check BGT.Gap.Power.Rotations.Front.Selected.projected_slices
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.projected_slices
-#check BGT.Gap.Power.Rotations.Front.Selected.screened_bound
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.screened_bound
-#check BGT.Gap.Power.Rotations.Front.front_error
-#print axioms BGT.Gap.Power.Rotations.Front.front_error
-#check BGT.Gap.Power.Rotations.Front.swap_action
-#print axioms BGT.Gap.Power.Rotations.Front.swap_action
-#check BGT.Gap.Power.Rotations.Front.clip_sides
-#print axioms BGT.Gap.Power.Rotations.Front.clip_sides
-#check BGT.Gap.Power.Rotations.Front.clip_error
-#print axioms BGT.Gap.Power.Rotations.Front.clip_error
-#check BGT.Gap.Power.Rotations.Front.clip_comm
-#print axioms BGT.Gap.Power.Rotations.Front.clip_comm
-#check BGT.Gap.Power.Rotations.Front.first_packed
-#print axioms BGT.Gap.Power.Rotations.Front.first_packed
-#check BGT.Gap.Power.Rotations.Front.motion_regroup
-#print axioms BGT.Gap.Power.Rotations.Front.motion_regroup
-#check BGT.Gap.Power.Rotations.Front.motion_mask
-#print axioms BGT.Gap.Power.Rotations.Front.motion_mask
-#check BGT.Gap.Power.Rotations.Front.Steady.mask
-#print axioms BGT.Gap.Power.Rotations.Front.Steady.mask
-#check BGT.Gap.Power.Rotations.Front.two_masks
-#print axioms BGT.Gap.Power.Rotations.Front.two_masks
-#check BGT.Gap.Power.Rotations.Front.Steady.twice
-#print axioms BGT.Gap.Power.Rotations.Front.Steady.twice
-#check BGT.Gap.Power.Rotations.Front.Selected.no_harmonic
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.no_harmonic
-#check BGT.Gap.Power.Rotations.Front.Angled.divide
-#print axioms BGT.Gap.Power.Rotations.Front.Angled.divide
-#check BGT.Gap.Power.Rotations.Front.proj_inner_bound
-#print axioms BGT.Gap.Power.Rotations.Front.proj_inner_bound
-#check BGT.Gap.Power.Rotations.Front.Angled.total
-#print axioms BGT.Gap.Power.Rotations.Front.Angled.total
-#check BGT.Gap.Power.Rotations.Front.Angled.outer
-#print axioms BGT.Gap.Power.Rotations.Front.Angled.outer
-#check BGT.Gap.Power.Rotations.Front.Angled.inner
-#print axioms BGT.Gap.Power.Rotations.Front.Angled.inner
-#check BGT.Gap.Power.Rotations.Front.Angled.motion
-#print axioms BGT.Gap.Power.Rotations.Front.Angled.motion
-#check BGT.Gap.Power.Rotations.Front.first_space_apply
-#print axioms BGT.Gap.Power.Rotations.Front.first_space_apply
-#check BGT.Gap.Power.Rotations.Front.first_space_orth
-#print axioms BGT.Gap.Power.Rotations.Front.first_space_orth
-#check BGT.Gap.Power.Rotations.Front.first_space_equiv
-#print axioms BGT.Gap.Power.Rotations.Front.first_space_equiv
-#check BGT.Gap.Power.Rotations.Front.joint_left
-#print axioms BGT.Gap.Power.Rotations.Front.joint_left
-#check BGT.Gap.Power.Rotations.Front.joint_right
-#print axioms BGT.Gap.Power.Rotations.Front.joint_right
-#check BGT.Gap.Power.Rotations.Front.joint_norm
-#print axioms BGT.Gap.Power.Rotations.Front.joint_norm
-#check BGT.Gap.Power.Rotations.Front.joint_close
-#print axioms BGT.Gap.Power.Rotations.Front.joint_close
-#check BGT.Gap.Power.Rotations.Front.joint_move
-#print axioms BGT.Gap.Power.Rotations.Front.joint_move
-#check BGT.Gap.Power.Rotations.Front.FieldData.rank_ratio
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.rank_ratio
-#check BGT.Gap.Power.Rotations.Front.FieldData.insertion_cost
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.insertion_cost
-#check BGT.Gap.Power.Rotations.Front.FieldData.insertion_cap
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.insertion_cap
-#check BGT.Gap.Power.Rotations.Front.FieldData.insertion_angle
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.insertion_angle
-#check BGT.Gap.Power.Rotations.Front.FieldData.projection_cap
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.projection_cap
-#check BGT.Gap.Power.Rotations.Front.read_energy
-#print axioms BGT.Gap.Power.Rotations.Front.read_energy
-#check BGT.Gap.Power.Rotations.Front.read_cov
-#print axioms BGT.Gap.Power.Rotations.Front.read_cov
-#check BGT.Gap.Power.Rotations.Front.read_steady
-#print axioms BGT.Gap.Power.Rotations.Front.read_steady
-#check BGT.Gap.Power.Rotations.Front.spread_after
-#print axioms BGT.Gap.Power.Rotations.Front.spread_after
-#check BGT.Gap.Power.Rotations.Front.Selected.stable_inserts
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.stable_inserts
-#check BGT.Gap.Power.Rotations.Front.Selected.joint_tensor
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.joint_tensor
-#check BGT.Gap.Power.Rotations.Front.Selected.joint_price
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.joint_price
-#check BGT.Gap.Power.Rotations.Front.Selected.low_residual
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.low_residual
-#check BGT.Gap.Power.Rotations.Front.slot_defect
-#print axioms BGT.Gap.Power.Rotations.Front.slot_defect
-#check BGT.Gap.Power.Rotations.Front.poly_under
-#print axioms BGT.Gap.Power.Rotations.Front.poly_under
-#check BGT.Gap.Power.Rotations.Front.cut_factor
-#print axioms BGT.Gap.Power.Rotations.Front.cut_factor
-#check BGT.Gap.Power.Rotations.Front.cut_flat
-#print axioms BGT.Gap.Power.Rotations.Front.cut_flat
-#check BGT.Gap.Power.Rotations.Front.FieldData.one_removal
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.one_removal
-#check BGT.Gap.Power.Rotations.Front.Removal.repeat
-#print axioms BGT.Gap.Power.Rotations.Front.Removal.repeat
-#check BGT.Gap.Power.Rotations.Front.Selected.capture_price
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.capture_price
-#check BGT.Gap.Power.Rotations.Front.Selected.low_removal
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.low_removal
-#check BGT.Gap.Power.Rotations.Front.repeat_price
-#print axioms BGT.Gap.Power.Rotations.Front.repeat_price
-#check BGT.Gap.Power.Rotations.Front.repeat_decay
-#print axioms BGT.Gap.Power.Rotations.Front.repeat_decay
-#check BGT.Gap.Power.Rotations.Front.repeat_fit
-#print axioms BGT.Gap.Power.Rotations.Front.repeat_fit
-#check BGT.Gap.Power.Rotations.Front.repeat_small
-#print axioms BGT.Gap.Power.Rotations.Front.repeat_small
-#check BGT.Gap.Power.Rotations.Front.Selected.low_fit
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.low_fit
-#check BGT.Gap.Power.Rotations.Front.Selected.masked_bound
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.masked_bound
-#check BGT.Gap.Power.Rotations.Front.Selected.small_tests
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.small_tests
-#check BGT.Gap.Power.Rotations.Front.Selected.many_tests
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.many_tests
-#check BGT.Gap.Power.Rotations.Front.eigen_nest
-#print axioms BGT.Gap.Power.Rotations.Front.eigen_nest
-#check BGT.Gap.Power.Rotations.Front.aligned_index
-#print axioms BGT.Gap.Power.Rotations.Front.aligned_index
-#check BGT.Gap.Power.Rotations.Front.align_two
-#print axioms BGT.Gap.Power.Rotations.Front.align_two
-#check BGT.Gap.Power.Rotations.Front.aligned_extra_count
-#print axioms BGT.Gap.Power.Rotations.Front.aligned_extra_count
-#check BGT.Gap.Power.Rotations.Front.smaller_trace
-#print axioms BGT.Gap.Power.Rotations.Front.smaller_trace
-#check BGT.Gap.Power.Rotations.Front.supported_fee
-#print axioms BGT.Gap.Power.Rotations.Front.supported_fee
-#check BGT.Gap.Power.Rotations.Front.close_with_fee
-#print axioms BGT.Gap.Power.Rotations.Front.close_with_fee
-#check BGT.Gap.Power.Rotations.Front.dim_ceiling
-#print axioms BGT.Gap.Power.Rotations.Front.dim_ceiling
-#check BGT.Gap.Power.Rotations.Front.growing_tail
-#print axioms BGT.Gap.Power.Rotations.Front.growing_tail
-#check BGT.Gap.Power.Rotations.Front.growing_dust
-#print axioms BGT.Gap.Power.Rotations.Front.growing_dust
-#check BGT.Gap.Power.Rotations.Front.growing_price
-#print axioms BGT.Gap.Power.Rotations.Front.growing_price
-#check BGT.Gap.Power.Rotations.Front.growing_probes
-#print axioms BGT.Gap.Power.Rotations.Front.growing_probes
-#check BGT.Gap.Power.Rotations.Front.growing_rate
-#print axioms BGT.Gap.Power.Rotations.Front.growing_rate
-#check BGT.Gap.Power.Rotations.Front.FieldData.growing_sum
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.growing_sum
-#check BGT.Gap.Power.Rotations.Front.Selected.high_residual
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.high_residual
-#check BGT.Gap.Power.Rotations.Front.Selected.full_removal
-#print axioms BGT.Gap.Power.Rotations.Front.Selected.full_removal
-#check BGT.Gap.Power.Rotations.Front.FieldData.full_removal
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.full_removal
-#check BGT.Gap.Power.Rotations.Front.order_min
-#print axioms BGT.Gap.Power.Rotations.Front.order_min
-#check BGT.Gap.Power.Rotations.Front.order_positive
-#print axioms BGT.Gap.Power.Rotations.Front.order_positive
-#check BGT.Gap.Power.Rotations.Front.order_recur
-#print axioms BGT.Gap.Power.Rotations.Front.order_recur
-#check BGT.Gap.Power.Rotations.Front.order_pay
-#print axioms BGT.Gap.Power.Rotations.Front.order_pay
-#check BGT.Gap.Power.Rotations.Front.order_start
-#print axioms BGT.Gap.Power.Rotations.Front.order_start
-#check BGT.Gap.Power.Rotations.Front.order_spend
-#print axioms BGT.Gap.Power.Rotations.Front.order_spend
-#check BGT.Gap.Power.Rotations.Front.OrderMove.six
-#print axioms BGT.Gap.Power.Rotations.Front.OrderMove.six
-#check BGT.Gap.Power.Rotations.Front.order_zero
-#print axioms BGT.Gap.Power.Rotations.Front.order_zero
-#check BGT.Gap.Power.Rotations.Front.order_parts
-#print axioms BGT.Gap.Power.Rotations.Front.order_parts
-#check BGT.Gap.Power.Rotations.Front.order_branch
-#print axioms BGT.Gap.Power.Rotations.Front.order_branch
-#check BGT.Gap.Power.Rotations.Front.order_step
-#print axioms BGT.Gap.Power.Rotations.Front.order_step
-#check BGT.Gap.Power.Rotations.Front.order_move
-#print axioms BGT.Gap.Power.Rotations.Front.order_move
-#check BGT.Gap.Power.Rotations.Front.order_cycles
-#print axioms BGT.Gap.Power.Rotations.Front.order_cycles
-#check BGT.Gap.Power.Rotations.Front.order_exact
-#print axioms BGT.Gap.Power.Rotations.Front.order_exact
-#check BGT.Gap.Power.Rotations.Front.order_invariant
-#print axioms BGT.Gap.Power.Rotations.Front.order_invariant
-#check BGT.Gap.Power.Rotations.Front.law_span
-#print axioms BGT.Gap.Power.Rotations.Front.law_span
-#check BGT.Gap.Power.Rotations.Front.FieldData.short_comparison
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.short_comparison
-#check BGT.Gap.Power.Rotations.Front.law_columns
-#print axioms BGT.Gap.Power.Rotations.Front.law_columns
-#check BGT.Gap.Power.Rotations.Front.FieldData.column_error
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.column_error
-#check BGT.Gap.Power.Rotations.Front.FieldData.test_moments
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.test_moments
-#check BGT.Gap.Power.Rotations.Front.law_accuracy
-#print axioms BGT.Gap.Power.Rotations.Front.law_accuracy
-#check BGT.Gap.Power.Rotations.Front.FieldData.design
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.design
-#check BGT.Gap.Power.Rotations.Front.root_window
-#print axioms BGT.Gap.Power.Rotations.Front.root_window
-#check BGT.Gap.Power.Rotations.Front.RootWindow.upper
-#print axioms BGT.Gap.Power.Rotations.Front.RootWindow.upper
-#check BGT.Gap.Power.Rotations.Front.RootWindow.lower
-#print axioms BGT.Gap.Power.Rotations.Front.RootWindow.lower
-#check BGT.Gap.Power.Rotations.Front.RootWindow.order
-#print axioms BGT.Gap.Power.Rotations.Front.RootWindow.order
-#check BGT.Gap.Power.Rotations.Front.RootWindow.precision
-#print axioms BGT.Gap.Power.Rotations.Front.RootWindow.precision
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.moments
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.moments
-#check BGT.Gap.Power.Rotations.Front.pulse_ranks
-#print axioms BGT.Gap.Power.Rotations.Front.pulse_ranks
-#check BGT.Gap.Power.Rotations.Front.root_coeff
-#print axioms BGT.Gap.Power.Rotations.Front.root_coeff
-#check BGT.Gap.Power.Rotations.Front.noise_floor
-#print axioms BGT.Gap.Power.Rotations.Front.noise_floor
-#check BGT.Gap.Power.Rotations.Front.pulse_noise
-#print axioms BGT.Gap.Power.Rotations.Front.pulse_noise
-#check BGT.Gap.Power.Rotations.Front.pulse_size
-#print axioms BGT.Gap.Power.Rotations.Front.pulse_size
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.pulse_data
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.pulse_data
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.pulse_cut
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.pulse_cut
-#check BGT.Gap.Power.Rotations.Front.pulse_span
-#print axioms BGT.Gap.Power.Rotations.Front.pulse_span
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.atom
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.atom
-#check BGT.Gap.Power.Rotations.Front.FieldData.pulse_pack
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.pulse_pack
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.off_line
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.off_line
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.off_difference
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.off_difference
-#check BGT.Gap.Power.Rotations.Front.LineScalar.line
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.line
-#check BGT.Gap.Power.Rotations.Front.LineScalar.comm
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.comm
-#check BGT.Gap.Power.Rotations.Front.line_scalar
-#print axioms BGT.Gap.Power.Rotations.Front.line_scalar
-#check BGT.Gap.Power.Rotations.Front.scaled_line
-#print axioms BGT.Gap.Power.Rotations.Front.scaled_line
-#check BGT.Gap.Power.Rotations.Front.off_bound
-#print axioms BGT.Gap.Power.Rotations.Front.off_bound
-#check BGT.Gap.Power.Rotations.Front.polar_test
-#print axioms BGT.Gap.Power.Rotations.Front.polar_test
-#check BGT.Gap.Power.Rotations.Front.line_compare
-#print axioms BGT.Gap.Power.Rotations.Front.line_compare
-#check BGT.Gap.Power.Rotations.Front.gate_total
-#print axioms BGT.Gap.Power.Rotations.Front.gate_total
-#check BGT.Gap.Power.Rotations.Front.in_field_space
-#print axioms BGT.Gap.Power.Rotations.Front.in_field_space
-#check BGT.Gap.Power.Rotations.Front.line_trace
-#print axioms BGT.Gap.Power.Rotations.Front.line_trace
-#check BGT.Gap.Power.Rotations.Front.total_test
-#print axioms BGT.Gap.Power.Rotations.Front.total_test
-#check BGT.Gap.Power.Rotations.Front.twist_cancel
-#print axioms BGT.Gap.Power.Rotations.Front.twist_cancel
-#check BGT.Gap.Power.Rotations.Front.conjugate_entry
-#print axioms BGT.Gap.Power.Rotations.Front.conjugate_entry
-#check BGT.Gap.Power.Rotations.Front.quiet_corner
-#print axioms BGT.Gap.Power.Rotations.Front.quiet_corner
-#check BGT.Gap.Power.Rotations.Front.quiet_budget
-#print axioms BGT.Gap.Power.Rotations.Front.quiet_budget
-#check BGT.Gap.Power.Rotations.Front.quiet_absorb
-#print axioms BGT.Gap.Power.Rotations.Front.quiet_absorb
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.quiet_step
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.quiet_step
-#check BGT.Gap.Power.Rotations.Front.turn_norm
-#print axioms BGT.Gap.Power.Rotations.Front.turn_norm
-#check BGT.Gap.Power.Rotations.Front.error_reversed
-#print axioms BGT.Gap.Power.Rotations.Front.error_reversed
-#check BGT.Gap.Power.Rotations.Front.turn_first
-#print axioms BGT.Gap.Power.Rotations.Front.turn_first
-#check BGT.Gap.Power.Rotations.Front.turn_pair
-#print axioms BGT.Gap.Power.Rotations.Front.turn_pair
-#check BGT.Gap.Power.Rotations.Front.near_positive
-#print axioms BGT.Gap.Power.Rotations.Front.near_positive
-#check BGT.Gap.Power.Rotations.Front.turn_lower
-#print axioms BGT.Gap.Power.Rotations.Front.turn_lower
-#check BGT.Gap.Power.Rotations.Front.comm_pairing
-#print axioms BGT.Gap.Power.Rotations.Front.comm_pairing
-#check BGT.Gap.Power.Rotations.Front.error_offset
-#print axioms BGT.Gap.Power.Rotations.Front.error_offset
-#check BGT.Gap.Power.Rotations.Front.turn_reverse
-#print axioms BGT.Gap.Power.Rotations.Front.turn_reverse
-#check BGT.Gap.Power.Rotations.Front.turn_word
-#print axioms BGT.Gap.Power.Rotations.Front.turn_word
-#check BGT.Gap.Power.Rotations.Front.inner_word
-#print axioms BGT.Gap.Power.Rotations.Front.inner_word
-#check BGT.Gap.Power.Rotations.Front.inner_offset
-#print axioms BGT.Gap.Power.Rotations.Front.inner_offset
-#check BGT.Gap.Power.Rotations.Front.inner_error
-#print axioms BGT.Gap.Power.Rotations.Front.inner_error
-#check BGT.Gap.Power.Rotations.Front.OnBall.relax
-#print axioms BGT.Gap.Power.Rotations.Front.OnBall.relax
-#check BGT.Gap.Power.Rotations.Front.OnBall.mul
-#print axioms BGT.Gap.Power.Rotations.Front.OnBall.mul
-#check BGT.Gap.Power.Rotations.Front.OnBall.inv
-#print axioms BGT.Gap.Power.Rotations.Front.OnBall.inv
-#check BGT.Gap.Power.Rotations.Front.OnBall.conj
-#print axioms BGT.Gap.Power.Rotations.Front.OnBall.conj
-#check BGT.Gap.Power.Rotations.Front.BallWord.relax
-#print axioms BGT.Gap.Power.Rotations.Front.BallWord.relax
-#check BGT.Gap.Power.Rotations.Front.BallWord.turn
-#print axioms BGT.Gap.Power.Rotations.Front.BallWord.turn
-#check BGT.Gap.Power.Rotations.Front.OnBall.turn
-#print axioms BGT.Gap.Power.Rotations.Front.OnBall.turn
-#check BGT.Gap.Power.Rotations.Front.turn_scale
-#print axioms BGT.Gap.Power.Rotations.Front.turn_scale
-#check BGT.Gap.Power.Rotations.Front.turn_recover
-#print axioms BGT.Gap.Power.Rotations.Front.turn_recover
-#check BGT.Gap.Power.Rotations.Front.turn_induction
-#print axioms BGT.Gap.Power.Rotations.Front.turn_induction
-#check BGT.Gap.Power.Rotations.Front.turn_depth
-#print axioms BGT.Gap.Power.Rotations.Front.turn_depth
-#check BGT.Gap.Power.Rotations.Front.turn_price
-#print axioms BGT.Gap.Power.Rotations.Front.turn_price
-#check BGT.Gap.Power.Rotations.Front.turn_root
-#print axioms BGT.Gap.Power.Rotations.Front.turn_root
-#check BGT.Gap.Power.Rotations.Front.near_pair
-#print axioms BGT.Gap.Power.Rotations.Front.near_pair
-#check BGT.Gap.Power.Rotations.Front.adjoint_test
-#print axioms BGT.Gap.Power.Rotations.Front.adjoint_test
-#check BGT.Gap.Power.Rotations.Front.adjoint_witness
-#print axioms BGT.Gap.Power.Rotations.Front.adjoint_witness
-#check BGT.Gap.Power.Rotations.Front.shift_pair
-#print axioms BGT.Gap.Power.Rotations.Front.shift_pair
-#check BGT.Gap.Power.Rotations.Front.back_op
-#print axioms BGT.Gap.Power.Rotations.Front.back_op
-#check BGT.Gap.Power.Rotations.Front.adjoint_estimate
-#print axioms BGT.Gap.Power.Rotations.Front.adjoint_estimate
-#check BGT.Gap.Power.Rotations.Front.pair_fourth
-#print axioms BGT.Gap.Power.Rotations.Front.pair_fourth
-#check BGT.Gap.Power.Rotations.Front.pair_margin
-#print axioms BGT.Gap.Power.Rotations.Front.pair_margin
-#check BGT.Gap.Power.Rotations.Front.BallWord.inv
-#print axioms BGT.Gap.Power.Rotations.Front.BallWord.inv
-#check BGT.Gap.Power.Rotations.Front.BallWord.conj
-#print axioms BGT.Gap.Power.Rotations.Front.BallWord.conj
-#check BGT.Gap.Power.Rotations.Front.shifted_size
-#print axioms BGT.Gap.Power.Rotations.Front.shifted_size
-#check BGT.Gap.Power.Rotations.Front.BallWord.near_conjugates
-#print axioms BGT.Gap.Power.Rotations.Front.BallWord.near_conjugates
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.near_off
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.near_off
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.near_both
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.near_both
-#check BGT.Gap.Power.Rotations.Front.subtract_columns
-#print axioms BGT.Gap.Power.Rotations.Front.subtract_columns
-#check BGT.Gap.Power.Rotations.Front.turn_control
-#print axioms BGT.Gap.Power.Rotations.Front.turn_control
-#check BGT.Gap.Power.Rotations.Front.fixed_ball_margin
-#print axioms BGT.Gap.Power.Rotations.Front.fixed_ball_margin
-#check BGT.Gap.Power.Rotations.Front.near_span
-#print axioms BGT.Gap.Power.Rotations.Front.near_span
-#check BGT.Gap.Power.Rotations.Front.FieldData.short_to_law
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.short_to_law
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.ball_start
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.ball_start
-#check BGT.Gap.Power.Rotations.Front.BallWord.initial
-#print axioms BGT.Gap.Power.Rotations.Front.BallWord.initial
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.quiet_ball
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.quiet_ball
-#check BGT.Gap.Power.Rotations.Front.maximum_net
-#print axioms BGT.Gap.Power.Rotations.Front.maximum_net
-#check BGT.Gap.Power.Rotations.Front.MaximumNet.cover
-#print axioms BGT.Gap.Power.Rotations.Front.MaximumNet.cover
-#check BGT.Gap.Power.Rotations.Front.MaximumNet.shift
-#print axioms BGT.Gap.Power.Rotations.Front.MaximumNet.shift
-#check BGT.Gap.Power.Rotations.Front.good_transitive
-#print axioms BGT.Gap.Power.Rotations.Front.good_transitive
-#check BGT.Gap.Power.Rotations.Front.rot_entry_shift
-#print axioms BGT.Gap.Power.Rotations.Front.rot_entry_shift
-#check BGT.Gap.Power.Rotations.Front.finite_rotations
-#print axioms BGT.Gap.Power.Rotations.Front.finite_rotations
-#check BGT.Gap.Power.Rotations.Front.sign_pair
-#print axioms BGT.Gap.Power.Rotations.Front.sign_pair
-#check BGT.Gap.Power.Rotations.Front.sign_exp
-#print axioms BGT.Gap.Power.Rotations.Front.sign_exp
-#check BGT.Gap.Power.Rotations.Front.sign_axis_norm
-#print axioms BGT.Gap.Power.Rotations.Front.sign_axis_norm
-#check BGT.Gap.Power.Rotations.Front.axis_square
-#print axioms BGT.Gap.Power.Rotations.Front.axis_square
-#check BGT.Gap.Power.Rotations.Front.sign_axis_exp
-#print axioms BGT.Gap.Power.Rotations.Front.sign_axis_exp
-#check BGT.Gap.Power.Rotations.Front.sign_space
-#print axioms BGT.Gap.Power.Rotations.Front.sign_space
-#check BGT.Gap.Power.Rotations.Front.shift_average
-#print axioms BGT.Gap.Power.Rotations.Front.shift_average
-#check BGT.Gap.Power.Rotations.Front.sphere_average
-#print axioms BGT.Gap.Power.Rotations.Front.sphere_average
-#check BGT.Gap.Power.Rotations.Front.tilt_coordinate
-#print axioms BGT.Gap.Power.Rotations.Front.tilt_coordinate
-#check BGT.Gap.Power.Rotations.Front.tilt_test
-#print axioms BGT.Gap.Power.Rotations.Front.tilt_test
-#check BGT.Gap.Power.Rotations.Front.tilt_energy
-#print axioms BGT.Gap.Power.Rotations.Front.tilt_energy
-#check BGT.Gap.Power.Rotations.Front.tilt_short
-#print axioms BGT.Gap.Power.Rotations.Front.tilt_short
-#check BGT.Gap.Power.Rotations.Front.SphereAverage.tilt
-#print axioms BGT.Gap.Power.Rotations.Front.SphereAverage.tilt
-#check BGT.Gap.Power.Rotations.Front.some_weighted
-#print axioms BGT.Gap.Power.Rotations.Front.some_weighted
-#check BGT.Gap.Power.Rotations.Front.SphereAverage.select
-#print axioms BGT.Gap.Power.Rotations.Front.SphereAverage.select
-#check BGT.Gap.Power.Rotations.Front.ProjectionPath.contract
-#print axioms BGT.Gap.Power.Rotations.Front.ProjectionPath.contract
-#check BGT.Gap.Power.Rotations.Front.ProjectionPath.short
-#print axioms BGT.Gap.Power.Rotations.Front.ProjectionPath.short
-#check BGT.Gap.Power.Rotations.Front.ProjectionPath.average
-#print axioms BGT.Gap.Power.Rotations.Front.ProjectionPath.average
-#check BGT.Gap.Power.Rotations.Front.adjoint_tilt
-#print axioms BGT.Gap.Power.Rotations.Front.adjoint_tilt
-#check BGT.Gap.Power.Rotations.Front.split_tilt
-#print axioms BGT.Gap.Power.Rotations.Front.split_tilt
-#check BGT.Gap.Power.Rotations.Front.path_energy
-#print axioms BGT.Gap.Power.Rotations.Front.path_energy
-#check BGT.Gap.Power.Rotations.Front.residual_path
-#print axioms BGT.Gap.Power.Rotations.Front.residual_path
-#check BGT.Gap.Power.Rotations.Front.mesh_distance
-#print axioms BGT.Gap.Power.Rotations.Front.mesh_distance
-#check BGT.Gap.Power.Rotations.Front.small_mesh
-#print axioms BGT.Gap.Power.Rotations.Front.small_mesh
-#check BGT.Gap.Power.Rotations.Front.mesh_contract
-#print axioms BGT.Gap.Power.Rotations.Front.mesh_contract
-#check BGT.Gap.Power.Rotations.Front.unit_witness
-#print axioms BGT.Gap.Power.Rotations.Front.unit_witness
-#check BGT.Gap.Power.Rotations.Front.mesh_witness
-#print axioms BGT.Gap.Power.Rotations.Front.mesh_witness
-#check BGT.Gap.Power.Rotations.Front.mesh_rate
-#print axioms BGT.Gap.Power.Rotations.Front.mesh_rate
-#check BGT.Gap.Power.Rotations.Front.thin_moment
-#print axioms BGT.Gap.Power.Rotations.Front.thin_moment
-#check BGT.Gap.Power.Rotations.Front.mesh_lower
-#print axioms BGT.Gap.Power.Rotations.Front.mesh_lower
-#check BGT.Gap.Power.Rotations.Front.mesh_sum
-#print axioms BGT.Gap.Power.Rotations.Front.mesh_sum
-#check BGT.Gap.Power.Rotations.Front.ProjectionPath.tail
-#print axioms BGT.Gap.Power.Rotations.Front.ProjectionPath.tail
-#check BGT.Gap.Power.Rotations.Front.prod_test
-#print axioms BGT.Gap.Power.Rotations.Front.prod_test
-#check BGT.Gap.Power.Rotations.Front.prod_move
-#print axioms BGT.Gap.Power.Rotations.Front.prod_move
-#check BGT.Gap.Power.Rotations.Front.stable_basic
-#print axioms BGT.Gap.Power.Rotations.Front.stable_basic
-#check BGT.Gap.Power.Rotations.Front.prod_after
-#print axioms BGT.Gap.Power.Rotations.Front.prod_after
-#check BGT.Gap.Power.Rotations.Front.StableTest.after
-#print axioms BGT.Gap.Power.Rotations.Front.StableTest.after
-#check BGT.Gap.Power.Rotations.Front.StableTest.before
-#print axioms BGT.Gap.Power.Rotations.Front.StableTest.before
-#check BGT.Gap.Power.Rotations.Front.StableTest.mul
-#print axioms BGT.Gap.Power.Rotations.Front.StableTest.mul
-#check BGT.Gap.Power.Rotations.Front.StableTest.weaken
-#print axioms BGT.Gap.Power.Rotations.Front.StableTest.weaken
-#check BGT.Gap.Power.Rotations.Front.StableTest.poly
-#print axioms BGT.Gap.Power.Rotations.Front.StableTest.poly
-#check BGT.Gap.Power.Rotations.Front.mean_atoms
-#print axioms BGT.Gap.Power.Rotations.Front.mean_atoms
-#check BGT.Gap.Power.Rotations.Front.mixed_laws
-#print axioms BGT.Gap.Power.Rotations.Front.mixed_laws
-#check BGT.Gap.Power.Rotations.Front.absorb_test
-#print axioms BGT.Gap.Power.Rotations.Front.absorb_test
-#check BGT.Gap.Power.Rotations.Front.StableTest.transfer
-#print axioms BGT.Gap.Power.Rotations.Front.StableTest.transfer
-#check BGT.Gap.Power.Rotations.Front.travel_law
-#print axioms BGT.Gap.Power.Rotations.Front.travel_law
-#check BGT.Gap.Power.Rotations.Front.TravelLaw.path
-#print axioms BGT.Gap.Power.Rotations.Front.TravelLaw.path
-#check BGT.Gap.Power.Rotations.Front.height_cast
-#print axioms BGT.Gap.Power.Rotations.Front.height_cast
-#check BGT.Gap.Power.Rotations.Front.height_pos
-#print axioms BGT.Gap.Power.Rotations.Front.height_pos
-#check BGT.Gap.Power.Rotations.Front.height_le
-#print axioms BGT.Gap.Power.Rotations.Front.height_le
-#check BGT.Gap.Power.Rotations.Front.height_raise
-#print axioms BGT.Gap.Power.Rotations.Front.height_raise
-#check BGT.Gap.Power.Rotations.Front.height_poly
-#print axioms BGT.Gap.Power.Rotations.Front.height_poly
-#check BGT.Gap.Power.Rotations.Front.window_mono
-#print axioms BGT.Gap.Power.Rotations.Front.window_mono
-#check BGT.Gap.Power.Rotations.Front.window_mul
-#print axioms BGT.Gap.Power.Rotations.Front.window_mul
-#check BGT.Gap.Power.Rotations.Front.window_base
-#print axioms BGT.Gap.Power.Rotations.Front.window_base
-#check BGT.Gap.Power.Rotations.Front.travel_small
-#print axioms BGT.Gap.Power.Rotations.Front.travel_small
-#check BGT.Gap.Power.Rotations.Front.travel_accuracy
-#print axioms BGT.Gap.Power.Rotations.Front.travel_accuracy
-#check BGT.Gap.Power.Rotations.Front.travel_span
-#print axioms BGT.Gap.Power.Rotations.Front.travel_span
-#check BGT.Gap.Power.Rotations.Front.travel_atoms
-#print axioms BGT.Gap.Power.Rotations.Front.travel_atoms
-#check BGT.Gap.Power.Rotations.Front.TravelLaw.weaken
-#print axioms BGT.Gap.Power.Rotations.Front.TravelLaw.weaken
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.travel
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.travel
-#check BGT.Gap.Power.Rotations.Front.tail_trace_data
-#print axioms BGT.Gap.Power.Rotations.Front.tail_trace_data
-#check BGT.Gap.Power.Rotations.Front.tail_trace_bounds
-#print axioms BGT.Gap.Power.Rotations.Front.tail_trace_bounds
-#check BGT.Gap.Power.Rotations.Front.tail_trace_lower
-#print axioms BGT.Gap.Power.Rotations.Front.tail_trace_lower
-#check BGT.Gap.Power.Rotations.Front.cross_short
-#print axioms BGT.Gap.Power.Rotations.Front.cross_short
-#check BGT.Gap.Power.Rotations.Front.cross_test
-#print axioms BGT.Gap.Power.Rotations.Front.cross_test
-#check BGT.Gap.Power.Rotations.Front.gauge_test
-#print axioms BGT.Gap.Power.Rotations.Front.gauge_test
-#check BGT.Gap.Power.Rotations.Front.charged_test
-#print axioms BGT.Gap.Power.Rotations.Front.charged_test
-#check BGT.Gap.Power.Rotations.Front.charged_pos
-#print axioms BGT.Gap.Power.Rotations.Front.charged_pos
-#check BGT.Gap.Power.Rotations.Front.charged_pay
-#print axioms BGT.Gap.Power.Rotations.Front.charged_pay
-#check BGT.Gap.Power.Rotations.Front.charged_bound
-#print axioms BGT.Gap.Power.Rotations.Front.charged_bound
-#check BGT.Gap.Power.Rotations.Front.charged_low
-#print axioms BGT.Gap.Power.Rotations.Front.charged_low
-#check BGT.Gap.Power.Rotations.Front.draw_weights
-#print axioms BGT.Gap.Power.Rotations.Front.draw_weights
-#check BGT.Gap.Power.Rotations.Front.weights_total
-#print axioms BGT.Gap.Power.Rotations.Front.weights_total
-#check BGT.Gap.Power.Rotations.Front.shift_first
-#print axioms BGT.Gap.Power.Rotations.Front.shift_first
-#check BGT.Gap.Power.Rotations.Front.rare_bound
-#print axioms BGT.Gap.Power.Rotations.Front.rare_bound
-#check BGT.Gap.Power.Rotations.Front.draw_pay
-#print axioms BGT.Gap.Power.Rotations.Front.draw_pay
-#check BGT.Gap.Power.Rotations.Front.draw_shift
-#print axioms BGT.Gap.Power.Rotations.Front.draw_shift
-#check BGT.Gap.Power.Rotations.Front.draw_absorb
-#print axioms BGT.Gap.Power.Rotations.Front.draw_absorb
-#check BGT.Gap.Power.Rotations.Front.weight_price
-#print axioms BGT.Gap.Power.Rotations.Front.weight_price
-#check BGT.Gap.Power.Rotations.Front.travel_margin
-#print axioms BGT.Gap.Power.Rotations.Front.travel_margin
-#check BGT.Gap.Power.Rotations.Front.tail_margin
-#print axioms BGT.Gap.Power.Rotations.Front.tail_margin
-#check BGT.Gap.Power.Rotations.Front.tilt_window
-#print axioms BGT.Gap.Power.Rotations.Front.tilt_window
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.weighted
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.weighted
-#check BGT.Gap.Power.Rotations.Front.NormalWord.conj
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.conj
-#check BGT.Gap.Power.Rotations.Front.NormalWord.mono
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.mono
-#check BGT.Gap.Power.Rotations.Front.NormalWord.turn
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.turn
-#check BGT.Gap.Power.Rotations.Front.NormalWord.mem
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.mem
-#check BGT.Gap.Power.Rotations.Front.NormalWord.test
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.test
-#check BGT.Gap.Power.Rotations.Front.NormalWord.lift
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.lift
-#check BGT.Gap.Power.Rotations.Front.NormalWord.back
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.back
-#check BGT.Gap.Power.Rotations.Front.quiet_motion
-#print axioms BGT.Gap.Power.Rotations.Front.quiet_motion
-#check BGT.Gap.Power.Rotations.Front.NormalWord.action
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.action
-#check BGT.Gap.Power.Rotations.Front.NormalWord.residual
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.residual
-#check BGT.Gap.Power.Rotations.Front.offset_two
-#print axioms BGT.Gap.Power.Rotations.Front.offset_two
-#check BGT.Gap.Power.Rotations.Front.NormalWord.thin
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.thin
-#check BGT.Gap.Power.Rotations.Front.scalar_one
-#print axioms BGT.Gap.Power.Rotations.Front.scalar_one
-#check BGT.Gap.Power.Rotations.Front.offset_energy
-#print axioms BGT.Gap.Power.Rotations.Front.offset_energy
-#check BGT.Gap.Power.Rotations.Front.uniform_move
-#print axioms BGT.Gap.Power.Rotations.Front.uniform_move
-#check BGT.Gap.Power.Rotations.Front.small_direction
-#print axioms BGT.Gap.Power.Rotations.Front.small_direction
-#check BGT.Gap.Power.Rotations.Front.mixed_direction
-#print axioms BGT.Gap.Power.Rotations.Front.mixed_direction
-#check BGT.Gap.Power.Rotations.Front.peak_motion
-#print axioms BGT.Gap.Power.Rotations.Front.peak_motion
-#check BGT.Gap.Power.Rotations.Front.PeakMotion.attain
-#print axioms BGT.Gap.Power.Rotations.Front.PeakMotion.attain
-#check BGT.Gap.Power.Rotations.Front.offset_back
-#print axioms BGT.Gap.Power.Rotations.Front.offset_back
-#check BGT.Gap.Power.Rotations.Front.PeakMotion.back
-#print axioms BGT.Gap.Power.Rotations.Front.PeakMotion.back
-#check BGT.Gap.Power.Rotations.Front.back_hs
-#print axioms BGT.Gap.Power.Rotations.Front.back_hs
-#check BGT.Gap.Power.Rotations.Front.offset_hs
-#print axioms BGT.Gap.Power.Rotations.Front.offset_hs
-#check BGT.Gap.Power.Rotations.Front.PeakMotion.project
-#print axioms BGT.Gap.Power.Rotations.Front.PeakMotion.project
-#check BGT.Gap.Power.Rotations.Front.NormalWord.spread
-#print axioms BGT.Gap.Power.Rotations.Front.NormalWord.spread
-#check BGT.Gap.Power.Rotations.Front.hs_left
-#print axioms BGT.Gap.Power.Rotations.Front.hs_left
-#check BGT.Gap.Power.Rotations.Front.hs_right
-#print axioms BGT.Gap.Power.Rotations.Front.hs_right
-#check BGT.Gap.Power.Rotations.Front.hs_pair
-#print axioms BGT.Gap.Power.Rotations.Front.hs_pair
-#check BGT.Gap.Power.Rotations.Front.energy_reverse
-#print axioms BGT.Gap.Power.Rotations.Front.energy_reverse
-#check BGT.Gap.Power.Rotations.Front.height_const
-#print axioms BGT.Gap.Power.Rotations.Front.height_const
-#check BGT.Gap.Power.Rotations.Front.height_factor
-#print axioms BGT.Gap.Power.Rotations.Front.height_factor
-#check BGT.Gap.Power.Rotations.Front.window_add
-#print axioms BGT.Gap.Power.Rotations.Front.window_add
-#check BGT.Gap.Power.Rotations.Front.normal_span
-#print axioms BGT.Gap.Power.Rotations.Front.normal_span
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_long
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_long
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_test
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_test
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_ball
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_ball
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_columns
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_columns
-#check BGT.Gap.Power.Rotations.Front.inv_step
-#print axioms BGT.Gap.Power.Rotations.Front.inv_step
-#check BGT.Gap.Power.Rotations.Front.inv_gap
-#print axioms BGT.Gap.Power.Rotations.Front.inv_gap
-#check BGT.Gap.Power.Rotations.Front.inv_fee
-#print axioms BGT.Gap.Power.Rotations.Front.inv_fee
-#check BGT.Gap.Power.Rotations.Front.inv_const
-#print axioms BGT.Gap.Power.Rotations.Front.inv_const
-#check BGT.Gap.Power.Rotations.Front.inv_count
-#print axioms BGT.Gap.Power.Rotations.Front.inv_count
-#check BGT.Gap.Power.Rotations.Front.six_tiny
-#print axioms BGT.Gap.Power.Rotations.Front.six_tiny
-#check BGT.Gap.Power.Rotations.Front.normal_margin
-#print axioms BGT.Gap.Power.Rotations.Front.normal_margin
-#check BGT.Gap.Power.Rotations.Front.normal_residual
-#print axioms BGT.Gap.Power.Rotations.Front.normal_residual
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_energy
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_energy
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_commute
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_commute
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_good
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_good
-#check BGT.Gap.Power.Rotations.Front.offset_reverse
-#print axioms BGT.Gap.Power.Rotations.Front.offset_reverse
-#check BGT.Gap.Power.Rotations.Front.offset_product
-#print axioms BGT.Gap.Power.Rotations.Front.offset_product
-#check BGT.Gap.Power.Rotations.Front.cross_product
-#print axioms BGT.Gap.Power.Rotations.Front.cross_product
-#check BGT.Gap.Power.Rotations.Front.cross_good
-#print axioms BGT.Gap.Power.Rotations.Front.cross_good
-#check BGT.Gap.Power.Rotations.Front.adjoint_point
-#print axioms BGT.Gap.Power.Rotations.Front.adjoint_point
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_average
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_average
-#check BGT.Gap.Power.Rotations.Front.TravelLaw.pair
-#print axioms BGT.Gap.Power.Rotations.Front.TravelLaw.pair
-#check BGT.Gap.Power.Rotations.Front.TravelLaw.fourth
-#print axioms BGT.Gap.Power.Rotations.Front.TravelLaw.fourth
-#check BGT.Gap.Power.Rotations.Front.dim_fee
-#print axioms BGT.Gap.Power.Rotations.Front.dim_fee
-#check BGT.Gap.Power.Rotations.Front.normal_fourth_price
-#print axioms BGT.Gap.Power.Rotations.Front.normal_fourth_price
-#check BGT.Gap.Power.Rotations.Front.normal_commute_price
-#print axioms BGT.Gap.Power.Rotations.Front.normal_commute_price
-#check BGT.Gap.Power.Rotations.Front.hs_inv
-#print axioms BGT.Gap.Power.Rotations.Front.hs_inv
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_off
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_off
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_both
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_both
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_spread
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_spread
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normal_upgrade
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normal_upgrade
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.normalized_gap
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.normalized_gap
-#check BGT.Gap.Power.Rotations.Front.line_control
-#print axioms BGT.Gap.Power.Rotations.Front.line_control
-#check BGT.Gap.Power.Rotations.Front.hs_columns
-#print axioms BGT.Gap.Power.Rotations.Front.hs_columns
-#check BGT.Gap.Power.Rotations.Front.recover_columns
-#print axioms BGT.Gap.Power.Rotations.Front.recover_columns
-#check BGT.Gap.Power.Rotations.Front.AtMost.weaken
-#print axioms BGT.Gap.Power.Rotations.Front.AtMost.weaken
-#check BGT.Gap.Power.Rotations.Front.AtMost.mul
-#print axioms BGT.Gap.Power.Rotations.Front.AtMost.mul
-#check BGT.Gap.Power.Rotations.Front.AtMost.inv
-#print axioms BGT.Gap.Power.Rotations.Front.AtMost.inv
-#check BGT.Gap.Power.Rotations.Front.AtMost.one
-#print axioms BGT.Gap.Power.Rotations.Front.AtMost.one
-#check BGT.Gap.Power.Rotations.Front.shift_distance
-#print axioms BGT.Gap.Power.Rotations.Front.shift_distance
-#check BGT.Gap.Power.Rotations.Front.hs_left_op
-#print axioms BGT.Gap.Power.Rotations.Front.hs_left_op
-#check BGT.Gap.Power.Rotations.Front.shift_hs
-#print axioms BGT.Gap.Power.Rotations.Front.shift_hs
-#check BGT.Gap.Power.Rotations.Front.relative_hs
-#print axioms BGT.Gap.Power.Rotations.Front.relative_hs
-#check BGT.Gap.Power.Rotations.Front.line_records
-#print axioms BGT.Gap.Power.Rotations.Front.line_records
-#check BGT.Gap.Power.Rotations.Front.line_cost
-#print axioms BGT.Gap.Power.Rotations.Front.line_cost
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.code_pair
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.code_pair
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.local_count
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.local_count
-#check BGT.Gap.Power.Rotations.Front.hs_scale
-#print axioms BGT.Gap.Power.Rotations.Front.hs_scale
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.code_extract
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.code_extract
-#check BGT.Gap.Power.Rotations.Front.AtMost.letter
-#print axioms BGT.Gap.Power.Rotations.Front.AtMost.letter
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.initial
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.initial
-#check BGT.Gap.Power.Rotations.Front.gram_collision
-#print axioms BGT.Gap.Power.Rotations.Front.gram_collision
-#check BGT.Gap.Power.Rotations.Front.orbit_inner
-#print axioms BGT.Gap.Power.Rotations.Front.orbit_inner
-#check BGT.Gap.Power.Rotations.Front.orbit_collision
-#print axioms BGT.Gap.Power.Rotations.Front.orbit_collision
-#check BGT.Gap.Power.Rotations.Front.diff_turn
-#print axioms BGT.Gap.Power.Rotations.Front.diff_turn
-#check BGT.Gap.Power.Rotations.Front.residual_step
-#print axioms BGT.Gap.Power.Rotations.Front.residual_step
-#check BGT.Gap.Power.Rotations.Front.residual_single
-#print axioms BGT.Gap.Power.Rotations.Front.residual_single
-#check BGT.Gap.Power.Rotations.Front.turn_residual_norm
-#print axioms BGT.Gap.Power.Rotations.Front.turn_residual_norm
-#check BGT.Gap.Power.Rotations.Front.diff_trace
-#print axioms BGT.Gap.Power.Rotations.Front.diff_trace
-#check BGT.Gap.Power.Rotations.Front.residual_trace
-#print axioms BGT.Gap.Power.Rotations.Front.residual_trace
-#check BGT.Gap.Power.Rotations.Front.turn_correlation
-#print axioms BGT.Gap.Power.Rotations.Front.turn_correlation
-#check BGT.Gap.Power.Rotations.Front.turn_collision
-#print axioms BGT.Gap.Power.Rotations.Front.turn_collision
-#check BGT.Gap.Power.Rotations.Front.turn_absorb
-#print axioms BGT.Gap.Power.Rotations.Front.turn_absorb
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.turn_tiny
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.turn_tiny
-#check BGT.Gap.Power.Rotations.Front.cos_diag_inner
-#print axioms BGT.Gap.Power.Rotations.Front.cos_diag_inner
-#check BGT.Gap.Power.Rotations.Front.rotate_pair
-#print axioms BGT.Gap.Power.Rotations.Front.rotate_pair
-#check BGT.Gap.Power.Rotations.Front.rotate_cosine
-#print axioms BGT.Gap.Power.Rotations.Front.rotate_cosine
-#check BGT.Gap.Power.Rotations.Front.double_cos_op
-#print axioms BGT.Gap.Power.Rotations.Front.double_cos_op
-#check BGT.Gap.Power.Rotations.Front.cosine_double
-#print axioms BGT.Gap.Power.Rotations.Front.cosine_double
-#check BGT.Gap.Power.Rotations.Front.cos_kernel_pos
-#print axioms BGT.Gap.Power.Rotations.Front.cos_kernel_pos
-#check BGT.Gap.Power.Rotations.Front.cos_kernel_diag
-#print axioms BGT.Gap.Power.Rotations.Front.cos_kernel_diag
-#check BGT.Gap.Power.Rotations.Front.cosine_compare
-#print axioms BGT.Gap.Power.Rotations.Front.cosine_compare
-#check BGT.Gap.Power.Rotations.Front.cos_kernel_near
-#print axioms BGT.Gap.Power.Rotations.Front.cos_kernel_near
-#check BGT.Gap.Power.Rotations.Front.cos_weight_unit
-#print axioms BGT.Gap.Power.Rotations.Front.cos_weight_unit
-#check BGT.Gap.Power.Rotations.Front.cos_weight_sum
-#print axioms BGT.Gap.Power.Rotations.Front.cos_weight_sum
-#check BGT.Gap.Power.Rotations.Front.cos_projected
-#print axioms BGT.Gap.Power.Rotations.Front.cos_projected
-#check BGT.Gap.Power.Rotations.Front.cos_weight_power
-#print axioms BGT.Gap.Power.Rotations.Front.cos_weight_power
-#check BGT.Gap.Power.Rotations.Front.lag_part
-#print axioms BGT.Gap.Power.Rotations.Front.lag_part
-#check BGT.Gap.Power.Rotations.Front.lag_both
-#print axioms BGT.Gap.Power.Rotations.Front.lag_both
-#check BGT.Gap.Power.Rotations.Front.lag_total
-#print axioms BGT.Gap.Power.Rotations.Front.lag_total
-#check BGT.Gap.Power.Rotations.Front.swap_double
-#print axioms BGT.Gap.Power.Rotations.Front.swap_double
-#check BGT.Gap.Power.Rotations.Front.cos_energy
-#print axioms BGT.Gap.Power.Rotations.Front.cos_energy
-#check BGT.Gap.Power.Rotations.Front.cut_close
-#print axioms BGT.Gap.Power.Rotations.Front.cut_close
-#check BGT.Gap.Power.Rotations.Front.spec_near
-#print axioms BGT.Gap.Power.Rotations.Front.spec_near
-#check BGT.Gap.Power.Rotations.Front.spec_apart
-#print axioms BGT.Gap.Power.Rotations.Front.spec_apart
-#check BGT.Gap.Power.Rotations.Front.band_mem
-#print axioms BGT.Gap.Power.Rotations.Front.band_mem
-#check BGT.Gap.Power.Rotations.Front.band_point
-#print axioms BGT.Gap.Power.Rotations.Front.band_point
-#check BGT.Gap.Power.Rotations.Front.band_id_bound
-#print axioms BGT.Gap.Power.Rotations.Front.band_id_bound
-#check BGT.Gap.Power.Rotations.Front.band_mass_sum
-#print axioms BGT.Gap.Power.Rotations.Front.band_mass_sum
-#check BGT.Gap.Power.Rotations.Front.band_card_sum
-#print axioms BGT.Gap.Power.Rotations.Front.band_card_sum
-#check BGT.Gap.Power.Rotations.Front.band_loss_iff
-#print axioms BGT.Gap.Power.Rotations.Front.band_loss_iff
-#check BGT.Gap.Power.Rotations.Front.band_loss_sum
-#print axioms BGT.Gap.Power.Rotations.Front.band_loss_sum
-#check BGT.Gap.Power.Rotations.Front.band_pay
-#print axioms BGT.Gap.Power.Rotations.Front.band_pay
-#check BGT.Gap.Power.Rotations.Front.band_pay_total
-#print axioms BGT.Gap.Power.Rotations.Front.band_pay_total
-#check BGT.Gap.Power.Rotations.Front.band_pay_trace
-#print axioms BGT.Gap.Power.Rotations.Front.band_pay_trace
-#check BGT.Gap.Power.Rotations.Front.band_square_cost
-#print axioms BGT.Gap.Power.Rotations.Front.band_square_cost
-#check BGT.Gap.Power.Rotations.Front.band_square_trace
-#print axioms BGT.Gap.Power.Rotations.Front.band_square_trace
-#check BGT.Gap.Power.Rotations.Front.band_trace_square
-#print axioms BGT.Gap.Power.Rotations.Front.band_trace_square
-#check BGT.Gap.Power.Rotations.Front.band_loss_bound
-#print axioms BGT.Gap.Power.Rotations.Front.band_loss_bound
-#check BGT.Gap.Power.Rotations.Front.angle_band_near
-#print axioms BGT.Gap.Power.Rotations.Front.angle_band_near
-#check BGT.Gap.Power.Rotations.Front.angle_band_loss
-#print axioms BGT.Gap.Power.Rotations.Front.angle_band_loss
-#check BGT.Gap.Power.Rotations.Front.band_dimension
-#print axioms BGT.Gap.Power.Rotations.Front.band_dimension
-#check BGT.Gap.Power.Rotations.Front.band_separation
-#print axioms BGT.Gap.Power.Rotations.Front.band_separation
-#check BGT.Gap.Power.Rotations.Front.band_correct
-#print axioms BGT.Gap.Power.Rotations.Front.band_correct
-#check BGT.Gap.Power.Rotations.Front.band_cos_comm
-#print axioms BGT.Gap.Power.Rotations.Front.band_cos_comm
-#check BGT.Gap.Power.Rotations.Front.band_comm
-#print axioms BGT.Gap.Power.Rotations.Front.band_comm
-#check BGT.Gap.Power.Rotations.Front.Tracks.inv
-#print axioms BGT.Gap.Power.Rotations.Front.Tracks.inv
-#check BGT.Gap.Power.Rotations.Front.Tracks.mul
-#print axioms BGT.Gap.Power.Rotations.Front.Tracks.mul
-#check BGT.Gap.Power.Rotations.Front.Tracks.increase
-#print axioms BGT.Gap.Power.Rotations.Front.Tracks.increase
-#check BGT.Gap.Power.Rotations.Front.Tracks.id
-#print axioms BGT.Gap.Power.Rotations.Front.Tracks.id
-#check BGT.Gap.Power.Rotations.Front.cell_small
-#print axioms BGT.Gap.Power.Rotations.Front.cell_small
-#check BGT.Gap.Power.Rotations.Front.small_band_action
-#print axioms BGT.Gap.Power.Rotations.Front.small_band_action
-#check BGT.Gap.Power.Rotations.Front.conjugate_distance
-#print axioms BGT.Gap.Power.Rotations.Front.conjugate_distance
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.cell_action
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.cell_action
-#check BGT.Gap.Power.Rotations.Front.band_axis
-#print axioms BGT.Gap.Power.Rotations.Front.band_axis
-#check BGT.Gap.Power.Rotations.Front.band_orthogonal
-#print axioms BGT.Gap.Power.Rotations.Front.band_orthogonal
-#check BGT.Gap.Power.Rotations.Front.down_orthogonal
-#print axioms BGT.Gap.Power.Rotations.Front.down_orthogonal
-#check BGT.Gap.Power.Rotations.Front.band_vanish
-#print axioms BGT.Gap.Power.Rotations.Front.band_vanish
-#check BGT.Gap.Power.Rotations.Front.band_op_on
-#print axioms BGT.Gap.Power.Rotations.Front.band_op_on
-#check BGT.Gap.Power.Rotations.Front.band_op_mul
-#print axioms BGT.Gap.Power.Rotations.Front.band_op_mul
-#check BGT.Gap.Power.Rotations.Front.band_op_one
-#print axioms BGT.Gap.Power.Rotations.Front.band_op_one
-#check BGT.Gap.Power.Rotations.Front.band_op_rev
-#print axioms BGT.Gap.Power.Rotations.Front.band_op_rev
-#check BGT.Gap.Power.Rotations.Front.chart_sub
-#print axioms BGT.Gap.Power.Rotations.Front.chart_sub
-#check BGT.Gap.Power.Rotations.Front.mag_chart
-#print axioms BGT.Gap.Power.Rotations.Front.mag_chart
-#check BGT.Gap.Power.Rotations.Front.chart_surj
-#print axioms BGT.Gap.Power.Rotations.Front.chart_surj
-#check BGT.Gap.Power.Rotations.Front.row_action
-#print axioms BGT.Gap.Power.Rotations.Front.row_action
-#check BGT.Gap.Power.Rotations.Front.row_mul
-#print axioms BGT.Gap.Power.Rotations.Front.row_mul
-#check BGT.Gap.Power.Rotations.Front.row_one
-#print axioms BGT.Gap.Power.Rotations.Front.row_one
-#check BGT.Gap.Power.Rotations.Front.row_reverse
-#print axioms BGT.Gap.Power.Rotations.Front.row_reverse
-#check BGT.Gap.Power.Rotations.Front.chart_axis
-#print axioms BGT.Gap.Power.Rotations.Front.chart_axis
-#check BGT.Gap.Power.Rotations.Front.motion_chart
-#print axioms BGT.Gap.Power.Rotations.Front.motion_chart
-#check BGT.Gap.Power.Rotations.Front.motion_stable
-#print axioms BGT.Gap.Power.Rotations.Front.motion_stable
-#check BGT.Gap.Power.Rotations.Front.band_distance_up
-#print axioms BGT.Gap.Power.Rotations.Front.band_distance_up
-#check BGT.Gap.Power.Rotations.Front.band_distance_low
-#print axioms BGT.Gap.Power.Rotations.Front.band_distance_low
-#check BGT.Gap.Power.Rotations.Front.motion_norm
-#print axioms BGT.Gap.Power.Rotations.Front.motion_norm
-#check BGT.Gap.Power.Rotations.Front.motion_restrict
-#print axioms BGT.Gap.Power.Rotations.Front.motion_restrict
-#check BGT.Gap.Power.Rotations.Front.motion_square
-#print axioms BGT.Gap.Power.Rotations.Front.motion_square
-#check BGT.Gap.Power.Rotations.Front.image_word
-#print axioms BGT.Gap.Power.Rotations.Front.image_word
-#check BGT.Gap.Power.Rotations.Front.image_apart
-#print axioms BGT.Gap.Power.Rotations.Front.image_apart
-#check BGT.Gap.Power.Rotations.Front.image_step
-#print axioms BGT.Gap.Power.Rotations.Front.image_step
-#check BGT.Gap.Power.Rotations.Front.one_band_step
-#print axioms BGT.Gap.Power.Rotations.Front.one_band_step
-#check BGT.Gap.Power.Rotations.Front.BandPlan.miss
-#print axioms BGT.Gap.Power.Rotations.Front.BandPlan.miss
-#check BGT.Gap.Power.Rotations.Front.BandPlan.ascend
-#print axioms BGT.Gap.Power.Rotations.Front.BandPlan.ascend
-#check BGT.Gap.Power.Rotations.Front.Tracks.norm
-#print axioms BGT.Gap.Power.Rotations.Front.Tracks.norm
-#check BGT.Gap.Power.Rotations.Front.matrix_compare
-#print axioms BGT.Gap.Power.Rotations.Front.matrix_compare
-#check BGT.Gap.Power.Rotations.Front.hs_compare
-#print axioms BGT.Gap.Power.Rotations.Front.hs_compare
-#check BGT.Gap.Power.Rotations.Front.HasLifts.pow
-#print axioms BGT.Gap.Power.Rotations.Front.HasLifts.pow
-#check BGT.Gap.Power.Rotations.Front.HasLifts.sym
-#print axioms BGT.Gap.Power.Rotations.Front.HasLifts.sym
-#check BGT.Gap.Power.Rotations.Front.BandPlan.span_pos
-#print axioms BGT.Gap.Power.Rotations.Front.BandPlan.span_pos
-#check BGT.Gap.Power.Rotations.Front.cell_total_length
-#print axioms BGT.Gap.Power.Rotations.Front.cell_total_length
-#check BGT.Gap.Power.Rotations.Front.cell_correction
-#print axioms BGT.Gap.Power.Rotations.Front.cell_correction
-#check BGT.Gap.Power.Rotations.Front.BandPlan.FitsCell.diameter
-#print axioms BGT.Gap.Power.Rotations.Front.BandPlan.FitsCell.diameter
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.band_cap
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.band_cap
-#check BGT.Gap.Power.Rotations.Front.reverse_in
-#print axioms BGT.Gap.Power.Rotations.Front.reverse_in
-#check BGT.Gap.Power.Rotations.Front.corrected_separation
-#print axioms BGT.Gap.Power.Rotations.Front.corrected_separation
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.band_packing
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.band_packing
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.cell_count
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.cell_count
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.cell_net
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.cell_net
-#check BGT.Gap.Power.Rotations.Front.bands_from_powers
-#print axioms BGT.Gap.Power.Rotations.Front.bands_from_powers
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.many_conjugates
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.many_conjugates
-#check BGT.Gap.Power.Rotations.Front.round_grid
-#print axioms BGT.Gap.Power.Rotations.Front.round_grid
-#check BGT.Gap.Power.Rotations.Front.grid_lower
-#print axioms BGT.Gap.Power.Rotations.Front.grid_lower
-#check BGT.Gap.Power.Rotations.Front.cover_weaken
-#print axioms BGT.Gap.Power.Rotations.Front.cover_weaken
-#check BGT.Gap.Power.Rotations.Front.price_array
-#print axioms BGT.Gap.Power.Rotations.Front.price_array
-#check BGT.Gap.Power.Rotations.Front.Earlier.grid
-#print axioms BGT.Gap.Power.Rotations.Front.Earlier.grid
-#check BGT.Gap.Power.Rotations.Front.Prior.grid
-#print axioms BGT.Gap.Power.Rotations.Front.Prior.grid
-#check BGT.Gap.Power.Rotations.Front.poly_log_cutoff
-#print axioms BGT.Gap.Power.Rotations.Front.poly_log_cutoff
-#check BGT.Gap.Power.Rotations.Front.probe_cutoff
-#print axioms BGT.Gap.Power.Rotations.Front.probe_cutoff
-#check BGT.Gap.Power.Rotations.Front.probe_degree
-#print axioms BGT.Gap.Power.Rotations.Front.probe_degree
-#check BGT.Gap.Power.Rotations.Front.probe_depth
-#print axioms BGT.Gap.Power.Rotations.Front.probe_depth
-#check BGT.Gap.Power.Rotations.Front.probe_enough
-#print axioms BGT.Gap.Power.Rotations.Front.probe_enough
-#check BGT.Gap.Power.Rotations.Front.probe_pulse
-#print axioms BGT.Gap.Power.Rotations.Front.probe_pulse
-#check BGT.Gap.Power.Rotations.Front.ProbeSpace.large
-#print axioms BGT.Gap.Power.Rotations.Front.ProbeSpace.large
-#check BGT.Gap.Power.Rotations.Front.grid_count_le
-#print axioms BGT.Gap.Power.Rotations.Front.grid_count_le
-#check BGT.Gap.Power.Rotations.Front.grid_bound
-#print axioms BGT.Gap.Power.Rotations.Front.grid_bound
-#check BGT.Gap.Power.Rotations.Front.grid_last_base
-#print axioms BGT.Gap.Power.Rotations.Front.grid_last_base
-#check BGT.Gap.Power.Rotations.Front.grid_overhead
-#print axioms BGT.Gap.Power.Rotations.Front.grid_overhead
-#check BGT.Gap.Power.Rotations.Front.grid_cost
-#print axioms BGT.Gap.Power.Rotations.Front.grid_cost
-#check BGT.Gap.Power.Rotations.Front.grid_last
-#print axioms BGT.Gap.Power.Rotations.Front.grid_last
-#check BGT.Gap.Power.Rotations.Front.grid_shrink
-#print axioms BGT.Gap.Power.Rotations.Front.grid_shrink
-#check BGT.Gap.Power.Rotations.Front.grid_span
-#print axioms BGT.Gap.Power.Rotations.Front.grid_span
-#check BGT.Gap.Power.Rotations.Front.grid_fine
-#print axioms BGT.Gap.Power.Rotations.Front.grid_fine
-#check BGT.Gap.Power.Rotations.Front.grid_macro
-#print axioms BGT.Gap.Power.Rotations.Front.grid_macro
-#check BGT.Gap.Power.Rotations.Front.grid_precision
-#print axioms BGT.Gap.Power.Rotations.Front.grid_precision
-#check BGT.Gap.Power.Rotations.Front.grid_fit
-#print axioms BGT.Gap.Power.Rotations.Front.grid_fit
-#check BGT.Gap.Power.Rotations.Front.grid_radius
-#print axioms BGT.Gap.Power.Rotations.Front.grid_radius
-#check BGT.Gap.Power.Rotations.Front.grid_numbers
-#print axioms BGT.Gap.Power.Rotations.Front.grid_numbers
-#check BGT.Gap.Power.Rotations.Front.grid_savings
-#print axioms BGT.Gap.Power.Rotations.Front.grid_savings
-#check BGT.Gap.Power.Rotations.Front.grid_bits
-#print axioms BGT.Gap.Power.Rotations.Front.grid_bits
-#check BGT.Gap.Power.Rotations.Front.GridCovers.ready
-#print axioms BGT.Gap.Power.Rotations.Front.GridCovers.ready
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.grid_count
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.grid_count
-#check BGT.Gap.Power.Rotations.Front.band_bill
-#print axioms BGT.Gap.Power.Rotations.Front.band_bill
-#check BGT.Gap.Power.Rotations.Front.Earlier.middle_bill
-#print axioms BGT.Gap.Power.Rotations.Front.Earlier.middle_bill
-#check BGT.Gap.Power.Rotations.Front.Prior.long_bill
-#print axioms BGT.Gap.Power.Rotations.Front.Prior.long_bill
-#check BGT.Gap.Power.Rotations.Front.light_power
-#print axioms BGT.Gap.Power.Rotations.Front.light_power
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.count_light
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.count_light
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.both_counts
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.both_counts
-#check BGT.Gap.Power.Rotations.Front.FieldData.counts
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.counts
-#check BGT.Gap.Power.Rotations.Front.in_range
-#print axioms BGT.Gap.Power.Rotations.Front.in_range
-#check BGT.Gap.Power.Rotations.Front.range_one
-#print axioms BGT.Gap.Power.Rotations.Front.range_one
-#check BGT.Gap.Power.Rotations.Front.range_letter
-#print axioms BGT.Gap.Power.Rotations.Front.range_letter
-#check BGT.Gap.Power.Rotations.Front.range_le
-#print axioms BGT.Gap.Power.Rotations.Front.range_le
-#check BGT.Gap.Power.Rotations.Front.range_inv
-#print axioms BGT.Gap.Power.Rotations.Front.range_inv
-#check BGT.Gap.Power.Rotations.Front.range_mul
-#print axioms BGT.Gap.Power.Rotations.Front.range_mul
-#check BGT.Gap.Power.Rotations.Front.range_act
-#print axioms BGT.Gap.Power.Rotations.Front.range_act
-#check BGT.Gap.Power.Rotations.Front.range_pow
-#print axioms BGT.Gap.Power.Rotations.Front.range_pow
-#check BGT.Gap.Power.Rotations.Front.range_normal
-#print axioms BGT.Gap.Power.Rotations.Front.range_normal
-#check BGT.Gap.Power.Rotations.Front.best_net
-#print axioms BGT.Gap.Power.Rotations.Front.best_net
-#check BGT.Gap.Power.Rotations.Front.BestNet.positive
-#print axioms BGT.Gap.Power.Rotations.Front.BestNet.positive
-#check BGT.Gap.Power.Rotations.Front.range_volume
-#print axioms BGT.Gap.Power.Rotations.Front.range_volume
-#check BGT.Gap.Power.Rotations.Front.slow_double
-#print axioms BGT.Gap.Power.Rotations.Front.slow_double
-#check BGT.Gap.Power.Rotations.Front.slow_interval
-#print axioms BGT.Gap.Power.Rotations.Front.slow_interval
-#check BGT.Gap.Power.Rotations.Front.span_window
-#print axioms BGT.Gap.Power.Rotations.Front.span_window
-#check BGT.Gap.Power.Rotations.Front.cost_under
-#print axioms BGT.Gap.Power.Rotations.Front.cost_under
-#check BGT.Gap.Power.Rotations.Front.slow_window
-#print axioms BGT.Gap.Power.Rotations.Front.slow_window
-#check BGT.Gap.Power.Rotations.Front.BestNet.enough
-#print axioms BGT.Gap.Power.Rotations.Front.BestNet.enough
-#check BGT.Gap.Power.Rotations.Front.BestNet.ceiling
-#print axioms BGT.Gap.Power.Rotations.Front.BestNet.ceiling
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.pair
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.pair
-#check BGT.Gap.Power.Rotations.Front.slice_gap
-#print axioms BGT.Gap.Power.Rotations.Front.slice_gap
-#check BGT.Gap.Power.Rotations.Front.axis_orthogonal_op
-#print axioms BGT.Gap.Power.Rotations.Front.axis_orthogonal_op
-#check BGT.Gap.Power.Rotations.Front.upper_comm
-#print axioms BGT.Gap.Power.Rotations.Front.upper_comm
-#check BGT.Gap.Power.Rotations.Front.lower_cut
-#print axioms BGT.Gap.Power.Rotations.Front.lower_cut
-#check BGT.Gap.Power.Rotations.Front.fixed_orthogonal
-#print axioms BGT.Gap.Power.Rotations.Front.fixed_orthogonal
-#check BGT.Gap.Power.Rotations.Front.screen_exists
-#print axioms BGT.Gap.Power.Rotations.Front.screen_exists
-#check BGT.Gap.Power.Rotations.Front.Screen.absorb
-#print axioms BGT.Gap.Power.Rotations.Front.Screen.absorb
-#check BGT.Gap.Power.Rotations.Front.screen_column
-#print axioms BGT.Gap.Power.Rotations.Front.screen_column
-#check BGT.Gap.Power.Rotations.Front.Screen.transfer
-#print axioms BGT.Gap.Power.Rotations.Front.Screen.transfer
-#check BGT.Gap.Power.Rotations.Front.side_steps
-#print axioms BGT.Gap.Power.Rotations.Front.side_steps
-#check BGT.Gap.Power.Rotations.Front.side_length
-#print axioms BGT.Gap.Power.Rotations.Front.side_length
-#check BGT.Gap.Power.Rotations.Front.side_law
-#print axioms BGT.Gap.Power.Rotations.Front.side_law
-#check BGT.Gap.Power.Rotations.Front.side_accuracy
-#print axioms BGT.Gap.Power.Rotations.Front.side_accuracy
-#check BGT.Gap.Power.Rotations.Front.side_price
-#print axioms BGT.Gap.Power.Rotations.Front.side_price
-#check BGT.Gap.Power.Rotations.Front.Screen.rank
-#print axioms BGT.Gap.Power.Rotations.Front.Screen.rank
-#check BGT.Gap.Power.Rotations.Front.screen_trace
-#print axioms BGT.Gap.Power.Rotations.Front.screen_trace
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.shield
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.shield
-#check BGT.Gap.Power.Rotations.Front.Shield.trace
-#print axioms BGT.Gap.Power.Rotations.Front.Shield.trace
-#check BGT.Gap.Power.Rotations.Front.Shield.transfer
-#print axioms BGT.Gap.Power.Rotations.Front.Shield.transfer
-#check BGT.Gap.Power.Rotations.Front.carryOp_bound
-#print axioms BGT.Gap.Power.Rotations.Front.carryOp_bound
-#check BGT.Gap.Power.Rotations.Front.carryOp_change
-#print axioms BGT.Gap.Power.Rotations.Front.carryOp_change
-#check BGT.Gap.Power.Rotations.Front.carryOp_shift
-#print axioms BGT.Gap.Power.Rotations.Front.carryOp_shift
-#check BGT.Gap.Power.Rotations.Front.carryOp_mean
-#print axioms BGT.Gap.Power.Rotations.Front.carryOp_mean
-#check BGT.Gap.Power.Rotations.Front.carryOp_fix
-#print axioms BGT.Gap.Power.Rotations.Front.carryOp_fix
-#check BGT.Gap.Power.Rotations.Front.twirl_contract
-#print axioms BGT.Gap.Power.Rotations.Front.twirl_contract
-#check BGT.Gap.Power.Rotations.Front.twirl_fix
-#print axioms BGT.Gap.Power.Rotations.Front.twirl_fix
-#check BGT.Gap.Power.Rotations.Front.twirl_expand
-#print axioms BGT.Gap.Power.Rotations.Front.twirl_expand
-#check BGT.Gap.Power.Rotations.Front.carry_entry
-#print axioms BGT.Gap.Power.Rotations.Front.carry_entry
-#check BGT.Gap.Power.Rotations.Front.carry_average
-#print axioms BGT.Gap.Power.Rotations.Front.carry_average
-#check BGT.Gap.Power.Rotations.Front.LeftMoments.degree_two
-#print axioms BGT.Gap.Power.Rotations.Front.LeftMoments.degree_two
-#check BGT.Gap.Power.Rotations.Front.mean_carry_close
-#print axioms BGT.Gap.Power.Rotations.Front.mean_carry_close
-#check BGT.Gap.Power.Rotations.Front.carry_perturb
-#print axioms BGT.Gap.Power.Rotations.Front.carry_perturb
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.admissible_error
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.admissible_error
-#check BGT.Gap.Power.Rotations.Front.line_fit
-#print axioms BGT.Gap.Power.Rotations.Front.line_fit
-#check BGT.Gap.Power.Rotations.Front.sign_distance
-#print axioms BGT.Gap.Power.Rotations.Front.sign_distance
-#check BGT.Gap.Power.Rotations.Front.restrict_op
-#print axioms BGT.Gap.Power.Rotations.Front.restrict_op
-#check BGT.Gap.Power.Rotations.Front.scalar_approx
-#print axioms BGT.Gap.Power.Rotations.Front.scalar_approx
-#check BGT.Gap.Power.Rotations.Front.comm_shift
-#print axioms BGT.Gap.Power.Rotations.Front.comm_shift
-#check BGT.Gap.Power.Rotations.Front.Shield.scalar
-#print axioms BGT.Gap.Power.Rotations.Front.Shield.scalar
-#check BGT.Gap.Power.Rotations.Front.twirl_price
-#print axioms BGT.Gap.Power.Rotations.Front.twirl_price
-#check BGT.Gap.Power.Rotations.Front.Shield.twirl
-#print axioms BGT.Gap.Power.Rotations.Front.Shield.twirl
-#check BGT.Gap.Power.Rotations.Front.field_project
-#print axioms BGT.Gap.Power.Rotations.Front.field_project
-#check BGT.Gap.Power.Rotations.Front.Shield.central
-#print axioms BGT.Gap.Power.Rotations.Front.Shield.central
-#check BGT.Gap.Power.Rotations.Front.carry_trace
-#print axioms BGT.Gap.Power.Rotations.Front.carry_trace
-#check BGT.Gap.Power.Rotations.Front.twirl_trace
-#print axioms BGT.Gap.Power.Rotations.Front.twirl_trace
-#check BGT.Gap.Power.Rotations.Front.carry_sym
-#print axioms BGT.Gap.Power.Rotations.Front.carry_sym
-#check BGT.Gap.Power.Rotations.Front.twirl_sym
-#print axioms BGT.Gap.Power.Rotations.Front.twirl_sym
-#check BGT.Gap.Power.Rotations.Front.LineScalar.real
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.real
-#check BGT.Gap.Power.Rotations.Front.LineScalar.product_trace
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.product_trace
-#check BGT.Gap.Power.Rotations.Front.trace_small_side
-#print axioms BGT.Gap.Power.Rotations.Front.trace_small_side
-#check BGT.Gap.Power.Rotations.Front.corner_error
-#print axioms BGT.Gap.Power.Rotations.Front.corner_error
-#check BGT.Gap.Power.Rotations.Front.trace_near
-#print axioms BGT.Gap.Power.Rotations.Front.trace_near
-#check BGT.Gap.Power.Rotations.Front.trace_factor
-#print axioms BGT.Gap.Power.Rotations.Front.trace_factor
-#check BGT.Gap.Power.Rotations.Front.projection_lower
-#print axioms BGT.Gap.Power.Rotations.Front.projection_lower
-#check BGT.Gap.Power.Rotations.Front.Shield.factors
-#print axioms BGT.Gap.Power.Rotations.Front.Shield.factors
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.platform
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.platform
-#check BGT.Gap.Power.Rotations.Front.lead_small
-#print axioms BGT.Gap.Power.Rotations.Front.lead_small
-#check BGT.Gap.Power.Rotations.Front.level_nn
-#print axioms BGT.Gap.Power.Rotations.Front.level_nn
-#check BGT.Gap.Power.Rotations.Front.level_le
-#print axioms BGT.Gap.Power.Rotations.Front.level_le
-#check BGT.Gap.Power.Rotations.Front.level_eq
-#print axioms BGT.Gap.Power.Rotations.Front.level_eq
-#check BGT.Gap.Power.Rotations.Front.dot_mean
-#print axioms BGT.Gap.Power.Rotations.Front.dot_mean
-#check BGT.Gap.Power.Rotations.Front.score_center
-#print axioms BGT.Gap.Power.Rotations.Front.score_center
-#check BGT.Gap.Power.Rotations.Front.first_average
-#print axioms BGT.Gap.Power.Rotations.Front.first_average
-#check BGT.Gap.Power.Rotations.Front.second_average
-#print axioms BGT.Gap.Power.Rotations.Front.second_average
-#check BGT.Gap.Power.Rotations.Front.carry_flip
-#print axioms BGT.Gap.Power.Rotations.Front.carry_flip
-#check BGT.Gap.Power.Rotations.Front.forecast_exact
-#print axioms BGT.Gap.Power.Rotations.Front.forecast_exact
-#check BGT.Gap.Power.Rotations.Front.ratio_sym
-#print axioms BGT.Gap.Power.Rotations.Front.ratio_sym
-#check BGT.Gap.Power.Rotations.Front.ratio_trace
-#print axioms BGT.Gap.Power.Rotations.Front.ratio_trace
-#check BGT.Gap.Power.Rotations.Front.max_mark
-#print axioms BGT.Gap.Power.Rotations.Front.max_mark
-#check BGT.Gap.Power.Rotations.Front.max_pair
-#print axioms BGT.Gap.Power.Rotations.Front.max_pair
-#check BGT.Gap.Power.Rotations.Front.ratio_eval
-#print axioms BGT.Gap.Power.Rotations.Front.ratio_eval
-#check BGT.Gap.Power.Rotations.Front.ratio_exact
-#print axioms BGT.Gap.Power.Rotations.Front.ratio_exact
-#check BGT.Gap.Power.Rotations.Front.middle_algebra
-#print axioms BGT.Gap.Power.Rotations.Front.middle_algebra
-#check BGT.Gap.Power.Rotations.Front.TraceFactors.lower
-#print axioms BGT.Gap.Power.Rotations.Front.TraceFactors.lower
-#check BGT.Gap.Power.Rotations.Front.ratio_word
-#print axioms BGT.Gap.Power.Rotations.Front.ratio_word
-#check BGT.Gap.Power.Rotations.Front.middle_choice
-#print axioms BGT.Gap.Power.Rotations.Front.middle_choice
-#check BGT.Gap.Power.Rotations.Front.prediction_flat
-#print axioms BGT.Gap.Power.Rotations.Front.prediction_flat
-#check BGT.Gap.Power.Rotations.Front.predict_round
-#print axioms BGT.Gap.Power.Rotations.Front.predict_round
-#check BGT.Gap.Power.Rotations.Front.predict_fibre
-#print axioms BGT.Gap.Power.Rotations.Front.predict_fibre
-#check BGT.Gap.Power.Rotations.Front.forecast_bucket
-#print axioms BGT.Gap.Power.Rotations.Front.forecast_bucket
-#check BGT.Gap.Power.Rotations.Front.forecast_large
-#print axioms BGT.Gap.Power.Rotations.Front.forecast_large
-#check BGT.Gap.Power.Rotations.Front.forecast_gain
-#print axioms BGT.Gap.Power.Rotations.Front.forecast_gain
-#check BGT.Gap.Power.Rotations.Front.within_window
-#print axioms BGT.Gap.Power.Rotations.Front.within_window
-#check BGT.Gap.Power.Rotations.Front.round_window
-#print axioms BGT.Gap.Power.Rotations.Front.round_window
-#check BGT.Gap.Power.Rotations.Front.energy_precision
-#print axioms BGT.Gap.Power.Rotations.Front.energy_precision
-#check BGT.Gap.Power.Rotations.Front.energy_pay
-#print axioms BGT.Gap.Power.Rotations.Front.energy_pay
-#check BGT.Gap.Power.Rotations.Front.energy_noise
-#print axioms BGT.Gap.Power.Rotations.Front.energy_noise
-#check BGT.Gap.Power.Rotations.Front.score_values
-#print axioms BGT.Gap.Power.Rotations.Front.score_values
-#check BGT.Gap.Power.Rotations.Front.ascend_projected
-#print axioms BGT.Gap.Power.Rotations.Front.ascend_projected
-#check BGT.Gap.Power.Rotations.Front.level_mean
-#print axioms BGT.Gap.Power.Rotations.Front.level_mean
-#check BGT.Gap.Power.Rotations.Front.level_gap
-#print axioms BGT.Gap.Power.Rotations.Front.level_gap
-#check BGT.Gap.Power.Rotations.Front.charge_bound
-#print axioms BGT.Gap.Power.Rotations.Front.charge_bound
-#check BGT.Gap.Power.Rotations.Front.charge_three
-#print axioms BGT.Gap.Power.Rotations.Front.charge_three
-#check BGT.Gap.Power.Rotations.Front.projected_rounds
-#print axioms BGT.Gap.Power.Rotations.Front.projected_rounds
-#check BGT.Gap.Power.Rotations.Front.net_recoup
-#print axioms BGT.Gap.Power.Rotations.Front.net_recoup
-#check BGT.Gap.Power.Rotations.Front.net_reserve
-#print axioms BGT.Gap.Power.Rotations.Front.net_reserve
-#check BGT.Gap.Power.Rotations.Front.RangePair.cards
-#print axioms BGT.Gap.Power.Rotations.Front.RangePair.cards
-#check BGT.Gap.Power.Rotations.Front.unpack_size
-#print axioms BGT.Gap.Power.Rotations.Front.unpack_size
-#check BGT.Gap.Power.Rotations.Front.projected_turn
-#print axioms BGT.Gap.Power.Rotations.Front.projected_turn
-#check BGT.Gap.Power.Rotations.Front.projected_mean
-#print axioms BGT.Gap.Power.Rotations.Front.projected_mean
-#check BGT.Gap.Power.Rotations.Front.seed_algebra
-#print axioms BGT.Gap.Power.Rotations.Front.seed_algebra
-#check BGT.Gap.Power.Rotations.Front.Shield.seed
-#print axioms BGT.Gap.Power.Rotations.Front.Shield.seed
-#check BGT.Gap.Power.Rotations.Front.rate_long
-#print axioms BGT.Gap.Power.Rotations.Front.rate_long
-#check BGT.Gap.Power.Rotations.Front.rate_middle
-#print axioms BGT.Gap.Power.Rotations.Front.rate_middle
-#check BGT.Gap.Power.Rotations.Front.odds_high
-#print axioms BGT.Gap.Power.Rotations.Front.odds_high
-#check BGT.Gap.Power.Rotations.Front.odds_lower
-#print axioms BGT.Gap.Power.Rotations.Front.odds_lower
-#check BGT.Gap.Power.Rotations.Front.RangePair.conjugates
-#print axioms BGT.Gap.Power.Rotations.Front.RangePair.conjugates
-#check BGT.Gap.Power.Rotations.Front.Platform.boost
-#print axioms BGT.Gap.Power.Rotations.Front.Platform.boost
-#check BGT.Gap.Power.Rotations.Front.Platform.amplify
-#print axioms BGT.Gap.Power.Rotations.Front.Platform.amplify
-#check BGT.Gap.Power.Rotations.Front.FieldData.gains
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.gains
-#check BGT.Gap.Power.Rotations.Front.Amplify.excludes
-#print axioms BGT.Gap.Power.Rotations.Front.Amplify.excludes
-#check BGT.Gap.Power.Rotations.Front.line_vector
-#print axioms BGT.Gap.Power.Rotations.Front.line_vector
-#check BGT.Gap.Power.Rotations.Front.outside_subtract
-#print axioms BGT.Gap.Power.Rotations.Front.outside_subtract
-#check BGT.Gap.Power.Rotations.Front.uniform_scalar
-#print axioms BGT.Gap.Power.Rotations.Front.uniform_scalar
-#check BGT.Gap.Power.Rotations.Front.frame_right_bound
-#print axioms BGT.Gap.Power.Rotations.Front.frame_right_bound
-#check BGT.Gap.Power.Rotations.Front.frame_complement
-#print axioms BGT.Gap.Power.Rotations.Front.frame_complement
-#check BGT.Gap.Power.Rotations.Front.scalar_residual
-#print axioms BGT.Gap.Power.Rotations.Front.scalar_residual
-#check BGT.Gap.Power.Rotations.Front.external_orthogonal
-#print axioms BGT.Gap.Power.Rotations.Front.external_orthogonal
-#check BGT.Gap.Power.Rotations.Front.external_le
-#print axioms BGT.Gap.Power.Rotations.Front.external_le
-#check BGT.Gap.Power.Rotations.Front.relative_offset
-#print axioms BGT.Gap.Power.Rotations.Front.relative_offset
-#check BGT.Gap.Power.Rotations.Front.external_gap
-#print axioms BGT.Gap.Power.Rotations.Front.external_gap
-#check BGT.Gap.Power.Rotations.Front.relative_bound
-#print axioms BGT.Gap.Power.Rotations.Front.relative_bound
-#check BGT.Gap.Power.Rotations.Front.relative_small
-#print axioms BGT.Gap.Power.Rotations.Front.relative_small
-#check BGT.Gap.Power.Rotations.Front.external_absorb
-#print axioms BGT.Gap.Power.Rotations.Front.external_absorb
-#check BGT.Gap.Power.Rotations.Front.external_price
-#print axioms BGT.Gap.Power.Rotations.Front.external_price
-#check BGT.Gap.Power.Rotations.Front.range_turn
-#print axioms BGT.Gap.Power.Rotations.Front.range_turn
-#check BGT.Gap.Power.Rotations.Front.external_rank
-#print axioms BGT.Gap.Power.Rotations.Front.external_rank
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.external_comm
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.external_comm
-#check BGT.Gap.Power.Rotations.Front.Shield.approx
-#print axioms BGT.Gap.Power.Rotations.Front.Shield.approx
-#check BGT.Gap.Power.Rotations.Front.LineScalar.plus
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.plus
-#check BGT.Gap.Power.Rotations.Front.LineScalar.scale
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.scale
-#check BGT.Gap.Power.Rotations.Front.LineScalar.spin
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.spin
-#check BGT.Gap.Power.Rotations.Front.LineScalar.times
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.times
-#check BGT.Gap.Power.Rotations.Front.LineScalar.power
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.power
-#check BGT.Gap.Power.Rotations.Front.LineScalar.blank
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.blank
-#check BGT.Gap.Power.Rotations.Front.deviation_zero
-#print axioms BGT.Gap.Power.Rotations.Front.deviation_zero
-#check BGT.Gap.Power.Rotations.Front.LineScalar.of_complex
-#print axioms BGT.Gap.Power.Rotations.Front.LineScalar.of_complex
-#check BGT.Gap.Power.Rotations.Front.return_distance
-#print axioms BGT.Gap.Power.Rotations.Front.return_distance
-#check BGT.Gap.Power.Rotations.Front.contract_powers
-#print axioms BGT.Gap.Power.Rotations.Front.contract_powers
-#check BGT.Gap.Power.Rotations.Front.powers_near
-#print axioms BGT.Gap.Power.Rotations.Front.powers_near
-#check BGT.Gap.Power.Rotations.Front.powers_frame
-#print axioms BGT.Gap.Power.Rotations.Front.powers_frame
-#check BGT.Gap.Power.Rotations.Front.return_price
-#print axioms BGT.Gap.Power.Rotations.Front.return_price
-#check BGT.Gap.Power.Rotations.Front.Platform.flat
-#print axioms BGT.Gap.Power.Rotations.Front.Platform.flat
-#check BGT.Gap.Power.Rotations.Front.detect_first
-#print axioms BGT.Gap.Power.Rotations.Front.detect_first
-#check BGT.Gap.Power.Rotations.Front.detect_matrix
-#print axioms BGT.Gap.Power.Rotations.Front.detect_matrix
-#check BGT.Gap.Power.Rotations.Front.detect_rank
-#print axioms BGT.Gap.Power.Rotations.Front.detect_rank
-#check BGT.Gap.Power.Rotations.Front.detect_card
-#print axioms BGT.Gap.Power.Rotations.Front.detect_card
-#check BGT.Gap.Power.Rotations.Front.detect_decay
-#print axioms BGT.Gap.Power.Rotations.Front.detect_decay
-#check BGT.Gap.Power.Rotations.Front.detect_scale
-#print axioms BGT.Gap.Power.Rotations.Front.detect_scale
-#check BGT.Gap.Power.Rotations.Front.detect_resonant
-#print axioms BGT.Gap.Power.Rotations.Front.detect_resonant
-#check BGT.Gap.Power.Rotations.Front.rebase_inv
-#print axioms BGT.Gap.Power.Rotations.Front.rebase_inv
-#check BGT.Gap.Power.Rotations.Front.detect_pair
-#print axioms BGT.Gap.Power.Rotations.Front.detect_pair
-#check BGT.Gap.Power.Rotations.Front.detect_hit
-#print axioms BGT.Gap.Power.Rotations.Front.detect_hit
-#check BGT.Gap.Power.Rotations.Front.return_net
-#print axioms BGT.Gap.Power.Rotations.Front.return_net
-#check BGT.Gap.Power.Rotations.Front.return_metric
-#print axioms BGT.Gap.Power.Rotations.Front.return_metric
-#check BGT.Gap.Power.Rotations.Front.return_cap
-#print axioms BGT.Gap.Power.Rotations.Front.return_cap
-#check BGT.Gap.Power.Rotations.Front.FamilyRules.restrict
-#print axioms BGT.Gap.Power.Rotations.Front.FamilyRules.restrict
-#check BGT.Gap.Power.Rotations.Front.FamilyRules.thin
-#print axioms BGT.Gap.Power.Rotations.Front.FamilyRules.thin
-#check BGT.Gap.Power.Rotations.Front.move_index
-#print axioms BGT.Gap.Power.Rotations.Front.move_index
-#check BGT.Gap.Power.Rotations.Front.range_pair
-#print axioms BGT.Gap.Power.Rotations.Front.range_pair
-#check BGT.Gap.Power.Rotations.Front.Platform.mid
-#print axioms BGT.Gap.Power.Rotations.Front.Platform.mid
-#check BGT.Gap.Power.Rotations.Front.Platform.rules
-#print axioms BGT.Gap.Power.Rotations.Front.Platform.rules
-#check BGT.Gap.Power.Rotations.Front.scaled_factor
-#print axioms BGT.Gap.Power.Rotations.Front.scaled_factor
-#check BGT.Gap.Power.Rotations.Front.scaled_unit
-#print axioms BGT.Gap.Power.Rotations.Front.scaled_unit
-#check BGT.Gap.Power.Rotations.Front.scaled_dot
-#print axioms BGT.Gap.Power.Rotations.Front.scaled_dot
-#check BGT.Gap.Power.Rotations.Front.scaled_pair
-#print axioms BGT.Gap.Power.Rotations.Front.scaled_pair
-#check BGT.Gap.Power.Rotations.Front.scaled_square
-#print axioms BGT.Gap.Power.Rotations.Front.scaled_square
-#check BGT.Gap.Power.Rotations.Front.scaled_mean
-#print axioms BGT.Gap.Power.Rotations.Front.scaled_mean
-#check BGT.Gap.Power.Rotations.Front.projected_mass
-#print axioms BGT.Gap.Power.Rotations.Front.projected_mass
-#check BGT.Gap.Power.Rotations.Front.start_count
-#print axioms BGT.Gap.Power.Rotations.Front.start_count
-#check BGT.Gap.Power.Rotations.Front.FamilyRules.start
-#print axioms BGT.Gap.Power.Rotations.Front.FamilyRules.start
-#check BGT.Gap.Power.Rotations.Front.projected_clique
-#print axioms BGT.Gap.Power.Rotations.Front.projected_clique
-#check BGT.Gap.Power.Rotations.Front.FamilyRules.more
-#print axioms BGT.Gap.Power.Rotations.Front.FamilyRules.more
-#check BGT.Gap.Power.Rotations.Front.clique_bill
-#print axioms BGT.Gap.Power.Rotations.Front.clique_bill
-#check BGT.Gap.Power.Rotations.Front.clique_cost
-#print axioms BGT.Gap.Power.Rotations.Front.clique_cost
-#check BGT.Gap.Power.Rotations.Front.Platform.signal
-#print axioms BGT.Gap.Power.Rotations.Front.Platform.signal
-#check BGT.Gap.Power.Rotations.Front.Platform.repeat_signal
-#print axioms BGT.Gap.Power.Rotations.Front.Platform.repeat_signal
-#check BGT.Gap.Power.Rotations.Front.Platform.retain
-#print axioms BGT.Gap.Power.Rotations.Front.Platform.retain
-#check BGT.Gap.Power.Rotations.Front.RangePair.kept
-#print axioms BGT.Gap.Power.Rotations.Front.RangePair.kept
-#check BGT.Gap.Power.Rotations.Front.Platform.advance
-#print axioms BGT.Gap.Power.Rotations.Front.Platform.advance
-#check BGT.Gap.Power.Rotations.Front.FieldData.selection
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.selection
-#check BGT.Gap.Power.Rotations.Front.light_six
-#print axioms BGT.Gap.Power.Rotations.Front.light_six
-#check BGT.Gap.Power.Rotations.Front.light_complement
-#print axioms BGT.Gap.Power.Rotations.Front.light_complement
-#check BGT.Gap.Power.Rotations.Front.order_small
-#print axioms BGT.Gap.Power.Rotations.Front.order_small
-#check BGT.Gap.Power.Rotations.Front.order_bound
-#print axioms BGT.Gap.Power.Rotations.Front.order_bound
-#check BGT.Gap.Power.Rotations.Front.strength_unit
-#print axioms BGT.Gap.Power.Rotations.Front.strength_unit
-#check BGT.Gap.Power.Rotations.Front.power_progression
-#print axioms BGT.Gap.Power.Rotations.Front.power_progression
-#check BGT.Gap.Power.Rotations.Front.power_inside
-#print axioms BGT.Gap.Power.Rotations.Front.power_inside
-#check BGT.Gap.Power.Rotations.Front.HighLaw.step
-#print axioms BGT.Gap.Power.Rotations.Front.HighLaw.step
-#check BGT.Gap.Power.Rotations.Front.power_base
-#print axioms BGT.Gap.Power.Rotations.Front.power_base
-#check BGT.Gap.Power.Rotations.Front.power_choice
-#print axioms BGT.Gap.Power.Rotations.Front.power_choice
-#check BGT.Gap.Power.Rotations.Front.GoodPower.strengths
-#print axioms BGT.Gap.Power.Rotations.Front.GoodPower.strengths
-#check BGT.Gap.Power.Rotations.Front.GoodPower.sum
-#print axioms BGT.Gap.Power.Rotations.Front.GoodPower.sum
-#check BGT.Gap.Power.Rotations.Front.shifted_total
-#print axioms BGT.Gap.Power.Rotations.Front.shifted_total
-#check BGT.Gap.Power.Rotations.Front.shifted_light
-#print axioms BGT.Gap.Power.Rotations.Front.shifted_light
-#check BGT.Gap.Power.Rotations.Front.Signal.balance
-#print axioms BGT.Gap.Power.Rotations.Front.Signal.balance
-#check BGT.Gap.Power.Rotations.Front.Signal.grow
-#print axioms BGT.Gap.Power.Rotations.Front.Signal.grow
-#check BGT.Gap.Power.Rotations.Front.Advance.output
-#print axioms BGT.Gap.Power.Rotations.Front.Advance.output
-#check BGT.Gap.Power.Rotations.Front.trace_min
-#print axioms BGT.Gap.Power.Rotations.Front.trace_min
-#check BGT.Gap.Power.Rotations.Front.PowerOptions.next
-#print axioms BGT.Gap.Power.Rotations.Front.PowerOptions.next
-#check BGT.Gap.Power.Rotations.Front.Selection.forbid
-#print axioms BGT.Gap.Power.Rotations.Front.Selection.forbid
-#check BGT.Gap.Power.Rotations.Front.deficit_limit
-#print axioms BGT.Gap.Power.Rotations.Front.deficit_limit
-#check BGT.Gap.Power.Rotations.Front.deficit_step
-#print axioms BGT.Gap.Power.Rotations.Front.deficit_step
-#check BGT.Gap.Power.Rotations.Front.deficit_base
-#print axioms BGT.Gap.Power.Rotations.Front.deficit_base
-#check BGT.Gap.Power.Rotations.Front.SquareStep.descend
-#print axioms BGT.Gap.Power.Rotations.Front.SquareStep.descend
-#check BGT.Gap.Power.Rotations.Front.Shield.strong
-#print axioms BGT.Gap.Power.Rotations.Front.Shield.strong
-#check BGT.Gap.Power.Rotations.Front.SquareStep.high
-#print axioms BGT.Gap.Power.Rotations.Front.SquareStep.high
-#check BGT.Gap.Power.Rotations.Front.FieldData.remaining
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.remaining
-#check BGT.Gap.Power.Rotations.Front.fit_floor
-#print axioms BGT.Gap.Power.Rotations.Front.fit_floor
-#check BGT.Gap.Power.Rotations.Front.fit_ceiling
-#print axioms BGT.Gap.Power.Rotations.Front.fit_ceiling
-#check BGT.Gap.Power.Rotations.Front.adjust
-#print axioms BGT.Gap.Power.Rotations.Front.adjust
-#check BGT.Gap.Power.Rotations.Front.Adjusted.huge
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.huge
-#check BGT.Gap.Power.Rotations.Front.Adjusted.up
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.up
-#check BGT.Gap.Power.Rotations.Front.Adjusted.down
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.down
-#check BGT.Gap.Power.Rotations.Front.Adjusted.dim
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.dim
-#check BGT.Gap.Power.Rotations.Front.Adjusted.floor_log
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.floor_log
-#check BGT.Gap.Power.Rotations.Front.Adjusted.dim_pos
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.dim_pos
-#check BGT.Gap.Power.Rotations.Front.Adjusted.top_log
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.top_log
-#check BGT.Gap.Power.Rotations.Front.Adjusted.order_low
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.order_low
-#check BGT.Gap.Power.Rotations.Front.Adjusted.order_high
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.order_high
-#check BGT.Gap.Power.Rotations.Front.Adjusted.fee
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.fee
-#check BGT.Gap.Power.Rotations.Front.Adjusted.rank
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.rank
-#check BGT.Gap.Power.Rotations.Front.Adjusted.small
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.small
-#check BGT.Gap.Power.Rotations.Front.Adjusted.tight
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.tight
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.adjusted
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.adjusted
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.diffs
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.diffs
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.short_rows
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.short_rows
-#check BGT.Gap.Power.Rotations.Front.read_short
-#print axioms BGT.Gap.Power.Rotations.Front.read_short
-#check BGT.Gap.Power.Rotations.Front.square_rows
-#print axioms BGT.Gap.Power.Rotations.Front.square_rows
-#check BGT.Gap.Power.Rotations.Front.range_comm
-#print axioms BGT.Gap.Power.Rotations.Front.range_comm
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.square
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.square
-#check BGT.Gap.Power.Rotations.Front.FieldData.spread_remaining
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.spread_remaining
-#check Growth.Sieve.RealBlocks.Motion.from_blocks
-#print axioms Growth.Sieve.RealBlocks.Motion.from_blocks
-#check BGT.Gap.Power.Rotations.Front.WaveGrid.size
-#print axioms BGT.Gap.Power.Rotations.Front.WaveGrid.size
-#check BGT.Gap.Power.Rotations.Front.WaveGrid.unit
-#print axioms BGT.Gap.Power.Rotations.Front.WaveGrid.unit
-#check BGT.Gap.Power.Rotations.Front.WaveGrid.total
-#print axioms BGT.Gap.Power.Rotations.Front.WaveGrid.total
-#check BGT.Gap.Power.Rotations.Front.signal_short
-#print axioms BGT.Gap.Power.Rotations.Front.signal_short
-#check BGT.Gap.Power.Rotations.Front.wave_bounds
-#print axioms BGT.Gap.Power.Rotations.Front.wave_bounds
-#check BGT.Gap.Power.Rotations.Front.wave_step
-#print axioms BGT.Gap.Power.Rotations.Front.wave_step
-#check BGT.Gap.Power.Rotations.Front.wave_cost
-#print axioms BGT.Gap.Power.Rotations.Front.wave_cost
-#check BGT.Gap.Power.Rotations.Front.WaveGrid.fees
-#print axioms BGT.Gap.Power.Rotations.Front.WaveGrid.fees
-#check BGT.Gap.Power.Rotations.Front.WaveGrid.energy
-#print axioms BGT.Gap.Power.Rotations.Front.WaveGrid.energy
-#check BGT.Gap.Power.Rotations.Front.WaveGrid.large
-#print axioms BGT.Gap.Power.Rotations.Front.WaveGrid.large
-#check BGT.Gap.Power.Rotations.Front.wave_focus
-#print axioms BGT.Gap.Power.Rotations.Front.wave_focus
-#check BGT.Gap.Power.Rotations.Front.shadow_zero
-#print axioms BGT.Gap.Power.Rotations.Front.shadow_zero
-#check BGT.Gap.Power.Rotations.Front.shadow_realTr
-#print axioms BGT.Gap.Power.Rotations.Front.shadow_realTr
-#check BGT.Gap.Power.Rotations.Front.band_exact
-#print axioms BGT.Gap.Power.Rotations.Front.band_exact
-#check BGT.Gap.Power.Rotations.Front.size_band
-#print axioms BGT.Gap.Power.Rotations.Front.size_band
-#check BGT.Gap.Power.Rotations.Front.alive_band
-#print axioms BGT.Gap.Power.Rotations.Front.alive_band
-#check BGT.Gap.Power.Rotations.Front.band_moment
-#print axioms BGT.Gap.Power.Rotations.Front.band_moment
-#check BGT.Gap.Power.Rotations.Front.band_entry
-#print axioms BGT.Gap.Power.Rotations.Front.band_entry
-#check BGT.Gap.Power.Rotations.Front.band_self_mass
-#print axioms BGT.Gap.Power.Rotations.Front.band_self_mass
-#check BGT.Gap.Power.Rotations.Front.band_trace_total
-#print axioms BGT.Gap.Power.Rotations.Front.band_trace_total
-#check BGT.Gap.Power.Rotations.Front.band_large
-#print axioms BGT.Gap.Power.Rotations.Front.band_large
-#check BGT.Gap.Power.Rotations.Front.wave_sum
-#print axioms BGT.Gap.Power.Rotations.Front.wave_sum
-#check BGT.Gap.Power.Rotations.Front.band_average
-#print axioms BGT.Gap.Power.Rotations.Front.band_average
-#check BGT.Gap.Power.Rotations.Front.band_nonnegative
-#print axioms BGT.Gap.Power.Rotations.Front.band_nonnegative
-#check BGT.Gap.Power.Rotations.Front.band_focus
-#print axioms BGT.Gap.Power.Rotations.Front.band_focus
-#check BGT.Gap.Power.Rotations.Front.peak_mass
-#print axioms BGT.Gap.Power.Rotations.Front.peak_mass
-#check BGT.Gap.Power.Rotations.Front.wave_room
-#print axioms BGT.Gap.Power.Rotations.Front.wave_room
-#check BGT.Gap.Power.Rotations.Front.grid_fees
-#print axioms BGT.Gap.Power.Rotations.Front.grid_fees
-#check BGT.Gap.Power.Rotations.Front.low_loss
-#print axioms BGT.Gap.Power.Rotations.Front.low_loss
-#check BGT.Gap.Power.Rotations.Front.WaveGrid.light
-#print axioms BGT.Gap.Power.Rotations.Front.WaveGrid.light
-#check BGT.Gap.Power.Rotations.Front.grid_mixed
-#print axioms BGT.Gap.Power.Rotations.Front.grid_mixed
-#check BGT.Gap.Power.Rotations.Front.grid_light
-#print axioms BGT.Gap.Power.Rotations.Front.grid_light
-#check BGT.Gap.Power.Rotations.Front.arc_bill
-#print axioms BGT.Gap.Power.Rotations.Front.arc_bill
-#check BGT.Gap.Power.Rotations.Front.arc_light
-#print axioms BGT.Gap.Power.Rotations.Front.arc_light
-#check BGT.Gap.Power.Rotations.Front.Adjusted.window
-#print axioms BGT.Gap.Power.Rotations.Front.Adjusted.window
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.long_rows
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.long_rows
-#check BGT.Gap.Power.Rotations.Front.row_price
-#print axioms BGT.Gap.Power.Rotations.Front.row_price
-#check BGT.Gap.Power.Rotations.Front.thin_price
-#print axioms BGT.Gap.Power.Rotations.Front.thin_price
-#check BGT.Gap.Power.Rotations.Front.long_light
-#print axioms BGT.Gap.Power.Rotations.Front.long_light
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.arc
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.arc
-#check BGT.Gap.Power.Rotations.Front.comm_dot
-#print axioms BGT.Gap.Power.Rotations.Front.comm_dot
-#check BGT.Gap.Power.Rotations.Front.comm_one
-#print axioms BGT.Gap.Power.Rotations.Front.comm_one
-#check BGT.Gap.Power.Rotations.Front.comm_close
-#print axioms BGT.Gap.Power.Rotations.Front.comm_close
-#check BGT.Gap.Power.Rotations.Front.comm_center
-#print axioms BGT.Gap.Power.Rotations.Front.comm_center
-#check BGT.Gap.Power.Rotations.Front.comm_square
-#print axioms BGT.Gap.Power.Rotations.Front.comm_square
-#check BGT.Gap.Power.Rotations.Front.comm_gain
-#print axioms BGT.Gap.Power.Rotations.Front.comm_gain
-#check BGT.Gap.Power.Rotations.Front.comm_atom
-#print axioms BGT.Gap.Power.Rotations.Front.comm_atom
-#check BGT.Gap.Power.Rotations.Front.FieldDesign.spreads
-#print axioms BGT.Gap.Power.Rotations.Front.FieldDesign.spreads
-#check BGT.Gap.Power.Rotations.Front.FieldData.false_of_prior
-#print axioms BGT.Gap.Power.Rotations.Front.FieldData.false_of_prior
-#check BGT.Gap.Power.Rotations.Front.packing_of_prior
-#print axioms BGT.Gap.Power.Rotations.Front.packing_of_prior
-#check BGT.Gap.Power.Rotations.Front.packing_above
-#print axioms BGT.Gap.Power.Rotations.Front.packing_above
-#check BGT.Gap.Power.Rotations.Front.index_square
-#print axioms BGT.Gap.Power.Rotations.Front.index_square
-#check BGT.Gap.Power.Rotations.Front.poly_at
-#print axioms BGT.Gap.Power.Rotations.Front.poly_at
-#check BGT.Gap.Power.Rotations.Front.probe_explicit
-#print axioms BGT.Gap.Power.Rotations.Front.probe_explicit
-#check BGT.Gap.Power.Rotations.Front.earlier_exact
-#print axioms BGT.Gap.Power.Rotations.Front.earlier_exact
-#check BGT.Gap.Power.Rotations.Front.prior_exact
-#print axioms BGT.Gap.Power.Rotations.Front.prior_exact
-#check BGT.Gap.Power.Rotations.Front.packing_unconditional
-#print axioms BGT.Gap.Power.Rotations.Front.packing_unconditional
-#check BGT.Gap.Power.prior_packing
-#print axioms BGT.Gap.Power.prior_packing
-#check BGT.Gap.Power.priorParam_large
-#print axioms BGT.Gap.Power.priorParam_large
-#check BGT.Gap.Power.packing_entry
-#print axioms BGT.Gap.Power.packing_entry
-#check BGT.Gap.Power.endpoint_above_three
-#print axioms BGT.Gap.Power.endpoint_above_three
-#check BGT.Gap.Power.Fractional.cube_bound
-#print axioms BGT.Gap.Power.Fractional.cube_bound
-#check BGT.Gap.Power.Fractional.cube_step
-#print axioms BGT.Gap.Power.Fractional.cube_step
-#check BGT.Gap.Power.Fractional.cube_dim
-#print axioms BGT.Gap.Power.Fractional.cube_dim
-#check BGT.Gap.Power.Fractional.scale_wide
-#print axioms BGT.Gap.Power.Fractional.scale_wide
-#check BGT.Gap.Power.Fractional.levels_wide
-#print axioms BGT.Gap.Power.Fractional.levels_wide
-#check BGT.Gap.Power.Fractional.Levels.certificate_wide
-#print axioms BGT.Gap.Power.Fractional.Levels.certificate_wide
+/- The following fully qualified names specify the individual reports.
+For each one the audit looks up its complete signature and runs
+Lean.collectAxioms, as in #check on identifiers and #print axioms.
+Use -Dpp.raw=true to suppress notation in this part of the report.
+The final traversal, including private declarations, is separate. -/
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+open Lean in
+run_cmd do
+  let declarations := r#"
+BGT.Gap.Power.criterion_squared
+BGT.Gap.Power.growth_squared
+BGT.Gap.Power.growth_squared_log_ratio
+BGT.Gap.Power.growth_squared_relative
+BGT.Gap.Power.image_reserve
+BGT.Gap.Power.ascent
+BGT.Gap.Power.ascent_binary
+BGT.Gap.Power.ascent_generated
+BGT.Gap.Power.SeriesCriterion.transfer
+BGT.Gap.Power.growth_from_series
+BGT.Gap.Power.grid_growth
+BGT.Gap.Power.growth_short_series
+BGT.Gap.Power.splice
+BGT.Gap.Power.rebase
+BGT.Gap.Power.escape_power
+BGT.Gap.Power.section_powers
+BGT.Gap.Power.restart_section
+BGT.Gap.Power.growth_subquotient
+BGT.Gap.Power.normal_generators
+BGT.Gap.Power.commutator_generators
+BGT.Gap.Power.derived_generators
+BGT.Gap.Power.finite_down_test
+BGT.Gap.Power.growth_derived
+BGT.Gap.Power.soluble_growth
+BGT.Gap.Power.Length.pair_not_prime
+BGT.Gap.Power.Length.weight_lower
+BGT.Gap.Power.Length.image_weight
+BGT.Gap.Power.Length.auto_dvd
+BGT.Gap.Power.Length.projective_degree
+BGT.Gap.Power.Length.Earlier.stabilizer
+BGT.Gap.Power.Length.action_fee
+BGT.Gap.Power.Length.reduce_prime
+BGT.Gap.Power.two_layers_at
+BGT.Gap.Power.commute_step
+BGT.Gap.Power.uniform_separation
+BGT.Gap.Power.stationary_layer
+BGT.Gap.Power.Path.double
+BGT.Gap.Power.Path.count
+BGT.Gap.Power.Thin.stabilize
+BGT.Gap.Power.action_budget
+BGT.Gap.Power.perfect_reduction
+BGT.Gap.Power.reach_bracket
+BGT.Gap.Power.Thin.finite_end
+BGT.Gap.Power.Thin.image_vn
+BGT.Gap.Power.perfect_quotient
+BGT.Gap.Power.ball_linear
+BGT.Gap.Power.log_budget
+BGT.Gap.Power.growth_or_perfect
+BGT.Gap.Power.growth_outside
+BGT.Gap.Power.growth_residually_soluble
+BGT.Gap.Power.SeriesAt.simple
+BGT.Gap.Power.Common.series
+BGT.Gap.Power.Common.virtual
+BGT.Gap.Power.Common.through_diameter
+BGT.Gap.Power.common_square
+BGT.Gap.Power.short_series_squared
+BGT.Gap.Power.group_square
+BGT.Gap.Power.simple_square
+BGT.Gap.Power.Certificate.lower
+BGT.Gap.Power.Certificate.diameter
+BGT.Gap.Power.Test.test_point
+BGT.Gap.Power.Test.select
+BGT.Gap.Power.Test.clipped_residual
+BGT.Gap.Power.Test.letter_tail
+BGT.Gap.Power.Test.scale_cut
+BGT.Gap.Power.Wave.smooth
+BGT.Gap.Power.Wave.smoothing
+BGT.Gap.Power.Wave.reach
+BGT.Gap.Power.Test.score_bound
+BGT.Gap.Power.Test.trace_test
+BGT.Gap.Power.Test.trace_rank
+BGT.Gap.Power.Test.letter_window
+BGT.Gap.Power.compression
+BGT.Gap.Power.Compression.leak_word
+BGT.Gap.Power.Displacement.loss_word
+BGT.Gap.Power.Displacement.bracket_small
+BGT.Gap.Power.Compression.restart
+BGT.Gap.Power.TowerRoom.reentry
+BGT.Gap.Power.Least.detects
+BGT.Gap.Power.Scale.witness
+BGT.Gap.Power.Separated.family
+BGT.Gap.Power.ProductCover.quadratic
+BGT.Gap.Power.quadratic_packing
+BGT.Gap.Power.Scale.operator_step
+BGT.Gap.Power.MatrixBound.iterate
+BGT.Gap.Power.quadratic_matrix_bound
+BGT.Gap.Power.MatrixBound.certificate
+BGT.Gap.Power.certified_two
+BGT.Gap.Power.certified_range
+BGT.Gap.Power.simple_diameter
+BGT.Gap.Power.cubic_of_packing
+BGT.Gap.Power.quartic_of_packing
+BGT.Gap.Power.ProductCover.from_rotations
+BGT.Gap.Power.Compression.reciprocal
+BGT.Gap.Power.Scale.from_rotations
+BGT.Gap.Power.Sequence.certificate
+BGT.Gap.Power.RotationSaving.levels
+BGT.Gap.Power.gain_gt
+BGT.Gap.Power.gain_of_rotations
+BGT.Gap.Power.certified_gain_range
+BGT.Gap.Power.certified_gain
+BGT.Gap.Power.gain_diameter
+BGT.Gap.Power.Fractional.step
+BGT.Gap.Power.Fractional.power
+BGT.Gap.Power.Fractional.round
+BGT.Gap.Power.Fractional.saved
+BGT.Gap.Power.Fractional.tight
+BGT.Gap.Power.Fractional.Levels.common
+BGT.Gap.Power.Fractional.levels
+BGT.Gap.Power.Fractional.Levels.certificate
+BGT.Gap.Power.exclude_ready
+BGT.Gap.Power.packing_exact
+BGT.Gap.Power.endpoint_gt
+BGT.Gap.Power.commonCoefficient_small
+BGT.Gap.Power.endpoint_certificate
+BGT.Gap.Power.certified_endpoint
+BGT.Gap.Power.certified_upto
+BGT.Gap.Power.endpoint_diameter
+BGT.Gap.Power.endpoint_eq
+BGT.Gap.Power.endpoint_improves
+BGT.Gap.Power.endpoint_above_previous
+BGT.Gap.Power.Rotations.Sketch.no_design
+BGT.Gap.Power.Rotations.Sketch.two_ascents
+BGT.Gap.Power.certified_relative_endpoint
+BGT.Gap.Power.certified_relative_upto
+BGT.Gap.Power.Ratio.relative_series
+BGT.Gap.Power.Ratio.relative_of_rotation
+BGT.Gap.Power.Ratio.Result.short
+BGT.Gap.Power.Ratio.RelativeCertificate.growth
+BGT.Gap.Power.Ratio.RelativeCertificate.simple
+BGT.Gap.Power.Ratio.RelativeCertificate.growth_between
+BGT.Gap.Power.Ratio.RelativeCertificate.simple_between
+BGT.Gap.Power.Ratio.RelativeCertificate.diameter
+BGT.Gap.Power.Ratio.subpower_bound
+BGT.Gap.Power.endpoint_relative_diameter
+BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators
+BGT.Gap.Power.Ratio.RelativeCertificate.diameter_all
+BGT.Gap.Power.Ratio.RelativeCertificate.diameter_generators_all
+BGT.Gap.Power.Ratio.RelativeCertificate.diameter_subpower
+BGT.Gap.Power.Ratio.CompleteCertificate.local_orders
+BGT.Gap.Power.Ratio.relative_diameter
+BGT.Gap.Power.Ratio.order_cover
+BGT.Gap.Power.Ratio.large_rank
+BGT.Gap.Power.Ratio.split
+BGT.Gap.Power.Ratio.Parameters.ball_return
+BGT.Gap.Power.Ratio.Complete.certificate
+BGT.Gap.Power.Ratio.coefficient_spec
+BGT.Gap.Power.Rotations.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.no_ready
+BGT.Gap.Power.four_square_large
+BGT.Gap.Power.initialDim_large
+BGT.Gap.Power.initialLevel_large
+BGT.Gap.Power.Rotations.pack_ready
+BGT.Gap.Power.Rotations.rank_cost
+BGT.Gap.Power.Rotations.Sketch.rank_floor
+BGT.Gap.Power.covered_products_exact
+BGT.Gap.Power.Rotations.Sketch.rank_scale
+BGT.Gap.Power.level_start_eq
+BGT.Gap.Power.level_start_exists
+BGT.Gap.Power.startParam_large
+BGT.Gap.Power.Test.comm_control
+BGT.Gap.Power.Test.comm_cost
+BGT.Gap.Power.Test.tail_cost
+BGT.Gap.Power.Wave.cost_wave
+BGT.Gap.Power.Wave.room_wave
+BGT.Gap.Power.Wave.start_wave
+BGT.Gap.Power.Test.charge
+BGT.Gap.Power.Test.charge_exp
+BGT.Gap.Power.Test.charge_low
+BGT.Gap.Power.Test.signal_cost
+BGT.Gap.Power.Test.size_fit
+BGT.Gap.Power.Compression.jump_word
+BGT.Gap.Power.Compression.return_cost
+BGT.Gap.Power.Wave.Source.inside
+BGT.Gap.Power.Wave.Source.norm_lower
+BGT.Gap.Power.Wave.Source.return_ball
+BGT.Gap.Power.TowerRoom.angle_cost
+BGT.Gap.Power.TowerRoom.big_cast
+BGT.Gap.Power.TowerRoom.last_cost
+BGT.Gap.Power.TowerRoom.last_small
+BGT.Gap.Power.TowerRoom.room
+BGT.Gap.Power.TowerRoom.seed_len
+BGT.Gap.Power.TowerRoom.spin_len
+BGT.Gap.Power.TowerRoom.tier_len
+BGT.Gap.Power.TowerRoom.all_small
+BGT.Gap.Power.TowerRoom.decay
+BGT.Gap.Power.TowerRoom.start_angle
+BGT.Gap.Power.Least.base
+BGT.Gap.Power.Least.miss
+BGT.Gap.Power.Least.out
+BGT.Gap.Power.Least.prior_series
+BGT.Gap.Power.Least.thin
+BGT.Gap.Power.Least.wp
+BGT.Gap.Power.least
+BGT.Gap.Power.Least.ker_chain
+BGT.Gap.Power.Least.no_normal
+BGT.Gap.Power.Least.quotient_chain
+BGT.Gap.Power.Least.spin_bound
+BGT.Gap.Power.Scale.big
+BGT.Gap.Power.Scale.bit_size
+BGT.Gap.Power.Scale.enough
+BGT.Gap.Power.Scale.fail
+BGT.Gap.Power.Scale.full
+BGT.Gap.Power.TowerRoom.lower
+BGT.Gap.Power.Scale.from_operators
+BGT.Gap.Power.Separated.apart
+BGT.Gap.Power.compress_precision
+BGT.Gap.Power.build_room
+BGT.Gap.Power.horizon
+BGT.Gap.Power.power_room
+BGT.Gap.Power.level_high
+BGT.Gap.Power.level_step
+BGT.Gap.Power.scale_power
+BGT.Gap.Power.unit_criterion
+BGT.Gap.Power.MatrixBound.common
+BGT.Gap.Power.Sequence.common
+BGT.Gap.Power.power_exchange
+BGT.Gap.Power.rotation_precision
+BGT.Gap.Power.Fractional.exchange
+BGT.Gap.Power.Fractional.scale
+BGT.Gap.Power.Ratio.price_pos
+BGT.Gap.Power.Ratio.select_scale
+BGT.Gap.Power.Ratio.stop
+BGT.Gap.Power.Ratio.target_fit
+BGT.Gap.Power.Ratio.First.no_through
+BGT.Gap.Power.Ratio.First.realized
+BGT.Gap.Power.Ratio.weight_count
+BGT.Gap.Power.Ratio.average_cut
+BGT.Gap.Power.Ratio.ratio_comm
+BGT.Gap.Power.Ratio.relative_cut
+BGT.Gap.Power.Ratio.residual_cost
+BGT.Gap.Power.Ratio.Frame.alpha
+BGT.Gap.Power.Ratio.Frame.from_tests
+BGT.Gap.Power.Ratio.Frame.all_small
+BGT.Gap.Power.Ratio.Frame.decay
+BGT.Gap.Power.Ratio.Frame.last_small
+BGT.Gap.Power.Ratio.Frame.start_angle
+BGT.Gap.Power.Ratio.Frame.apart
+BGT.Gap.Power.Ratio.Frame.realize
+BGT.Gap.Power.Ratio.Frame.angle_close
+BGT.Gap.Power.Ratio.Frame.coord_bound
+BGT.Gap.Power.Ratio.Frame.coord_close
+BGT.Gap.Power.Ratio.Frame.coord_eq
+BGT.Gap.Power.Ratio.Frame.dim
+BGT.Gap.Power.Ratio.Frame.diff_est
+BGT.Gap.Power.Ratio.Frame.fine
+BGT.Gap.Power.Ratio.Frame.wide
+BGT.Gap.Power.Ratio.Frame.conjugate_cost
+BGT.Gap.Power.Ratio.Frame.fine_conjugate
+BGT.Gap.Power.Ratio.Frame.kernel
+BGT.Gap.Power.Ratio.Frame.through
+BGT.Gap.Power.Ratio.Frame.alternative
+BGT.Gap.Power.Ratio.parameters
+BGT.Gap.Power.Ratio.polynomial
+BGT.Gap.Power.Ratio.two_high
+BGT.Gap.Power.Ratio.two_pos
+BGT.Gap.Power.Ratio.Parameters.big
+BGT.Gap.Power.Ratio.Parameters.cap
+BGT.Gap.Power.Ratio.Parameters.cast
+BGT.Gap.Power.Ratio.Parameters.dense
+BGT.Gap.Power.Ratio.Parameters.dimension
+BGT.Gap.Power.Ratio.Parameters.dk
+BGT.Gap.Power.Ratio.Parameters.dsmall
+BGT.Gap.Power.Ratio.Parameters.enough
+BGT.Gap.Power.Ratio.Parameters.high_e
+BGT.Gap.Power.Ratio.Parameters.hp
+BGT.Gap.Power.Ratio.Parameters.hsmall
+BGT.Gap.Power.Ratio.Parameters.jp
+BGT.Gap.Power.Ratio.Parameters.logeq
+BGT.Gap.Power.Ratio.Parameters.logle
+BGT.Gap.Power.Ratio.Parameters.logp
+BGT.Gap.Power.Ratio.Parameters.lp
+BGT.Gap.Power.Ratio.Parameters.me
+BGT.Gap.Power.Ratio.Parameters.poly
+BGT.Gap.Power.Ratio.Parameters.words
+BGT.Gap.Power.Ratio.Parameters.epos
+BGT.Gap.Power.Ratio.Parameters.fine_size
+BGT.Gap.Power.Ratio.Parameters.hj
+BGT.Gap.Power.Ratio.Parameters.hle
+BGT.Gap.Power.Ratio.Parameters.init_size
+BGT.Gap.Power.Ratio.Parameters.inner
+BGT.Gap.Power.Ratio.Parameters.jb
+BGT.Gap.Power.Ratio.Parameters.jl
+BGT.Gap.Power.Ratio.Parameters.linear_cost
+BGT.Gap.Power.Ratio.Parameters.num
+BGT.Gap.Power.Ratio.Parameters.thick
+BGT.Gap.Power.Ratio.Parameters.one
+BGT.Gap.Power.Ratio.Parameters.posL
+BGT.Gap.Power.Ratio.Parameters.test_high
+BGT.Gap.Power.Ratio.Parameters.test_low
+BGT.Gap.Power.Ratio.Parameters.trace_price
+BGT.Gap.Power.Ratio.Parameters.comparison
+BGT.Gap.Power.Ratio.Parameters.radius
+BGT.Gap.Power.Ratio.Parameters.room
+BGT.Gap.Power.Ratio.Parameters.spin_room
+BGT.Gap.Power.Ratio.Parameters.volume
+BGT.Gap.Power.Ratio.Parameters.within
+BGT.Gap.Power.Ratio.Parameters.scale
+BGT.Gap.Power.Ratio.Parameters.times
+BGT.Gap.Power.Ratio.Parameters.tower
+BGT.Gap.Power.Ratio.Parameters.fine
+BGT.Gap.Power.Ratio.Parameters.long
+BGT.Gap.Power.Ratio.Parameters.net
+BGT.Gap.Power.Ratio.Parameters.return_cost
+BGT.Gap.Power.Ratio.Parameters.tiny
+BGT.Gap.Power.Ratio.Parameters.tiny_last
+BGT.Gap.Power.Ratio.pay_return
+BGT.Gap.Power.Ratio.Parameters.trace_room
+BGT.Gap.Power.Ratio.Parameters.wave_cost
+BGT.Gap.Power.Ratio.Parameters.wave_large
+BGT.Gap.Power.Ratio.Parameters.wave_start
+BGT.Gap.Power.Ratio.Parameters.wave_time
+BGT.Gap.Power.Ratio.Parameters.drift
+BGT.Gap.Power.Ratio.Parameters.fit
+BGT.Gap.Power.Ratio.Parameters.score_size
+BGT.Gap.Power.Ratio.Parameters.score_time
+BGT.Gap.Power.Ratio.Parameters.cap_bit
+BGT.Gap.Power.Ratio.Parameters.cap_test
+BGT.Gap.Power.Ratio.Parameters.cap_wave
+BGT.Gap.Power.Ratio.Parameters.out
+BGT.Gap.Power.Ratio.Parameters.overlap
+BGT.Gap.Power.Ratio.Parameters.base_room
+BGT.Gap.Power.Ratio.Parameters.estimate
+BGT.Gap.Power.Ratio.Parameters.dichotomy
+BGT.Gap.Power.Ratio.Parameters.wide_cost
+BGT.Gap.Power.Ratio.Parameters.fit_orders
+BGT.Gap.Power.Ratio.diameter_room
+BGT.Gap.Power.Ratio.ten_bound
+BGT.Gap.Power.Rotations.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Sketch.early_payment
+BGT.Gap.Power.Rotations.Sketch.ordinary_payment
+BGT.Gap.Power.adjusted_pack
+BGT.Gap.Power.Rotations.Sketch.initial_cover
+BGT.Gap.Power.Rotations.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Sketch.first_fee
+BGT.Gap.Power.Rotations.Sketch.second_fee
+BGT.Gap.Power.Rotations.Sketch.longer_select
+BGT.Gap.Power.Rotations.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Sketch.nested_scale
+BGT.Gap.Power.Rotations.Shorter.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Shorter.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Faster.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Faster.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Closing.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Closing.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Pace.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Pace.Sketch.pilot_scale
+BGT.Gap.Power.Reserve.bound
+BGT.Gap.Power.Reserve.fresh
+BGT.Gap.Power.Reserve.log_le
+BGT.Gap.Power.Reserve.quotient
+BGT.Gap.Power.eventually_log_power
+BGT.Gap.Power.fresh_room
+BGT.Gap.Power.SmallCriterion.any_universe
+BGT.Gap.Power.countable_marking
+BGT.Gap.Power.mark_gen
+BGT.Gap.Power.mark_inv
+BGT.Gap.Power.mark_sub
+BGT.Gap.Power.mark_unit
+BGT.Gap.Power.image_drop
+BGT.Gap.Power.image_half
+BGT.Gap.Power.image_mass
+BGT.Gap.Power.mass_eq
+BGT.Gap.Power.mass_iff
+BGT.Gap.Power.mass_min
+BGT.Gap.Power.mass_mono
+BGT.Gap.Power.pos_ball
+BGT.Gap.Power.pos_size
+BGT.Gap.Power.strict_card
+BGT.Gap.Power.volume_mono
+BGT.Gap.Power.volume_nonneg
+BGT.Gap.Power.Code.limit
+BGT.Gap.Power.Code.mono
+BGT.Gap.Power.Code.start
+BGT.Gap.Power.Code.step
+BGT.Gap.Power.size_at_least_two
+BGT.Gap.Power.count_cap
+BGT.Gap.Power.polylog_room
+BGT.Gap.Power.transfer_power
+BGT.Gap.Power.grid_interval
+BGT.Gap.Power.grid_scale
+BGT.Gap.Power.pull_cyclic
+BGT.Gap.Power.pull_series
+BGT.Gap.Power.push_series
+BGT.Gap.Power.before_shell
+BGT.Gap.Power.before_spaced
+BGT.Gap.Power.escape_mass
+BGT.Gap.Power.count_section
+BGT.Gap.Power.mass_compare
+BGT.Gap.Power.mass_section
+BGT.Gap.Power.section_stabilizes
+BGT.Gap.Power.derived_budget
+BGT.Gap.Power.derived_series
+BGT.Gap.Power.fourth_interval
+BGT.Gap.Power.fourth_scale
+BGT.Gap.Power.Length.abelian_step
+BGT.Gap.Power.Length.central_of_cyclic
+BGT.Gap.Power.Length.index_gain
+BGT.Gap.Power.Length.pair_gain
+BGT.Gap.Power.Length.prime_of_weight
+BGT.Gap.Power.Length.split_weight
+BGT.Gap.Power.Length.weight_mono
+BGT.Gap.Power.Length.weight_mul
+BGT.Gap.Power.Length.weight_pos
+BGT.Gap.Power.Length.matrixOrder22
+BGT.Gap.Power.Length.matrixOrder24
+BGT.Gap.Power.Length.matrixOrder32
+BGT.Gap.Power.Length.matrixWeight22
+BGT.Gap.Power.Length.matrixWeight24
+BGT.Gap.Power.Length.matrixWeight32
+BGT.Gap.Power.Length.weight_of_prime
+BGT.Gap.Power.Length.deg_bound
+BGT.Gap.Power.Length.deg_mono
+BGT.Gap.Power.Length.deg_pair
+BGT.Gap.Power.Length.fee_double
+BGT.Gap.Power.Length.fee_mono
+BGT.Gap.Power.Length.large_deg
+BGT.Gap.Power.Length.matrixWeight23
+BGT.Gap.Power.Length.orbit_degree
+BGT.Gap.Power.Length.pays21
+BGT.Gap.Power.Length.pays22
+BGT.Gap.Power.Length.pays23
+BGT.Gap.Power.Length.pays24
+BGT.Gap.Power.Length.pays32
+BGT.Gap.Power.Length.pays_mono
+BGT.Gap.Power.Length.projective_large
+BGT.Gap.Power.Length.small_deg
+BGT.Gap.Power.Length.wide_fee
+BGT.Gap.Power.Length.Earlier.half
+BGT.Gap.Power.Length.Earlier.mono
+BGT.Gap.Power.Length.by_flag
+BGT.Gap.Power.Length.elementary_step
+BGT.Gap.Power.Length.maximal_case
+BGT.Gap.Power.Length.primitive_case
+BGT.Gap.Power.Length.core_bound
+BGT.Gap.Power.Length.earlier
+BGT.Gap.Power.Length.kill_weight
+BGT.Gap.Power.Length.nonscalar
+BGT.Gap.Power.Length.projective
+BGT.Gap.Power.Length.simple_case
+BGT.Gap.Power.Length.step_dimension
+BGT.Gap.Power.Length.field_bound
+BGT.Gap.Power.Length.prime_bound
+BGT.Gap.Power.two_layers
+BGT.Gap.Power.commute_powers
+BGT.Gap.Power.generatedPowers_le
+BGT.Gap.Power.step_le
+BGT.Gap.Power.step_mono
+BGT.Gap.Power.zero_of_prime_powers
+BGT.Gap.Power.first_layer
+BGT.Gap.Power.symbol_pow
+BGT.Gap.Power.trivialMod.bound
+BGT.Gap.Power.trivialMod.descend
+BGT.Gap.Power.trivialMod.shift
+BGT.Gap.Power.zero_symbol
+BGT.Gap.Power.Path.bracket
+BGT.Gap.Power.Path.down
+BGT.Gap.Power.Path.mono
+BGT.Gap.Power.Path.smaller
+BGT.Gap.Power.shortAt.comm
+BGT.Gap.Power.shortAt.mono
+BGT.Gap.Power.Path.stop
+BGT.Gap.Power.Thin.actions
+BGT.Gap.Power.Thin.chain
+BGT.Gap.Power.Thin.derived_eq
+BGT.Gap.Power.Thin.early
+BGT.Gap.Power.Thin.relative
+BGT.Gap.Power.Thin.stationary
+BGT.Gap.Power.shortAt.layer
+BGT.Gap.Power.width_mono
+BGT.Gap.Power.width_succ
+BGT.Gap.Power.Thin.fg
+BGT.Gap.Power.Thin.perfect
+BGT.Gap.Power.Thin.short
+BGT.Gap.Power.Thin.stationary_at
+BGT.Gap.Power.depth_bound
+BGT.Gap.Power.depth_split
+BGT.Gap.Power.generator_budget
+BGT.Gap.Power.product_budget
+BGT.Gap.Power.width_bound
+BGT.Gap.Power.Thin.early_finite_down
+BGT.Gap.Power.Thin.quotient
+BGT.Gap.Power.Thin.reach
+BGT.Gap.Power.Thin.virtually_nilpotent
+BGT.Gap.Power.early_budget
+BGT.Gap.Power.radius_test
+BGT.Gap.Power.PerfectTerm.transfer
+BGT.Gap.Power.term_from_ball
+BGT.Gap.Power.transfer_vn
+BGT.Gap.Power.ResiduallySoluble.perfect
+BGT.Gap.Power.growth_without_term
+BGT.Gap.Power.perfect_inside
+BGT.Gap.Power.SeriesAt.inside
+BGT.Gap.Power.SeriesAt.map
+BGT.Gap.Power.SeriesAt.mono
+BGT.Gap.Power.series_of_short
+BGT.Gap.Power.short_of_series
+BGT.Gap.Power.Common.simple
+BGT.Gap.Power.small_model
+BGT.Gap.Power.square_at_tenth
+BGT.Gap.Power.square_small
+BGT.Gap.Power.tenth_le
+BGT.Gap.Power.tenth_log
+BGT.Gap.Power.tenth_lt
+BGT.Gap.Power.tenth_one
+BGT.Gap.Power.ball_le_order
+BGT.Gap.Power.ball_mono
+BGT.Gap.Power.ball_pos
+BGT.Gap.Power.ball_two
+BGT.Gap.Power.diam_of_cover
+BGT.Gap.Power.walk_of_ball
+BGT.Gap.Power.square_room
+BGT.Gap.Power.Test.Potential.at_minimum
+BGT.Gap.Power.Test.Potential.exists_good
+BGT.Gap.Power.Test.Potential.op_add
+BGT.Gap.Power.Test.Potential.op_total
+BGT.Gap.Power.Test.Potential.quadratic_bound
+BGT.Gap.Power.Test.line_deriv
+BGT.Gap.Power.Test.line_zero
+BGT.Gap.Power.Test.second_nonneg
+BGT.Gap.Power.Test.Potential.deriv_inv_pow
+BGT.Gap.Power.Test.Potential.dot_deriv
+BGT.Gap.Power.Test.Potential.linear_bound
+BGT.Gap.Power.Test.Potential.linear_drop
+BGT.Gap.Power.Test.Potential.op_linear
+BGT.Gap.Power.Test.Potential.op_reciprocal
+BGT.Gap.Power.Test.Potential.Spread.bound
+BGT.Gap.Power.Test.Potential.Spread.cost
+BGT.Gap.Power.Test.Potential.Spread.drop
+BGT.Gap.Power.Test.sum_forced
+BGT.Gap.Power.Test.Form.component
+BGT.Gap.Power.Test.Form.cont
+BGT.Gap.Power.Test.Form.deriv
+BGT.Gap.Power.Test.Form.nonneg
+BGT.Gap.Power.Test.Form.op_shifted
+BGT.Gap.Power.Test.Form.prod
+BGT.Gap.Power.Test.Form.spread
+BGT.Gap.Power.Test.Form.rotate_apply
+BGT.Gap.Power.Test.Form.rotate_energy
+BGT.Gap.Power.Test.Form.rotate_trace
+BGT.Gap.Power.Test.Form.rotate_value
+BGT.Gap.Power.Test.from_signed
+BGT.Gap.Power.Test.back_diag
+BGT.Gap.Power.Test.back_len
+BGT.Gap.Power.Test.back_sym
+BGT.Gap.Power.Test.clip_nonneg
+BGT.Gap.Power.Test.clipped_energy
+BGT.Gap.Power.Test.clipped_rank
+BGT.Gap.Power.Test.clipped_trace
+BGT.Gap.Power.Test.contract_diag
+BGT.Gap.Power.Test.residual_laws
+BGT.Gap.Power.Test.residual_minimal
+BGT.Gap.Power.Test.triangular_tail
+BGT.Gap.Power.Test.retain
+BGT.Gap.Power.Test.slice_energy
+BGT.Gap.Power.Wave.drift_add
+BGT.Gap.Power.Wave.drift_eq
+BGT.Gap.Power.Wave.drift_zero
+BGT.Gap.Power.Wave.pair_bound
+BGT.Gap.Power.Wave.pair_comm
+BGT.Gap.Power.Wave.pair_eq
+BGT.Gap.Power.Wave.pair_step
+BGT.Gap.Power.Wave.step_diff
+BGT.Gap.Power.Wave.support_add
+BGT.Gap.Power.Wave.support_mean
+BGT.Gap.Power.Wave.support_step
+BGT.Gap.Power.Wave.state
+BGT.Gap.Power.Wave.jump_support
+BGT.Gap.Power.Wave.ramp_en
+BGT.Gap.Power.Wave.ramp_jump
+BGT.Gap.Power.Wave.ramp_mass
+BGT.Gap.Power.Wave.ramp_support
+BGT.Gap.Power.Wave.slide
+BGT.Gap.Power.Wave.block
+BGT.Gap.Power.Wave.initial
+BGT.Gap.Power.Wave.Source.positive
+BGT.Gap.Power.Wave.disjoint
+BGT.Gap.Power.Wave.escape
+BGT.Gap.Power.Wave.normalized
+BGT.Gap.Power.Wave.source
+BGT.Gap.Power.Test.Score.first
+BGT.Gap.Power.Test.Score.second
+BGT.Gap.Power.Test.triangle_bound
+BGT.Gap.Power.Test.adjoint
+BGT.Gap.Power.Test.center_dot
+BGT.Gap.Power.Test.center_len
+BGT.Gap.Power.Test.center_zero
+BGT.Gap.Power.Test.peak
+BGT.Gap.Power.Test.test_bound
+BGT.Gap.Power.Test.shifted_increment
+BGT.Gap.Power.Test.shifted_score
+BGT.Gap.Power.Test.count_probes
+BGT.Gap.Power.Displacement.bracket_diff
+BGT.Gap.Power.Displacement.loss_step
+BGT.Gap.Power.compress_lower
+BGT.Gap.Power.compress_one
+BGT.Gap.Power.compress_pair
+BGT.Gap.Power.compress_products
+BGT.Gap.Power.small_power
+BGT.Gap.Power.choose_level
+BGT.Gap.Power.coefficient_at
+BGT.Gap.Power.coefficient_pos
+BGT.Gap.Power.coefficient_small
+BGT.Gap.Power.low_volume
+BGT.Gap.Power.scale_fit
+BGT.Gap.Power.power_room_real
+BGT.Gap.Power.gain_le
+BGT.Gap.Power.gain_ratio
+BGT.Gap.Power.Fractional.bound
+BGT.Gap.Power.Fractional.dim
+BGT.Gap.Power.Fractional.high
+BGT.Gap.Power.Fractional.low
+BGT.Gap.Power.Fractional.positive
+BGT.Gap.Power.Fractional.start
+BGT.Gap.Power.Ratio.First.earlier
+BGT.Gap.Power.Ratio.First.escape
+BGT.Gap.Power.Ratio.First.log_lower
+BGT.Gap.Power.Ratio.First.lower
+BGT.Gap.Power.Ratio.First.miss
+BGT.Gap.Power.Ratio.First.positive
+BGT.Gap.Power.Ratio.First.strict
+BGT.Gap.Power.Ratio.choose_first
+BGT.Gap.Power.Ratio.First.close_radius
+BGT.Gap.Power.Ratio.First.factor
+BGT.Gap.Power.Ratio.First.return_chain
+BGT.Gap.Power.Ratio.First.spend
+BGT.Gap.Power.Ratio.First.trivial
+BGT.Gap.Power.Ratio.pay
+BGT.Gap.Power.Ratio.Data.centers
+BGT.Gap.Power.Ratio.Data.short
+BGT.Gap.Power.Ratio.Realized.short
+BGT.Gap.Power.Ratio.bridge
+BGT.Gap.Power.Ratio.exists_working
+BGT.Gap.Power.Ratio.range
+BGT.Gap.Power.Ratio.Works.series
+BGT.Gap.Power.Ratio.series_of_split
+BGT.Gap.Power.Ratio.digit_room
+BGT.Gap.Power.Ratio.digits
+BGT.Gap.Power.Ratio.rank_of_chain
+BGT.Gap.Power.Ratio.Overlap.alpha
+BGT.Gap.Power.Ratio.Overlap.card_pos
+BGT.Gap.Power.Ratio.Overlap.pair
+BGT.Gap.Power.Ratio.Overlap.sub
+BGT.Gap.Power.Ratio.Overlap.typical
+BGT.Gap.Power.Ratio.short_overlap
+BGT.Gap.Power.Ratio.Overlap.compare
+BGT.Gap.Power.Ratio.Overlap.motion
+BGT.Gap.Power.Ratio.Overlap.power_le
+BGT.Gap.Power.Ratio.Overlap.jump
+BGT.Gap.Power.Ratio.Overlap.shifted
+BGT.Gap.Power.Ratio.Overlap.wave_pair
+BGT.Gap.Power.Ratio.smooth
+BGT.Gap.Power.Ratio.state
+BGT.Gap.Power.Ratio.Overlap.escape
+BGT.Gap.Power.Ratio.Overlap.smooth_wave
+BGT.Gap.Power.Ratio.Overlap.word
+BGT.Gap.Power.Ratio.relative_block
+BGT.Gap.Power.Ratio.drift_scale
+BGT.Gap.Power.Ratio.mean_contraction
+BGT.Gap.Power.Ratio.mean_drift
+BGT.Gap.Power.Ratio.mean_low
+BGT.Gap.Power.Ratio.mean_smul
+BGT.Gap.Power.Ratio.mean_step
+BGT.Gap.Power.Ratio.unit_en
+BGT.Gap.Power.Ratio.Overlap.gain
+BGT.Gap.Power.Ratio.Overlap.normalized
+BGT.Gap.Power.Ratio.double_loss
+BGT.Gap.Power.Ratio.loss
+BGT.Gap.Power.Ratio.neg_direction
+BGT.Gap.Power.Ratio.penalty_nonneg
+BGT.Gap.Power.Ratio.test_budget
+BGT.Gap.Power.Ratio.Overlap.read_pair
+BGT.Gap.Power.Ratio.Overlap.rectangle
+BGT.Gap.Power.Ratio.avg_abs
+BGT.Gap.Power.Ratio.penalty_dot
+BGT.Gap.Power.Ratio.differ
+BGT.Gap.Power.Ratio.left_mean
+BGT.Gap.Power.Ratio.place
+BGT.Gap.Power.Ratio.read
+BGT.Gap.Power.Ratio.read_diff
+BGT.Gap.Power.Ratio.Averaged.gather
+BGT.Gap.Power.Ratio.Averaged.seen
+BGT.Gap.Power.Ratio.product_test
+BGT.Gap.Power.Ratio.shifted_avg
+BGT.Gap.Power.Ratio.step_bound
+BGT.Gap.Power.Ratio.Averaged.peak_score
+BGT.Gap.Power.Ratio.Averaged.bulk
+BGT.Gap.Power.Ratio.Averaged.relative_trace
+BGT.Gap.Power.Ratio.residual_pair
+BGT.Gap.Power.Ratio.residual_power
+BGT.Gap.Power.Ratio.bracket_back
+BGT.Gap.Power.Ratio.bracket_in
+BGT.Gap.Power.Ratio.join_alpha
+BGT.Gap.Power.Ratio.spin_join
+BGT.Gap.Power.Ratio.thick_normal
+BGT.Gap.Power.Ratio.Padded.derived
+BGT.Gap.Power.Ratio.Padded.descend
+BGT.Gap.Power.Ratio.Padded.full
+BGT.Gap.Power.Ratio.Padded.initial
+BGT.Gap.Power.Ratio.Padded.level
+BGT.Gap.Power.Ratio.Padded.lift
+BGT.Gap.Power.Ratio.Padded.pad
+BGT.Gap.Power.Ratio.Padded.steady
+BGT.Gap.Power.Ratio.cell
+BGT.Gap.Power.Ratio.differences
+BGT.Gap.Power.Ratio.log_dense
+BGT.Gap.Power.Ratio.log_dense_power
+BGT.Gap.Power.Ratio.log_image
+BGT.Gap.Power.Ratio.log_power
+BGT.Gap.Power.Ratio.power_sub
+BGT.Gap.Power.Ratio.small_cover
+BGT.Gap.Power.Ratio.small_shift
+BGT.Gap.Power.Ratio.small_square
+BGT.Gap.Power.Ratio.by_two
+BGT.Gap.Power.Ratio.rel_nn
+BGT.Gap.Power.Ratio.eventually_ready
+BGT.Gap.Power.Ratio.witness_eq
+BGT.Gap.Power.Ratio.witness_lt
+BGT.Gap.Power.Ratio.trim
+BGT.Gap.Power.Ratio.full_of_uniform
+BGT.Gap.Power.Ratio.large_conclusion
+BGT.Gap.Power.Ratio.Full.result
+BGT.Gap.Power.Ratio.model_ratio
+BGT.Gap.Power.Ratio.push_powers
+BGT.Gap.Power.Ratio.push_virtual
+BGT.Gap.Power.Ratio.Full.certificate
+BGT.Gap.Power.Ratio.certified_upto
+BGT.Gap.Power.Ratio.exists_complete
+BGT.Gap.Power.Ratio.Meets.double
+BGT.Gap.Power.Ratio.Meets.lift
+BGT.Gap.Power.Ratio.Meets.overlap
+BGT.Gap.Power.Ratio.Meets.shift
+BGT.Gap.Power.Ratio.missing_letter
+BGT.Gap.Power.Ratio.Counted.step
+BGT.Gap.Power.Ratio.same_cover
+BGT.Gap.Power.Ratio.order_long
+BGT.Gap.Power.Ratio.order_parameters
+BGT.Gap.Power.Ratio.OrderRange.bounds
+BGT.Gap.Power.Ratio.OrderRange.tenth_power
+BGT.Gap.Power.Ratio.Full.returns
+BGT.Gap.Power.Ratio.Full.complete
+BGT.Gap.Power.Ratio.gen_ball
+BGT.Gap.Power.Ratio.mark_ball
+BGT.Gap.Power.Ratio.remark_ball
+BGT.Gap.Power.Ratio.remark_ratio
+BGT.Gap.Power.Rotations.Brief.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Brief.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.no_design
+BGT.Gap.Power.Rotations.Brisk.Deep.no_ready
+BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Brisk.Sketch.deep_select
+BGT.Gap.Power.Rotations.Brisk.Deep.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Brisk.Longer.no_ready
+BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Brisk.Sketch.longer_select
+BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Brisk.no_ready
+BGT.Gap.Power.Rotations.Brisk.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Brisk.Sketch.no_design
+BGT.Gap.Power.Rotations.Brisk.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Brisk.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Brisk.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Brisk.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Brisk.rank_cost
+BGT.Gap.Power.Rotations.Brisk.Longer.Sketch.no_design
+BGT.Gap.Power.Rotations.Brisk.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Brisk.Sketch.first_fee
+BGT.Gap.Power.Rotations.Brisk.Sketch.nested_scale
+BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Brisk.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Brisk.Sketch.second_fee
+BGT.Gap.Power.Rotations.Brisk.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Brisk.Sketch.early_payment
+BGT.Gap.Power.Rotations.Brisk.Sketch.ordinary_payment
+BGT.Gap.Power.Rotations.Compact.Deep.Sketch.no_design
+BGT.Gap.Power.Rotations.Compact.Deep.no_ready
+BGT.Gap.Power.Rotations.Compact.Deep.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Compact.Sketch.deep_select
+BGT.Gap.Power.Rotations.Compact.Deep.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Compact.Longer.no_ready
+BGT.Gap.Power.Rotations.Compact.Longer.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Compact.Sketch.longer_select
+BGT.Gap.Power.Rotations.Compact.Longer.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Compact.no_ready
+BGT.Gap.Power.Rotations.Compact.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Compact.Sketch.no_design
+BGT.Gap.Power.Rotations.Compact.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Compact.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Compact.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Compact.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Compact.rank_cost
+BGT.Gap.Power.Rotations.Compact.Longer.Sketch.no_design
+BGT.Gap.Power.Rotations.Compact.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Compact.Sketch.first_fee
+BGT.Gap.Power.Rotations.Compact.Sketch.nested_scale
+BGT.Gap.Power.Rotations.Compact.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Compact.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Compact.Sketch.second_fee
+BGT.Gap.Power.Rotations.Compact.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Compact.Sketch.early_payment
+BGT.Gap.Power.Rotations.Compact.Sketch.ordinary_payment
+BGT.Gap.Power.Rotations.Sketch.density_rescale
+BGT.Gap.Power.Rotations.Sketch.density_threshold
+BGT.Gap.Power.Rotations.Fine.Sketch.early_payment
+BGT.Gap.Power.Rotations.Fine.Sketch.ordinary_payment
+BGT.Gap.Power.Rotations.Fine.Longer.Sketch.no_design
+BGT.Gap.Power.Rotations.Fine.Longer.no_ready
+BGT.Gap.Power.Rotations.Fine.Longer.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Fine.Sketch.longer_select
+BGT.Gap.Power.Rotations.Fine.Longer.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Fine.no_ready
+BGT.Gap.Power.Rotations.Fine.Sketch.no_design
+BGT.Gap.Power.Rotations.Fine.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Fine.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Fine.Pilot.no_ready
+BGT.Gap.Power.Rotations.Fine.Pilot.rank_cost
+BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Fine.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Fine.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Fine.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Fine.rank_cost
+BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.no_design
+BGT.Gap.Power.Rotations.Fine.Pilot.Sketch.projected_packing
+BGT.Gap.Power.Rotations.Fine.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Fine.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Fine.Sketch.first_fee
+BGT.Gap.Power.Rotations.Fine.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Fine.Sketch.second_fee
+BGT.Gap.Power.Rotations.Fine.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Sketch.initial_rescale
+BGT.Gap.Power.Rotations.Latest.Deep.Sketch.no_design
+BGT.Gap.Power.Rotations.Latest.Deep.no_ready
+BGT.Gap.Power.Rotations.Latest.Deep.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Latest.Sketch.deep_select
+BGT.Gap.Power.Rotations.Latest.Deep.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Latest.Longer.no_ready
+BGT.Gap.Power.Rotations.Latest.Longer.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Latest.Sketch.longer_select
+BGT.Gap.Power.Rotations.Latest.Longer.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Latest.no_ready
+BGT.Gap.Power.Rotations.Latest.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Latest.Sketch.no_design
+BGT.Gap.Power.Rotations.Latest.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Latest.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Latest.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Latest.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Latest.rank_cost
+BGT.Gap.Power.Rotations.Latest.Longer.Sketch.no_design
+BGT.Gap.Power.Rotations.Latest.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Latest.Sketch.first_fee
+BGT.Gap.Power.Rotations.Latest.Sketch.nested_scale
+BGT.Gap.Power.Rotations.Latest.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Latest.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Latest.Sketch.second_fee
+BGT.Gap.Power.Rotations.Latest.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Latest.Sketch.early_payment
+BGT.Gap.Power.Rotations.Latest.Sketch.ordinary_payment
+BGT.Gap.Power.Rotations.Narrow.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Narrow.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.NearDeep.Sketch.no_design
+BGT.Gap.Power.Rotations.NearDeep.no_ready
+BGT.Gap.Power.Rotations.NearDeep.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.NearDeep.Sketch.two_ascents
+BGT.Gap.Power.Rotations.NearLast.Sketch.no_design
+BGT.Gap.Power.Rotations.NearLast.no_ready
+BGT.Gap.Power.Rotations.NearLast.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.NearLast.Sketch.two_ascents
+BGT.Gap.Power.Rotations.NearLong.Sketch.no_design
+BGT.Gap.Power.Rotations.NearLong.no_ready
+BGT.Gap.Power.Rotations.NearLong.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.NearLong.Sketch.two_ascents
+BGT.Gap.Power.Rotations.NearNext.Sketch.no_design
+BGT.Gap.Power.Rotations.NearNext.no_ready
+BGT.Gap.Power.Rotations.NearNext.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.NearNext.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Quick.Deep.Sketch.no_design
+BGT.Gap.Power.Rotations.Quick.Deep.no_ready
+BGT.Gap.Power.Rotations.Quick.Deep.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Quick.Sketch.deep_select
+BGT.Gap.Power.Rotations.Quick.Deep.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Quick.Longer.no_ready
+BGT.Gap.Power.Rotations.Quick.Longer.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Quick.Sketch.longer_select
+BGT.Gap.Power.Rotations.Quick.Longer.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Quick.no_ready
+BGT.Gap.Power.Rotations.Quick.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Quick.Sketch.no_design
+BGT.Gap.Power.Rotations.Quick.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Quick.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Quick.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Quick.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Quick.rank_cost
+BGT.Gap.Power.Rotations.Quick.Longer.Sketch.no_design
+BGT.Gap.Power.Rotations.Quick.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Quick.Sketch.first_fee
+BGT.Gap.Power.Rotations.Quick.Sketch.nested_scale
+BGT.Gap.Power.Rotations.Quick.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Quick.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Quick.Sketch.second_fee
+BGT.Gap.Power.Rotations.Quick.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Quick.Sketch.early_payment
+BGT.Gap.Power.Rotations.Quick.Sketch.ordinary_payment
+BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.no_design
+BGT.Gap.Power.Rotations.Shifted.Deep.no_ready
+BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Shifted.Sketch.deep_select
+BGT.Gap.Power.Rotations.Shifted.Deep.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.no_design
+BGT.Gap.Power.Rotations.Shifted.LastPass.no_ready
+BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Shifted.Sketch.last_pass_select
+BGT.Gap.Power.Rotations.Shifted.LastPass.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Shifted.Longer.no_ready
+BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Shifted.Sketch.longer_select
+BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Shifted.no_ready
+BGT.Gap.Power.Rotations.Shifted.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Shifted.Sketch.no_design
+BGT.Gap.Power.Rotations.Shifted.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Shifted.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Shifted.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Shifted.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Shifted.rank_cost
+BGT.Gap.Power.Rotations.Shifted.Longer.Sketch.no_design
+BGT.Gap.Power.Rotations.Shifted.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Shifted.Sketch.first_fee
+BGT.Gap.Power.Rotations.Shifted.Sketch.nested_scale
+BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Shifted.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Shifted.Sketch.second_fee
+BGT.Gap.Power.Rotations.Shifted.Sketch.early_payment
+BGT.Gap.Power.Rotations.Shifted.Sketch.ordinary_payment
+BGT.Gap.Power.Rotations.Shifted.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.no_design
+BGT.Gap.Power.Rotations.Succinct.Deep.no_ready
+BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Succinct.Sketch.deep_select
+BGT.Gap.Power.Rotations.Succinct.Deep.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.no_design
+BGT.Gap.Power.Rotations.Succinct.LastPass.no_ready
+BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Succinct.Sketch.last_pass_select
+BGT.Gap.Power.Rotations.Succinct.LastPass.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Succinct.Longer.no_ready
+BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Succinct.Sketch.longer_select
+BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Succinct.no_ready
+BGT.Gap.Power.Rotations.Succinct.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Succinct.Sketch.no_design
+BGT.Gap.Power.Rotations.Succinct.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Succinct.Sketch.early_payment
+BGT.Gap.Power.Rotations.Succinct.Sketch.ordinary_payment
+BGT.Gap.Power.Rotations.Succinct.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Succinct.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Succinct.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Succinct.rank_cost
+BGT.Gap.Power.Rotations.Succinct.Longer.Sketch.no_design
+BGT.Gap.Power.Rotations.Succinct.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Succinct.Sketch.first_fee
+BGT.Gap.Power.Rotations.Succinct.Sketch.nested_scale
+BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Succinct.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Succinct.Sketch.second_fee
+BGT.Gap.Power.Rotations.Succinct.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Swift.Deep.Sketch.no_design
+BGT.Gap.Power.Rotations.Swift.Deep.no_ready
+BGT.Gap.Power.Rotations.Swift.Deep.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Swift.Sketch.deep_select
+BGT.Gap.Power.Rotations.Swift.Deep.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Swift.Longer.no_ready
+BGT.Gap.Power.Rotations.Swift.Longer.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Swift.Sketch.longer_select
+BGT.Gap.Power.Rotations.Swift.Longer.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Swift.no_ready
+BGT.Gap.Power.Rotations.Swift.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Swift.Sketch.no_design
+BGT.Gap.Power.Rotations.Swift.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Swift.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Swift.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Swift.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Swift.rank_cost
+BGT.Gap.Power.Rotations.Swift.Longer.Sketch.no_design
+BGT.Gap.Power.Rotations.Swift.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Swift.Sketch.first_fee
+BGT.Gap.Power.Rotations.Swift.Sketch.nested_scale
+BGT.Gap.Power.Rotations.Swift.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Swift.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Swift.Sketch.second_fee
+BGT.Gap.Power.Rotations.Swift.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Swift.Sketch.early_payment
+BGT.Gap.Power.Rotations.Swift.Sketch.ordinary_payment
+BGT.Gap.Power.Rotations.Thin.Sketch.early_payment
+BGT.Gap.Power.Rotations.Thin.Sketch.ordinary_payment
+BGT.Gap.Power.Rotations.Thin.Longer.Sketch.no_design
+BGT.Gap.Power.Rotations.Thin.Longer.no_ready
+BGT.Gap.Power.Rotations.Thin.Longer.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Thin.Sketch.longer_select
+BGT.Gap.Power.Rotations.Thin.Longer.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Thin.no_ready
+BGT.Gap.Power.Rotations.Thin.Sketch.no_design
+BGT.Gap.Power.Rotations.Thin.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.Thin.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Thin.Pilot.no_ready
+BGT.Gap.Power.Rotations.Thin.Pilot.rank_cost
+BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.opening_angle_bound
+BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.two_ascents
+BGT.Gap.Power.Rotations.Thin.Sketch.convex_packing
+BGT.Gap.Power.Rotations.Thin.Sketch.rank_floor
+BGT.Gap.Power.Rotations.Thin.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Thin.rank_cost
+BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.no_design
+BGT.Gap.Power.Rotations.Thin.Pilot.Sketch.projected_packing
+BGT.Gap.Power.Rotations.Thin.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Thin.Sketch.fast_fee
+BGT.Gap.Power.Rotations.Thin.Sketch.first_fee
+BGT.Gap.Power.Rotations.Thin.Sketch.pilot_payment
+BGT.Gap.Power.Rotations.Thin.Sketch.second_fee
+BGT.Gap.Power.Rotations.Thin.Sketch.two_ascents
+BGT.Gap.Power.Rotations.TightEnd.Sketch.uniform_packing
+BGT.Gap.Power.Rotations.TightEnd.Sketch.pilot_scale
+BGT.Gap.Power.Rotations.Brief.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Closing.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Faster.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Narrow.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Pace.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Shorter.Sketch.rank_scale
+BGT.Gap.Power.Rotations.TightEnd.Sketch.rank_scale
+BGT.Gap.Power.Rotations.Front.Bounded.fine
+BGT.Gap.Power.Rotations.Front.projected_price
+BGT.Gap.Power.Rotations.Front.corner_price
+BGT.Gap.Power.Rotations.Front.economy
+BGT.Gap.Power.Rotations.Front.Case.large
+BGT.Gap.Power.Rotations.Front.Trouble.reduced
+BGT.Gap.Power.Rotations.Front.Plan.opening
+BGT.Gap.Power.Rotations.Front.previous_plan
+BGT.Gap.Power.Rotations.Front.second_plan
+BGT.Gap.Power.Rotations.Front.plan_comparison
+BGT.Gap.Power.Rotations.Front.pair_mul
+BGT.Gap.Power.Rotations.Front.Model.actions
+BGT.Gap.Power.Rotations.Front.Model.detect
+BGT.Gap.Power.Rotations.Front.Leaves.merge
+BGT.Gap.Power.Rotations.Front.freeze
+BGT.Gap.Power.Rotations.Front.cascade
+BGT.Gap.Power.Rotations.Front.dichotomy
+BGT.Gap.Power.Rotations.Front.Narrow.gap
+BGT.Gap.Power.Rotations.Front.Case.shadow
+BGT.Gap.Power.Rotations.Front.Approx.admits
+BGT.Gap.Power.Rotations.Front.Model.cluster_limit
+BGT.Gap.Power.Rotations.Front.Grid.exclude
+BGT.Gap.Power.Rotations.Front.Grid.forbid
+BGT.Gap.Power.Rotations.Front.Grid.no_leaves
+BGT.Gap.Power.Rotations.Front.Grid.find
+BGT.Gap.Power.Rotations.Front.previous_window
+BGT.Gap.Power.Rotations.Front.second_window
+BGT.Gap.Power.Rotations.Front.Prior.proportional
+BGT.Gap.Power.Rotations.Front.build_grid
+BGT.Gap.Power.Rotations.Front.max_error
+BGT.Gap.Power.Rotations.Front.margins
+BGT.Gap.Power.Rotations.Front.Case.select
+BGT.Gap.Power.Rotations.Front.Case.core
+BGT.Gap.Power.Rotations.Front.Plan.bottleneck
+BGT.Gap.Power.Rotations.Front.previous_reduction
+BGT.Gap.Power.Rotations.Front.second_reduction
+BGT.Gap.Power.Rotations.Front.Model.represent
+BGT.Gap.Power.Rotations.Front.Capped.both
+BGT.Gap.Power.Rotations.Front.Controlled.merge
+BGT.Gap.Power.Rotations.Front.Force
+BGT.Gap.Power.Rotations.Front.charge_all
+BGT.Gap.Power.Rotations.Front.test_all
+BGT.Gap.Power.Rotations.Front.Capped.count
+BGT.Gap.Power.Rotations.Front.Model.count_marked
+BGT.Gap.Power.Rotations.Front.Grid.exclude_part
+BGT.Gap.Power.Rotations.Front.Grid.forbid_part
+BGT.Gap.Power.Rotations.Front.Grid.no_control
+BGT.Gap.Power.Rotations.Front.Grid.find_hit
+BGT.Gap.Power.Rotations.Front.Base.total_part
+BGT.Gap.Power.Rotations.Front.Case.choose_block
+BGT.Gap.Power.Rotations.Front.Case.rich
+BGT.Gap.Power.Rotations.Front.Plan.obstacle
+BGT.Gap.Power.Rotations.Front.previous_obstacle
+BGT.Gap.Power.Rotations.Front.second_obstacle
+BGT.Gap.Power.Rotations.Front.uncapped
+BGT.Gap.Power.Rotations.Front.Approx.word
+BGT.Gap.Power.Rotations.Front.Force.two
+BGT.Gap.Power.Rotations.Front.Force.quiet
+BGT.Gap.Power.Rotations.Front.Force.near_corner
+BGT.Gap.Power.Rotations.Front.Force.tracked
+BGT.Gap.Power.Rotations.Front.track_relatives
+BGT.Gap.Power.Rotations.Front.Quiet.moves
+BGT.Gap.Power.Rotations.Front.track_packed
+BGT.Gap.Power.Rotations.Front.inner_displacement
+BGT.Gap.Power.Rotations.Front.Force.constrained
+BGT.Gap.Power.Rotations.Front.Grid.direct
+BGT.Gap.Power.Rotations.Front.next_profile
+BGT.Gap.Power.Rotations.Front.Base.endpt_p
+BGT.Gap.Power.Rotations.Front.Base.total_part_p
+BGT.Gap.Power.Rotations.Front.Prior.proportional_p
+BGT.Gap.Power.Rotations.Front.build_grid_p
+BGT.Gap.Power.Rotations.Front.max_error_p
+BGT.Gap.Power.Rotations.Front.margins_p
+BGT.Gap.Power.Rotations.Front.Case.choose_block_p
+BGT.Gap.Power.Rotations.Front.Earlier.cap
+BGT.Gap.Power.Rotations.Front.Case.stage
+BGT.Gap.Power.Rotations.Front.next_15
+BGT.Gap.Power.Rotations.Front.price_labels
+BGT.Gap.Power.Rotations.Front.Resists.stable
+BGT.Gap.Power.Rotations.Front.Stage.powers
+BGT.Gap.Power.Rotations.Front.Stage.scalar
+BGT.Gap.Power.Rotations.Front.Chosen.size
+BGT.Gap.Power.Rotations.Front.Chosen.cells_all
+BGT.Gap.Power.Rotations.Front.Chosen.family
+BGT.Gap.Power.Rotations.Front.field_capture
+BGT.Gap.Power.Rotations.Front.Chosen.quiet
+BGT.Gap.Power.Rotations.Front.Chosen.capture
+BGT.Gap.Power.Rotations.Front.simultaneous
+BGT.Gap.Power.Rotations.Front.Chosen.simultaneous
+BGT.Gap.Power.Rotations.Front.Chosen.lifted
+BGT.Gap.Power.Rotations.Front.reach_lower
+BGT.Gap.Power.Rotations.Front.Chosen.long_fit
+BGT.Gap.Power.Rotations.Front.Chosen.long_cover
+BGT.Gap.Power.Rotations.Front.Chosen.residual
+BGT.Gap.Power.Rotations.Front.Remains.scalar
+BGT.Gap.Power.Rotations.Front.next_field
+BGT.Gap.Power.Rotations.Front.rank_increment
+BGT.Gap.Power.Rotations.Front.AlmostIn.rank_sum
+BGT.Gap.Power.Rotations.Front.AlmostIn.merge_rank
+BGT.Gap.Power.Rotations.Front.AlmostIn.merge_away
+BGT.Gap.Power.Rotations.Front.AlmostIn.merge_capture
+BGT.Gap.Power.Rotations.Front.AlmostIn.extra_fixed
+BGT.Gap.Power.Rotations.Front.AlmostIn.merge_fixed
+BGT.Gap.Power.Rotations.Front.merge_field
+BGT.Gap.Power.Rotations.Front.select_window
+BGT.Gap.Power.Rotations.Front.WindowAt.capture
+BGT.Gap.Power.Rotations.Front.Extension.residual_rank
+BGT.Gap.Power.Rotations.Front.rank_width
+BGT.Gap.Power.Rotations.Front.rank_adjacent
+BGT.Gap.Power.Rotations.Front.FieldData.rank_choice
+BGT.Gap.Power.Rotations.Front.FieldData.rank_fixed
+BGT.Gap.Power.Rotations.Front.Selected.extension
+BGT.Gap.Power.Rotations.Front.Selected.additional
+BGT.Gap.Power.Rotations.Front.Selected.small
+BGT.Gap.Power.Rotations.Front.support_cut
+BGT.Gap.Power.Rotations.Front.gram_projection
+BGT.Gap.Power.Rotations.Front.residual_cut
+BGT.Gap.Power.Rotations.Front.FieldData.test_room
+BGT.Gap.Power.Rotations.Front.Selected.rank_error
+BGT.Gap.Power.Rotations.Front.Selected.scalar
+BGT.Gap.Power.Rotations.Front.scalar_small
+BGT.Gap.Power.Rotations.Front.harmonic_rank
+BGT.Gap.Power.Rotations.Front.Selected.harmonic
+BGT.Gap.Power.Rotations.Front.shrink_record
+BGT.Gap.Power.Rotations.Front.fix_matrix
+BGT.Gap.Power.Rotations.Front.Selected.matrix_space
+BGT.Gap.Power.Rotations.Front.crossed
+BGT.Gap.Power.Rotations.Front.potential_step
+BGT.Gap.Power.Rotations.Front.fourth_sum_shift
+BGT.Gap.Power.Rotations.Front.fourth_sum
+BGT.Gap.Power.Rotations.Front.gram_sum
+BGT.Gap.Power.Rotations.Front.ApproxRank.quadratic
+BGT.Gap.Power.Rotations.Front.ApproxRank.shrink
+BGT.Gap.Power.Rotations.Front.rank_all
+BGT.Gap.Power.Rotations.Front.rank_line
+BGT.Gap.Power.Rotations.Front.rank_mass
+BGT.Gap.Power.Rotations.Front.fourth_mass
+BGT.Gap.Power.Rotations.Front.Selected.pair_mass
+BGT.Gap.Power.Rotations.Front.cut_bound
+BGT.Gap.Power.Rotations.Front.peak_control
+BGT.Gap.Power.Rotations.Front.peak_budget
+BGT.Gap.Power.Rotations.Front.Selected.enlarge
+BGT.Gap.Power.Rotations.Front.Selected.captured
+BGT.Gap.Power.Rotations.Front.Selected.one_slot
+BGT.Gap.Power.Rotations.Front.slot_cov
+BGT.Gap.Power.Rotations.Front.Decomposes.partial_trace
+BGT.Gap.Power.Rotations.Front.move_of_test
+BGT.Gap.Power.Rotations.Front.Decomposes.slot_fixed
+BGT.Gap.Power.Rotations.Front.slot_dominate
+BGT.Gap.Power.Rotations.Front.Selected.slot
+BGT.Gap.Power.Rotations.Front.Selected.pair_slots
+BGT.Gap.Power.Rotations.Front.weighted_at
+BGT.Gap.Power.Rotations.Front.decomp_diag
+BGT.Gap.Power.Rotations.Front.packet_low
+BGT.Gap.Power.Rotations.Front.compress_packet
+BGT.Gap.Power.Rotations.Front.cut_positive
+BGT.Gap.Power.Rotations.Front.packet_cut
+BGT.Gap.Power.Rotations.Front.clip_norm
+BGT.Gap.Power.Rotations.Front.clip_adjoint
+BGT.Gap.Power.Rotations.Front.Selected.compress_pair
+BGT.Gap.Power.Rotations.Front.pair_budget
+BGT.Gap.Power.Rotations.Front.pair_save
+BGT.Gap.Power.Rotations.Front.Selected.pair_purity
+BGT.Gap.Power.Rotations.Front.FieldData.pair_projection
+BGT.Gap.Power.Rotations.Front.trace_tilt
+BGT.Gap.Power.Rotations.Front.trace_tilt_mean
+BGT.Gap.Power.Rotations.Front.tilt_cov
+BGT.Gap.Power.Rotations.Front.tilt_shrink
+BGT.Gap.Power.Rotations.Front.mean_limit
+BGT.Gap.Power.Rotations.Front.turn_pick
+BGT.Gap.Power.Rotations.Front.orient_length
+BGT.Gap.Power.Rotations.Front.orient_law
+BGT.Gap.Power.Rotations.Front.orient_count
+BGT.Gap.Power.Rotations.Front.orient_box
+BGT.Gap.Power.Rotations.Front.clock_add
+BGT.Gap.Power.Rotations.Front.FieldData.later
+BGT.Gap.Power.Rotations.Front.FieldData.positive
+BGT.Gap.Power.Rotations.Front.FieldData.orient
+BGT.Gap.Power.Rotations.Front.FieldData.clock_slot
+BGT.Gap.Power.Rotations.Front.tilt_fit
+BGT.Gap.Power.Rotations.Front.normalize_fix
+BGT.Gap.Power.Rotations.Front.FieldData.turning
+BGT.Gap.Power.Rotations.Front.quiet_pair
+BGT.Gap.Power.Rotations.Front.end_record
+BGT.Gap.Power.Rotations.Front.Turning.repeat
+BGT.Gap.Power.Rotations.Front.turn_small
+BGT.Gap.Power.Rotations.Front.turn_fee_fit
+BGT.Gap.Power.Rotations.Front.turn_close
+BGT.Gap.Power.Rotations.Front.factor_close
+BGT.Gap.Power.Rotations.Front.Turning.no_records
+BGT.Gap.Power.Rotations.Front.Turning.rotated
+BGT.Gap.Power.Rotations.Front.probe_large
+BGT.Gap.Power.Rotations.Front.probe_power
+BGT.Gap.Power.Rotations.Front.probe_fee
+BGT.Gap.Power.Rotations.Front.probe_margin
+BGT.Gap.Power.Rotations.Front.probes_short
+BGT.Gap.Power.Rotations.Front.Turning.tracks
+BGT.Gap.Power.Rotations.Front.Turning.probe_cell
+BGT.Gap.Power.Rotations.Front.probe_output
+BGT.Gap.Power.Rotations.Front.Visible.image
+BGT.Gap.Power.Rotations.Front.image_record
+BGT.Gap.Power.Rotations.Front.probe_resolution
+BGT.Gap.Power.Rotations.Front.probe_factor
+BGT.Gap.Power.Rotations.Front.Turning.no_sample
+BGT.Gap.Power.Rotations.Front.Spread.lower
+BGT.Gap.Power.Rotations.Front.FieldData.spectral_room
+BGT.Gap.Power.Rotations.Front.FieldData.spread_lower
+BGT.Gap.Power.Rotations.Front.sample_fit
+BGT.Gap.Power.Rotations.Front.probe_headroom
+BGT.Gap.Power.Rotations.Front.lower_displacement
+BGT.Gap.Power.Rotations.Front.sample_lower
+BGT.Gap.Power.Rotations.Front.FieldData.visible
+BGT.Gap.Power.Rotations.Front.sample_error
+BGT.Gap.Power.Rotations.Front.sign_list
+BGT.Gap.Power.Rotations.Front.raw_total
+BGT.Gap.Power.Rotations.Front.raw_cov
+BGT.Gap.Power.Rotations.Front.variance_budget
+BGT.Gap.Power.Rotations.Front.FieldData.sign_criterion
+BGT.Gap.Power.Rotations.Front.trace_little
+BGT.Gap.Power.Rotations.Front.flat_spread
+BGT.Gap.Power.Rotations.Front.trace_shift
+BGT.Gap.Power.Rotations.Front.nearby_spread
+BGT.Gap.Power.Rotations.Front.flat_room
+BGT.Gap.Power.Rotations.Front.shift_flat
+BGT.Gap.Power.Rotations.Front.level_nonneg
+BGT.Gap.Power.Rotations.Front.level_series
+BGT.Gap.Power.Rotations.Front.screen_norm
+BGT.Gap.Power.Rotations.Front.sign_sum
+BGT.Gap.Power.Rotations.Front.few_probes
+BGT.Gap.Power.Rotations.Front.few_budget
+BGT.Gap.Power.Rotations.Front.FieldData.low_orders
+BGT.Gap.Power.Rotations.Front.raw_transport
+BGT.Gap.Power.Rotations.Front.raw_clip
+BGT.Gap.Power.Rotations.Front.raw_harmonic
+BGT.Gap.Power.Rotations.Front.raw_rows
+BGT.Gap.Power.Rotations.Front.reframe_rows_off
+BGT.Gap.Power.Rotations.Front.one_mask
+BGT.Gap.Power.Rotations.Front.one_purity
+BGT.Gap.Power.Rotations.Front.Selected.one_variance
+BGT.Gap.Power.Rotations.Front.Selected.force_triple
+BGT.Gap.Power.Rotations.Front.WindowAt.reduce
+BGT.Gap.Power.Rotations.Front.Selected.tight
+BGT.Gap.Power.Rotations.Front.wide_budget
+BGT.Gap.Power.Rotations.Front.Selected.wide_small
+BGT.Gap.Power.Rotations.Front.band_quad
+BGT.Gap.Power.Rotations.Front.trace_band
+BGT.Gap.Power.Rotations.Front.band_rank
+BGT.Gap.Power.Rotations.Front.band_spread
+BGT.Gap.Power.Rotations.Front.pass_budget
+BGT.Gap.Power.Rotations.Front.pass_room
+BGT.Gap.Power.Rotations.Front.Selected.wide_spread
+BGT.Gap.Power.Rotations.Front.Steady.relax
+BGT.Gap.Power.Rotations.Front.Steady.tracks
+BGT.Gap.Power.Rotations.Front.Steady.first
+BGT.Gap.Power.Rotations.Front.Steady.pairs
+BGT.Gap.Power.Rotations.Front.Steady.twin
+BGT.Gap.Power.Rotations.Front.Selected.time_cost
+BGT.Gap.Power.Rotations.Front.Selected.steady_triple
+BGT.Gap.Power.Rotations.Front.full_screen
+BGT.Gap.Power.Rotations.Front.Selected.forbid_cuts
+BGT.Gap.Power.Rotations.Front.raw_gram
+BGT.Gap.Power.Rotations.Front.raw_unit
+BGT.Gap.Power.Rotations.Front.weighted_energy
+BGT.Gap.Power.Rotations.Front.trace_loss
+BGT.Gap.Power.Rotations.Front.tuple_energy
+BGT.Gap.Power.Rotations.Front.Mixing.lower
+BGT.Gap.Power.Rotations.Front.weight_vector
+BGT.Gap.Power.Rotations.Front.mixture_mono
+BGT.Gap.Power.Rotations.Front.Mixing.linear
+BGT.Gap.Power.Rotations.Front.sq_inner_bound
+BGT.Gap.Power.Rotations.Front.FrameBound.of_sum
+BGT.Gap.Power.Rotations.Front.FrameBound.op
+BGT.Gap.Power.Rotations.Front.Mixing.slices
+BGT.Gap.Power.Rotations.Front.Mixing.frame
+BGT.Gap.Power.Rotations.Front.Mixing.slots
+BGT.Gap.Power.Rotations.Front.sum_inner_square
+BGT.Gap.Power.Rotations.Front.operator_sum
+BGT.Gap.Power.Rotations.Front.TripleFlat.row
+BGT.Gap.Power.Rotations.Front.TripleFlat.column
+BGT.Gap.Power.Rotations.Front.double_pairing
+BGT.Gap.Power.Rotations.Front.double_vector
+BGT.Gap.Power.Rotations.Front.double_left
+BGT.Gap.Power.Rotations.Front.double_mass
+BGT.Gap.Power.Rotations.Front.TripleFlat.direct
+BGT.Gap.Power.Rotations.Front.hit_eval
+BGT.Gap.Power.Rotations.Front.double_middle
+BGT.Gap.Power.Rotations.Front.double_last
+BGT.Gap.Power.Rotations.Front.TripleFlat.hit_total
+BGT.Gap.Power.Rotations.Front.TripleFlat.middle
+BGT.Gap.Power.Rotations.Front.TripleFlat.last
+BGT.Gap.Power.Rotations.Front.TripleFlat.first_sq
+BGT.Gap.Power.Rotations.Front.TripleFlat.next_sq
+BGT.Gap.Power.Rotations.Front.double_flip
+BGT.Gap.Power.Rotations.Front.TripleFlat.output
+BGT.Gap.Power.Rotations.Front.lin_entry
+BGT.Gap.Power.Rotations.Front.lin_norm
+BGT.Gap.Power.Rotations.Front.double_first_vector
+BGT.Gap.Power.Rotations.Front.double_second_vector
+BGT.Gap.Power.Rotations.Front.double_third_vector
+BGT.Gap.Power.Rotations.Front.TripleFlat.first_vector
+BGT.Gap.Power.Rotations.Front.TripleFlat.middle_vector
+BGT.Gap.Power.Rotations.Front.TripleFlat.last_vector
+BGT.Gap.Power.Rotations.Front.tile_bound
+BGT.Gap.Power.Rotations.Front.vector_cut
+BGT.Gap.Power.Rotations.Front.reverse_frame
+BGT.Gap.Power.Rotations.Front.scalar_cut
+BGT.Gap.Power.Rotations.Front.ThreeIndex.swap
+BGT.Gap.Power.Rotations.Front.ThreeIndex.last
+BGT.Gap.Power.Rotations.Front.ThreeIndex.coop
+BGT.Gap.Power.Rotations.Front.ThreeIndex.bounds
+BGT.Gap.Power.Rotations.Front.ThreeIndex.index
+BGT.Gap.Power.Rotations.Front.TripleFlat.cuts
+BGT.Gap.Power.Rotations.Front.ThreeIndex.sum
+BGT.Gap.Power.Rotations.Front.ThreeIndex.energy
+BGT.Gap.Power.Rotations.Front.TripleFlat.first_bound
+BGT.Gap.Power.Rotations.Front.scale_energy
+BGT.Gap.Power.Rotations.Front.FrameBound.scale
+BGT.Gap.Power.Rotations.Front.scale_purity
+BGT.Gap.Power.Rotations.Front.Steady.scale
+BGT.Gap.Power.Rotations.Front.normalization
+BGT.Gap.Power.Rotations.Front.normalization_cut
+BGT.Gap.Power.Rotations.Front.normalization_margin
+BGT.Gap.Power.Rotations.Front.normalized_tensor
+BGT.Gap.Power.Rotations.Front.normal_motion
+BGT.Gap.Power.Rotations.Front.enough_mass
+BGT.Gap.Power.Rotations.Front.ThreeIndex.card
+BGT.Gap.Power.Rotations.Front.Selected.no_fourth
+BGT.Gap.Power.Rotations.Front.lone_eq
+BGT.Gap.Power.Rotations.Front.lone_chart
+BGT.Gap.Power.Rotations.Front.Listed.coord
+BGT.Gap.Power.Rotations.Front.Listed.energy
+BGT.Gap.Power.Rotations.Front.lone_three
+BGT.Gap.Power.Rotations.Front.Listed.twin
+BGT.Gap.Power.Rotations.Front.twin_support
+BGT.Gap.Power.Rotations.Front.Selected.no_listed
+BGT.Gap.Power.Rotations.Front.choose_pair
+BGT.Gap.Power.Rotations.Front.TwoIndex.swap
+BGT.Gap.Power.Rotations.Front.TwoIndex.read
+BGT.Gap.Power.Rotations.Front.TwoIndex.listed
+BGT.Gap.Power.Rotations.Front.TwoIndex.source_energy
+BGT.Gap.Power.Rotations.Front.columns_energy
+BGT.Gap.Power.Rotations.Front.TwoIndex.mixing
+BGT.Gap.Power.Rotations.Front.Selected.no_triple_flat
+BGT.Gap.Power.Rotations.Front.TwoIndex.diff
+BGT.Gap.Power.Rotations.Front.vacant_ne
+BGT.Gap.Power.Rotations.Front.TwoIndex.combine
+BGT.Gap.Power.Rotations.Front.TwoIndex.single
+BGT.Gap.Power.Rotations.Front.TwoIndex.flip
+BGT.Gap.Power.Rotations.Front.TwoIndex.across
+BGT.Gap.Power.Rotations.Front.slot_acts
+BGT.Gap.Power.Rotations.Front.Selected.moving_slots
+BGT.Gap.Power.Rotations.Front.TwoIndex.pair
+BGT.Gap.Power.Rotations.Front.TwoIndex.gate
+BGT.Gap.Power.Rotations.Front.TwoIndex.masked
+BGT.Gap.Power.Rotations.Front.TwoIndex.project
+BGT.Gap.Power.Rotations.Front.masked_energy
+BGT.Gap.Power.Rotations.Front.Selected.projected_slices
+BGT.Gap.Power.Rotations.Front.Selected.screened_bound
+BGT.Gap.Power.Rotations.Front.front_error
+BGT.Gap.Power.Rotations.Front.swap_action
+BGT.Gap.Power.Rotations.Front.clip_sides
+BGT.Gap.Power.Rotations.Front.clip_error
+BGT.Gap.Power.Rotations.Front.clip_comm
+BGT.Gap.Power.Rotations.Front.first_packed
+BGT.Gap.Power.Rotations.Front.motion_regroup
+BGT.Gap.Power.Rotations.Front.motion_mask
+BGT.Gap.Power.Rotations.Front.Steady.mask
+BGT.Gap.Power.Rotations.Front.two_masks
+BGT.Gap.Power.Rotations.Front.Steady.twice
+BGT.Gap.Power.Rotations.Front.Selected.no_harmonic
+BGT.Gap.Power.Rotations.Front.Angled.divide
+BGT.Gap.Power.Rotations.Front.proj_inner_bound
+BGT.Gap.Power.Rotations.Front.Angled.total
+BGT.Gap.Power.Rotations.Front.Angled.outer
+BGT.Gap.Power.Rotations.Front.Angled.inner
+BGT.Gap.Power.Rotations.Front.Angled.motion
+BGT.Gap.Power.Rotations.Front.first_space_apply
+BGT.Gap.Power.Rotations.Front.first_space_orth
+BGT.Gap.Power.Rotations.Front.first_space_equiv
+BGT.Gap.Power.Rotations.Front.joint_left
+BGT.Gap.Power.Rotations.Front.joint_right
+BGT.Gap.Power.Rotations.Front.joint_norm
+BGT.Gap.Power.Rotations.Front.joint_close
+BGT.Gap.Power.Rotations.Front.joint_move
+BGT.Gap.Power.Rotations.Front.FieldData.rank_ratio
+BGT.Gap.Power.Rotations.Front.FieldData.insertion_cost
+BGT.Gap.Power.Rotations.Front.FieldData.insertion_cap
+BGT.Gap.Power.Rotations.Front.FieldData.insertion_angle
+BGT.Gap.Power.Rotations.Front.FieldData.projection_cap
+BGT.Gap.Power.Rotations.Front.read_energy
+BGT.Gap.Power.Rotations.Front.read_cov
+BGT.Gap.Power.Rotations.Front.read_steady
+BGT.Gap.Power.Rotations.Front.spread_after
+BGT.Gap.Power.Rotations.Front.Selected.stable_inserts
+BGT.Gap.Power.Rotations.Front.Selected.joint_tensor
+BGT.Gap.Power.Rotations.Front.Selected.joint_price
+BGT.Gap.Power.Rotations.Front.Selected.low_residual
+BGT.Gap.Power.Rotations.Front.slot_defect
+BGT.Gap.Power.Rotations.Front.poly_under
+BGT.Gap.Power.Rotations.Front.cut_factor
+BGT.Gap.Power.Rotations.Front.cut_flat
+BGT.Gap.Power.Rotations.Front.FieldData.one_removal
+BGT.Gap.Power.Rotations.Front.Removal.repeat
+BGT.Gap.Power.Rotations.Front.Selected.capture_price
+BGT.Gap.Power.Rotations.Front.Selected.low_removal
+BGT.Gap.Power.Rotations.Front.repeat_price
+BGT.Gap.Power.Rotations.Front.repeat_decay
+BGT.Gap.Power.Rotations.Front.repeat_fit
+BGT.Gap.Power.Rotations.Front.repeat_small
+BGT.Gap.Power.Rotations.Front.Selected.low_fit
+BGT.Gap.Power.Rotations.Front.Selected.masked_bound
+BGT.Gap.Power.Rotations.Front.Selected.small_tests
+BGT.Gap.Power.Rotations.Front.Selected.many_tests
+BGT.Gap.Power.Rotations.Front.eigen_nest
+BGT.Gap.Power.Rotations.Front.aligned_index
+BGT.Gap.Power.Rotations.Front.align_two
+BGT.Gap.Power.Rotations.Front.aligned_extra_count
+BGT.Gap.Power.Rotations.Front.smaller_trace
+BGT.Gap.Power.Rotations.Front.supported_fee
+BGT.Gap.Power.Rotations.Front.close_with_fee
+BGT.Gap.Power.Rotations.Front.dim_ceiling
+BGT.Gap.Power.Rotations.Front.growing_tail
+BGT.Gap.Power.Rotations.Front.growing_dust
+BGT.Gap.Power.Rotations.Front.growing_price
+BGT.Gap.Power.Rotations.Front.growing_probes
+BGT.Gap.Power.Rotations.Front.growing_rate
+BGT.Gap.Power.Rotations.Front.FieldData.growing_sum
+BGT.Gap.Power.Rotations.Front.Selected.high_residual
+BGT.Gap.Power.Rotations.Front.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.FieldData.full_removal
+BGT.Gap.Power.Rotations.Front.order_min
+BGT.Gap.Power.Rotations.Front.order_positive
+BGT.Gap.Power.Rotations.Front.order_recur
+BGT.Gap.Power.Rotations.Front.order_pay
+BGT.Gap.Power.Rotations.Front.order_start
+BGT.Gap.Power.Rotations.Front.order_spend
+BGT.Gap.Power.Rotations.Front.OrderMove.six
+BGT.Gap.Power.Rotations.Front.order_zero
+BGT.Gap.Power.Rotations.Front.order_parts
+BGT.Gap.Power.Rotations.Front.order_branch
+BGT.Gap.Power.Rotations.Front.order_step
+BGT.Gap.Power.Rotations.Front.order_move
+BGT.Gap.Power.Rotations.Front.order_cycles
+BGT.Gap.Power.Rotations.Front.order_exact
+BGT.Gap.Power.Rotations.Front.order_invariant
+BGT.Gap.Power.Rotations.Front.law_span
+BGT.Gap.Power.Rotations.Front.FieldData.short_comparison
+BGT.Gap.Power.Rotations.Front.law_columns
+BGT.Gap.Power.Rotations.Front.FieldData.column_error
+BGT.Gap.Power.Rotations.Front.FieldData.test_moments
+BGT.Gap.Power.Rotations.Front.law_accuracy
+BGT.Gap.Power.Rotations.Front.FieldData.design
+BGT.Gap.Power.Rotations.Front.root_window
+BGT.Gap.Power.Rotations.Front.RootWindow.upper
+BGT.Gap.Power.Rotations.Front.RootWindow.lower
+BGT.Gap.Power.Rotations.Front.RootWindow.order
+BGT.Gap.Power.Rotations.Front.RootWindow.precision
+BGT.Gap.Power.Rotations.Front.FieldDesign.moments
+BGT.Gap.Power.Rotations.Front.pulse_ranks
+BGT.Gap.Power.Rotations.Front.root_coeff
+BGT.Gap.Power.Rotations.Front.noise_floor
+BGT.Gap.Power.Rotations.Front.pulse_noise
+BGT.Gap.Power.Rotations.Front.pulse_size
+BGT.Gap.Power.Rotations.Front.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.FieldDesign.pulse_cut
+BGT.Gap.Power.Rotations.Front.pulse_span
+BGT.Gap.Power.Rotations.Front.FieldDesign.atom
+BGT.Gap.Power.Rotations.Front.FieldData.pulse_pack
+BGT.Gap.Power.Rotations.Front.FieldDesign.off_line
+BGT.Gap.Power.Rotations.Front.FieldDesign.off_difference
+BGT.Gap.Power.Rotations.Front.LineScalar.line
+BGT.Gap.Power.Rotations.Front.LineScalar.comm
+BGT.Gap.Power.Rotations.Front.line_scalar
+BGT.Gap.Power.Rotations.Front.scaled_line
+BGT.Gap.Power.Rotations.Front.off_bound
+BGT.Gap.Power.Rotations.Front.polar_test
+BGT.Gap.Power.Rotations.Front.line_compare
+BGT.Gap.Power.Rotations.Front.gate_total
+BGT.Gap.Power.Rotations.Front.in_field_space
+BGT.Gap.Power.Rotations.Front.line_trace
+BGT.Gap.Power.Rotations.Front.total_test
+BGT.Gap.Power.Rotations.Front.twist_cancel
+BGT.Gap.Power.Rotations.Front.conjugate_entry
+BGT.Gap.Power.Rotations.Front.quiet_corner
+BGT.Gap.Power.Rotations.Front.quiet_budget
+BGT.Gap.Power.Rotations.Front.quiet_absorb
+BGT.Gap.Power.Rotations.Front.FieldDesign.quiet_step
+BGT.Gap.Power.Rotations.Front.turn_norm
+BGT.Gap.Power.Rotations.Front.error_reversed
+BGT.Gap.Power.Rotations.Front.turn_first
+BGT.Gap.Power.Rotations.Front.turn_pair
+BGT.Gap.Power.Rotations.Front.near_positive
+BGT.Gap.Power.Rotations.Front.turn_lower
+BGT.Gap.Power.Rotations.Front.comm_pairing
+BGT.Gap.Power.Rotations.Front.error_offset
+BGT.Gap.Power.Rotations.Front.turn_reverse
+BGT.Gap.Power.Rotations.Front.turn_word
+BGT.Gap.Power.Rotations.Front.inner_word
+BGT.Gap.Power.Rotations.Front.inner_offset
+BGT.Gap.Power.Rotations.Front.inner_error
+BGT.Gap.Power.Rotations.Front.OnBall.relax
+BGT.Gap.Power.Rotations.Front.OnBall.mul
+BGT.Gap.Power.Rotations.Front.OnBall.inv
+BGT.Gap.Power.Rotations.Front.OnBall.conj
+BGT.Gap.Power.Rotations.Front.BallWord.relax
+BGT.Gap.Power.Rotations.Front.BallWord.turn
+BGT.Gap.Power.Rotations.Front.OnBall.turn
+BGT.Gap.Power.Rotations.Front.turn_scale
+BGT.Gap.Power.Rotations.Front.turn_recover
+BGT.Gap.Power.Rotations.Front.turn_induction
+BGT.Gap.Power.Rotations.Front.turn_depth
+BGT.Gap.Power.Rotations.Front.turn_price
+BGT.Gap.Power.Rotations.Front.turn_root
+BGT.Gap.Power.Rotations.Front.near_pair
+BGT.Gap.Power.Rotations.Front.adjoint_test
+BGT.Gap.Power.Rotations.Front.adjoint_witness
+BGT.Gap.Power.Rotations.Front.shift_pair
+BGT.Gap.Power.Rotations.Front.back_op
+BGT.Gap.Power.Rotations.Front.adjoint_estimate
+BGT.Gap.Power.Rotations.Front.pair_fourth
+BGT.Gap.Power.Rotations.Front.pair_margin
+BGT.Gap.Power.Rotations.Front.BallWord.inv
+BGT.Gap.Power.Rotations.Front.BallWord.conj
+BGT.Gap.Power.Rotations.Front.shifted_size
+BGT.Gap.Power.Rotations.Front.BallWord.near_conjugates
+BGT.Gap.Power.Rotations.Front.FieldDesign.near_off
+BGT.Gap.Power.Rotations.Front.FieldDesign.near_both
+BGT.Gap.Power.Rotations.Front.subtract_columns
+BGT.Gap.Power.Rotations.Front.turn_control
+BGT.Gap.Power.Rotations.Front.fixed_ball_margin
+BGT.Gap.Power.Rotations.Front.near_span
+BGT.Gap.Power.Rotations.Front.FieldData.short_to_law
+BGT.Gap.Power.Rotations.Front.FieldDesign.ball_start
+BGT.Gap.Power.Rotations.Front.BallWord.initial
+BGT.Gap.Power.Rotations.Front.FieldDesign.quiet_ball
+BGT.Gap.Power.Rotations.Front.maximum_net
+BGT.Gap.Power.Rotations.Front.MaximumNet.cover
+BGT.Gap.Power.Rotations.Front.MaximumNet.shift
+BGT.Gap.Power.Rotations.Front.good_transitive
+BGT.Gap.Power.Rotations.Front.rot_entry_shift
+BGT.Gap.Power.Rotations.Front.finite_rotations
+BGT.Gap.Power.Rotations.Front.sign_pair
+BGT.Gap.Power.Rotations.Front.sign_exp
+BGT.Gap.Power.Rotations.Front.sign_axis_norm
+BGT.Gap.Power.Rotations.Front.axis_square
+BGT.Gap.Power.Rotations.Front.sign_axis_exp
+BGT.Gap.Power.Rotations.Front.sign_space
+BGT.Gap.Power.Rotations.Front.shift_average
+BGT.Gap.Power.Rotations.Front.sphere_average
+BGT.Gap.Power.Rotations.Front.tilt_coordinate
+BGT.Gap.Power.Rotations.Front.tilt_test
+BGT.Gap.Power.Rotations.Front.tilt_energy
+BGT.Gap.Power.Rotations.Front.tilt_short
+BGT.Gap.Power.Rotations.Front.SphereAverage.tilt
+BGT.Gap.Power.Rotations.Front.some_weighted
+BGT.Gap.Power.Rotations.Front.SphereAverage.select
+BGT.Gap.Power.Rotations.Front.ProjectionPath.contract
+BGT.Gap.Power.Rotations.Front.ProjectionPath.short
+BGT.Gap.Power.Rotations.Front.ProjectionPath.average
+BGT.Gap.Power.Rotations.Front.adjoint_tilt
+BGT.Gap.Power.Rotations.Front.split_tilt
+BGT.Gap.Power.Rotations.Front.path_energy
+BGT.Gap.Power.Rotations.Front.residual_path
+BGT.Gap.Power.Rotations.Front.mesh_distance
+BGT.Gap.Power.Rotations.Front.small_mesh
+BGT.Gap.Power.Rotations.Front.mesh_contract
+BGT.Gap.Power.Rotations.Front.unit_witness
+BGT.Gap.Power.Rotations.Front.mesh_witness
+BGT.Gap.Power.Rotations.Front.mesh_rate
+BGT.Gap.Power.Rotations.Front.thin_moment
+BGT.Gap.Power.Rotations.Front.mesh_lower
+BGT.Gap.Power.Rotations.Front.mesh_sum
+BGT.Gap.Power.Rotations.Front.ProjectionPath.tail
+BGT.Gap.Power.Rotations.Front.prod_test
+BGT.Gap.Power.Rotations.Front.prod_move
+BGT.Gap.Power.Rotations.Front.stable_basic
+BGT.Gap.Power.Rotations.Front.prod_after
+BGT.Gap.Power.Rotations.Front.StableTest.after
+BGT.Gap.Power.Rotations.Front.StableTest.before
+BGT.Gap.Power.Rotations.Front.StableTest.mul
+BGT.Gap.Power.Rotations.Front.StableTest.weaken
+BGT.Gap.Power.Rotations.Front.StableTest.poly
+BGT.Gap.Power.Rotations.Front.mean_atoms
+BGT.Gap.Power.Rotations.Front.mixed_laws
+BGT.Gap.Power.Rotations.Front.absorb_test
+BGT.Gap.Power.Rotations.Front.StableTest.transfer
+BGT.Gap.Power.Rotations.Front.travel_law
+BGT.Gap.Power.Rotations.Front.TravelLaw.path
+BGT.Gap.Power.Rotations.Front.height_cast
+BGT.Gap.Power.Rotations.Front.height_pos
+BGT.Gap.Power.Rotations.Front.height_le
+BGT.Gap.Power.Rotations.Front.height_raise
+BGT.Gap.Power.Rotations.Front.height_poly
+BGT.Gap.Power.Rotations.Front.window_mono
+BGT.Gap.Power.Rotations.Front.window_mul
+BGT.Gap.Power.Rotations.Front.window_base
+BGT.Gap.Power.Rotations.Front.travel_small
+BGT.Gap.Power.Rotations.Front.travel_accuracy
+BGT.Gap.Power.Rotations.Front.travel_span
+BGT.Gap.Power.Rotations.Front.travel_atoms
+BGT.Gap.Power.Rotations.Front.TravelLaw.weaken
+BGT.Gap.Power.Rotations.Front.FieldDesign.travel
+BGT.Gap.Power.Rotations.Front.tail_trace_data
+BGT.Gap.Power.Rotations.Front.tail_trace_bounds
+BGT.Gap.Power.Rotations.Front.tail_trace_lower
+BGT.Gap.Power.Rotations.Front.cross_short
+BGT.Gap.Power.Rotations.Front.cross_test
+BGT.Gap.Power.Rotations.Front.gauge_test
+BGT.Gap.Power.Rotations.Front.charged_test
+BGT.Gap.Power.Rotations.Front.charged_pos
+BGT.Gap.Power.Rotations.Front.charged_pay
+BGT.Gap.Power.Rotations.Front.charged_bound
+BGT.Gap.Power.Rotations.Front.charged_low
+BGT.Gap.Power.Rotations.Front.draw_weights
+BGT.Gap.Power.Rotations.Front.weights_total
+BGT.Gap.Power.Rotations.Front.shift_first
+BGT.Gap.Power.Rotations.Front.rare_bound
+BGT.Gap.Power.Rotations.Front.draw_pay
+BGT.Gap.Power.Rotations.Front.draw_shift
+BGT.Gap.Power.Rotations.Front.draw_absorb
+BGT.Gap.Power.Rotations.Front.weight_price
+BGT.Gap.Power.Rotations.Front.travel_margin
+BGT.Gap.Power.Rotations.Front.tail_margin
+BGT.Gap.Power.Rotations.Front.tilt_window
+BGT.Gap.Power.Rotations.Front.FieldDesign.weighted
+BGT.Gap.Power.Rotations.Front.NormalWord.conj
+BGT.Gap.Power.Rotations.Front.NormalWord.mono
+BGT.Gap.Power.Rotations.Front.NormalWord.turn
+BGT.Gap.Power.Rotations.Front.NormalWord.mem
+BGT.Gap.Power.Rotations.Front.NormalWord.test
+BGT.Gap.Power.Rotations.Front.NormalWord.lift
+BGT.Gap.Power.Rotations.Front.NormalWord.back
+BGT.Gap.Power.Rotations.Front.quiet_motion
+BGT.Gap.Power.Rotations.Front.NormalWord.action
+BGT.Gap.Power.Rotations.Front.NormalWord.residual
+BGT.Gap.Power.Rotations.Front.offset_two
+BGT.Gap.Power.Rotations.Front.NormalWord.thin
+BGT.Gap.Power.Rotations.Front.scalar_one
+BGT.Gap.Power.Rotations.Front.offset_energy
+BGT.Gap.Power.Rotations.Front.uniform_move
+BGT.Gap.Power.Rotations.Front.small_direction
+BGT.Gap.Power.Rotations.Front.mixed_direction
+BGT.Gap.Power.Rotations.Front.peak_motion
+BGT.Gap.Power.Rotations.Front.PeakMotion.attain
+BGT.Gap.Power.Rotations.Front.offset_back
+BGT.Gap.Power.Rotations.Front.PeakMotion.back
+BGT.Gap.Power.Rotations.Front.back_hs
+BGT.Gap.Power.Rotations.Front.offset_hs
+BGT.Gap.Power.Rotations.Front.PeakMotion.project
+BGT.Gap.Power.Rotations.Front.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.hs_left
+BGT.Gap.Power.Rotations.Front.hs_right
+BGT.Gap.Power.Rotations.Front.hs_pair
+BGT.Gap.Power.Rotations.Front.energy_reverse
+BGT.Gap.Power.Rotations.Front.height_const
+BGT.Gap.Power.Rotations.Front.height_factor
+BGT.Gap.Power.Rotations.Front.window_add
+BGT.Gap.Power.Rotations.Front.normal_span
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_long
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_test
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_ball
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_columns
+BGT.Gap.Power.Rotations.Front.inv_step
+BGT.Gap.Power.Rotations.Front.inv_gap
+BGT.Gap.Power.Rotations.Front.inv_fee
+BGT.Gap.Power.Rotations.Front.inv_const
+BGT.Gap.Power.Rotations.Front.inv_count
+BGT.Gap.Power.Rotations.Front.six_tiny
+BGT.Gap.Power.Rotations.Front.normal_margin
+BGT.Gap.Power.Rotations.Front.normal_residual
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_energy
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_commute
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_good
+BGT.Gap.Power.Rotations.Front.offset_reverse
+BGT.Gap.Power.Rotations.Front.offset_product
+BGT.Gap.Power.Rotations.Front.cross_product
+BGT.Gap.Power.Rotations.Front.cross_good
+BGT.Gap.Power.Rotations.Front.adjoint_point
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_average
+BGT.Gap.Power.Rotations.Front.TravelLaw.pair
+BGT.Gap.Power.Rotations.Front.TravelLaw.fourth
+BGT.Gap.Power.Rotations.Front.dim_fee
+BGT.Gap.Power.Rotations.Front.normal_fourth_price
+BGT.Gap.Power.Rotations.Front.normal_commute_price
+BGT.Gap.Power.Rotations.Front.hs_inv
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_off
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_both
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_spread
+BGT.Gap.Power.Rotations.Front.FieldDesign.normal_upgrade
+BGT.Gap.Power.Rotations.Front.FieldDesign.normalized_gap
+BGT.Gap.Power.Rotations.Front.line_control
+BGT.Gap.Power.Rotations.Front.hs_columns
+BGT.Gap.Power.Rotations.Front.recover_columns
+BGT.Gap.Power.Rotations.Front.AtMost.weaken
+BGT.Gap.Power.Rotations.Front.AtMost.mul
+BGT.Gap.Power.Rotations.Front.AtMost.inv
+BGT.Gap.Power.Rotations.Front.AtMost.one
+BGT.Gap.Power.Rotations.Front.shift_distance
+BGT.Gap.Power.Rotations.Front.hs_left_op
+BGT.Gap.Power.Rotations.Front.shift_hs
+BGT.Gap.Power.Rotations.Front.relative_hs
+BGT.Gap.Power.Rotations.Front.line_records
+BGT.Gap.Power.Rotations.Front.line_cost
+BGT.Gap.Power.Rotations.Front.FieldDesign.code_pair
+BGT.Gap.Power.Rotations.Front.FieldDesign.local_count
+BGT.Gap.Power.Rotations.Front.hs_scale
+BGT.Gap.Power.Rotations.Front.FieldDesign.code_extract
+BGT.Gap.Power.Rotations.Front.AtMost.letter
+BGT.Gap.Power.Rotations.Front.FieldDesign.initial
+BGT.Gap.Power.Rotations.Front.gram_collision
+BGT.Gap.Power.Rotations.Front.orbit_inner
+BGT.Gap.Power.Rotations.Front.orbit_collision
+BGT.Gap.Power.Rotations.Front.diff_turn
+BGT.Gap.Power.Rotations.Front.residual_step
+BGT.Gap.Power.Rotations.Front.residual_single
+BGT.Gap.Power.Rotations.Front.turn_residual_norm
+BGT.Gap.Power.Rotations.Front.diff_trace
+BGT.Gap.Power.Rotations.Front.residual_trace
+BGT.Gap.Power.Rotations.Front.turn_correlation
+BGT.Gap.Power.Rotations.Front.turn_collision
+BGT.Gap.Power.Rotations.Front.turn_absorb
+BGT.Gap.Power.Rotations.Front.FieldDesign.turn_tiny
+BGT.Gap.Power.Rotations.Front.cos_diag_inner
+BGT.Gap.Power.Rotations.Front.rotate_pair
+BGT.Gap.Power.Rotations.Front.rotate_cosine
+BGT.Gap.Power.Rotations.Front.double_cos_op
+BGT.Gap.Power.Rotations.Front.cosine_double
+BGT.Gap.Power.Rotations.Front.cos_kernel_pos
+BGT.Gap.Power.Rotations.Front.cos_kernel_diag
+BGT.Gap.Power.Rotations.Front.cosine_compare
+BGT.Gap.Power.Rotations.Front.cos_kernel_near
+BGT.Gap.Power.Rotations.Front.cos_weight_unit
+BGT.Gap.Power.Rotations.Front.cos_weight_sum
+BGT.Gap.Power.Rotations.Front.cos_projected
+BGT.Gap.Power.Rotations.Front.cos_weight_power
+BGT.Gap.Power.Rotations.Front.lag_part
+BGT.Gap.Power.Rotations.Front.lag_both
+BGT.Gap.Power.Rotations.Front.lag_total
+BGT.Gap.Power.Rotations.Front.swap_double
+BGT.Gap.Power.Rotations.Front.cos_energy
+BGT.Gap.Power.Rotations.Front.cut_close
+BGT.Gap.Power.Rotations.Front.spec_near
+BGT.Gap.Power.Rotations.Front.spec_apart
+BGT.Gap.Power.Rotations.Front.band_mem
+BGT.Gap.Power.Rotations.Front.band_point
+BGT.Gap.Power.Rotations.Front.band_id_bound
+BGT.Gap.Power.Rotations.Front.band_mass_sum
+BGT.Gap.Power.Rotations.Front.band_card_sum
+BGT.Gap.Power.Rotations.Front.band_loss_iff
+BGT.Gap.Power.Rotations.Front.band_loss_sum
+BGT.Gap.Power.Rotations.Front.band_pay
+BGT.Gap.Power.Rotations.Front.band_pay_total
+BGT.Gap.Power.Rotations.Front.band_pay_trace
+BGT.Gap.Power.Rotations.Front.band_square_cost
+BGT.Gap.Power.Rotations.Front.band_square_trace
+BGT.Gap.Power.Rotations.Front.band_trace_square
+BGT.Gap.Power.Rotations.Front.band_loss_bound
+BGT.Gap.Power.Rotations.Front.angle_band_near
+BGT.Gap.Power.Rotations.Front.angle_band_loss
+BGT.Gap.Power.Rotations.Front.band_dimension
+BGT.Gap.Power.Rotations.Front.band_separation
+BGT.Gap.Power.Rotations.Front.band_correct
+BGT.Gap.Power.Rotations.Front.band_cos_comm
+BGT.Gap.Power.Rotations.Front.band_comm
+BGT.Gap.Power.Rotations.Front.Tracks.inv
+BGT.Gap.Power.Rotations.Front.Tracks.mul
+BGT.Gap.Power.Rotations.Front.Tracks.increase
+BGT.Gap.Power.Rotations.Front.Tracks.id
+BGT.Gap.Power.Rotations.Front.cell_small
+BGT.Gap.Power.Rotations.Front.small_band_action
+BGT.Gap.Power.Rotations.Front.conjugate_distance
+BGT.Gap.Power.Rotations.Front.FieldDesign.cell_action
+BGT.Gap.Power.Rotations.Front.band_axis
+BGT.Gap.Power.Rotations.Front.band_orthogonal
+BGT.Gap.Power.Rotations.Front.down_orthogonal
+BGT.Gap.Power.Rotations.Front.band_vanish
+BGT.Gap.Power.Rotations.Front.band_op_on
+BGT.Gap.Power.Rotations.Front.band_op_mul
+BGT.Gap.Power.Rotations.Front.band_op_one
+BGT.Gap.Power.Rotations.Front.band_op_rev
+BGT.Gap.Power.Rotations.Front.chart_sub
+BGT.Gap.Power.Rotations.Front.mag_chart
+BGT.Gap.Power.Rotations.Front.chart_surj
+BGT.Gap.Power.Rotations.Front.row_action
+BGT.Gap.Power.Rotations.Front.row_mul
+BGT.Gap.Power.Rotations.Front.row_one
+BGT.Gap.Power.Rotations.Front.row_reverse
+BGT.Gap.Power.Rotations.Front.chart_axis
+BGT.Gap.Power.Rotations.Front.motion_chart
+BGT.Gap.Power.Rotations.Front.motion_stable
+BGT.Gap.Power.Rotations.Front.band_distance_up
+BGT.Gap.Power.Rotations.Front.band_distance_low
+BGT.Gap.Power.Rotations.Front.motion_norm
+BGT.Gap.Power.Rotations.Front.motion_restrict
+BGT.Gap.Power.Rotations.Front.motion_square
+BGT.Gap.Power.Rotations.Front.image_word
+BGT.Gap.Power.Rotations.Front.image_apart
+BGT.Gap.Power.Rotations.Front.image_step
+BGT.Gap.Power.Rotations.Front.one_band_step
+BGT.Gap.Power.Rotations.Front.BandPlan.miss
+BGT.Gap.Power.Rotations.Front.BandPlan.ascend
+BGT.Gap.Power.Rotations.Front.Tracks.norm
+BGT.Gap.Power.Rotations.Front.matrix_compare
+BGT.Gap.Power.Rotations.Front.hs_compare
+BGT.Gap.Power.Rotations.Front.HasLifts.pow
+BGT.Gap.Power.Rotations.Front.HasLifts.sym
+BGT.Gap.Power.Rotations.Front.BandPlan.span_pos
+BGT.Gap.Power.Rotations.Front.cell_total_length
+BGT.Gap.Power.Rotations.Front.cell_correction
+BGT.Gap.Power.Rotations.Front.BandPlan.FitsCell.diameter
+BGT.Gap.Power.Rotations.Front.FieldDesign.band_cap
+BGT.Gap.Power.Rotations.Front.reverse_in
+BGT.Gap.Power.Rotations.Front.corrected_separation
+BGT.Gap.Power.Rotations.Front.FieldDesign.band_packing
+BGT.Gap.Power.Rotations.Front.FieldDesign.cell_count
+BGT.Gap.Power.Rotations.Front.FieldDesign.cell_net
+BGT.Gap.Power.Rotations.Front.bands_from_powers
+BGT.Gap.Power.Rotations.Front.FieldDesign.many_conjugates
+BGT.Gap.Power.Rotations.Front.round_grid
+BGT.Gap.Power.Rotations.Front.grid_lower
+BGT.Gap.Power.Rotations.Front.cover_weaken
+BGT.Gap.Power.Rotations.Front.price_array
+BGT.Gap.Power.Rotations.Front.Earlier.grid
+BGT.Gap.Power.Rotations.Front.Prior.grid
+BGT.Gap.Power.Rotations.Front.poly_log_cutoff
+BGT.Gap.Power.Rotations.Front.probe_cutoff
+BGT.Gap.Power.Rotations.Front.probe_degree
+BGT.Gap.Power.Rotations.Front.probe_depth
+BGT.Gap.Power.Rotations.Front.probe_enough
+BGT.Gap.Power.Rotations.Front.probe_pulse
+BGT.Gap.Power.Rotations.Front.ProbeSpace.large
+BGT.Gap.Power.Rotations.Front.grid_count_le
+BGT.Gap.Power.Rotations.Front.grid_bound
+BGT.Gap.Power.Rotations.Front.grid_last_base
+BGT.Gap.Power.Rotations.Front.grid_overhead
+BGT.Gap.Power.Rotations.Front.grid_cost
+BGT.Gap.Power.Rotations.Front.grid_last
+BGT.Gap.Power.Rotations.Front.grid_shrink
+BGT.Gap.Power.Rotations.Front.grid_span
+BGT.Gap.Power.Rotations.Front.grid_fine
+BGT.Gap.Power.Rotations.Front.grid_macro
+BGT.Gap.Power.Rotations.Front.grid_precision
+BGT.Gap.Power.Rotations.Front.grid_fit
+BGT.Gap.Power.Rotations.Front.grid_radius
+BGT.Gap.Power.Rotations.Front.grid_numbers
+BGT.Gap.Power.Rotations.Front.grid_savings
+BGT.Gap.Power.Rotations.Front.grid_bits
+BGT.Gap.Power.Rotations.Front.GridCovers.ready
+BGT.Gap.Power.Rotations.Front.FieldDesign.grid_count
+BGT.Gap.Power.Rotations.Front.band_bill
+BGT.Gap.Power.Rotations.Front.Earlier.middle_bill
+BGT.Gap.Power.Rotations.Front.Prior.long_bill
+BGT.Gap.Power.Rotations.Front.light_power
+BGT.Gap.Power.Rotations.Front.FieldDesign.count_light
+BGT.Gap.Power.Rotations.Front.FieldDesign.both_counts
+BGT.Gap.Power.Rotations.Front.FieldData.counts
+BGT.Gap.Power.Rotations.Front.in_range
+BGT.Gap.Power.Rotations.Front.range_one
+BGT.Gap.Power.Rotations.Front.range_letter
+BGT.Gap.Power.Rotations.Front.range_le
+BGT.Gap.Power.Rotations.Front.range_inv
+BGT.Gap.Power.Rotations.Front.range_mul
+BGT.Gap.Power.Rotations.Front.range_act
+BGT.Gap.Power.Rotations.Front.range_pow
+BGT.Gap.Power.Rotations.Front.range_normal
+BGT.Gap.Power.Rotations.Front.best_net
+BGT.Gap.Power.Rotations.Front.BestNet.positive
+BGT.Gap.Power.Rotations.Front.range_volume
+BGT.Gap.Power.Rotations.Front.slow_double
+BGT.Gap.Power.Rotations.Front.slow_interval
+BGT.Gap.Power.Rotations.Front.span_window
+BGT.Gap.Power.Rotations.Front.cost_under
+BGT.Gap.Power.Rotations.Front.slow_window
+BGT.Gap.Power.Rotations.Front.BestNet.enough
+BGT.Gap.Power.Rotations.Front.BestNet.ceiling
+BGT.Gap.Power.Rotations.Front.FieldDesign.pair
+BGT.Gap.Power.Rotations.Front.slice_gap
+BGT.Gap.Power.Rotations.Front.axis_orthogonal_op
+BGT.Gap.Power.Rotations.Front.upper_comm
+BGT.Gap.Power.Rotations.Front.lower_cut
+BGT.Gap.Power.Rotations.Front.fixed_orthogonal
+BGT.Gap.Power.Rotations.Front.screen_exists
+BGT.Gap.Power.Rotations.Front.Screen.absorb
+BGT.Gap.Power.Rotations.Front.screen_column
+BGT.Gap.Power.Rotations.Front.Screen.transfer
+BGT.Gap.Power.Rotations.Front.side_steps
+BGT.Gap.Power.Rotations.Front.side_length
+BGT.Gap.Power.Rotations.Front.side_law
+BGT.Gap.Power.Rotations.Front.side_accuracy
+BGT.Gap.Power.Rotations.Front.side_price
+BGT.Gap.Power.Rotations.Front.Screen.rank
+BGT.Gap.Power.Rotations.Front.screen_trace
+BGT.Gap.Power.Rotations.Front.FieldDesign.shield
+BGT.Gap.Power.Rotations.Front.Shield.trace
+BGT.Gap.Power.Rotations.Front.Shield.transfer
+BGT.Gap.Power.Rotations.Front.carryOp_bound
+BGT.Gap.Power.Rotations.Front.carryOp_change
+BGT.Gap.Power.Rotations.Front.carryOp_shift
+BGT.Gap.Power.Rotations.Front.carryOp_mean
+BGT.Gap.Power.Rotations.Front.carryOp_fix
+BGT.Gap.Power.Rotations.Front.twirl_contract
+BGT.Gap.Power.Rotations.Front.twirl_fix
+BGT.Gap.Power.Rotations.Front.twirl_expand
+BGT.Gap.Power.Rotations.Front.carry_entry
+BGT.Gap.Power.Rotations.Front.carry_average
+BGT.Gap.Power.Rotations.Front.LeftMoments.degree_two
+BGT.Gap.Power.Rotations.Front.mean_carry_close
+BGT.Gap.Power.Rotations.Front.carry_perturb
+BGT.Gap.Power.Rotations.Front.FieldDesign.admissible_error
+BGT.Gap.Power.Rotations.Front.line_fit
+BGT.Gap.Power.Rotations.Front.sign_distance
+BGT.Gap.Power.Rotations.Front.restrict_op
+BGT.Gap.Power.Rotations.Front.scalar_approx
+BGT.Gap.Power.Rotations.Front.comm_shift
+BGT.Gap.Power.Rotations.Front.Shield.scalar
+BGT.Gap.Power.Rotations.Front.twirl_price
+BGT.Gap.Power.Rotations.Front.Shield.twirl
+BGT.Gap.Power.Rotations.Front.field_project
+BGT.Gap.Power.Rotations.Front.Shield.central
+BGT.Gap.Power.Rotations.Front.carry_trace
+BGT.Gap.Power.Rotations.Front.twirl_trace
+BGT.Gap.Power.Rotations.Front.carry_sym
+BGT.Gap.Power.Rotations.Front.twirl_sym
+BGT.Gap.Power.Rotations.Front.LineScalar.real
+BGT.Gap.Power.Rotations.Front.LineScalar.product_trace
+BGT.Gap.Power.Rotations.Front.trace_small_side
+BGT.Gap.Power.Rotations.Front.corner_error
+BGT.Gap.Power.Rotations.Front.trace_near
+BGT.Gap.Power.Rotations.Front.trace_factor
+BGT.Gap.Power.Rotations.Front.projection_lower
+BGT.Gap.Power.Rotations.Front.Shield.factors
+BGT.Gap.Power.Rotations.Front.FieldDesign.platform
+BGT.Gap.Power.Rotations.Front.lead_small
+BGT.Gap.Power.Rotations.Front.level_nn
+BGT.Gap.Power.Rotations.Front.level_le
+BGT.Gap.Power.Rotations.Front.level_eq
+BGT.Gap.Power.Rotations.Front.dot_mean
+BGT.Gap.Power.Rotations.Front.score_center
+BGT.Gap.Power.Rotations.Front.first_average
+BGT.Gap.Power.Rotations.Front.second_average
+BGT.Gap.Power.Rotations.Front.carry_flip
+BGT.Gap.Power.Rotations.Front.forecast_exact
+BGT.Gap.Power.Rotations.Front.ratio_sym
+BGT.Gap.Power.Rotations.Front.ratio_trace
+BGT.Gap.Power.Rotations.Front.max_mark
+BGT.Gap.Power.Rotations.Front.max_pair
+BGT.Gap.Power.Rotations.Front.ratio_eval
+BGT.Gap.Power.Rotations.Front.ratio_exact
+BGT.Gap.Power.Rotations.Front.middle_algebra
+BGT.Gap.Power.Rotations.Front.TraceFactors.lower
+BGT.Gap.Power.Rotations.Front.ratio_word
+BGT.Gap.Power.Rotations.Front.middle_choice
+BGT.Gap.Power.Rotations.Front.prediction_flat
+BGT.Gap.Power.Rotations.Front.predict_round
+BGT.Gap.Power.Rotations.Front.predict_fibre
+BGT.Gap.Power.Rotations.Front.forecast_bucket
+BGT.Gap.Power.Rotations.Front.forecast_large
+BGT.Gap.Power.Rotations.Front.forecast_gain
+BGT.Gap.Power.Rotations.Front.within_window
+BGT.Gap.Power.Rotations.Front.round_window
+BGT.Gap.Power.Rotations.Front.energy_precision
+BGT.Gap.Power.Rotations.Front.energy_pay
+BGT.Gap.Power.Rotations.Front.energy_noise
+BGT.Gap.Power.Rotations.Front.score_values
+BGT.Gap.Power.Rotations.Front.ascend_projected
+BGT.Gap.Power.Rotations.Front.level_mean
+BGT.Gap.Power.Rotations.Front.level_gap
+BGT.Gap.Power.Rotations.Front.charge_bound
+BGT.Gap.Power.Rotations.Front.charge_three
+BGT.Gap.Power.Rotations.Front.projected_rounds
+BGT.Gap.Power.Rotations.Front.net_recoup
+BGT.Gap.Power.Rotations.Front.net_reserve
+BGT.Gap.Power.Rotations.Front.RangePair.cards
+BGT.Gap.Power.Rotations.Front.unpack_size
+BGT.Gap.Power.Rotations.Front.projected_turn
+BGT.Gap.Power.Rotations.Front.projected_mean
+BGT.Gap.Power.Rotations.Front.seed_algebra
+BGT.Gap.Power.Rotations.Front.Shield.seed
+BGT.Gap.Power.Rotations.Front.rate_long
+BGT.Gap.Power.Rotations.Front.rate_middle
+BGT.Gap.Power.Rotations.Front.odds_high
+BGT.Gap.Power.Rotations.Front.odds_lower
+BGT.Gap.Power.Rotations.Front.RangePair.conjugates
+BGT.Gap.Power.Rotations.Front.Platform.boost
+BGT.Gap.Power.Rotations.Front.Platform.amplify
+BGT.Gap.Power.Rotations.Front.FieldData.gains
+BGT.Gap.Power.Rotations.Front.Amplify.excludes
+BGT.Gap.Power.Rotations.Front.line_vector
+BGT.Gap.Power.Rotations.Front.outside_subtract
+BGT.Gap.Power.Rotations.Front.uniform_scalar
+BGT.Gap.Power.Rotations.Front.frame_right_bound
+BGT.Gap.Power.Rotations.Front.frame_complement
+BGT.Gap.Power.Rotations.Front.scalar_residual
+BGT.Gap.Power.Rotations.Front.external_orthogonal
+BGT.Gap.Power.Rotations.Front.external_le
+BGT.Gap.Power.Rotations.Front.relative_offset
+BGT.Gap.Power.Rotations.Front.external_gap
+BGT.Gap.Power.Rotations.Front.relative_bound
+BGT.Gap.Power.Rotations.Front.relative_small
+BGT.Gap.Power.Rotations.Front.external_absorb
+BGT.Gap.Power.Rotations.Front.external_price
+BGT.Gap.Power.Rotations.Front.range_turn
+BGT.Gap.Power.Rotations.Front.external_rank
+BGT.Gap.Power.Rotations.Front.FieldDesign.external_comm
+BGT.Gap.Power.Rotations.Front.Shield.approx
+BGT.Gap.Power.Rotations.Front.LineScalar.plus
+BGT.Gap.Power.Rotations.Front.LineScalar.scale
+BGT.Gap.Power.Rotations.Front.LineScalar.spin
+BGT.Gap.Power.Rotations.Front.LineScalar.times
+BGT.Gap.Power.Rotations.Front.LineScalar.power
+BGT.Gap.Power.Rotations.Front.LineScalar.blank
+BGT.Gap.Power.Rotations.Front.deviation_zero
+BGT.Gap.Power.Rotations.Front.LineScalar.of_complex
+BGT.Gap.Power.Rotations.Front.return_distance
+BGT.Gap.Power.Rotations.Front.contract_powers
+BGT.Gap.Power.Rotations.Front.powers_near
+BGT.Gap.Power.Rotations.Front.powers_frame
+BGT.Gap.Power.Rotations.Front.return_price
+BGT.Gap.Power.Rotations.Front.Platform.flat
+BGT.Gap.Power.Rotations.Front.detect_first
+BGT.Gap.Power.Rotations.Front.detect_matrix
+BGT.Gap.Power.Rotations.Front.detect_rank
+BGT.Gap.Power.Rotations.Front.detect_card
+BGT.Gap.Power.Rotations.Front.detect_decay
+BGT.Gap.Power.Rotations.Front.detect_scale
+BGT.Gap.Power.Rotations.Front.detect_resonant
+BGT.Gap.Power.Rotations.Front.rebase_inv
+BGT.Gap.Power.Rotations.Front.detect_pair
+BGT.Gap.Power.Rotations.Front.detect_hit
+BGT.Gap.Power.Rotations.Front.return_net
+BGT.Gap.Power.Rotations.Front.return_metric
+BGT.Gap.Power.Rotations.Front.return_cap
+BGT.Gap.Power.Rotations.Front.FamilyRules.restrict
+BGT.Gap.Power.Rotations.Front.FamilyRules.thin
+BGT.Gap.Power.Rotations.Front.move_index
+BGT.Gap.Power.Rotations.Front.range_pair
+BGT.Gap.Power.Rotations.Front.Platform.mid
+BGT.Gap.Power.Rotations.Front.Platform.rules
+BGT.Gap.Power.Rotations.Front.scaled_factor
+BGT.Gap.Power.Rotations.Front.scaled_unit
+BGT.Gap.Power.Rotations.Front.scaled_dot
+BGT.Gap.Power.Rotations.Front.scaled_pair
+BGT.Gap.Power.Rotations.Front.scaled_square
+BGT.Gap.Power.Rotations.Front.scaled_mean
+BGT.Gap.Power.Rotations.Front.projected_mass
+BGT.Gap.Power.Rotations.Front.start_count
+BGT.Gap.Power.Rotations.Front.FamilyRules.start
+BGT.Gap.Power.Rotations.Front.projected_clique
+BGT.Gap.Power.Rotations.Front.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.clique_bill
+BGT.Gap.Power.Rotations.Front.clique_cost
+BGT.Gap.Power.Rotations.Front.Platform.signal
+BGT.Gap.Power.Rotations.Front.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.Platform.retain
+BGT.Gap.Power.Rotations.Front.RangePair.kept
+BGT.Gap.Power.Rotations.Front.Platform.advance
+BGT.Gap.Power.Rotations.Front.FieldData.selection
+BGT.Gap.Power.Rotations.Front.light_six
+BGT.Gap.Power.Rotations.Front.light_complement
+BGT.Gap.Power.Rotations.Front.order_small
+BGT.Gap.Power.Rotations.Front.order_bound
+BGT.Gap.Power.Rotations.Front.strength_unit
+BGT.Gap.Power.Rotations.Front.power_progression
+BGT.Gap.Power.Rotations.Front.power_inside
+BGT.Gap.Power.Rotations.Front.HighLaw.step
+BGT.Gap.Power.Rotations.Front.power_base
+BGT.Gap.Power.Rotations.Front.power_choice
+BGT.Gap.Power.Rotations.Front.GoodPower.strengths
+BGT.Gap.Power.Rotations.Front.GoodPower.sum
+BGT.Gap.Power.Rotations.Front.shifted_total
+BGT.Gap.Power.Rotations.Front.shifted_light
+BGT.Gap.Power.Rotations.Front.Signal.balance
+BGT.Gap.Power.Rotations.Front.Signal.grow
+BGT.Gap.Power.Rotations.Front.Advance.output
+BGT.Gap.Power.Rotations.Front.trace_min
+BGT.Gap.Power.Rotations.Front.PowerOptions.next
+BGT.Gap.Power.Rotations.Front.Selection.forbid
+BGT.Gap.Power.Rotations.Front.deficit_limit
+BGT.Gap.Power.Rotations.Front.deficit_step
+BGT.Gap.Power.Rotations.Front.deficit_base
+BGT.Gap.Power.Rotations.Front.SquareStep.descend
+BGT.Gap.Power.Rotations.Front.Shield.strong
+BGT.Gap.Power.Rotations.Front.SquareStep.high
+BGT.Gap.Power.Rotations.Front.FieldData.remaining
+BGT.Gap.Power.Rotations.Front.fit_floor
+BGT.Gap.Power.Rotations.Front.fit_ceiling
+BGT.Gap.Power.Rotations.Front.adjust
+BGT.Gap.Power.Rotations.Front.Adjusted.huge
+BGT.Gap.Power.Rotations.Front.Adjusted.up
+BGT.Gap.Power.Rotations.Front.Adjusted.down
+BGT.Gap.Power.Rotations.Front.Adjusted.dim
+BGT.Gap.Power.Rotations.Front.Adjusted.floor_log
+BGT.Gap.Power.Rotations.Front.Adjusted.dim_pos
+BGT.Gap.Power.Rotations.Front.Adjusted.top_log
+BGT.Gap.Power.Rotations.Front.Adjusted.order_low
+BGT.Gap.Power.Rotations.Front.Adjusted.order_high
+BGT.Gap.Power.Rotations.Front.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Adjusted.small
+BGT.Gap.Power.Rotations.Front.Adjusted.tight
+BGT.Gap.Power.Rotations.Front.FieldDesign.adjusted
+BGT.Gap.Power.Rotations.Front.FieldDesign.diffs
+BGT.Gap.Power.Rotations.Front.FieldDesign.short_rows
+BGT.Gap.Power.Rotations.Front.read_short
+BGT.Gap.Power.Rotations.Front.square_rows
+BGT.Gap.Power.Rotations.Front.range_comm
+BGT.Gap.Power.Rotations.Front.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.FieldData.spread_remaining
+Growth.Sieve.RealBlocks.Motion.from_blocks
+BGT.Gap.Power.Rotations.Front.WaveGrid.size
+BGT.Gap.Power.Rotations.Front.WaveGrid.unit
+BGT.Gap.Power.Rotations.Front.WaveGrid.total
+BGT.Gap.Power.Rotations.Front.signal_short
+BGT.Gap.Power.Rotations.Front.wave_bounds
+BGT.Gap.Power.Rotations.Front.wave_step
+BGT.Gap.Power.Rotations.Front.wave_cost
+BGT.Gap.Power.Rotations.Front.WaveGrid.fees
+BGT.Gap.Power.Rotations.Front.WaveGrid.energy
+BGT.Gap.Power.Rotations.Front.WaveGrid.large
+BGT.Gap.Power.Rotations.Front.wave_focus
+BGT.Gap.Power.Rotations.Front.shadow_zero
+BGT.Gap.Power.Rotations.Front.shadow_realTr
+BGT.Gap.Power.Rotations.Front.band_exact
+BGT.Gap.Power.Rotations.Front.size_band
+BGT.Gap.Power.Rotations.Front.alive_band
+BGT.Gap.Power.Rotations.Front.band_moment
+BGT.Gap.Power.Rotations.Front.band_entry
+BGT.Gap.Power.Rotations.Front.band_self_mass
+BGT.Gap.Power.Rotations.Front.band_trace_total
+BGT.Gap.Power.Rotations.Front.band_large
+BGT.Gap.Power.Rotations.Front.wave_sum
+BGT.Gap.Power.Rotations.Front.band_average
+BGT.Gap.Power.Rotations.Front.band_nonnegative
+BGT.Gap.Power.Rotations.Front.band_focus
+BGT.Gap.Power.Rotations.Front.peak_mass
+BGT.Gap.Power.Rotations.Front.wave_room
+BGT.Gap.Power.Rotations.Front.grid_fees
+BGT.Gap.Power.Rotations.Front.low_loss
+BGT.Gap.Power.Rotations.Front.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.grid_mixed
+BGT.Gap.Power.Rotations.Front.grid_light
+BGT.Gap.Power.Rotations.Front.arc_bill
+BGT.Gap.Power.Rotations.Front.arc_light
+BGT.Gap.Power.Rotations.Front.Adjusted.window
+BGT.Gap.Power.Rotations.Front.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.row_price
+BGT.Gap.Power.Rotations.Front.thin_price
+BGT.Gap.Power.Rotations.Front.long_light
+BGT.Gap.Power.Rotations.Front.FieldDesign.arc
+BGT.Gap.Power.Rotations.Front.comm_dot
+BGT.Gap.Power.Rotations.Front.comm_one
+BGT.Gap.Power.Rotations.Front.comm_close
+BGT.Gap.Power.Rotations.Front.comm_center
+BGT.Gap.Power.Rotations.Front.comm_square
+BGT.Gap.Power.Rotations.Front.comm_gain
+BGT.Gap.Power.Rotations.Front.comm_atom
+BGT.Gap.Power.Rotations.Front.FieldDesign.spreads
+BGT.Gap.Power.Rotations.Front.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.packing_of_prior
+BGT.Gap.Power.Rotations.Front.packing_above
+BGT.Gap.Power.Rotations.Front.index_square
+BGT.Gap.Power.Rotations.Front.poly_at
+BGT.Gap.Power.Rotations.Front.probe_explicit
+BGT.Gap.Power.Rotations.Front.earlier_exact
+BGT.Gap.Power.Rotations.Front.prior_exact
+BGT.Gap.Power.Rotations.Front.Model.mask_all
+BGT.Gap.Power.Rotations.Front.Model.in_mask
+BGT.Gap.Power.Rotations.Front.Gate.sub
+BGT.Gap.Power.Rotations.Front.Capped.gate
+BGT.Gap.Power.Rotations.Front.Gate.both
+BGT.Gap.Power.Rotations.Front.Capped.first_right
+BGT.Gap.Power.Rotations.Front.Capped.pair_gate
+BGT.Gap.Power.Rotations.Front.RichCorner.sub
+BGT.Gap.Power.Rotations.Front.PairForce.tracked
+BGT.Gap.Power.Rotations.Front.PairForce.constrained
+BGT.Gap.Power.Rotations.Front.Earlier.twin_cap
+BGT.Gap.Power.Rotations.Front.Case.twin_cap
+BGT.Gap.Power.Rotations.Front.Controlled.gated
+BGT.Gap.Power.Rotations.Front.Gated.sub
+BGT.Gap.Power.Rotations.Front.Gated.merge
+BGT.Gap.Power.Rotations.Front.Controlled.panel
+BGT.Gap.Power.Rotations.Front.Panel.controlled
+BGT.Gap.Power.Rotations.Front.Panel.single
+BGT.Gap.Power.Rotations.Front.Gated.attach
+BGT.Gap.Power.Rotations.Front.lower_panel
+BGT.Gap.Power.Rotations.Front.toll_cover
+BGT.Gap.Power.Rotations.Front.toll_fork
+BGT.Gap.Power.Rotations.Front.TwinCheap.raise
+BGT.Gap.Power.Rotations.Front.Tiers.small
+BGT.Gap.Power.Rotations.Front.Tiers.stop
+BGT.Gap.Power.Rotations.Front.Tiers.refine_pair
+BGT.Gap.Power.Rotations.Front.Tiers.branch
+BGT.Gap.Power.Rotations.Front.TwinCheap.combine
+BGT.Gap.Power.Rotations.Front.Tiers.charge
+BGT.Gap.Power.Rotations.Front.Tiers.test
+BGT.Gap.Power.Rotations.Front.Gate.cluster
+BGT.Gap.Power.Rotations.Front.Gate.finish
+BGT.Gap.Power.Rotations.Front.Gate.halt
+BGT.Gap.Power.Rotations.Front.Grid.damp_twice
+BGT.Gap.Power.Rotations.Front.Grid.forbid_twice
+BGT.Gap.Power.Rotations.Front.Grid.no_gate
+BGT.Gap.Power.Rotations.Front.Grid.both_tiers
+BGT.Gap.Power.Rotations.Front.Base.twin_loss
+BGT.Gap.Power.Rotations.Front.Base.twin_total
+BGT.Gap.Power.Rotations.Front.Base.twin_time
+BGT.Gap.Power.Rotations.Front.Base.twin_last
+BGT.Gap.Power.Rotations.Front.Shape.equal
+BGT.Gap.Power.Rotations.Front.Shape.ready
+BGT.Gap.Power.Rotations.Front.Shape.huge
+BGT.Gap.Power.Rotations.Front.Shape.fast
+BGT.Gap.Power.Rotations.Front.speed_many
+BGT.Gap.Power.Rotations.Front.Shape.start
+BGT.Gap.Power.Rotations.Front.Shape.end
+BGT.Gap.Power.Rotations.Front.Shape.ratio
+BGT.Gap.Power.Rotations.Front.Shape.ready_at
+BGT.Gap.Power.Rotations.Front.first_shape
+BGT.Gap.Power.Rotations.Front.second_shape
+BGT.Gap.Power.Rotations.Front.twin_profile
+BGT.Gap.Power.Rotations.Front.twin_tiers
+BGT.Gap.Power.Rotations.Front.Case.twin_hit
+BGT.Gap.Power.Rotations.Front.trouble_11
+BGT.Gap.Power.Rotations.Front.Upper.Stage.powers
+BGT.Gap.Power.Rotations.Front.Upper.Stage.room
+BGT.Gap.Power.Rotations.Front.Upper.Stage.money
+BGT.Gap.Power.Rotations.Front.Upper.Stage.stable
+BGT.Gap.Power.Rotations.Front.Upper.Stage.scalar
+BGT.Gap.Power.Rotations.Front.Upper.Stage.margin
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.remain
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.cost
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.size
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.cells_all
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.cells
+BGT.Gap.Power.Rotations.Front.Upper.field_slack
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.time
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.capacity
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.constrained
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.family
+BGT.Gap.Power.Rotations.Front.Upper.capture_scale
+BGT.Gap.Power.Rotations.Front.Upper.field_capture
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.rigid
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.quiet
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.limits
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.reserve
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.limit
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.capture
+BGT.Gap.Power.Rotations.Front.Upper.simultaneous
+BGT.Gap.Power.Rotations.Front.Upper.small_fixed
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.probe
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.simultaneous
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.track_all
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.lifted
+BGT.Gap.Power.Rotations.Front.Upper.long_limits
+BGT.Gap.Power.Rotations.Front.Upper.reach_lower
+BGT.Gap.Power.Rotations.Front.Upper.reach_cost
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.long
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.long_fit
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.fine
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.long_cover
+BGT.Gap.Power.Rotations.Front.Upper.Chosen.residual
+BGT.Gap.Power.Rotations.Front.Upper.Remains.scalar
+BGT.Gap.Power.Rotations.Front.Upper.rank_increment
+BGT.Gap.Power.Rotations.Front.Upper.contained
+BGT.Gap.Power.Rotations.Front.Upper.proj_mem
+BGT.Gap.Power.Rotations.Front.Upper.proj_zero
+BGT.Gap.Power.Rotations.Front.Upper.perp_zero
+BGT.Gap.Power.Rotations.Front.Upper.proj_lower
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.upper
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.inf
+BGT.Gap.Power.Rotations.Front.Upper.orthogonal_parts
+BGT.Gap.Power.Rotations.Front.Upper.orthogonal_sum
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.rank_sum
+BGT.Gap.Power.Rotations.Front.Upper.extra_le
+BGT.Gap.Power.Rotations.Front.Upper.extra_perp
+BGT.Gap.Power.Rotations.Front.Upper.extra_split
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.extra_rank
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.merge_rank
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.decompose
+BGT.Gap.Power.Rotations.Front.Upper.proj_nested
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.distance
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.merge_away
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.merge_capture
+BGT.Gap.Power.Rotations.Front.Upper.proj_motion
+BGT.Gap.Power.Rotations.Front.Upper.proj_off
+BGT.Gap.Power.Rotations.Front.Upper.proj_compare
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.motion
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.off
+BGT.Gap.Power.Rotations.Front.Upper.two_sides
+BGT.Gap.Power.Rotations.Front.Upper.orthogonal_projection_sum
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.extra_fixed
+BGT.Gap.Power.Rotations.Front.Upper.AlmostIn.merge_fixed
+BGT.Gap.Power.Rotations.Front.Upper.field_closed
+BGT.Gap.Power.Rotations.Front.Upper.extra_field
+BGT.Gap.Power.Rotations.Front.Upper.merge_field
+BGT.Gap.Power.Rotations.Front.Upper.select_window
+BGT.Gap.Power.Rotations.Front.Upper.WindowAt.capture
+BGT.Gap.Power.Rotations.Front.Upper.Extension.residual_rank
+BGT.Gap.Power.Rotations.Front.Upper.rank_width
+BGT.Gap.Power.Rotations.Front.Upper.rank_range
+BGT.Gap.Power.Rotations.Front.Upper.rank_adjacent
+BGT.Gap.Power.Rotations.Front.Upper.rank_labels
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.room
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.rank_choice
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.rank_fixed
+BGT.Gap.Power.Rotations.Front.Upper.Selected.keep
+BGT.Gap.Power.Rotations.Front.Upper.Selected.extension
+BGT.Gap.Power.Rotations.Front.Upper.local_small
+BGT.Gap.Power.Rotations.Front.Upper.extra_count
+BGT.Gap.Power.Rotations.Front.Upper.Selected.additional
+BGT.Gap.Power.Rotations.Front.Upper.Selected.small
+BGT.Gap.Power.Rotations.Front.Upper.support_cut
+BGT.Gap.Power.Rotations.Front.Upper.left_gram
+BGT.Gap.Power.Rotations.Front.Upper.restricted_zero
+BGT.Gap.Power.Rotations.Front.Upper.gram_low
+BGT.Gap.Power.Rotations.Front.Upper.gram_residual
+BGT.Gap.Power.Rotations.Front.Upper.gram_projection
+BGT.Gap.Power.Rotations.Front.Upper.rank_left
+BGT.Gap.Power.Rotations.Front.Upper.residual_norm
+BGT.Gap.Power.Rotations.Front.Upper.residual_cut
+BGT.Gap.Power.Rotations.Front.Upper.residual_scale
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.test_room
+BGT.Gap.Power.Rotations.Front.Upper.Selected.rank_error
+BGT.Gap.Power.Rotations.Front.Upper.scalar_term
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.controls
+BGT.Gap.Power.Rotations.Front.Upper.Selected.precision
+BGT.Gap.Power.Rotations.Front.Upper.Selected.scalar
+BGT.Gap.Power.Rotations.Front.Upper.left_hs
+BGT.Gap.Power.Rotations.Front.Upper.remaining_angle
+BGT.Gap.Power.Rotations.Front.Upper.relative_rows
+BGT.Gap.Power.Rotations.Front.Upper.scalar_small
+BGT.Gap.Power.Rotations.Front.Upper.harmonic_rank
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.mass_scale
+BGT.Gap.Power.Rotations.Front.Upper.Selected.harmonic
+BGT.Gap.Power.Rotations.Front.Upper.shrink_record
+BGT.Gap.Power.Rotations.Front.Upper.fix_matrix
+BGT.Gap.Power.Rotations.Front.Upper.matrix_fee
+BGT.Gap.Power.Rotations.Front.Upper.Selected.matrix_space
+BGT.Gap.Power.Rotations.Front.Upper.lg_adjoint
+BGT.Gap.Power.Rotations.Front.Upper.rg_adjoint
+BGT.Gap.Power.Rotations.Front.Upper.crossed
+BGT.Gap.Power.Rotations.Front.Upper.crossed_sum
+BGT.Gap.Power.Rotations.Front.Upper.lg_add
+BGT.Gap.Power.Rotations.Front.Upper.lg_sub
+BGT.Gap.Power.Rotations.Front.Upper.rg_sum
+BGT.Gap.Power.Rotations.Front.Upper.sign_square
+BGT.Gap.Power.Rotations.Front.Upper.left_step
+BGT.Gap.Power.Rotations.Front.Upper.right_step
+BGT.Gap.Power.Rotations.Front.Upper.potential_step
+BGT.Gap.Power.Rotations.Front.Upper.zero_vec
+BGT.Gap.Power.Rotations.Front.Upper.fourth_sum_shift
+BGT.Gap.Power.Rotations.Front.Upper.fourth_sum
+BGT.Gap.Power.Rotations.Front.Upper.lg_inner
+BGT.Gap.Power.Rotations.Front.Upper.lg_bound
+BGT.Gap.Power.Rotations.Front.Upper.rg_bound
+BGT.Gap.Power.Rotations.Front.Upper.vec_total
+BGT.Gap.Power.Rotations.Front.Upper.gram_sum
+BGT.Gap.Power.Rotations.Front.Upper.proj_sq
+BGT.Gap.Power.Rotations.Front.Upper.proj_hs
+BGT.Gap.Power.Rotations.Front.Upper.gproject
+BGT.Gap.Power.Rotations.Front.Upper.proj_decomp
+BGT.Gap.Power.Rotations.Front.Upper.ApproxRank.quadratic
+BGT.Gap.Power.Rotations.Front.Upper.ApproxRank.rescale
+BGT.Gap.Power.Rotations.Front.Upper.ApproxRank.shrink
+BGT.Gap.Power.Rotations.Front.Upper.rank_all
+BGT.Gap.Power.Rotations.Front.Upper.rank_line
+BGT.Gap.Power.Rotations.Front.Upper.rank_mass
+BGT.Gap.Power.Rotations.Front.Upper.fourth_mass
+BGT.Gap.Power.Rotations.Front.Upper.Selected.pair_mass
+BGT.Gap.Power.Rotations.Front.Upper.diag_entry
+BGT.Gap.Power.Rotations.Front.Upper.diag_data
+BGT.Gap.Power.Rotations.Front.Upper.cut_bound
+BGT.Gap.Power.Rotations.Front.Upper.peak_control
+BGT.Gap.Power.Rotations.Front.Upper.peak_half
+BGT.Gap.Power.Rotations.Front.Upper.peak_budget
+BGT.Gap.Power.Rotations.Front.Upper.Selected.same
+BGT.Gap.Power.Rotations.Front.Upper.Selected.enlarge
+BGT.Gap.Power.Rotations.Front.Upper.Selected.captured
+BGT.Gap.Power.Rotations.Front.Upper.Selected.one_slot
+BGT.Gap.Power.Rotations.Front.Upper.slot_inner
+BGT.Gap.Power.Rotations.Front.Upper.slot_sq
+BGT.Gap.Power.Rotations.Front.Upper.slot_symm
+BGT.Gap.Power.Rotations.Front.Upper.slot_cov
+BGT.Gap.Power.Rotations.Front.Upper.Decomposes.partial_trace
+BGT.Gap.Power.Rotations.Front.Upper.move_formula
+BGT.Gap.Power.Rotations.Front.Upper.move_test
+BGT.Gap.Power.Rotations.Front.Upper.move_of_test
+BGT.Gap.Power.Rotations.Front.Upper.Decomposes.slot_fixed
+BGT.Gap.Power.Rotations.Front.Upper.slot_norm
+BGT.Gap.Power.Rotations.Front.Upper.slot_dominate
+BGT.Gap.Power.Rotations.Front.Upper.slot_rg
+BGT.Gap.Power.Rotations.Front.Upper.slot_lg
+BGT.Gap.Power.Rotations.Front.Upper.Selected.slot
+BGT.Gap.Power.Rotations.Front.Upper.Selected.pair_slots
+BGT.Gap.Power.Rotations.Front.Upper.weighted_norm
+BGT.Gap.Power.Rotations.Front.Upper.weighted_at
+BGT.Gap.Power.Rotations.Front.Upper.decomp_diag
+BGT.Gap.Power.Rotations.Front.Upper.packet_low
+BGT.Gap.Power.Rotations.Front.Upper.vec_dyad
+BGT.Gap.Power.Rotations.Front.Upper.packet_upper
+BGT.Gap.Power.Rotations.Front.Upper.packet_image
+BGT.Gap.Power.Rotations.Front.Upper.compress_packet
+BGT.Gap.Power.Rotations.Front.Upper.cut_positive
+BGT.Gap.Power.Rotations.Front.Upper.packet_cut
+BGT.Gap.Power.Rotations.Front.Upper.clip_apply
+BGT.Gap.Power.Rotations.Front.Upper.clip_norm
+BGT.Gap.Power.Rotations.Front.Upper.clip_adjoint
+BGT.Gap.Power.Rotations.Front.Upper.Selected.compress_pair
+BGT.Gap.Power.Rotations.Front.Upper.pair_room
+BGT.Gap.Power.Rotations.Front.Upper.pair_budget
+BGT.Gap.Power.Rotations.Front.Upper.pair_save
+BGT.Gap.Power.Rotations.Front.Upper.Selected.pair_purity
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.pair_projection
+BGT.Gap.Power.Rotations.Front.Upper.trace_tilt
+BGT.Gap.Power.Rotations.Front.Upper.trace_tilt_mean
+BGT.Gap.Power.Rotations.Front.Upper.tilt_cov
+BGT.Gap.Power.Rotations.Front.Upper.tilt_shrink
+BGT.Gap.Power.Rotations.Front.Upper.mean_limit
+BGT.Gap.Power.Rotations.Front.Upper.turn_pick
+BGT.Gap.Power.Rotations.Front.Upper.orient_length
+BGT.Gap.Power.Rotations.Front.Upper.orient_law
+BGT.Gap.Power.Rotations.Front.Upper.orient_count
+BGT.Gap.Power.Rotations.Front.Upper.orient_box
+BGT.Gap.Power.Rotations.Front.Upper.clock_add
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.later
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.positive
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.orient
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.clock_slot
+BGT.Gap.Power.Rotations.Front.Upper.tilt_fit
+BGT.Gap.Power.Rotations.Front.Upper.normalize_fix
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.turning
+BGT.Gap.Power.Rotations.Front.Upper.quiet_pair
+BGT.Gap.Power.Rotations.Front.Upper.end_record
+BGT.Gap.Power.Rotations.Front.Upper.Turning.repeat
+BGT.Gap.Power.Rotations.Front.Upper.turn_small
+BGT.Gap.Power.Rotations.Front.Upper.turn_fee_fit
+BGT.Gap.Power.Rotations.Front.Upper.turn_close
+BGT.Gap.Power.Rotations.Front.Upper.factor_close
+BGT.Gap.Power.Rotations.Front.Upper.Turning.no_records
+BGT.Gap.Power.Rotations.Front.Upper.Turning.rotated
+BGT.Gap.Power.Rotations.Front.Upper.probe_large
+BGT.Gap.Power.Rotations.Front.Upper.probe_power
+BGT.Gap.Power.Rotations.Front.Upper.probe_fee
+BGT.Gap.Power.Rotations.Front.Upper.probe_margin
+BGT.Gap.Power.Rotations.Front.Upper.probes_short
+BGT.Gap.Power.Rotations.Front.Upper.Turning.tracks
+BGT.Gap.Power.Rotations.Front.Upper.Turning.probe_cell
+BGT.Gap.Power.Rotations.Front.Upper.probe_output
+BGT.Gap.Power.Rotations.Front.Upper.Visible.image
+BGT.Gap.Power.Rotations.Front.Upper.image_record
+BGT.Gap.Power.Rotations.Front.Upper.probe_resolution
+BGT.Gap.Power.Rotations.Front.Upper.probe_factor
+BGT.Gap.Power.Rotations.Front.Upper.Turning.no_sample
+BGT.Gap.Power.Rotations.Front.Upper.Spread.lower
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.spectral_room
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.spread_lower
+BGT.Gap.Power.Rotations.Front.Upper.sample_fit
+BGT.Gap.Power.Rotations.Front.Upper.probe_headroom
+BGT.Gap.Power.Rotations.Front.Upper.lower_displacement
+BGT.Gap.Power.Rotations.Front.Upper.sample_lower
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.visible
+BGT.Gap.Power.Rotations.Front.Upper.sample_error
+BGT.Gap.Power.Rotations.Front.Upper.sign_list
+BGT.Gap.Power.Rotations.Front.Upper.raw_total
+BGT.Gap.Power.Rotations.Front.Upper.raw_cov
+BGT.Gap.Power.Rotations.Front.Upper.variance_budget
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.sign_criterion
+BGT.Gap.Power.Rotations.Front.Upper.trace_little
+BGT.Gap.Power.Rotations.Front.Upper.flat_spread
+BGT.Gap.Power.Rotations.Front.Upper.trace_shift
+BGT.Gap.Power.Rotations.Front.Upper.nearby_spread
+BGT.Gap.Power.Rotations.Front.Upper.flat_room
+BGT.Gap.Power.Rotations.Front.Upper.shift_flat
+BGT.Gap.Power.Rotations.Front.Upper.level_nonneg
+BGT.Gap.Power.Rotations.Front.Upper.level_series
+BGT.Gap.Power.Rotations.Front.Upper.screen_norm
+BGT.Gap.Power.Rotations.Front.Upper.sign_sum
+BGT.Gap.Power.Rotations.Front.Upper.few_probes
+BGT.Gap.Power.Rotations.Front.Upper.few_budget
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.low_orders
+BGT.Gap.Power.Rotations.Front.Upper.raw_transport
+BGT.Gap.Power.Rotations.Front.Upper.raw_clip
+BGT.Gap.Power.Rotations.Front.Upper.raw_harmonic
+BGT.Gap.Power.Rotations.Front.Upper.raw_rows
+BGT.Gap.Power.Rotations.Front.Upper.reframe_rows_off
+BGT.Gap.Power.Rotations.Front.Upper.one_mask
+BGT.Gap.Power.Rotations.Front.Upper.one_purity
+BGT.Gap.Power.Rotations.Front.Upper.Selected.one_variance
+BGT.Gap.Power.Rotations.Front.Upper.Selected.force_triple
+BGT.Gap.Power.Rotations.Front.Upper.WindowAt.reduce
+BGT.Gap.Power.Rotations.Front.Upper.Selected.tight
+BGT.Gap.Power.Rotations.Front.Upper.wide_budget
+BGT.Gap.Power.Rotations.Front.Upper.Selected.wide_small
+BGT.Gap.Power.Rotations.Front.Upper.band_quad
+BGT.Gap.Power.Rotations.Front.Upper.trace_band
+BGT.Gap.Power.Rotations.Front.Upper.band_rank
+BGT.Gap.Power.Rotations.Front.Upper.band_spread
+BGT.Gap.Power.Rotations.Front.Upper.pass_budget
+BGT.Gap.Power.Rotations.Front.Upper.pass_room
+BGT.Gap.Power.Rotations.Front.Upper.Selected.wide_spread
+BGT.Gap.Power.Rotations.Front.Upper.Steady.relax
+BGT.Gap.Power.Rotations.Front.Upper.Steady.tracks
+BGT.Gap.Power.Rotations.Front.Upper.Steady.first
+BGT.Gap.Power.Rotations.Front.Upper.Steady.pairs
+BGT.Gap.Power.Rotations.Front.Upper.Steady.twin
+BGT.Gap.Power.Rotations.Front.Upper.Selected.time_cost
+BGT.Gap.Power.Rotations.Front.Upper.Selected.steady_triple
+BGT.Gap.Power.Rotations.Front.Upper.full_screen
+BGT.Gap.Power.Rotations.Front.Upper.Selected.forbid_cuts
+BGT.Gap.Power.Rotations.Front.Upper.raw_gram
+BGT.Gap.Power.Rotations.Front.Upper.raw_unit
+BGT.Gap.Power.Rotations.Front.Upper.weighted_energy
+BGT.Gap.Power.Rotations.Front.Upper.trace_loss
+BGT.Gap.Power.Rotations.Front.Upper.tuple_energy
+BGT.Gap.Power.Rotations.Front.Upper.Mixing.lower
+BGT.Gap.Power.Rotations.Front.Upper.weight_vector
+BGT.Gap.Power.Rotations.Front.Upper.mixture_mono
+BGT.Gap.Power.Rotations.Front.Upper.Mixing.linear
+BGT.Gap.Power.Rotations.Front.Upper.sq_inner_bound
+BGT.Gap.Power.Rotations.Front.Upper.FrameBound.of_sum
+BGT.Gap.Power.Rotations.Front.Upper.FrameBound.op
+BGT.Gap.Power.Rotations.Front.Upper.Mixing.slices
+BGT.Gap.Power.Rotations.Front.Upper.Mixing.frame
+BGT.Gap.Power.Rotations.Front.Upper.Mixing.slots
+BGT.Gap.Power.Rotations.Front.Upper.sum_inner_square
+BGT.Gap.Power.Rotations.Front.Upper.operator_sum
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.row
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.column
+BGT.Gap.Power.Rotations.Front.Upper.double_pairing
+BGT.Gap.Power.Rotations.Front.Upper.double_vector
+BGT.Gap.Power.Rotations.Front.Upper.double_left
+BGT.Gap.Power.Rotations.Front.Upper.double_mass
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.direct
+BGT.Gap.Power.Rotations.Front.Upper.hit_eval
+BGT.Gap.Power.Rotations.Front.Upper.double_middle
+BGT.Gap.Power.Rotations.Front.Upper.double_last
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.hit_total
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.middle
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.last
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.first_sq
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.next_sq
+BGT.Gap.Power.Rotations.Front.Upper.double_flip
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.output
+BGT.Gap.Power.Rotations.Front.Upper.lin_entry
+BGT.Gap.Power.Rotations.Front.Upper.lin_norm
+BGT.Gap.Power.Rotations.Front.Upper.double_first_vector
+BGT.Gap.Power.Rotations.Front.Upper.double_second_vector
+BGT.Gap.Power.Rotations.Front.Upper.double_third_vector
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.first_vector
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.middle_vector
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.last_vector
+BGT.Gap.Power.Rotations.Front.Upper.tile_bound
+BGT.Gap.Power.Rotations.Front.Upper.vector_cut
+BGT.Gap.Power.Rotations.Front.Upper.reverse_frame
+BGT.Gap.Power.Rotations.Front.Upper.scalar_cut
+BGT.Gap.Power.Rotations.Front.Upper.ThreeIndex.swap
+BGT.Gap.Power.Rotations.Front.Upper.ThreeIndex.last
+BGT.Gap.Power.Rotations.Front.Upper.ThreeIndex.coop
+BGT.Gap.Power.Rotations.Front.Upper.ThreeIndex.bounds
+BGT.Gap.Power.Rotations.Front.Upper.ThreeIndex.index
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.cuts
+BGT.Gap.Power.Rotations.Front.Upper.ThreeIndex.sum
+BGT.Gap.Power.Rotations.Front.Upper.ThreeIndex.energy
+BGT.Gap.Power.Rotations.Front.Upper.TripleFlat.first_bound
+BGT.Gap.Power.Rotations.Front.Upper.scale_energy
+BGT.Gap.Power.Rotations.Front.Upper.FrameBound.scale
+BGT.Gap.Power.Rotations.Front.Upper.scale_purity
+BGT.Gap.Power.Rotations.Front.Upper.Steady.scale
+BGT.Gap.Power.Rotations.Front.Upper.normalization
+BGT.Gap.Power.Rotations.Front.Upper.normalization_cut
+BGT.Gap.Power.Rotations.Front.Upper.normalization_margin
+BGT.Gap.Power.Rotations.Front.Upper.normalized_tensor
+BGT.Gap.Power.Rotations.Front.Upper.normal_motion
+BGT.Gap.Power.Rotations.Front.Upper.enough_mass
+BGT.Gap.Power.Rotations.Front.Upper.ThreeIndex.card
+BGT.Gap.Power.Rotations.Front.Upper.Selected.no_fourth
+BGT.Gap.Power.Rotations.Front.Upper.lone_eq
+BGT.Gap.Power.Rotations.Front.Upper.lone_chart
+BGT.Gap.Power.Rotations.Front.Upper.Listed.coord
+BGT.Gap.Power.Rotations.Front.Upper.Listed.energy
+BGT.Gap.Power.Rotations.Front.Upper.lone_three
+BGT.Gap.Power.Rotations.Front.Upper.Listed.twin
+BGT.Gap.Power.Rotations.Front.Upper.twin_support
+BGT.Gap.Power.Rotations.Front.Upper.Selected.no_listed
+BGT.Gap.Power.Rotations.Front.Upper.choose_pair
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.swap
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.read
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.listed
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.source_energy
+BGT.Gap.Power.Rotations.Front.Upper.columns_energy
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.mixing
+BGT.Gap.Power.Rotations.Front.Upper.Selected.no_triple_flat
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.diff
+BGT.Gap.Power.Rotations.Front.Upper.vacant_ne
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.combine
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.single
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.flip
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.across
+BGT.Gap.Power.Rotations.Front.Upper.slot_acts
+BGT.Gap.Power.Rotations.Front.Upper.Selected.moving_slots
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.pair
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.gate
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.masked
+BGT.Gap.Power.Rotations.Front.Upper.TwoIndex.project
+BGT.Gap.Power.Rotations.Front.Upper.masked_energy
+BGT.Gap.Power.Rotations.Front.Upper.Selected.projected_slices
+BGT.Gap.Power.Rotations.Front.Upper.Selected.screened_bound
+BGT.Gap.Power.Rotations.Front.Upper.front_error
+BGT.Gap.Power.Rotations.Front.Upper.swap_action
+BGT.Gap.Power.Rotations.Front.Upper.clip_sides
+BGT.Gap.Power.Rotations.Front.Upper.clip_error
+BGT.Gap.Power.Rotations.Front.Upper.clip_comm
+BGT.Gap.Power.Rotations.Front.Upper.first_packed
+BGT.Gap.Power.Rotations.Front.Upper.motion_regroup
+BGT.Gap.Power.Rotations.Front.Upper.motion_mask
+BGT.Gap.Power.Rotations.Front.Upper.Steady.mask
+BGT.Gap.Power.Rotations.Front.Upper.two_masks
+BGT.Gap.Power.Rotations.Front.Upper.Steady.twice
+BGT.Gap.Power.Rotations.Front.Upper.Selected.no_harmonic
+BGT.Gap.Power.Rotations.Front.Upper.Angled.divide
+BGT.Gap.Power.Rotations.Front.Upper.proj_inner_bound
+BGT.Gap.Power.Rotations.Front.Upper.Angled.total
+BGT.Gap.Power.Rotations.Front.Upper.Angled.outer
+BGT.Gap.Power.Rotations.Front.Upper.Angled.inner
+BGT.Gap.Power.Rotations.Front.Upper.Angled.motion
+BGT.Gap.Power.Rotations.Front.Upper.first_space_apply
+BGT.Gap.Power.Rotations.Front.Upper.first_space_orth
+BGT.Gap.Power.Rotations.Front.Upper.first_space_equiv
+BGT.Gap.Power.Rotations.Front.Upper.joint_left
+BGT.Gap.Power.Rotations.Front.Upper.joint_right
+BGT.Gap.Power.Rotations.Front.Upper.joint_norm
+BGT.Gap.Power.Rotations.Front.Upper.joint_close
+BGT.Gap.Power.Rotations.Front.Upper.joint_move
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.rank_ratio
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.insertion_cost
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.insertion_cap
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.insertion_angle
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.projection_cap
+BGT.Gap.Power.Rotations.Front.Upper.read_energy
+BGT.Gap.Power.Rotations.Front.Upper.read_cov
+BGT.Gap.Power.Rotations.Front.Upper.read_steady
+BGT.Gap.Power.Rotations.Front.Upper.spread_after
+BGT.Gap.Power.Rotations.Front.Upper.Selected.stable_inserts
+BGT.Gap.Power.Rotations.Front.Upper.Selected.joint_tensor
+BGT.Gap.Power.Rotations.Front.Upper.Selected.joint_price
+BGT.Gap.Power.Rotations.Front.Upper.Selected.low_residual
+BGT.Gap.Power.Rotations.Front.Upper.slot_defect
+BGT.Gap.Power.Rotations.Front.Upper.poly_under
+BGT.Gap.Power.Rotations.Front.Upper.cut_factor
+BGT.Gap.Power.Rotations.Front.Upper.cut_flat
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.one_removal
+BGT.Gap.Power.Rotations.Front.Upper.Removal.repeat
+BGT.Gap.Power.Rotations.Front.Upper.Selected.capture_price
+BGT.Gap.Power.Rotations.Front.Upper.Selected.low_removal
+BGT.Gap.Power.Rotations.Front.Upper.repeat_price
+BGT.Gap.Power.Rotations.Front.Upper.repeat_decay
+BGT.Gap.Power.Rotations.Front.Upper.repeat_fit
+BGT.Gap.Power.Rotations.Front.Upper.repeat_small
+BGT.Gap.Power.Rotations.Front.Upper.Selected.low_fit
+BGT.Gap.Power.Rotations.Front.Upper.Selected.masked_bound
+BGT.Gap.Power.Rotations.Front.Upper.Selected.small_tests
+BGT.Gap.Power.Rotations.Front.Upper.Selected.many_tests
+BGT.Gap.Power.Rotations.Front.Upper.eigen_nest
+BGT.Gap.Power.Rotations.Front.Upper.aligned_index
+BGT.Gap.Power.Rotations.Front.Upper.align_two
+BGT.Gap.Power.Rotations.Front.Upper.aligned_extra_count
+BGT.Gap.Power.Rotations.Front.Upper.smaller_trace
+BGT.Gap.Power.Rotations.Front.Upper.supported_fee
+BGT.Gap.Power.Rotations.Front.Upper.close_with_fee
+BGT.Gap.Power.Rotations.Front.Upper.dim_ceiling
+BGT.Gap.Power.Rotations.Front.Upper.growing_tail
+BGT.Gap.Power.Rotations.Front.Upper.growing_dust
+BGT.Gap.Power.Rotations.Front.Upper.growing_price
+BGT.Gap.Power.Rotations.Front.Upper.growing_probes
+BGT.Gap.Power.Rotations.Front.Upper.growing_rate
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.growing_sum
+BGT.Gap.Power.Rotations.Front.Upper.Selected.high_residual
+BGT.Gap.Power.Rotations.Front.Upper.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.full_removal
+BGT.Gap.Power.Rotations.Front.Upper.order_min
+BGT.Gap.Power.Rotations.Front.Upper.order_positive
+BGT.Gap.Power.Rotations.Front.Upper.order_recur
+BGT.Gap.Power.Rotations.Front.Upper.order_pay
+BGT.Gap.Power.Rotations.Front.Upper.order_start
+BGT.Gap.Power.Rotations.Front.Upper.order_spend
+BGT.Gap.Power.Rotations.Front.Upper.OrderMove.six
+BGT.Gap.Power.Rotations.Front.Upper.order_zero
+BGT.Gap.Power.Rotations.Front.Upper.order_parts
+BGT.Gap.Power.Rotations.Front.Upper.order_branch
+BGT.Gap.Power.Rotations.Front.Upper.order_step
+BGT.Gap.Power.Rotations.Front.Upper.order_move
+BGT.Gap.Power.Rotations.Front.Upper.order_cycles
+BGT.Gap.Power.Rotations.Front.Upper.order_exact
+BGT.Gap.Power.Rotations.Front.Upper.order_invariant
+BGT.Gap.Power.Rotations.Front.Upper.law_span
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.short_comparison
+BGT.Gap.Power.Rotations.Front.Upper.law_columns
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.column_error
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.test_moments
+BGT.Gap.Power.Rotations.Front.Upper.law_accuracy
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.design
+BGT.Gap.Power.Rotations.Front.Upper.root_window
+BGT.Gap.Power.Rotations.Front.Upper.RootWindow.upper
+BGT.Gap.Power.Rotations.Front.Upper.RootWindow.lower
+BGT.Gap.Power.Rotations.Front.Upper.RootWindow.order
+BGT.Gap.Power.Rotations.Front.Upper.RootWindow.precision
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.moments
+BGT.Gap.Power.Rotations.Front.Upper.pulse_ranks
+BGT.Gap.Power.Rotations.Front.Upper.root_coeff
+BGT.Gap.Power.Rotations.Front.Upper.noise_floor
+BGT.Gap.Power.Rotations.Front.Upper.pulse_noise
+BGT.Gap.Power.Rotations.Front.Upper.pulse_size
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.pulse_cut
+BGT.Gap.Power.Rotations.Front.Upper.pulse_span
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.atom
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.pulse_pack
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.off_line
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.off_difference
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.line
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.comm
+BGT.Gap.Power.Rotations.Front.Upper.line_scalar
+BGT.Gap.Power.Rotations.Front.Upper.scaled_line
+BGT.Gap.Power.Rotations.Front.Upper.off_bound
+BGT.Gap.Power.Rotations.Front.Upper.polar_test
+BGT.Gap.Power.Rotations.Front.Upper.line_compare
+BGT.Gap.Power.Rotations.Front.Upper.gate_total
+BGT.Gap.Power.Rotations.Front.Upper.in_field_space
+BGT.Gap.Power.Rotations.Front.Upper.line_trace
+BGT.Gap.Power.Rotations.Front.Upper.total_test
+BGT.Gap.Power.Rotations.Front.Upper.twist_cancel
+BGT.Gap.Power.Rotations.Front.Upper.conjugate_entry
+BGT.Gap.Power.Rotations.Front.Upper.quiet_corner
+BGT.Gap.Power.Rotations.Front.Upper.quiet_budget
+BGT.Gap.Power.Rotations.Front.Upper.quiet_absorb
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.quiet_step
+BGT.Gap.Power.Rotations.Front.Upper.turn_norm
+BGT.Gap.Power.Rotations.Front.Upper.error_reversed
+BGT.Gap.Power.Rotations.Front.Upper.turn_first
+BGT.Gap.Power.Rotations.Front.Upper.turn_pair
+BGT.Gap.Power.Rotations.Front.Upper.near_positive
+BGT.Gap.Power.Rotations.Front.Upper.turn_lower
+BGT.Gap.Power.Rotations.Front.Upper.comm_pairing
+BGT.Gap.Power.Rotations.Front.Upper.error_offset
+BGT.Gap.Power.Rotations.Front.Upper.turn_reverse
+BGT.Gap.Power.Rotations.Front.Upper.turn_word
+BGT.Gap.Power.Rotations.Front.Upper.inner_word
+BGT.Gap.Power.Rotations.Front.Upper.inner_offset
+BGT.Gap.Power.Rotations.Front.Upper.inner_error
+BGT.Gap.Power.Rotations.Front.Upper.OnBall.relax
+BGT.Gap.Power.Rotations.Front.Upper.OnBall.mul
+BGT.Gap.Power.Rotations.Front.Upper.OnBall.inv
+BGT.Gap.Power.Rotations.Front.Upper.OnBall.conj
+BGT.Gap.Power.Rotations.Front.Upper.BallWord.relax
+BGT.Gap.Power.Rotations.Front.Upper.BallWord.turn
+BGT.Gap.Power.Rotations.Front.Upper.OnBall.turn
+BGT.Gap.Power.Rotations.Front.Upper.turn_scale
+BGT.Gap.Power.Rotations.Front.Upper.turn_recover
+BGT.Gap.Power.Rotations.Front.Upper.turn_induction
+BGT.Gap.Power.Rotations.Front.Upper.turn_depth
+BGT.Gap.Power.Rotations.Front.Upper.turn_price
+BGT.Gap.Power.Rotations.Front.Upper.turn_root
+BGT.Gap.Power.Rotations.Front.Upper.near_pair
+BGT.Gap.Power.Rotations.Front.Upper.adjoint_test
+BGT.Gap.Power.Rotations.Front.Upper.adjoint_witness
+BGT.Gap.Power.Rotations.Front.Upper.shift_pair
+BGT.Gap.Power.Rotations.Front.Upper.back_op
+BGT.Gap.Power.Rotations.Front.Upper.adjoint_estimate
+BGT.Gap.Power.Rotations.Front.Upper.pair_fourth
+BGT.Gap.Power.Rotations.Front.Upper.pair_margin
+BGT.Gap.Power.Rotations.Front.Upper.BallWord.inv
+BGT.Gap.Power.Rotations.Front.Upper.BallWord.conj
+BGT.Gap.Power.Rotations.Front.Upper.shifted_size
+BGT.Gap.Power.Rotations.Front.Upper.BallWord.near_conjugates
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.near_off
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.near_both
+BGT.Gap.Power.Rotations.Front.Upper.subtract_columns
+BGT.Gap.Power.Rotations.Front.Upper.turn_control
+BGT.Gap.Power.Rotations.Front.Upper.fixed_ball_margin
+BGT.Gap.Power.Rotations.Front.Upper.near_span
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.short_to_law
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.ball_start
+BGT.Gap.Power.Rotations.Front.Upper.BallWord.initial
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.quiet_ball
+BGT.Gap.Power.Rotations.Front.Upper.maximum_net
+BGT.Gap.Power.Rotations.Front.Upper.MaximumNet.cover
+BGT.Gap.Power.Rotations.Front.Upper.MaximumNet.shift
+BGT.Gap.Power.Rotations.Front.Upper.good_transitive
+BGT.Gap.Power.Rotations.Front.Upper.rot_entry_shift
+BGT.Gap.Power.Rotations.Front.Upper.finite_rotations
+BGT.Gap.Power.Rotations.Front.Upper.sign_pair
+BGT.Gap.Power.Rotations.Front.Upper.sign_exp
+BGT.Gap.Power.Rotations.Front.Upper.sign_axis_norm
+BGT.Gap.Power.Rotations.Front.Upper.axis_square
+BGT.Gap.Power.Rotations.Front.Upper.sign_axis_exp
+BGT.Gap.Power.Rotations.Front.Upper.sign_space
+BGT.Gap.Power.Rotations.Front.Upper.shift_average
+BGT.Gap.Power.Rotations.Front.Upper.sphere_average
+BGT.Gap.Power.Rotations.Front.Upper.tilt_coordinate
+BGT.Gap.Power.Rotations.Front.Upper.tilt_test
+BGT.Gap.Power.Rotations.Front.Upper.tilt_energy
+BGT.Gap.Power.Rotations.Front.Upper.tilt_short
+BGT.Gap.Power.Rotations.Front.Upper.SphereAverage.tilt
+BGT.Gap.Power.Rotations.Front.Upper.some_weighted
+BGT.Gap.Power.Rotations.Front.Upper.SphereAverage.select
+BGT.Gap.Power.Rotations.Front.Upper.ProjectionPath.contract
+BGT.Gap.Power.Rotations.Front.Upper.ProjectionPath.short
+BGT.Gap.Power.Rotations.Front.Upper.ProjectionPath.average
+BGT.Gap.Power.Rotations.Front.Upper.adjoint_tilt
+BGT.Gap.Power.Rotations.Front.Upper.split_tilt
+BGT.Gap.Power.Rotations.Front.Upper.path_energy
+BGT.Gap.Power.Rotations.Front.Upper.residual_path
+BGT.Gap.Power.Rotations.Front.Upper.mesh_distance
+BGT.Gap.Power.Rotations.Front.Upper.small_mesh
+BGT.Gap.Power.Rotations.Front.Upper.mesh_contract
+BGT.Gap.Power.Rotations.Front.Upper.unit_witness
+BGT.Gap.Power.Rotations.Front.Upper.mesh_witness
+BGT.Gap.Power.Rotations.Front.Upper.mesh_rate
+BGT.Gap.Power.Rotations.Front.Upper.thin_moment
+BGT.Gap.Power.Rotations.Front.Upper.mesh_lower
+BGT.Gap.Power.Rotations.Front.Upper.mesh_sum
+BGT.Gap.Power.Rotations.Front.Upper.ProjectionPath.tail
+BGT.Gap.Power.Rotations.Front.Upper.prod_test
+BGT.Gap.Power.Rotations.Front.Upper.prod_move
+BGT.Gap.Power.Rotations.Front.Upper.stable_basic
+BGT.Gap.Power.Rotations.Front.Upper.prod_after
+BGT.Gap.Power.Rotations.Front.Upper.StableTest.after
+BGT.Gap.Power.Rotations.Front.Upper.StableTest.before
+BGT.Gap.Power.Rotations.Front.Upper.StableTest.mul
+BGT.Gap.Power.Rotations.Front.Upper.StableTest.weaken
+BGT.Gap.Power.Rotations.Front.Upper.StableTest.poly
+BGT.Gap.Power.Rotations.Front.Upper.mean_atoms
+BGT.Gap.Power.Rotations.Front.Upper.mixed_laws
+BGT.Gap.Power.Rotations.Front.Upper.absorb_test
+BGT.Gap.Power.Rotations.Front.Upper.StableTest.transfer
+BGT.Gap.Power.Rotations.Front.Upper.travel_law
+BGT.Gap.Power.Rotations.Front.Upper.TravelLaw.path
+BGT.Gap.Power.Rotations.Front.Upper.height_cast
+BGT.Gap.Power.Rotations.Front.Upper.height_pos
+BGT.Gap.Power.Rotations.Front.Upper.height_le
+BGT.Gap.Power.Rotations.Front.Upper.height_raise
+BGT.Gap.Power.Rotations.Front.Upper.height_poly
+BGT.Gap.Power.Rotations.Front.Upper.window_mono
+BGT.Gap.Power.Rotations.Front.Upper.window_mul
+BGT.Gap.Power.Rotations.Front.Upper.window_base
+BGT.Gap.Power.Rotations.Front.Upper.travel_small
+BGT.Gap.Power.Rotations.Front.Upper.travel_accuracy
+BGT.Gap.Power.Rotations.Front.Upper.travel_span
+BGT.Gap.Power.Rotations.Front.Upper.travel_atoms
+BGT.Gap.Power.Rotations.Front.Upper.TravelLaw.weaken
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.travel
+BGT.Gap.Power.Rotations.Front.Upper.tail_trace_data
+BGT.Gap.Power.Rotations.Front.Upper.tail_trace_bounds
+BGT.Gap.Power.Rotations.Front.Upper.tail_trace_lower
+BGT.Gap.Power.Rotations.Front.Upper.cross_short
+BGT.Gap.Power.Rotations.Front.Upper.cross_test
+BGT.Gap.Power.Rotations.Front.Upper.gauge_test
+BGT.Gap.Power.Rotations.Front.Upper.charged_test
+BGT.Gap.Power.Rotations.Front.Upper.charged_pos
+BGT.Gap.Power.Rotations.Front.Upper.charged_pay
+BGT.Gap.Power.Rotations.Front.Upper.charged_bound
+BGT.Gap.Power.Rotations.Front.Upper.charged_low
+BGT.Gap.Power.Rotations.Front.Upper.draw_weights
+BGT.Gap.Power.Rotations.Front.Upper.weights_total
+BGT.Gap.Power.Rotations.Front.Upper.shift_first
+BGT.Gap.Power.Rotations.Front.Upper.rare_bound
+BGT.Gap.Power.Rotations.Front.Upper.draw_pay
+BGT.Gap.Power.Rotations.Front.Upper.draw_shift
+BGT.Gap.Power.Rotations.Front.Upper.draw_absorb
+BGT.Gap.Power.Rotations.Front.Upper.weight_price
+BGT.Gap.Power.Rotations.Front.Upper.travel_margin
+BGT.Gap.Power.Rotations.Front.Upper.tail_margin
+BGT.Gap.Power.Rotations.Front.Upper.tilt_window
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.weighted
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.conj
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.mono
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.turn
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.mem
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.test
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.lift
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.back
+BGT.Gap.Power.Rotations.Front.Upper.quiet_motion
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.action
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.residual
+BGT.Gap.Power.Rotations.Front.Upper.offset_two
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.thin
+BGT.Gap.Power.Rotations.Front.Upper.scalar_one
+BGT.Gap.Power.Rotations.Front.Upper.offset_energy
+BGT.Gap.Power.Rotations.Front.Upper.uniform_move
+BGT.Gap.Power.Rotations.Front.Upper.small_direction
+BGT.Gap.Power.Rotations.Front.Upper.mixed_direction
+BGT.Gap.Power.Rotations.Front.Upper.peak_motion
+BGT.Gap.Power.Rotations.Front.Upper.PeakMotion.attain
+BGT.Gap.Power.Rotations.Front.Upper.offset_back
+BGT.Gap.Power.Rotations.Front.Upper.PeakMotion.back
+BGT.Gap.Power.Rotations.Front.Upper.back_hs
+BGT.Gap.Power.Rotations.Front.Upper.offset_hs
+BGT.Gap.Power.Rotations.Front.Upper.PeakMotion.project
+BGT.Gap.Power.Rotations.Front.Upper.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.Upper.hs_left
+BGT.Gap.Power.Rotations.Front.Upper.hs_right
+BGT.Gap.Power.Rotations.Front.Upper.hs_pair
+BGT.Gap.Power.Rotations.Front.Upper.energy_reverse
+BGT.Gap.Power.Rotations.Front.Upper.height_const
+BGT.Gap.Power.Rotations.Front.Upper.height_factor
+BGT.Gap.Power.Rotations.Front.Upper.window_add
+BGT.Gap.Power.Rotations.Front.Upper.normal_span
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_long
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_test
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_ball
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_columns
+BGT.Gap.Power.Rotations.Front.Upper.inv_step
+BGT.Gap.Power.Rotations.Front.Upper.inv_gap
+BGT.Gap.Power.Rotations.Front.Upper.inv_fee
+BGT.Gap.Power.Rotations.Front.Upper.inv_const
+BGT.Gap.Power.Rotations.Front.Upper.inv_count
+BGT.Gap.Power.Rotations.Front.Upper.six_tiny
+BGT.Gap.Power.Rotations.Front.Upper.normal_margin
+BGT.Gap.Power.Rotations.Front.Upper.normal_residual
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_energy
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_commute
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_good
+BGT.Gap.Power.Rotations.Front.Upper.offset_reverse
+BGT.Gap.Power.Rotations.Front.Upper.offset_product
+BGT.Gap.Power.Rotations.Front.Upper.cross_product
+BGT.Gap.Power.Rotations.Front.Upper.cross_good
+BGT.Gap.Power.Rotations.Front.Upper.adjoint_point
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_average
+BGT.Gap.Power.Rotations.Front.Upper.TravelLaw.pair
+BGT.Gap.Power.Rotations.Front.Upper.TravelLaw.fourth
+BGT.Gap.Power.Rotations.Front.Upper.dim_fee
+BGT.Gap.Power.Rotations.Front.Upper.normal_fourth_price
+BGT.Gap.Power.Rotations.Front.Upper.normal_commute_price
+BGT.Gap.Power.Rotations.Front.Upper.hs_inv
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_off
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_both
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_spread
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normal_upgrade
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.normalized_gap
+BGT.Gap.Power.Rotations.Front.Upper.line_control
+BGT.Gap.Power.Rotations.Front.Upper.hs_columns
+BGT.Gap.Power.Rotations.Front.Upper.recover_columns
+BGT.Gap.Power.Rotations.Front.Upper.AtMost.weaken
+BGT.Gap.Power.Rotations.Front.Upper.AtMost.mul
+BGT.Gap.Power.Rotations.Front.Upper.AtMost.inv
+BGT.Gap.Power.Rotations.Front.Upper.AtMost.one
+BGT.Gap.Power.Rotations.Front.Upper.shift_distance
+BGT.Gap.Power.Rotations.Front.Upper.hs_left_op
+BGT.Gap.Power.Rotations.Front.Upper.shift_hs
+BGT.Gap.Power.Rotations.Front.Upper.relative_hs
+BGT.Gap.Power.Rotations.Front.Upper.line_records
+BGT.Gap.Power.Rotations.Front.Upper.line_cost
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.code_pair
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.local_count
+BGT.Gap.Power.Rotations.Front.Upper.hs_scale
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.code_extract
+BGT.Gap.Power.Rotations.Front.Upper.AtMost.letter
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.initial
+BGT.Gap.Power.Rotations.Front.Upper.gram_collision
+BGT.Gap.Power.Rotations.Front.Upper.orbit_inner
+BGT.Gap.Power.Rotations.Front.Upper.orbit_collision
+BGT.Gap.Power.Rotations.Front.Upper.diff_turn
+BGT.Gap.Power.Rotations.Front.Upper.residual_step
+BGT.Gap.Power.Rotations.Front.Upper.residual_single
+BGT.Gap.Power.Rotations.Front.Upper.turn_residual_norm
+BGT.Gap.Power.Rotations.Front.Upper.diff_trace
+BGT.Gap.Power.Rotations.Front.Upper.residual_trace
+BGT.Gap.Power.Rotations.Front.Upper.turn_correlation
+BGT.Gap.Power.Rotations.Front.Upper.turn_collision
+BGT.Gap.Power.Rotations.Front.Upper.turn_absorb
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.turn_tiny
+BGT.Gap.Power.Rotations.Front.Upper.cos_diag_inner
+BGT.Gap.Power.Rotations.Front.Upper.rotate_pair
+BGT.Gap.Power.Rotations.Front.Upper.rotate_cosine
+BGT.Gap.Power.Rotations.Front.Upper.double_cos_op
+BGT.Gap.Power.Rotations.Front.Upper.cosine_double
+BGT.Gap.Power.Rotations.Front.Upper.cos_kernel_pos
+BGT.Gap.Power.Rotations.Front.Upper.cos_kernel_diag
+BGT.Gap.Power.Rotations.Front.Upper.cosine_compare
+BGT.Gap.Power.Rotations.Front.Upper.cos_kernel_near
+BGT.Gap.Power.Rotations.Front.Upper.cos_weight_unit
+BGT.Gap.Power.Rotations.Front.Upper.cos_weight_sum
+BGT.Gap.Power.Rotations.Front.Upper.cos_projected
+BGT.Gap.Power.Rotations.Front.Upper.cos_weight_power
+BGT.Gap.Power.Rotations.Front.Upper.lag_part
+BGT.Gap.Power.Rotations.Front.Upper.lag_both
+BGT.Gap.Power.Rotations.Front.Upper.lag_total
+BGT.Gap.Power.Rotations.Front.Upper.swap_double
+BGT.Gap.Power.Rotations.Front.Upper.cos_energy
+BGT.Gap.Power.Rotations.Front.Upper.cut_close
+BGT.Gap.Power.Rotations.Front.Upper.spec_near
+BGT.Gap.Power.Rotations.Front.Upper.spec_apart
+BGT.Gap.Power.Rotations.Front.Upper.band_mem
+BGT.Gap.Power.Rotations.Front.Upper.band_point
+BGT.Gap.Power.Rotations.Front.Upper.band_id_bound
+BGT.Gap.Power.Rotations.Front.Upper.band_mass_sum
+BGT.Gap.Power.Rotations.Front.Upper.band_card_sum
+BGT.Gap.Power.Rotations.Front.Upper.band_loss_iff
+BGT.Gap.Power.Rotations.Front.Upper.band_loss_sum
+BGT.Gap.Power.Rotations.Front.Upper.band_pay
+BGT.Gap.Power.Rotations.Front.Upper.band_pay_total
+BGT.Gap.Power.Rotations.Front.Upper.band_pay_trace
+BGT.Gap.Power.Rotations.Front.Upper.band_square_cost
+BGT.Gap.Power.Rotations.Front.Upper.band_square_trace
+BGT.Gap.Power.Rotations.Front.Upper.band_trace_square
+BGT.Gap.Power.Rotations.Front.Upper.band_loss_bound
+BGT.Gap.Power.Rotations.Front.Upper.angle_band_near
+BGT.Gap.Power.Rotations.Front.Upper.angle_band_loss
+BGT.Gap.Power.Rotations.Front.Upper.band_dimension
+BGT.Gap.Power.Rotations.Front.Upper.band_separation
+BGT.Gap.Power.Rotations.Front.Upper.band_correct
+BGT.Gap.Power.Rotations.Front.Upper.band_cos_comm
+BGT.Gap.Power.Rotations.Front.Upper.band_comm
+BGT.Gap.Power.Rotations.Front.Upper.Tracks.inv
+BGT.Gap.Power.Rotations.Front.Upper.Tracks.mul
+BGT.Gap.Power.Rotations.Front.Upper.Tracks.increase
+BGT.Gap.Power.Rotations.Front.Upper.Tracks.id
+BGT.Gap.Power.Rotations.Front.Upper.cell_small
+BGT.Gap.Power.Rotations.Front.Upper.small_band_action
+BGT.Gap.Power.Rotations.Front.Upper.conjugate_distance
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.cell_action
+BGT.Gap.Power.Rotations.Front.Upper.band_axis
+BGT.Gap.Power.Rotations.Front.Upper.band_orthogonal
+BGT.Gap.Power.Rotations.Front.Upper.down_orthogonal
+BGT.Gap.Power.Rotations.Front.Upper.band_vanish
+BGT.Gap.Power.Rotations.Front.Upper.band_op_on
+BGT.Gap.Power.Rotations.Front.Upper.band_op_mul
+BGT.Gap.Power.Rotations.Front.Upper.band_op_one
+BGT.Gap.Power.Rotations.Front.Upper.band_op_rev
+BGT.Gap.Power.Rotations.Front.Upper.chart_sub
+BGT.Gap.Power.Rotations.Front.Upper.mag_chart
+BGT.Gap.Power.Rotations.Front.Upper.chart_surj
+BGT.Gap.Power.Rotations.Front.Upper.row_action
+BGT.Gap.Power.Rotations.Front.Upper.row_mul
+BGT.Gap.Power.Rotations.Front.Upper.row_one
+BGT.Gap.Power.Rotations.Front.Upper.row_reverse
+BGT.Gap.Power.Rotations.Front.Upper.chart_axis
+BGT.Gap.Power.Rotations.Front.Upper.motion_chart
+BGT.Gap.Power.Rotations.Front.Upper.motion_stable
+BGT.Gap.Power.Rotations.Front.Upper.band_distance_up
+BGT.Gap.Power.Rotations.Front.Upper.band_distance_low
+BGT.Gap.Power.Rotations.Front.Upper.motion_norm
+BGT.Gap.Power.Rotations.Front.Upper.motion_restrict
+BGT.Gap.Power.Rotations.Front.Upper.motion_square
+BGT.Gap.Power.Rotations.Front.Upper.image_word
+BGT.Gap.Power.Rotations.Front.Upper.image_apart
+BGT.Gap.Power.Rotations.Front.Upper.image_step
+BGT.Gap.Power.Rotations.Front.Upper.one_band_step
+BGT.Gap.Power.Rotations.Front.Upper.BandPlan.miss
+BGT.Gap.Power.Rotations.Front.Upper.BandPlan.ascend
+BGT.Gap.Power.Rotations.Front.Upper.Tracks.norm
+BGT.Gap.Power.Rotations.Front.Upper.matrix_compare
+BGT.Gap.Power.Rotations.Front.Upper.hs_compare
+BGT.Gap.Power.Rotations.Front.Upper.HasLifts.pow
+BGT.Gap.Power.Rotations.Front.Upper.HasLifts.sym
+BGT.Gap.Power.Rotations.Front.Upper.BandPlan.span_pos
+BGT.Gap.Power.Rotations.Front.Upper.cell_total_length
+BGT.Gap.Power.Rotations.Front.Upper.cell_correction
+BGT.Gap.Power.Rotations.Front.Upper.BandPlan.FitsCell.diameter
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.band_cap
+BGT.Gap.Power.Rotations.Front.Upper.reverse_in
+BGT.Gap.Power.Rotations.Front.Upper.corrected_separation
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.band_packing
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.cell_count
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.cell_net
+BGT.Gap.Power.Rotations.Front.Upper.bands_from_powers
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.many_conjugates
+BGT.Gap.Power.Rotations.Front.Upper.round_grid
+BGT.Gap.Power.Rotations.Front.Upper.grid_lower
+BGT.Gap.Power.Rotations.Front.Upper.cover_weaken
+BGT.Gap.Power.Rotations.Front.Upper.price_array
+BGT.Gap.Power.Rotations.Front.Upper.Earlier.grid
+BGT.Gap.Power.Rotations.Front.Upper.Prior.grid
+BGT.Gap.Power.Rotations.Front.Upper.poly_log_cutoff
+BGT.Gap.Power.Rotations.Front.Upper.probe_cutoff
+BGT.Gap.Power.Rotations.Front.Upper.probe_degree
+BGT.Gap.Power.Rotations.Front.Upper.probe_depth
+BGT.Gap.Power.Rotations.Front.Upper.probe_enough
+BGT.Gap.Power.Rotations.Front.Upper.probe_pulse
+BGT.Gap.Power.Rotations.Front.Upper.ProbeSpace.large
+BGT.Gap.Power.Rotations.Front.Upper.grid_count_le
+BGT.Gap.Power.Rotations.Front.Upper.grid_bound
+BGT.Gap.Power.Rotations.Front.Upper.grid_last_base
+BGT.Gap.Power.Rotations.Front.Upper.grid_overhead
+BGT.Gap.Power.Rotations.Front.Upper.grid_cost
+BGT.Gap.Power.Rotations.Front.Upper.grid_last
+BGT.Gap.Power.Rotations.Front.Upper.grid_shrink
+BGT.Gap.Power.Rotations.Front.Upper.grid_span
+BGT.Gap.Power.Rotations.Front.Upper.grid_fine
+BGT.Gap.Power.Rotations.Front.Upper.grid_macro
+BGT.Gap.Power.Rotations.Front.Upper.grid_precision
+BGT.Gap.Power.Rotations.Front.Upper.grid_fit
+BGT.Gap.Power.Rotations.Front.Upper.grid_radius
+BGT.Gap.Power.Rotations.Front.Upper.grid_numbers
+BGT.Gap.Power.Rotations.Front.Upper.grid_savings
+BGT.Gap.Power.Rotations.Front.Upper.grid_bits
+BGT.Gap.Power.Rotations.Front.Upper.GridCovers.ready
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.grid_count
+BGT.Gap.Power.Rotations.Front.Upper.band_bill
+BGT.Gap.Power.Rotations.Front.Upper.Prior.middle_bill
+BGT.Gap.Power.Rotations.Front.Upper.Prior.long_bill
+BGT.Gap.Power.Rotations.Front.Upper.Prior.first_bill
+BGT.Gap.Power.Rotations.Front.Upper.light_power
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.count_light
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.first_count
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.both_counts
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.counts
+BGT.Gap.Power.Rotations.Front.Upper.in_range
+BGT.Gap.Power.Rotations.Front.Upper.range_one
+BGT.Gap.Power.Rotations.Front.Upper.range_letter
+BGT.Gap.Power.Rotations.Front.Upper.range_le
+BGT.Gap.Power.Rotations.Front.Upper.range_inv
+BGT.Gap.Power.Rotations.Front.Upper.range_mul
+BGT.Gap.Power.Rotations.Front.Upper.range_act
+BGT.Gap.Power.Rotations.Front.Upper.range_pow
+BGT.Gap.Power.Rotations.Front.Upper.range_normal
+BGT.Gap.Power.Rotations.Front.Upper.best_net
+BGT.Gap.Power.Rotations.Front.Upper.BestNet.positive
+BGT.Gap.Power.Rotations.Front.Upper.range_volume
+BGT.Gap.Power.Rotations.Front.Upper.slow_double
+BGT.Gap.Power.Rotations.Front.Upper.slow_interval
+BGT.Gap.Power.Rotations.Front.Upper.span_window
+BGT.Gap.Power.Rotations.Front.Upper.cost_under
+BGT.Gap.Power.Rotations.Front.Upper.slow_window
+BGT.Gap.Power.Rotations.Front.Upper.BestNet.enough
+BGT.Gap.Power.Rotations.Front.Upper.BestNet.ceiling
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.pair
+BGT.Gap.Power.Rotations.Front.Upper.slice_gap
+BGT.Gap.Power.Rotations.Front.Upper.axis_orthogonal_op
+BGT.Gap.Power.Rotations.Front.Upper.upper_comm
+BGT.Gap.Power.Rotations.Front.Upper.lower_cut
+BGT.Gap.Power.Rotations.Front.Upper.fixed_orthogonal
+BGT.Gap.Power.Rotations.Front.Upper.screen_exists
+BGT.Gap.Power.Rotations.Front.Upper.Screen.absorb
+BGT.Gap.Power.Rotations.Front.Upper.screen_column
+BGT.Gap.Power.Rotations.Front.Upper.Screen.transfer
+BGT.Gap.Power.Rotations.Front.Upper.side_steps
+BGT.Gap.Power.Rotations.Front.Upper.side_length
+BGT.Gap.Power.Rotations.Front.Upper.side_law
+BGT.Gap.Power.Rotations.Front.Upper.side_accuracy
+BGT.Gap.Power.Rotations.Front.Upper.side_price
+BGT.Gap.Power.Rotations.Front.Upper.Screen.rank
+BGT.Gap.Power.Rotations.Front.Upper.screen_trace
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.shield
+BGT.Gap.Power.Rotations.Front.Upper.Shield.trace
+BGT.Gap.Power.Rotations.Front.Upper.Shield.transfer
+BGT.Gap.Power.Rotations.Front.Upper.carryOp_bound
+BGT.Gap.Power.Rotations.Front.Upper.carryOp_change
+BGT.Gap.Power.Rotations.Front.Upper.carryOp_shift
+BGT.Gap.Power.Rotations.Front.Upper.carryOp_mean
+BGT.Gap.Power.Rotations.Front.Upper.carryOp_fix
+BGT.Gap.Power.Rotations.Front.Upper.twirl_contract
+BGT.Gap.Power.Rotations.Front.Upper.twirl_fix
+BGT.Gap.Power.Rotations.Front.Upper.twirl_expand
+BGT.Gap.Power.Rotations.Front.Upper.carry_entry
+BGT.Gap.Power.Rotations.Front.Upper.carry_average
+BGT.Gap.Power.Rotations.Front.Upper.LeftMoments.degree_two
+BGT.Gap.Power.Rotations.Front.Upper.mean_carry_close
+BGT.Gap.Power.Rotations.Front.Upper.carry_perturb
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.admissible_error
+BGT.Gap.Power.Rotations.Front.Upper.line_fit
+BGT.Gap.Power.Rotations.Front.Upper.sign_distance
+BGT.Gap.Power.Rotations.Front.Upper.restrict_op
+BGT.Gap.Power.Rotations.Front.Upper.scalar_approx
+BGT.Gap.Power.Rotations.Front.Upper.comm_shift
+BGT.Gap.Power.Rotations.Front.Upper.Shield.scalar
+BGT.Gap.Power.Rotations.Front.Upper.twirl_price
+BGT.Gap.Power.Rotations.Front.Upper.Shield.twirl
+BGT.Gap.Power.Rotations.Front.Upper.field_project
+BGT.Gap.Power.Rotations.Front.Upper.Shield.central
+BGT.Gap.Power.Rotations.Front.Upper.carry_trace
+BGT.Gap.Power.Rotations.Front.Upper.twirl_trace
+BGT.Gap.Power.Rotations.Front.Upper.carry_sym
+BGT.Gap.Power.Rotations.Front.Upper.twirl_sym
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.real
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.product_trace
+BGT.Gap.Power.Rotations.Front.Upper.trace_small_side
+BGT.Gap.Power.Rotations.Front.Upper.corner_error
+BGT.Gap.Power.Rotations.Front.Upper.trace_near
+BGT.Gap.Power.Rotations.Front.Upper.trace_factor
+BGT.Gap.Power.Rotations.Front.Upper.projection_lower
+BGT.Gap.Power.Rotations.Front.Upper.Shield.factors
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.platform
+BGT.Gap.Power.Rotations.Front.Upper.lead_small
+BGT.Gap.Power.Rotations.Front.Upper.level_nn
+BGT.Gap.Power.Rotations.Front.Upper.level_le
+BGT.Gap.Power.Rotations.Front.Upper.level_eq
+BGT.Gap.Power.Rotations.Front.Upper.dot_mean
+BGT.Gap.Power.Rotations.Front.Upper.score_center
+BGT.Gap.Power.Rotations.Front.Upper.first_average
+BGT.Gap.Power.Rotations.Front.Upper.second_average
+BGT.Gap.Power.Rotations.Front.Upper.carry_flip
+BGT.Gap.Power.Rotations.Front.Upper.forecast_exact
+BGT.Gap.Power.Rotations.Front.Upper.ratio_sym
+BGT.Gap.Power.Rotations.Front.Upper.ratio_trace
+BGT.Gap.Power.Rotations.Front.Upper.max_mark
+BGT.Gap.Power.Rotations.Front.Upper.max_pair
+BGT.Gap.Power.Rotations.Front.Upper.ratio_eval
+BGT.Gap.Power.Rotations.Front.Upper.ratio_exact
+BGT.Gap.Power.Rotations.Front.Upper.middle_algebra
+BGT.Gap.Power.Rotations.Front.Upper.TraceFactors.lower
+BGT.Gap.Power.Rotations.Front.Upper.ratio_word
+BGT.Gap.Power.Rotations.Front.Upper.middle_choice
+BGT.Gap.Power.Rotations.Front.Upper.prediction_flat
+BGT.Gap.Power.Rotations.Front.Upper.predict_round
+BGT.Gap.Power.Rotations.Front.Upper.predict_fibre
+BGT.Gap.Power.Rotations.Front.Upper.forecast_bucket
+BGT.Gap.Power.Rotations.Front.Upper.forecast_large
+BGT.Gap.Power.Rotations.Front.Upper.forecast_gain
+BGT.Gap.Power.Rotations.Front.Upper.within_window
+BGT.Gap.Power.Rotations.Front.Upper.round_window
+BGT.Gap.Power.Rotations.Front.Upper.energy_precision
+BGT.Gap.Power.Rotations.Front.Upper.energy_pay
+BGT.Gap.Power.Rotations.Front.Upper.energy_noise
+BGT.Gap.Power.Rotations.Front.Upper.score_values
+BGT.Gap.Power.Rotations.Front.Upper.ascend_projected
+BGT.Gap.Power.Rotations.Front.Upper.level_mean
+BGT.Gap.Power.Rotations.Front.Upper.level_gap
+BGT.Gap.Power.Rotations.Front.Upper.charge_bound
+BGT.Gap.Power.Rotations.Front.Upper.charge_three
+BGT.Gap.Power.Rotations.Front.Upper.projected_rounds
+BGT.Gap.Power.Rotations.Front.Upper.net_recoup
+BGT.Gap.Power.Rotations.Front.Upper.net_reserve
+BGT.Gap.Power.Rotations.Front.Upper.RangePair.cards
+BGT.Gap.Power.Rotations.Front.Upper.unpack_size
+BGT.Gap.Power.Rotations.Front.Upper.projected_turn
+BGT.Gap.Power.Rotations.Front.Upper.projected_mean
+BGT.Gap.Power.Rotations.Front.Upper.seed_algebra
+BGT.Gap.Power.Rotations.Front.Upper.Shield.seed
+BGT.Gap.Power.Rotations.Front.Upper.rate_first
+BGT.Gap.Power.Rotations.Front.Upper.rate_long
+BGT.Gap.Power.Rotations.Front.Upper.rate_middle
+BGT.Gap.Power.Rotations.Front.Upper.odds_high
+BGT.Gap.Power.Rotations.Front.Upper.odds_lower
+BGT.Gap.Power.Rotations.Front.Upper.RangePair.conjugates
+BGT.Gap.Power.Rotations.Front.Upper.Platform.boost
+BGT.Gap.Power.Rotations.Front.Upper.Platform.amplify
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.gains
+BGT.Gap.Power.Rotations.Front.Upper.Amplify.excludes
+BGT.Gap.Power.Rotations.Front.Upper.line_vector
+BGT.Gap.Power.Rotations.Front.Upper.outside_subtract
+BGT.Gap.Power.Rotations.Front.Upper.uniform_scalar
+BGT.Gap.Power.Rotations.Front.Upper.frame_right_bound
+BGT.Gap.Power.Rotations.Front.Upper.frame_complement
+BGT.Gap.Power.Rotations.Front.Upper.scalar_residual
+BGT.Gap.Power.Rotations.Front.Upper.external_orthogonal
+BGT.Gap.Power.Rotations.Front.Upper.external_le
+BGT.Gap.Power.Rotations.Front.Upper.relative_offset
+BGT.Gap.Power.Rotations.Front.Upper.external_gap
+BGT.Gap.Power.Rotations.Front.Upper.relative_bound
+BGT.Gap.Power.Rotations.Front.Upper.relative_small
+BGT.Gap.Power.Rotations.Front.Upper.external_absorb
+BGT.Gap.Power.Rotations.Front.Upper.external_price
+BGT.Gap.Power.Rotations.Front.Upper.range_turn
+BGT.Gap.Power.Rotations.Front.Upper.external_rank
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.external_comm
+BGT.Gap.Power.Rotations.Front.Upper.Shield.approx
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.plus
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.scale
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.spin
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.times
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.power
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.blank
+BGT.Gap.Power.Rotations.Front.Upper.deviation_zero
+BGT.Gap.Power.Rotations.Front.Upper.LineScalar.of_complex
+BGT.Gap.Power.Rotations.Front.Upper.return_distance
+BGT.Gap.Power.Rotations.Front.Upper.contract_powers
+BGT.Gap.Power.Rotations.Front.Upper.powers_near
+BGT.Gap.Power.Rotations.Front.Upper.powers_frame
+BGT.Gap.Power.Rotations.Front.Upper.return_price
+BGT.Gap.Power.Rotations.Front.Upper.Platform.flat
+BGT.Gap.Power.Rotations.Front.Upper.detect_first
+BGT.Gap.Power.Rotations.Front.Upper.detect_matrix
+BGT.Gap.Power.Rotations.Front.Upper.detect_rank
+BGT.Gap.Power.Rotations.Front.Upper.detect_card
+BGT.Gap.Power.Rotations.Front.Upper.detect_decay
+BGT.Gap.Power.Rotations.Front.Upper.detect_scale
+BGT.Gap.Power.Rotations.Front.Upper.detect_resonant
+BGT.Gap.Power.Rotations.Front.Upper.rebase_inv
+BGT.Gap.Power.Rotations.Front.Upper.detect_pair
+BGT.Gap.Power.Rotations.Front.Upper.detect_hit
+BGT.Gap.Power.Rotations.Front.Upper.return_net
+BGT.Gap.Power.Rotations.Front.Upper.return_metric
+BGT.Gap.Power.Rotations.Front.Upper.return_cap
+BGT.Gap.Power.Rotations.Front.Upper.FamilyRules.restrict
+BGT.Gap.Power.Rotations.Front.Upper.FamilyRules.thin
+BGT.Gap.Power.Rotations.Front.Upper.move_index
+BGT.Gap.Power.Rotations.Front.Upper.range_pair
+BGT.Gap.Power.Rotations.Front.Upper.Platform.mid
+BGT.Gap.Power.Rotations.Front.Upper.Platform.rules
+BGT.Gap.Power.Rotations.Front.Upper.scaled_factor
+BGT.Gap.Power.Rotations.Front.Upper.scaled_unit
+BGT.Gap.Power.Rotations.Front.Upper.scaled_dot
+BGT.Gap.Power.Rotations.Front.Upper.scaled_pair
+BGT.Gap.Power.Rotations.Front.Upper.scaled_square
+BGT.Gap.Power.Rotations.Front.Upper.scaled_mean
+BGT.Gap.Power.Rotations.Front.Upper.projected_mass
+BGT.Gap.Power.Rotations.Front.Upper.start_count
+BGT.Gap.Power.Rotations.Front.Upper.FamilyRules.start
+BGT.Gap.Power.Rotations.Front.Upper.projected_clique
+BGT.Gap.Power.Rotations.Front.Upper.FamilyRules.short
+BGT.Gap.Power.Rotations.Front.Upper.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.Upper.clique_bill
+BGT.Gap.Power.Rotations.Front.Upper.clique_cost
+BGT.Gap.Power.Rotations.Front.Upper.Platform.signal
+BGT.Gap.Power.Rotations.Front.Upper.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.Upper.Platform.retain
+BGT.Gap.Power.Rotations.Front.Upper.RangePair.kept
+BGT.Gap.Power.Rotations.Front.Upper.Platform.advance
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Upper.light_six
+BGT.Gap.Power.Rotations.Front.Upper.light_complement
+BGT.Gap.Power.Rotations.Front.Upper.order_small
+BGT.Gap.Power.Rotations.Front.Upper.order_bound
+BGT.Gap.Power.Rotations.Front.Upper.strength_unit
+BGT.Gap.Power.Rotations.Front.Upper.power_progression
+BGT.Gap.Power.Rotations.Front.Upper.power_inside
+BGT.Gap.Power.Rotations.Front.Upper.HighLaw.step
+BGT.Gap.Power.Rotations.Front.Upper.power_base
+BGT.Gap.Power.Rotations.Front.Upper.power_choice
+BGT.Gap.Power.Rotations.Front.Upper.GoodPower.strengths
+BGT.Gap.Power.Rotations.Front.Upper.GoodPower.sum
+BGT.Gap.Power.Rotations.Front.Upper.shifted_total
+BGT.Gap.Power.Rotations.Front.Upper.shifted_light
+BGT.Gap.Power.Rotations.Front.Upper.Signal.balance
+BGT.Gap.Power.Rotations.Front.Upper.Signal.grow
+BGT.Gap.Power.Rotations.Front.Upper.Advance.output
+BGT.Gap.Power.Rotations.Front.Upper.trace_min
+BGT.Gap.Power.Rotations.Front.Upper.PowerOptions.next
+BGT.Gap.Power.Rotations.Front.Upper.Selection.forbid
+BGT.Gap.Power.Rotations.Front.Upper.deficit_limit
+BGT.Gap.Power.Rotations.Front.Upper.deficit_step
+BGT.Gap.Power.Rotations.Front.Upper.deficit_base
+BGT.Gap.Power.Rotations.Front.Upper.SquareStep.descend
+BGT.Gap.Power.Rotations.Front.Upper.Shield.strong
+BGT.Gap.Power.Rotations.Front.Upper.SquareStep.high
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.remaining
+BGT.Gap.Power.Rotations.Front.Upper.fit_floor
+BGT.Gap.Power.Rotations.Front.Upper.fit_ceiling
+BGT.Gap.Power.Rotations.Front.Upper.adjust
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.huge
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.up
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.down
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.dim
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.floor_log
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.dim_pos
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.top_log
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.order_low
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.order_high
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.small
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.tight
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.adjusted
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.diffs
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.short_rows
+BGT.Gap.Power.Rotations.Front.Upper.read_short
+BGT.Gap.Power.Rotations.Front.Upper.square_rows
+BGT.Gap.Power.Rotations.Front.Upper.range_comm
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.spread_remaining
+BGT.Gap.Power.Rotations.Front.Upper.WaveGrid.size
+BGT.Gap.Power.Rotations.Front.Upper.WaveGrid.unit
+BGT.Gap.Power.Rotations.Front.Upper.WaveGrid.total
+BGT.Gap.Power.Rotations.Front.Upper.signal_short
+BGT.Gap.Power.Rotations.Front.Upper.wave_bounds
+BGT.Gap.Power.Rotations.Front.Upper.wave_step
+BGT.Gap.Power.Rotations.Front.Upper.wave_cost
+BGT.Gap.Power.Rotations.Front.Upper.WaveGrid.fees
+BGT.Gap.Power.Rotations.Front.Upper.WaveGrid.energy
+BGT.Gap.Power.Rotations.Front.Upper.WaveGrid.large
+BGT.Gap.Power.Rotations.Front.Upper.wave_focus
+BGT.Gap.Power.Rotations.Front.Upper.shadow_zero
+BGT.Gap.Power.Rotations.Front.Upper.shadow_realTr
+BGT.Gap.Power.Rotations.Front.Upper.band_exact
+BGT.Gap.Power.Rotations.Front.Upper.size_band
+BGT.Gap.Power.Rotations.Front.Upper.alive_band
+BGT.Gap.Power.Rotations.Front.Upper.band_moment
+BGT.Gap.Power.Rotations.Front.Upper.band_entry
+BGT.Gap.Power.Rotations.Front.Upper.band_self_mass
+BGT.Gap.Power.Rotations.Front.Upper.band_trace_total
+BGT.Gap.Power.Rotations.Front.Upper.band_large
+BGT.Gap.Power.Rotations.Front.Upper.wave_sum
+BGT.Gap.Power.Rotations.Front.Upper.band_average
+BGT.Gap.Power.Rotations.Front.Upper.band_nonnegative
+BGT.Gap.Power.Rotations.Front.Upper.band_focus
+BGT.Gap.Power.Rotations.Front.Upper.peak_mass
+BGT.Gap.Power.Rotations.Front.Upper.wave_room
+BGT.Gap.Power.Rotations.Front.Upper.grid_fees
+BGT.Gap.Power.Rotations.Front.Upper.low_loss
+BGT.Gap.Power.Rotations.Front.Upper.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.Upper.grid_mixed
+BGT.Gap.Power.Rotations.Front.Upper.grid_light
+BGT.Gap.Power.Rotations.Front.Upper.arc_bill
+BGT.Gap.Power.Rotations.Front.Upper.arc_light
+BGT.Gap.Power.Rotations.Front.Upper.Adjusted.window
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Upper.row_price
+BGT.Gap.Power.Rotations.Front.Upper.thin_price
+BGT.Gap.Power.Rotations.Front.Upper.long_light
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.arc
+BGT.Gap.Power.Rotations.Front.Upper.comm_dot
+BGT.Gap.Power.Rotations.Front.Upper.comm_one
+BGT.Gap.Power.Rotations.Front.Upper.comm_close
+BGT.Gap.Power.Rotations.Front.Upper.comm_center
+BGT.Gap.Power.Rotations.Front.Upper.comm_square
+BGT.Gap.Power.Rotations.Front.Upper.comm_gain
+BGT.Gap.Power.Rotations.Front.Upper.comm_atom
+BGT.Gap.Power.Rotations.Front.Upper.FieldDesign.spreads
+BGT.Gap.Power.Rotations.Front.Upper.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.twin_reduction
+BGT.Gap.Power.Rotations.Front.twin_packing
+BGT.Gap.Power.Rotations.Front.twin_above
+BGT.Gap.Power.endpoint_above_22_7
+BGT.Gap.Power.Rotations.Front.LayerSize.stop
+BGT.Gap.Power.Rotations.Front.LayerSize.refine_pair
+BGT.Gap.Power.Rotations.Front.LayerSize.branch
+BGT.Gap.Power.Rotations.Front.Base.layer_time
+BGT.Gap.Power.Rotations.Front.Base.layer_loss
+BGT.Gap.Power.Rotations.Front.Base.layer_cost
+BGT.Gap.Power.Rotations.Front.layer_cover
+BGT.Gap.Power.Rotations.Front.layer_fork
+BGT.Gap.Power.Rotations.Front.LayerCost.raise
+BGT.Gap.Power.Rotations.Front.LayerCost.combine
+BGT.Gap.Power.Rotations.Front.Grid.no_chain
+BGT.Gap.Power.Rotations.Front.LayerSize.charge
+BGT.Gap.Power.Rotations.Front.LayerSize.grow
+BGT.Gap.Power.Rotations.Front.Layered.panel
+BGT.Gap.Power.Rotations.Front.LayerPanel.layered
+BGT.Gap.Power.Rotations.Front.LayerPanel.single
+BGT.Gap.Power.Rotations.Front.Layered.attach
+BGT.Gap.Power.Rotations.Front.QuietPath.pad
+BGT.Gap.Power.Rotations.Front.LayerPanel.promote
+BGT.Gap.Power.Rotations.Front.first_bound
+BGT.Gap.Power.Rotations.Front.Grid.no_layers
+BGT.Gap.Power.Rotations.Front.Shape.precise
+BGT.Gap.Power.Rotations.Front.Shape.next_size
+BGT.Gap.Power.Rotations.Front.Controlled.layers
+BGT.Gap.Power.Rotations.Front.Layered.sub
+BGT.Gap.Power.Rotations.Front.Layered.merge
+BGT.Gap.Power.Rotations.Front.QuietPath.add_corner
+BGT.Gap.Power.Rotations.Front.QuietLink.cluster
+BGT.Gap.Power.Rotations.Front.QuietLink.finish
+BGT.Gap.Power.Rotations.Front.QuietPath.count
+BGT.Gap.Power.Rotations.Front.QuietLink.right
+BGT.Gap.Power.Rotations.Front.QuietPath.right
+BGT.Gap.Power.Rotations.Front.QuietPath.lift
+BGT.Gap.Power.Rotations.Front.path_start
+BGT.Gap.Power.Rotations.Front.path_step
+BGT.Gap.Power.Rotations.Front.QuietLink.relax
+BGT.Gap.Power.Rotations.Front.QuietPath.relax
+BGT.Gap.Power.Rotations.Front.QuietPath.extend
+BGT.Gap.Power.Rotations.Front.Capped.path
+BGT.Gap.Power.Rotations.Front.QuietLink.both
+BGT.Gap.Power.Rotations.Front.QuietPath.both
+BGT.Gap.Power.Rotations.Front.QuietPath.join
+BGT.Gap.Power.Rotations.Front.Third.weighted_retained
+BGT.Gap.Power.Rotations.Front.Third.Mixing.cubic
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.retained
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.cubic
+BGT.Gap.Power.Rotations.Front.Third.Selected.no_triple_flat
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.diff
+BGT.Gap.Power.Rotations.Front.Third.vacant_ne
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.combine
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.single
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.flip
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.across
+BGT.Gap.Power.Rotations.Front.Third.Selected.masked_bound
+BGT.Gap.Power.Rotations.Front.Third.Selected.small_tests
+BGT.Gap.Power.Rotations.Front.Third.Selected.many_tests
+BGT.Gap.Power.Rotations.Front.Third.eigen_nest
+BGT.Gap.Power.Rotations.Front.Third.aligned_index
+BGT.Gap.Power.Rotations.Front.Third.align_two
+BGT.Gap.Power.Rotations.Front.Third.aligned_extra_count
+BGT.Gap.Power.Rotations.Front.Third.smaller_trace
+BGT.Gap.Power.Rotations.Front.Third.supported_fee
+BGT.Gap.Power.Rotations.Front.Third.grid_mixed
+BGT.Gap.Power.Rotations.Front.Third.grid_light
+BGT.Gap.Power.Rotations.Front.Third.arc_bill
+BGT.Gap.Power.Rotations.Front.Third.arc_light
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.window
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Third.row_price
+BGT.Gap.Power.Rotations.Front.Third.thin_price
+BGT.Gap.Power.Rotations.Front.Third.long_light
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.arc
+BGT.Gap.Power.Rotations.Front.Third.near_pair
+BGT.Gap.Power.Rotations.Front.Third.adjoint_test
+BGT.Gap.Power.Rotations.Front.Third.adjoint_witness
+BGT.Gap.Power.Rotations.Front.Third.shift_pair
+BGT.Gap.Power.Rotations.Front.Third.back_op
+BGT.Gap.Power.Rotations.Front.Third.adjoint_estimate
+BGT.Gap.Power.Rotations.Front.Third.pair_fourth
+BGT.Gap.Power.Rotations.Front.Third.pair_margin
+BGT.Gap.Power.Rotations.Front.Third.BallWord.inv
+BGT.Gap.Power.Rotations.Front.Third.BallWord.conj
+BGT.Gap.Power.Rotations.Front.Third.shifted_size
+BGT.Gap.Power.Rotations.Front.Third.BallWord.near_conjugates
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.near_off
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.near_both
+BGT.Gap.Power.Rotations.Front.Third.subtract_columns
+BGT.Gap.Power.Rotations.Front.Third.turn_control
+BGT.Gap.Power.Rotations.Front.Third.fixed_ball_margin
+BGT.Gap.Power.Rotations.Front.Third.near_span
+BGT.Gap.Power.Rotations.Front.Third.FieldData.short_to_law
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.ball_start
+BGT.Gap.Power.Rotations.Front.Third.BallWord.initial
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.quiet_ball
+BGT.Gap.Power.Rotations.Front.Third.band_mem
+BGT.Gap.Power.Rotations.Front.Third.band_point
+BGT.Gap.Power.Rotations.Front.Third.band_id_bound
+BGT.Gap.Power.Rotations.Front.Third.band_mass_sum
+BGT.Gap.Power.Rotations.Front.Third.band_card_sum
+BGT.Gap.Power.Rotations.Front.Third.band_loss_iff
+BGT.Gap.Power.Rotations.Front.Third.band_loss_sum
+BGT.Gap.Power.Rotations.Front.Third.band_pay
+BGT.Gap.Power.Rotations.Front.Third.band_pay_total
+BGT.Gap.Power.Rotations.Front.Third.band_pay_trace
+BGT.Gap.Power.Rotations.Front.Third.band_square_cost
+BGT.Gap.Power.Rotations.Front.Third.band_square_trace
+BGT.Gap.Power.Rotations.Front.Third.band_trace_square
+BGT.Gap.Power.Rotations.Front.Third.band_loss_bound
+BGT.Gap.Power.Rotations.Front.Third.angle_band_near
+BGT.Gap.Power.Rotations.Front.Third.angle_band_loss
+BGT.Gap.Power.Rotations.Front.Third.band_dimension
+BGT.Gap.Power.Rotations.Front.Third.band_separation
+BGT.Gap.Power.Rotations.Front.Third.band_correct
+BGT.Gap.Power.Rotations.Front.Third.band_cos_comm
+BGT.Gap.Power.Rotations.Front.Third.band_comm
+BGT.Gap.Power.Rotations.Front.Third.Tracks.inv
+BGT.Gap.Power.Rotations.Front.Third.Tracks.mul
+BGT.Gap.Power.Rotations.Front.Third.Tracks.increase
+BGT.Gap.Power.Rotations.Front.Third.Tracks.id
+BGT.Gap.Power.Rotations.Front.Third.image_word
+BGT.Gap.Power.Rotations.Front.Third.image_apart
+BGT.Gap.Power.Rotations.Front.Third.image_step
+BGT.Gap.Power.Rotations.Front.Third.one_band_step
+BGT.Gap.Power.Rotations.Front.Third.BandPlan.miss
+BGT.Gap.Power.Rotations.Front.Third.BandPlan.ascend
+BGT.Gap.Power.Rotations.Front.Third.Tracks.norm
+BGT.Gap.Power.Rotations.Front.Third.matrix_compare
+BGT.Gap.Power.Rotations.Front.Third.hs_compare
+BGT.Gap.Power.Rotations.Front.Third.HasLifts.pow
+BGT.Gap.Power.Rotations.Front.Third.HasLifts.sym
+BGT.Gap.Power.Rotations.Front.Third.BandPlan.span_pos
+BGT.Gap.Power.Rotations.Front.Third.cell_total_length
+BGT.Gap.Power.Rotations.Front.Third.cell_correction
+BGT.Gap.Power.Rotations.Front.Third.BandPlan.FitsCell.diameter
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.band_cap
+BGT.Gap.Power.Rotations.Front.Third.Stage.powers
+BGT.Gap.Power.Rotations.Front.Third.Stage.room
+BGT.Gap.Power.Rotations.Front.Third.Stage.money
+BGT.Gap.Power.Rotations.Front.Third.Stage.stable
+BGT.Gap.Power.Rotations.Front.Third.Stage.scalar
+BGT.Gap.Power.Rotations.Front.Third.Stage.margin
+BGT.Gap.Power.Rotations.Front.Third.Chosen.remain
+BGT.Gap.Power.Rotations.Front.Third.Chosen.cost
+BGT.Gap.Power.Rotations.Front.Third.Chosen.size
+BGT.Gap.Power.Rotations.Front.Third.Chosen.cells_all
+BGT.Gap.Power.Rotations.Front.Third.Chosen.cells
+BGT.Gap.Power.Rotations.Front.Third.field_slack
+BGT.Gap.Power.Rotations.Front.Third.Chosen.time
+BGT.Gap.Power.Rotations.Front.Third.Chosen.capacity
+BGT.Gap.Power.Rotations.Front.Third.Chosen.constrained
+BGT.Gap.Power.Rotations.Front.Third.Chosen.family
+BGT.Gap.Power.Rotations.Front.Third.capture_scale
+BGT.Gap.Power.Rotations.Front.Third.field_capture
+BGT.Gap.Power.Rotations.Front.Third.reverse_in
+BGT.Gap.Power.Rotations.Front.Third.corrected_separation
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.band_packing
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.cell_count
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.cell_net
+BGT.Gap.Power.Rotations.Front.Third.bands_from_powers
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.many_conjugates
+BGT.Gap.Power.Rotations.Front.Third.lone_eq
+BGT.Gap.Power.Rotations.Front.Third.lone_chart
+BGT.Gap.Power.Rotations.Front.Third.Listed.coord
+BGT.Gap.Power.Rotations.Front.Third.Listed.energy
+BGT.Gap.Power.Rotations.Front.Third.lone_three
+BGT.Gap.Power.Rotations.Front.Third.Listed.twin
+BGT.Gap.Power.Rotations.Front.Third.twin_support
+BGT.Gap.Power.Rotations.Front.Third.Selected.no_listed
+BGT.Gap.Power.Rotations.Front.Third.choose_pair
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.swap
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.read
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.listed
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.source_energy
+BGT.Gap.Power.Rotations.Front.Third.columns_energy
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.mixing
+BGT.Gap.Power.Rotations.Front.Third.Chosen.rigid
+BGT.Gap.Power.Rotations.Front.Third.Chosen.quiet
+BGT.Gap.Power.Rotations.Front.Third.Chosen.limits
+BGT.Gap.Power.Rotations.Front.Third.Chosen.reserve
+BGT.Gap.Power.Rotations.Front.Third.Chosen.limit
+BGT.Gap.Power.Rotations.Front.Third.Chosen.capture
+BGT.Gap.Power.Rotations.Front.Third.simultaneous
+BGT.Gap.Power.Rotations.Front.Third.small_fixed
+BGT.Gap.Power.Rotations.Front.Third.Chosen.probe
+BGT.Gap.Power.Rotations.Front.Third.deficit_limit
+BGT.Gap.Power.Rotations.Front.Third.deficit_step
+BGT.Gap.Power.Rotations.Front.Third.deficit_base
+BGT.Gap.Power.Rotations.Front.Third.SquareStep.descend
+BGT.Gap.Power.Rotations.Front.Third.Shield.strong
+BGT.Gap.Power.Rotations.Front.Third.SquareStep.high
+BGT.Gap.Power.Rotations.Front.Third.FieldData.remaining
+BGT.Gap.Power.Rotations.Front.Third.detect_first
+BGT.Gap.Power.Rotations.Front.Third.detect_matrix
+BGT.Gap.Power.Rotations.Front.Third.detect_rank
+BGT.Gap.Power.Rotations.Front.Third.detect_card
+BGT.Gap.Power.Rotations.Front.Third.detect_decay
+BGT.Gap.Power.Rotations.Front.Third.detect_scale
+BGT.Gap.Power.Rotations.Front.Third.detect_resonant
+BGT.Gap.Power.Rotations.Front.Third.rebase_inv
+BGT.Gap.Power.Rotations.Front.Third.detect_pair
+BGT.Gap.Power.Rotations.Front.Third.detect_hit
+BGT.Gap.Power.Rotations.Front.Third.return_net
+BGT.Gap.Power.Rotations.Front.Third.return_metric
+BGT.Gap.Power.Rotations.Front.Third.return_cap
+BGT.Gap.Power.Rotations.Front.Third.FamilyRules.restrict
+BGT.Gap.Power.Rotations.Front.Third.FamilyRules.thin
+BGT.Gap.Power.Rotations.Front.Third.move_index
+BGT.Gap.Power.Rotations.Front.Third.range_pair
+BGT.Gap.Power.Rotations.Front.Third.Platform.mid
+BGT.Gap.Power.Rotations.Front.Third.Platform.rules
+BGT.Gap.Power.Rotations.Front.Third.scaled_factor
+BGT.Gap.Power.Rotations.Front.Third.scaled_unit
+BGT.Gap.Power.Rotations.Front.Third.scaled_dot
+BGT.Gap.Power.Rotations.Front.Third.scaled_pair
+BGT.Gap.Power.Rotations.Front.Third.scaled_square
+BGT.Gap.Power.Rotations.Front.Third.scaled_mean
+BGT.Gap.Power.Rotations.Front.Third.projected_mass
+BGT.Gap.Power.Rotations.Front.Third.start_count
+BGT.Gap.Power.Rotations.Front.Third.FamilyRules.start
+BGT.Gap.Power.Rotations.Front.Third.lead_small
+BGT.Gap.Power.Rotations.Front.Third.level_nn
+BGT.Gap.Power.Rotations.Front.Third.level_le
+BGT.Gap.Power.Rotations.Front.Third.level_eq
+BGT.Gap.Power.Rotations.Front.Third.dot_mean
+BGT.Gap.Power.Rotations.Front.Third.score_center
+BGT.Gap.Power.Rotations.Front.Third.first_average
+BGT.Gap.Power.Rotations.Front.Third.second_average
+BGT.Gap.Power.Rotations.Front.Third.carry_flip
+BGT.Gap.Power.Rotations.Front.Third.forecast_exact
+BGT.Gap.Power.Rotations.Front.Third.ratio_sym
+BGT.Gap.Power.Rotations.Front.Third.ratio_trace
+BGT.Gap.Power.Rotations.Front.Third.max_mark
+BGT.Gap.Power.Rotations.Front.Third.max_pair
+BGT.Gap.Power.Rotations.Front.Third.ratio_eval
+BGT.Gap.Power.Rotations.Front.Third.ratio_exact
+BGT.Gap.Power.Rotations.Front.Third.middle_algebra
+BGT.Gap.Power.Rotations.Front.Third.TraceFactors.lower
+BGT.Gap.Power.Rotations.Front.Third.ratio_word
+BGT.Gap.Power.Rotations.Front.Third.middle_choice
+BGT.Gap.Power.Rotations.Front.Third.prediction_flat
+BGT.Gap.Power.Rotations.Front.Third.predict_round
+BGT.Gap.Power.Rotations.Front.Third.predict_fibre
+BGT.Gap.Power.Rotations.Front.Third.forecast_bucket
+BGT.Gap.Power.Rotations.Front.Third.forecast_large
+BGT.Gap.Power.Rotations.Front.Third.forecast_gain
+BGT.Gap.Power.Rotations.Front.Third.within_window
+BGT.Gap.Power.Rotations.Front.Third.round_window
+BGT.Gap.Power.Rotations.Front.Third.energy_precision
+BGT.Gap.Power.Rotations.Front.Third.energy_pay
+BGT.Gap.Power.Rotations.Front.Third.energy_noise
+BGT.Gap.Power.Rotations.Front.Third.score_values
+BGT.Gap.Power.Rotations.Front.Third.ascend_projected
+BGT.Gap.Power.Rotations.Front.Third.level_mean
+BGT.Gap.Power.Rotations.Front.Third.level_gap
+BGT.Gap.Power.Rotations.Front.Third.charge_bound
+BGT.Gap.Power.Rotations.Front.Third.charge_three
+BGT.Gap.Power.Rotations.Front.Third.projected_rounds
+BGT.Gap.Power.Rotations.Front.Third.net_recoup
+BGT.Gap.Power.Rotations.Front.Third.FieldData.spread_remaining
+BGT.Gap.Power.Rotations.Front.Third.WaveGrid.size
+BGT.Gap.Power.Rotations.Front.Third.WaveGrid.unit
+BGT.Gap.Power.Rotations.Front.Third.WaveGrid.total
+BGT.Gap.Power.Rotations.Front.Third.signal_short
+BGT.Gap.Power.Rotations.Front.Third.wave_bounds
+BGT.Gap.Power.Rotations.Front.Third.wave_step
+BGT.Gap.Power.Rotations.Front.Third.wave_cost
+BGT.Gap.Power.Rotations.Front.Third.WaveGrid.fees
+BGT.Gap.Power.Rotations.Front.Third.WaveGrid.energy
+BGT.Gap.Power.Rotations.Front.Third.WaveGrid.large
+BGT.Gap.Power.Rotations.Front.Third.wave_focus
+BGT.Gap.Power.Rotations.Front.Third.shadow_zero
+BGT.Gap.Power.Rotations.Front.Third.shadow_realTr
+BGT.Gap.Power.Rotations.Front.Third.band_exact
+BGT.Gap.Power.Rotations.Front.Third.line_vector
+BGT.Gap.Power.Rotations.Front.Third.outside_subtract
+BGT.Gap.Power.Rotations.Front.Third.uniform_scalar
+BGT.Gap.Power.Rotations.Front.Third.frame_right_bound
+BGT.Gap.Power.Rotations.Front.Third.frame_complement
+BGT.Gap.Power.Rotations.Front.Third.scalar_residual
+BGT.Gap.Power.Rotations.Front.Third.external_orthogonal
+BGT.Gap.Power.Rotations.Front.Third.external_le
+BGT.Gap.Power.Rotations.Front.Third.relative_offset
+BGT.Gap.Power.Rotations.Front.Third.external_gap
+BGT.Gap.Power.Rotations.Front.Third.relative_bound
+BGT.Gap.Power.Rotations.Front.Third.relative_small
+BGT.Gap.Power.Rotations.Front.Third.external_absorb
+BGT.Gap.Power.Rotations.Front.Third.external_price
+BGT.Gap.Power.Rotations.Front.Third.range_turn
+BGT.Gap.Power.Rotations.Front.Third.external_rank
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.external_comm
+BGT.Gap.Power.Rotations.Front.Third.Shield.approx
+BGT.Gap.Power.Rotations.Front.Third.Chosen.residual
+BGT.Gap.Power.Rotations.Front.Third.Remains.scalar
+BGT.Gap.Power.Rotations.Front.Third.comm_dot
+BGT.Gap.Power.Rotations.Front.Third.comm_one
+BGT.Gap.Power.Rotations.Front.Third.comm_close
+BGT.Gap.Power.Rotations.Front.Third.comm_center
+BGT.Gap.Power.Rotations.Front.Third.comm_square
+BGT.Gap.Power.Rotations.Front.Third.comm_gain
+BGT.Gap.Power.Rotations.Front.Third.comm_atom
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.spreads
+BGT.Gap.Power.Rotations.Front.Third.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Third.Chosen.simultaneous
+BGT.Gap.Power.Rotations.Front.Third.Chosen.track_all
+BGT.Gap.Power.Rotations.Front.Third.Chosen.lifted
+BGT.Gap.Power.Rotations.Front.Third.long_limits
+BGT.Gap.Power.Rotations.Front.Third.reach_lower
+BGT.Gap.Power.Rotations.Front.Third.reach_cost
+BGT.Gap.Power.Rotations.Front.Third.Chosen.long
+BGT.Gap.Power.Rotations.Front.Third.Chosen.long_fit
+BGT.Gap.Power.Rotations.Front.Third.Chosen.fine
+BGT.Gap.Power.Rotations.Front.Third.Chosen.long_cover
+BGT.Gap.Power.Rotations.Front.Earlier.third_cap
+BGT.Gap.Power.Rotations.Front.Case.third_cap
+BGT.Gap.Power.Rotations.Front.trouble_4
+BGT.Gap.Power.Rotations.Front.Third.band_quad
+BGT.Gap.Power.Rotations.Front.Third.trace_band
+BGT.Gap.Power.Rotations.Front.Third.band_rank
+BGT.Gap.Power.Rotations.Front.Third.band_spread
+BGT.Gap.Power.Rotations.Front.Third.pass_budget
+BGT.Gap.Power.Rotations.Front.Third.pass_room
+BGT.Gap.Power.Rotations.Front.Third.Selected.wide_spread
+BGT.Gap.Power.Rotations.Front.Third.Steady.relax
+BGT.Gap.Power.Rotations.Front.Third.Steady.tracks
+BGT.Gap.Power.Rotations.Front.Third.Steady.first
+BGT.Gap.Power.Rotations.Front.Third.Steady.pairs
+BGT.Gap.Power.Rotations.Front.Third.Steady.twin
+BGT.Gap.Power.Rotations.Front.Third.Selected.time_cost
+BGT.Gap.Power.Rotations.Front.Third.Selected.steady_triple
+BGT.Gap.Power.Rotations.Front.Third.full_screen
+BGT.Gap.Power.Rotations.Front.Third.Selected.forbid_cuts
+BGT.Gap.Power.Rotations.Front.Third.shrink_record
+BGT.Gap.Power.Rotations.Front.Third.fix_matrix
+BGT.Gap.Power.Rotations.Front.Third.matrix_fee
+BGT.Gap.Power.Rotations.Front.Third.Selected.matrix_space
+BGT.Gap.Power.Rotations.Front.Third.lg_adjoint
+BGT.Gap.Power.Rotations.Front.Third.rg_adjoint
+BGT.Gap.Power.Rotations.Front.Third.crossed
+BGT.Gap.Power.Rotations.Front.Third.crossed_sum
+BGT.Gap.Power.Rotations.Front.Third.lg_add
+BGT.Gap.Power.Rotations.Front.Third.lg_sub
+BGT.Gap.Power.Rotations.Front.Third.rg_sum
+BGT.Gap.Power.Rotations.Front.Third.sign_square
+BGT.Gap.Power.Rotations.Front.Third.left_step
+BGT.Gap.Power.Rotations.Front.Third.right_step
+BGT.Gap.Power.Rotations.Front.Third.potential_step
+BGT.Gap.Power.Rotations.Front.Third.zero_vec
+BGT.Gap.Power.Rotations.Front.Third.fourth_sum_shift
+BGT.Gap.Power.Rotations.Front.Third.fourth_sum
+BGT.Gap.Power.Rotations.Front.Third.lg_inner
+BGT.Gap.Power.Rotations.Front.Third.lg_bound
+BGT.Gap.Power.Rotations.Front.Third.rg_bound
+BGT.Gap.Power.Rotations.Front.Third.vec_total
+BGT.Gap.Power.Rotations.Front.Third.gram_sum
+BGT.Gap.Power.Rotations.Front.Third.proj_sq
+BGT.Gap.Power.Rotations.Front.Third.proj_hs
+BGT.Gap.Power.Rotations.Front.Third.gproject
+BGT.Gap.Power.Rotations.Front.Third.proj_decomp
+BGT.Gap.Power.Rotations.Front.Third.ApproxRank.quadratic
+BGT.Gap.Power.Rotations.Front.Third.ApproxRank.rescale
+BGT.Gap.Power.Rotations.Front.Third.ApproxRank.shrink
+BGT.Gap.Power.Rotations.Front.Third.rank_all
+BGT.Gap.Power.Rotations.Front.Third.rank_line
+BGT.Gap.Power.Rotations.Front.Third.rank_mass
+BGT.Gap.Power.Rotations.Front.Third.fourth_mass
+BGT.Gap.Power.Rotations.Front.Third.close_with_fee
+BGT.Gap.Power.Rotations.Front.Third.dim_ceiling
+BGT.Gap.Power.Rotations.Front.Third.growing_tail
+BGT.Gap.Power.Rotations.Front.Third.growing_dust
+BGT.Gap.Power.Rotations.Front.Third.growing_price
+BGT.Gap.Power.Rotations.Front.Third.growing_probes
+BGT.Gap.Power.Rotations.Front.Third.growing_rate
+BGT.Gap.Power.Rotations.Front.Third.FieldData.growing_sum
+BGT.Gap.Power.Rotations.Front.Third.Selected.high_residual
+BGT.Gap.Power.Rotations.Front.Third.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.Third.FieldData.full_removal
+BGT.Gap.Power.Rotations.Front.Third.round_grid
+BGT.Gap.Power.Rotations.Front.Third.grid_lower
+BGT.Gap.Power.Rotations.Front.Third.cover_weaken
+BGT.Gap.Power.Rotations.Front.Third.price_array
+BGT.Gap.Power.Rotations.Front.Third.Earlier.grid
+BGT.Gap.Power.Rotations.Front.Third.Prior.grid
+BGT.Gap.Power.Rotations.Front.Third.poly_log_cutoff
+BGT.Gap.Power.Rotations.Front.Third.probe_cutoff
+BGT.Gap.Power.Rotations.Front.Third.probe_degree
+BGT.Gap.Power.Rotations.Front.Third.probe_depth
+BGT.Gap.Power.Rotations.Front.Third.probe_enough
+BGT.Gap.Power.Rotations.Front.Third.probe_pulse
+BGT.Gap.Power.Rotations.Front.Third.GridCovers.ready
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.grid_count
+BGT.Gap.Power.Rotations.Front.Third.band_bill
+BGT.Gap.Power.Rotations.Front.Third.Prior.middle_bill
+BGT.Gap.Power.Rotations.Front.Third.Prior.long_bill
+BGT.Gap.Power.Rotations.Front.Third.Prior.first_bill
+BGT.Gap.Power.Rotations.Front.Third.light_power
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.count_light
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.first_count
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.both_counts
+BGT.Gap.Power.Rotations.Front.Third.FieldData.counts
+BGT.Gap.Power.Rotations.Front.Third.ProbeSpace.large
+BGT.Gap.Power.Rotations.Front.Third.grid_count_le
+BGT.Gap.Power.Rotations.Front.Third.grid_bound
+BGT.Gap.Power.Rotations.Front.Third.grid_last_base
+BGT.Gap.Power.Rotations.Front.Third.grid_overhead
+BGT.Gap.Power.Rotations.Front.Third.grid_cost
+BGT.Gap.Power.Rotations.Front.Third.grid_last
+BGT.Gap.Power.Rotations.Front.Third.grid_shrink
+BGT.Gap.Power.Rotations.Front.Third.grid_span
+BGT.Gap.Power.Rotations.Front.Third.grid_fine
+BGT.Gap.Power.Rotations.Front.Third.grid_macro
+BGT.Gap.Power.Rotations.Front.Third.grid_precision
+BGT.Gap.Power.Rotations.Front.Third.grid_fit
+BGT.Gap.Power.Rotations.Front.Third.grid_radius
+BGT.Gap.Power.Rotations.Front.Third.grid_numbers
+BGT.Gap.Power.Rotations.Front.Third.grid_savings
+BGT.Gap.Power.Rotations.Front.Third.grid_bits
+BGT.Gap.Power.Rotations.Front.Third.scalar_term
+BGT.Gap.Power.Rotations.Front.Third.FieldData.controls
+BGT.Gap.Power.Rotations.Front.Third.Selected.precision
+BGT.Gap.Power.Rotations.Front.Third.Selected.scalar
+BGT.Gap.Power.Rotations.Front.Third.left_hs
+BGT.Gap.Power.Rotations.Front.Third.remaining_angle
+BGT.Gap.Power.Rotations.Front.Third.relative_rows
+BGT.Gap.Power.Rotations.Front.Third.scalar_small
+BGT.Gap.Power.Rotations.Front.Third.harmonic_rank
+BGT.Gap.Power.Rotations.Front.Third.FieldData.mass_scale
+BGT.Gap.Power.Rotations.Front.Third.Selected.harmonic
+BGT.Gap.Power.Rotations.Front.third_shape
+BGT.Gap.Power.Rotations.Front.third_profile
+BGT.Gap.Power.Rotations.Front.Case.third_hit
+BGT.Gap.Power.Rotations.Front.Third.pulse_ranks
+BGT.Gap.Power.Rotations.Front.Third.root_coeff
+BGT.Gap.Power.Rotations.Front.Third.noise_floor
+BGT.Gap.Power.Rotations.Front.Third.pulse_noise
+BGT.Gap.Power.Rotations.Front.Third.pulse_size
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.pulse_cut
+BGT.Gap.Power.Rotations.Front.Third.pulse_span
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.atom
+BGT.Gap.Power.Rotations.Front.Third.FieldData.pulse_pack
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.off_line
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.off_difference
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.line
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.comm
+BGT.Gap.Power.Rotations.Front.Third.line_scalar
+BGT.Gap.Power.Rotations.Front.Third.Selected.stable_inserts
+BGT.Gap.Power.Rotations.Front.Third.Selected.joint_tensor
+BGT.Gap.Power.Rotations.Front.Third.Selected.joint_price
+BGT.Gap.Power.Rotations.Front.Third.Selected.low_residual
+BGT.Gap.Power.Rotations.Front.Third.slot_defect
+BGT.Gap.Power.Rotations.Front.Third.poly_under
+BGT.Gap.Power.Rotations.Front.Third.cut_factor
+BGT.Gap.Power.Rotations.Front.Third.cut_flat
+BGT.Gap.Power.Rotations.Front.Third.FieldData.one_removal
+BGT.Gap.Power.Rotations.Front.Third.Removal.repeat
+BGT.Gap.Power.Rotations.Front.Third.Selected.capture_price
+BGT.Gap.Power.Rotations.Front.Third.Selected.low_removal
+BGT.Gap.Power.Rotations.Front.Third.repeat_price
+BGT.Gap.Power.Rotations.Front.Third.repeat_decay
+BGT.Gap.Power.Rotations.Front.Third.repeat_fit
+BGT.Gap.Power.Rotations.Front.Third.repeat_small
+BGT.Gap.Power.Rotations.Front.Third.Selected.low_fit
+BGT.Gap.Power.Rotations.Front.Third.sign_list
+BGT.Gap.Power.Rotations.Front.Third.raw_total
+BGT.Gap.Power.Rotations.Front.Third.raw_cov
+BGT.Gap.Power.Rotations.Front.Third.variance_budget
+BGT.Gap.Power.Rotations.Front.Third.FieldData.sign_criterion
+BGT.Gap.Power.Rotations.Front.Third.trace_little
+BGT.Gap.Power.Rotations.Front.Third.flat_spread
+BGT.Gap.Power.Rotations.Front.Third.trace_shift
+BGT.Gap.Power.Rotations.Front.Third.nearby_spread
+BGT.Gap.Power.Rotations.Front.Third.flat_room
+BGT.Gap.Power.Rotations.Front.Third.shift_flat
+BGT.Gap.Power.Rotations.Front.Third.level_nonneg
+BGT.Gap.Power.Rotations.Front.Third.level_series
+BGT.Gap.Power.Rotations.Front.Third.screen_norm
+BGT.Gap.Power.Rotations.Front.Third.sign_sum
+BGT.Gap.Power.Rotations.Front.Third.few_probes
+BGT.Gap.Power.Rotations.Front.Third.few_budget
+BGT.Gap.Power.Rotations.Front.Third.FieldData.low_orders
+BGT.Gap.Power.Rotations.Front.Third.cell_small
+BGT.Gap.Power.Rotations.Front.Third.small_band_action
+BGT.Gap.Power.Rotations.Front.Third.conjugate_distance
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.cell_action
+BGT.Gap.Power.Rotations.Front.Third.band_axis
+BGT.Gap.Power.Rotations.Front.Third.band_orthogonal
+BGT.Gap.Power.Rotations.Front.Third.down_orthogonal
+BGT.Gap.Power.Rotations.Front.Third.band_vanish
+BGT.Gap.Power.Rotations.Front.Third.band_op_on
+BGT.Gap.Power.Rotations.Front.Third.band_op_mul
+BGT.Gap.Power.Rotations.Front.Third.band_op_one
+BGT.Gap.Power.Rotations.Front.Third.band_op_rev
+BGT.Gap.Power.Rotations.Front.Third.chart_sub
+BGT.Gap.Power.Rotations.Front.Third.mag_chart
+BGT.Gap.Power.Rotations.Front.Third.chart_surj
+BGT.Gap.Power.Rotations.Front.Third.row_action
+BGT.Gap.Power.Rotations.Front.Third.row_mul
+BGT.Gap.Power.Rotations.Front.Third.row_one
+BGT.Gap.Power.Rotations.Front.Third.row_reverse
+BGT.Gap.Power.Rotations.Front.Third.chart_axis
+BGT.Gap.Power.Rotations.Front.Third.motion_chart
+BGT.Gap.Power.Rotations.Front.Third.motion_stable
+BGT.Gap.Power.Rotations.Front.Third.band_distance_up
+BGT.Gap.Power.Rotations.Front.Third.band_distance_low
+BGT.Gap.Power.Rotations.Front.Third.motion_norm
+BGT.Gap.Power.Rotations.Front.Third.motion_restrict
+BGT.Gap.Power.Rotations.Front.Third.motion_square
+BGT.Gap.Power.Rotations.Front.Third.scale_energy
+BGT.Gap.Power.Rotations.Front.Third.FrameBound.scale
+BGT.Gap.Power.Rotations.Front.Third.scale_purity
+BGT.Gap.Power.Rotations.Front.Third.Steady.scale
+BGT.Gap.Power.Rotations.Front.Third.normalization
+BGT.Gap.Power.Rotations.Front.Third.normalization_cut
+BGT.Gap.Power.Rotations.Front.Third.normalization_margin
+BGT.Gap.Power.Rotations.Front.Third.normalized_tensor
+BGT.Gap.Power.Rotations.Front.Third.normal_motion
+BGT.Gap.Power.Rotations.Front.Third.enough_mass
+BGT.Gap.Power.Rotations.Front.Third.ThreeIndex.card
+BGT.Gap.Power.Rotations.Front.Third.Selected.no_fourth
+BGT.Gap.Power.Rotations.Front.Third.slot_acts
+BGT.Gap.Power.Rotations.Front.Third.Selected.moving_slots
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.pair
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.gate
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.masked
+BGT.Gap.Power.Rotations.Front.Third.TwoIndex.project
+BGT.Gap.Power.Rotations.Front.Third.masked_energy
+BGT.Gap.Power.Rotations.Front.Third.Selected.projected_slices
+BGT.Gap.Power.Rotations.Front.Third.Selected.screened_bound
+BGT.Gap.Power.Rotations.Front.Third.front_error
+BGT.Gap.Power.Rotations.Front.Third.swap_action
+BGT.Gap.Power.Rotations.Front.Third.clip_sides
+BGT.Gap.Power.Rotations.Front.Third.clip_error
+BGT.Gap.Power.Rotations.Front.Third.clip_comm
+BGT.Gap.Power.Rotations.Front.Third.first_packed
+BGT.Gap.Power.Rotations.Front.Third.motion_regroup
+BGT.Gap.Power.Rotations.Front.Third.motion_mask
+BGT.Gap.Power.Rotations.Front.Third.Steady.mask
+BGT.Gap.Power.Rotations.Front.Third.two_masks
+BGT.Gap.Power.Rotations.Front.Third.Steady.twice
+BGT.Gap.Power.Rotations.Front.Third.Selected.no_harmonic
+BGT.Gap.Power.Rotations.Front.Third.probe_large
+BGT.Gap.Power.Rotations.Front.Third.probe_power
+BGT.Gap.Power.Rotations.Front.Third.probe_fee
+BGT.Gap.Power.Rotations.Front.Third.probe_margin
+BGT.Gap.Power.Rotations.Front.Third.probes_short
+BGT.Gap.Power.Rotations.Front.Third.Turning.tracks
+BGT.Gap.Power.Rotations.Front.Third.Turning.probe_cell
+BGT.Gap.Power.Rotations.Front.Third.probe_output
+BGT.Gap.Power.Rotations.Front.Third.Visible.image
+BGT.Gap.Power.Rotations.Front.Third.image_record
+BGT.Gap.Power.Rotations.Front.Third.probe_resolution
+BGT.Gap.Power.Rotations.Front.Third.probe_factor
+BGT.Gap.Power.Rotations.Front.Third.Turning.no_sample
+BGT.Gap.Power.Rotations.Front.Third.adjoint_point
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_average
+BGT.Gap.Power.Rotations.Front.Third.TravelLaw.pair
+BGT.Gap.Power.Rotations.Front.Third.TravelLaw.fourth
+BGT.Gap.Power.Rotations.Front.Third.dim_fee
+BGT.Gap.Power.Rotations.Front.Third.normal_fourth_price
+BGT.Gap.Power.Rotations.Front.Third.normal_commute_price
+BGT.Gap.Power.Rotations.Front.Third.hs_inv
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_off
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_both
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_spread
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_upgrade
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normalized_gap
+BGT.Gap.Power.Rotations.Front.Third.line_control
+BGT.Gap.Power.Rotations.Front.Third.hs_columns
+BGT.Gap.Power.Rotations.Front.Third.recover_columns
+BGT.Gap.Power.Rotations.Front.Third.AtMost.weaken
+BGT.Gap.Power.Rotations.Front.Third.AtMost.mul
+BGT.Gap.Power.Rotations.Front.Third.AtMost.inv
+BGT.Gap.Power.Rotations.Front.Third.AtMost.one
+BGT.Gap.Power.Rotations.Front.Third.shift_distance
+BGT.Gap.Power.Rotations.Front.Third.hs_left_op
+BGT.Gap.Power.Rotations.Front.Third.shift_hs
+BGT.Gap.Power.Rotations.Front.Third.relative_hs
+BGT.Gap.Power.Rotations.Front.Third.line_records
+BGT.Gap.Power.Rotations.Front.Third.line_cost
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.code_pair
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.local_count
+BGT.Gap.Power.Rotations.Front.Third.hs_scale
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.code_extract
+BGT.Gap.Power.Rotations.Front.Third.AtMost.letter
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.initial
+BGT.Gap.Power.Rotations.Front.Third.hs_left
+BGT.Gap.Power.Rotations.Front.Third.hs_right
+BGT.Gap.Power.Rotations.Front.Third.hs_pair
+BGT.Gap.Power.Rotations.Front.Third.energy_reverse
+BGT.Gap.Power.Rotations.Front.Third.height_const
+BGT.Gap.Power.Rotations.Front.Third.height_factor
+BGT.Gap.Power.Rotations.Front.Third.window_add
+BGT.Gap.Power.Rotations.Front.Third.normal_span
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_long
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_test
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_ball
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_columns
+BGT.Gap.Power.Rotations.Front.Third.inv_step
+BGT.Gap.Power.Rotations.Front.Third.inv_gap
+BGT.Gap.Power.Rotations.Front.Third.inv_fee
+BGT.Gap.Power.Rotations.Front.Third.inv_const
+BGT.Gap.Power.Rotations.Front.Third.inv_count
+BGT.Gap.Power.Rotations.Front.Third.six_tiny
+BGT.Gap.Power.Rotations.Front.Third.normal_margin
+BGT.Gap.Power.Rotations.Front.Third.normal_residual
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_energy
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_commute
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.normal_good
+BGT.Gap.Power.Rotations.Front.Third.offset_reverse
+BGT.Gap.Power.Rotations.Front.Third.offset_product
+BGT.Gap.Power.Rotations.Front.Third.cross_product
+BGT.Gap.Power.Rotations.Front.Third.cross_good
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.conj
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.mono
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.turn
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.mem
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.test
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.lift
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.back
+BGT.Gap.Power.Rotations.Front.Third.quiet_motion
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.action
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.residual
+BGT.Gap.Power.Rotations.Front.Third.offset_two
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.thin
+BGT.Gap.Power.Rotations.Front.Third.scalar_one
+BGT.Gap.Power.Rotations.Front.Third.offset_energy
+BGT.Gap.Power.Rotations.Front.Third.uniform_move
+BGT.Gap.Power.Rotations.Front.Third.small_direction
+BGT.Gap.Power.Rotations.Front.Third.mixed_direction
+BGT.Gap.Power.Rotations.Front.Third.peak_motion
+BGT.Gap.Power.Rotations.Front.Third.PeakMotion.attain
+BGT.Gap.Power.Rotations.Front.Third.offset_back
+BGT.Gap.Power.Rotations.Front.Third.PeakMotion.back
+BGT.Gap.Power.Rotations.Front.Third.back_hs
+BGT.Gap.Power.Rotations.Front.Third.offset_hs
+BGT.Gap.Power.Rotations.Front.Third.PeakMotion.project
+BGT.Gap.Power.Rotations.Front.Third.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.Third.Selected.pair_mass
+BGT.Gap.Power.Rotations.Front.Third.diag_entry
+BGT.Gap.Power.Rotations.Front.Third.diag_data
+BGT.Gap.Power.Rotations.Front.Third.cut_bound
+BGT.Gap.Power.Rotations.Front.Third.peak_control
+BGT.Gap.Power.Rotations.Front.Third.peak_half
+BGT.Gap.Power.Rotations.Front.Third.peak_budget
+BGT.Gap.Power.Rotations.Front.Third.Selected.same
+BGT.Gap.Power.Rotations.Front.Third.Selected.enlarge
+BGT.Gap.Power.Rotations.Front.Third.Selected.captured
+BGT.Gap.Power.Rotations.Front.Third.Selected.one_slot
+BGT.Gap.Power.Rotations.Front.Third.order_min
+BGT.Gap.Power.Rotations.Front.Third.order_positive
+BGT.Gap.Power.Rotations.Front.Third.order_recur
+BGT.Gap.Power.Rotations.Front.Third.order_pay
+BGT.Gap.Power.Rotations.Front.Third.order_start
+BGT.Gap.Power.Rotations.Front.Third.order_spend
+BGT.Gap.Power.Rotations.Front.Third.OrderMove.six
+BGT.Gap.Power.Rotations.Front.Third.order_zero
+BGT.Gap.Power.Rotations.Front.Third.order_parts
+BGT.Gap.Power.Rotations.Front.Third.order_branch
+BGT.Gap.Power.Rotations.Front.Third.order_step
+BGT.Gap.Power.Rotations.Front.Third.order_move
+BGT.Gap.Power.Rotations.Front.Third.order_cycles
+BGT.Gap.Power.Rotations.Front.Third.order_exact
+BGT.Gap.Power.Rotations.Front.Third.order_invariant
+BGT.Gap.Power.Rotations.Front.Third.FieldData.pair_projection
+BGT.Gap.Power.Rotations.Front.Third.weighted_norm
+BGT.Gap.Power.Rotations.Front.Third.weighted_at
+BGT.Gap.Power.Rotations.Front.Third.decomp_diag
+BGT.Gap.Power.Rotations.Front.Third.packet_low
+BGT.Gap.Power.Rotations.Front.Third.vec_dyad
+BGT.Gap.Power.Rotations.Front.Third.packet_upper
+BGT.Gap.Power.Rotations.Front.Third.packet_image
+BGT.Gap.Power.Rotations.Front.Third.compress_packet
+BGT.Gap.Power.Rotations.Front.Third.cut_positive
+BGT.Gap.Power.Rotations.Front.Third.packet_cut
+BGT.Gap.Power.Rotations.Front.Third.clip_apply
+BGT.Gap.Power.Rotations.Front.Third.clip_norm
+BGT.Gap.Power.Rotations.Front.Third.clip_adjoint
+BGT.Gap.Power.Rotations.Front.Third.Selected.compress_pair
+BGT.Gap.Power.Rotations.Front.Third.pair_room
+BGT.Gap.Power.Rotations.Front.Third.pair_budget
+BGT.Gap.Power.Rotations.Front.Third.pair_save
+BGT.Gap.Power.Rotations.Front.Third.Selected.pair_purity
+BGT.Gap.Power.Rotations.Front.Third.slot_inner
+BGT.Gap.Power.Rotations.Front.Third.slot_sq
+BGT.Gap.Power.Rotations.Front.Third.slot_symm
+BGT.Gap.Power.Rotations.Front.Third.slot_cov
+BGT.Gap.Power.Rotations.Front.Third.Decomposes.partial_trace
+BGT.Gap.Power.Rotations.Front.Third.move_formula
+BGT.Gap.Power.Rotations.Front.Third.move_test
+BGT.Gap.Power.Rotations.Front.Third.move_of_test
+BGT.Gap.Power.Rotations.Front.Third.Decomposes.slot_fixed
+BGT.Gap.Power.Rotations.Front.Third.slot_norm
+BGT.Gap.Power.Rotations.Front.Third.slot_dominate
+BGT.Gap.Power.Rotations.Front.Third.slot_rg
+BGT.Gap.Power.Rotations.Front.Third.slot_lg
+BGT.Gap.Power.Rotations.Front.Third.Selected.slot
+BGT.Gap.Power.Rotations.Front.Third.Selected.pair_slots
+BGT.Gap.Power.Rotations.Front.Third.size_band
+BGT.Gap.Power.Rotations.Front.Third.alive_band
+BGT.Gap.Power.Rotations.Front.Third.band_moment
+BGT.Gap.Power.Rotations.Front.Third.band_entry
+BGT.Gap.Power.Rotations.Front.Third.band_self_mass
+BGT.Gap.Power.Rotations.Front.Third.band_trace_total
+BGT.Gap.Power.Rotations.Front.Third.band_large
+BGT.Gap.Power.Rotations.Front.Third.wave_sum
+BGT.Gap.Power.Rotations.Front.Third.band_average
+BGT.Gap.Power.Rotations.Front.Third.band_nonnegative
+BGT.Gap.Power.Rotations.Front.Third.band_focus
+BGT.Gap.Power.Rotations.Front.Third.peak_mass
+BGT.Gap.Power.Rotations.Front.Third.wave_room
+BGT.Gap.Power.Rotations.Front.Third.grid_fees
+BGT.Gap.Power.Rotations.Front.Third.low_loss
+BGT.Gap.Power.Rotations.Front.Third.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.Third.Signal.balance
+BGT.Gap.Power.Rotations.Front.Third.Signal.grow
+BGT.Gap.Power.Rotations.Front.Third.Advance.output
+BGT.Gap.Power.Rotations.Front.Third.trace_min
+BGT.Gap.Power.Rotations.Front.Third.PowerOptions.next
+BGT.Gap.Power.Rotations.Front.Third.Selection.forbid
+BGT.Gap.Power.Rotations.Front.Third.light_six
+BGT.Gap.Power.Rotations.Front.Third.light_complement
+BGT.Gap.Power.Rotations.Front.Third.order_small
+BGT.Gap.Power.Rotations.Front.Third.order_bound
+BGT.Gap.Power.Rotations.Front.Third.strength_unit
+BGT.Gap.Power.Rotations.Front.Third.power_progression
+BGT.Gap.Power.Rotations.Front.Third.power_inside
+BGT.Gap.Power.Rotations.Front.Third.HighLaw.step
+BGT.Gap.Power.Rotations.Front.Third.power_base
+BGT.Gap.Power.Rotations.Front.Third.power_choice
+BGT.Gap.Power.Rotations.Front.Third.GoodPower.strengths
+BGT.Gap.Power.Rotations.Front.Third.GoodPower.sum
+BGT.Gap.Power.Rotations.Front.Third.shifted_total
+BGT.Gap.Power.Rotations.Front.Third.shifted_light
+BGT.Gap.Power.Rotations.Front.Third.scaled_line
+BGT.Gap.Power.Rotations.Front.Third.off_bound
+BGT.Gap.Power.Rotations.Front.Third.polar_test
+BGT.Gap.Power.Rotations.Front.Third.line_compare
+BGT.Gap.Power.Rotations.Front.Third.gate_total
+BGT.Gap.Power.Rotations.Front.Third.in_field_space
+BGT.Gap.Power.Rotations.Front.Third.line_trace
+BGT.Gap.Power.Rotations.Front.Third.total_test
+BGT.Gap.Power.Rotations.Front.Third.twist_cancel
+BGT.Gap.Power.Rotations.Front.Third.conjugate_entry
+BGT.Gap.Power.Rotations.Front.Third.quiet_corner
+BGT.Gap.Power.Rotations.Front.Third.quiet_budget
+BGT.Gap.Power.Rotations.Front.Third.quiet_absorb
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.quiet_step
+BGT.Gap.Power.Rotations.Front.Third.select_window
+BGT.Gap.Power.Rotations.Front.Third.WindowAt.capture
+BGT.Gap.Power.Rotations.Front.Third.Extension.residual_rank
+BGT.Gap.Power.Rotations.Front.Third.rank_width
+BGT.Gap.Power.Rotations.Front.Third.rank_range
+BGT.Gap.Power.Rotations.Front.Third.rank_adjacent
+BGT.Gap.Power.Rotations.Front.Third.rank_labels
+BGT.Gap.Power.Rotations.Front.Third.FieldData.room
+BGT.Gap.Power.Rotations.Front.Third.FieldData.rank_choice
+BGT.Gap.Power.Rotations.Front.Third.FieldData.rank_fixed
+BGT.Gap.Power.Rotations.Front.Third.Selected.keep
+BGT.Gap.Power.Rotations.Front.Third.Selected.extension
+BGT.Gap.Power.Rotations.Front.Third.local_small
+BGT.Gap.Power.Rotations.Front.Third.extra_count
+BGT.Gap.Power.Rotations.Front.Third.Selected.additional
+BGT.Gap.Power.Rotations.Front.Third.Selected.small
+BGT.Gap.Power.Rotations.Front.Third.rank_increment
+BGT.Gap.Power.Rotations.Front.Third.contained
+BGT.Gap.Power.Rotations.Front.Third.proj_mem
+BGT.Gap.Power.Rotations.Front.Third.proj_zero
+BGT.Gap.Power.Rotations.Front.Third.perp_zero
+BGT.Gap.Power.Rotations.Front.Third.proj_lower
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.upper
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.inf
+BGT.Gap.Power.Rotations.Front.Third.orthogonal_parts
+BGT.Gap.Power.Rotations.Front.Third.orthogonal_sum
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.rank_sum
+BGT.Gap.Power.Rotations.Front.Third.extra_le
+BGT.Gap.Power.Rotations.Front.Third.extra_perp
+BGT.Gap.Power.Rotations.Front.Third.extra_split
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.extra_rank
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.merge_rank
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.decompose
+BGT.Gap.Power.Rotations.Front.Third.proj_nested
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.distance
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.merge_away
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.merge_capture
+BGT.Gap.Power.Rotations.Front.Third.proj_motion
+BGT.Gap.Power.Rotations.Front.Third.proj_off
+BGT.Gap.Power.Rotations.Front.Third.proj_compare
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.motion
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.off
+BGT.Gap.Power.Rotations.Front.Third.two_sides
+BGT.Gap.Power.Rotations.Front.Third.orthogonal_projection_sum
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.extra_fixed
+BGT.Gap.Power.Rotations.Front.Third.AlmostIn.merge_fixed
+BGT.Gap.Power.Rotations.Front.Third.field_closed
+BGT.Gap.Power.Rotations.Front.Third.extra_field
+BGT.Gap.Power.Rotations.Front.Third.merge_field
+BGT.Gap.Power.Rotations.Front.Third.shift_average
+BGT.Gap.Power.Rotations.Front.Third.sphere_average
+BGT.Gap.Power.Rotations.Front.Third.tilt_coordinate
+BGT.Gap.Power.Rotations.Front.Third.tilt_test
+BGT.Gap.Power.Rotations.Front.Third.tilt_energy
+BGT.Gap.Power.Rotations.Front.Third.tilt_short
+BGT.Gap.Power.Rotations.Front.Third.SphereAverage.tilt
+BGT.Gap.Power.Rotations.Front.Third.some_weighted
+BGT.Gap.Power.Rotations.Front.Third.SphereAverage.select
+BGT.Gap.Power.Rotations.Front.Third.ProjectionPath.contract
+BGT.Gap.Power.Rotations.Front.Third.ProjectionPath.short
+BGT.Gap.Power.Rotations.Front.Third.ProjectionPath.average
+BGT.Gap.Power.Rotations.Front.Third.adjoint_tilt
+BGT.Gap.Power.Rotations.Front.Third.split_tilt
+BGT.Gap.Power.Rotations.Front.Third.path_energy
+BGT.Gap.Power.Rotations.Front.Third.residual_path
+BGT.Gap.Power.Rotations.Front.Third.support_cut
+BGT.Gap.Power.Rotations.Front.Third.left_gram
+BGT.Gap.Power.Rotations.Front.Third.restricted_zero
+BGT.Gap.Power.Rotations.Front.Third.gram_low
+BGT.Gap.Power.Rotations.Front.Third.gram_residual
+BGT.Gap.Power.Rotations.Front.Third.gram_projection
+BGT.Gap.Power.Rotations.Front.Third.rank_left
+BGT.Gap.Power.Rotations.Front.Third.residual_norm
+BGT.Gap.Power.Rotations.Front.Third.residual_cut
+BGT.Gap.Power.Rotations.Front.Third.residual_scale
+BGT.Gap.Power.Rotations.Front.Third.FieldData.test_room
+BGT.Gap.Power.Rotations.Front.Third.Selected.rank_error
+BGT.Gap.Power.Rotations.Front.Third.Angled.divide
+BGT.Gap.Power.Rotations.Front.Third.proj_inner_bound
+BGT.Gap.Power.Rotations.Front.Third.Angled.total
+BGT.Gap.Power.Rotations.Front.Third.Angled.outer
+BGT.Gap.Power.Rotations.Front.Third.Angled.inner
+BGT.Gap.Power.Rotations.Front.Third.Angled.motion
+BGT.Gap.Power.Rotations.Front.Third.first_space_apply
+BGT.Gap.Power.Rotations.Front.Third.first_space_orth
+BGT.Gap.Power.Rotations.Front.Third.first_space_equiv
+BGT.Gap.Power.Rotations.Front.Third.joint_left
+BGT.Gap.Power.Rotations.Front.Third.joint_right
+BGT.Gap.Power.Rotations.Front.Third.joint_norm
+BGT.Gap.Power.Rotations.Front.Third.joint_close
+BGT.Gap.Power.Rotations.Front.Third.joint_move
+BGT.Gap.Power.Rotations.Front.Third.FieldData.rank_ratio
+BGT.Gap.Power.Rotations.Front.Third.FieldData.insertion_cost
+BGT.Gap.Power.Rotations.Front.Third.FieldData.insertion_cap
+BGT.Gap.Power.Rotations.Front.Third.FieldData.insertion_angle
+BGT.Gap.Power.Rotations.Front.Third.FieldData.projection_cap
+BGT.Gap.Power.Rotations.Front.Third.read_energy
+BGT.Gap.Power.Rotations.Front.Third.read_cov
+BGT.Gap.Power.Rotations.Front.Third.read_steady
+BGT.Gap.Power.Rotations.Front.Third.spread_after
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.plus
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.scale
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.spin
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.times
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.power
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.blank
+BGT.Gap.Power.Rotations.Front.Third.deviation_zero
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.of_complex
+BGT.Gap.Power.Rotations.Front.Third.return_distance
+BGT.Gap.Power.Rotations.Front.Third.contract_powers
+BGT.Gap.Power.Rotations.Front.Third.powers_near
+BGT.Gap.Power.Rotations.Front.Third.powers_frame
+BGT.Gap.Power.Rotations.Front.Third.return_price
+BGT.Gap.Power.Rotations.Front.Third.Platform.flat
+BGT.Gap.Power.Rotations.Front.Third.law_span
+BGT.Gap.Power.Rotations.Front.Third.FieldData.short_comparison
+BGT.Gap.Power.Rotations.Front.Third.law_columns
+BGT.Gap.Power.Rotations.Front.Third.FieldData.column_error
+BGT.Gap.Power.Rotations.Front.Third.FieldData.test_moments
+BGT.Gap.Power.Rotations.Front.Third.law_accuracy
+BGT.Gap.Power.Rotations.Front.Third.FieldData.design
+BGT.Gap.Power.Rotations.Front.Third.root_window
+BGT.Gap.Power.Rotations.Front.Third.RootWindow.upper
+BGT.Gap.Power.Rotations.Front.Third.RootWindow.lower
+BGT.Gap.Power.Rotations.Front.Third.RootWindow.order
+BGT.Gap.Power.Rotations.Front.Third.RootWindow.precision
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.moments
+BGT.Gap.Power.Rotations.Front.Third.mesh_distance
+BGT.Gap.Power.Rotations.Front.Third.small_mesh
+BGT.Gap.Power.Rotations.Front.Third.mesh_contract
+BGT.Gap.Power.Rotations.Front.Third.unit_witness
+BGT.Gap.Power.Rotations.Front.Third.mesh_witness
+BGT.Gap.Power.Rotations.Front.Third.mesh_rate
+BGT.Gap.Power.Rotations.Front.Third.thin_moment
+BGT.Gap.Power.Rotations.Front.Third.mesh_lower
+BGT.Gap.Power.Rotations.Front.Third.mesh_sum
+BGT.Gap.Power.Rotations.Front.Third.ProjectionPath.tail
+BGT.Gap.Power.Rotations.Front.Third.Spread.lower
+BGT.Gap.Power.Rotations.Front.Third.FieldData.spectral_room
+BGT.Gap.Power.Rotations.Front.Third.FieldData.spread_lower
+BGT.Gap.Power.Rotations.Front.Third.sample_fit
+BGT.Gap.Power.Rotations.Front.Third.probe_headroom
+BGT.Gap.Power.Rotations.Front.Third.lower_displacement
+BGT.Gap.Power.Rotations.Front.Third.sample_lower
+BGT.Gap.Power.Rotations.Front.Third.FieldData.visible
+BGT.Gap.Power.Rotations.Front.Third.sample_error
+BGT.Gap.Power.Rotations.Front.Third.slice_gap
+BGT.Gap.Power.Rotations.Front.Third.axis_orthogonal_op
+BGT.Gap.Power.Rotations.Front.Third.upper_comm
+BGT.Gap.Power.Rotations.Front.Third.lower_cut
+BGT.Gap.Power.Rotations.Front.Third.fixed_orthogonal
+BGT.Gap.Power.Rotations.Front.Third.screen_exists
+BGT.Gap.Power.Rotations.Front.Third.Screen.absorb
+BGT.Gap.Power.Rotations.Front.Third.screen_column
+BGT.Gap.Power.Rotations.Front.Third.Screen.transfer
+BGT.Gap.Power.Rotations.Front.Third.side_steps
+BGT.Gap.Power.Rotations.Front.Third.side_length
+BGT.Gap.Power.Rotations.Front.Third.side_law
+BGT.Gap.Power.Rotations.Front.Third.side_accuracy
+BGT.Gap.Power.Rotations.Front.Third.side_price
+BGT.Gap.Power.Rotations.Front.Third.Screen.rank
+BGT.Gap.Power.Rotations.Front.Third.screen_trace
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.shield
+BGT.Gap.Power.Rotations.Front.Third.Shield.trace
+BGT.Gap.Power.Rotations.Front.Third.Shield.transfer
+BGT.Gap.Power.Rotations.Front.Third.projected_clique
+BGT.Gap.Power.Rotations.Front.Third.FamilyRules.short
+BGT.Gap.Power.Rotations.Front.Third.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.Third.clique_bill
+BGT.Gap.Power.Rotations.Front.Third.clique_cost
+BGT.Gap.Power.Rotations.Front.Third.Platform.signal
+BGT.Gap.Power.Rotations.Front.Third.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.Third.Platform.retain
+BGT.Gap.Power.Rotations.Front.Third.RangePair.kept
+BGT.Gap.Power.Rotations.Front.Third.Platform.advance
+BGT.Gap.Power.Rotations.Front.Third.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Third.maximum_net
+BGT.Gap.Power.Rotations.Front.Third.MaximumNet.cover
+BGT.Gap.Power.Rotations.Front.Third.MaximumNet.shift
+BGT.Gap.Power.Rotations.Front.Third.good_transitive
+BGT.Gap.Power.Rotations.Front.Third.rot_entry_shift
+BGT.Gap.Power.Rotations.Front.Third.finite_rotations
+BGT.Gap.Power.Rotations.Front.Third.sign_pair
+BGT.Gap.Power.Rotations.Front.Third.sign_exp
+BGT.Gap.Power.Rotations.Front.Third.sign_axis_norm
+BGT.Gap.Power.Rotations.Front.Third.axis_square
+BGT.Gap.Power.Rotations.Front.Third.sign_axis_exp
+BGT.Gap.Power.Rotations.Front.Third.sign_space
+BGT.Gap.Power.Rotations.Front.Third.cos_diag_inner
+BGT.Gap.Power.Rotations.Front.Third.rotate_pair
+BGT.Gap.Power.Rotations.Front.Third.rotate_cosine
+BGT.Gap.Power.Rotations.Front.Third.double_cos_op
+BGT.Gap.Power.Rotations.Front.Third.cosine_double
+BGT.Gap.Power.Rotations.Front.Third.cos_kernel_pos
+BGT.Gap.Power.Rotations.Front.Third.cos_kernel_diag
+BGT.Gap.Power.Rotations.Front.Third.cosine_compare
+BGT.Gap.Power.Rotations.Front.Third.cos_kernel_near
+BGT.Gap.Power.Rotations.Front.Third.cos_weight_unit
+BGT.Gap.Power.Rotations.Front.Third.cos_weight_sum
+BGT.Gap.Power.Rotations.Front.Third.cos_projected
+BGT.Gap.Power.Rotations.Front.Third.cos_weight_power
+BGT.Gap.Power.Rotations.Front.Third.lag_part
+BGT.Gap.Power.Rotations.Front.Third.lag_both
+BGT.Gap.Power.Rotations.Front.Third.lag_total
+BGT.Gap.Power.Rotations.Front.Third.swap_double
+BGT.Gap.Power.Rotations.Front.Third.cos_energy
+BGT.Gap.Power.Rotations.Front.Third.cut_close
+BGT.Gap.Power.Rotations.Front.Third.spec_near
+BGT.Gap.Power.Rotations.Front.Third.spec_apart
+BGT.Gap.Power.Rotations.Front.Third.fit_floor
+BGT.Gap.Power.Rotations.Front.Third.fit_ceiling
+BGT.Gap.Power.Rotations.Front.Third.adjust
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.huge
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.up
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.down
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.dim
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.floor_log
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.dim_pos
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.top_log
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.order_low
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.order_high
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.small
+BGT.Gap.Power.Rotations.Front.Third.Adjusted.tight
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.adjusted
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.diffs
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.short_rows
+BGT.Gap.Power.Rotations.Front.Third.read_short
+BGT.Gap.Power.Rotations.Front.Third.square_rows
+BGT.Gap.Power.Rotations.Front.Third.range_comm
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Third.raw_gram
+BGT.Gap.Power.Rotations.Front.Third.raw_unit
+BGT.Gap.Power.Rotations.Front.Third.weighted_energy
+BGT.Gap.Power.Rotations.Front.Third.trace_loss
+BGT.Gap.Power.Rotations.Front.Third.tuple_energy
+BGT.Gap.Power.Rotations.Front.Third.Mixing.lower
+BGT.Gap.Power.Rotations.Front.Third.weight_vector
+BGT.Gap.Power.Rotations.Front.Third.mixture_mono
+BGT.Gap.Power.Rotations.Front.Third.Mixing.linear
+BGT.Gap.Power.Rotations.Front.Third.sq_inner_bound
+BGT.Gap.Power.Rotations.Front.Third.FrameBound.of_sum
+BGT.Gap.Power.Rotations.Front.Third.FrameBound.op
+BGT.Gap.Power.Rotations.Front.Third.Mixing.slices
+BGT.Gap.Power.Rotations.Front.Third.Mixing.frame
+BGT.Gap.Power.Rotations.Front.Third.Mixing.slots
+BGT.Gap.Power.Rotations.Front.Third.sum_inner_square
+BGT.Gap.Power.Rotations.Front.Third.operator_sum
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.row
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.column
+BGT.Gap.Power.Rotations.Front.Third.reverse_frame
+BGT.Gap.Power.Rotations.Front.Third.scalar_cut
+BGT.Gap.Power.Rotations.Front.Third.ThreeIndex.swap
+BGT.Gap.Power.Rotations.Front.Third.ThreeIndex.last
+BGT.Gap.Power.Rotations.Front.Third.ThreeIndex.coop
+BGT.Gap.Power.Rotations.Front.Third.ThreeIndex.bounds
+BGT.Gap.Power.Rotations.Front.Third.ThreeIndex.index
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.cuts
+BGT.Gap.Power.Rotations.Front.Third.ThreeIndex.sum
+BGT.Gap.Power.Rotations.Front.Third.ThreeIndex.energy
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.first_bound
+BGT.Gap.Power.Rotations.Front.Third.double_pairing
+BGT.Gap.Power.Rotations.Front.Third.double_vector
+BGT.Gap.Power.Rotations.Front.Third.double_left
+BGT.Gap.Power.Rotations.Front.Third.double_mass
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.direct
+BGT.Gap.Power.Rotations.Front.Third.hit_eval
+BGT.Gap.Power.Rotations.Front.Third.double_middle
+BGT.Gap.Power.Rotations.Front.Third.double_last
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.hit_total
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.middle
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.last
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.first_sq
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.next_sq
+BGT.Gap.Power.Rotations.Front.Third.double_flip
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.output
+BGT.Gap.Power.Rotations.Front.Third.lin_entry
+BGT.Gap.Power.Rotations.Front.Third.lin_norm
+BGT.Gap.Power.Rotations.Front.Third.double_first_vector
+BGT.Gap.Power.Rotations.Front.Third.double_second_vector
+BGT.Gap.Power.Rotations.Front.Third.double_third_vector
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.first_vector
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.middle_vector
+BGT.Gap.Power.Rotations.Front.Third.TripleFlat.last_vector
+BGT.Gap.Power.Rotations.Front.Third.tile_bound
+BGT.Gap.Power.Rotations.Front.Third.vector_cut
+BGT.Gap.Power.Rotations.Front.Third.trace_tilt
+BGT.Gap.Power.Rotations.Front.Third.trace_tilt_mean
+BGT.Gap.Power.Rotations.Front.Third.tilt_cov
+BGT.Gap.Power.Rotations.Front.Third.tilt_shrink
+BGT.Gap.Power.Rotations.Front.Third.mean_limit
+BGT.Gap.Power.Rotations.Front.Third.turn_pick
+BGT.Gap.Power.Rotations.Front.Third.orient_length
+BGT.Gap.Power.Rotations.Front.Third.orient_law
+BGT.Gap.Power.Rotations.Front.Third.orient_count
+BGT.Gap.Power.Rotations.Front.Third.orient_box
+BGT.Gap.Power.Rotations.Front.Third.clock_add
+BGT.Gap.Power.Rotations.Front.Third.FieldData.later
+BGT.Gap.Power.Rotations.Front.Third.FieldData.positive
+BGT.Gap.Power.Rotations.Front.Third.FieldData.orient
+BGT.Gap.Power.Rotations.Front.Third.FieldData.clock_slot
+BGT.Gap.Power.Rotations.Front.Third.tilt_fit
+BGT.Gap.Power.Rotations.Front.Third.normalize_fix
+BGT.Gap.Power.Rotations.Front.Third.net_reserve
+BGT.Gap.Power.Rotations.Front.Third.RangePair.cards
+BGT.Gap.Power.Rotations.Front.Third.unpack_size
+BGT.Gap.Power.Rotations.Front.Third.projected_turn
+BGT.Gap.Power.Rotations.Front.Third.projected_mean
+BGT.Gap.Power.Rotations.Front.Third.seed_algebra
+BGT.Gap.Power.Rotations.Front.Third.Shield.seed
+BGT.Gap.Power.Rotations.Front.Third.rate_first
+BGT.Gap.Power.Rotations.Front.Third.rate_long
+BGT.Gap.Power.Rotations.Front.Third.rate_middle
+BGT.Gap.Power.Rotations.Front.Third.odds_high
+BGT.Gap.Power.Rotations.Front.Third.odds_lower
+BGT.Gap.Power.Rotations.Front.Third.RangePair.conjugates
+BGT.Gap.Power.Rotations.Front.Third.Platform.boost
+BGT.Gap.Power.Rotations.Front.Third.Platform.amplify
+BGT.Gap.Power.Rotations.Front.Third.FieldData.gains
+BGT.Gap.Power.Rotations.Front.Third.Amplify.excludes
+BGT.Gap.Power.Rotations.Front.Third.prod_test
+BGT.Gap.Power.Rotations.Front.Third.prod_move
+BGT.Gap.Power.Rotations.Front.Third.stable_basic
+BGT.Gap.Power.Rotations.Front.Third.prod_after
+BGT.Gap.Power.Rotations.Front.Third.StableTest.after
+BGT.Gap.Power.Rotations.Front.Third.StableTest.before
+BGT.Gap.Power.Rotations.Front.Third.StableTest.mul
+BGT.Gap.Power.Rotations.Front.Third.StableTest.weaken
+BGT.Gap.Power.Rotations.Front.Third.StableTest.poly
+BGT.Gap.Power.Rotations.Front.Third.mean_atoms
+BGT.Gap.Power.Rotations.Front.Third.mixed_laws
+BGT.Gap.Power.Rotations.Front.Third.absorb_test
+BGT.Gap.Power.Rotations.Front.Third.StableTest.transfer
+BGT.Gap.Power.Rotations.Front.Third.travel_law
+BGT.Gap.Power.Rotations.Front.Third.TravelLaw.path
+BGT.Gap.Power.Rotations.Front.Third.height_cast
+BGT.Gap.Power.Rotations.Front.Third.height_pos
+BGT.Gap.Power.Rotations.Front.Third.height_le
+BGT.Gap.Power.Rotations.Front.Third.height_raise
+BGT.Gap.Power.Rotations.Front.Third.height_poly
+BGT.Gap.Power.Rotations.Front.Third.window_mono
+BGT.Gap.Power.Rotations.Front.Third.window_mul
+BGT.Gap.Power.Rotations.Front.Third.window_base
+BGT.Gap.Power.Rotations.Front.Third.travel_small
+BGT.Gap.Power.Rotations.Front.Third.travel_accuracy
+BGT.Gap.Power.Rotations.Front.Third.travel_span
+BGT.Gap.Power.Rotations.Front.Third.travel_atoms
+BGT.Gap.Power.Rotations.Front.Third.TravelLaw.weaken
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.travel
+BGT.Gap.Power.Rotations.Front.Third.tail_trace_data
+BGT.Gap.Power.Rotations.Front.Third.tail_trace_bounds
+BGT.Gap.Power.Rotations.Front.Third.tail_trace_lower
+BGT.Gap.Power.Rotations.Front.Third.cross_short
+BGT.Gap.Power.Rotations.Front.Third.cross_test
+BGT.Gap.Power.Rotations.Front.Third.gauge_test
+BGT.Gap.Power.Rotations.Front.Third.charged_test
+BGT.Gap.Power.Rotations.Front.Third.charged_pos
+BGT.Gap.Power.Rotations.Front.Third.charged_pay
+BGT.Gap.Power.Rotations.Front.Third.charged_bound
+BGT.Gap.Power.Rotations.Front.Third.charged_low
+BGT.Gap.Power.Rotations.Front.Third.draw_weights
+BGT.Gap.Power.Rotations.Front.Third.weights_total
+BGT.Gap.Power.Rotations.Front.Third.shift_first
+BGT.Gap.Power.Rotations.Front.Third.rare_bound
+BGT.Gap.Power.Rotations.Front.Third.draw_pay
+BGT.Gap.Power.Rotations.Front.Third.draw_shift
+BGT.Gap.Power.Rotations.Front.Third.draw_absorb
+BGT.Gap.Power.Rotations.Front.Third.weight_price
+BGT.Gap.Power.Rotations.Front.Third.travel_margin
+BGT.Gap.Power.Rotations.Front.Third.tail_margin
+BGT.Gap.Power.Rotations.Front.Third.tilt_window
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.weighted
+BGT.Gap.Power.Rotations.Front.Third.FieldData.turning
+BGT.Gap.Power.Rotations.Front.Third.quiet_pair
+BGT.Gap.Power.Rotations.Front.Third.end_record
+BGT.Gap.Power.Rotations.Front.Third.Turning.repeat
+BGT.Gap.Power.Rotations.Front.Third.turn_small
+BGT.Gap.Power.Rotations.Front.Third.turn_fee_fit
+BGT.Gap.Power.Rotations.Front.Third.turn_close
+BGT.Gap.Power.Rotations.Front.Third.factor_close
+BGT.Gap.Power.Rotations.Front.Third.Turning.no_records
+BGT.Gap.Power.Rotations.Front.Third.Turning.rotated
+BGT.Gap.Power.Rotations.Front.Third.turn_norm
+BGT.Gap.Power.Rotations.Front.Third.error_reversed
+BGT.Gap.Power.Rotations.Front.Third.turn_first
+BGT.Gap.Power.Rotations.Front.Third.turn_pair
+BGT.Gap.Power.Rotations.Front.Third.near_positive
+BGT.Gap.Power.Rotations.Front.Third.turn_lower
+BGT.Gap.Power.Rotations.Front.Third.comm_pairing
+BGT.Gap.Power.Rotations.Front.Third.error_offset
+BGT.Gap.Power.Rotations.Front.Third.turn_reverse
+BGT.Gap.Power.Rotations.Front.Third.turn_word
+BGT.Gap.Power.Rotations.Front.Third.inner_word
+BGT.Gap.Power.Rotations.Front.Third.inner_offset
+BGT.Gap.Power.Rotations.Front.Third.inner_error
+BGT.Gap.Power.Rotations.Front.Third.OnBall.relax
+BGT.Gap.Power.Rotations.Front.Third.OnBall.mul
+BGT.Gap.Power.Rotations.Front.Third.OnBall.inv
+BGT.Gap.Power.Rotations.Front.Third.OnBall.conj
+BGT.Gap.Power.Rotations.Front.Third.BallWord.relax
+BGT.Gap.Power.Rotations.Front.Third.BallWord.turn
+BGT.Gap.Power.Rotations.Front.Third.OnBall.turn
+BGT.Gap.Power.Rotations.Front.Third.turn_scale
+BGT.Gap.Power.Rotations.Front.Third.turn_recover
+BGT.Gap.Power.Rotations.Front.Third.turn_induction
+BGT.Gap.Power.Rotations.Front.Third.turn_depth
+BGT.Gap.Power.Rotations.Front.Third.turn_price
+BGT.Gap.Power.Rotations.Front.Third.turn_root
+BGT.Gap.Power.Rotations.Front.Third.gram_collision
+BGT.Gap.Power.Rotations.Front.Third.orbit_inner
+BGT.Gap.Power.Rotations.Front.Third.orbit_collision
+BGT.Gap.Power.Rotations.Front.Third.diff_turn
+BGT.Gap.Power.Rotations.Front.Third.residual_step
+BGT.Gap.Power.Rotations.Front.Third.residual_single
+BGT.Gap.Power.Rotations.Front.Third.turn_residual_norm
+BGT.Gap.Power.Rotations.Front.Third.diff_trace
+BGT.Gap.Power.Rotations.Front.Third.residual_trace
+BGT.Gap.Power.Rotations.Front.Third.turn_correlation
+BGT.Gap.Power.Rotations.Front.Third.turn_collision
+BGT.Gap.Power.Rotations.Front.Third.turn_absorb
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.turn_tiny
+BGT.Gap.Power.Rotations.Front.Third.twirl_price
+BGT.Gap.Power.Rotations.Front.Third.Shield.twirl
+BGT.Gap.Power.Rotations.Front.Third.field_project
+BGT.Gap.Power.Rotations.Front.Third.Shield.central
+BGT.Gap.Power.Rotations.Front.Third.carry_trace
+BGT.Gap.Power.Rotations.Front.Third.twirl_trace
+BGT.Gap.Power.Rotations.Front.Third.carry_sym
+BGT.Gap.Power.Rotations.Front.Third.twirl_sym
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.real
+BGT.Gap.Power.Rotations.Front.Third.LineScalar.product_trace
+BGT.Gap.Power.Rotations.Front.Third.trace_small_side
+BGT.Gap.Power.Rotations.Front.Third.corner_error
+BGT.Gap.Power.Rotations.Front.Third.trace_near
+BGT.Gap.Power.Rotations.Front.Third.trace_factor
+BGT.Gap.Power.Rotations.Front.Third.projection_lower
+BGT.Gap.Power.Rotations.Front.Third.Shield.factors
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.platform
+BGT.Gap.Power.Rotations.Front.Third.carryOp_bound
+BGT.Gap.Power.Rotations.Front.Third.carryOp_change
+BGT.Gap.Power.Rotations.Front.Third.carryOp_shift
+BGT.Gap.Power.Rotations.Front.Third.carryOp_mean
+BGT.Gap.Power.Rotations.Front.Third.carryOp_fix
+BGT.Gap.Power.Rotations.Front.Third.twirl_contract
+BGT.Gap.Power.Rotations.Front.Third.twirl_fix
+BGT.Gap.Power.Rotations.Front.Third.twirl_expand
+BGT.Gap.Power.Rotations.Front.Third.carry_entry
+BGT.Gap.Power.Rotations.Front.Third.carry_average
+BGT.Gap.Power.Rotations.Front.Third.LeftMoments.degree_two
+BGT.Gap.Power.Rotations.Front.Third.mean_carry_close
+BGT.Gap.Power.Rotations.Front.Third.carry_perturb
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.admissible_error
+BGT.Gap.Power.Rotations.Front.Third.line_fit
+BGT.Gap.Power.Rotations.Front.Third.sign_distance
+BGT.Gap.Power.Rotations.Front.Third.restrict_op
+BGT.Gap.Power.Rotations.Front.Third.scalar_approx
+BGT.Gap.Power.Rotations.Front.Third.comm_shift
+BGT.Gap.Power.Rotations.Front.Third.Shield.scalar
+BGT.Gap.Power.Rotations.Front.Third.raw_transport
+BGT.Gap.Power.Rotations.Front.Third.raw_clip
+BGT.Gap.Power.Rotations.Front.Third.raw_harmonic
+BGT.Gap.Power.Rotations.Front.Third.raw_rows
+BGT.Gap.Power.Rotations.Front.Third.reframe_rows_off
+BGT.Gap.Power.Rotations.Front.Third.one_mask
+BGT.Gap.Power.Rotations.Front.Third.one_purity
+BGT.Gap.Power.Rotations.Front.Third.Selected.one_variance
+BGT.Gap.Power.Rotations.Front.Third.Selected.force_triple
+BGT.Gap.Power.Rotations.Front.Third.WindowAt.reduce
+BGT.Gap.Power.Rotations.Front.Third.Selected.tight
+BGT.Gap.Power.Rotations.Front.Third.wide_budget
+BGT.Gap.Power.Rotations.Front.Third.Selected.wide_small
+BGT.Gap.Power.Rotations.Front.Third.in_range
+BGT.Gap.Power.Rotations.Front.Third.range_one
+BGT.Gap.Power.Rotations.Front.Third.range_letter
+BGT.Gap.Power.Rotations.Front.Third.range_le
+BGT.Gap.Power.Rotations.Front.Third.range_inv
+BGT.Gap.Power.Rotations.Front.Third.range_mul
+BGT.Gap.Power.Rotations.Front.Third.range_act
+BGT.Gap.Power.Rotations.Front.Third.range_pow
+BGT.Gap.Power.Rotations.Front.Third.range_normal
+BGT.Gap.Power.Rotations.Front.Third.best_net
+BGT.Gap.Power.Rotations.Front.Third.BestNet.positive
+BGT.Gap.Power.Rotations.Front.Third.range_volume
+BGT.Gap.Power.Rotations.Front.Third.slow_double
+BGT.Gap.Power.Rotations.Front.Third.slow_interval
+BGT.Gap.Power.Rotations.Front.Third.span_window
+BGT.Gap.Power.Rotations.Front.Third.cost_under
+BGT.Gap.Power.Rotations.Front.Third.slow_window
+BGT.Gap.Power.Rotations.Front.Third.BestNet.enough
+BGT.Gap.Power.Rotations.Front.Third.BestNet.ceiling
+BGT.Gap.Power.Rotations.Front.Third.FieldDesign.pair
+BGT.Gap.Power.Rotations.Front.third_reduction
+BGT.Gap.Power.Rotations.Front.third_packing
+BGT.Gap.Power.Rotations.Front.third_above
+BGT.Gap.Power.endpoint_above_16_5
+BGT.Gap.Power.startParam_wide
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.retained
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.diff
+BGT.Gap.Power.Rotations.Front.Fifth.vacant_ne
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.combine
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.single
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.flip
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.across
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.masked_bound
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.small_tests
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.many_tests
+BGT.Gap.Power.Rotations.Front.Fifth.eigen_nest
+BGT.Gap.Power.Rotations.Front.Fifth.aligned_index
+BGT.Gap.Power.Rotations.Front.Fifth.align_two
+BGT.Gap.Power.Rotations.Front.Fifth.aligned_extra_count
+BGT.Gap.Power.Rotations.Front.Fifth.smaller_trace
+BGT.Gap.Power.Rotations.Front.Fifth.supported_fee
+BGT.Gap.Power.Rotations.Front.Fifth.grid_mixed
+BGT.Gap.Power.Rotations.Front.Fifth.grid_light
+BGT.Gap.Power.Rotations.Front.Fifth.arc_bill
+BGT.Gap.Power.Rotations.Front.Fifth.arc_light
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.window
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Fifth.row_price
+BGT.Gap.Power.Rotations.Front.Fifth.thin_price
+BGT.Gap.Power.Rotations.Front.Fifth.long_light
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.arc
+BGT.Gap.Power.Rotations.Front.Fifth.near_pair
+BGT.Gap.Power.Rotations.Front.Fifth.adjoint_test
+BGT.Gap.Power.Rotations.Front.Fifth.adjoint_witness
+BGT.Gap.Power.Rotations.Front.Fifth.shift_pair
+BGT.Gap.Power.Rotations.Front.Fifth.back_op
+BGT.Gap.Power.Rotations.Front.Fifth.adjoint_estimate
+BGT.Gap.Power.Rotations.Front.Fifth.pair_fourth
+BGT.Gap.Power.Rotations.Front.Fifth.pair_margin
+BGT.Gap.Power.Rotations.Front.Fifth.BallWord.inv
+BGT.Gap.Power.Rotations.Front.Fifth.BallWord.conj
+BGT.Gap.Power.Rotations.Front.Fifth.shifted_size
+BGT.Gap.Power.Rotations.Front.Fifth.BallWord.near_conjugates
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.near_off
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.near_both
+BGT.Gap.Power.Rotations.Front.Fifth.subtract_columns
+BGT.Gap.Power.Rotations.Front.Fifth.turn_control
+BGT.Gap.Power.Rotations.Front.Fifth.fixed_ball_margin
+BGT.Gap.Power.Rotations.Front.Fifth.near_span
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.short_to_law
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.ball_start
+BGT.Gap.Power.Rotations.Front.Fifth.BallWord.initial
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.quiet_ball
+BGT.Gap.Power.Rotations.Front.Fifth.band_mem
+BGT.Gap.Power.Rotations.Front.Fifth.band_point
+BGT.Gap.Power.Rotations.Front.Fifth.band_id_bound
+BGT.Gap.Power.Rotations.Front.Fifth.band_mass_sum
+BGT.Gap.Power.Rotations.Front.Fifth.band_card_sum
+BGT.Gap.Power.Rotations.Front.Fifth.band_loss_iff
+BGT.Gap.Power.Rotations.Front.Fifth.band_loss_sum
+BGT.Gap.Power.Rotations.Front.Fifth.band_pay
+BGT.Gap.Power.Rotations.Front.Fifth.band_pay_total
+BGT.Gap.Power.Rotations.Front.Fifth.band_pay_trace
+BGT.Gap.Power.Rotations.Front.Fifth.band_square_cost
+BGT.Gap.Power.Rotations.Front.Fifth.band_square_trace
+BGT.Gap.Power.Rotations.Front.Fifth.band_trace_square
+BGT.Gap.Power.Rotations.Front.Fifth.band_loss_bound
+BGT.Gap.Power.Rotations.Front.Fifth.angle_band_near
+BGT.Gap.Power.Rotations.Front.Fifth.angle_band_loss
+BGT.Gap.Power.Rotations.Front.Fifth.band_dimension
+BGT.Gap.Power.Rotations.Front.Fifth.band_separation
+BGT.Gap.Power.Rotations.Front.Fifth.band_correct
+BGT.Gap.Power.Rotations.Front.Fifth.band_cos_comm
+BGT.Gap.Power.Rotations.Front.Fifth.band_comm
+BGT.Gap.Power.Rotations.Front.Fifth.Tracks.inv
+BGT.Gap.Power.Rotations.Front.Fifth.Tracks.mul
+BGT.Gap.Power.Rotations.Front.Fifth.Tracks.increase
+BGT.Gap.Power.Rotations.Front.Fifth.Tracks.id
+BGT.Gap.Power.Rotations.Front.Fifth.image_word
+BGT.Gap.Power.Rotations.Front.Fifth.image_apart
+BGT.Gap.Power.Rotations.Front.Fifth.image_step
+BGT.Gap.Power.Rotations.Front.Fifth.one_band_step
+BGT.Gap.Power.Rotations.Front.Fifth.BandPlan.miss
+BGT.Gap.Power.Rotations.Front.Fifth.BandPlan.ascend
+BGT.Gap.Power.Rotations.Front.Fifth.Tracks.norm
+BGT.Gap.Power.Rotations.Front.Fifth.matrix_compare
+BGT.Gap.Power.Rotations.Front.Fifth.hs_compare
+BGT.Gap.Power.Rotations.Front.Fifth.HasLifts.pow
+BGT.Gap.Power.Rotations.Front.Fifth.HasLifts.sym
+BGT.Gap.Power.Rotations.Front.Fifth.BandPlan.span_pos
+BGT.Gap.Power.Rotations.Front.Fifth.cell_total_length
+BGT.Gap.Power.Rotations.Front.Fifth.cell_correction
+BGT.Gap.Power.Rotations.Front.Fifth.BandPlan.FitsCell.diameter
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.band_cap
+BGT.Gap.Power.Rotations.Front.Fifth.Stage.powers
+BGT.Gap.Power.Rotations.Front.Fifth.Stage.room
+BGT.Gap.Power.Rotations.Front.Fifth.Stage.money
+BGT.Gap.Power.Rotations.Front.Fifth.Stage.stable
+BGT.Gap.Power.Rotations.Front.Fifth.Stage.scalar
+BGT.Gap.Power.Rotations.Front.Fifth.Stage.margin
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.remain
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.cost
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.size
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.cells_all
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.cells
+BGT.Gap.Power.Rotations.Front.Fifth.field_slack
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.time
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.capacity
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.constrained
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.family
+BGT.Gap.Power.Rotations.Front.Fifth.capture_scale
+BGT.Gap.Power.Rotations.Front.Fifth.field_capture
+BGT.Gap.Power.Rotations.Front.Fifth.reverse_in
+BGT.Gap.Power.Rotations.Front.Fifth.corrected_separation
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.band_packing
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.cell_count
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.cell_net
+BGT.Gap.Power.Rotations.Front.Fifth.bands_from_powers
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.many_conjugates
+BGT.Gap.Power.Rotations.Front.Fifth.lone_eq
+BGT.Gap.Power.Rotations.Front.Fifth.lone_chart
+BGT.Gap.Power.Rotations.Front.Fifth.Listed.coord
+BGT.Gap.Power.Rotations.Front.Fifth.Listed.energy
+BGT.Gap.Power.Rotations.Front.Fifth.lone_three
+BGT.Gap.Power.Rotations.Front.Fifth.Listed.twin
+BGT.Gap.Power.Rotations.Front.Fifth.twin_support
+BGT.Gap.Power.Rotations.Front.Fifth.choose_pair
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.swap
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.read
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.listed
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.source_energy
+BGT.Gap.Power.Rotations.Front.Fifth.columns_energy
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.mixing
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.rigid
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.quiet
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.limits
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.reserve
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.limit
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.capture
+BGT.Gap.Power.Rotations.Front.Fifth.simultaneous
+BGT.Gap.Power.Rotations.Front.Fifth.small_fixed
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.probe
+BGT.Gap.Power.Rotations.Front.Fifth.deficit_limit
+BGT.Gap.Power.Rotations.Front.Fifth.deficit_step
+BGT.Gap.Power.Rotations.Front.Fifth.deficit_base
+BGT.Gap.Power.Rotations.Front.Fifth.SquareStep.descend
+BGT.Gap.Power.Rotations.Front.Fifth.Shield.strong
+BGT.Gap.Power.Rotations.Front.Fifth.SquareStep.high
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.remaining
+BGT.Gap.Power.Rotations.Front.Fifth.detect_first
+BGT.Gap.Power.Rotations.Front.Fifth.detect_matrix
+BGT.Gap.Power.Rotations.Front.Fifth.detect_rank
+BGT.Gap.Power.Rotations.Front.Fifth.detect_card
+BGT.Gap.Power.Rotations.Front.Fifth.detect_decay
+BGT.Gap.Power.Rotations.Front.Fifth.detect_scale
+BGT.Gap.Power.Rotations.Front.Fifth.detect_resonant
+BGT.Gap.Power.Rotations.Front.Fifth.rebase_inv
+BGT.Gap.Power.Rotations.Front.Fifth.detect_pair
+BGT.Gap.Power.Rotations.Front.Fifth.detect_hit
+BGT.Gap.Power.Rotations.Front.Fifth.return_net
+BGT.Gap.Power.Rotations.Front.Fifth.return_metric
+BGT.Gap.Power.Rotations.Front.Fifth.return_cap
+BGT.Gap.Power.Rotations.Front.Fifth.FamilyRules.restrict
+BGT.Gap.Power.Rotations.Front.Fifth.FamilyRules.thin
+BGT.Gap.Power.Rotations.Front.Fifth.move_index
+BGT.Gap.Power.Rotations.Front.Fifth.range_pair
+BGT.Gap.Power.Rotations.Front.Fifth.Platform.mid
+BGT.Gap.Power.Rotations.Front.Fifth.Platform.rules
+BGT.Gap.Power.Rotations.Front.Fifth.scaled_factor
+BGT.Gap.Power.Rotations.Front.Fifth.scaled_unit
+BGT.Gap.Power.Rotations.Front.Fifth.scaled_dot
+BGT.Gap.Power.Rotations.Front.Fifth.scaled_pair
+BGT.Gap.Power.Rotations.Front.Fifth.scaled_square
+BGT.Gap.Power.Rotations.Front.Fifth.scaled_mean
+BGT.Gap.Power.Rotations.Front.Fifth.projected_mass
+BGT.Gap.Power.Rotations.Front.Fifth.start_count
+BGT.Gap.Power.Rotations.Front.Fifth.FamilyRules.start
+BGT.Gap.Power.Rotations.Front.Fifth.lead_small
+BGT.Gap.Power.Rotations.Front.Fifth.level_nn
+BGT.Gap.Power.Rotations.Front.Fifth.level_le
+BGT.Gap.Power.Rotations.Front.Fifth.level_eq
+BGT.Gap.Power.Rotations.Front.Fifth.dot_mean
+BGT.Gap.Power.Rotations.Front.Fifth.score_center
+BGT.Gap.Power.Rotations.Front.Fifth.first_average
+BGT.Gap.Power.Rotations.Front.Fifth.second_average
+BGT.Gap.Power.Rotations.Front.Fifth.carry_flip
+BGT.Gap.Power.Rotations.Front.Fifth.forecast_exact
+BGT.Gap.Power.Rotations.Front.Fifth.ratio_sym
+BGT.Gap.Power.Rotations.Front.Fifth.ratio_trace
+BGT.Gap.Power.Rotations.Front.Fifth.max_mark
+BGT.Gap.Power.Rotations.Front.Fifth.max_pair
+BGT.Gap.Power.Rotations.Front.Fifth.ratio_eval
+BGT.Gap.Power.Rotations.Front.Fifth.ratio_exact
+BGT.Gap.Power.Rotations.Front.Fifth.middle_algebra
+BGT.Gap.Power.Rotations.Front.Fifth.TraceFactors.lower
+BGT.Gap.Power.Rotations.Front.Fifth.ratio_word
+BGT.Gap.Power.Rotations.Front.Fifth.middle_choice
+BGT.Gap.Power.Rotations.Front.Fifth.prediction_flat
+BGT.Gap.Power.Rotations.Front.Fifth.predict_round
+BGT.Gap.Power.Rotations.Front.Fifth.predict_fibre
+BGT.Gap.Power.Rotations.Front.Fifth.forecast_bucket
+BGT.Gap.Power.Rotations.Front.Fifth.forecast_large
+BGT.Gap.Power.Rotations.Front.Fifth.forecast_gain
+BGT.Gap.Power.Rotations.Front.Fifth.within_window
+BGT.Gap.Power.Rotations.Front.Fifth.round_window
+BGT.Gap.Power.Rotations.Front.Fifth.energy_precision
+BGT.Gap.Power.Rotations.Front.Fifth.energy_pay
+BGT.Gap.Power.Rotations.Front.Fifth.energy_noise
+BGT.Gap.Power.Rotations.Front.Fifth.score_values
+BGT.Gap.Power.Rotations.Front.Fifth.ascend_projected
+BGT.Gap.Power.Rotations.Front.Fifth.level_mean
+BGT.Gap.Power.Rotations.Front.Fifth.level_gap
+BGT.Gap.Power.Rotations.Front.Fifth.charge_bound
+BGT.Gap.Power.Rotations.Front.Fifth.charge_three
+BGT.Gap.Power.Rotations.Front.Fifth.projected_rounds
+BGT.Gap.Power.Rotations.Front.Fifth.net_recoup
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.spread_remaining
+BGT.Gap.Power.Rotations.Front.Fifth.WaveGrid.size
+BGT.Gap.Power.Rotations.Front.Fifth.WaveGrid.unit
+BGT.Gap.Power.Rotations.Front.Fifth.WaveGrid.total
+BGT.Gap.Power.Rotations.Front.Fifth.signal_short
+BGT.Gap.Power.Rotations.Front.Fifth.wave_bounds
+BGT.Gap.Power.Rotations.Front.Fifth.wave_step
+BGT.Gap.Power.Rotations.Front.Fifth.wave_cost
+BGT.Gap.Power.Rotations.Front.Fifth.WaveGrid.fees
+BGT.Gap.Power.Rotations.Front.Fifth.WaveGrid.energy
+BGT.Gap.Power.Rotations.Front.Fifth.WaveGrid.large
+BGT.Gap.Power.Rotations.Front.Fifth.wave_focus
+BGT.Gap.Power.Rotations.Front.Fifth.shadow_zero
+BGT.Gap.Power.Rotations.Front.Fifth.shadow_realTr
+BGT.Gap.Power.Rotations.Front.Fifth.band_exact
+BGT.Gap.Power.Rotations.Front.Fifth.line_vector
+BGT.Gap.Power.Rotations.Front.Fifth.outside_subtract
+BGT.Gap.Power.Rotations.Front.Fifth.uniform_scalar
+BGT.Gap.Power.Rotations.Front.Fifth.frame_right_bound
+BGT.Gap.Power.Rotations.Front.Fifth.frame_complement
+BGT.Gap.Power.Rotations.Front.Fifth.scalar_residual
+BGT.Gap.Power.Rotations.Front.Fifth.external_orthogonal
+BGT.Gap.Power.Rotations.Front.Fifth.external_le
+BGT.Gap.Power.Rotations.Front.Fifth.relative_offset
+BGT.Gap.Power.Rotations.Front.Fifth.external_gap
+BGT.Gap.Power.Rotations.Front.Fifth.relative_bound
+BGT.Gap.Power.Rotations.Front.Fifth.relative_small
+BGT.Gap.Power.Rotations.Front.Fifth.external_absorb
+BGT.Gap.Power.Rotations.Front.Fifth.external_price
+BGT.Gap.Power.Rotations.Front.Fifth.range_turn
+BGT.Gap.Power.Rotations.Front.Fifth.external_rank
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.external_comm
+BGT.Gap.Power.Rotations.Front.Fifth.Shield.approx
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.residual
+BGT.Gap.Power.Rotations.Front.Fifth.Remains.scalar
+BGT.Gap.Power.Rotations.Front.Fifth.comm_dot
+BGT.Gap.Power.Rotations.Front.Fifth.comm_one
+BGT.Gap.Power.Rotations.Front.Fifth.comm_close
+BGT.Gap.Power.Rotations.Front.Fifth.comm_center
+BGT.Gap.Power.Rotations.Front.Fifth.comm_square
+BGT.Gap.Power.Rotations.Front.Fifth.comm_gain
+BGT.Gap.Power.Rotations.Front.Fifth.comm_atom
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.spreads
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.simultaneous
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.track_all
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.lifted
+BGT.Gap.Power.Rotations.Front.Fifth.long_limits
+BGT.Gap.Power.Rotations.Front.Fifth.reach_lower
+BGT.Gap.Power.Rotations.Front.Fifth.reach_cost
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.long
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.long_fit
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.fine
+BGT.Gap.Power.Rotations.Front.Fifth.Chosen.long_cover
+BGT.Gap.Power.Rotations.Front.Fifth.band_quad
+BGT.Gap.Power.Rotations.Front.Fifth.trace_band
+BGT.Gap.Power.Rotations.Front.Fifth.band_rank
+BGT.Gap.Power.Rotations.Front.Fifth.band_spread
+BGT.Gap.Power.Rotations.Front.Fifth.pass_budget
+BGT.Gap.Power.Rotations.Front.Fifth.pass_room
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.wide_spread
+BGT.Gap.Power.Rotations.Front.Fifth.Steady.relax
+BGT.Gap.Power.Rotations.Front.Fifth.Steady.tracks
+BGT.Gap.Power.Rotations.Front.Fifth.Steady.first
+BGT.Gap.Power.Rotations.Front.Fifth.Steady.pairs
+BGT.Gap.Power.Rotations.Front.Fifth.Steady.twin
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.time_cost
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.steady_triple
+BGT.Gap.Power.Rotations.Front.Fifth.full_screen
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.forbid_cuts
+BGT.Gap.Power.Rotations.Front.Fifth.shrink_record
+BGT.Gap.Power.Rotations.Front.Fifth.fix_matrix
+BGT.Gap.Power.Rotations.Front.Fifth.matrix_fee
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.matrix_space
+BGT.Gap.Power.Rotations.Front.Fifth.lg_adjoint
+BGT.Gap.Power.Rotations.Front.Fifth.rg_adjoint
+BGT.Gap.Power.Rotations.Front.Fifth.crossed
+BGT.Gap.Power.Rotations.Front.Fifth.crossed_sum
+BGT.Gap.Power.Rotations.Front.Fifth.lg_add
+BGT.Gap.Power.Rotations.Front.Fifth.lg_sub
+BGT.Gap.Power.Rotations.Front.Fifth.rg_sum
+BGT.Gap.Power.Rotations.Front.Fifth.sign_square
+BGT.Gap.Power.Rotations.Front.Fifth.left_step
+BGT.Gap.Power.Rotations.Front.Fifth.right_step
+BGT.Gap.Power.Rotations.Front.Fifth.potential_step
+BGT.Gap.Power.Rotations.Front.Fifth.zero_vec
+BGT.Gap.Power.Rotations.Front.Fifth.fourth_sum_shift
+BGT.Gap.Power.Rotations.Front.Fifth.fourth_sum
+BGT.Gap.Power.Rotations.Front.Fifth.lg_inner
+BGT.Gap.Power.Rotations.Front.Fifth.lg_bound
+BGT.Gap.Power.Rotations.Front.Fifth.rg_bound
+BGT.Gap.Power.Rotations.Front.Fifth.vec_total
+BGT.Gap.Power.Rotations.Front.Fifth.gram_sum
+BGT.Gap.Power.Rotations.Front.Fifth.proj_sq
+BGT.Gap.Power.Rotations.Front.Fifth.proj_hs
+BGT.Gap.Power.Rotations.Front.Fifth.gproject
+BGT.Gap.Power.Rotations.Front.Fifth.proj_decomp
+BGT.Gap.Power.Rotations.Front.Fifth.ApproxRank.quadratic
+BGT.Gap.Power.Rotations.Front.Fifth.ApproxRank.rescale
+BGT.Gap.Power.Rotations.Front.Fifth.ApproxRank.shrink
+BGT.Gap.Power.Rotations.Front.Fifth.rank_all
+BGT.Gap.Power.Rotations.Front.Fifth.rank_line
+BGT.Gap.Power.Rotations.Front.Fifth.rank_mass
+BGT.Gap.Power.Rotations.Front.Fifth.fourth_mass
+BGT.Gap.Power.Rotations.Front.Fifth.close_with_fee
+BGT.Gap.Power.Rotations.Front.Fifth.dim_ceiling
+BGT.Gap.Power.Rotations.Front.Fifth.growing_tail
+BGT.Gap.Power.Rotations.Front.Fifth.growing_dust
+BGT.Gap.Power.Rotations.Front.Fifth.growing_price
+BGT.Gap.Power.Rotations.Front.Fifth.growing_probes
+BGT.Gap.Power.Rotations.Front.Fifth.growing_rate
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.growing_sum
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.high_residual
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.full_removal
+BGT.Gap.Power.Rotations.Front.Fifth.round_grid
+BGT.Gap.Power.Rotations.Front.Fifth.grid_lower
+BGT.Gap.Power.Rotations.Front.Fifth.cover_weaken
+BGT.Gap.Power.Rotations.Front.Fifth.price_array
+BGT.Gap.Power.Rotations.Front.Fifth.Earlier.grid
+BGT.Gap.Power.Rotations.Front.Fifth.Prior.grid
+BGT.Gap.Power.Rotations.Front.Fifth.poly_log_cutoff
+BGT.Gap.Power.Rotations.Front.Fifth.probe_cutoff
+BGT.Gap.Power.Rotations.Front.Fifth.probe_degree
+BGT.Gap.Power.Rotations.Front.Fifth.probe_depth
+BGT.Gap.Power.Rotations.Front.Fifth.probe_enough
+BGT.Gap.Power.Rotations.Front.Fifth.probe_pulse
+BGT.Gap.Power.Rotations.Front.Fifth.GridCovers.ready
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.grid_count
+BGT.Gap.Power.Rotations.Front.Fifth.band_bill
+BGT.Gap.Power.Rotations.Front.Fifth.Prior.middle_bill
+BGT.Gap.Power.Rotations.Front.Fifth.Prior.long_bill
+BGT.Gap.Power.Rotations.Front.Fifth.Prior.first_bill
+BGT.Gap.Power.Rotations.Front.Fifth.light_power
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.count_light
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.first_count
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.both_counts
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.counts
+BGT.Gap.Power.Rotations.Front.Fifth.ProbeSpace.large
+BGT.Gap.Power.Rotations.Front.Fifth.grid_count_le
+BGT.Gap.Power.Rotations.Front.Fifth.grid_bound
+BGT.Gap.Power.Rotations.Front.Fifth.grid_last_base
+BGT.Gap.Power.Rotations.Front.Fifth.grid_overhead
+BGT.Gap.Power.Rotations.Front.Fifth.grid_cost
+BGT.Gap.Power.Rotations.Front.Fifth.grid_last
+BGT.Gap.Power.Rotations.Front.Fifth.grid_shrink
+BGT.Gap.Power.Rotations.Front.Fifth.grid_span
+BGT.Gap.Power.Rotations.Front.Fifth.grid_fine
+BGT.Gap.Power.Rotations.Front.Fifth.grid_macro
+BGT.Gap.Power.Rotations.Front.Fifth.grid_precision
+BGT.Gap.Power.Rotations.Front.Fifth.grid_fit
+BGT.Gap.Power.Rotations.Front.Fifth.grid_radius
+BGT.Gap.Power.Rotations.Front.Fifth.grid_numbers
+BGT.Gap.Power.Rotations.Front.Fifth.grid_savings
+BGT.Gap.Power.Rotations.Front.Fifth.grid_bits
+BGT.Gap.Power.Rotations.Front.Fifth.scalar_term
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.controls
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.precision
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.scalar
+BGT.Gap.Power.Rotations.Front.Fifth.left_hs
+BGT.Gap.Power.Rotations.Front.Fifth.remaining_angle
+BGT.Gap.Power.Rotations.Front.Fifth.relative_rows
+BGT.Gap.Power.Rotations.Front.Fifth.scalar_small
+BGT.Gap.Power.Rotations.Front.Fifth.harmonic_rank
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.mass_scale
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.harmonic
+BGT.Gap.Power.Rotations.Front.fifth_shape
+BGT.Gap.Power.Rotations.Front.fifth_profile
+BGT.Gap.Power.Rotations.Front.Case.fifth_hit
+BGT.Gap.Power.Rotations.Front.Fifth.pulse_ranks
+BGT.Gap.Power.Rotations.Front.Fifth.root_coeff
+BGT.Gap.Power.Rotations.Front.Fifth.noise_floor
+BGT.Gap.Power.Rotations.Front.Fifth.pulse_noise
+BGT.Gap.Power.Rotations.Front.Fifth.pulse_size
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.pulse_cut
+BGT.Gap.Power.Rotations.Front.Fifth.pulse_span
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.atom
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.pulse_pack
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.off_line
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.off_difference
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.line
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.comm
+BGT.Gap.Power.Rotations.Front.Fifth.line_scalar
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.stable_inserts
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.joint_tensor
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.joint_price
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.low_residual
+BGT.Gap.Power.Rotations.Front.Fifth.slot_defect
+BGT.Gap.Power.Rotations.Front.Fifth.poly_under
+BGT.Gap.Power.Rotations.Front.Fifth.cut_factor
+BGT.Gap.Power.Rotations.Front.Fifth.cut_flat
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.one_removal
+BGT.Gap.Power.Rotations.Front.Fifth.Removal.repeat
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.capture_price
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.low_removal
+BGT.Gap.Power.Rotations.Front.Fifth.repeat_price
+BGT.Gap.Power.Rotations.Front.Fifth.repeat_decay
+BGT.Gap.Power.Rotations.Front.Fifth.repeat_fit
+BGT.Gap.Power.Rotations.Front.Fifth.repeat_small
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.low_fit
+BGT.Gap.Power.Rotations.Front.Fifth.sign_list
+BGT.Gap.Power.Rotations.Front.Fifth.raw_total
+BGT.Gap.Power.Rotations.Front.Fifth.raw_cov
+BGT.Gap.Power.Rotations.Front.Fifth.variance_budget
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.sign_criterion
+BGT.Gap.Power.Rotations.Front.Fifth.trace_little
+BGT.Gap.Power.Rotations.Front.Fifth.flat_spread
+BGT.Gap.Power.Rotations.Front.Fifth.trace_shift
+BGT.Gap.Power.Rotations.Front.Fifth.nearby_spread
+BGT.Gap.Power.Rotations.Front.Fifth.flat_room
+BGT.Gap.Power.Rotations.Front.Fifth.shift_flat
+BGT.Gap.Power.Rotations.Front.Fifth.level_nonneg
+BGT.Gap.Power.Rotations.Front.Fifth.level_series
+BGT.Gap.Power.Rotations.Front.Fifth.screen_norm
+BGT.Gap.Power.Rotations.Front.Fifth.sign_sum
+BGT.Gap.Power.Rotations.Front.Fifth.few_probes
+BGT.Gap.Power.Rotations.Front.Fifth.few_budget
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.low_orders
+BGT.Gap.Power.Rotations.Front.Fifth.axis_energy
+BGT.Gap.Power.Rotations.Front.Fifth.axis_trace
+BGT.Gap.Power.Rotations.Front.Fifth.axis_cost
+BGT.Gap.Power.Rotations.Front.Fifth.axis_frame
+BGT.Gap.Power.Rotations.Front.Fifth.axis_smaller
+BGT.Gap.Power.Rotations.Front.Fifth.axis_keep
+BGT.Gap.Power.Rotations.Front.Fifth.SliceFlat.trim
+BGT.Gap.Power.Rotations.Front.Fifth.axis_gain
+BGT.Gap.Power.Rotations.Front.Fifth.cut_position
+BGT.Gap.Power.Rotations.Front.Fifth.square_cut
+BGT.Gap.Power.Rotations.Front.Fifth.normalized_square
+BGT.Gap.Power.Rotations.Front.Fifth.normal_square
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.no_square_fourth
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.no_square_listed
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.projected_slices
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.screened_bound
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.no_harmonic
+BGT.Gap.Power.Rotations.Front.Fifth.GramCost.vectors
+BGT.Gap.Power.Rotations.Front.Fifth.GramCost.combine
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.gram
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.slots_tight
+BGT.Gap.Power.Rotations.Front.Fifth.weighted_pair
+BGT.Gap.Power.Rotations.Front.Fifth.Mixing.recover
+BGT.Gap.Power.Rotations.Front.Fifth.mass_margin
+BGT.Gap.Power.Rotations.Front.Fifth.mass_motion
+BGT.Gap.Power.Rotations.Front.Fifth.mass_high
+BGT.Gap.Power.Rotations.Front.Fifth.Listed.square
+BGT.Gap.Power.Rotations.Front.Fifth.mass_pay
+BGT.Gap.Power.Rotations.Front.Fifth.mass_normalize
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.square
+BGT.Gap.Power.Rotations.Front.Fifth.Listed.reframed
+BGT.Gap.Power.Rotations.Front.Fifth.Listed.support
+BGT.Gap.Power.Rotations.Front.Fifth.Listed.fixed
+BGT.Gap.Power.Rotations.Front.Fifth.comm_complement
+BGT.Gap.Power.Rotations.Front.Fifth.Listed.trim
+BGT.Gap.Power.Rotations.Front.Fifth.Listed.spectral
+BGT.Gap.Power.Rotations.Front.Fifth.cell_small
+BGT.Gap.Power.Rotations.Front.Fifth.small_band_action
+BGT.Gap.Power.Rotations.Front.Fifth.conjugate_distance
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.cell_action
+BGT.Gap.Power.Rotations.Front.Fifth.band_axis
+BGT.Gap.Power.Rotations.Front.Fifth.band_orthogonal
+BGT.Gap.Power.Rotations.Front.Fifth.down_orthogonal
+BGT.Gap.Power.Rotations.Front.Fifth.band_vanish
+BGT.Gap.Power.Rotations.Front.Fifth.band_op_on
+BGT.Gap.Power.Rotations.Front.Fifth.band_op_mul
+BGT.Gap.Power.Rotations.Front.Fifth.band_op_one
+BGT.Gap.Power.Rotations.Front.Fifth.band_op_rev
+BGT.Gap.Power.Rotations.Front.Fifth.chart_sub
+BGT.Gap.Power.Rotations.Front.Fifth.mag_chart
+BGT.Gap.Power.Rotations.Front.Fifth.chart_surj
+BGT.Gap.Power.Rotations.Front.Fifth.row_action
+BGT.Gap.Power.Rotations.Front.Fifth.row_mul
+BGT.Gap.Power.Rotations.Front.Fifth.row_one
+BGT.Gap.Power.Rotations.Front.Fifth.row_reverse
+BGT.Gap.Power.Rotations.Front.Fifth.chart_axis
+BGT.Gap.Power.Rotations.Front.Fifth.motion_chart
+BGT.Gap.Power.Rotations.Front.Fifth.motion_stable
+BGT.Gap.Power.Rotations.Front.Fifth.band_distance_up
+BGT.Gap.Power.Rotations.Front.Fifth.band_distance_low
+BGT.Gap.Power.Rotations.Front.Fifth.motion_norm
+BGT.Gap.Power.Rotations.Front.Fifth.motion_restrict
+BGT.Gap.Power.Rotations.Front.Fifth.motion_square
+BGT.Gap.Power.Rotations.Front.Fifth.scale_energy
+BGT.Gap.Power.Rotations.Front.Fifth.FrameBound.scale
+BGT.Gap.Power.Rotations.Front.Fifth.scale_purity
+BGT.Gap.Power.Rotations.Front.Fifth.Steady.scale
+BGT.Gap.Power.Rotations.Front.Fifth.normalization
+BGT.Gap.Power.Rotations.Front.Fifth.normalization_margin
+BGT.Gap.Power.Rotations.Front.Fifth.ThreeIndex.card
+BGT.Gap.Power.Rotations.Front.Fifth.probe_large
+BGT.Gap.Power.Rotations.Front.Fifth.probe_power
+BGT.Gap.Power.Rotations.Front.Fifth.probe_fee
+BGT.Gap.Power.Rotations.Front.Fifth.probe_margin
+BGT.Gap.Power.Rotations.Front.Fifth.probes_short
+BGT.Gap.Power.Rotations.Front.Fifth.Turning.tracks
+BGT.Gap.Power.Rotations.Front.Fifth.Turning.probe_cell
+BGT.Gap.Power.Rotations.Front.Fifth.probe_output
+BGT.Gap.Power.Rotations.Front.Fifth.Visible.image
+BGT.Gap.Power.Rotations.Front.Fifth.image_record
+BGT.Gap.Power.Rotations.Front.Fifth.probe_resolution
+BGT.Gap.Power.Rotations.Front.Fifth.probe_factor
+BGT.Gap.Power.Rotations.Front.Fifth.Turning.no_sample
+BGT.Gap.Power.Rotations.Front.Fifth.adjoint_point
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_average
+BGT.Gap.Power.Rotations.Front.Fifth.TravelLaw.pair
+BGT.Gap.Power.Rotations.Front.Fifth.TravelLaw.fourth
+BGT.Gap.Power.Rotations.Front.Fifth.dim_fee
+BGT.Gap.Power.Rotations.Front.Fifth.normal_fourth_price
+BGT.Gap.Power.Rotations.Front.Fifth.normal_commute_price
+BGT.Gap.Power.Rotations.Front.Fifth.hs_inv
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_off
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_both
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_spread
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_upgrade
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normalized_gap
+BGT.Gap.Power.Rotations.Front.Fifth.line_control
+BGT.Gap.Power.Rotations.Front.Fifth.hs_columns
+BGT.Gap.Power.Rotations.Front.Fifth.recover_columns
+BGT.Gap.Power.Rotations.Front.Fifth.AtMost.weaken
+BGT.Gap.Power.Rotations.Front.Fifth.AtMost.mul
+BGT.Gap.Power.Rotations.Front.Fifth.AtMost.inv
+BGT.Gap.Power.Rotations.Front.Fifth.AtMost.one
+BGT.Gap.Power.Rotations.Front.Fifth.shift_distance
+BGT.Gap.Power.Rotations.Front.Fifth.hs_left_op
+BGT.Gap.Power.Rotations.Front.Fifth.shift_hs
+BGT.Gap.Power.Rotations.Front.Fifth.relative_hs
+BGT.Gap.Power.Rotations.Front.Fifth.line_records
+BGT.Gap.Power.Rotations.Front.Fifth.line_cost
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.code_pair
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.local_count
+BGT.Gap.Power.Rotations.Front.Fifth.hs_scale
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.code_extract
+BGT.Gap.Power.Rotations.Front.Fifth.AtMost.letter
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.initial
+BGT.Gap.Power.Rotations.Front.Fifth.hs_left
+BGT.Gap.Power.Rotations.Front.Fifth.hs_right
+BGT.Gap.Power.Rotations.Front.Fifth.hs_pair
+BGT.Gap.Power.Rotations.Front.Fifth.energy_reverse
+BGT.Gap.Power.Rotations.Front.Fifth.height_const
+BGT.Gap.Power.Rotations.Front.Fifth.height_factor
+BGT.Gap.Power.Rotations.Front.Fifth.window_add
+BGT.Gap.Power.Rotations.Front.Fifth.normal_span
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_long
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_test
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_ball
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_columns
+BGT.Gap.Power.Rotations.Front.Fifth.inv_step
+BGT.Gap.Power.Rotations.Front.Fifth.inv_gap
+BGT.Gap.Power.Rotations.Front.Fifth.inv_fee
+BGT.Gap.Power.Rotations.Front.Fifth.inv_const
+BGT.Gap.Power.Rotations.Front.Fifth.inv_count
+BGT.Gap.Power.Rotations.Front.Fifth.six_tiny
+BGT.Gap.Power.Rotations.Front.Fifth.normal_margin
+BGT.Gap.Power.Rotations.Front.Fifth.normal_residual
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_energy
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_commute
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.normal_good
+BGT.Gap.Power.Rotations.Front.Fifth.offset_reverse
+BGT.Gap.Power.Rotations.Front.Fifth.offset_product
+BGT.Gap.Power.Rotations.Front.Fifth.cross_product
+BGT.Gap.Power.Rotations.Front.Fifth.cross_good
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.conj
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.mono
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.turn
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.mem
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.test
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.lift
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.back
+BGT.Gap.Power.Rotations.Front.Fifth.quiet_motion
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.action
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.residual
+BGT.Gap.Power.Rotations.Front.Fifth.offset_two
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.thin
+BGT.Gap.Power.Rotations.Front.Fifth.scalar_one
+BGT.Gap.Power.Rotations.Front.Fifth.offset_energy
+BGT.Gap.Power.Rotations.Front.Fifth.uniform_move
+BGT.Gap.Power.Rotations.Front.Fifth.small_direction
+BGT.Gap.Power.Rotations.Front.Fifth.mixed_direction
+BGT.Gap.Power.Rotations.Front.Fifth.peak_motion
+BGT.Gap.Power.Rotations.Front.Fifth.PeakMotion.attain
+BGT.Gap.Power.Rotations.Front.Fifth.offset_back
+BGT.Gap.Power.Rotations.Front.Fifth.PeakMotion.back
+BGT.Gap.Power.Rotations.Front.Fifth.back_hs
+BGT.Gap.Power.Rotations.Front.Fifth.offset_hs
+BGT.Gap.Power.Rotations.Front.Fifth.PeakMotion.project
+BGT.Gap.Power.Rotations.Front.Fifth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.pair_mass
+BGT.Gap.Power.Rotations.Front.Fifth.diag_entry
+BGT.Gap.Power.Rotations.Front.Fifth.diag_data
+BGT.Gap.Power.Rotations.Front.Fifth.cut_bound
+BGT.Gap.Power.Rotations.Front.Fifth.peak_control
+BGT.Gap.Power.Rotations.Front.Fifth.peak_half
+BGT.Gap.Power.Rotations.Front.Fifth.peak_budget
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.same
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.enlarge
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.captured
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.one_slot
+BGT.Gap.Power.Rotations.Front.Fifth.order_min
+BGT.Gap.Power.Rotations.Front.Fifth.order_positive
+BGT.Gap.Power.Rotations.Front.Fifth.order_recur
+BGT.Gap.Power.Rotations.Front.Fifth.order_pay
+BGT.Gap.Power.Rotations.Front.Fifth.order_start
+BGT.Gap.Power.Rotations.Front.Fifth.order_spend
+BGT.Gap.Power.Rotations.Front.Fifth.OrderMove.six
+BGT.Gap.Power.Rotations.Front.Fifth.order_zero
+BGT.Gap.Power.Rotations.Front.Fifth.order_parts
+BGT.Gap.Power.Rotations.Front.Fifth.order_branch
+BGT.Gap.Power.Rotations.Front.Fifth.order_step
+BGT.Gap.Power.Rotations.Front.Fifth.order_move
+BGT.Gap.Power.Rotations.Front.Fifth.order_cycles
+BGT.Gap.Power.Rotations.Front.Fifth.order_exact
+BGT.Gap.Power.Rotations.Front.Fifth.order_invariant
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.pair_projection
+BGT.Gap.Power.Rotations.Front.Fifth.weighted_norm
+BGT.Gap.Power.Rotations.Front.Fifth.weighted_at
+BGT.Gap.Power.Rotations.Front.Fifth.decomp_diag
+BGT.Gap.Power.Rotations.Front.Fifth.packet_low
+BGT.Gap.Power.Rotations.Front.Fifth.vec_dyad
+BGT.Gap.Power.Rotations.Front.Fifth.packet_upper
+BGT.Gap.Power.Rotations.Front.Fifth.packet_image
+BGT.Gap.Power.Rotations.Front.Fifth.compress_packet
+BGT.Gap.Power.Rotations.Front.Fifth.cut_positive
+BGT.Gap.Power.Rotations.Front.Fifth.packet_cut
+BGT.Gap.Power.Rotations.Front.Fifth.clip_apply
+BGT.Gap.Power.Rotations.Front.Fifth.clip_norm
+BGT.Gap.Power.Rotations.Front.Fifth.clip_adjoint
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.compress_pair
+BGT.Gap.Power.Rotations.Front.Fifth.pair_room
+BGT.Gap.Power.Rotations.Front.Fifth.pair_budget
+BGT.Gap.Power.Rotations.Front.Fifth.pair_save
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.pair_purity
+BGT.Gap.Power.Rotations.Front.Fifth.slot_inner
+BGT.Gap.Power.Rotations.Front.Fifth.slot_sq
+BGT.Gap.Power.Rotations.Front.Fifth.slot_symm
+BGT.Gap.Power.Rotations.Front.Fifth.slot_cov
+BGT.Gap.Power.Rotations.Front.Fifth.Decomposes.partial_trace
+BGT.Gap.Power.Rotations.Front.Fifth.move_formula
+BGT.Gap.Power.Rotations.Front.Fifth.move_test
+BGT.Gap.Power.Rotations.Front.Fifth.move_of_test
+BGT.Gap.Power.Rotations.Front.Fifth.Decomposes.slot_fixed
+BGT.Gap.Power.Rotations.Front.Fifth.slot_norm
+BGT.Gap.Power.Rotations.Front.Fifth.slot_dominate
+BGT.Gap.Power.Rotations.Front.Fifth.slot_rg
+BGT.Gap.Power.Rotations.Front.Fifth.slot_lg
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.slot
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.pair_slots
+BGT.Gap.Power.Rotations.Front.Fifth.size_band
+BGT.Gap.Power.Rotations.Front.Fifth.alive_band
+BGT.Gap.Power.Rotations.Front.Fifth.band_moment
+BGT.Gap.Power.Rotations.Front.Fifth.band_entry
+BGT.Gap.Power.Rotations.Front.Fifth.band_self_mass
+BGT.Gap.Power.Rotations.Front.Fifth.band_trace_total
+BGT.Gap.Power.Rotations.Front.Fifth.band_large
+BGT.Gap.Power.Rotations.Front.Fifth.wave_sum
+BGT.Gap.Power.Rotations.Front.Fifth.band_average
+BGT.Gap.Power.Rotations.Front.Fifth.band_nonnegative
+BGT.Gap.Power.Rotations.Front.Fifth.band_focus
+BGT.Gap.Power.Rotations.Front.Fifth.peak_mass
+BGT.Gap.Power.Rotations.Front.Fifth.wave_room
+BGT.Gap.Power.Rotations.Front.Fifth.grid_fees
+BGT.Gap.Power.Rotations.Front.Fifth.low_loss
+BGT.Gap.Power.Rotations.Front.Fifth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.Fifth.Signal.balance
+BGT.Gap.Power.Rotations.Front.Fifth.Signal.grow
+BGT.Gap.Power.Rotations.Front.Fifth.Advance.output
+BGT.Gap.Power.Rotations.Front.Fifth.trace_min
+BGT.Gap.Power.Rotations.Front.Fifth.PowerOptions.next
+BGT.Gap.Power.Rotations.Front.Fifth.Selection.forbid
+BGT.Gap.Power.Rotations.Front.Fifth.light_six
+BGT.Gap.Power.Rotations.Front.Fifth.light_complement
+BGT.Gap.Power.Rotations.Front.Fifth.order_small
+BGT.Gap.Power.Rotations.Front.Fifth.order_bound
+BGT.Gap.Power.Rotations.Front.Fifth.strength_unit
+BGT.Gap.Power.Rotations.Front.Fifth.power_progression
+BGT.Gap.Power.Rotations.Front.Fifth.power_inside
+BGT.Gap.Power.Rotations.Front.Fifth.HighLaw.step
+BGT.Gap.Power.Rotations.Front.Fifth.power_base
+BGT.Gap.Power.Rotations.Front.Fifth.power_choice
+BGT.Gap.Power.Rotations.Front.Fifth.GoodPower.strengths
+BGT.Gap.Power.Rotations.Front.Fifth.GoodPower.sum
+BGT.Gap.Power.Rotations.Front.Fifth.shifted_total
+BGT.Gap.Power.Rotations.Front.Fifth.shifted_light
+BGT.Gap.Power.Rotations.Front.Fifth.scaled_line
+BGT.Gap.Power.Rotations.Front.Fifth.off_bound
+BGT.Gap.Power.Rotations.Front.Fifth.polar_test
+BGT.Gap.Power.Rotations.Front.Fifth.line_compare
+BGT.Gap.Power.Rotations.Front.Fifth.gate_total
+BGT.Gap.Power.Rotations.Front.Fifth.in_field_space
+BGT.Gap.Power.Rotations.Front.Fifth.line_trace
+BGT.Gap.Power.Rotations.Front.Fifth.total_test
+BGT.Gap.Power.Rotations.Front.Fifth.twist_cancel
+BGT.Gap.Power.Rotations.Front.Fifth.conjugate_entry
+BGT.Gap.Power.Rotations.Front.Fifth.quiet_corner
+BGT.Gap.Power.Rotations.Front.Fifth.quiet_budget
+BGT.Gap.Power.Rotations.Front.Fifth.quiet_absorb
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.quiet_step
+BGT.Gap.Power.Rotations.Front.Fifth.select_window
+BGT.Gap.Power.Rotations.Front.Fifth.WindowAt.capture
+BGT.Gap.Power.Rotations.Front.Fifth.Extension.residual_rank
+BGT.Gap.Power.Rotations.Front.Fifth.rank_width
+BGT.Gap.Power.Rotations.Front.Fifth.rank_range
+BGT.Gap.Power.Rotations.Front.Fifth.rank_adjacent
+BGT.Gap.Power.Rotations.Front.Fifth.rank_labels
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.room
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.rank_choice
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.rank_fixed
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.keep
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.extension
+BGT.Gap.Power.Rotations.Front.Fifth.local_small
+BGT.Gap.Power.Rotations.Front.Fifth.extra_count
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.additional
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.small
+BGT.Gap.Power.Rotations.Front.Fifth.rank_increment
+BGT.Gap.Power.Rotations.Front.Fifth.contained
+BGT.Gap.Power.Rotations.Front.Fifth.proj_mem
+BGT.Gap.Power.Rotations.Front.Fifth.proj_zero
+BGT.Gap.Power.Rotations.Front.Fifth.perp_zero
+BGT.Gap.Power.Rotations.Front.Fifth.proj_lower
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.upper
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.inf
+BGT.Gap.Power.Rotations.Front.Fifth.orthogonal_parts
+BGT.Gap.Power.Rotations.Front.Fifth.orthogonal_sum
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.rank_sum
+BGT.Gap.Power.Rotations.Front.Fifth.extra_le
+BGT.Gap.Power.Rotations.Front.Fifth.extra_perp
+BGT.Gap.Power.Rotations.Front.Fifth.extra_split
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.extra_rank
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.merge_rank
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.decompose
+BGT.Gap.Power.Rotations.Front.Fifth.proj_nested
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.distance
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.merge_away
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.merge_capture
+BGT.Gap.Power.Rotations.Front.Fifth.proj_motion
+BGT.Gap.Power.Rotations.Front.Fifth.proj_off
+BGT.Gap.Power.Rotations.Front.Fifth.proj_compare
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.motion
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.off
+BGT.Gap.Power.Rotations.Front.Fifth.two_sides
+BGT.Gap.Power.Rotations.Front.Fifth.orthogonal_projection_sum
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.extra_fixed
+BGT.Gap.Power.Rotations.Front.Fifth.AlmostIn.merge_fixed
+BGT.Gap.Power.Rotations.Front.Fifth.field_closed
+BGT.Gap.Power.Rotations.Front.Fifth.extra_field
+BGT.Gap.Power.Rotations.Front.Fifth.merge_field
+BGT.Gap.Power.Rotations.Front.Fifth.shift_average
+BGT.Gap.Power.Rotations.Front.Fifth.sphere_average
+BGT.Gap.Power.Rotations.Front.Fifth.tilt_coordinate
+BGT.Gap.Power.Rotations.Front.Fifth.tilt_test
+BGT.Gap.Power.Rotations.Front.Fifth.tilt_energy
+BGT.Gap.Power.Rotations.Front.Fifth.tilt_short
+BGT.Gap.Power.Rotations.Front.Fifth.SphereAverage.tilt
+BGT.Gap.Power.Rotations.Front.Fifth.some_weighted
+BGT.Gap.Power.Rotations.Front.Fifth.SphereAverage.select
+BGT.Gap.Power.Rotations.Front.Fifth.ProjectionPath.contract
+BGT.Gap.Power.Rotations.Front.Fifth.ProjectionPath.short
+BGT.Gap.Power.Rotations.Front.Fifth.ProjectionPath.average
+BGT.Gap.Power.Rotations.Front.Fifth.adjoint_tilt
+BGT.Gap.Power.Rotations.Front.Fifth.split_tilt
+BGT.Gap.Power.Rotations.Front.Fifth.path_energy
+BGT.Gap.Power.Rotations.Front.Fifth.residual_path
+BGT.Gap.Power.Rotations.Front.Fifth.support_cut
+BGT.Gap.Power.Rotations.Front.Fifth.left_gram
+BGT.Gap.Power.Rotations.Front.Fifth.restricted_zero
+BGT.Gap.Power.Rotations.Front.Fifth.gram_low
+BGT.Gap.Power.Rotations.Front.Fifth.gram_residual
+BGT.Gap.Power.Rotations.Front.Fifth.gram_projection
+BGT.Gap.Power.Rotations.Front.Fifth.rank_left
+BGT.Gap.Power.Rotations.Front.Fifth.residual_norm
+BGT.Gap.Power.Rotations.Front.Fifth.residual_cut
+BGT.Gap.Power.Rotations.Front.Fifth.residual_scale
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.test_room
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.rank_error
+BGT.Gap.Power.Rotations.Front.Fifth.Angled.divide
+BGT.Gap.Power.Rotations.Front.Fifth.proj_inner_bound
+BGT.Gap.Power.Rotations.Front.Fifth.Angled.total
+BGT.Gap.Power.Rotations.Front.Fifth.Angled.outer
+BGT.Gap.Power.Rotations.Front.Fifth.Angled.inner
+BGT.Gap.Power.Rotations.Front.Fifth.Angled.motion
+BGT.Gap.Power.Rotations.Front.Fifth.first_space_apply
+BGT.Gap.Power.Rotations.Front.Fifth.first_space_orth
+BGT.Gap.Power.Rotations.Front.Fifth.first_space_equiv
+BGT.Gap.Power.Rotations.Front.Fifth.joint_left
+BGT.Gap.Power.Rotations.Front.Fifth.joint_right
+BGT.Gap.Power.Rotations.Front.Fifth.joint_norm
+BGT.Gap.Power.Rotations.Front.Fifth.joint_close
+BGT.Gap.Power.Rotations.Front.Fifth.joint_move
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.rank_ratio
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.insertion_cost
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.insertion_cap
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.insertion_angle
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.projection_cap
+BGT.Gap.Power.Rotations.Front.Fifth.read_energy
+BGT.Gap.Power.Rotations.Front.Fifth.read_cov
+BGT.Gap.Power.Rotations.Front.Fifth.read_steady
+BGT.Gap.Power.Rotations.Front.Fifth.spread_after
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.plus
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.scale
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.spin
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.times
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.power
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.blank
+BGT.Gap.Power.Rotations.Front.Fifth.deviation_zero
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.of_complex
+BGT.Gap.Power.Rotations.Front.Fifth.return_distance
+BGT.Gap.Power.Rotations.Front.Fifth.contract_powers
+BGT.Gap.Power.Rotations.Front.Fifth.powers_near
+BGT.Gap.Power.Rotations.Front.Fifth.powers_frame
+BGT.Gap.Power.Rotations.Front.Fifth.return_price
+BGT.Gap.Power.Rotations.Front.Fifth.Platform.flat
+BGT.Gap.Power.Rotations.Front.Fifth.law_span
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.short_comparison
+BGT.Gap.Power.Rotations.Front.Fifth.law_columns
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.column_error
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.test_moments
+BGT.Gap.Power.Rotations.Front.Fifth.law_accuracy
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Fifth.root_window
+BGT.Gap.Power.Rotations.Front.Fifth.RootWindow.upper
+BGT.Gap.Power.Rotations.Front.Fifth.RootWindow.lower
+BGT.Gap.Power.Rotations.Front.Fifth.RootWindow.order
+BGT.Gap.Power.Rotations.Front.Fifth.RootWindow.precision
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.moments
+BGT.Gap.Power.Rotations.Front.Fifth.mesh_distance
+BGT.Gap.Power.Rotations.Front.Fifth.small_mesh
+BGT.Gap.Power.Rotations.Front.Fifth.mesh_contract
+BGT.Gap.Power.Rotations.Front.Fifth.unit_witness
+BGT.Gap.Power.Rotations.Front.Fifth.mesh_witness
+BGT.Gap.Power.Rotations.Front.Fifth.mesh_rate
+BGT.Gap.Power.Rotations.Front.Fifth.thin_moment
+BGT.Gap.Power.Rotations.Front.Fifth.mesh_lower
+BGT.Gap.Power.Rotations.Front.Fifth.mesh_sum
+BGT.Gap.Power.Rotations.Front.Fifth.ProjectionPath.tail
+BGT.Gap.Power.Rotations.Front.Fifth.Spread.lower
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.spectral_room
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.spread_lower
+BGT.Gap.Power.Rotations.Front.Fifth.sample_fit
+BGT.Gap.Power.Rotations.Front.Fifth.probe_headroom
+BGT.Gap.Power.Rotations.Front.Fifth.lower_displacement
+BGT.Gap.Power.Rotations.Front.Fifth.sample_lower
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.visible
+BGT.Gap.Power.Rotations.Front.Fifth.sample_error
+BGT.Gap.Power.Rotations.Front.Fifth.slice_gap
+BGT.Gap.Power.Rotations.Front.Fifth.axis_orthogonal_op
+BGT.Gap.Power.Rotations.Front.Fifth.upper_comm
+BGT.Gap.Power.Rotations.Front.Fifth.lower_cut
+BGT.Gap.Power.Rotations.Front.Fifth.fixed_orthogonal
+BGT.Gap.Power.Rotations.Front.Fifth.screen_exists
+BGT.Gap.Power.Rotations.Front.Fifth.Screen.absorb
+BGT.Gap.Power.Rotations.Front.Fifth.screen_column
+BGT.Gap.Power.Rotations.Front.Fifth.Screen.transfer
+BGT.Gap.Power.Rotations.Front.Fifth.side_steps
+BGT.Gap.Power.Rotations.Front.Fifth.side_length
+BGT.Gap.Power.Rotations.Front.Fifth.side_law
+BGT.Gap.Power.Rotations.Front.Fifth.side_accuracy
+BGT.Gap.Power.Rotations.Front.Fifth.side_price
+BGT.Gap.Power.Rotations.Front.Fifth.Screen.rank
+BGT.Gap.Power.Rotations.Front.Fifth.screen_trace
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.shield
+BGT.Gap.Power.Rotations.Front.Fifth.Shield.trace
+BGT.Gap.Power.Rotations.Front.Fifth.Shield.transfer
+BGT.Gap.Power.Rotations.Front.Fifth.projected_clique
+BGT.Gap.Power.Rotations.Front.Fifth.FamilyRules.short
+BGT.Gap.Power.Rotations.Front.Fifth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.Fifth.clique_bill
+BGT.Gap.Power.Rotations.Front.Fifth.clique_cost
+BGT.Gap.Power.Rotations.Front.Fifth.Platform.signal
+BGT.Gap.Power.Rotations.Front.Fifth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.Fifth.Platform.retain
+BGT.Gap.Power.Rotations.Front.Fifth.RangePair.kept
+BGT.Gap.Power.Rotations.Front.Fifth.Platform.advance
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Fifth.maximum_net
+BGT.Gap.Power.Rotations.Front.Fifth.MaximumNet.cover
+BGT.Gap.Power.Rotations.Front.Fifth.MaximumNet.shift
+BGT.Gap.Power.Rotations.Front.Fifth.good_transitive
+BGT.Gap.Power.Rotations.Front.Fifth.rot_entry_shift
+BGT.Gap.Power.Rotations.Front.Fifth.finite_rotations
+BGT.Gap.Power.Rotations.Front.Fifth.sign_pair
+BGT.Gap.Power.Rotations.Front.Fifth.sign_exp
+BGT.Gap.Power.Rotations.Front.Fifth.sign_axis_norm
+BGT.Gap.Power.Rotations.Front.Fifth.axis_square
+BGT.Gap.Power.Rotations.Front.Fifth.sign_axis_exp
+BGT.Gap.Power.Rotations.Front.Fifth.sign_space
+BGT.Gap.Power.Rotations.Front.Fifth.cos_diag_inner
+BGT.Gap.Power.Rotations.Front.Fifth.rotate_pair
+BGT.Gap.Power.Rotations.Front.Fifth.rotate_cosine
+BGT.Gap.Power.Rotations.Front.Fifth.double_cos_op
+BGT.Gap.Power.Rotations.Front.Fifth.cosine_double
+BGT.Gap.Power.Rotations.Front.Fifth.cos_kernel_pos
+BGT.Gap.Power.Rotations.Front.Fifth.cos_kernel_diag
+BGT.Gap.Power.Rotations.Front.Fifth.cosine_compare
+BGT.Gap.Power.Rotations.Front.Fifth.cos_kernel_near
+BGT.Gap.Power.Rotations.Front.Fifth.cos_weight_unit
+BGT.Gap.Power.Rotations.Front.Fifth.cos_weight_sum
+BGT.Gap.Power.Rotations.Front.Fifth.cos_projected
+BGT.Gap.Power.Rotations.Front.Fifth.cos_weight_power
+BGT.Gap.Power.Rotations.Front.Fifth.lag_part
+BGT.Gap.Power.Rotations.Front.Fifth.lag_both
+BGT.Gap.Power.Rotations.Front.Fifth.lag_total
+BGT.Gap.Power.Rotations.Front.Fifth.swap_double
+BGT.Gap.Power.Rotations.Front.Fifth.cos_energy
+BGT.Gap.Power.Rotations.Front.Fifth.cut_close
+BGT.Gap.Power.Rotations.Front.Fifth.spec_near
+BGT.Gap.Power.Rotations.Front.Fifth.spec_apart
+BGT.Gap.Power.Rotations.Front.Fifth.fit_floor
+BGT.Gap.Power.Rotations.Front.Fifth.fit_ceiling
+BGT.Gap.Power.Rotations.Front.Fifth.adjust
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.huge
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.up
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.down
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.dim
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.floor_log
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.dim_pos
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.top_log
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.order_low
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.order_high
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.small
+BGT.Gap.Power.Rotations.Front.Fifth.Adjusted.tight
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.adjusted
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.diffs
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.short_rows
+BGT.Gap.Power.Rotations.Front.Fifth.read_short
+BGT.Gap.Power.Rotations.Front.Fifth.square_rows
+BGT.Gap.Power.Rotations.Front.Fifth.range_comm
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Fifth.raw_gram
+BGT.Gap.Power.Rotations.Front.Fifth.raw_unit
+BGT.Gap.Power.Rotations.Front.Fifth.weighted_energy
+BGT.Gap.Power.Rotations.Front.Fifth.trace_loss
+BGT.Gap.Power.Rotations.Front.Fifth.tuple_energy
+BGT.Gap.Power.Rotations.Front.Fifth.Mixing.lower
+BGT.Gap.Power.Rotations.Front.Fifth.weight_vector
+BGT.Gap.Power.Rotations.Front.Fifth.mixture_mono
+BGT.Gap.Power.Rotations.Front.Fifth.Mixing.linear
+BGT.Gap.Power.Rotations.Front.Fifth.sq_inner_bound
+BGT.Gap.Power.Rotations.Front.Fifth.FrameBound.of_sum
+BGT.Gap.Power.Rotations.Front.Fifth.FrameBound.op
+BGT.Gap.Power.Rotations.Front.Fifth.Mixing.slices
+BGT.Gap.Power.Rotations.Front.Fifth.Mixing.frame
+BGT.Gap.Power.Rotations.Front.Fifth.Mixing.slots
+BGT.Gap.Power.Rotations.Front.Fifth.sum_inner_square
+BGT.Gap.Power.Rotations.Front.Fifth.operator_sum
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.row
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.column
+BGT.Gap.Power.Rotations.Front.Fifth.reverse_frame
+BGT.Gap.Power.Rotations.Front.Fifth.scalar_cut
+BGT.Gap.Power.Rotations.Front.Fifth.ThreeIndex.swap
+BGT.Gap.Power.Rotations.Front.Fifth.ThreeIndex.last
+BGT.Gap.Power.Rotations.Front.Fifth.ThreeIndex.coop
+BGT.Gap.Power.Rotations.Front.Fifth.ThreeIndex.bounds
+BGT.Gap.Power.Rotations.Front.Fifth.ThreeIndex.index
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.cuts
+BGT.Gap.Power.Rotations.Front.Fifth.ThreeIndex.sum
+BGT.Gap.Power.Rotations.Front.Fifth.ThreeIndex.energy
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.first_bound
+BGT.Gap.Power.Rotations.Front.Fifth.double_pairing
+BGT.Gap.Power.Rotations.Front.Fifth.double_vector
+BGT.Gap.Power.Rotations.Front.Fifth.double_left
+BGT.Gap.Power.Rotations.Front.Fifth.double_mass
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.direct
+BGT.Gap.Power.Rotations.Front.Fifth.hit_eval
+BGT.Gap.Power.Rotations.Front.Fifth.double_middle
+BGT.Gap.Power.Rotations.Front.Fifth.double_last
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.hit_total
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.middle
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.last
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.first_sq
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.next_sq
+BGT.Gap.Power.Rotations.Front.Fifth.double_flip
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.output
+BGT.Gap.Power.Rotations.Front.Fifth.lin_entry
+BGT.Gap.Power.Rotations.Front.Fifth.lin_norm
+BGT.Gap.Power.Rotations.Front.Fifth.double_first_vector
+BGT.Gap.Power.Rotations.Front.Fifth.double_second_vector
+BGT.Gap.Power.Rotations.Front.Fifth.double_third_vector
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.first_vector
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.middle_vector
+BGT.Gap.Power.Rotations.Front.Fifth.TripleFlat.last_vector
+BGT.Gap.Power.Rotations.Front.Fifth.tile_bound
+BGT.Gap.Power.Rotations.Front.Fifth.vector_cut
+BGT.Gap.Power.Rotations.Front.Fifth.trace_tilt
+BGT.Gap.Power.Rotations.Front.Fifth.trace_tilt_mean
+BGT.Gap.Power.Rotations.Front.Fifth.tilt_cov
+BGT.Gap.Power.Rotations.Front.Fifth.tilt_shrink
+BGT.Gap.Power.Rotations.Front.Fifth.mean_limit
+BGT.Gap.Power.Rotations.Front.Fifth.turn_pick
+BGT.Gap.Power.Rotations.Front.Fifth.orient_length
+BGT.Gap.Power.Rotations.Front.Fifth.orient_law
+BGT.Gap.Power.Rotations.Front.Fifth.orient_count
+BGT.Gap.Power.Rotations.Front.Fifth.orient_box
+BGT.Gap.Power.Rotations.Front.Fifth.clock_add
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.later
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.positive
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.orient
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.clock_slot
+BGT.Gap.Power.Rotations.Front.Fifth.tilt_fit
+BGT.Gap.Power.Rotations.Front.Fifth.normalize_fix
+BGT.Gap.Power.Rotations.Front.Fifth.net_reserve
+BGT.Gap.Power.Rotations.Front.Fifth.RangePair.cards
+BGT.Gap.Power.Rotations.Front.Fifth.unpack_size
+BGT.Gap.Power.Rotations.Front.Fifth.projected_turn
+BGT.Gap.Power.Rotations.Front.Fifth.projected_mean
+BGT.Gap.Power.Rotations.Front.Fifth.seed_algebra
+BGT.Gap.Power.Rotations.Front.Fifth.Shield.seed
+BGT.Gap.Power.Rotations.Front.Fifth.rate_first
+BGT.Gap.Power.Rotations.Front.Fifth.rate_long
+BGT.Gap.Power.Rotations.Front.Fifth.rate_middle
+BGT.Gap.Power.Rotations.Front.Fifth.odds_high
+BGT.Gap.Power.Rotations.Front.Fifth.odds_lower
+BGT.Gap.Power.Rotations.Front.Fifth.RangePair.conjugates
+BGT.Gap.Power.Rotations.Front.Fifth.Platform.boost
+BGT.Gap.Power.Rotations.Front.Fifth.Platform.amplify
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.gains
+BGT.Gap.Power.Rotations.Front.Fifth.Amplify.excludes
+BGT.Gap.Power.Rotations.Front.Fifth.prod_test
+BGT.Gap.Power.Rotations.Front.Fifth.prod_move
+BGT.Gap.Power.Rotations.Front.Fifth.stable_basic
+BGT.Gap.Power.Rotations.Front.Fifth.prod_after
+BGT.Gap.Power.Rotations.Front.Fifth.StableTest.after
+BGT.Gap.Power.Rotations.Front.Fifth.StableTest.before
+BGT.Gap.Power.Rotations.Front.Fifth.StableTest.mul
+BGT.Gap.Power.Rotations.Front.Fifth.StableTest.weaken
+BGT.Gap.Power.Rotations.Front.Fifth.StableTest.poly
+BGT.Gap.Power.Rotations.Front.Fifth.mean_atoms
+BGT.Gap.Power.Rotations.Front.Fifth.mixed_laws
+BGT.Gap.Power.Rotations.Front.Fifth.absorb_test
+BGT.Gap.Power.Rotations.Front.Fifth.StableTest.transfer
+BGT.Gap.Power.Rotations.Front.Fifth.travel_law
+BGT.Gap.Power.Rotations.Front.Fifth.TravelLaw.path
+BGT.Gap.Power.Rotations.Front.Fifth.height_cast
+BGT.Gap.Power.Rotations.Front.Fifth.height_pos
+BGT.Gap.Power.Rotations.Front.Fifth.height_le
+BGT.Gap.Power.Rotations.Front.Fifth.height_raise
+BGT.Gap.Power.Rotations.Front.Fifth.height_poly
+BGT.Gap.Power.Rotations.Front.Fifth.window_mono
+BGT.Gap.Power.Rotations.Front.Fifth.window_mul
+BGT.Gap.Power.Rotations.Front.Fifth.window_base
+BGT.Gap.Power.Rotations.Front.Fifth.travel_small
+BGT.Gap.Power.Rotations.Front.Fifth.travel_accuracy
+BGT.Gap.Power.Rotations.Front.Fifth.travel_span
+BGT.Gap.Power.Rotations.Front.Fifth.travel_atoms
+BGT.Gap.Power.Rotations.Front.Fifth.TravelLaw.weaken
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.travel
+BGT.Gap.Power.Rotations.Front.Fifth.tail_trace_data
+BGT.Gap.Power.Rotations.Front.Fifth.tail_trace_bounds
+BGT.Gap.Power.Rotations.Front.Fifth.tail_trace_lower
+BGT.Gap.Power.Rotations.Front.Fifth.cross_short
+BGT.Gap.Power.Rotations.Front.Fifth.cross_test
+BGT.Gap.Power.Rotations.Front.Fifth.gauge_test
+BGT.Gap.Power.Rotations.Front.Fifth.charged_test
+BGT.Gap.Power.Rotations.Front.Fifth.charged_pos
+BGT.Gap.Power.Rotations.Front.Fifth.charged_pay
+BGT.Gap.Power.Rotations.Front.Fifth.charged_bound
+BGT.Gap.Power.Rotations.Front.Fifth.charged_low
+BGT.Gap.Power.Rotations.Front.Fifth.draw_weights
+BGT.Gap.Power.Rotations.Front.Fifth.weights_total
+BGT.Gap.Power.Rotations.Front.Fifth.shift_first
+BGT.Gap.Power.Rotations.Front.Fifth.rare_bound
+BGT.Gap.Power.Rotations.Front.Fifth.draw_pay
+BGT.Gap.Power.Rotations.Front.Fifth.draw_shift
+BGT.Gap.Power.Rotations.Front.Fifth.draw_absorb
+BGT.Gap.Power.Rotations.Front.Fifth.weight_price
+BGT.Gap.Power.Rotations.Front.Fifth.travel_margin
+BGT.Gap.Power.Rotations.Front.Fifth.tail_margin
+BGT.Gap.Power.Rotations.Front.Fifth.tilt_window
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.weighted
+BGT.Gap.Power.Rotations.Front.Fifth.FieldData.turning
+BGT.Gap.Power.Rotations.Front.Fifth.quiet_pair
+BGT.Gap.Power.Rotations.Front.Fifth.end_record
+BGT.Gap.Power.Rotations.Front.Fifth.Turning.repeat
+BGT.Gap.Power.Rotations.Front.Fifth.turn_small
+BGT.Gap.Power.Rotations.Front.Fifth.turn_fee_fit
+BGT.Gap.Power.Rotations.Front.Fifth.turn_close
+BGT.Gap.Power.Rotations.Front.Fifth.factor_close
+BGT.Gap.Power.Rotations.Front.Fifth.Turning.no_records
+BGT.Gap.Power.Rotations.Front.Fifth.Turning.rotated
+BGT.Gap.Power.Rotations.Front.Fifth.turn_norm
+BGT.Gap.Power.Rotations.Front.Fifth.error_reversed
+BGT.Gap.Power.Rotations.Front.Fifth.turn_first
+BGT.Gap.Power.Rotations.Front.Fifth.turn_pair
+BGT.Gap.Power.Rotations.Front.Fifth.near_positive
+BGT.Gap.Power.Rotations.Front.Fifth.turn_lower
+BGT.Gap.Power.Rotations.Front.Fifth.comm_pairing
+BGT.Gap.Power.Rotations.Front.Fifth.error_offset
+BGT.Gap.Power.Rotations.Front.Fifth.turn_reverse
+BGT.Gap.Power.Rotations.Front.Fifth.turn_word
+BGT.Gap.Power.Rotations.Front.Fifth.inner_word
+BGT.Gap.Power.Rotations.Front.Fifth.inner_offset
+BGT.Gap.Power.Rotations.Front.Fifth.inner_error
+BGT.Gap.Power.Rotations.Front.Fifth.OnBall.relax
+BGT.Gap.Power.Rotations.Front.Fifth.OnBall.mul
+BGT.Gap.Power.Rotations.Front.Fifth.OnBall.inv
+BGT.Gap.Power.Rotations.Front.Fifth.OnBall.conj
+BGT.Gap.Power.Rotations.Front.Fifth.BallWord.relax
+BGT.Gap.Power.Rotations.Front.Fifth.BallWord.turn
+BGT.Gap.Power.Rotations.Front.Fifth.OnBall.turn
+BGT.Gap.Power.Rotations.Front.Fifth.turn_scale
+BGT.Gap.Power.Rotations.Front.Fifth.turn_recover
+BGT.Gap.Power.Rotations.Front.Fifth.turn_induction
+BGT.Gap.Power.Rotations.Front.Fifth.turn_depth
+BGT.Gap.Power.Rotations.Front.Fifth.turn_price
+BGT.Gap.Power.Rotations.Front.Fifth.turn_root
+BGT.Gap.Power.Rotations.Front.Fifth.gram_collision
+BGT.Gap.Power.Rotations.Front.Fifth.orbit_inner
+BGT.Gap.Power.Rotations.Front.Fifth.orbit_collision
+BGT.Gap.Power.Rotations.Front.Fifth.diff_turn
+BGT.Gap.Power.Rotations.Front.Fifth.residual_step
+BGT.Gap.Power.Rotations.Front.Fifth.residual_single
+BGT.Gap.Power.Rotations.Front.Fifth.turn_residual_norm
+BGT.Gap.Power.Rotations.Front.Fifth.diff_trace
+BGT.Gap.Power.Rotations.Front.Fifth.residual_trace
+BGT.Gap.Power.Rotations.Front.Fifth.turn_correlation
+BGT.Gap.Power.Rotations.Front.Fifth.turn_collision
+BGT.Gap.Power.Rotations.Front.Fifth.turn_absorb
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.turn_tiny
+BGT.Gap.Power.Rotations.Front.Fifth.twirl_price
+BGT.Gap.Power.Rotations.Front.Fifth.Shield.twirl
+BGT.Gap.Power.Rotations.Front.Fifth.field_project
+BGT.Gap.Power.Rotations.Front.Fifth.Shield.central
+BGT.Gap.Power.Rotations.Front.Fifth.carry_trace
+BGT.Gap.Power.Rotations.Front.Fifth.twirl_trace
+BGT.Gap.Power.Rotations.Front.Fifth.carry_sym
+BGT.Gap.Power.Rotations.Front.Fifth.twirl_sym
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.real
+BGT.Gap.Power.Rotations.Front.Fifth.LineScalar.product_trace
+BGT.Gap.Power.Rotations.Front.Fifth.trace_small_side
+BGT.Gap.Power.Rotations.Front.Fifth.corner_error
+BGT.Gap.Power.Rotations.Front.Fifth.trace_near
+BGT.Gap.Power.Rotations.Front.Fifth.trace_factor
+BGT.Gap.Power.Rotations.Front.Fifth.projection_lower
+BGT.Gap.Power.Rotations.Front.Fifth.Shield.factors
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.platform
+BGT.Gap.Power.Rotations.Front.Fifth.carryOp_bound
+BGT.Gap.Power.Rotations.Front.Fifth.carryOp_change
+BGT.Gap.Power.Rotations.Front.Fifth.carryOp_shift
+BGT.Gap.Power.Rotations.Front.Fifth.carryOp_mean
+BGT.Gap.Power.Rotations.Front.Fifth.carryOp_fix
+BGT.Gap.Power.Rotations.Front.Fifth.twirl_contract
+BGT.Gap.Power.Rotations.Front.Fifth.twirl_fix
+BGT.Gap.Power.Rotations.Front.Fifth.twirl_expand
+BGT.Gap.Power.Rotations.Front.Fifth.carry_entry
+BGT.Gap.Power.Rotations.Front.Fifth.carry_average
+BGT.Gap.Power.Rotations.Front.Fifth.LeftMoments.degree_two
+BGT.Gap.Power.Rotations.Front.Fifth.mean_carry_close
+BGT.Gap.Power.Rotations.Front.Fifth.carry_perturb
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.admissible_error
+BGT.Gap.Power.Rotations.Front.Fifth.line_fit
+BGT.Gap.Power.Rotations.Front.Fifth.sign_distance
+BGT.Gap.Power.Rotations.Front.Fifth.restrict_op
+BGT.Gap.Power.Rotations.Front.Fifth.scalar_approx
+BGT.Gap.Power.Rotations.Front.Fifth.comm_shift
+BGT.Gap.Power.Rotations.Front.Fifth.Shield.scalar
+BGT.Gap.Power.Rotations.Front.Fifth.slot_acts
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.moving_slots
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.pair
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.gate
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.masked
+BGT.Gap.Power.Rotations.Front.Fifth.TwoIndex.project
+BGT.Gap.Power.Rotations.Front.Fifth.front_error
+BGT.Gap.Power.Rotations.Front.Fifth.swap_action
+BGT.Gap.Power.Rotations.Front.Fifth.clip_sides
+BGT.Gap.Power.Rotations.Front.Fifth.clip_error
+BGT.Gap.Power.Rotations.Front.Fifth.clip_comm
+BGT.Gap.Power.Rotations.Front.Fifth.first_packed
+BGT.Gap.Power.Rotations.Front.Fifth.motion_regroup
+BGT.Gap.Power.Rotations.Front.Fifth.motion_mask
+BGT.Gap.Power.Rotations.Front.Fifth.Steady.mask
+BGT.Gap.Power.Rotations.Front.Fifth.masked_energy
+BGT.Gap.Power.Rotations.Front.Fifth.two_masks
+BGT.Gap.Power.Rotations.Front.Fifth.Steady.twice
+BGT.Gap.Power.Rotations.Front.Fifth.raw_transport
+BGT.Gap.Power.Rotations.Front.Fifth.raw_clip
+BGT.Gap.Power.Rotations.Front.Fifth.raw_harmonic
+BGT.Gap.Power.Rotations.Front.Fifth.raw_rows
+BGT.Gap.Power.Rotations.Front.Fifth.reframe_rows_off
+BGT.Gap.Power.Rotations.Front.Fifth.one_mask
+BGT.Gap.Power.Rotations.Front.Fifth.one_purity
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.one_variance
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.force_triple
+BGT.Gap.Power.Rotations.Front.Fifth.WindowAt.reduce
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.tight
+BGT.Gap.Power.Rotations.Front.Fifth.wide_budget
+BGT.Gap.Power.Rotations.Front.Fifth.Selected.wide_small
+BGT.Gap.Power.Rotations.Front.Fifth.in_range
+BGT.Gap.Power.Rotations.Front.Fifth.range_one
+BGT.Gap.Power.Rotations.Front.Fifth.range_letter
+BGT.Gap.Power.Rotations.Front.Fifth.range_le
+BGT.Gap.Power.Rotations.Front.Fifth.range_inv
+BGT.Gap.Power.Rotations.Front.Fifth.range_mul
+BGT.Gap.Power.Rotations.Front.Fifth.range_act
+BGT.Gap.Power.Rotations.Front.Fifth.range_pow
+BGT.Gap.Power.Rotations.Front.Fifth.range_normal
+BGT.Gap.Power.Rotations.Front.Fifth.best_net
+BGT.Gap.Power.Rotations.Front.Fifth.BestNet.positive
+BGT.Gap.Power.Rotations.Front.Fifth.range_volume
+BGT.Gap.Power.Rotations.Front.Fifth.slow_double
+BGT.Gap.Power.Rotations.Front.Fifth.slow_interval
+BGT.Gap.Power.Rotations.Front.Fifth.span_window
+BGT.Gap.Power.Rotations.Front.Fifth.cost_under
+BGT.Gap.Power.Rotations.Front.Fifth.slow_window
+BGT.Gap.Power.Rotations.Front.Fifth.BestNet.enough
+BGT.Gap.Power.Rotations.Front.Fifth.BestNet.ceiling
+BGT.Gap.Power.Rotations.Front.Fifth.FieldDesign.pair
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.retained
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.diff
+BGT.Gap.Power.Rotations.Front.Fourth.vacant_ne
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.combine
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.single
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.flip
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.across
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.masked_bound
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.small_tests
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.many_tests
+BGT.Gap.Power.Rotations.Front.Fourth.eigen_nest
+BGT.Gap.Power.Rotations.Front.Fourth.aligned_index
+BGT.Gap.Power.Rotations.Front.Fourth.align_two
+BGT.Gap.Power.Rotations.Front.Fourth.aligned_extra_count
+BGT.Gap.Power.Rotations.Front.Fourth.smaller_trace
+BGT.Gap.Power.Rotations.Front.Fourth.supported_fee
+BGT.Gap.Power.Rotations.Front.Fourth.grid_mixed
+BGT.Gap.Power.Rotations.Front.Fourth.grid_light
+BGT.Gap.Power.Rotations.Front.Fourth.arc_bill
+BGT.Gap.Power.Rotations.Front.Fourth.arc_light
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.window
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Fourth.row_price
+BGT.Gap.Power.Rotations.Front.Fourth.thin_price
+BGT.Gap.Power.Rotations.Front.Fourth.long_light
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.arc
+BGT.Gap.Power.Rotations.Front.Fourth.near_pair
+BGT.Gap.Power.Rotations.Front.Fourth.adjoint_test
+BGT.Gap.Power.Rotations.Front.Fourth.adjoint_witness
+BGT.Gap.Power.Rotations.Front.Fourth.shift_pair
+BGT.Gap.Power.Rotations.Front.Fourth.back_op
+BGT.Gap.Power.Rotations.Front.Fourth.adjoint_estimate
+BGT.Gap.Power.Rotations.Front.Fourth.pair_fourth
+BGT.Gap.Power.Rotations.Front.Fourth.pair_margin
+BGT.Gap.Power.Rotations.Front.Fourth.BallWord.inv
+BGT.Gap.Power.Rotations.Front.Fourth.BallWord.conj
+BGT.Gap.Power.Rotations.Front.Fourth.shifted_size
+BGT.Gap.Power.Rotations.Front.Fourth.BallWord.near_conjugates
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.near_off
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.near_both
+BGT.Gap.Power.Rotations.Front.Fourth.subtract_columns
+BGT.Gap.Power.Rotations.Front.Fourth.turn_control
+BGT.Gap.Power.Rotations.Front.Fourth.fixed_ball_margin
+BGT.Gap.Power.Rotations.Front.Fourth.near_span
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.short_to_law
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.ball_start
+BGT.Gap.Power.Rotations.Front.Fourth.BallWord.initial
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.quiet_ball
+BGT.Gap.Power.Rotations.Front.Fourth.band_mem
+BGT.Gap.Power.Rotations.Front.Fourth.band_point
+BGT.Gap.Power.Rotations.Front.Fourth.band_id_bound
+BGT.Gap.Power.Rotations.Front.Fourth.band_mass_sum
+BGT.Gap.Power.Rotations.Front.Fourth.band_card_sum
+BGT.Gap.Power.Rotations.Front.Fourth.band_loss_iff
+BGT.Gap.Power.Rotations.Front.Fourth.band_loss_sum
+BGT.Gap.Power.Rotations.Front.Fourth.band_pay
+BGT.Gap.Power.Rotations.Front.Fourth.band_pay_total
+BGT.Gap.Power.Rotations.Front.Fourth.band_pay_trace
+BGT.Gap.Power.Rotations.Front.Fourth.band_square_cost
+BGT.Gap.Power.Rotations.Front.Fourth.band_square_trace
+BGT.Gap.Power.Rotations.Front.Fourth.band_trace_square
+BGT.Gap.Power.Rotations.Front.Fourth.band_loss_bound
+BGT.Gap.Power.Rotations.Front.Fourth.angle_band_near
+BGT.Gap.Power.Rotations.Front.Fourth.angle_band_loss
+BGT.Gap.Power.Rotations.Front.Fourth.band_dimension
+BGT.Gap.Power.Rotations.Front.Fourth.band_separation
+BGT.Gap.Power.Rotations.Front.Fourth.band_correct
+BGT.Gap.Power.Rotations.Front.Fourth.band_cos_comm
+BGT.Gap.Power.Rotations.Front.Fourth.band_comm
+BGT.Gap.Power.Rotations.Front.Fourth.Tracks.inv
+BGT.Gap.Power.Rotations.Front.Fourth.Tracks.mul
+BGT.Gap.Power.Rotations.Front.Fourth.Tracks.increase
+BGT.Gap.Power.Rotations.Front.Fourth.Tracks.id
+BGT.Gap.Power.Rotations.Front.Fourth.image_word
+BGT.Gap.Power.Rotations.Front.Fourth.image_apart
+BGT.Gap.Power.Rotations.Front.Fourth.image_step
+BGT.Gap.Power.Rotations.Front.Fourth.one_band_step
+BGT.Gap.Power.Rotations.Front.Fourth.BandPlan.miss
+BGT.Gap.Power.Rotations.Front.Fourth.BandPlan.ascend
+BGT.Gap.Power.Rotations.Front.Fourth.Tracks.norm
+BGT.Gap.Power.Rotations.Front.Fourth.matrix_compare
+BGT.Gap.Power.Rotations.Front.Fourth.hs_compare
+BGT.Gap.Power.Rotations.Front.Fourth.HasLifts.pow
+BGT.Gap.Power.Rotations.Front.Fourth.HasLifts.sym
+BGT.Gap.Power.Rotations.Front.Fourth.BandPlan.span_pos
+BGT.Gap.Power.Rotations.Front.Fourth.cell_total_length
+BGT.Gap.Power.Rotations.Front.Fourth.cell_correction
+BGT.Gap.Power.Rotations.Front.Fourth.BandPlan.FitsCell.diameter
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.band_cap
+BGT.Gap.Power.Rotations.Front.Fourth.Stage.powers
+BGT.Gap.Power.Rotations.Front.Fourth.Stage.room
+BGT.Gap.Power.Rotations.Front.Fourth.Stage.money
+BGT.Gap.Power.Rotations.Front.Fourth.Stage.stable
+BGT.Gap.Power.Rotations.Front.Fourth.Stage.scalar
+BGT.Gap.Power.Rotations.Front.Fourth.Stage.margin
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.remain
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.cost
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.size
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.cells_all
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.cells
+BGT.Gap.Power.Rotations.Front.Fourth.field_slack
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.time
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.capacity
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.constrained
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.family
+BGT.Gap.Power.Rotations.Front.Fourth.capture_scale
+BGT.Gap.Power.Rotations.Front.Fourth.field_capture
+BGT.Gap.Power.Rotations.Front.Fourth.reverse_in
+BGT.Gap.Power.Rotations.Front.Fourth.corrected_separation
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.band_packing
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.cell_count
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.cell_net
+BGT.Gap.Power.Rotations.Front.Fourth.bands_from_powers
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.many_conjugates
+BGT.Gap.Power.Rotations.Front.Fourth.lone_eq
+BGT.Gap.Power.Rotations.Front.Fourth.lone_chart
+BGT.Gap.Power.Rotations.Front.Fourth.Listed.coord
+BGT.Gap.Power.Rotations.Front.Fourth.Listed.energy
+BGT.Gap.Power.Rotations.Front.Fourth.lone_three
+BGT.Gap.Power.Rotations.Front.Fourth.Listed.twin
+BGT.Gap.Power.Rotations.Front.Fourth.twin_support
+BGT.Gap.Power.Rotations.Front.Fourth.choose_pair
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.swap
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.read
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.listed
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.source_energy
+BGT.Gap.Power.Rotations.Front.Fourth.columns_energy
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.mixing
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.rigid
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.quiet
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.limits
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.reserve
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.limit
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.capture
+BGT.Gap.Power.Rotations.Front.Fourth.simultaneous
+BGT.Gap.Power.Rotations.Front.Fourth.small_fixed
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.probe
+BGT.Gap.Power.Rotations.Front.Fourth.deficit_limit
+BGT.Gap.Power.Rotations.Front.Fourth.deficit_step
+BGT.Gap.Power.Rotations.Front.Fourth.deficit_base
+BGT.Gap.Power.Rotations.Front.Fourth.SquareStep.descend
+BGT.Gap.Power.Rotations.Front.Fourth.Shield.strong
+BGT.Gap.Power.Rotations.Front.Fourth.SquareStep.high
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.remaining
+BGT.Gap.Power.Rotations.Front.Fourth.detect_first
+BGT.Gap.Power.Rotations.Front.Fourth.detect_matrix
+BGT.Gap.Power.Rotations.Front.Fourth.detect_rank
+BGT.Gap.Power.Rotations.Front.Fourth.detect_card
+BGT.Gap.Power.Rotations.Front.Fourth.detect_decay
+BGT.Gap.Power.Rotations.Front.Fourth.detect_scale
+BGT.Gap.Power.Rotations.Front.Fourth.detect_resonant
+BGT.Gap.Power.Rotations.Front.Fourth.rebase_inv
+BGT.Gap.Power.Rotations.Front.Fourth.detect_pair
+BGT.Gap.Power.Rotations.Front.Fourth.detect_hit
+BGT.Gap.Power.Rotations.Front.Fourth.return_net
+BGT.Gap.Power.Rotations.Front.Fourth.return_metric
+BGT.Gap.Power.Rotations.Front.Fourth.return_cap
+BGT.Gap.Power.Rotations.Front.Fourth.FamilyRules.restrict
+BGT.Gap.Power.Rotations.Front.Fourth.FamilyRules.thin
+BGT.Gap.Power.Rotations.Front.Fourth.move_index
+BGT.Gap.Power.Rotations.Front.Fourth.range_pair
+BGT.Gap.Power.Rotations.Front.Fourth.Platform.mid
+BGT.Gap.Power.Rotations.Front.Fourth.Platform.rules
+BGT.Gap.Power.Rotations.Front.Fourth.scaled_factor
+BGT.Gap.Power.Rotations.Front.Fourth.scaled_unit
+BGT.Gap.Power.Rotations.Front.Fourth.scaled_dot
+BGT.Gap.Power.Rotations.Front.Fourth.scaled_pair
+BGT.Gap.Power.Rotations.Front.Fourth.scaled_square
+BGT.Gap.Power.Rotations.Front.Fourth.scaled_mean
+BGT.Gap.Power.Rotations.Front.Fourth.projected_mass
+BGT.Gap.Power.Rotations.Front.Fourth.start_count
+BGT.Gap.Power.Rotations.Front.Fourth.FamilyRules.start
+BGT.Gap.Power.Rotations.Front.Fourth.lead_small
+BGT.Gap.Power.Rotations.Front.Fourth.level_nn
+BGT.Gap.Power.Rotations.Front.Fourth.level_le
+BGT.Gap.Power.Rotations.Front.Fourth.level_eq
+BGT.Gap.Power.Rotations.Front.Fourth.dot_mean
+BGT.Gap.Power.Rotations.Front.Fourth.score_center
+BGT.Gap.Power.Rotations.Front.Fourth.first_average
+BGT.Gap.Power.Rotations.Front.Fourth.second_average
+BGT.Gap.Power.Rotations.Front.Fourth.carry_flip
+BGT.Gap.Power.Rotations.Front.Fourth.forecast_exact
+BGT.Gap.Power.Rotations.Front.Fourth.ratio_sym
+BGT.Gap.Power.Rotations.Front.Fourth.ratio_trace
+BGT.Gap.Power.Rotations.Front.Fourth.max_mark
+BGT.Gap.Power.Rotations.Front.Fourth.max_pair
+BGT.Gap.Power.Rotations.Front.Fourth.ratio_eval
+BGT.Gap.Power.Rotations.Front.Fourth.ratio_exact
+BGT.Gap.Power.Rotations.Front.Fourth.middle_algebra
+BGT.Gap.Power.Rotations.Front.Fourth.TraceFactors.lower
+BGT.Gap.Power.Rotations.Front.Fourth.ratio_word
+BGT.Gap.Power.Rotations.Front.Fourth.middle_choice
+BGT.Gap.Power.Rotations.Front.Fourth.prediction_flat
+BGT.Gap.Power.Rotations.Front.Fourth.predict_round
+BGT.Gap.Power.Rotations.Front.Fourth.predict_fibre
+BGT.Gap.Power.Rotations.Front.Fourth.forecast_bucket
+BGT.Gap.Power.Rotations.Front.Fourth.forecast_large
+BGT.Gap.Power.Rotations.Front.Fourth.forecast_gain
+BGT.Gap.Power.Rotations.Front.Fourth.within_window
+BGT.Gap.Power.Rotations.Front.Fourth.round_window
+BGT.Gap.Power.Rotations.Front.Fourth.energy_precision
+BGT.Gap.Power.Rotations.Front.Fourth.energy_pay
+BGT.Gap.Power.Rotations.Front.Fourth.energy_noise
+BGT.Gap.Power.Rotations.Front.Fourth.score_values
+BGT.Gap.Power.Rotations.Front.Fourth.ascend_projected
+BGT.Gap.Power.Rotations.Front.Fourth.level_mean
+BGT.Gap.Power.Rotations.Front.Fourth.level_gap
+BGT.Gap.Power.Rotations.Front.Fourth.charge_bound
+BGT.Gap.Power.Rotations.Front.Fourth.charge_three
+BGT.Gap.Power.Rotations.Front.Fourth.projected_rounds
+BGT.Gap.Power.Rotations.Front.Fourth.net_recoup
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.spread_remaining
+BGT.Gap.Power.Rotations.Front.Fourth.WaveGrid.size
+BGT.Gap.Power.Rotations.Front.Fourth.WaveGrid.unit
+BGT.Gap.Power.Rotations.Front.Fourth.WaveGrid.total
+BGT.Gap.Power.Rotations.Front.Fourth.signal_short
+BGT.Gap.Power.Rotations.Front.Fourth.wave_bounds
+BGT.Gap.Power.Rotations.Front.Fourth.wave_step
+BGT.Gap.Power.Rotations.Front.Fourth.wave_cost
+BGT.Gap.Power.Rotations.Front.Fourth.WaveGrid.fees
+BGT.Gap.Power.Rotations.Front.Fourth.WaveGrid.energy
+BGT.Gap.Power.Rotations.Front.Fourth.WaveGrid.large
+BGT.Gap.Power.Rotations.Front.Fourth.wave_focus
+BGT.Gap.Power.Rotations.Front.Fourth.shadow_zero
+BGT.Gap.Power.Rotations.Front.Fourth.shadow_realTr
+BGT.Gap.Power.Rotations.Front.Fourth.band_exact
+BGT.Gap.Power.Rotations.Front.Fourth.line_vector
+BGT.Gap.Power.Rotations.Front.Fourth.outside_subtract
+BGT.Gap.Power.Rotations.Front.Fourth.uniform_scalar
+BGT.Gap.Power.Rotations.Front.Fourth.frame_right_bound
+BGT.Gap.Power.Rotations.Front.Fourth.frame_complement
+BGT.Gap.Power.Rotations.Front.Fourth.scalar_residual
+BGT.Gap.Power.Rotations.Front.Fourth.external_orthogonal
+BGT.Gap.Power.Rotations.Front.Fourth.external_le
+BGT.Gap.Power.Rotations.Front.Fourth.relative_offset
+BGT.Gap.Power.Rotations.Front.Fourth.external_gap
+BGT.Gap.Power.Rotations.Front.Fourth.relative_bound
+BGT.Gap.Power.Rotations.Front.Fourth.relative_small
+BGT.Gap.Power.Rotations.Front.Fourth.external_absorb
+BGT.Gap.Power.Rotations.Front.Fourth.external_price
+BGT.Gap.Power.Rotations.Front.Fourth.range_turn
+BGT.Gap.Power.Rotations.Front.Fourth.external_rank
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.external_comm
+BGT.Gap.Power.Rotations.Front.Fourth.Shield.approx
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.residual
+BGT.Gap.Power.Rotations.Front.Fourth.Remains.scalar
+BGT.Gap.Power.Rotations.Front.Fourth.comm_dot
+BGT.Gap.Power.Rotations.Front.Fourth.comm_one
+BGT.Gap.Power.Rotations.Front.Fourth.comm_close
+BGT.Gap.Power.Rotations.Front.Fourth.comm_center
+BGT.Gap.Power.Rotations.Front.Fourth.comm_square
+BGT.Gap.Power.Rotations.Front.Fourth.comm_gain
+BGT.Gap.Power.Rotations.Front.Fourth.comm_atom
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.spreads
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.simultaneous
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.track_all
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.lifted
+BGT.Gap.Power.Rotations.Front.Fourth.long_limits
+BGT.Gap.Power.Rotations.Front.Fourth.reach_lower
+BGT.Gap.Power.Rotations.Front.Fourth.reach_cost
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.long
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.long_fit
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.fine
+BGT.Gap.Power.Rotations.Front.Fourth.Chosen.long_cover
+BGT.Gap.Power.Rotations.Front.Fourth.band_quad
+BGT.Gap.Power.Rotations.Front.Fourth.trace_band
+BGT.Gap.Power.Rotations.Front.Fourth.band_rank
+BGT.Gap.Power.Rotations.Front.Fourth.band_spread
+BGT.Gap.Power.Rotations.Front.Fourth.pass_budget
+BGT.Gap.Power.Rotations.Front.Fourth.pass_room
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.wide_spread
+BGT.Gap.Power.Rotations.Front.Fourth.Steady.relax
+BGT.Gap.Power.Rotations.Front.Fourth.Steady.tracks
+BGT.Gap.Power.Rotations.Front.Fourth.Steady.first
+BGT.Gap.Power.Rotations.Front.Fourth.Steady.pairs
+BGT.Gap.Power.Rotations.Front.Fourth.Steady.twin
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.time_cost
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.steady_triple
+BGT.Gap.Power.Rotations.Front.Fourth.full_screen
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.forbid_cuts
+BGT.Gap.Power.Rotations.Front.Fourth.shrink_record
+BGT.Gap.Power.Rotations.Front.Fourth.fix_matrix
+BGT.Gap.Power.Rotations.Front.Fourth.matrix_fee
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.matrix_space
+BGT.Gap.Power.Rotations.Front.Fourth.lg_adjoint
+BGT.Gap.Power.Rotations.Front.Fourth.rg_adjoint
+BGT.Gap.Power.Rotations.Front.Fourth.crossed
+BGT.Gap.Power.Rotations.Front.Fourth.crossed_sum
+BGT.Gap.Power.Rotations.Front.Fourth.lg_add
+BGT.Gap.Power.Rotations.Front.Fourth.lg_sub
+BGT.Gap.Power.Rotations.Front.Fourth.rg_sum
+BGT.Gap.Power.Rotations.Front.Fourth.sign_square
+BGT.Gap.Power.Rotations.Front.Fourth.left_step
+BGT.Gap.Power.Rotations.Front.Fourth.right_step
+BGT.Gap.Power.Rotations.Front.Fourth.potential_step
+BGT.Gap.Power.Rotations.Front.Fourth.zero_vec
+BGT.Gap.Power.Rotations.Front.Fourth.fourth_sum_shift
+BGT.Gap.Power.Rotations.Front.Fourth.fourth_sum
+BGT.Gap.Power.Rotations.Front.Fourth.lg_inner
+BGT.Gap.Power.Rotations.Front.Fourth.lg_bound
+BGT.Gap.Power.Rotations.Front.Fourth.rg_bound
+BGT.Gap.Power.Rotations.Front.Fourth.vec_total
+BGT.Gap.Power.Rotations.Front.Fourth.gram_sum
+BGT.Gap.Power.Rotations.Front.Fourth.proj_sq
+BGT.Gap.Power.Rotations.Front.Fourth.proj_hs
+BGT.Gap.Power.Rotations.Front.Fourth.gproject
+BGT.Gap.Power.Rotations.Front.Fourth.proj_decomp
+BGT.Gap.Power.Rotations.Front.Fourth.ApproxRank.quadratic
+BGT.Gap.Power.Rotations.Front.Fourth.ApproxRank.rescale
+BGT.Gap.Power.Rotations.Front.Fourth.ApproxRank.shrink
+BGT.Gap.Power.Rotations.Front.Fourth.rank_all
+BGT.Gap.Power.Rotations.Front.Fourth.rank_line
+BGT.Gap.Power.Rotations.Front.Fourth.rank_mass
+BGT.Gap.Power.Rotations.Front.Fourth.fourth_mass
+BGT.Gap.Power.Rotations.Front.Fourth.close_with_fee
+BGT.Gap.Power.Rotations.Front.Fourth.dim_ceiling
+BGT.Gap.Power.Rotations.Front.Fourth.growing_tail
+BGT.Gap.Power.Rotations.Front.Fourth.growing_dust
+BGT.Gap.Power.Rotations.Front.Fourth.growing_price
+BGT.Gap.Power.Rotations.Front.Fourth.growing_probes
+BGT.Gap.Power.Rotations.Front.Fourth.growing_rate
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.growing_sum
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.high_residual
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.full_removal
+BGT.Gap.Power.Rotations.Front.Fourth.round_grid
+BGT.Gap.Power.Rotations.Front.Fourth.grid_lower
+BGT.Gap.Power.Rotations.Front.Fourth.cover_weaken
+BGT.Gap.Power.Rotations.Front.Fourth.price_array
+BGT.Gap.Power.Rotations.Front.Fourth.Earlier.grid
+BGT.Gap.Power.Rotations.Front.Fourth.Prior.grid
+BGT.Gap.Power.Rotations.Front.Fourth.poly_log_cutoff
+BGT.Gap.Power.Rotations.Front.Fourth.probe_cutoff
+BGT.Gap.Power.Rotations.Front.Fourth.probe_degree
+BGT.Gap.Power.Rotations.Front.Fourth.probe_depth
+BGT.Gap.Power.Rotations.Front.Fourth.probe_enough
+BGT.Gap.Power.Rotations.Front.Fourth.probe_pulse
+BGT.Gap.Power.Rotations.Front.Fourth.GridCovers.ready
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.grid_count
+BGT.Gap.Power.Rotations.Front.Fourth.band_bill
+BGT.Gap.Power.Rotations.Front.Fourth.Prior.middle_bill
+BGT.Gap.Power.Rotations.Front.Fourth.Prior.long_bill
+BGT.Gap.Power.Rotations.Front.Fourth.Prior.first_bill
+BGT.Gap.Power.Rotations.Front.Fourth.light_power
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.count_light
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.first_count
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.both_counts
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.counts
+BGT.Gap.Power.Rotations.Front.Fourth.ProbeSpace.large
+BGT.Gap.Power.Rotations.Front.Fourth.grid_count_le
+BGT.Gap.Power.Rotations.Front.Fourth.grid_bound
+BGT.Gap.Power.Rotations.Front.Fourth.grid_last_base
+BGT.Gap.Power.Rotations.Front.Fourth.grid_overhead
+BGT.Gap.Power.Rotations.Front.Fourth.grid_cost
+BGT.Gap.Power.Rotations.Front.Fourth.grid_last
+BGT.Gap.Power.Rotations.Front.Fourth.grid_shrink
+BGT.Gap.Power.Rotations.Front.Fourth.grid_span
+BGT.Gap.Power.Rotations.Front.Fourth.grid_fine
+BGT.Gap.Power.Rotations.Front.Fourth.grid_macro
+BGT.Gap.Power.Rotations.Front.Fourth.grid_precision
+BGT.Gap.Power.Rotations.Front.Fourth.grid_fit
+BGT.Gap.Power.Rotations.Front.Fourth.grid_radius
+BGT.Gap.Power.Rotations.Front.Fourth.grid_numbers
+BGT.Gap.Power.Rotations.Front.Fourth.grid_savings
+BGT.Gap.Power.Rotations.Front.Fourth.grid_bits
+BGT.Gap.Power.Rotations.Front.Fourth.scalar_term
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.controls
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.precision
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.scalar
+BGT.Gap.Power.Rotations.Front.Fourth.left_hs
+BGT.Gap.Power.Rotations.Front.Fourth.remaining_angle
+BGT.Gap.Power.Rotations.Front.Fourth.relative_rows
+BGT.Gap.Power.Rotations.Front.Fourth.scalar_small
+BGT.Gap.Power.Rotations.Front.Fourth.harmonic_rank
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.mass_scale
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.harmonic
+BGT.Gap.Power.Rotations.Front.fourth_shape
+BGT.Gap.Power.Rotations.Front.fourth_profile
+BGT.Gap.Power.Rotations.Front.Case.fourth_hit
+BGT.Gap.Power.Rotations.Front.Fourth.pulse_ranks
+BGT.Gap.Power.Rotations.Front.Fourth.root_coeff
+BGT.Gap.Power.Rotations.Front.Fourth.noise_floor
+BGT.Gap.Power.Rotations.Front.Fourth.pulse_noise
+BGT.Gap.Power.Rotations.Front.Fourth.pulse_size
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.pulse_cut
+BGT.Gap.Power.Rotations.Front.Fourth.pulse_span
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.atom
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.pulse_pack
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.off_line
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.off_difference
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.line
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.comm
+BGT.Gap.Power.Rotations.Front.Fourth.line_scalar
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.stable_inserts
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.joint_tensor
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.joint_price
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.low_residual
+BGT.Gap.Power.Rotations.Front.Fourth.slot_defect
+BGT.Gap.Power.Rotations.Front.Fourth.poly_under
+BGT.Gap.Power.Rotations.Front.Fourth.cut_factor
+BGT.Gap.Power.Rotations.Front.Fourth.cut_flat
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.one_removal
+BGT.Gap.Power.Rotations.Front.Fourth.Removal.repeat
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.capture_price
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.low_removal
+BGT.Gap.Power.Rotations.Front.Fourth.repeat_price
+BGT.Gap.Power.Rotations.Front.Fourth.repeat_decay
+BGT.Gap.Power.Rotations.Front.Fourth.repeat_fit
+BGT.Gap.Power.Rotations.Front.Fourth.repeat_small
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.low_fit
+BGT.Gap.Power.Rotations.Front.Fourth.sign_list
+BGT.Gap.Power.Rotations.Front.Fourth.raw_total
+BGT.Gap.Power.Rotations.Front.Fourth.raw_cov
+BGT.Gap.Power.Rotations.Front.Fourth.variance_budget
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.sign_criterion
+BGT.Gap.Power.Rotations.Front.Fourth.trace_little
+BGT.Gap.Power.Rotations.Front.Fourth.flat_spread
+BGT.Gap.Power.Rotations.Front.Fourth.trace_shift
+BGT.Gap.Power.Rotations.Front.Fourth.nearby_spread
+BGT.Gap.Power.Rotations.Front.Fourth.flat_room
+BGT.Gap.Power.Rotations.Front.Fourth.shift_flat
+BGT.Gap.Power.Rotations.Front.Fourth.level_nonneg
+BGT.Gap.Power.Rotations.Front.Fourth.level_series
+BGT.Gap.Power.Rotations.Front.Fourth.screen_norm
+BGT.Gap.Power.Rotations.Front.Fourth.sign_sum
+BGT.Gap.Power.Rotations.Front.Fourth.few_probes
+BGT.Gap.Power.Rotations.Front.Fourth.few_budget
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.low_orders
+BGT.Gap.Power.Rotations.Front.Fourth.axis_energy
+BGT.Gap.Power.Rotations.Front.Fourth.axis_trace
+BGT.Gap.Power.Rotations.Front.Fourth.axis_cost
+BGT.Gap.Power.Rotations.Front.Fourth.axis_frame
+BGT.Gap.Power.Rotations.Front.Fourth.axis_smaller
+BGT.Gap.Power.Rotations.Front.Fourth.axis_keep
+BGT.Gap.Power.Rotations.Front.Fourth.SliceFlat.trim
+BGT.Gap.Power.Rotations.Front.Fourth.axis_gain
+BGT.Gap.Power.Rotations.Front.Fourth.cut_position
+BGT.Gap.Power.Rotations.Front.Fourth.square_cut
+BGT.Gap.Power.Rotations.Front.Fourth.normalized_square
+BGT.Gap.Power.Rotations.Front.Fourth.normal_square
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.no_square_fourth
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.no_square_listed
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.projected_slices
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.screened_bound
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.no_harmonic
+BGT.Gap.Power.Rotations.Front.Fourth.GramCost.vectors
+BGT.Gap.Power.Rotations.Front.Fourth.GramCost.combine
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.gram
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.slots_tight
+BGT.Gap.Power.Rotations.Front.Fourth.weighted_pair
+BGT.Gap.Power.Rotations.Front.Fourth.Mixing.recover
+BGT.Gap.Power.Rotations.Front.Fourth.mass_margin
+BGT.Gap.Power.Rotations.Front.Fourth.mass_motion
+BGT.Gap.Power.Rotations.Front.Fourth.mass_high
+BGT.Gap.Power.Rotations.Front.Fourth.Listed.square
+BGT.Gap.Power.Rotations.Front.Fourth.mass_pay
+BGT.Gap.Power.Rotations.Front.Fourth.mass_normalize
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.square
+BGT.Gap.Power.Rotations.Front.Fourth.Listed.reframed
+BGT.Gap.Power.Rotations.Front.Fourth.Listed.support
+BGT.Gap.Power.Rotations.Front.Fourth.Listed.fixed
+BGT.Gap.Power.Rotations.Front.Fourth.comm_complement
+BGT.Gap.Power.Rotations.Front.Fourth.Listed.trim
+BGT.Gap.Power.Rotations.Front.Fourth.Listed.spectral
+BGT.Gap.Power.Rotations.Front.Fourth.cell_small
+BGT.Gap.Power.Rotations.Front.Fourth.small_band_action
+BGT.Gap.Power.Rotations.Front.Fourth.conjugate_distance
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.cell_action
+BGT.Gap.Power.Rotations.Front.Fourth.band_axis
+BGT.Gap.Power.Rotations.Front.Fourth.band_orthogonal
+BGT.Gap.Power.Rotations.Front.Fourth.down_orthogonal
+BGT.Gap.Power.Rotations.Front.Fourth.band_vanish
+BGT.Gap.Power.Rotations.Front.Fourth.band_op_on
+BGT.Gap.Power.Rotations.Front.Fourth.band_op_mul
+BGT.Gap.Power.Rotations.Front.Fourth.band_op_one
+BGT.Gap.Power.Rotations.Front.Fourth.band_op_rev
+BGT.Gap.Power.Rotations.Front.Fourth.chart_sub
+BGT.Gap.Power.Rotations.Front.Fourth.mag_chart
+BGT.Gap.Power.Rotations.Front.Fourth.chart_surj
+BGT.Gap.Power.Rotations.Front.Fourth.row_action
+BGT.Gap.Power.Rotations.Front.Fourth.row_mul
+BGT.Gap.Power.Rotations.Front.Fourth.row_one
+BGT.Gap.Power.Rotations.Front.Fourth.row_reverse
+BGT.Gap.Power.Rotations.Front.Fourth.chart_axis
+BGT.Gap.Power.Rotations.Front.Fourth.motion_chart
+BGT.Gap.Power.Rotations.Front.Fourth.motion_stable
+BGT.Gap.Power.Rotations.Front.Fourth.band_distance_up
+BGT.Gap.Power.Rotations.Front.Fourth.band_distance_low
+BGT.Gap.Power.Rotations.Front.Fourth.motion_norm
+BGT.Gap.Power.Rotations.Front.Fourth.motion_restrict
+BGT.Gap.Power.Rotations.Front.Fourth.motion_square
+BGT.Gap.Power.Rotations.Front.Fourth.scale_energy
+BGT.Gap.Power.Rotations.Front.Fourth.FrameBound.scale
+BGT.Gap.Power.Rotations.Front.Fourth.scale_purity
+BGT.Gap.Power.Rotations.Front.Fourth.Steady.scale
+BGT.Gap.Power.Rotations.Front.Fourth.normalization
+BGT.Gap.Power.Rotations.Front.Fourth.normalization_margin
+BGT.Gap.Power.Rotations.Front.Fourth.ThreeIndex.card
+BGT.Gap.Power.Rotations.Front.Fourth.probe_large
+BGT.Gap.Power.Rotations.Front.Fourth.probe_power
+BGT.Gap.Power.Rotations.Front.Fourth.probe_fee
+BGT.Gap.Power.Rotations.Front.Fourth.probe_margin
+BGT.Gap.Power.Rotations.Front.Fourth.probes_short
+BGT.Gap.Power.Rotations.Front.Fourth.Turning.tracks
+BGT.Gap.Power.Rotations.Front.Fourth.Turning.probe_cell
+BGT.Gap.Power.Rotations.Front.Fourth.probe_output
+BGT.Gap.Power.Rotations.Front.Fourth.Visible.image
+BGT.Gap.Power.Rotations.Front.Fourth.image_record
+BGT.Gap.Power.Rotations.Front.Fourth.probe_resolution
+BGT.Gap.Power.Rotations.Front.Fourth.probe_factor
+BGT.Gap.Power.Rotations.Front.Fourth.Turning.no_sample
+BGT.Gap.Power.Rotations.Front.Fourth.adjoint_point
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_average
+BGT.Gap.Power.Rotations.Front.Fourth.TravelLaw.pair
+BGT.Gap.Power.Rotations.Front.Fourth.TravelLaw.fourth
+BGT.Gap.Power.Rotations.Front.Fourth.dim_fee
+BGT.Gap.Power.Rotations.Front.Fourth.normal_fourth_price
+BGT.Gap.Power.Rotations.Front.Fourth.normal_commute_price
+BGT.Gap.Power.Rotations.Front.Fourth.hs_inv
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_off
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_both
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_spread
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_upgrade
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normalized_gap
+BGT.Gap.Power.Rotations.Front.Fourth.line_control
+BGT.Gap.Power.Rotations.Front.Fourth.hs_columns
+BGT.Gap.Power.Rotations.Front.Fourth.recover_columns
+BGT.Gap.Power.Rotations.Front.Fourth.AtMost.weaken
+BGT.Gap.Power.Rotations.Front.Fourth.AtMost.mul
+BGT.Gap.Power.Rotations.Front.Fourth.AtMost.inv
+BGT.Gap.Power.Rotations.Front.Fourth.AtMost.one
+BGT.Gap.Power.Rotations.Front.Fourth.shift_distance
+BGT.Gap.Power.Rotations.Front.Fourth.hs_left_op
+BGT.Gap.Power.Rotations.Front.Fourth.shift_hs
+BGT.Gap.Power.Rotations.Front.Fourth.relative_hs
+BGT.Gap.Power.Rotations.Front.Fourth.line_records
+BGT.Gap.Power.Rotations.Front.Fourth.line_cost
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.code_pair
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.local_count
+BGT.Gap.Power.Rotations.Front.Fourth.hs_scale
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.code_extract
+BGT.Gap.Power.Rotations.Front.Fourth.AtMost.letter
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.initial
+BGT.Gap.Power.Rotations.Front.Fourth.hs_left
+BGT.Gap.Power.Rotations.Front.Fourth.hs_right
+BGT.Gap.Power.Rotations.Front.Fourth.hs_pair
+BGT.Gap.Power.Rotations.Front.Fourth.energy_reverse
+BGT.Gap.Power.Rotations.Front.Fourth.height_const
+BGT.Gap.Power.Rotations.Front.Fourth.height_factor
+BGT.Gap.Power.Rotations.Front.Fourth.window_add
+BGT.Gap.Power.Rotations.Front.Fourth.normal_span
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_long
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_test
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_ball
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_columns
+BGT.Gap.Power.Rotations.Front.Fourth.inv_step
+BGT.Gap.Power.Rotations.Front.Fourth.inv_gap
+BGT.Gap.Power.Rotations.Front.Fourth.inv_fee
+BGT.Gap.Power.Rotations.Front.Fourth.inv_const
+BGT.Gap.Power.Rotations.Front.Fourth.inv_count
+BGT.Gap.Power.Rotations.Front.Fourth.six_tiny
+BGT.Gap.Power.Rotations.Front.Fourth.normal_margin
+BGT.Gap.Power.Rotations.Front.Fourth.normal_residual
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_energy
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_commute
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.normal_good
+BGT.Gap.Power.Rotations.Front.Fourth.offset_reverse
+BGT.Gap.Power.Rotations.Front.Fourth.offset_product
+BGT.Gap.Power.Rotations.Front.Fourth.cross_product
+BGT.Gap.Power.Rotations.Front.Fourth.cross_good
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.conj
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.mono
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.turn
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.mem
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.test
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.lift
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.back
+BGT.Gap.Power.Rotations.Front.Fourth.quiet_motion
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.action
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.residual
+BGT.Gap.Power.Rotations.Front.Fourth.offset_two
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.thin
+BGT.Gap.Power.Rotations.Front.Fourth.scalar_one
+BGT.Gap.Power.Rotations.Front.Fourth.offset_energy
+BGT.Gap.Power.Rotations.Front.Fourth.uniform_move
+BGT.Gap.Power.Rotations.Front.Fourth.small_direction
+BGT.Gap.Power.Rotations.Front.Fourth.mixed_direction
+BGT.Gap.Power.Rotations.Front.Fourth.peak_motion
+BGT.Gap.Power.Rotations.Front.Fourth.PeakMotion.attain
+BGT.Gap.Power.Rotations.Front.Fourth.offset_back
+BGT.Gap.Power.Rotations.Front.Fourth.PeakMotion.back
+BGT.Gap.Power.Rotations.Front.Fourth.back_hs
+BGT.Gap.Power.Rotations.Front.Fourth.offset_hs
+BGT.Gap.Power.Rotations.Front.Fourth.PeakMotion.project
+BGT.Gap.Power.Rotations.Front.Fourth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.pair_mass
+BGT.Gap.Power.Rotations.Front.Fourth.diag_entry
+BGT.Gap.Power.Rotations.Front.Fourth.diag_data
+BGT.Gap.Power.Rotations.Front.Fourth.cut_bound
+BGT.Gap.Power.Rotations.Front.Fourth.peak_control
+BGT.Gap.Power.Rotations.Front.Fourth.peak_half
+BGT.Gap.Power.Rotations.Front.Fourth.peak_budget
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.same
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.enlarge
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.captured
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.one_slot
+BGT.Gap.Power.Rotations.Front.Fourth.order_min
+BGT.Gap.Power.Rotations.Front.Fourth.order_positive
+BGT.Gap.Power.Rotations.Front.Fourth.order_recur
+BGT.Gap.Power.Rotations.Front.Fourth.order_pay
+BGT.Gap.Power.Rotations.Front.Fourth.order_start
+BGT.Gap.Power.Rotations.Front.Fourth.order_spend
+BGT.Gap.Power.Rotations.Front.Fourth.OrderMove.six
+BGT.Gap.Power.Rotations.Front.Fourth.order_zero
+BGT.Gap.Power.Rotations.Front.Fourth.order_parts
+BGT.Gap.Power.Rotations.Front.Fourth.order_branch
+BGT.Gap.Power.Rotations.Front.Fourth.order_step
+BGT.Gap.Power.Rotations.Front.Fourth.order_move
+BGT.Gap.Power.Rotations.Front.Fourth.order_cycles
+BGT.Gap.Power.Rotations.Front.Fourth.order_exact
+BGT.Gap.Power.Rotations.Front.Fourth.order_invariant
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.pair_projection
+BGT.Gap.Power.Rotations.Front.Fourth.weighted_norm
+BGT.Gap.Power.Rotations.Front.Fourth.weighted_at
+BGT.Gap.Power.Rotations.Front.Fourth.decomp_diag
+BGT.Gap.Power.Rotations.Front.Fourth.packet_low
+BGT.Gap.Power.Rotations.Front.Fourth.vec_dyad
+BGT.Gap.Power.Rotations.Front.Fourth.packet_upper
+BGT.Gap.Power.Rotations.Front.Fourth.packet_image
+BGT.Gap.Power.Rotations.Front.Fourth.compress_packet
+BGT.Gap.Power.Rotations.Front.Fourth.cut_positive
+BGT.Gap.Power.Rotations.Front.Fourth.packet_cut
+BGT.Gap.Power.Rotations.Front.Fourth.clip_apply
+BGT.Gap.Power.Rotations.Front.Fourth.clip_norm
+BGT.Gap.Power.Rotations.Front.Fourth.clip_adjoint
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.compress_pair
+BGT.Gap.Power.Rotations.Front.Fourth.pair_room
+BGT.Gap.Power.Rotations.Front.Fourth.pair_budget
+BGT.Gap.Power.Rotations.Front.Fourth.pair_save
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.pair_purity
+BGT.Gap.Power.Rotations.Front.Fourth.slot_inner
+BGT.Gap.Power.Rotations.Front.Fourth.slot_sq
+BGT.Gap.Power.Rotations.Front.Fourth.slot_symm
+BGT.Gap.Power.Rotations.Front.Fourth.slot_cov
+BGT.Gap.Power.Rotations.Front.Fourth.Decomposes.partial_trace
+BGT.Gap.Power.Rotations.Front.Fourth.move_formula
+BGT.Gap.Power.Rotations.Front.Fourth.move_test
+BGT.Gap.Power.Rotations.Front.Fourth.move_of_test
+BGT.Gap.Power.Rotations.Front.Fourth.Decomposes.slot_fixed
+BGT.Gap.Power.Rotations.Front.Fourth.slot_norm
+BGT.Gap.Power.Rotations.Front.Fourth.slot_dominate
+BGT.Gap.Power.Rotations.Front.Fourth.slot_rg
+BGT.Gap.Power.Rotations.Front.Fourth.slot_lg
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.slot
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.pair_slots
+BGT.Gap.Power.Rotations.Front.Fourth.size_band
+BGT.Gap.Power.Rotations.Front.Fourth.alive_band
+BGT.Gap.Power.Rotations.Front.Fourth.band_moment
+BGT.Gap.Power.Rotations.Front.Fourth.band_entry
+BGT.Gap.Power.Rotations.Front.Fourth.band_self_mass
+BGT.Gap.Power.Rotations.Front.Fourth.band_trace_total
+BGT.Gap.Power.Rotations.Front.Fourth.band_large
+BGT.Gap.Power.Rotations.Front.Fourth.wave_sum
+BGT.Gap.Power.Rotations.Front.Fourth.band_average
+BGT.Gap.Power.Rotations.Front.Fourth.band_nonnegative
+BGT.Gap.Power.Rotations.Front.Fourth.band_focus
+BGT.Gap.Power.Rotations.Front.Fourth.peak_mass
+BGT.Gap.Power.Rotations.Front.Fourth.wave_room
+BGT.Gap.Power.Rotations.Front.Fourth.grid_fees
+BGT.Gap.Power.Rotations.Front.Fourth.low_loss
+BGT.Gap.Power.Rotations.Front.Fourth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.Fourth.Signal.balance
+BGT.Gap.Power.Rotations.Front.Fourth.Signal.grow
+BGT.Gap.Power.Rotations.Front.Fourth.Advance.output
+BGT.Gap.Power.Rotations.Front.Fourth.trace_min
+BGT.Gap.Power.Rotations.Front.Fourth.PowerOptions.next
+BGT.Gap.Power.Rotations.Front.Fourth.Selection.forbid
+BGT.Gap.Power.Rotations.Front.Fourth.light_six
+BGT.Gap.Power.Rotations.Front.Fourth.light_complement
+BGT.Gap.Power.Rotations.Front.Fourth.order_small
+BGT.Gap.Power.Rotations.Front.Fourth.order_bound
+BGT.Gap.Power.Rotations.Front.Fourth.strength_unit
+BGT.Gap.Power.Rotations.Front.Fourth.power_progression
+BGT.Gap.Power.Rotations.Front.Fourth.power_inside
+BGT.Gap.Power.Rotations.Front.Fourth.HighLaw.step
+BGT.Gap.Power.Rotations.Front.Fourth.power_base
+BGT.Gap.Power.Rotations.Front.Fourth.power_choice
+BGT.Gap.Power.Rotations.Front.Fourth.GoodPower.strengths
+BGT.Gap.Power.Rotations.Front.Fourth.GoodPower.sum
+BGT.Gap.Power.Rotations.Front.Fourth.shifted_total
+BGT.Gap.Power.Rotations.Front.Fourth.shifted_light
+BGT.Gap.Power.Rotations.Front.Fourth.scaled_line
+BGT.Gap.Power.Rotations.Front.Fourth.off_bound
+BGT.Gap.Power.Rotations.Front.Fourth.polar_test
+BGT.Gap.Power.Rotations.Front.Fourth.line_compare
+BGT.Gap.Power.Rotations.Front.Fourth.gate_total
+BGT.Gap.Power.Rotations.Front.Fourth.in_field_space
+BGT.Gap.Power.Rotations.Front.Fourth.line_trace
+BGT.Gap.Power.Rotations.Front.Fourth.total_test
+BGT.Gap.Power.Rotations.Front.Fourth.twist_cancel
+BGT.Gap.Power.Rotations.Front.Fourth.conjugate_entry
+BGT.Gap.Power.Rotations.Front.Fourth.quiet_corner
+BGT.Gap.Power.Rotations.Front.Fourth.quiet_budget
+BGT.Gap.Power.Rotations.Front.Fourth.quiet_absorb
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.quiet_step
+BGT.Gap.Power.Rotations.Front.Fourth.select_window
+BGT.Gap.Power.Rotations.Front.Fourth.WindowAt.capture
+BGT.Gap.Power.Rotations.Front.Fourth.Extension.residual_rank
+BGT.Gap.Power.Rotations.Front.Fourth.rank_width
+BGT.Gap.Power.Rotations.Front.Fourth.rank_range
+BGT.Gap.Power.Rotations.Front.Fourth.rank_adjacent
+BGT.Gap.Power.Rotations.Front.Fourth.rank_labels
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.room
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.rank_choice
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.rank_fixed
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.keep
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.extension
+BGT.Gap.Power.Rotations.Front.Fourth.local_small
+BGT.Gap.Power.Rotations.Front.Fourth.extra_count
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.additional
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.small
+BGT.Gap.Power.Rotations.Front.Fourth.rank_increment
+BGT.Gap.Power.Rotations.Front.Fourth.contained
+BGT.Gap.Power.Rotations.Front.Fourth.proj_mem
+BGT.Gap.Power.Rotations.Front.Fourth.proj_zero
+BGT.Gap.Power.Rotations.Front.Fourth.perp_zero
+BGT.Gap.Power.Rotations.Front.Fourth.proj_lower
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.upper
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.inf
+BGT.Gap.Power.Rotations.Front.Fourth.orthogonal_parts
+BGT.Gap.Power.Rotations.Front.Fourth.orthogonal_sum
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.rank_sum
+BGT.Gap.Power.Rotations.Front.Fourth.extra_le
+BGT.Gap.Power.Rotations.Front.Fourth.extra_perp
+BGT.Gap.Power.Rotations.Front.Fourth.extra_split
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.extra_rank
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.merge_rank
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.decompose
+BGT.Gap.Power.Rotations.Front.Fourth.proj_nested
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.distance
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.merge_away
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.merge_capture
+BGT.Gap.Power.Rotations.Front.Fourth.proj_motion
+BGT.Gap.Power.Rotations.Front.Fourth.proj_off
+BGT.Gap.Power.Rotations.Front.Fourth.proj_compare
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.motion
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.off
+BGT.Gap.Power.Rotations.Front.Fourth.two_sides
+BGT.Gap.Power.Rotations.Front.Fourth.orthogonal_projection_sum
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.extra_fixed
+BGT.Gap.Power.Rotations.Front.Fourth.AlmostIn.merge_fixed
+BGT.Gap.Power.Rotations.Front.Fourth.field_closed
+BGT.Gap.Power.Rotations.Front.Fourth.extra_field
+BGT.Gap.Power.Rotations.Front.Fourth.merge_field
+BGT.Gap.Power.Rotations.Front.Fourth.shift_average
+BGT.Gap.Power.Rotations.Front.Fourth.sphere_average
+BGT.Gap.Power.Rotations.Front.Fourth.tilt_coordinate
+BGT.Gap.Power.Rotations.Front.Fourth.tilt_test
+BGT.Gap.Power.Rotations.Front.Fourth.tilt_energy
+BGT.Gap.Power.Rotations.Front.Fourth.tilt_short
+BGT.Gap.Power.Rotations.Front.Fourth.SphereAverage.tilt
+BGT.Gap.Power.Rotations.Front.Fourth.some_weighted
+BGT.Gap.Power.Rotations.Front.Fourth.SphereAverage.select
+BGT.Gap.Power.Rotations.Front.Fourth.ProjectionPath.contract
+BGT.Gap.Power.Rotations.Front.Fourth.ProjectionPath.short
+BGT.Gap.Power.Rotations.Front.Fourth.ProjectionPath.average
+BGT.Gap.Power.Rotations.Front.Fourth.adjoint_tilt
+BGT.Gap.Power.Rotations.Front.Fourth.split_tilt
+BGT.Gap.Power.Rotations.Front.Fourth.path_energy
+BGT.Gap.Power.Rotations.Front.Fourth.residual_path
+BGT.Gap.Power.Rotations.Front.Fourth.support_cut
+BGT.Gap.Power.Rotations.Front.Fourth.left_gram
+BGT.Gap.Power.Rotations.Front.Fourth.restricted_zero
+BGT.Gap.Power.Rotations.Front.Fourth.gram_low
+BGT.Gap.Power.Rotations.Front.Fourth.gram_residual
+BGT.Gap.Power.Rotations.Front.Fourth.gram_projection
+BGT.Gap.Power.Rotations.Front.Fourth.rank_left
+BGT.Gap.Power.Rotations.Front.Fourth.residual_norm
+BGT.Gap.Power.Rotations.Front.Fourth.residual_cut
+BGT.Gap.Power.Rotations.Front.Fourth.residual_scale
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.test_room
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.rank_error
+BGT.Gap.Power.Rotations.Front.Fourth.Angled.divide
+BGT.Gap.Power.Rotations.Front.Fourth.proj_inner_bound
+BGT.Gap.Power.Rotations.Front.Fourth.Angled.total
+BGT.Gap.Power.Rotations.Front.Fourth.Angled.outer
+BGT.Gap.Power.Rotations.Front.Fourth.Angled.inner
+BGT.Gap.Power.Rotations.Front.Fourth.Angled.motion
+BGT.Gap.Power.Rotations.Front.Fourth.first_space_apply
+BGT.Gap.Power.Rotations.Front.Fourth.first_space_orth
+BGT.Gap.Power.Rotations.Front.Fourth.first_space_equiv
+BGT.Gap.Power.Rotations.Front.Fourth.joint_left
+BGT.Gap.Power.Rotations.Front.Fourth.joint_right
+BGT.Gap.Power.Rotations.Front.Fourth.joint_norm
+BGT.Gap.Power.Rotations.Front.Fourth.joint_close
+BGT.Gap.Power.Rotations.Front.Fourth.joint_move
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.rank_ratio
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.insertion_cost
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.insertion_cap
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.insertion_angle
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.projection_cap
+BGT.Gap.Power.Rotations.Front.Fourth.read_energy
+BGT.Gap.Power.Rotations.Front.Fourth.read_cov
+BGT.Gap.Power.Rotations.Front.Fourth.read_steady
+BGT.Gap.Power.Rotations.Front.Fourth.spread_after
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.plus
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.scale
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.spin
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.times
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.power
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.blank
+BGT.Gap.Power.Rotations.Front.Fourth.deviation_zero
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.of_complex
+BGT.Gap.Power.Rotations.Front.Fourth.return_distance
+BGT.Gap.Power.Rotations.Front.Fourth.contract_powers
+BGT.Gap.Power.Rotations.Front.Fourth.powers_near
+BGT.Gap.Power.Rotations.Front.Fourth.powers_frame
+BGT.Gap.Power.Rotations.Front.Fourth.return_price
+BGT.Gap.Power.Rotations.Front.Fourth.Platform.flat
+BGT.Gap.Power.Rotations.Front.Fourth.law_span
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.short_comparison
+BGT.Gap.Power.Rotations.Front.Fourth.law_columns
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.column_error
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.test_moments
+BGT.Gap.Power.Rotations.Front.Fourth.law_accuracy
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Fourth.root_window
+BGT.Gap.Power.Rotations.Front.Fourth.RootWindow.upper
+BGT.Gap.Power.Rotations.Front.Fourth.RootWindow.lower
+BGT.Gap.Power.Rotations.Front.Fourth.RootWindow.order
+BGT.Gap.Power.Rotations.Front.Fourth.RootWindow.precision
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.moments
+BGT.Gap.Power.Rotations.Front.Fourth.mesh_distance
+BGT.Gap.Power.Rotations.Front.Fourth.small_mesh
+BGT.Gap.Power.Rotations.Front.Fourth.mesh_contract
+BGT.Gap.Power.Rotations.Front.Fourth.unit_witness
+BGT.Gap.Power.Rotations.Front.Fourth.mesh_witness
+BGT.Gap.Power.Rotations.Front.Fourth.mesh_rate
+BGT.Gap.Power.Rotations.Front.Fourth.thin_moment
+BGT.Gap.Power.Rotations.Front.Fourth.mesh_lower
+BGT.Gap.Power.Rotations.Front.Fourth.mesh_sum
+BGT.Gap.Power.Rotations.Front.Fourth.ProjectionPath.tail
+BGT.Gap.Power.Rotations.Front.Fourth.Spread.lower
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.spectral_room
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.spread_lower
+BGT.Gap.Power.Rotations.Front.Fourth.sample_fit
+BGT.Gap.Power.Rotations.Front.Fourth.probe_headroom
+BGT.Gap.Power.Rotations.Front.Fourth.lower_displacement
+BGT.Gap.Power.Rotations.Front.Fourth.sample_lower
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.visible
+BGT.Gap.Power.Rotations.Front.Fourth.sample_error
+BGT.Gap.Power.Rotations.Front.Fourth.slice_gap
+BGT.Gap.Power.Rotations.Front.Fourth.axis_orthogonal_op
+BGT.Gap.Power.Rotations.Front.Fourth.upper_comm
+BGT.Gap.Power.Rotations.Front.Fourth.lower_cut
+BGT.Gap.Power.Rotations.Front.Fourth.fixed_orthogonal
+BGT.Gap.Power.Rotations.Front.Fourth.screen_exists
+BGT.Gap.Power.Rotations.Front.Fourth.Screen.absorb
+BGT.Gap.Power.Rotations.Front.Fourth.screen_column
+BGT.Gap.Power.Rotations.Front.Fourth.Screen.transfer
+BGT.Gap.Power.Rotations.Front.Fourth.side_steps
+BGT.Gap.Power.Rotations.Front.Fourth.side_length
+BGT.Gap.Power.Rotations.Front.Fourth.side_law
+BGT.Gap.Power.Rotations.Front.Fourth.side_accuracy
+BGT.Gap.Power.Rotations.Front.Fourth.side_price
+BGT.Gap.Power.Rotations.Front.Fourth.Screen.rank
+BGT.Gap.Power.Rotations.Front.Fourth.screen_trace
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.shield
+BGT.Gap.Power.Rotations.Front.Fourth.Shield.trace
+BGT.Gap.Power.Rotations.Front.Fourth.Shield.transfer
+BGT.Gap.Power.Rotations.Front.Fourth.projected_clique
+BGT.Gap.Power.Rotations.Front.Fourth.FamilyRules.short
+BGT.Gap.Power.Rotations.Front.Fourth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.Fourth.clique_bill
+BGT.Gap.Power.Rotations.Front.Fourth.clique_cost
+BGT.Gap.Power.Rotations.Front.Fourth.Platform.signal
+BGT.Gap.Power.Rotations.Front.Fourth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.Fourth.Platform.retain
+BGT.Gap.Power.Rotations.Front.Fourth.RangePair.kept
+BGT.Gap.Power.Rotations.Front.Fourth.Platform.advance
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Fourth.maximum_net
+BGT.Gap.Power.Rotations.Front.Fourth.MaximumNet.cover
+BGT.Gap.Power.Rotations.Front.Fourth.MaximumNet.shift
+BGT.Gap.Power.Rotations.Front.Fourth.good_transitive
+BGT.Gap.Power.Rotations.Front.Fourth.rot_entry_shift
+BGT.Gap.Power.Rotations.Front.Fourth.finite_rotations
+BGT.Gap.Power.Rotations.Front.Fourth.sign_pair
+BGT.Gap.Power.Rotations.Front.Fourth.sign_exp
+BGT.Gap.Power.Rotations.Front.Fourth.sign_axis_norm
+BGT.Gap.Power.Rotations.Front.Fourth.axis_square
+BGT.Gap.Power.Rotations.Front.Fourth.sign_axis_exp
+BGT.Gap.Power.Rotations.Front.Fourth.sign_space
+BGT.Gap.Power.Rotations.Front.Fourth.cos_diag_inner
+BGT.Gap.Power.Rotations.Front.Fourth.rotate_pair
+BGT.Gap.Power.Rotations.Front.Fourth.rotate_cosine
+BGT.Gap.Power.Rotations.Front.Fourth.double_cos_op
+BGT.Gap.Power.Rotations.Front.Fourth.cosine_double
+BGT.Gap.Power.Rotations.Front.Fourth.cos_kernel_pos
+BGT.Gap.Power.Rotations.Front.Fourth.cos_kernel_diag
+BGT.Gap.Power.Rotations.Front.Fourth.cosine_compare
+BGT.Gap.Power.Rotations.Front.Fourth.cos_kernel_near
+BGT.Gap.Power.Rotations.Front.Fourth.cos_weight_unit
+BGT.Gap.Power.Rotations.Front.Fourth.cos_weight_sum
+BGT.Gap.Power.Rotations.Front.Fourth.cos_projected
+BGT.Gap.Power.Rotations.Front.Fourth.cos_weight_power
+BGT.Gap.Power.Rotations.Front.Fourth.lag_part
+BGT.Gap.Power.Rotations.Front.Fourth.lag_both
+BGT.Gap.Power.Rotations.Front.Fourth.lag_total
+BGT.Gap.Power.Rotations.Front.Fourth.swap_double
+BGT.Gap.Power.Rotations.Front.Fourth.cos_energy
+BGT.Gap.Power.Rotations.Front.Fourth.cut_close
+BGT.Gap.Power.Rotations.Front.Fourth.spec_near
+BGT.Gap.Power.Rotations.Front.Fourth.spec_apart
+BGT.Gap.Power.Rotations.Front.Fourth.fit_floor
+BGT.Gap.Power.Rotations.Front.Fourth.fit_ceiling
+BGT.Gap.Power.Rotations.Front.Fourth.adjust
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.huge
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.up
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.down
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.dim
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.floor_log
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.dim_pos
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.top_log
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.order_low
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.order_high
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.small
+BGT.Gap.Power.Rotations.Front.Fourth.Adjusted.tight
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.adjusted
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.diffs
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.short_rows
+BGT.Gap.Power.Rotations.Front.Fourth.read_short
+BGT.Gap.Power.Rotations.Front.Fourth.square_rows
+BGT.Gap.Power.Rotations.Front.Fourth.range_comm
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Fourth.raw_gram
+BGT.Gap.Power.Rotations.Front.Fourth.raw_unit
+BGT.Gap.Power.Rotations.Front.Fourth.weighted_energy
+BGT.Gap.Power.Rotations.Front.Fourth.trace_loss
+BGT.Gap.Power.Rotations.Front.Fourth.tuple_energy
+BGT.Gap.Power.Rotations.Front.Fourth.Mixing.lower
+BGT.Gap.Power.Rotations.Front.Fourth.weight_vector
+BGT.Gap.Power.Rotations.Front.Fourth.mixture_mono
+BGT.Gap.Power.Rotations.Front.Fourth.Mixing.linear
+BGT.Gap.Power.Rotations.Front.Fourth.sq_inner_bound
+BGT.Gap.Power.Rotations.Front.Fourth.FrameBound.of_sum
+BGT.Gap.Power.Rotations.Front.Fourth.FrameBound.op
+BGT.Gap.Power.Rotations.Front.Fourth.Mixing.slices
+BGT.Gap.Power.Rotations.Front.Fourth.Mixing.frame
+BGT.Gap.Power.Rotations.Front.Fourth.Mixing.slots
+BGT.Gap.Power.Rotations.Front.Fourth.sum_inner_square
+BGT.Gap.Power.Rotations.Front.Fourth.operator_sum
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.row
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.column
+BGT.Gap.Power.Rotations.Front.Fourth.reverse_frame
+BGT.Gap.Power.Rotations.Front.Fourth.scalar_cut
+BGT.Gap.Power.Rotations.Front.Fourth.ThreeIndex.swap
+BGT.Gap.Power.Rotations.Front.Fourth.ThreeIndex.last
+BGT.Gap.Power.Rotations.Front.Fourth.ThreeIndex.coop
+BGT.Gap.Power.Rotations.Front.Fourth.ThreeIndex.bounds
+BGT.Gap.Power.Rotations.Front.Fourth.ThreeIndex.index
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.cuts
+BGT.Gap.Power.Rotations.Front.Fourth.ThreeIndex.sum
+BGT.Gap.Power.Rotations.Front.Fourth.ThreeIndex.energy
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.first_bound
+BGT.Gap.Power.Rotations.Front.Fourth.double_pairing
+BGT.Gap.Power.Rotations.Front.Fourth.double_vector
+BGT.Gap.Power.Rotations.Front.Fourth.double_left
+BGT.Gap.Power.Rotations.Front.Fourth.double_mass
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.direct
+BGT.Gap.Power.Rotations.Front.Fourth.hit_eval
+BGT.Gap.Power.Rotations.Front.Fourth.double_middle
+BGT.Gap.Power.Rotations.Front.Fourth.double_last
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.hit_total
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.middle
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.last
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.first_sq
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.next_sq
+BGT.Gap.Power.Rotations.Front.Fourth.double_flip
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.output
+BGT.Gap.Power.Rotations.Front.Fourth.lin_entry
+BGT.Gap.Power.Rotations.Front.Fourth.lin_norm
+BGT.Gap.Power.Rotations.Front.Fourth.double_first_vector
+BGT.Gap.Power.Rotations.Front.Fourth.double_second_vector
+BGT.Gap.Power.Rotations.Front.Fourth.double_third_vector
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.first_vector
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.middle_vector
+BGT.Gap.Power.Rotations.Front.Fourth.TripleFlat.last_vector
+BGT.Gap.Power.Rotations.Front.Fourth.tile_bound
+BGT.Gap.Power.Rotations.Front.Fourth.vector_cut
+BGT.Gap.Power.Rotations.Front.Fourth.trace_tilt
+BGT.Gap.Power.Rotations.Front.Fourth.trace_tilt_mean
+BGT.Gap.Power.Rotations.Front.Fourth.tilt_cov
+BGT.Gap.Power.Rotations.Front.Fourth.tilt_shrink
+BGT.Gap.Power.Rotations.Front.Fourth.mean_limit
+BGT.Gap.Power.Rotations.Front.Fourth.turn_pick
+BGT.Gap.Power.Rotations.Front.Fourth.orient_length
+BGT.Gap.Power.Rotations.Front.Fourth.orient_law
+BGT.Gap.Power.Rotations.Front.Fourth.orient_count
+BGT.Gap.Power.Rotations.Front.Fourth.orient_box
+BGT.Gap.Power.Rotations.Front.Fourth.clock_add
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.later
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.positive
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.orient
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.clock_slot
+BGT.Gap.Power.Rotations.Front.Fourth.tilt_fit
+BGT.Gap.Power.Rotations.Front.Fourth.normalize_fix
+BGT.Gap.Power.Rotations.Front.Fourth.net_reserve
+BGT.Gap.Power.Rotations.Front.Fourth.RangePair.cards
+BGT.Gap.Power.Rotations.Front.Fourth.unpack_size
+BGT.Gap.Power.Rotations.Front.Fourth.projected_turn
+BGT.Gap.Power.Rotations.Front.Fourth.projected_mean
+BGT.Gap.Power.Rotations.Front.Fourth.seed_algebra
+BGT.Gap.Power.Rotations.Front.Fourth.Shield.seed
+BGT.Gap.Power.Rotations.Front.Fourth.rate_first
+BGT.Gap.Power.Rotations.Front.Fourth.rate_long
+BGT.Gap.Power.Rotations.Front.Fourth.rate_middle
+BGT.Gap.Power.Rotations.Front.Fourth.odds_high
+BGT.Gap.Power.Rotations.Front.Fourth.odds_lower
+BGT.Gap.Power.Rotations.Front.Fourth.RangePair.conjugates
+BGT.Gap.Power.Rotations.Front.Fourth.Platform.boost
+BGT.Gap.Power.Rotations.Front.Fourth.Platform.amplify
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.gains
+BGT.Gap.Power.Rotations.Front.Fourth.Amplify.excludes
+BGT.Gap.Power.Rotations.Front.Fourth.prod_test
+BGT.Gap.Power.Rotations.Front.Fourth.prod_move
+BGT.Gap.Power.Rotations.Front.Fourth.stable_basic
+BGT.Gap.Power.Rotations.Front.Fourth.prod_after
+BGT.Gap.Power.Rotations.Front.Fourth.StableTest.after
+BGT.Gap.Power.Rotations.Front.Fourth.StableTest.before
+BGT.Gap.Power.Rotations.Front.Fourth.StableTest.mul
+BGT.Gap.Power.Rotations.Front.Fourth.StableTest.weaken
+BGT.Gap.Power.Rotations.Front.Fourth.StableTest.poly
+BGT.Gap.Power.Rotations.Front.Fourth.mean_atoms
+BGT.Gap.Power.Rotations.Front.Fourth.mixed_laws
+BGT.Gap.Power.Rotations.Front.Fourth.absorb_test
+BGT.Gap.Power.Rotations.Front.Fourth.StableTest.transfer
+BGT.Gap.Power.Rotations.Front.Fourth.travel_law
+BGT.Gap.Power.Rotations.Front.Fourth.TravelLaw.path
+BGT.Gap.Power.Rotations.Front.Fourth.height_cast
+BGT.Gap.Power.Rotations.Front.Fourth.height_pos
+BGT.Gap.Power.Rotations.Front.Fourth.height_le
+BGT.Gap.Power.Rotations.Front.Fourth.height_raise
+BGT.Gap.Power.Rotations.Front.Fourth.height_poly
+BGT.Gap.Power.Rotations.Front.Fourth.window_mono
+BGT.Gap.Power.Rotations.Front.Fourth.window_mul
+BGT.Gap.Power.Rotations.Front.Fourth.window_base
+BGT.Gap.Power.Rotations.Front.Fourth.travel_small
+BGT.Gap.Power.Rotations.Front.Fourth.travel_accuracy
+BGT.Gap.Power.Rotations.Front.Fourth.travel_span
+BGT.Gap.Power.Rotations.Front.Fourth.travel_atoms
+BGT.Gap.Power.Rotations.Front.Fourth.TravelLaw.weaken
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.travel
+BGT.Gap.Power.Rotations.Front.Fourth.tail_trace_data
+BGT.Gap.Power.Rotations.Front.Fourth.tail_trace_bounds
+BGT.Gap.Power.Rotations.Front.Fourth.tail_trace_lower
+BGT.Gap.Power.Rotations.Front.Fourth.cross_short
+BGT.Gap.Power.Rotations.Front.Fourth.cross_test
+BGT.Gap.Power.Rotations.Front.Fourth.gauge_test
+BGT.Gap.Power.Rotations.Front.Fourth.charged_test
+BGT.Gap.Power.Rotations.Front.Fourth.charged_pos
+BGT.Gap.Power.Rotations.Front.Fourth.charged_pay
+BGT.Gap.Power.Rotations.Front.Fourth.charged_bound
+BGT.Gap.Power.Rotations.Front.Fourth.charged_low
+BGT.Gap.Power.Rotations.Front.Fourth.draw_weights
+BGT.Gap.Power.Rotations.Front.Fourth.weights_total
+BGT.Gap.Power.Rotations.Front.Fourth.shift_first
+BGT.Gap.Power.Rotations.Front.Fourth.rare_bound
+BGT.Gap.Power.Rotations.Front.Fourth.draw_pay
+BGT.Gap.Power.Rotations.Front.Fourth.draw_shift
+BGT.Gap.Power.Rotations.Front.Fourth.draw_absorb
+BGT.Gap.Power.Rotations.Front.Fourth.weight_price
+BGT.Gap.Power.Rotations.Front.Fourth.travel_margin
+BGT.Gap.Power.Rotations.Front.Fourth.tail_margin
+BGT.Gap.Power.Rotations.Front.Fourth.tilt_window
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.weighted
+BGT.Gap.Power.Rotations.Front.Fourth.FieldData.turning
+BGT.Gap.Power.Rotations.Front.Fourth.quiet_pair
+BGT.Gap.Power.Rotations.Front.Fourth.end_record
+BGT.Gap.Power.Rotations.Front.Fourth.Turning.repeat
+BGT.Gap.Power.Rotations.Front.Fourth.turn_small
+BGT.Gap.Power.Rotations.Front.Fourth.turn_fee_fit
+BGT.Gap.Power.Rotations.Front.Fourth.turn_close
+BGT.Gap.Power.Rotations.Front.Fourth.factor_close
+BGT.Gap.Power.Rotations.Front.Fourth.Turning.no_records
+BGT.Gap.Power.Rotations.Front.Fourth.Turning.rotated
+BGT.Gap.Power.Rotations.Front.Fourth.turn_norm
+BGT.Gap.Power.Rotations.Front.Fourth.error_reversed
+BGT.Gap.Power.Rotations.Front.Fourth.turn_first
+BGT.Gap.Power.Rotations.Front.Fourth.turn_pair
+BGT.Gap.Power.Rotations.Front.Fourth.near_positive
+BGT.Gap.Power.Rotations.Front.Fourth.turn_lower
+BGT.Gap.Power.Rotations.Front.Fourth.comm_pairing
+BGT.Gap.Power.Rotations.Front.Fourth.error_offset
+BGT.Gap.Power.Rotations.Front.Fourth.turn_reverse
+BGT.Gap.Power.Rotations.Front.Fourth.turn_word
+BGT.Gap.Power.Rotations.Front.Fourth.inner_word
+BGT.Gap.Power.Rotations.Front.Fourth.inner_offset
+BGT.Gap.Power.Rotations.Front.Fourth.inner_error
+BGT.Gap.Power.Rotations.Front.Fourth.OnBall.relax
+BGT.Gap.Power.Rotations.Front.Fourth.OnBall.mul
+BGT.Gap.Power.Rotations.Front.Fourth.OnBall.inv
+BGT.Gap.Power.Rotations.Front.Fourth.OnBall.conj
+BGT.Gap.Power.Rotations.Front.Fourth.BallWord.relax
+BGT.Gap.Power.Rotations.Front.Fourth.BallWord.turn
+BGT.Gap.Power.Rotations.Front.Fourth.OnBall.turn
+BGT.Gap.Power.Rotations.Front.Fourth.turn_scale
+BGT.Gap.Power.Rotations.Front.Fourth.turn_recover
+BGT.Gap.Power.Rotations.Front.Fourth.turn_induction
+BGT.Gap.Power.Rotations.Front.Fourth.turn_depth
+BGT.Gap.Power.Rotations.Front.Fourth.turn_price
+BGT.Gap.Power.Rotations.Front.Fourth.turn_root
+BGT.Gap.Power.Rotations.Front.Fourth.gram_collision
+BGT.Gap.Power.Rotations.Front.Fourth.orbit_inner
+BGT.Gap.Power.Rotations.Front.Fourth.orbit_collision
+BGT.Gap.Power.Rotations.Front.Fourth.diff_turn
+BGT.Gap.Power.Rotations.Front.Fourth.residual_step
+BGT.Gap.Power.Rotations.Front.Fourth.residual_single
+BGT.Gap.Power.Rotations.Front.Fourth.turn_residual_norm
+BGT.Gap.Power.Rotations.Front.Fourth.diff_trace
+BGT.Gap.Power.Rotations.Front.Fourth.residual_trace
+BGT.Gap.Power.Rotations.Front.Fourth.turn_correlation
+BGT.Gap.Power.Rotations.Front.Fourth.turn_collision
+BGT.Gap.Power.Rotations.Front.Fourth.turn_absorb
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.turn_tiny
+BGT.Gap.Power.Rotations.Front.Fourth.twirl_price
+BGT.Gap.Power.Rotations.Front.Fourth.Shield.twirl
+BGT.Gap.Power.Rotations.Front.Fourth.field_project
+BGT.Gap.Power.Rotations.Front.Fourth.Shield.central
+BGT.Gap.Power.Rotations.Front.Fourth.carry_trace
+BGT.Gap.Power.Rotations.Front.Fourth.twirl_trace
+BGT.Gap.Power.Rotations.Front.Fourth.carry_sym
+BGT.Gap.Power.Rotations.Front.Fourth.twirl_sym
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.real
+BGT.Gap.Power.Rotations.Front.Fourth.LineScalar.product_trace
+BGT.Gap.Power.Rotations.Front.Fourth.trace_small_side
+BGT.Gap.Power.Rotations.Front.Fourth.corner_error
+BGT.Gap.Power.Rotations.Front.Fourth.trace_near
+BGT.Gap.Power.Rotations.Front.Fourth.trace_factor
+BGT.Gap.Power.Rotations.Front.Fourth.projection_lower
+BGT.Gap.Power.Rotations.Front.Fourth.Shield.factors
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.platform
+BGT.Gap.Power.Rotations.Front.Fourth.carryOp_bound
+BGT.Gap.Power.Rotations.Front.Fourth.carryOp_change
+BGT.Gap.Power.Rotations.Front.Fourth.carryOp_shift
+BGT.Gap.Power.Rotations.Front.Fourth.carryOp_mean
+BGT.Gap.Power.Rotations.Front.Fourth.carryOp_fix
+BGT.Gap.Power.Rotations.Front.Fourth.twirl_contract
+BGT.Gap.Power.Rotations.Front.Fourth.twirl_fix
+BGT.Gap.Power.Rotations.Front.Fourth.twirl_expand
+BGT.Gap.Power.Rotations.Front.Fourth.carry_entry
+BGT.Gap.Power.Rotations.Front.Fourth.carry_average
+BGT.Gap.Power.Rotations.Front.Fourth.LeftMoments.degree_two
+BGT.Gap.Power.Rotations.Front.Fourth.mean_carry_close
+BGT.Gap.Power.Rotations.Front.Fourth.carry_perturb
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.admissible_error
+BGT.Gap.Power.Rotations.Front.Fourth.line_fit
+BGT.Gap.Power.Rotations.Front.Fourth.sign_distance
+BGT.Gap.Power.Rotations.Front.Fourth.restrict_op
+BGT.Gap.Power.Rotations.Front.Fourth.scalar_approx
+BGT.Gap.Power.Rotations.Front.Fourth.comm_shift
+BGT.Gap.Power.Rotations.Front.Fourth.Shield.scalar
+BGT.Gap.Power.Rotations.Front.Fourth.slot_acts
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.moving_slots
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.pair
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.gate
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.masked
+BGT.Gap.Power.Rotations.Front.Fourth.TwoIndex.project
+BGT.Gap.Power.Rotations.Front.Fourth.front_error
+BGT.Gap.Power.Rotations.Front.Fourth.swap_action
+BGT.Gap.Power.Rotations.Front.Fourth.clip_sides
+BGT.Gap.Power.Rotations.Front.Fourth.clip_error
+BGT.Gap.Power.Rotations.Front.Fourth.clip_comm
+BGT.Gap.Power.Rotations.Front.Fourth.first_packed
+BGT.Gap.Power.Rotations.Front.Fourth.motion_regroup
+BGT.Gap.Power.Rotations.Front.Fourth.motion_mask
+BGT.Gap.Power.Rotations.Front.Fourth.Steady.mask
+BGT.Gap.Power.Rotations.Front.Fourth.masked_energy
+BGT.Gap.Power.Rotations.Front.Fourth.two_masks
+BGT.Gap.Power.Rotations.Front.Fourth.Steady.twice
+BGT.Gap.Power.Rotations.Front.Fourth.raw_transport
+BGT.Gap.Power.Rotations.Front.Fourth.raw_clip
+BGT.Gap.Power.Rotations.Front.Fourth.raw_harmonic
+BGT.Gap.Power.Rotations.Front.Fourth.raw_rows
+BGT.Gap.Power.Rotations.Front.Fourth.reframe_rows_off
+BGT.Gap.Power.Rotations.Front.Fourth.one_mask
+BGT.Gap.Power.Rotations.Front.Fourth.one_purity
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.one_variance
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.force_triple
+BGT.Gap.Power.Rotations.Front.Fourth.WindowAt.reduce
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.tight
+BGT.Gap.Power.Rotations.Front.Fourth.wide_budget
+BGT.Gap.Power.Rotations.Front.Fourth.Selected.wide_small
+BGT.Gap.Power.Rotations.Front.Fourth.in_range
+BGT.Gap.Power.Rotations.Front.Fourth.range_one
+BGT.Gap.Power.Rotations.Front.Fourth.range_letter
+BGT.Gap.Power.Rotations.Front.Fourth.range_le
+BGT.Gap.Power.Rotations.Front.Fourth.range_inv
+BGT.Gap.Power.Rotations.Front.Fourth.range_mul
+BGT.Gap.Power.Rotations.Front.Fourth.range_act
+BGT.Gap.Power.Rotations.Front.Fourth.range_pow
+BGT.Gap.Power.Rotations.Front.Fourth.range_normal
+BGT.Gap.Power.Rotations.Front.Fourth.best_net
+BGT.Gap.Power.Rotations.Front.Fourth.BestNet.positive
+BGT.Gap.Power.Rotations.Front.Fourth.range_volume
+BGT.Gap.Power.Rotations.Front.Fourth.slow_double
+BGT.Gap.Power.Rotations.Front.Fourth.slow_interval
+BGT.Gap.Power.Rotations.Front.Fourth.span_window
+BGT.Gap.Power.Rotations.Front.Fourth.cost_under
+BGT.Gap.Power.Rotations.Front.Fourth.slow_window
+BGT.Gap.Power.Rotations.Front.Fourth.BestNet.enough
+BGT.Gap.Power.Rotations.Front.Fourth.BestNet.ceiling
+BGT.Gap.Power.Rotations.Front.Fourth.FieldDesign.pair
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.retained
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.diff
+BGT.Gap.Power.Rotations.Front.Sixth.vacant_ne
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.combine
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.single
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.flip
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.across
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.masked_bound
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.small_tests
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.many_tests
+BGT.Gap.Power.Rotations.Front.Sixth.eigen_nest
+BGT.Gap.Power.Rotations.Front.Sixth.aligned_index
+BGT.Gap.Power.Rotations.Front.Sixth.align_two
+BGT.Gap.Power.Rotations.Front.Sixth.aligned_extra_count
+BGT.Gap.Power.Rotations.Front.Sixth.smaller_trace
+BGT.Gap.Power.Rotations.Front.Sixth.supported_fee
+BGT.Gap.Power.Rotations.Front.Sixth.grid_mixed
+BGT.Gap.Power.Rotations.Front.Sixth.grid_light
+BGT.Gap.Power.Rotations.Front.Sixth.arc_bill
+BGT.Gap.Power.Rotations.Front.Sixth.arc_light
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.window
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Sixth.row_price
+BGT.Gap.Power.Rotations.Front.Sixth.thin_price
+BGT.Gap.Power.Rotations.Front.Sixth.long_light
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.arc
+BGT.Gap.Power.Rotations.Front.Sixth.near_pair
+BGT.Gap.Power.Rotations.Front.Sixth.adjoint_test
+BGT.Gap.Power.Rotations.Front.Sixth.adjoint_witness
+BGT.Gap.Power.Rotations.Front.Sixth.shift_pair
+BGT.Gap.Power.Rotations.Front.Sixth.back_op
+BGT.Gap.Power.Rotations.Front.Sixth.adjoint_estimate
+BGT.Gap.Power.Rotations.Front.Sixth.pair_fourth
+BGT.Gap.Power.Rotations.Front.Sixth.pair_margin
+BGT.Gap.Power.Rotations.Front.Sixth.BallWord.inv
+BGT.Gap.Power.Rotations.Front.Sixth.BallWord.conj
+BGT.Gap.Power.Rotations.Front.Sixth.shifted_size
+BGT.Gap.Power.Rotations.Front.Sixth.BallWord.near_conjugates
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.near_off
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.near_both
+BGT.Gap.Power.Rotations.Front.Sixth.subtract_columns
+BGT.Gap.Power.Rotations.Front.Sixth.turn_control
+BGT.Gap.Power.Rotations.Front.Sixth.fixed_ball_margin
+BGT.Gap.Power.Rotations.Front.Sixth.near_span
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.short_to_law
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.ball_start
+BGT.Gap.Power.Rotations.Front.Sixth.BallWord.initial
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.quiet_ball
+BGT.Gap.Power.Rotations.Front.Sixth.band_mem
+BGT.Gap.Power.Rotations.Front.Sixth.band_point
+BGT.Gap.Power.Rotations.Front.Sixth.band_id_bound
+BGT.Gap.Power.Rotations.Front.Sixth.band_mass_sum
+BGT.Gap.Power.Rotations.Front.Sixth.band_card_sum
+BGT.Gap.Power.Rotations.Front.Sixth.band_loss_iff
+BGT.Gap.Power.Rotations.Front.Sixth.band_loss_sum
+BGT.Gap.Power.Rotations.Front.Sixth.band_pay
+BGT.Gap.Power.Rotations.Front.Sixth.band_pay_total
+BGT.Gap.Power.Rotations.Front.Sixth.band_pay_trace
+BGT.Gap.Power.Rotations.Front.Sixth.band_square_cost
+BGT.Gap.Power.Rotations.Front.Sixth.band_square_trace
+BGT.Gap.Power.Rotations.Front.Sixth.band_trace_square
+BGT.Gap.Power.Rotations.Front.Sixth.band_loss_bound
+BGT.Gap.Power.Rotations.Front.Sixth.angle_band_near
+BGT.Gap.Power.Rotations.Front.Sixth.angle_band_loss
+BGT.Gap.Power.Rotations.Front.Sixth.band_dimension
+BGT.Gap.Power.Rotations.Front.Sixth.band_separation
+BGT.Gap.Power.Rotations.Front.Sixth.band_correct
+BGT.Gap.Power.Rotations.Front.Sixth.band_cos_comm
+BGT.Gap.Power.Rotations.Front.Sixth.band_comm
+BGT.Gap.Power.Rotations.Front.Sixth.Tracks.inv
+BGT.Gap.Power.Rotations.Front.Sixth.Tracks.mul
+BGT.Gap.Power.Rotations.Front.Sixth.Tracks.increase
+BGT.Gap.Power.Rotations.Front.Sixth.Tracks.id
+BGT.Gap.Power.Rotations.Front.Sixth.image_word
+BGT.Gap.Power.Rotations.Front.Sixth.image_apart
+BGT.Gap.Power.Rotations.Front.Sixth.image_step
+BGT.Gap.Power.Rotations.Front.Sixth.one_band_step
+BGT.Gap.Power.Rotations.Front.Sixth.BandPlan.miss
+BGT.Gap.Power.Rotations.Front.Sixth.BandPlan.ascend
+BGT.Gap.Power.Rotations.Front.Sixth.Tracks.norm
+BGT.Gap.Power.Rotations.Front.Sixth.matrix_compare
+BGT.Gap.Power.Rotations.Front.Sixth.hs_compare
+BGT.Gap.Power.Rotations.Front.Sixth.HasLifts.pow
+BGT.Gap.Power.Rotations.Front.Sixth.HasLifts.sym
+BGT.Gap.Power.Rotations.Front.Sixth.BandPlan.span_pos
+BGT.Gap.Power.Rotations.Front.Sixth.cell_total_length
+BGT.Gap.Power.Rotations.Front.Sixth.cell_correction
+BGT.Gap.Power.Rotations.Front.Sixth.BandPlan.FitsCell.diameter
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.band_cap
+BGT.Gap.Power.Rotations.Front.Sixth.Stage.powers
+BGT.Gap.Power.Rotations.Front.Sixth.Stage.room
+BGT.Gap.Power.Rotations.Front.Sixth.Stage.money
+BGT.Gap.Power.Rotations.Front.Sixth.Stage.stable
+BGT.Gap.Power.Rotations.Front.Sixth.Stage.scalar
+BGT.Gap.Power.Rotations.Front.Sixth.Stage.margin
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.remain
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.cost
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.size
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.cells_all
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.cells
+BGT.Gap.Power.Rotations.Front.Sixth.field_slack
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.time
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.capacity
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.constrained
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.family
+BGT.Gap.Power.Rotations.Front.Sixth.capture_scale
+BGT.Gap.Power.Rotations.Front.Sixth.field_capture
+BGT.Gap.Power.Rotations.Front.Sixth.reverse_in
+BGT.Gap.Power.Rotations.Front.Sixth.corrected_separation
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.band_packing
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.cell_count
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.cell_net
+BGT.Gap.Power.Rotations.Front.Sixth.bands_from_powers
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.many_conjugates
+BGT.Gap.Power.Rotations.Front.Sixth.lone_eq
+BGT.Gap.Power.Rotations.Front.Sixth.lone_chart
+BGT.Gap.Power.Rotations.Front.Sixth.Listed.coord
+BGT.Gap.Power.Rotations.Front.Sixth.Listed.energy
+BGT.Gap.Power.Rotations.Front.Sixth.lone_three
+BGT.Gap.Power.Rotations.Front.Sixth.Listed.twin
+BGT.Gap.Power.Rotations.Front.Sixth.twin_support
+BGT.Gap.Power.Rotations.Front.Sixth.choose_pair
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.swap
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.read
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.listed
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.source_energy
+BGT.Gap.Power.Rotations.Front.Sixth.columns_energy
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.mixing
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.rigid
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.quiet
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.limits
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.reserve
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.limit
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.capture
+BGT.Gap.Power.Rotations.Front.Sixth.simultaneous
+BGT.Gap.Power.Rotations.Front.Sixth.small_fixed
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.probe
+BGT.Gap.Power.Rotations.Front.Sixth.deficit_limit
+BGT.Gap.Power.Rotations.Front.Sixth.deficit_step
+BGT.Gap.Power.Rotations.Front.Sixth.deficit_base
+BGT.Gap.Power.Rotations.Front.Sixth.SquareStep.descend
+BGT.Gap.Power.Rotations.Front.Sixth.Shield.strong
+BGT.Gap.Power.Rotations.Front.Sixth.SquareStep.high
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.remaining
+BGT.Gap.Power.Rotations.Front.Sixth.detect_first
+BGT.Gap.Power.Rotations.Front.Sixth.detect_matrix
+BGT.Gap.Power.Rotations.Front.Sixth.detect_rank
+BGT.Gap.Power.Rotations.Front.Sixth.detect_card
+BGT.Gap.Power.Rotations.Front.Sixth.detect_decay
+BGT.Gap.Power.Rotations.Front.Sixth.detect_scale
+BGT.Gap.Power.Rotations.Front.Sixth.detect_resonant
+BGT.Gap.Power.Rotations.Front.Sixth.rebase_inv
+BGT.Gap.Power.Rotations.Front.Sixth.detect_pair
+BGT.Gap.Power.Rotations.Front.Sixth.detect_hit
+BGT.Gap.Power.Rotations.Front.Sixth.return_net
+BGT.Gap.Power.Rotations.Front.Sixth.return_metric
+BGT.Gap.Power.Rotations.Front.Sixth.return_cap
+BGT.Gap.Power.Rotations.Front.Sixth.FamilyRules.restrict
+BGT.Gap.Power.Rotations.Front.Sixth.FamilyRules.thin
+BGT.Gap.Power.Rotations.Front.Sixth.move_index
+BGT.Gap.Power.Rotations.Front.Sixth.range_pair
+BGT.Gap.Power.Rotations.Front.Sixth.Platform.mid
+BGT.Gap.Power.Rotations.Front.Sixth.Platform.rules
+BGT.Gap.Power.Rotations.Front.Sixth.scaled_factor
+BGT.Gap.Power.Rotations.Front.Sixth.scaled_unit
+BGT.Gap.Power.Rotations.Front.Sixth.scaled_dot
+BGT.Gap.Power.Rotations.Front.Sixth.scaled_pair
+BGT.Gap.Power.Rotations.Front.Sixth.scaled_square
+BGT.Gap.Power.Rotations.Front.Sixth.scaled_mean
+BGT.Gap.Power.Rotations.Front.Sixth.projected_mass
+BGT.Gap.Power.Rotations.Front.Sixth.start_count
+BGT.Gap.Power.Rotations.Front.Sixth.FamilyRules.start
+BGT.Gap.Power.Rotations.Front.Sixth.lead_small
+BGT.Gap.Power.Rotations.Front.Sixth.level_nn
+BGT.Gap.Power.Rotations.Front.Sixth.level_le
+BGT.Gap.Power.Rotations.Front.Sixth.level_eq
+BGT.Gap.Power.Rotations.Front.Sixth.dot_mean
+BGT.Gap.Power.Rotations.Front.Sixth.score_center
+BGT.Gap.Power.Rotations.Front.Sixth.first_average
+BGT.Gap.Power.Rotations.Front.Sixth.second_average
+BGT.Gap.Power.Rotations.Front.Sixth.carry_flip
+BGT.Gap.Power.Rotations.Front.Sixth.forecast_exact
+BGT.Gap.Power.Rotations.Front.Sixth.ratio_sym
+BGT.Gap.Power.Rotations.Front.Sixth.ratio_trace
+BGT.Gap.Power.Rotations.Front.Sixth.max_mark
+BGT.Gap.Power.Rotations.Front.Sixth.max_pair
+BGT.Gap.Power.Rotations.Front.Sixth.ratio_eval
+BGT.Gap.Power.Rotations.Front.Sixth.ratio_exact
+BGT.Gap.Power.Rotations.Front.Sixth.middle_algebra
+BGT.Gap.Power.Rotations.Front.Sixth.TraceFactors.lower
+BGT.Gap.Power.Rotations.Front.Sixth.ratio_word
+BGT.Gap.Power.Rotations.Front.Sixth.middle_choice
+BGT.Gap.Power.Rotations.Front.Sixth.prediction_flat
+BGT.Gap.Power.Rotations.Front.Sixth.predict_round
+BGT.Gap.Power.Rotations.Front.Sixth.predict_fibre
+BGT.Gap.Power.Rotations.Front.Sixth.forecast_bucket
+BGT.Gap.Power.Rotations.Front.Sixth.forecast_large
+BGT.Gap.Power.Rotations.Front.Sixth.forecast_gain
+BGT.Gap.Power.Rotations.Front.Sixth.within_window
+BGT.Gap.Power.Rotations.Front.Sixth.round_window
+BGT.Gap.Power.Rotations.Front.Sixth.energy_precision
+BGT.Gap.Power.Rotations.Front.Sixth.energy_pay
+BGT.Gap.Power.Rotations.Front.Sixth.energy_noise
+BGT.Gap.Power.Rotations.Front.Sixth.score_values
+BGT.Gap.Power.Rotations.Front.Sixth.ascend_projected
+BGT.Gap.Power.Rotations.Front.Sixth.level_mean
+BGT.Gap.Power.Rotations.Front.Sixth.level_gap
+BGT.Gap.Power.Rotations.Front.Sixth.charge_bound
+BGT.Gap.Power.Rotations.Front.Sixth.charge_three
+BGT.Gap.Power.Rotations.Front.Sixth.projected_rounds
+BGT.Gap.Power.Rotations.Front.Sixth.net_recoup
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.spread_remaining
+BGT.Gap.Power.Rotations.Front.Sixth.WaveGrid.size
+BGT.Gap.Power.Rotations.Front.Sixth.WaveGrid.unit
+BGT.Gap.Power.Rotations.Front.Sixth.WaveGrid.total
+BGT.Gap.Power.Rotations.Front.Sixth.signal_short
+BGT.Gap.Power.Rotations.Front.Sixth.wave_bounds
+BGT.Gap.Power.Rotations.Front.Sixth.wave_step
+BGT.Gap.Power.Rotations.Front.Sixth.wave_cost
+BGT.Gap.Power.Rotations.Front.Sixth.WaveGrid.fees
+BGT.Gap.Power.Rotations.Front.Sixth.WaveGrid.energy
+BGT.Gap.Power.Rotations.Front.Sixth.WaveGrid.large
+BGT.Gap.Power.Rotations.Front.Sixth.wave_focus
+BGT.Gap.Power.Rotations.Front.Sixth.shadow_zero
+BGT.Gap.Power.Rotations.Front.Sixth.shadow_realTr
+BGT.Gap.Power.Rotations.Front.Sixth.band_exact
+BGT.Gap.Power.Rotations.Front.Sixth.line_vector
+BGT.Gap.Power.Rotations.Front.Sixth.outside_subtract
+BGT.Gap.Power.Rotations.Front.Sixth.uniform_scalar
+BGT.Gap.Power.Rotations.Front.Sixth.frame_right_bound
+BGT.Gap.Power.Rotations.Front.Sixth.frame_complement
+BGT.Gap.Power.Rotations.Front.Sixth.scalar_residual
+BGT.Gap.Power.Rotations.Front.Sixth.external_orthogonal
+BGT.Gap.Power.Rotations.Front.Sixth.external_le
+BGT.Gap.Power.Rotations.Front.Sixth.relative_offset
+BGT.Gap.Power.Rotations.Front.Sixth.external_gap
+BGT.Gap.Power.Rotations.Front.Sixth.relative_bound
+BGT.Gap.Power.Rotations.Front.Sixth.relative_small
+BGT.Gap.Power.Rotations.Front.Sixth.external_absorb
+BGT.Gap.Power.Rotations.Front.Sixth.external_price
+BGT.Gap.Power.Rotations.Front.Sixth.range_turn
+BGT.Gap.Power.Rotations.Front.Sixth.external_rank
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.external_comm
+BGT.Gap.Power.Rotations.Front.Sixth.Shield.approx
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.residual
+BGT.Gap.Power.Rotations.Front.Sixth.Remains.scalar
+BGT.Gap.Power.Rotations.Front.Sixth.comm_dot
+BGT.Gap.Power.Rotations.Front.Sixth.comm_one
+BGT.Gap.Power.Rotations.Front.Sixth.comm_close
+BGT.Gap.Power.Rotations.Front.Sixth.comm_center
+BGT.Gap.Power.Rotations.Front.Sixth.comm_square
+BGT.Gap.Power.Rotations.Front.Sixth.comm_gain
+BGT.Gap.Power.Rotations.Front.Sixth.comm_atom
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.spreads
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.simultaneous
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.track_all
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.lifted
+BGT.Gap.Power.Rotations.Front.Sixth.long_limits
+BGT.Gap.Power.Rotations.Front.Sixth.reach_lower
+BGT.Gap.Power.Rotations.Front.Sixth.reach_cost
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.long
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.long_fit
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.fine
+BGT.Gap.Power.Rotations.Front.Sixth.Chosen.long_cover
+BGT.Gap.Power.Rotations.Front.Sixth.band_quad
+BGT.Gap.Power.Rotations.Front.Sixth.trace_band
+BGT.Gap.Power.Rotations.Front.Sixth.band_rank
+BGT.Gap.Power.Rotations.Front.Sixth.band_spread
+BGT.Gap.Power.Rotations.Front.Sixth.pass_budget
+BGT.Gap.Power.Rotations.Front.Sixth.pass_room
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.wide_spread
+BGT.Gap.Power.Rotations.Front.Sixth.Steady.relax
+BGT.Gap.Power.Rotations.Front.Sixth.Steady.tracks
+BGT.Gap.Power.Rotations.Front.Sixth.Steady.first
+BGT.Gap.Power.Rotations.Front.Sixth.Steady.pairs
+BGT.Gap.Power.Rotations.Front.Sixth.Steady.twin
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.time_cost
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.steady_triple
+BGT.Gap.Power.Rotations.Front.Sixth.full_screen
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.forbid_cuts
+BGT.Gap.Power.Rotations.Front.Sixth.shrink_record
+BGT.Gap.Power.Rotations.Front.Sixth.fix_matrix
+BGT.Gap.Power.Rotations.Front.Sixth.matrix_fee
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.matrix_space
+BGT.Gap.Power.Rotations.Front.Sixth.lg_adjoint
+BGT.Gap.Power.Rotations.Front.Sixth.rg_adjoint
+BGT.Gap.Power.Rotations.Front.Sixth.crossed
+BGT.Gap.Power.Rotations.Front.Sixth.crossed_sum
+BGT.Gap.Power.Rotations.Front.Sixth.lg_add
+BGT.Gap.Power.Rotations.Front.Sixth.lg_sub
+BGT.Gap.Power.Rotations.Front.Sixth.rg_sum
+BGT.Gap.Power.Rotations.Front.Sixth.sign_square
+BGT.Gap.Power.Rotations.Front.Sixth.left_step
+BGT.Gap.Power.Rotations.Front.Sixth.right_step
+BGT.Gap.Power.Rotations.Front.Sixth.potential_step
+BGT.Gap.Power.Rotations.Front.Sixth.zero_vec
+BGT.Gap.Power.Rotations.Front.Sixth.fourth_sum_shift
+BGT.Gap.Power.Rotations.Front.Sixth.fourth_sum
+BGT.Gap.Power.Rotations.Front.Sixth.lg_inner
+BGT.Gap.Power.Rotations.Front.Sixth.lg_bound
+BGT.Gap.Power.Rotations.Front.Sixth.rg_bound
+BGT.Gap.Power.Rotations.Front.Sixth.vec_total
+BGT.Gap.Power.Rotations.Front.Sixth.gram_sum
+BGT.Gap.Power.Rotations.Front.Sixth.proj_sq
+BGT.Gap.Power.Rotations.Front.Sixth.proj_hs
+BGT.Gap.Power.Rotations.Front.Sixth.gproject
+BGT.Gap.Power.Rotations.Front.Sixth.proj_decomp
+BGT.Gap.Power.Rotations.Front.Sixth.ApproxRank.quadratic
+BGT.Gap.Power.Rotations.Front.Sixth.ApproxRank.rescale
+BGT.Gap.Power.Rotations.Front.Sixth.ApproxRank.shrink
+BGT.Gap.Power.Rotations.Front.Sixth.rank_all
+BGT.Gap.Power.Rotations.Front.Sixth.rank_line
+BGT.Gap.Power.Rotations.Front.Sixth.rank_mass
+BGT.Gap.Power.Rotations.Front.Sixth.fourth_mass
+BGT.Gap.Power.Rotations.Front.Sixth.close_with_fee
+BGT.Gap.Power.Rotations.Front.Sixth.dim_ceiling
+BGT.Gap.Power.Rotations.Front.Sixth.growing_tail
+BGT.Gap.Power.Rotations.Front.Sixth.growing_dust
+BGT.Gap.Power.Rotations.Front.Sixth.growing_price
+BGT.Gap.Power.Rotations.Front.Sixth.growing_probes
+BGT.Gap.Power.Rotations.Front.Sixth.growing_rate
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.growing_sum
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.high_residual
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.full_removal
+BGT.Gap.Power.Rotations.Front.Sixth.round_grid
+BGT.Gap.Power.Rotations.Front.Sixth.grid_lower
+BGT.Gap.Power.Rotations.Front.Sixth.cover_weaken
+BGT.Gap.Power.Rotations.Front.Sixth.price_array
+BGT.Gap.Power.Rotations.Front.Sixth.Earlier.grid
+BGT.Gap.Power.Rotations.Front.Sixth.Prior.grid
+BGT.Gap.Power.Rotations.Front.Sixth.poly_log_cutoff
+BGT.Gap.Power.Rotations.Front.Sixth.probe_cutoff
+BGT.Gap.Power.Rotations.Front.Sixth.probe_degree
+BGT.Gap.Power.Rotations.Front.Sixth.probe_depth
+BGT.Gap.Power.Rotations.Front.Sixth.probe_enough
+BGT.Gap.Power.Rotations.Front.Sixth.probe_pulse
+BGT.Gap.Power.Rotations.Front.Sixth.GridCovers.ready
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.grid_count
+BGT.Gap.Power.Rotations.Front.Sixth.band_bill
+BGT.Gap.Power.Rotations.Front.Sixth.Prior.middle_bill
+BGT.Gap.Power.Rotations.Front.Sixth.Prior.long_bill
+BGT.Gap.Power.Rotations.Front.Sixth.Prior.first_bill
+BGT.Gap.Power.Rotations.Front.Sixth.light_power
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.count_light
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.first_count
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.both_counts
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.counts
+BGT.Gap.Power.Rotations.Front.Sixth.ProbeSpace.large
+BGT.Gap.Power.Rotations.Front.Sixth.grid_count_le
+BGT.Gap.Power.Rotations.Front.Sixth.grid_bound
+BGT.Gap.Power.Rotations.Front.Sixth.grid_last_base
+BGT.Gap.Power.Rotations.Front.Sixth.grid_overhead
+BGT.Gap.Power.Rotations.Front.Sixth.grid_cost
+BGT.Gap.Power.Rotations.Front.Sixth.grid_last
+BGT.Gap.Power.Rotations.Front.Sixth.grid_shrink
+BGT.Gap.Power.Rotations.Front.Sixth.grid_span
+BGT.Gap.Power.Rotations.Front.Sixth.grid_fine
+BGT.Gap.Power.Rotations.Front.Sixth.grid_macro
+BGT.Gap.Power.Rotations.Front.Sixth.grid_precision
+BGT.Gap.Power.Rotations.Front.Sixth.grid_fit
+BGT.Gap.Power.Rotations.Front.Sixth.grid_radius
+BGT.Gap.Power.Rotations.Front.Sixth.grid_numbers
+BGT.Gap.Power.Rotations.Front.Sixth.grid_savings
+BGT.Gap.Power.Rotations.Front.Sixth.grid_bits
+BGT.Gap.Power.Rotations.Front.Sixth.scalar_term
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.controls
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.precision
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.scalar
+BGT.Gap.Power.Rotations.Front.Sixth.left_hs
+BGT.Gap.Power.Rotations.Front.Sixth.remaining_angle
+BGT.Gap.Power.Rotations.Front.Sixth.relative_rows
+BGT.Gap.Power.Rotations.Front.Sixth.scalar_small
+BGT.Gap.Power.Rotations.Front.Sixth.harmonic_rank
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.mass_scale
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.harmonic
+BGT.Gap.Power.Rotations.Front.sixth_shape
+BGT.Gap.Power.Rotations.Front.sixth_profile
+BGT.Gap.Power.Rotations.Front.Case.sixth_hit
+BGT.Gap.Power.Rotations.Front.Sixth.pulse_ranks
+BGT.Gap.Power.Rotations.Front.Sixth.root_coeff
+BGT.Gap.Power.Rotations.Front.Sixth.noise_floor
+BGT.Gap.Power.Rotations.Front.Sixth.pulse_noise
+BGT.Gap.Power.Rotations.Front.Sixth.pulse_size
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.pulse_cut
+BGT.Gap.Power.Rotations.Front.Sixth.pulse_span
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.atom
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.pulse_pack
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.off_line
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.off_difference
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.line
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.comm
+BGT.Gap.Power.Rotations.Front.Sixth.line_scalar
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.stable_inserts
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.joint_tensor
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.joint_price
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.low_residual
+BGT.Gap.Power.Rotations.Front.Sixth.slot_defect
+BGT.Gap.Power.Rotations.Front.Sixth.poly_under
+BGT.Gap.Power.Rotations.Front.Sixth.cut_factor
+BGT.Gap.Power.Rotations.Front.Sixth.cut_flat
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.one_removal
+BGT.Gap.Power.Rotations.Front.Sixth.Removal.repeat
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.capture_price
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.low_removal
+BGT.Gap.Power.Rotations.Front.Sixth.repeat_price
+BGT.Gap.Power.Rotations.Front.Sixth.repeat_decay
+BGT.Gap.Power.Rotations.Front.Sixth.repeat_fit
+BGT.Gap.Power.Rotations.Front.Sixth.repeat_small
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.low_fit
+BGT.Gap.Power.Rotations.Front.Sixth.sign_list
+BGT.Gap.Power.Rotations.Front.Sixth.raw_total
+BGT.Gap.Power.Rotations.Front.Sixth.raw_cov
+BGT.Gap.Power.Rotations.Front.Sixth.variance_budget
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.sign_criterion
+BGT.Gap.Power.Rotations.Front.Sixth.trace_little
+BGT.Gap.Power.Rotations.Front.Sixth.flat_spread
+BGT.Gap.Power.Rotations.Front.Sixth.trace_shift
+BGT.Gap.Power.Rotations.Front.Sixth.nearby_spread
+BGT.Gap.Power.Rotations.Front.Sixth.flat_room
+BGT.Gap.Power.Rotations.Front.Sixth.shift_flat
+BGT.Gap.Power.Rotations.Front.Sixth.level_nonneg
+BGT.Gap.Power.Rotations.Front.Sixth.level_series
+BGT.Gap.Power.Rotations.Front.Sixth.screen_norm
+BGT.Gap.Power.Rotations.Front.Sixth.sign_sum
+BGT.Gap.Power.Rotations.Front.Sixth.few_probes
+BGT.Gap.Power.Rotations.Front.Sixth.few_budget
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.low_orders
+BGT.Gap.Power.Rotations.Front.Sixth.axis_energy
+BGT.Gap.Power.Rotations.Front.Sixth.axis_trace
+BGT.Gap.Power.Rotations.Front.Sixth.axis_cost
+BGT.Gap.Power.Rotations.Front.Sixth.axis_frame
+BGT.Gap.Power.Rotations.Front.Sixth.axis_smaller
+BGT.Gap.Power.Rotations.Front.Sixth.axis_keep
+BGT.Gap.Power.Rotations.Front.Sixth.SliceFlat.trim
+BGT.Gap.Power.Rotations.Front.Sixth.axis_gain
+BGT.Gap.Power.Rotations.Front.Sixth.cut_position
+BGT.Gap.Power.Rotations.Front.Sixth.square_cut
+BGT.Gap.Power.Rotations.Front.Sixth.normalized_square
+BGT.Gap.Power.Rotations.Front.Sixth.normal_square
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.no_square_fourth
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.no_square_listed
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.projected_slices
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.screened_bound
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.no_harmonic
+BGT.Gap.Power.Rotations.Front.Sixth.GramCost.vectors
+BGT.Gap.Power.Rotations.Front.Sixth.GramCost.combine
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.gram
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.slots_tight
+BGT.Gap.Power.Rotations.Front.Sixth.weighted_pair
+BGT.Gap.Power.Rotations.Front.Sixth.Mixing.recover
+BGT.Gap.Power.Rotations.Front.Sixth.mass_margin
+BGT.Gap.Power.Rotations.Front.Sixth.mass_motion
+BGT.Gap.Power.Rotations.Front.Sixth.mass_high
+BGT.Gap.Power.Rotations.Front.Sixth.Listed.square
+BGT.Gap.Power.Rotations.Front.Sixth.mass_pay
+BGT.Gap.Power.Rotations.Front.Sixth.mass_normalize
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.square
+BGT.Gap.Power.Rotations.Front.Sixth.Listed.reframed
+BGT.Gap.Power.Rotations.Front.Sixth.Listed.support
+BGT.Gap.Power.Rotations.Front.Sixth.Listed.fixed
+BGT.Gap.Power.Rotations.Front.Sixth.comm_complement
+BGT.Gap.Power.Rotations.Front.Sixth.Listed.trim
+BGT.Gap.Power.Rotations.Front.Sixth.Listed.spectral
+BGT.Gap.Power.Rotations.Front.Sixth.cell_small
+BGT.Gap.Power.Rotations.Front.Sixth.small_band_action
+BGT.Gap.Power.Rotations.Front.Sixth.conjugate_distance
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.cell_action
+BGT.Gap.Power.Rotations.Front.Sixth.band_axis
+BGT.Gap.Power.Rotations.Front.Sixth.band_orthogonal
+BGT.Gap.Power.Rotations.Front.Sixth.down_orthogonal
+BGT.Gap.Power.Rotations.Front.Sixth.band_vanish
+BGT.Gap.Power.Rotations.Front.Sixth.band_op_on
+BGT.Gap.Power.Rotations.Front.Sixth.band_op_mul
+BGT.Gap.Power.Rotations.Front.Sixth.band_op_one
+BGT.Gap.Power.Rotations.Front.Sixth.band_op_rev
+BGT.Gap.Power.Rotations.Front.Sixth.chart_sub
+BGT.Gap.Power.Rotations.Front.Sixth.mag_chart
+BGT.Gap.Power.Rotations.Front.Sixth.chart_surj
+BGT.Gap.Power.Rotations.Front.Sixth.row_action
+BGT.Gap.Power.Rotations.Front.Sixth.row_mul
+BGT.Gap.Power.Rotations.Front.Sixth.row_one
+BGT.Gap.Power.Rotations.Front.Sixth.row_reverse
+BGT.Gap.Power.Rotations.Front.Sixth.chart_axis
+BGT.Gap.Power.Rotations.Front.Sixth.motion_chart
+BGT.Gap.Power.Rotations.Front.Sixth.motion_stable
+BGT.Gap.Power.Rotations.Front.Sixth.band_distance_up
+BGT.Gap.Power.Rotations.Front.Sixth.band_distance_low
+BGT.Gap.Power.Rotations.Front.Sixth.motion_norm
+BGT.Gap.Power.Rotations.Front.Sixth.motion_restrict
+BGT.Gap.Power.Rotations.Front.Sixth.motion_square
+BGT.Gap.Power.Rotations.Front.Sixth.scale_energy
+BGT.Gap.Power.Rotations.Front.Sixth.FrameBound.scale
+BGT.Gap.Power.Rotations.Front.Sixth.scale_purity
+BGT.Gap.Power.Rotations.Front.Sixth.Steady.scale
+BGT.Gap.Power.Rotations.Front.Sixth.normalization
+BGT.Gap.Power.Rotations.Front.Sixth.normalization_margin
+BGT.Gap.Power.Rotations.Front.Sixth.ThreeIndex.card
+BGT.Gap.Power.Rotations.Front.Sixth.probe_large
+BGT.Gap.Power.Rotations.Front.Sixth.probe_power
+BGT.Gap.Power.Rotations.Front.Sixth.probe_fee
+BGT.Gap.Power.Rotations.Front.Sixth.probe_margin
+BGT.Gap.Power.Rotations.Front.Sixth.probes_short
+BGT.Gap.Power.Rotations.Front.Sixth.Turning.tracks
+BGT.Gap.Power.Rotations.Front.Sixth.Turning.probe_cell
+BGT.Gap.Power.Rotations.Front.Sixth.probe_output
+BGT.Gap.Power.Rotations.Front.Sixth.Visible.image
+BGT.Gap.Power.Rotations.Front.Sixth.image_record
+BGT.Gap.Power.Rotations.Front.Sixth.probe_resolution
+BGT.Gap.Power.Rotations.Front.Sixth.probe_factor
+BGT.Gap.Power.Rotations.Front.Sixth.Turning.no_sample
+BGT.Gap.Power.Rotations.Front.Sixth.adjoint_point
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_average
+BGT.Gap.Power.Rotations.Front.Sixth.TravelLaw.pair
+BGT.Gap.Power.Rotations.Front.Sixth.TravelLaw.fourth
+BGT.Gap.Power.Rotations.Front.Sixth.dim_fee
+BGT.Gap.Power.Rotations.Front.Sixth.normal_fourth_price
+BGT.Gap.Power.Rotations.Front.Sixth.normal_commute_price
+BGT.Gap.Power.Rotations.Front.Sixth.hs_inv
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_off
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_both
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_spread
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_upgrade
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normalized_gap
+BGT.Gap.Power.Rotations.Front.Sixth.line_control
+BGT.Gap.Power.Rotations.Front.Sixth.hs_columns
+BGT.Gap.Power.Rotations.Front.Sixth.recover_columns
+BGT.Gap.Power.Rotations.Front.Sixth.AtMost.weaken
+BGT.Gap.Power.Rotations.Front.Sixth.AtMost.mul
+BGT.Gap.Power.Rotations.Front.Sixth.AtMost.inv
+BGT.Gap.Power.Rotations.Front.Sixth.AtMost.one
+BGT.Gap.Power.Rotations.Front.Sixth.shift_distance
+BGT.Gap.Power.Rotations.Front.Sixth.hs_left_op
+BGT.Gap.Power.Rotations.Front.Sixth.shift_hs
+BGT.Gap.Power.Rotations.Front.Sixth.relative_hs
+BGT.Gap.Power.Rotations.Front.Sixth.line_records
+BGT.Gap.Power.Rotations.Front.Sixth.line_cost
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.code_pair
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.local_count
+BGT.Gap.Power.Rotations.Front.Sixth.hs_scale
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.code_extract
+BGT.Gap.Power.Rotations.Front.Sixth.AtMost.letter
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.initial
+BGT.Gap.Power.Rotations.Front.Sixth.hs_left
+BGT.Gap.Power.Rotations.Front.Sixth.hs_right
+BGT.Gap.Power.Rotations.Front.Sixth.hs_pair
+BGT.Gap.Power.Rotations.Front.Sixth.energy_reverse
+BGT.Gap.Power.Rotations.Front.Sixth.height_const
+BGT.Gap.Power.Rotations.Front.Sixth.height_factor
+BGT.Gap.Power.Rotations.Front.Sixth.window_add
+BGT.Gap.Power.Rotations.Front.Sixth.normal_span
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_long
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_test
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_ball
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_columns
+BGT.Gap.Power.Rotations.Front.Sixth.inv_step
+BGT.Gap.Power.Rotations.Front.Sixth.inv_gap
+BGT.Gap.Power.Rotations.Front.Sixth.inv_fee
+BGT.Gap.Power.Rotations.Front.Sixth.inv_const
+BGT.Gap.Power.Rotations.Front.Sixth.inv_count
+BGT.Gap.Power.Rotations.Front.Sixth.six_tiny
+BGT.Gap.Power.Rotations.Front.Sixth.normal_margin
+BGT.Gap.Power.Rotations.Front.Sixth.normal_residual
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_energy
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_commute
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.normal_good
+BGT.Gap.Power.Rotations.Front.Sixth.offset_reverse
+BGT.Gap.Power.Rotations.Front.Sixth.offset_product
+BGT.Gap.Power.Rotations.Front.Sixth.cross_product
+BGT.Gap.Power.Rotations.Front.Sixth.cross_good
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.conj
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.mono
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.turn
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.mem
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.test
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.lift
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.back
+BGT.Gap.Power.Rotations.Front.Sixth.quiet_motion
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.action
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.residual
+BGT.Gap.Power.Rotations.Front.Sixth.offset_two
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.thin
+BGT.Gap.Power.Rotations.Front.Sixth.scalar_one
+BGT.Gap.Power.Rotations.Front.Sixth.offset_energy
+BGT.Gap.Power.Rotations.Front.Sixth.uniform_move
+BGT.Gap.Power.Rotations.Front.Sixth.small_direction
+BGT.Gap.Power.Rotations.Front.Sixth.mixed_direction
+BGT.Gap.Power.Rotations.Front.Sixth.peak_motion
+BGT.Gap.Power.Rotations.Front.Sixth.PeakMotion.attain
+BGT.Gap.Power.Rotations.Front.Sixth.offset_back
+BGT.Gap.Power.Rotations.Front.Sixth.PeakMotion.back
+BGT.Gap.Power.Rotations.Front.Sixth.back_hs
+BGT.Gap.Power.Rotations.Front.Sixth.offset_hs
+BGT.Gap.Power.Rotations.Front.Sixth.PeakMotion.project
+BGT.Gap.Power.Rotations.Front.Sixth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.pair_mass
+BGT.Gap.Power.Rotations.Front.Sixth.diag_entry
+BGT.Gap.Power.Rotations.Front.Sixth.diag_data
+BGT.Gap.Power.Rotations.Front.Sixth.cut_bound
+BGT.Gap.Power.Rotations.Front.Sixth.peak_control
+BGT.Gap.Power.Rotations.Front.Sixth.peak_half
+BGT.Gap.Power.Rotations.Front.Sixth.peak_budget
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.same
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.enlarge
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.captured
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.one_slot
+BGT.Gap.Power.Rotations.Front.Sixth.order_min
+BGT.Gap.Power.Rotations.Front.Sixth.order_positive
+BGT.Gap.Power.Rotations.Front.Sixth.order_recur
+BGT.Gap.Power.Rotations.Front.Sixth.order_pay
+BGT.Gap.Power.Rotations.Front.Sixth.order_start
+BGT.Gap.Power.Rotations.Front.Sixth.order_spend
+BGT.Gap.Power.Rotations.Front.Sixth.OrderMove.six
+BGT.Gap.Power.Rotations.Front.Sixth.order_zero
+BGT.Gap.Power.Rotations.Front.Sixth.order_parts
+BGT.Gap.Power.Rotations.Front.Sixth.order_branch
+BGT.Gap.Power.Rotations.Front.Sixth.order_step
+BGT.Gap.Power.Rotations.Front.Sixth.order_move
+BGT.Gap.Power.Rotations.Front.Sixth.order_cycles
+BGT.Gap.Power.Rotations.Front.Sixth.order_exact
+BGT.Gap.Power.Rotations.Front.Sixth.order_invariant
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.pair_projection
+BGT.Gap.Power.Rotations.Front.Sixth.weighted_norm
+BGT.Gap.Power.Rotations.Front.Sixth.weighted_at
+BGT.Gap.Power.Rotations.Front.Sixth.decomp_diag
+BGT.Gap.Power.Rotations.Front.Sixth.packet_low
+BGT.Gap.Power.Rotations.Front.Sixth.vec_dyad
+BGT.Gap.Power.Rotations.Front.Sixth.packet_upper
+BGT.Gap.Power.Rotations.Front.Sixth.packet_image
+BGT.Gap.Power.Rotations.Front.Sixth.compress_packet
+BGT.Gap.Power.Rotations.Front.Sixth.cut_positive
+BGT.Gap.Power.Rotations.Front.Sixth.packet_cut
+BGT.Gap.Power.Rotations.Front.Sixth.clip_apply
+BGT.Gap.Power.Rotations.Front.Sixth.clip_norm
+BGT.Gap.Power.Rotations.Front.Sixth.clip_adjoint
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.compress_pair
+BGT.Gap.Power.Rotations.Front.Sixth.pair_room
+BGT.Gap.Power.Rotations.Front.Sixth.pair_budget
+BGT.Gap.Power.Rotations.Front.Sixth.pair_save
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.pair_purity
+BGT.Gap.Power.Rotations.Front.Sixth.slot_inner
+BGT.Gap.Power.Rotations.Front.Sixth.slot_sq
+BGT.Gap.Power.Rotations.Front.Sixth.slot_symm
+BGT.Gap.Power.Rotations.Front.Sixth.slot_cov
+BGT.Gap.Power.Rotations.Front.Sixth.Decomposes.partial_trace
+BGT.Gap.Power.Rotations.Front.Sixth.move_formula
+BGT.Gap.Power.Rotations.Front.Sixth.move_test
+BGT.Gap.Power.Rotations.Front.Sixth.move_of_test
+BGT.Gap.Power.Rotations.Front.Sixth.Decomposes.slot_fixed
+BGT.Gap.Power.Rotations.Front.Sixth.slot_norm
+BGT.Gap.Power.Rotations.Front.Sixth.slot_dominate
+BGT.Gap.Power.Rotations.Front.Sixth.slot_rg
+BGT.Gap.Power.Rotations.Front.Sixth.slot_lg
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.slot
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.pair_slots
+BGT.Gap.Power.Rotations.Front.Sixth.size_band
+BGT.Gap.Power.Rotations.Front.Sixth.alive_band
+BGT.Gap.Power.Rotations.Front.Sixth.band_moment
+BGT.Gap.Power.Rotations.Front.Sixth.band_entry
+BGT.Gap.Power.Rotations.Front.Sixth.band_self_mass
+BGT.Gap.Power.Rotations.Front.Sixth.band_trace_total
+BGT.Gap.Power.Rotations.Front.Sixth.band_large
+BGT.Gap.Power.Rotations.Front.Sixth.wave_sum
+BGT.Gap.Power.Rotations.Front.Sixth.band_average
+BGT.Gap.Power.Rotations.Front.Sixth.band_nonnegative
+BGT.Gap.Power.Rotations.Front.Sixth.band_focus
+BGT.Gap.Power.Rotations.Front.Sixth.peak_mass
+BGT.Gap.Power.Rotations.Front.Sixth.wave_room
+BGT.Gap.Power.Rotations.Front.Sixth.grid_fees
+BGT.Gap.Power.Rotations.Front.Sixth.low_loss
+BGT.Gap.Power.Rotations.Front.Sixth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.Sixth.Signal.balance
+BGT.Gap.Power.Rotations.Front.Sixth.Signal.grow
+BGT.Gap.Power.Rotations.Front.Sixth.Advance.output
+BGT.Gap.Power.Rotations.Front.Sixth.trace_min
+BGT.Gap.Power.Rotations.Front.Sixth.PowerOptions.next
+BGT.Gap.Power.Rotations.Front.Sixth.Selection.forbid
+BGT.Gap.Power.Rotations.Front.Sixth.light_six
+BGT.Gap.Power.Rotations.Front.Sixth.light_complement
+BGT.Gap.Power.Rotations.Front.Sixth.order_small
+BGT.Gap.Power.Rotations.Front.Sixth.order_bound
+BGT.Gap.Power.Rotations.Front.Sixth.strength_unit
+BGT.Gap.Power.Rotations.Front.Sixth.power_progression
+BGT.Gap.Power.Rotations.Front.Sixth.power_inside
+BGT.Gap.Power.Rotations.Front.Sixth.HighLaw.step
+BGT.Gap.Power.Rotations.Front.Sixth.power_base
+BGT.Gap.Power.Rotations.Front.Sixth.power_choice
+BGT.Gap.Power.Rotations.Front.Sixth.GoodPower.strengths
+BGT.Gap.Power.Rotations.Front.Sixth.GoodPower.sum
+BGT.Gap.Power.Rotations.Front.Sixth.shifted_total
+BGT.Gap.Power.Rotations.Front.Sixth.shifted_light
+BGT.Gap.Power.Rotations.Front.Sixth.scaled_line
+BGT.Gap.Power.Rotations.Front.Sixth.off_bound
+BGT.Gap.Power.Rotations.Front.Sixth.polar_test
+BGT.Gap.Power.Rotations.Front.Sixth.line_compare
+BGT.Gap.Power.Rotations.Front.Sixth.gate_total
+BGT.Gap.Power.Rotations.Front.Sixth.in_field_space
+BGT.Gap.Power.Rotations.Front.Sixth.line_trace
+BGT.Gap.Power.Rotations.Front.Sixth.total_test
+BGT.Gap.Power.Rotations.Front.Sixth.twist_cancel
+BGT.Gap.Power.Rotations.Front.Sixth.conjugate_entry
+BGT.Gap.Power.Rotations.Front.Sixth.quiet_corner
+BGT.Gap.Power.Rotations.Front.Sixth.quiet_budget
+BGT.Gap.Power.Rotations.Front.Sixth.quiet_absorb
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.quiet_step
+BGT.Gap.Power.Rotations.Front.Sixth.select_window
+BGT.Gap.Power.Rotations.Front.Sixth.WindowAt.capture
+BGT.Gap.Power.Rotations.Front.Sixth.Extension.residual_rank
+BGT.Gap.Power.Rotations.Front.Sixth.rank_width
+BGT.Gap.Power.Rotations.Front.Sixth.rank_range
+BGT.Gap.Power.Rotations.Front.Sixth.rank_adjacent
+BGT.Gap.Power.Rotations.Front.Sixth.rank_labels
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.room
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.rank_choice
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.rank_fixed
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.keep
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.extension
+BGT.Gap.Power.Rotations.Front.Sixth.local_small
+BGT.Gap.Power.Rotations.Front.Sixth.extra_count
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.additional
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.small
+BGT.Gap.Power.Rotations.Front.Sixth.rank_increment
+BGT.Gap.Power.Rotations.Front.Sixth.contained
+BGT.Gap.Power.Rotations.Front.Sixth.proj_mem
+BGT.Gap.Power.Rotations.Front.Sixth.proj_zero
+BGT.Gap.Power.Rotations.Front.Sixth.perp_zero
+BGT.Gap.Power.Rotations.Front.Sixth.proj_lower
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.upper
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.inf
+BGT.Gap.Power.Rotations.Front.Sixth.orthogonal_parts
+BGT.Gap.Power.Rotations.Front.Sixth.orthogonal_sum
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.rank_sum
+BGT.Gap.Power.Rotations.Front.Sixth.extra_le
+BGT.Gap.Power.Rotations.Front.Sixth.extra_perp
+BGT.Gap.Power.Rotations.Front.Sixth.extra_split
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.extra_rank
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.merge_rank
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.decompose
+BGT.Gap.Power.Rotations.Front.Sixth.proj_nested
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.distance
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.merge_away
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.merge_capture
+BGT.Gap.Power.Rotations.Front.Sixth.proj_motion
+BGT.Gap.Power.Rotations.Front.Sixth.proj_off
+BGT.Gap.Power.Rotations.Front.Sixth.proj_compare
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.motion
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.off
+BGT.Gap.Power.Rotations.Front.Sixth.two_sides
+BGT.Gap.Power.Rotations.Front.Sixth.orthogonal_projection_sum
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.extra_fixed
+BGT.Gap.Power.Rotations.Front.Sixth.AlmostIn.merge_fixed
+BGT.Gap.Power.Rotations.Front.Sixth.field_closed
+BGT.Gap.Power.Rotations.Front.Sixth.extra_field
+BGT.Gap.Power.Rotations.Front.Sixth.merge_field
+BGT.Gap.Power.Rotations.Front.Sixth.shift_average
+BGT.Gap.Power.Rotations.Front.Sixth.sphere_average
+BGT.Gap.Power.Rotations.Front.Sixth.tilt_coordinate
+BGT.Gap.Power.Rotations.Front.Sixth.tilt_test
+BGT.Gap.Power.Rotations.Front.Sixth.tilt_energy
+BGT.Gap.Power.Rotations.Front.Sixth.tilt_short
+BGT.Gap.Power.Rotations.Front.Sixth.SphereAverage.tilt
+BGT.Gap.Power.Rotations.Front.Sixth.some_weighted
+BGT.Gap.Power.Rotations.Front.Sixth.SphereAverage.select
+BGT.Gap.Power.Rotations.Front.Sixth.ProjectionPath.contract
+BGT.Gap.Power.Rotations.Front.Sixth.ProjectionPath.short
+BGT.Gap.Power.Rotations.Front.Sixth.ProjectionPath.average
+BGT.Gap.Power.Rotations.Front.Sixth.adjoint_tilt
+BGT.Gap.Power.Rotations.Front.Sixth.split_tilt
+BGT.Gap.Power.Rotations.Front.Sixth.path_energy
+BGT.Gap.Power.Rotations.Front.Sixth.residual_path
+BGT.Gap.Power.Rotations.Front.Sixth.support_cut
+BGT.Gap.Power.Rotations.Front.Sixth.left_gram
+BGT.Gap.Power.Rotations.Front.Sixth.restricted_zero
+BGT.Gap.Power.Rotations.Front.Sixth.gram_low
+BGT.Gap.Power.Rotations.Front.Sixth.gram_residual
+BGT.Gap.Power.Rotations.Front.Sixth.gram_projection
+BGT.Gap.Power.Rotations.Front.Sixth.rank_left
+BGT.Gap.Power.Rotations.Front.Sixth.residual_norm
+BGT.Gap.Power.Rotations.Front.Sixth.residual_cut
+BGT.Gap.Power.Rotations.Front.Sixth.residual_scale
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.test_room
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.rank_error
+BGT.Gap.Power.Rotations.Front.Sixth.Angled.divide
+BGT.Gap.Power.Rotations.Front.Sixth.proj_inner_bound
+BGT.Gap.Power.Rotations.Front.Sixth.Angled.total
+BGT.Gap.Power.Rotations.Front.Sixth.Angled.outer
+BGT.Gap.Power.Rotations.Front.Sixth.Angled.inner
+BGT.Gap.Power.Rotations.Front.Sixth.Angled.motion
+BGT.Gap.Power.Rotations.Front.Sixth.first_space_apply
+BGT.Gap.Power.Rotations.Front.Sixth.first_space_orth
+BGT.Gap.Power.Rotations.Front.Sixth.first_space_equiv
+BGT.Gap.Power.Rotations.Front.Sixth.joint_left
+BGT.Gap.Power.Rotations.Front.Sixth.joint_right
+BGT.Gap.Power.Rotations.Front.Sixth.joint_norm
+BGT.Gap.Power.Rotations.Front.Sixth.joint_close
+BGT.Gap.Power.Rotations.Front.Sixth.joint_move
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.rank_ratio
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.insertion_cost
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.insertion_cap
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.insertion_angle
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.projection_cap
+BGT.Gap.Power.Rotations.Front.Sixth.read_energy
+BGT.Gap.Power.Rotations.Front.Sixth.read_cov
+BGT.Gap.Power.Rotations.Front.Sixth.read_steady
+BGT.Gap.Power.Rotations.Front.Sixth.spread_after
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.plus
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.scale
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.spin
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.times
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.power
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.blank
+BGT.Gap.Power.Rotations.Front.Sixth.deviation_zero
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.of_complex
+BGT.Gap.Power.Rotations.Front.Sixth.return_distance
+BGT.Gap.Power.Rotations.Front.Sixth.contract_powers
+BGT.Gap.Power.Rotations.Front.Sixth.powers_near
+BGT.Gap.Power.Rotations.Front.Sixth.powers_frame
+BGT.Gap.Power.Rotations.Front.Sixth.return_price
+BGT.Gap.Power.Rotations.Front.Sixth.Platform.flat
+BGT.Gap.Power.Rotations.Front.Sixth.law_span
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.short_comparison
+BGT.Gap.Power.Rotations.Front.Sixth.law_columns
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.column_error
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.test_moments
+BGT.Gap.Power.Rotations.Front.Sixth.law_accuracy
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Sixth.root_window
+BGT.Gap.Power.Rotations.Front.Sixth.RootWindow.upper
+BGT.Gap.Power.Rotations.Front.Sixth.RootWindow.lower
+BGT.Gap.Power.Rotations.Front.Sixth.RootWindow.order
+BGT.Gap.Power.Rotations.Front.Sixth.RootWindow.precision
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.moments
+BGT.Gap.Power.Rotations.Front.Sixth.mesh_distance
+BGT.Gap.Power.Rotations.Front.Sixth.small_mesh
+BGT.Gap.Power.Rotations.Front.Sixth.mesh_contract
+BGT.Gap.Power.Rotations.Front.Sixth.unit_witness
+BGT.Gap.Power.Rotations.Front.Sixth.mesh_witness
+BGT.Gap.Power.Rotations.Front.Sixth.mesh_rate
+BGT.Gap.Power.Rotations.Front.Sixth.thin_moment
+BGT.Gap.Power.Rotations.Front.Sixth.mesh_lower
+BGT.Gap.Power.Rotations.Front.Sixth.mesh_sum
+BGT.Gap.Power.Rotations.Front.Sixth.ProjectionPath.tail
+BGT.Gap.Power.Rotations.Front.Sixth.Spread.lower
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.spectral_room
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.spread_lower
+BGT.Gap.Power.Rotations.Front.Sixth.sample_fit
+BGT.Gap.Power.Rotations.Front.Sixth.probe_headroom
+BGT.Gap.Power.Rotations.Front.Sixth.lower_displacement
+BGT.Gap.Power.Rotations.Front.Sixth.sample_lower
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.visible
+BGT.Gap.Power.Rotations.Front.Sixth.sample_error
+BGT.Gap.Power.Rotations.Front.Sixth.slice_gap
+BGT.Gap.Power.Rotations.Front.Sixth.axis_orthogonal_op
+BGT.Gap.Power.Rotations.Front.Sixth.upper_comm
+BGT.Gap.Power.Rotations.Front.Sixth.lower_cut
+BGT.Gap.Power.Rotations.Front.Sixth.fixed_orthogonal
+BGT.Gap.Power.Rotations.Front.Sixth.screen_exists
+BGT.Gap.Power.Rotations.Front.Sixth.Screen.absorb
+BGT.Gap.Power.Rotations.Front.Sixth.screen_column
+BGT.Gap.Power.Rotations.Front.Sixth.Screen.transfer
+BGT.Gap.Power.Rotations.Front.Sixth.side_steps
+BGT.Gap.Power.Rotations.Front.Sixth.side_length
+BGT.Gap.Power.Rotations.Front.Sixth.side_law
+BGT.Gap.Power.Rotations.Front.Sixth.side_accuracy
+BGT.Gap.Power.Rotations.Front.Sixth.side_price
+BGT.Gap.Power.Rotations.Front.Sixth.Screen.rank
+BGT.Gap.Power.Rotations.Front.Sixth.screen_trace
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.shield
+BGT.Gap.Power.Rotations.Front.Sixth.Shield.trace
+BGT.Gap.Power.Rotations.Front.Sixth.Shield.transfer
+BGT.Gap.Power.Rotations.Front.Sixth.projected_clique
+BGT.Gap.Power.Rotations.Front.Sixth.FamilyRules.short
+BGT.Gap.Power.Rotations.Front.Sixth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.Sixth.clique_bill
+BGT.Gap.Power.Rotations.Front.Sixth.clique_cost
+BGT.Gap.Power.Rotations.Front.Sixth.Platform.signal
+BGT.Gap.Power.Rotations.Front.Sixth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.Sixth.Platform.retain
+BGT.Gap.Power.Rotations.Front.Sixth.RangePair.kept
+BGT.Gap.Power.Rotations.Front.Sixth.Platform.advance
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Sixth.maximum_net
+BGT.Gap.Power.Rotations.Front.Sixth.MaximumNet.cover
+BGT.Gap.Power.Rotations.Front.Sixth.MaximumNet.shift
+BGT.Gap.Power.Rotations.Front.Sixth.good_transitive
+BGT.Gap.Power.Rotations.Front.Sixth.rot_entry_shift
+BGT.Gap.Power.Rotations.Front.Sixth.finite_rotations
+BGT.Gap.Power.Rotations.Front.Sixth.sign_pair
+BGT.Gap.Power.Rotations.Front.Sixth.sign_exp
+BGT.Gap.Power.Rotations.Front.Sixth.sign_axis_norm
+BGT.Gap.Power.Rotations.Front.Sixth.axis_square
+BGT.Gap.Power.Rotations.Front.Sixth.sign_axis_exp
+BGT.Gap.Power.Rotations.Front.Sixth.sign_space
+BGT.Gap.Power.Rotations.Front.Sixth.cos_diag_inner
+BGT.Gap.Power.Rotations.Front.Sixth.rotate_pair
+BGT.Gap.Power.Rotations.Front.Sixth.rotate_cosine
+BGT.Gap.Power.Rotations.Front.Sixth.double_cos_op
+BGT.Gap.Power.Rotations.Front.Sixth.cosine_double
+BGT.Gap.Power.Rotations.Front.Sixth.cos_kernel_pos
+BGT.Gap.Power.Rotations.Front.Sixth.cos_kernel_diag
+BGT.Gap.Power.Rotations.Front.Sixth.cosine_compare
+BGT.Gap.Power.Rotations.Front.Sixth.cos_kernel_near
+BGT.Gap.Power.Rotations.Front.Sixth.cos_weight_unit
+BGT.Gap.Power.Rotations.Front.Sixth.cos_weight_sum
+BGT.Gap.Power.Rotations.Front.Sixth.cos_projected
+BGT.Gap.Power.Rotations.Front.Sixth.cos_weight_power
+BGT.Gap.Power.Rotations.Front.Sixth.lag_part
+BGT.Gap.Power.Rotations.Front.Sixth.lag_both
+BGT.Gap.Power.Rotations.Front.Sixth.lag_total
+BGT.Gap.Power.Rotations.Front.Sixth.swap_double
+BGT.Gap.Power.Rotations.Front.Sixth.cos_energy
+BGT.Gap.Power.Rotations.Front.Sixth.cut_close
+BGT.Gap.Power.Rotations.Front.Sixth.spec_near
+BGT.Gap.Power.Rotations.Front.Sixth.spec_apart
+BGT.Gap.Power.Rotations.Front.Sixth.fit_floor
+BGT.Gap.Power.Rotations.Front.Sixth.fit_ceiling
+BGT.Gap.Power.Rotations.Front.Sixth.adjust
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.huge
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.up
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.down
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.dim
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.floor_log
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.dim_pos
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.top_log
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.order_low
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.order_high
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.small
+BGT.Gap.Power.Rotations.Front.Sixth.Adjusted.tight
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.adjusted
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.diffs
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.short_rows
+BGT.Gap.Power.Rotations.Front.Sixth.read_short
+BGT.Gap.Power.Rotations.Front.Sixth.square_rows
+BGT.Gap.Power.Rotations.Front.Sixth.range_comm
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Sixth.raw_gram
+BGT.Gap.Power.Rotations.Front.Sixth.raw_unit
+BGT.Gap.Power.Rotations.Front.Sixth.weighted_energy
+BGT.Gap.Power.Rotations.Front.Sixth.trace_loss
+BGT.Gap.Power.Rotations.Front.Sixth.tuple_energy
+BGT.Gap.Power.Rotations.Front.Sixth.Mixing.lower
+BGT.Gap.Power.Rotations.Front.Sixth.weight_vector
+BGT.Gap.Power.Rotations.Front.Sixth.mixture_mono
+BGT.Gap.Power.Rotations.Front.Sixth.Mixing.linear
+BGT.Gap.Power.Rotations.Front.Sixth.sq_inner_bound
+BGT.Gap.Power.Rotations.Front.Sixth.FrameBound.of_sum
+BGT.Gap.Power.Rotations.Front.Sixth.FrameBound.op
+BGT.Gap.Power.Rotations.Front.Sixth.Mixing.slices
+BGT.Gap.Power.Rotations.Front.Sixth.Mixing.frame
+BGT.Gap.Power.Rotations.Front.Sixth.Mixing.slots
+BGT.Gap.Power.Rotations.Front.Sixth.sum_inner_square
+BGT.Gap.Power.Rotations.Front.Sixth.operator_sum
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.row
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.column
+BGT.Gap.Power.Rotations.Front.Sixth.reverse_frame
+BGT.Gap.Power.Rotations.Front.Sixth.scalar_cut
+BGT.Gap.Power.Rotations.Front.Sixth.ThreeIndex.swap
+BGT.Gap.Power.Rotations.Front.Sixth.ThreeIndex.last
+BGT.Gap.Power.Rotations.Front.Sixth.ThreeIndex.coop
+BGT.Gap.Power.Rotations.Front.Sixth.ThreeIndex.bounds
+BGT.Gap.Power.Rotations.Front.Sixth.ThreeIndex.index
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.cuts
+BGT.Gap.Power.Rotations.Front.Sixth.ThreeIndex.sum
+BGT.Gap.Power.Rotations.Front.Sixth.ThreeIndex.energy
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.first_bound
+BGT.Gap.Power.Rotations.Front.Sixth.double_pairing
+BGT.Gap.Power.Rotations.Front.Sixth.double_vector
+BGT.Gap.Power.Rotations.Front.Sixth.double_left
+BGT.Gap.Power.Rotations.Front.Sixth.double_mass
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.direct
+BGT.Gap.Power.Rotations.Front.Sixth.hit_eval
+BGT.Gap.Power.Rotations.Front.Sixth.double_middle
+BGT.Gap.Power.Rotations.Front.Sixth.double_last
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.hit_total
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.middle
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.last
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.first_sq
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.next_sq
+BGT.Gap.Power.Rotations.Front.Sixth.double_flip
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.output
+BGT.Gap.Power.Rotations.Front.Sixth.lin_entry
+BGT.Gap.Power.Rotations.Front.Sixth.lin_norm
+BGT.Gap.Power.Rotations.Front.Sixth.double_first_vector
+BGT.Gap.Power.Rotations.Front.Sixth.double_second_vector
+BGT.Gap.Power.Rotations.Front.Sixth.double_third_vector
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.first_vector
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.middle_vector
+BGT.Gap.Power.Rotations.Front.Sixth.TripleFlat.last_vector
+BGT.Gap.Power.Rotations.Front.Sixth.tile_bound
+BGT.Gap.Power.Rotations.Front.Sixth.vector_cut
+BGT.Gap.Power.Rotations.Front.Sixth.trace_tilt
+BGT.Gap.Power.Rotations.Front.Sixth.trace_tilt_mean
+BGT.Gap.Power.Rotations.Front.Sixth.tilt_cov
+BGT.Gap.Power.Rotations.Front.Sixth.tilt_shrink
+BGT.Gap.Power.Rotations.Front.Sixth.mean_limit
+BGT.Gap.Power.Rotations.Front.Sixth.turn_pick
+BGT.Gap.Power.Rotations.Front.Sixth.orient_length
+BGT.Gap.Power.Rotations.Front.Sixth.orient_law
+BGT.Gap.Power.Rotations.Front.Sixth.orient_count
+BGT.Gap.Power.Rotations.Front.Sixth.orient_box
+BGT.Gap.Power.Rotations.Front.Sixth.clock_add
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.later
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.positive
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.orient
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.clock_slot
+BGT.Gap.Power.Rotations.Front.Sixth.tilt_fit
+BGT.Gap.Power.Rotations.Front.Sixth.normalize_fix
+BGT.Gap.Power.Rotations.Front.Sixth.net_reserve
+BGT.Gap.Power.Rotations.Front.Sixth.RangePair.cards
+BGT.Gap.Power.Rotations.Front.Sixth.unpack_size
+BGT.Gap.Power.Rotations.Front.Sixth.projected_turn
+BGT.Gap.Power.Rotations.Front.Sixth.projected_mean
+BGT.Gap.Power.Rotations.Front.Sixth.seed_algebra
+BGT.Gap.Power.Rotations.Front.Sixth.Shield.seed
+BGT.Gap.Power.Rotations.Front.Sixth.rate_first
+BGT.Gap.Power.Rotations.Front.Sixth.rate_long
+BGT.Gap.Power.Rotations.Front.Sixth.rate_middle
+BGT.Gap.Power.Rotations.Front.Sixth.odds_high
+BGT.Gap.Power.Rotations.Front.Sixth.odds_lower
+BGT.Gap.Power.Rotations.Front.Sixth.RangePair.conjugates
+BGT.Gap.Power.Rotations.Front.Sixth.Platform.boost
+BGT.Gap.Power.Rotations.Front.Sixth.Platform.amplify
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.gains
+BGT.Gap.Power.Rotations.Front.Sixth.Amplify.excludes
+BGT.Gap.Power.Rotations.Front.Sixth.prod_test
+BGT.Gap.Power.Rotations.Front.Sixth.prod_move
+BGT.Gap.Power.Rotations.Front.Sixth.stable_basic
+BGT.Gap.Power.Rotations.Front.Sixth.prod_after
+BGT.Gap.Power.Rotations.Front.Sixth.StableTest.after
+BGT.Gap.Power.Rotations.Front.Sixth.StableTest.before
+BGT.Gap.Power.Rotations.Front.Sixth.StableTest.mul
+BGT.Gap.Power.Rotations.Front.Sixth.StableTest.weaken
+BGT.Gap.Power.Rotations.Front.Sixth.StableTest.poly
+BGT.Gap.Power.Rotations.Front.Sixth.mean_atoms
+BGT.Gap.Power.Rotations.Front.Sixth.mixed_laws
+BGT.Gap.Power.Rotations.Front.Sixth.absorb_test
+BGT.Gap.Power.Rotations.Front.Sixth.StableTest.transfer
+BGT.Gap.Power.Rotations.Front.Sixth.travel_law
+BGT.Gap.Power.Rotations.Front.Sixth.TravelLaw.path
+BGT.Gap.Power.Rotations.Front.Sixth.height_cast
+BGT.Gap.Power.Rotations.Front.Sixth.height_pos
+BGT.Gap.Power.Rotations.Front.Sixth.height_le
+BGT.Gap.Power.Rotations.Front.Sixth.height_raise
+BGT.Gap.Power.Rotations.Front.Sixth.height_poly
+BGT.Gap.Power.Rotations.Front.Sixth.window_mono
+BGT.Gap.Power.Rotations.Front.Sixth.window_mul
+BGT.Gap.Power.Rotations.Front.Sixth.window_base
+BGT.Gap.Power.Rotations.Front.Sixth.travel_small
+BGT.Gap.Power.Rotations.Front.Sixth.travel_accuracy
+BGT.Gap.Power.Rotations.Front.Sixth.travel_span
+BGT.Gap.Power.Rotations.Front.Sixth.travel_atoms
+BGT.Gap.Power.Rotations.Front.Sixth.TravelLaw.weaken
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.travel
+BGT.Gap.Power.Rotations.Front.Sixth.tail_trace_data
+BGT.Gap.Power.Rotations.Front.Sixth.tail_trace_bounds
+BGT.Gap.Power.Rotations.Front.Sixth.tail_trace_lower
+BGT.Gap.Power.Rotations.Front.Sixth.cross_short
+BGT.Gap.Power.Rotations.Front.Sixth.cross_test
+BGT.Gap.Power.Rotations.Front.Sixth.gauge_test
+BGT.Gap.Power.Rotations.Front.Sixth.charged_test
+BGT.Gap.Power.Rotations.Front.Sixth.charged_pos
+BGT.Gap.Power.Rotations.Front.Sixth.charged_pay
+BGT.Gap.Power.Rotations.Front.Sixth.charged_bound
+BGT.Gap.Power.Rotations.Front.Sixth.charged_low
+BGT.Gap.Power.Rotations.Front.Sixth.draw_weights
+BGT.Gap.Power.Rotations.Front.Sixth.weights_total
+BGT.Gap.Power.Rotations.Front.Sixth.shift_first
+BGT.Gap.Power.Rotations.Front.Sixth.rare_bound
+BGT.Gap.Power.Rotations.Front.Sixth.draw_pay
+BGT.Gap.Power.Rotations.Front.Sixth.draw_shift
+BGT.Gap.Power.Rotations.Front.Sixth.draw_absorb
+BGT.Gap.Power.Rotations.Front.Sixth.weight_price
+BGT.Gap.Power.Rotations.Front.Sixth.travel_margin
+BGT.Gap.Power.Rotations.Front.Sixth.tail_margin
+BGT.Gap.Power.Rotations.Front.Sixth.tilt_window
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.weighted
+BGT.Gap.Power.Rotations.Front.Sixth.FieldData.turning
+BGT.Gap.Power.Rotations.Front.Sixth.quiet_pair
+BGT.Gap.Power.Rotations.Front.Sixth.end_record
+BGT.Gap.Power.Rotations.Front.Sixth.Turning.repeat
+BGT.Gap.Power.Rotations.Front.Sixth.turn_small
+BGT.Gap.Power.Rotations.Front.Sixth.turn_fee_fit
+BGT.Gap.Power.Rotations.Front.Sixth.turn_close
+BGT.Gap.Power.Rotations.Front.Sixth.factor_close
+BGT.Gap.Power.Rotations.Front.Sixth.Turning.no_records
+BGT.Gap.Power.Rotations.Front.Sixth.Turning.rotated
+BGT.Gap.Power.Rotations.Front.Sixth.turn_norm
+BGT.Gap.Power.Rotations.Front.Sixth.error_reversed
+BGT.Gap.Power.Rotations.Front.Sixth.turn_first
+BGT.Gap.Power.Rotations.Front.Sixth.turn_pair
+BGT.Gap.Power.Rotations.Front.Sixth.near_positive
+BGT.Gap.Power.Rotations.Front.Sixth.turn_lower
+BGT.Gap.Power.Rotations.Front.Sixth.comm_pairing
+BGT.Gap.Power.Rotations.Front.Sixth.error_offset
+BGT.Gap.Power.Rotations.Front.Sixth.turn_reverse
+BGT.Gap.Power.Rotations.Front.Sixth.turn_word
+BGT.Gap.Power.Rotations.Front.Sixth.inner_word
+BGT.Gap.Power.Rotations.Front.Sixth.inner_offset
+BGT.Gap.Power.Rotations.Front.Sixth.inner_error
+BGT.Gap.Power.Rotations.Front.Sixth.OnBall.relax
+BGT.Gap.Power.Rotations.Front.Sixth.OnBall.mul
+BGT.Gap.Power.Rotations.Front.Sixth.OnBall.inv
+BGT.Gap.Power.Rotations.Front.Sixth.OnBall.conj
+BGT.Gap.Power.Rotations.Front.Sixth.BallWord.relax
+BGT.Gap.Power.Rotations.Front.Sixth.BallWord.turn
+BGT.Gap.Power.Rotations.Front.Sixth.OnBall.turn
+BGT.Gap.Power.Rotations.Front.Sixth.turn_scale
+BGT.Gap.Power.Rotations.Front.Sixth.turn_recover
+BGT.Gap.Power.Rotations.Front.Sixth.turn_induction
+BGT.Gap.Power.Rotations.Front.Sixth.turn_depth
+BGT.Gap.Power.Rotations.Front.Sixth.turn_price
+BGT.Gap.Power.Rotations.Front.Sixth.turn_root
+BGT.Gap.Power.Rotations.Front.Sixth.gram_collision
+BGT.Gap.Power.Rotations.Front.Sixth.orbit_inner
+BGT.Gap.Power.Rotations.Front.Sixth.orbit_collision
+BGT.Gap.Power.Rotations.Front.Sixth.diff_turn
+BGT.Gap.Power.Rotations.Front.Sixth.residual_step
+BGT.Gap.Power.Rotations.Front.Sixth.residual_single
+BGT.Gap.Power.Rotations.Front.Sixth.turn_residual_norm
+BGT.Gap.Power.Rotations.Front.Sixth.diff_trace
+BGT.Gap.Power.Rotations.Front.Sixth.residual_trace
+BGT.Gap.Power.Rotations.Front.Sixth.turn_correlation
+BGT.Gap.Power.Rotations.Front.Sixth.turn_collision
+BGT.Gap.Power.Rotations.Front.Sixth.turn_absorb
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.turn_tiny
+BGT.Gap.Power.Rotations.Front.Sixth.twirl_price
+BGT.Gap.Power.Rotations.Front.Sixth.Shield.twirl
+BGT.Gap.Power.Rotations.Front.Sixth.field_project
+BGT.Gap.Power.Rotations.Front.Sixth.Shield.central
+BGT.Gap.Power.Rotations.Front.Sixth.carry_trace
+BGT.Gap.Power.Rotations.Front.Sixth.twirl_trace
+BGT.Gap.Power.Rotations.Front.Sixth.carry_sym
+BGT.Gap.Power.Rotations.Front.Sixth.twirl_sym
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.real
+BGT.Gap.Power.Rotations.Front.Sixth.LineScalar.product_trace
+BGT.Gap.Power.Rotations.Front.Sixth.trace_small_side
+BGT.Gap.Power.Rotations.Front.Sixth.corner_error
+BGT.Gap.Power.Rotations.Front.Sixth.trace_near
+BGT.Gap.Power.Rotations.Front.Sixth.trace_factor
+BGT.Gap.Power.Rotations.Front.Sixth.projection_lower
+BGT.Gap.Power.Rotations.Front.Sixth.Shield.factors
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.platform
+BGT.Gap.Power.Rotations.Front.Sixth.carryOp_bound
+BGT.Gap.Power.Rotations.Front.Sixth.carryOp_change
+BGT.Gap.Power.Rotations.Front.Sixth.carryOp_shift
+BGT.Gap.Power.Rotations.Front.Sixth.carryOp_mean
+BGT.Gap.Power.Rotations.Front.Sixth.carryOp_fix
+BGT.Gap.Power.Rotations.Front.Sixth.twirl_contract
+BGT.Gap.Power.Rotations.Front.Sixth.twirl_fix
+BGT.Gap.Power.Rotations.Front.Sixth.twirl_expand
+BGT.Gap.Power.Rotations.Front.Sixth.carry_entry
+BGT.Gap.Power.Rotations.Front.Sixth.carry_average
+BGT.Gap.Power.Rotations.Front.Sixth.LeftMoments.degree_two
+BGT.Gap.Power.Rotations.Front.Sixth.mean_carry_close
+BGT.Gap.Power.Rotations.Front.Sixth.carry_perturb
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.admissible_error
+BGT.Gap.Power.Rotations.Front.Sixth.line_fit
+BGT.Gap.Power.Rotations.Front.Sixth.sign_distance
+BGT.Gap.Power.Rotations.Front.Sixth.restrict_op
+BGT.Gap.Power.Rotations.Front.Sixth.scalar_approx
+BGT.Gap.Power.Rotations.Front.Sixth.comm_shift
+BGT.Gap.Power.Rotations.Front.Sixth.Shield.scalar
+BGT.Gap.Power.Rotations.Front.Sixth.slot_acts
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.moving_slots
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.pair
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.gate
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.masked
+BGT.Gap.Power.Rotations.Front.Sixth.TwoIndex.project
+BGT.Gap.Power.Rotations.Front.Sixth.front_error
+BGT.Gap.Power.Rotations.Front.Sixth.swap_action
+BGT.Gap.Power.Rotations.Front.Sixth.clip_sides
+BGT.Gap.Power.Rotations.Front.Sixth.clip_error
+BGT.Gap.Power.Rotations.Front.Sixth.clip_comm
+BGT.Gap.Power.Rotations.Front.Sixth.first_packed
+BGT.Gap.Power.Rotations.Front.Sixth.motion_regroup
+BGT.Gap.Power.Rotations.Front.Sixth.motion_mask
+BGT.Gap.Power.Rotations.Front.Sixth.Steady.mask
+BGT.Gap.Power.Rotations.Front.Sixth.masked_energy
+BGT.Gap.Power.Rotations.Front.Sixth.two_masks
+BGT.Gap.Power.Rotations.Front.Sixth.Steady.twice
+BGT.Gap.Power.Rotations.Front.Sixth.raw_transport
+BGT.Gap.Power.Rotations.Front.Sixth.raw_clip
+BGT.Gap.Power.Rotations.Front.Sixth.raw_harmonic
+BGT.Gap.Power.Rotations.Front.Sixth.raw_rows
+BGT.Gap.Power.Rotations.Front.Sixth.reframe_rows_off
+BGT.Gap.Power.Rotations.Front.Sixth.one_mask
+BGT.Gap.Power.Rotations.Front.Sixth.one_purity
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.one_variance
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.force_triple
+BGT.Gap.Power.Rotations.Front.Sixth.WindowAt.reduce
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.tight
+BGT.Gap.Power.Rotations.Front.Sixth.wide_budget
+BGT.Gap.Power.Rotations.Front.Sixth.Selected.wide_small
+BGT.Gap.Power.Rotations.Front.Sixth.in_range
+BGT.Gap.Power.Rotations.Front.Sixth.range_one
+BGT.Gap.Power.Rotations.Front.Sixth.range_letter
+BGT.Gap.Power.Rotations.Front.Sixth.range_le
+BGT.Gap.Power.Rotations.Front.Sixth.range_inv
+BGT.Gap.Power.Rotations.Front.Sixth.range_mul
+BGT.Gap.Power.Rotations.Front.Sixth.range_act
+BGT.Gap.Power.Rotations.Front.Sixth.range_pow
+BGT.Gap.Power.Rotations.Front.Sixth.range_normal
+BGT.Gap.Power.Rotations.Front.Sixth.best_net
+BGT.Gap.Power.Rotations.Front.Sixth.BestNet.positive
+BGT.Gap.Power.Rotations.Front.Sixth.range_volume
+BGT.Gap.Power.Rotations.Front.Sixth.slow_double
+BGT.Gap.Power.Rotations.Front.Sixth.slow_interval
+BGT.Gap.Power.Rotations.Front.Sixth.span_window
+BGT.Gap.Power.Rotations.Front.Sixth.cost_under
+BGT.Gap.Power.Rotations.Front.Sixth.slow_window
+BGT.Gap.Power.Rotations.Front.Sixth.BestNet.enough
+BGT.Gap.Power.Rotations.Front.Sixth.BestNet.ceiling
+BGT.Gap.Power.Rotations.Front.Sixth.FieldDesign.pair
+BGT.Gap.Power.Rotations.Front.Case.sixth_cap
+BGT.Gap.Power.Rotations.Front.trouble_ten
+BGT.Gap.Power.Rotations.Front.sixth_reduction
+BGT.Gap.Power.Rotations.Front.sixth_packing
+BGT.Gap.Power.Rotations.Front.sixth_above
+BGT.Gap.Power.endpoint_above_13_4
+BGT.Gap.Power.entry_large
+BGT.Gap.Power.endpoint_above_10_3
+BGT.Gap.Power.Rotations.ShortProbes.chain_length
+BGT.Gap.Power.Rotations.ShortProbes.costly_count
+BGT.Gap.Power.Rotations.ShortProbes.deep_count
+BGT.Gap.Power.Rotations.ShortProbes.window_chunks
+BGT.Gap.Power.Rotations.ShortProbes.joint_cover
+BGT.Gap.Power.Rotations.ShortProbes.freeze
+BGT.Gap.Power.Rotations.ShortProbes.direct_sum
+BGT.Gap.Power.Rotations.Front.Fees.carries
+BGT.Gap.Power.Rotations.Front.Grid.no_cheap_chain
+BGT.Gap.Power.Rotations.Front.Budget.Allowance.fees
+BGT.Gap.Power.Rotations.Front.select_six
+BGT.Gap.Power.Rotations.Front.cover_reduction
+BGT.Gap.Power.Rotations.Front.cover_packing
+BGT.Gap.Power.Rotations.Front.covered_unconditional
+BGT.Gap.Power.Rotations.Front.covered_to_prior
+BGT.Gap.Power.Rotations.Front.prior_improved
+BGT.Gap.Power.Rotations.Front.Relay.Scale.grid
+BGT.Gap.Power.Rotations.Front.Relay.profile
+BGT.Gap.Power.Rotations.Front.Relay.piece5
+BGT.Gap.Power.Rotations.Front.Relay.Allowance.sum_cost
+BGT.Gap.Power.Rotations.Front.select_large
+BGT.Gap.Power.Rotations.Front.larger_reduction
+BGT.Gap.Power.Rotations.Front.coverStart_large
+BGT.Gap.Power.Rotations.Front.prior_ready
+BGT.Gap.Power.Rotations.Front.prior_scale
+BGT.Gap.Power.Rotations.Front.larger_packing
+BGT.Gap.Power.Rotations.Front.larger_above
+BGT.Gap.Power.Rotations.Front.larger_prior
+BGT.Gap.Power.Rotations.Front.broad_to_rotation
+BGT.Gap.Power.Rotations.Front.broad_unconditional
+BGT.Gap.Power.Rotations.Front.higher_prior
+BGT.Gap.Power.Rotations.Front.larger_rotation
+BGT.Gap.Power.Rotations.Front.rotation_at
+BGT.Gap.Power.Rotations.Front.Seventh.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Seventh.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Seventh.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Seventh.FieldData.design
+BGT.Gap.Power.Rotations.Front.Seventh.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Seventh.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Eighth.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Eighth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Eighth.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Eighth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Eighth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Eighth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Ninth.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Ninth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Ninth.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Ninth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Ninth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Ninth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Tenth.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Tenth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Tenth.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Tenth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Tenth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Tenth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Eleventh.Adjusted.rank
+BGT.Gap.Power.Rotations.Front.Eleventh.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Eleventh.FieldDesign.square
+BGT.Gap.Power.Rotations.Front.Eleventh.FieldData.design
+BGT.Gap.Power.Rotations.Front.Eleventh.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Eleventh.FieldData.false_of_prior
+BGT.Gap.Power.endpoint_above_31_9
+BGT.Gap.Power.endpoint_above_seven_halves
+BGT.Gap.Power.Rotations.Front.Summit.make_scale
+BGT.Gap.Power.Rotations.Front.Summit.Scale.grid_price
+BGT.Gap.Power.Rotations.Front.Summit.Scale.grid
+BGT.Gap.Power.Rotations.Front.Summit.Allowance.sum_cost
+BGT.Gap.Power.Rotations.Front.extended_centres
+BGT.Gap.Power.Rotations.Front.select_extended
+BGT.Gap.Power.Rotations.Front.extended_reduction
+BGT.Gap.Power.Rotations.Front.extended_packing
+BGT.Gap.Power.Rotations.Front.extended_above
+BGT.Gap.Power.Rotations.Front.extended_prior
+BGT.Gap.Power.Rotations.Front.extended_cover_unconditional
+BGT.Gap.Power.Rotations.Front.extended_cover_to_rotation
+BGT.Gap.Power.Rotations.Front.extended_rotation
+BGT.Gap.Power.Rotations.Front.extended_ready
+BGT.Gap.Power.Rotations.Front.extended_scale
+BGT.Gap.Power.Rotations.Front.extended_rotation_at
+BGT.Gap.Power.Rotations.Front.stronger_prior
+BGT.Gap.Power.Rotations.Front.Twelfth.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.Twelfth.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.Twelfth.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.Twelfth.Mixing.moment
+BGT.Gap.Power.Rotations.Front.Twelfth.grouped_trim
+BGT.Gap.Power.Rotations.Front.Twelfth.axis_step
+BGT.Gap.Power.Rotations.Front.Twelfth.dyadic_tail
+BGT.Gap.Power.Rotations.Front.Twelfth.axis_some
+BGT.Gap.Power.Rotations.Front.Twelfth.Listed.band
+BGT.Gap.Power.Rotations.Front.Twelfth.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.Twelfth.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.Twelfth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Twelfth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Twelfth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Twelfth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Twelfth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Twelfth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Twelfth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Thirteenth.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.Thirteenth.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.Thirteenth.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.Thirteenth.Mixing.moment
+BGT.Gap.Power.Rotations.Front.Thirteenth.grouped_trim
+BGT.Gap.Power.Rotations.Front.Thirteenth.axis_step
+BGT.Gap.Power.Rotations.Front.Thirteenth.dyadic_tail
+BGT.Gap.Power.Rotations.Front.Thirteenth.axis_some
+BGT.Gap.Power.Rotations.Front.Thirteenth.Listed.band
+BGT.Gap.Power.Rotations.Front.Thirteenth.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.Thirteenth.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.Thirteenth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Thirteenth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Thirteenth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Thirteenth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Thirteenth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Thirteenth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Thirteenth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Fourteenth.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.Fourteenth.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.Fourteenth.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.Fourteenth.Mixing.moment
+BGT.Gap.Power.Rotations.Front.Fourteenth.grouped_trim
+BGT.Gap.Power.Rotations.Front.Fourteenth.axis_step
+BGT.Gap.Power.Rotations.Front.Fourteenth.dyadic_tail
+BGT.Gap.Power.Rotations.Front.Fourteenth.axis_some
+BGT.Gap.Power.Rotations.Front.Fourteenth.Listed.band
+BGT.Gap.Power.Rotations.Front.Fourteenth.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.Fourteenth.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.Fourteenth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Fourteenth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Fourteenth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Fourteenth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Fourteenth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Fourteenth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Fourteenth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Fifteenth.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.Fifteenth.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.Fifteenth.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.Fifteenth.Mixing.moment
+BGT.Gap.Power.Rotations.Front.Fifteenth.grouped_trim
+BGT.Gap.Power.Rotations.Front.Fifteenth.axis_step
+BGT.Gap.Power.Rotations.Front.Fifteenth.dyadic_tail
+BGT.Gap.Power.Rotations.Front.Fifteenth.axis_some
+BGT.Gap.Power.Rotations.Front.Fifteenth.Listed.band
+BGT.Gap.Power.Rotations.Front.Fifteenth.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.Fifteenth.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.Fifteenth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Fifteenth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Fifteenth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Fifteenth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Fifteenth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Fifteenth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Fifteenth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Sixteenth.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.Sixteenth.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.Sixteenth.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.Sixteenth.Mixing.moment
+BGT.Gap.Power.Rotations.Front.Sixteenth.grouped_trim
+BGT.Gap.Power.Rotations.Front.Sixteenth.axis_step
+BGT.Gap.Power.Rotations.Front.Sixteenth.dyadic_tail
+BGT.Gap.Power.Rotations.Front.Sixteenth.axis_some
+BGT.Gap.Power.Rotations.Front.Sixteenth.Listed.band
+BGT.Gap.Power.Rotations.Front.Sixteenth.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.Sixteenth.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.Sixteenth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Sixteenth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Sixteenth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Sixteenth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Sixteenth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Sixteenth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Sixteenth.FieldData.false_of_prior
+BGT.Gap.Power.endpoint_above_351_100
+BGT.Gap.Power.Rotations.Front.Runway.make_scale
+BGT.Gap.Power.Rotations.Front.Runway.Scale.grid_price
+BGT.Gap.Power.Rotations.Front.Runway.Scale.grid
+BGT.Gap.Power.Rotations.Front.Runway.Allowance.sum_cost
+BGT.Gap.Power.Rotations.Front.refined_centres
+BGT.Gap.Power.Rotations.Front.select_refined
+BGT.Gap.Power.Rotations.Front.refined_reduction
+BGT.Gap.Power.Rotations.Front.refined_packing
+BGT.Gap.Power.Rotations.Front.refined_above
+BGT.Gap.Power.Rotations.Front.refined_prior
+BGT.Gap.Power.Rotations.Front.refined_cover_unconditional
+BGT.Gap.Power.Rotations.Front.refined_cover_to_rotation
+BGT.Gap.Power.Rotations.Front.refined_rotation
+BGT.Gap.Power.Rotations.Front.refined_ready
+BGT.Gap.Power.Rotations.Front.refined_scale
+BGT.Gap.Power.Rotations.Front.refined_rotation_at
+BGT.Gap.Power.Rotations.Front.refined_output
+BGT.Gap.Power.Rotations.Front.Seventeenth.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.Seventeenth.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.Seventeenth.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.Seventeenth.Mixing.moment
+BGT.Gap.Power.Rotations.Front.Seventeenth.grouped_trim
+BGT.Gap.Power.Rotations.Front.Seventeenth.axis_step
+BGT.Gap.Power.Rotations.Front.Seventeenth.dyadic_tail
+BGT.Gap.Power.Rotations.Front.Seventeenth.axis_some
+BGT.Gap.Power.Rotations.Front.Seventeenth.Listed.band
+BGT.Gap.Power.Rotations.Front.Seventeenth.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.Seventeenth.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.Seventeenth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Seventeenth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Seventeenth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Seventeenth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Seventeenth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Seventeenth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Seventeenth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Eighteenth.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.Eighteenth.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.Eighteenth.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.Eighteenth.Mixing.moment
+BGT.Gap.Power.Rotations.Front.Eighteenth.grouped_trim
+BGT.Gap.Power.Rotations.Front.Eighteenth.axis_step
+BGT.Gap.Power.Rotations.Front.Eighteenth.dyadic_tail
+BGT.Gap.Power.Rotations.Front.Eighteenth.axis_some
+BGT.Gap.Power.Rotations.Front.Eighteenth.Listed.band
+BGT.Gap.Power.Rotations.Front.Eighteenth.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.Eighteenth.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.Eighteenth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Eighteenth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Eighteenth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Eighteenth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Eighteenth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Eighteenth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Eighteenth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Nineteenth.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.Nineteenth.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.Nineteenth.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.Nineteenth.Mixing.moment
+BGT.Gap.Power.Rotations.Front.Nineteenth.grouped_trim
+BGT.Gap.Power.Rotations.Front.Nineteenth.axis_step
+BGT.Gap.Power.Rotations.Front.Nineteenth.dyadic_tail
+BGT.Gap.Power.Rotations.Front.Nineteenth.axis_some
+BGT.Gap.Power.Rotations.Front.Nineteenth.Listed.band
+BGT.Gap.Power.Rotations.Front.Nineteenth.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.Nineteenth.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.Nineteenth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Nineteenth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Nineteenth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Nineteenth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Nineteenth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Nineteenth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Nineteenth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Twentieth.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.Twentieth.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.Twentieth.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.Twentieth.Mixing.moment
+BGT.Gap.Power.Rotations.Front.Twentieth.grouped_trim
+BGT.Gap.Power.Rotations.Front.Twentieth.axis_step
+BGT.Gap.Power.Rotations.Front.Twentieth.dyadic_tail
+BGT.Gap.Power.Rotations.Front.Twentieth.axis_some
+BGT.Gap.Power.Rotations.Front.Twentieth.Listed.band
+BGT.Gap.Power.Rotations.Front.Twentieth.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.Twentieth.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.Twentieth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Twentieth.FieldData.design
+BGT.Gap.Power.Rotations.Front.Twentieth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.Twentieth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Twentieth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Twentieth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Twentieth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.TwentyFirst.TwiceBound.vectors
+BGT.Gap.Power.Rotations.Front.TwentyFirst.TwoIndex.pair_gram
+BGT.Gap.Power.Rotations.Front.TwentyFirst.TwoIndex.slots_twice
+BGT.Gap.Power.Rotations.Front.TwentyFirst.Mixing.moment
+BGT.Gap.Power.Rotations.Front.TwentyFirst.grouped_trim
+BGT.Gap.Power.Rotations.Front.TwentyFirst.axis_step
+BGT.Gap.Power.Rotations.Front.TwentyFirst.dyadic_tail
+BGT.Gap.Power.Rotations.Front.TwentyFirst.axis_some
+BGT.Gap.Power.Rotations.Front.TwentyFirst.Listed.band
+BGT.Gap.Power.Rotations.Front.TwentyFirst.TwoIndex.band
+BGT.Gap.Power.Rotations.Front.TwentyFirst.mass_normalize_band
+BGT.Gap.Power.Rotations.Front.TwentyFirst.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.TwentyFirst.FieldData.design
+BGT.Gap.Power.Rotations.Front.TwentyFirst.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.TwentyFirst.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.TwentyFirst.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.TwentyFirst.FieldData.selection
+BGT.Gap.Power.Rotations.Front.TwentyFirst.FieldData.false_of_prior
+BGT.Gap.Power.endpoint_above_71_20
+BGT.Gap.Power.Rotations.Front.TwoWindow.make_scale
+BGT.Gap.Power.Rotations.Front.TwoWindow.Scale.grid_price
+BGT.Gap.Power.Rotations.Front.TwoWindow.Scale.grid
+BGT.Gap.Power.Rotations.Front.TwoWindow.Allowance.sum_cost
+BGT.Gap.Power.Rotations.Front.paired_centres
+BGT.Gap.Power.Rotations.Front.select_paired
+BGT.Gap.Power.Rotations.Front.paired_reduction
+BGT.Gap.Power.Rotations.Front.paired_packing
+BGT.Gap.Power.Rotations.Front.paired_above
+BGT.Gap.Power.Rotations.Front.paired_prior
+BGT.Gap.Power.Rotations.Front.paired_cover_unconditional
+BGT.Gap.Power.Rotations.Front.paired_cover_to_rotation
+BGT.Gap.Power.Rotations.Front.paired_rotation
+BGT.Gap.Power.Rotations.Front.paired_ready
+BGT.Gap.Power.Rotations.Front.paired_scale
+BGT.Gap.Power.Rotations.Front.paired_rotation_at
+BGT.Gap.Power.Rotations.Front.paired_output
+BGT.Gap.Power.Rotations.Front.joint_weighted
+BGT.Gap.Power.Rotations.Front.together_eval
+BGT.Gap.Power.Rotations.Front.together_words
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Disk.interpolate_all
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Disk.samples_grid
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Disk.test_degree
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Disk.test_small
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Disk.detector_exists
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Disk.mass_bound
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Disk.filter_exists
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Sums.exists_list
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Sums.contraction_filter
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.axis_filter
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.real_filter
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.packed_return
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.compressed_trace
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.compression_filter
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.compressed_matrix
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.two_tests
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.row_rank
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.combined_card
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.strong_suppression
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.fits_of_room
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.cost
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.half_order
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.first_return
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.resonant_bound
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.avoids_returns
+BGT.Gap.Power.Rotations.Front.TwentySecond.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.TwentySecond.FieldData.design
+BGT.Gap.Power.Rotations.Front.TwentySecond.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.TwentySecond.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.TwentySecond.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.TwentySecond.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.TwentySecond.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.TwentySecond.early_law
+BGT.Gap.Power.Rotations.Front.TwentySecond.screen_twice
+BGT.Gap.Power.Rotations.Front.TwentySecond.two_averages
+BGT.Gap.Power.Rotations.Front.TwentySecond.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.TwentySecond.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.TwentySecond.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.TwentySecond.even_scalar
+BGT.Gap.Power.Rotations.Front.TwentySecond.scalar_phase
+BGT.Gap.Power.Rotations.Front.TwentySecond.Shield.preserves
+BGT.Gap.Power.Rotations.Front.TwentySecond.Platform.secondary
+BGT.Gap.Power.Rotations.Front.TwentySecond.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.TwentySecond.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.TwentySecond.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.TwentySecond.Platform.advance
+BGT.Gap.Power.Rotations.Front.TwentySecond.FieldData.selection
+BGT.Gap.Power.Rotations.Front.TwentySecond.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.TwentyThird.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.TwentyThird.FieldData.design
+BGT.Gap.Power.Rotations.Front.TwentyThird.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.TwentyThird.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.TwentyThird.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.TwentyThird.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.TwentyThird.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.TwentyThird.early_law
+BGT.Gap.Power.Rotations.Front.TwentyThird.screen_twice
+BGT.Gap.Power.Rotations.Front.TwentyThird.two_averages
+BGT.Gap.Power.Rotations.Front.TwentyThird.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.TwentyThird.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.TwentyThird.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.TwentyThird.even_scalar
+BGT.Gap.Power.Rotations.Front.TwentyThird.scalar_phase
+BGT.Gap.Power.Rotations.Front.TwentyThird.Shield.preserves
+BGT.Gap.Power.Rotations.Front.TwentyThird.Platform.secondary
+BGT.Gap.Power.Rotations.Front.TwentyThird.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.TwentyThird.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.TwentyThird.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.TwentyThird.Platform.advance
+BGT.Gap.Power.Rotations.Front.TwentyThird.FieldData.selection
+BGT.Gap.Power.Rotations.Front.TwentyThird.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.TwentyFourth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FieldData.design
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.TwentyFourth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.TwentyFourth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.TwentyFourth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.TwentyFourth.early_law
+BGT.Gap.Power.Rotations.Front.TwentyFourth.screen_twice
+BGT.Gap.Power.Rotations.Front.TwentyFourth.two_averages
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.TwentyFourth.even_scalar
+BGT.Gap.Power.Rotations.Front.TwentyFourth.scalar_phase
+BGT.Gap.Power.Rotations.Front.TwentyFourth.Shield.preserves
+BGT.Gap.Power.Rotations.Front.TwentyFourth.Platform.secondary
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.TwentyFourth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.TwentyFourth.Platform.advance
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.TwentyFourth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.TwentyFifth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FieldData.design
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.TwentyFifth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.TwentyFifth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.TwentyFifth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.TwentyFifth.early_law
+BGT.Gap.Power.Rotations.Front.TwentyFifth.screen_twice
+BGT.Gap.Power.Rotations.Front.TwentyFifth.two_averages
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.TwentyFifth.even_scalar
+BGT.Gap.Power.Rotations.Front.TwentyFifth.scalar_phase
+BGT.Gap.Power.Rotations.Front.TwentyFifth.Shield.preserves
+BGT.Gap.Power.Rotations.Front.TwentyFifth.Platform.secondary
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.TwentyFifth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.TwentyFifth.Platform.advance
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.TwentyFifth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.TwentySixth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.TwentySixth.FieldData.design
+BGT.Gap.Power.Rotations.Front.TwentySixth.FieldDesign.pulse_data
+BGT.Gap.Power.Rotations.Front.TwentySixth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.TwentySixth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.TwentySixth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.TwentySixth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.TwentySixth.early_law
+BGT.Gap.Power.Rotations.Front.TwentySixth.screen_twice
+BGT.Gap.Power.Rotations.Front.TwentySixth.two_averages
+BGT.Gap.Power.Rotations.Front.TwentySixth.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.TwentySixth.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.TwentySixth.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.TwentySixth.even_scalar
+BGT.Gap.Power.Rotations.Front.TwentySixth.scalar_phase
+BGT.Gap.Power.Rotations.Front.TwentySixth.Shield.preserves
+BGT.Gap.Power.Rotations.Front.TwentySixth.Platform.secondary
+BGT.Gap.Power.Rotations.Front.TwentySixth.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.TwentySixth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.TwentySixth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.TwentySixth.Platform.advance
+BGT.Gap.Power.Rotations.Front.TwentySixth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.TwentySixth.FieldData.false_of_prior
+BGT.Gap.Power.endpoint_above_18_5
+BGT.Gap.Power.Rotations.Front.DoubleScreen.make_scale
+BGT.Gap.Power.Rotations.Front.DoubleScreen.Scale.grid_price
+BGT.Gap.Power.Rotations.Front.DoubleScreen.Scale.grid
+BGT.Gap.Power.Rotations.Front.DoubleScreen.Allowance.sum_cost
+BGT.Gap.Power.Rotations.Front.crossing_centres
+BGT.Gap.Power.Rotations.Front.select_crossing
+BGT.Gap.Power.Rotations.Front.crossing_reduction
+BGT.Gap.Power.Rotations.Front.crossing_packing
+BGT.Gap.Power.Rotations.Front.crossing_above
+BGT.Gap.Power.Rotations.Front.crossing_prior
+BGT.Gap.Power.Rotations.Front.crossing_cover_unconditional
+BGT.Gap.Power.Rotations.Front.crossing_cover_to_rotation
+BGT.Gap.Power.Rotations.Front.crossing_rotation
+BGT.Gap.Power.Rotations.Front.crossing_ready
+BGT.Gap.Power.Rotations.Front.crossing_scale
+BGT.Gap.Power.Rotations.Front.crossing_rotation_at
+BGT.Gap.Power.Rotations.Front.crossing_output
+Growth.ScalarGrid.Window.outside
+Growth.ScalarGrid.Bump.cap_far
+Growth.ScalarGrid.Bump.pointwise
+Growth.ScalarGrid.Farey.cardinal_polynomial
+Growth.ScalarGrid.TaylorJet.controlled_selector
+Growth.ScalarGrid.Seam.filter_exists
+Growth.ScalarGrid.Laurent.selector
+Growth.ScalarGrid.Sublist.paired_selector
+Growth.ScalarGrid.Row.simultaneous
+Growth.ScalarGrid.Multiscale.grid_energy
+Growth.ScalarGrid.Multiscale.Uniform.all
+Growth.ScalarGrid.Multiscale.explicit_selector
+Growth.ScalarGrid.Traces.trace_selector
+Growth.ScalarGrid.Traces.weighted_selector
+Growth.ScalarGrid.Perturb.Inputs.pointwise
+Growth.ScalarGrid.Perturb.Inputs.scalar_selector
+Growth.ScalarGrid.Truncation.weighted_near
+Growth.ScalarGrid.Compression.finite_polynomial
+Growth.ScalarGrid.Compression.close_endpoint
+Growth.ScalarGrid.Compression.adjoint_polynomial
+Growth.ScalarGrid.Compression.uniform_polynomial
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_degree
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_columns
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.ComplexAxis.skew
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.coordinates_trace
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.operator_jet
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.axis_jet
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.real_jet
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.compression_jet
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_matrix
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_tests
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_card
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_divisors
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_sizes
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.JetSizes.margin
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.JetSizes.inputs
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.JetSizes.room
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.JetSizes.ceiling
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_short
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.JetSizes.force
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.JetSizes.long
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_resonant_bound
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.jet_avoids_returns
+BGT.Gap.Power.Rotations.Front.TwentySeventh.cumulative_tail
+BGT.Gap.Power.Rotations.Front.TwentySeventh.tail_min
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Across.product_le
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Across.both_products
+BGT.Gap.Power.Rotations.Front.TwentySeventh.square_exchange
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.TwentySeventh.pick_weighted
+BGT.Gap.Power.Rotations.Front.TwentySeventh.weighted_small
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Listed.direct
+BGT.Gap.Power.Rotations.Front.TwentySeventh.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.TwentySeventh.direct_normalization
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.TwentySeventh.joint_flat
+BGT.Gap.Power.Rotations.Front.TwentySeventh.transfer_fee
+BGT.Gap.Power.Rotations.Front.TwentySeventh.output_charge
+BGT.Gap.Power.Rotations.Front.TwentySeventh.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.TwentySeventh.close_uniform
+BGT.Gap.Power.Rotations.Front.TwentySeventh.smaller_cost
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.TwentySeventh.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.TwentySeventh.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.TwentySeventh.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.TwentySeventh.early_law
+BGT.Gap.Power.Rotations.Front.TwentySeventh.screen_twice
+BGT.Gap.Power.Rotations.Front.TwentySeventh.two_averages
+BGT.Gap.Power.Rotations.Front.TwentySeventh.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.TwentySeventh.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.TwentySeventh.late_clique
+BGT.Gap.Power.Rotations.Front.TwentySeventh.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.TwentySeventh.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.TwentySeventh.late_bound
+BGT.Gap.Power.Rotations.Front.TwentySeventh.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Shield.preserves
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Platform.secondary
+BGT.Gap.Power.Rotations.Front.TwentySeventh.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.TwentySeventh.projected_clique
+BGT.Gap.Power.Rotations.Front.TwentySeventh.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.TwentySeventh.Platform.advance
+BGT.Gap.Power.Rotations.Front.TwentySeventh.FieldData.selection
+BGT.Gap.Power.Rotations.Front.TwentySeventh.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.TwentyEighth.cumulative_tail
+BGT.Gap.Power.Rotations.Front.TwentyEighth.tail_min
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Across.product_le
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Across.both_products
+BGT.Gap.Power.Rotations.Front.TwentyEighth.square_exchange
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.TwentyEighth.pick_weighted
+BGT.Gap.Power.Rotations.Front.TwentyEighth.weighted_small
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Listed.direct
+BGT.Gap.Power.Rotations.Front.TwentyEighth.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.TwentyEighth.direct_normalization
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.TwentyEighth.joint_flat
+BGT.Gap.Power.Rotations.Front.TwentyEighth.transfer_fee
+BGT.Gap.Power.Rotations.Front.TwentyEighth.output_charge
+BGT.Gap.Power.Rotations.Front.TwentyEighth.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.TwentyEighth.close_uniform
+BGT.Gap.Power.Rotations.Front.TwentyEighth.smaller_cost
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.TwentyEighth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.TwentyEighth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.TwentyEighth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.TwentyEighth.early_law
+BGT.Gap.Power.Rotations.Front.TwentyEighth.screen_twice
+BGT.Gap.Power.Rotations.Front.TwentyEighth.two_averages
+BGT.Gap.Power.Rotations.Front.TwentyEighth.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.TwentyEighth.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.TwentyEighth.late_clique
+BGT.Gap.Power.Rotations.Front.TwentyEighth.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.TwentyEighth.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.TwentyEighth.late_bound
+BGT.Gap.Power.Rotations.Front.TwentyEighth.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Shield.preserves
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Platform.secondary
+BGT.Gap.Power.Rotations.Front.TwentyEighth.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.TwentyEighth.projected_clique
+BGT.Gap.Power.Rotations.Front.TwentyEighth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.TwentyEighth.Platform.advance
+BGT.Gap.Power.Rotations.Front.TwentyEighth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.TwentyEighth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.TwentyNinth.cumulative_tail
+BGT.Gap.Power.Rotations.Front.TwentyNinth.tail_min
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Across.product_le
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Across.both_products
+BGT.Gap.Power.Rotations.Front.TwentyNinth.square_exchange
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.TwentyNinth.pick_weighted
+BGT.Gap.Power.Rotations.Front.TwentyNinth.weighted_small
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Listed.direct
+BGT.Gap.Power.Rotations.Front.TwentyNinth.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.TwentyNinth.direct_normalization
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.TwentyNinth.joint_flat
+BGT.Gap.Power.Rotations.Front.TwentyNinth.transfer_fee
+BGT.Gap.Power.Rotations.Front.TwentyNinth.output_charge
+BGT.Gap.Power.Rotations.Front.TwentyNinth.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.TwentyNinth.close_uniform
+BGT.Gap.Power.Rotations.Front.TwentyNinth.smaller_cost
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.TwentyNinth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.TwentyNinth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.TwentyNinth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.TwentyNinth.early_law
+BGT.Gap.Power.Rotations.Front.TwentyNinth.screen_twice
+BGT.Gap.Power.Rotations.Front.TwentyNinth.two_averages
+BGT.Gap.Power.Rotations.Front.TwentyNinth.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.TwentyNinth.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.TwentyNinth.late_clique
+BGT.Gap.Power.Rotations.Front.TwentyNinth.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.TwentyNinth.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.TwentyNinth.late_bound
+BGT.Gap.Power.Rotations.Front.TwentyNinth.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Shield.preserves
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Platform.secondary
+BGT.Gap.Power.Rotations.Front.TwentyNinth.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.TwentyNinth.projected_clique
+BGT.Gap.Power.Rotations.Front.TwentyNinth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.TwentyNinth.Platform.advance
+BGT.Gap.Power.Rotations.Front.TwentyNinth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.TwentyNinth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.Thirtieth.cumulative_tail
+BGT.Gap.Power.Rotations.Front.Thirtieth.tail_min
+BGT.Gap.Power.Rotations.Front.Thirtieth.Across.product_le
+BGT.Gap.Power.Rotations.Front.Thirtieth.Across.both_products
+BGT.Gap.Power.Rotations.Front.Thirtieth.square_exchange
+BGT.Gap.Power.Rotations.Front.Thirtieth.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.Thirtieth.pick_weighted
+BGT.Gap.Power.Rotations.Front.Thirtieth.weighted_small
+BGT.Gap.Power.Rotations.Front.Thirtieth.Listed.direct
+BGT.Gap.Power.Rotations.Front.Thirtieth.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.Thirtieth.direct_normalization
+BGT.Gap.Power.Rotations.Front.Thirtieth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.Thirtieth.joint_flat
+BGT.Gap.Power.Rotations.Front.Thirtieth.transfer_fee
+BGT.Gap.Power.Rotations.Front.Thirtieth.output_charge
+BGT.Gap.Power.Rotations.Front.Thirtieth.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.Thirtieth.close_uniform
+BGT.Gap.Power.Rotations.Front.Thirtieth.smaller_cost
+BGT.Gap.Power.Rotations.Front.Thirtieth.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.Thirtieth.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.Thirtieth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.Thirtieth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.Thirtieth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.Thirtieth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.Thirtieth.early_law
+BGT.Gap.Power.Rotations.Front.Thirtieth.screen_twice
+BGT.Gap.Power.Rotations.Front.Thirtieth.two_averages
+BGT.Gap.Power.Rotations.Front.Thirtieth.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.Thirtieth.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.Thirtieth.late_clique
+BGT.Gap.Power.Rotations.Front.Thirtieth.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.Thirtieth.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.Thirtieth.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.Thirtieth.late_bound
+BGT.Gap.Power.Rotations.Front.Thirtieth.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.Thirtieth.Shield.preserves
+BGT.Gap.Power.Rotations.Front.Thirtieth.Platform.secondary
+BGT.Gap.Power.Rotations.Front.Thirtieth.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.Thirtieth.projected_clique
+BGT.Gap.Power.Rotations.Front.Thirtieth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.Thirtieth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.Thirtieth.Platform.advance
+BGT.Gap.Power.Rotations.Front.Thirtieth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.Thirtieth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.cumulative_tail
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.tail_min
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Across.product_le
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Across.both_products
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.square_exchange
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.pick_weighted
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.weighted_small
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Listed.direct
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.direct_normalization
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.joint_flat
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.transfer_fee
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.output_charge
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.close_uniform
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.smaller_cost
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.early_law
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.screen_twice
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.two_averages
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.late_clique
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.late_bound
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Shield.preserves
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Platform.secondary
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.projected_clique
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.Platform.advance
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.FieldData.selection
+BGT.Gap.Power.Rotations.Front.ThirtyFirst.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.ThirtySecond.cumulative_tail
+BGT.Gap.Power.Rotations.Front.ThirtySecond.tail_min
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Across.product_le
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Across.both_products
+BGT.Gap.Power.Rotations.Front.ThirtySecond.square_exchange
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.ThirtySecond.pick_weighted
+BGT.Gap.Power.Rotations.Front.ThirtySecond.weighted_small
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Listed.direct
+BGT.Gap.Power.Rotations.Front.ThirtySecond.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.ThirtySecond.direct_normalization
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.ThirtySecond.joint_flat
+BGT.Gap.Power.Rotations.Front.ThirtySecond.transfer_fee
+BGT.Gap.Power.Rotations.Front.ThirtySecond.output_charge
+BGT.Gap.Power.Rotations.Front.ThirtySecond.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.ThirtySecond.close_uniform
+BGT.Gap.Power.Rotations.Front.ThirtySecond.smaller_cost
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.ThirtySecond.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.ThirtySecond.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.ThirtySecond.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.ThirtySecond.early_law
+BGT.Gap.Power.Rotations.Front.ThirtySecond.screen_twice
+BGT.Gap.Power.Rotations.Front.ThirtySecond.two_averages
+BGT.Gap.Power.Rotations.Front.ThirtySecond.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.ThirtySecond.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.ThirtySecond.late_clique
+BGT.Gap.Power.Rotations.Front.ThirtySecond.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.ThirtySecond.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.ThirtySecond.late_bound
+BGT.Gap.Power.Rotations.Front.ThirtySecond.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Shield.preserves
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Platform.secondary
+BGT.Gap.Power.Rotations.Front.ThirtySecond.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.ThirtySecond.projected_clique
+BGT.Gap.Power.Rotations.Front.ThirtySecond.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.ThirtySecond.Platform.advance
+BGT.Gap.Power.Rotations.Front.ThirtySecond.FieldData.selection
+BGT.Gap.Power.Rotations.Front.ThirtySecond.FieldData.false_of_prior
+BGT.Gap.Power.endpoint_above_37_10
+BGT.Gap.Power.Rotations.Front.CycleScreen.make_scale
+BGT.Gap.Power.Rotations.Front.CycleScreen.Scale.grid_price
+BGT.Gap.Power.Rotations.Front.CycleScreen.Scale.grid
+BGT.Gap.Power.Rotations.Front.CycleScreen.Allowance.sum_cost
+BGT.Gap.Power.Rotations.Front.cadence_centres
+BGT.Gap.Power.Rotations.Front.select_cadence
+BGT.Gap.Power.Rotations.Front.cadence_reduction
+BGT.Gap.Power.Rotations.Front.cadence_packing
+BGT.Gap.Power.Rotations.Front.cadence_above
+BGT.Gap.Power.Rotations.Front.cadence_prior
+BGT.Gap.Power.Rotations.Front.cadence_cover_unconditional
+BGT.Gap.Power.Rotations.Front.cadence_cover_to_rotation
+BGT.Gap.Power.Rotations.Front.cadence_rotation
+BGT.Gap.Power.Rotations.Front.cadence_ready
+BGT.Gap.Power.Rotations.Front.cadence_scale
+BGT.Gap.Power.Rotations.Front.cadence_rotation_at
+BGT.Gap.Power.Rotations.Front.cadence_output
+Growth.FourierPad.roundedError
+Growth.FourierPad.correction
+Growth.FourierPad.join
+Growth.FourierPad.cyclic
+Growth.FourierPad.character
+Growth.FourierPad.sum_constant
+Growth.FourierPad.padded_flat_polynomial
+Growth.FourierPad.padded_flat_adjoint
+Growth.FourierPad.padded_polynomial
+Growth.FourierPad.reflect
+Growth.FourierPad.realMoment
+Growth.FourierPad.integerMass
+Growth.FourierPad.realize
+Growth.FourierPad.pad
+Growth.FourierPad.selector
+Growth.FourierPad.padded_weighted_selector
+Growth.FourierPad.padded_spectral_tests
+Growth.FourierPad.numerator
+Growth.FourierPad.fourier
+Growth.FourierPad.total
+Growth.FourierPad.positive
+Growth.FourierPad.residual
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.cyclic_bound
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.triple_reserve
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.triple_degree
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.pack_moments
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.PadCost.focus
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.few_frequencies
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.return_divides
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.cyclic_return
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.cyclic_avoids_returns
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.axis_pad
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.long_divisors
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.long_blocks
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.long_sizes
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.long_log
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.divisors
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.margin
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.error
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.inputs
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.slots
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.degree
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.ceiling
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.longPrecision_pos
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.long_error
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.long_high_power
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.force
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.long
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.pad_matrix
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.middle_divisors
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.middle_blocks
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.middle_sizes
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.middle_log
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.divisors
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.margin
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.error
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.inputs
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.slots
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.degree
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.ceiling
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.middle_short
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.middlePrecision_pos
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.middle_error
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.middle_high_power
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.room
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.force
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.MiddleSizes.long
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.Focus.mono
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.Focus.sparse
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.operator_pad
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.compression_pad
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.real_pad
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.long_bound
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.LongSizes.room
+BGT.Gap.Power.Rotations.Sketch.Spectrum.Plane.triple_tests
+BGT.Gap.Power.Rotations.Front.ThirtyThird.cumulative_tail
+BGT.Gap.Power.Rotations.Front.ThirtyThird.tail_min
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Across.product_le
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Across.both_products
+BGT.Gap.Power.Rotations.Front.ThirtyThird.square_exchange
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.ThirtyThird.pick_weighted
+BGT.Gap.Power.Rotations.Front.ThirtyThird.weighted_small
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Listed.direct
+BGT.Gap.Power.Rotations.Front.ThirtyThird.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.ThirtyThird.direct_normalization
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.ThirtyThird.joint_flat
+BGT.Gap.Power.Rotations.Front.ThirtyThird.transfer_fee
+BGT.Gap.Power.Rotations.Front.ThirtyThird.output_charge
+BGT.Gap.Power.Rotations.Front.ThirtyThird.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.ThirtyThird.close_uniform
+BGT.Gap.Power.Rotations.Front.ThirtyThird.smaller_cost
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.ThirtyThird.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.ThirtyThird.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.ThirtyThird.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.ThirtyThird.early_law
+BGT.Gap.Power.Rotations.Front.ThirtyThird.screen_twice
+BGT.Gap.Power.Rotations.Front.ThirtyThird.two_averages
+BGT.Gap.Power.Rotations.Front.ThirtyThird.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.ThirtyThird.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.ThirtyThird.late_clique
+BGT.Gap.Power.Rotations.Front.ThirtyThird.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.ThirtyThird.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.ThirtyThird.late_bound
+BGT.Gap.Power.Rotations.Front.ThirtyThird.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.ThirtyThird.mean_test
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Shield.seed_test
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Platform.retain_test
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Platform.raise_test
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Signal.too_large
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Platform.clear_light
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Platform.fine_trace
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Shield.preserves
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Platform.secondary
+BGT.Gap.Power.Rotations.Front.ThirtyThird.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.ThirtyThird.projected_clique
+BGT.Gap.Power.Rotations.Front.ThirtyThird.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.ThirtyThird.Platform.advance
+BGT.Gap.Power.Rotations.Front.ThirtyThird.FieldData.selection
+BGT.Gap.Power.Rotations.Front.ThirtyThird.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.cumulative_tail
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.tail_min
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Across.product_le
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Across.both_products
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.square_exchange
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.pick_weighted
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.weighted_small
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Listed.direct
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.direct_normalization
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.joint_flat
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.transfer_fee
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.output_charge
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.close_uniform
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.smaller_cost
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.early_law
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.screen_twice
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.two_averages
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.late_clique
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.late_bound
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.mean_test
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Shield.seed_test
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Platform.retain_test
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Platform.raise_test
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Signal.too_large
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Platform.clear_light
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Platform.fine_trace
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Shield.preserves
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Platform.secondary
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.projected_clique
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.Platform.advance
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.ThirtyFourth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.cumulative_tail
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.tail_min
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Across.product_le
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Across.both_products
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.square_exchange
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.pick_weighted
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.weighted_small
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Listed.direct
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.direct_normalization
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.joint_flat
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.transfer_fee
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.output_charge
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.close_uniform
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.smaller_cost
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.early_law
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.screen_twice
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.two_averages
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.late_clique
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.late_bound
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.mean_test
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Shield.seed_test
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Platform.retain_test
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Platform.raise_test
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Signal.too_large
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Platform.clear_light
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Platform.fine_trace
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Shield.preserves
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Platform.secondary
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.projected_clique
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.Platform.advance
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.ThirtyFifth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.ThirtySixth.cumulative_tail
+BGT.Gap.Power.Rotations.Front.ThirtySixth.tail_min
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Across.product_le
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Across.both_products
+BGT.Gap.Power.Rotations.Front.ThirtySixth.square_exchange
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Across.trimmed_sum
+BGT.Gap.Power.Rotations.Front.ThirtySixth.pick_weighted
+BGT.Gap.Power.Rotations.Front.ThirtySixth.weighted_small
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Listed.direct
+BGT.Gap.Power.Rotations.Front.ThirtySixth.TwoIndex.direct
+BGT.Gap.Power.Rotations.Front.ThirtySixth.direct_normalization
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Selected.no_square_triple
+BGT.Gap.Power.Rotations.Front.ThirtySixth.joint_flat
+BGT.Gap.Power.Rotations.Front.ThirtySixth.transfer_fee
+BGT.Gap.Power.Rotations.Front.ThirtySixth.output_charge
+BGT.Gap.Power.Rotations.Front.ThirtySixth.uniform_marked_sum
+BGT.Gap.Power.Rotations.Front.ThirtySixth.close_uniform
+BGT.Gap.Power.Rotations.Front.ThirtySixth.smaller_cost
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Selected.flat_tensor
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Selected.full_removal
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Adjusted.fee
+BGT.Gap.Power.Rotations.Front.ThirtySixth.NormalWord.spread
+BGT.Gap.Power.Rotations.Front.ThirtySixth.FieldDesign.long_rows
+BGT.Gap.Power.Rotations.Front.ThirtySixth.WaveGrid.light
+BGT.Gap.Power.Rotations.Front.ThirtySixth.early_law
+BGT.Gap.Power.Rotations.Front.ThirtySixth.screen_twice
+BGT.Gap.Power.Rotations.Front.ThirtySixth.two_averages
+BGT.Gap.Power.Rotations.Front.ThirtySixth.FieldDesign.later_shield
+BGT.Gap.Power.Rotations.Front.ThirtySixth.FieldDesign.second_platform
+BGT.Gap.Power.Rotations.Front.ThirtySixth.late_clique
+BGT.Gap.Power.Rotations.Front.ThirtySixth.FamilyRules.later
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Platform.late_advance
+BGT.Gap.Power.Rotations.Front.ThirtySixth.PowerOptions.late_next
+BGT.Gap.Power.Rotations.Front.ThirtySixth.late_bound
+BGT.Gap.Power.Rotations.Front.ThirtySixth.FieldDesign.quiet_both
+BGT.Gap.Power.Rotations.Front.ThirtySixth.mean_test
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Shield.seed_test
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Platform.retain_test
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Platform.raise_test
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Signal.too_large
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Platform.clear_light
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Platform.fine_trace
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Shield.preserves
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Platform.secondary
+BGT.Gap.Power.Rotations.Front.ThirtySixth.FieldDesign.renewal
+BGT.Gap.Power.Rotations.Front.ThirtySixth.projected_clique
+BGT.Gap.Power.Rotations.Front.ThirtySixth.FamilyRules.more
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Platform.repeat_signal
+BGT.Gap.Power.Rotations.Front.ThirtySixth.Platform.advance
+BGT.Gap.Power.Rotations.Front.ThirtySixth.FieldData.selection
+BGT.Gap.Power.Rotations.Front.ThirtySixth.FieldData.false_of_prior
+BGT.Gap.Power.Rotations.Front.packing_unconditional
+BGT.Gap.Power.prior_packing
+BGT.Gap.Power.priorParam_large
+BGT.Gap.Power.packing_entry
+BGT.Gap.Power.endpoint_above_three
+BGT.Gap.Power.Fractional.cube_bound
+BGT.Gap.Power.Fractional.cube_step
+BGT.Gap.Power.Fractional.cube_dim
+BGT.Gap.Power.Fractional.scale_wide
+BGT.Gap.Power.Fractional.levels_wide
+BGT.Gap.Power.Fractional.Levels.certificate_wide
+"#
+  let mut seen : NameSet := {}
+  let raw := pp.raw.get (← getOptions)
+  for str in declarations.trimAscii.toString.splitOn "\n" do
+    let n := str.toName
+    if str != n.toString || seen.contains n then throwError "Invalid or repeated name {str}"
+    seen := seen.insert n
+    let decl ← getConstInfo n
+    unless decl.name == n do throwError "Unexpected constant for {str}"
+    if raw then
+      let e := Expr.const n (decl.levelParams.map mkLevelParam)
+      IO.println s!"{e} : {decl.type}"
+    else
+      logInfo (.signature n)
+    let axs := (← collectAxioms n).qsort Name.lt
+    for ax in axs do
+      unless [`propext, `Classical.choice, `Quot.sound].contains ax do
+        throwError "{n} depends on {ax}"
+    let report := if axs.isEmpty then s!"'{n}' does not depend on any axioms"
+      else s!"'{n}' depends on axioms: [{String.intercalate ", " (axs.toList.map toString)}]"
+    if raw then IO.println report else logInfo report
+  unless seen.size == 9427 do throwError "Wrong number of declaration reports, got {seen.size}"
 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 0 in
@@ -12352,5 +20756,5 @@ run_cmd do
         for ax in ← collectAxioms n do
           unless [`propext, `Classical.choice, `Quot.sound].contains ax do
             throwError "{n} depends on {ax}"
-  if checked < 463500 then throwError "Only {checked} theorems were audited"
+  if checked < 508000 then throwError "Only {checked} theorems were audited"
   logInfo m!"Checked {checked} theorems in {modules.size} PowerGap modules."

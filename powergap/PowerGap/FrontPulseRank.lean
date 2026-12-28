@@ -19,9 +19,9 @@ variable {t d u n k m j l : ℕ} {a b δ ε : ℝ}
 
 theorem pulse_ranks {w : ℕ} (big : 120000000 ≤ t) (dim : t^53999000 ≤ d)
     (rk : w ≤ t^53935000) :
-    12*(w+20) < d ∧ 4*w+8+8*t^53000000 ≤ d ∧ 2*t^101000000 ≤ (t^53000000)^2 := by
+    12*(w+20) < d ∧ 4*w+8+8*t^53500000 ≤ d ∧ 2*t^106800000 ≤ (t^53500000)^2 := by
   have tp : 0 < t := by omega
-  have e := Nat.pow_le_pow_right tp (by decide : (53000000:ℕ) ≤ 53935000)
+  have e := Nat.pow_le_pow_right tp (by decide : (53500000:ℕ) ≤ 53935000)
   have a : 1000*t^53935000 ≤ d :=
     (Nat.mul_le_mul_right _ (by omega : 1000 ≤ t)).trans
       ((pow_succ' t 53935000).symm.le.trans ((Nat.pow_le_pow_right tp (by decide)).trans dim))
@@ -29,7 +29,7 @@ theorem pulse_ranks {w : ℕ} (big : 120000000 ≤ t) (dim : t^53999000 ≤ d)
   refine ⟨by omega,by omega,?_⟩
   rw [← pow_mul]
   exact (Nat.mul_le_mul_right _ (by omega : 2 ≤ t)).trans
-    ((pow_succ' t 101000000).symm.le.trans (Nat.pow_le_pow_right tp (by decide)))
+    ((pow_succ' t 106800000).symm.le.trans (Nat.pow_le_pow_right tp (by decide)))
 
 theorem root_coeff (big : 120000000 ≤ t) (dim : d ≤ t^58260000) :
     32 ≤ power t 400000000 ∧

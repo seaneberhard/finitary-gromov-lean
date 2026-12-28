@@ -2,7 +2,7 @@
 module
 public import PowerGap.FrontCap
 
-/-! The full data retained at the dimension-to-length ratio 15/7. The fine count is smaller than the square of every allowed block dimension. -/
+/-! The selected block at ratio 15/7 needs only the cardinality and cover conditions on the ambient space. The fine count is smaller than the square of every allowed block dimension. -/
 
 @[expose] public noncomputable section
 namespace BGT.Gap.Power.Rotations
@@ -32,7 +32,8 @@ structure Stage (t w : ℕ) (G : Finset (Rot F)) (W : Finset (F →L[ℝ] F))
   big : 120000000 ≤ t
   index : 1500000 ≤ w
   ceiling : w ≤ 1520000
-  data : Case G W (2^(t^27187999)) (t^58260000) (t^85448000) (t^100292480)
+  num : W.card ≤ 2^(t^106700000)
+  full : CenterCover G (2^(t^27187999)) W
   labels : s.Nonempty
   large : t^54000000 < finrank ℝ E
   dim : finrank ℝ E ≤ t^58260000
@@ -59,15 +60,13 @@ theorem Case.stage (old : Earlier H) (prior : Prior Q w z)
     Remains t w := by
   have size : t^85448000 ≤ u^85448000 := Nat.pow_le_pow_left base _
   have num := v.cap old b.big f₁ base
-  have data : Case G W (2^(t^27187999)) (t^58260000) (t^85448000) (t^100292480) :=
-    ⟨v.dim,(Nat.pow_le_pow_right (by decide) size).trans v.high,
-      v.num.trans (Nat.pow_le_pow_right (by decide) num.le),v.packed,v.full⟩
   obtain ⟨i,K,k₁,k₂,k₃,S,B,L,R,_,ne,lo,hi,tr,strong⟩ :=
     v.choose_block_p prior profile b f₂ size
   obtain ⟨d₁,d₂,d₃⟩ := margins_p b profile (by
     exact lt_of_lt_of_le (Nat.lt_add_of_pos_left (lt_of_le_of_lt (Nat.zero_le _) lo)) hi :
       i*t^53935000 < t^58260000)
-  refine ⟨F,inferInstance,inferInstance,inferInstance,inferInstance,G,W,K,k₁,k₂,k₃,S,B,L,R,_,_,b.big,range.1,range.2,data,ne,lo,
+  refine ⟨F,inferInstance,inferInstance,inferInstance,inferInstance,G,W,K,k₁,k₂,k₃,S,B,L,R,_,_,b.big,range.1,range.2,
+    v.num.trans (Nat.pow_le_pow_right (by decide) (num.le.trans (Nat.pow_le_pow_right b.pos (by decide)))),v.full,ne,lo,
     (Nat.le_add_right _ _).trans hi,d₁,d₂,d₃,tr,strong⟩
 
 

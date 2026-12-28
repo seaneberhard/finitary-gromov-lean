@@ -3,13 +3,13 @@
 **Largest certified exponent for absolute and relative growth**
 
 $$
-\alpha_{\ast}=\frac{22}{7}\approx 3.142857
+\alpha_{\ast}=\frac{15}{4}=3.75.
 $$
 
-[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (131 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
+[Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (220 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+58260000/27188000$ in
+Lean proves $\alpha_{\ast}=1+74767000/27188000$ in
 [ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The fraction is exact.
 The [proof guide](powergap/README.md#where-the-exponent-enters) gives
 the explicit absolute coefficient $c$ and explains the exponent.
@@ -115,16 +115,83 @@ $$
 \frac{1-\gamma}{2}\le s\le\frac{3\gamma-1}{2}.
 $$
 
-For $\gamma=7/15$ the interval is empty. The proof instead uses
-[estimates for products](powergap/PowerGap/FrontExact.lean) on those
-smaller spaces. The selected block may retain real, complex or quaternionic
-symmetries. We [average on a large projection](powergap/PowerGap/FrontTwirlFactor.lean)
-of that block and find a commutator that keeps a positive projected
-trace while very little of its [spectrum lies in large bands](powergap/PowerGap/FrontSpreadEnd.lean).
-[Counting its conjugates](powergap/PowerGap/FrontGridEnd.lean) then gives
-more separated words than the assumed cover permits.
-See the [proof guide](powergap/README.md#crossing-three) for the
-steps leading to the [packing theorem](powergap/PowerGap/FrontPackingEnd.lean).
+At $\gamma=1/2$ both ends are $1/4$. For $\gamma=4/11$
+the lower bound is $7/22$ and the upper bound is $1/22$. The
+gap of $3/11$ already occurs before rounding. The proof gets around
+this problem by [applying product estimates on smaller spaces](powergap/PowerGap/FrontExact.lean).
+We [choose among six ranges](powergap/PowerGap/FrontSixthHit.lean)
+by restricting products on
+[successive sets of coordinates](powergap/PowerGap/FrontQuietCount.lean).
+A [spectral projection](powergap/PowerGap/FrontSixthMassTravel.lean)
+removes large eigenvalues of a covariance operator before the next
+rank estimate. The [retained mass](powergap/PowerGap/FrontSixthMassSquare.lean)
+still controls normalization. For purity $p$ this reduces the loss
+in the squared norm of the cuts from $p^{-3}$ to $p^{-2}$.
+
+**Using the improvement a second time.** Projecting onto a subspace
+can bring distinct cover centers very close together. To get an
+estimate that works again on that subspace we [count short words in a
+small ball](powergap/PowerGap/FoldLocal.lean) and control
+[several coordinates at once](powergap/PowerGap/FoldDirect.lean).
+This gives a [shorter product length for arbitrary centers](powergap/PowerGap/CapPrior.lean).
+It lets us [choose among five larger ranges](powergap/PowerGap/RampSelect.lean)
+and count conjugates using the words available on each block.
+We [repeat the change of scale](powergap/PowerGap/RampPrior.lean)
+to reach [five further ranges](powergap/PowerGap/RiseSelect.lean).
+
+**How the bound passes 3.5.** The loss of $p^{-2}$ would be too
+large in the sixteenth range. We compare
+[several spectral cutoffs](powergap/PowerGap/FrontSixteenthMassDiscard.lean).
+If every cutoff left too little squared mass, the trace discarded
+between successive cutoffs would sum to less than the trace we
+had to discard. This gives a [bound of order $p^{-3/2}$](powergap/PowerGap/FrontSixteenthMassFinal.lean)
+for the loss. The [trace iteration](powergap/PowerGap/FrontSixteenthPowerEnd.lean)
+then rules out that range.
+
+**From sixteen ranges to twenty-one.** We use the resulting estimate
+on smaller spaces [once more](powergap/PowerGap/RisePrior.lean).
+Shortening the two [averaging intervals](powergap/PowerGap/FrontTwentyFirstWindowPair.lean)
+lets us test more conjugates at the same precision.
+A [new choice of the scalar test](powergap/PowerGap/FrontTwentyFirstDetectRebase.lean)
+allows the [iteration](powergap/PowerGap/FrontTwentyFirstPowerEnd.lean)
+to continue with fewer powers after the first step.
+This gives a [product bound](powergap/PowerGap/StridePacking.lean)
+that we can apply on smaller spaces again.
+
+**From twenty-one ranges to twenty-six.** In these five ranges
+we need two words whose quotient avoids approximate scalar powers.
+The previous polynomial test has too high a degree. We use
+[two averaging scales](powergap/PowerGap/FrontTwentySixthWindowPair.lean)
+to find [one projection](powergap/PowerGap/FrontTwentySixthLateScreen.lean)
+with high accuracy on short words and
+[small traces](powergap/PowerGap/FrontTwentySixthQuietBoth.lean)
+before a return. A [polynomial on the closed disk](powergap/PowerGap/FrontProjected.lean)
+then detects approximate scalar powers using fewer matrix entries
+in each monomial.
+
+**From twenty-six ranges to thirty-two.** At the next step the
+polynomial would again have too high a degree. We interpolate
+[on all the grids of roots of unity at once](powergap/PowerGap/GridJetTopPerturb.lean).
+Controlling the Taylor coefficients makes the test accurate
+even for very close returns. We also
+[repeat the trace argument](powergap/PowerGap/FrontThirtySecondTailEnd.lean)
+on the longer interval before applying the test on the shorter one.
+Two earlier savings come from a
+[sharper spectral cut](powergap/PowerGap/FrontThirtySecondSharpScale.lean)
+and a bound on the
+[energy in the exceptional directions](powergap/PowerGap/FrontThirtySecondRenewCharge.lean).
+
+**The last four ranges.** Most powers of a word with a late scalar
+return have very small projected trace. A few powers may themselves
+return to a scalar early. We bound the
+[sum of their absolute traces](powergap/PowerGap/FourierPadCycle.lean)
+and [add an auxiliary list of roots of unity](powergap/PowerGap/FourierPadComplete.lean)
+to cancel the corresponding Fourier coefficients up to rounding.
+The [polynomial test](powergap/PowerGap/FourierPadEnd.lean) still
+uses only the original matrix entries. The
+[proof guide](powergap/README.md#using-the-estimate-on-smaller-spaces)
+explains how this gives the
+[rotation estimate](powergap/PowerGap/CadenceEntry.lean).
 
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is

@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{58260000}{27188000}=\frac{22}{7}.
+\alpha_{\ast}=1+\frac{74767000}{27188000}=\frac{15}{4}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -47,18 +47,24 @@ below applies to the absolute theorem.
 | Least counterexample | [Trial](PowerGap/Trial.lean), [TwoSides](PowerGap/TwoSides.lean), [Discrete](PowerGap/Discrete.lean), [Obstruction](PowerGap/Obstruction.lean) | Short words near the identity in the compressed action would permit descent on both the kernel and the quotient. |
 | Operators | [Local](PowerGap/Local.lean), [Matrices](PowerGap/Matrices.lean) | The compressed words give separated contractions. The operator norm covering estimate costs at most $16(2k+4)^2$ bits. |
 | Preliminary bounds | [OrbitExclusion](PowerGap/OrbitExclusion.lean), [PriorPacking](PowerGap/PriorPacking.lean), [PaceOrbitExclusion](PowerGap/PaceOrbitExclusion.lean) | Covers of products control the number of separated letters on smaller spaces. |
-| Rotations | [FrontExact](PowerGap/FrontExact.lean), [FrontCutoff](PowerGap/FrontCutoff.lean), [ExactPacking](PowerGap/ExactPacking.lean) | The dimension and length exponents have ratio $15/7$. |
+| Rotations | [CapPacking](PowerGap/CapPacking.lean), [RampPacking](PowerGap/RampPacking.lean), [RisePacking](PowerGap/RisePacking.lean), [StridePacking](PowerGap/StridePacking.lean), [PairedPacking](PowerGap/PairedPacking.lean), [CrossingPacking](PowerGap/CrossingPacking.lean), [CadencePacking](PowerGap/CadencePacking.lean), [ExactPacking](PowerGap/ExactPacking.lean) | The rotation estimate has $D/E=11/4$ and $H=E$. |
 | Induction | [StepSize](PowerGap/StepSize.lean), [Fractional](PowerGap/Fractional.lean), [TightRound](PowerGap/TightRound.lean) | Round each dimension separately to retain the full power saving. |
 | Real radii | [Slots](PowerGap/Slots.lean), [FractionalExchange](PowerGap/FractionalExchange.lean), [DimensionTransfer](PowerGap/DimensionTransfer.lean) | The discrete conclusions imply a certificate for every eligible real exponent. |
 | Deductions | [Common](PowerGap/Common.lean), [Ascent](PowerGap/Ascent.lean), [Metric](PowerGap/Metric.lean), [Both](PowerGap/Both.lean) | Ascent gives virtual nilpotence. Collapse of the series in a simple group gives growth through the diameter. |
 
 ## Where the exponent enters
 
-Put $q=10000$, $D=58260000$, $E=27188000$, and $H=27188000$.
-Put $Q=6000001+2^{2^{4070}}$ and $T_*=Q$. The definitions
-are in [DivisorScale](PowerGap/DivisorScale.lean), [PaceSmallInitial](PowerGap/PaceSmallInitial.lean)
-and [ExactPacking](PowerGap/ExactPacking.lean). The maximum defining
-$T_*$ reduces to $Q$ since $10^{160}<2^{4070}$. At each integer $t\ge T_*$
+Put $q=10000$, $D=74767000$, $E=H=27188000$,
+$T_{\mathrm{loc}}=2^{2^{100000}}$ and $T_*=T_{\mathrm{loc}}^{167587200}$.
+The cutoff in [RampFloor](PowerGap/RampFloor.lean) takes the maximum
+of $2\cdot10^9$, the two input parameters, the divisor scale,
+$2^{10^{160}}$ and $T_{\mathrm{loc}}$. This maximum equals
+$T_{\mathrm{loc}}$. The changes of base in
+[CapPrior](PowerGap/CapPrior.lean), [RampPrior](PowerGap/RampPrior.lean),
+[RisePrior](PowerGap/RisePrior.lean), [StridePrior](PowerGap/StridePrior.lean),
+[PairedPrior](PowerGap/PairedPrior.lean) and [CrossingPrior](PowerGap/CrossingPrior.lean)
+raise the cutoff successively to the powers $22$, $23$, $23$, $24$, $24$ and $25$.
+See [CadenceFloor](PowerGap/CadenceFloor.lean). At each integer $t\ge T_*$
 the rotation theorem has dimension bound $t^D$, word horizon $2^{t^H}$
 and packing bound $2^{t^{D+E}}$.
 
@@ -186,15 +192,14 @@ shorter estimate is rescaled.
 
 ## Crossing three
 
-Sections 25–57 of the [paper](../paper/growth-gap.pdf) give the next
-packing argument. It uses the preceding bounds before they are
-converted to growth estimates. For the exact inputs and the final
-implication see [FrontExact](PowerGap/FrontExact.lean).
+Sections 25–67 of the [paper](../paper/growth-gap.pdf) use the two
+preceding bounds on smaller spaces. The inputs are available in
+[FrontExact](PowerGap/FrontExact.lean).
 
 1. [FrontProfile](PowerGap/FrontProfile.lean) checks how to rescale
    the product estimates. A small summand can have dimension as large
    as $t^{54000000}$. A quadratic record on that summand would cost
-   $t^{108000000}$ entries, exceeding the initial budget of $t^{85448000}$
+   $t^{108000000}$ entries, exceeding the first stage’s budget of $t^{85448000}$
    bits. The product estimate at the smallest scale costs at most
    $2t^{81118818}$ bits per small summand. There are at most
    $t^{4325000}$ summands, so even after the losses from marking and
@@ -216,11 +221,207 @@ implication see [FrontExact](PowerGap/FrontExact.lean).
    [the mass at exceptional phases](PowerGap/FrontPeakMass.lean)
    and [the resulting rank estimate](PowerGap/FrontPeakLight.lean).
    [FrontFieldEnd](PowerGap/FrontFieldEnd.lean) rules out the family.
-5. [FrontPackingEnd](PowerGap/FrontPackingEnd.lean) is conditional on
-   the two product estimates. [FrontExact](PowerGap/FrontExact.lean)
-   supplies both. [FrontCutoff](PowerGap/FrontCutoff.lean) gives the
-   explicit scale used by [ExactPacking](PowerGap/ExactPacking.lean)
-   and [RatioExact](PowerGap/RatioExact.lean).
+5. [FrontPackingEnd](PowerGap/FrontPackingEnd.lean) completes this
+   argument in dimension up to $t^{58260000}$, giving a ratio of
+   $15/7$. This is the input for a second choice of block in Section 57.
+   A complement of dimension up to $t^{58260000}$ may now require its own
+   subdivision. [FrontGate](PowerGap/FrontGate.lean) keeps track of an
+   intermediate set of coordinates. [FrontGateHalt](PowerGap/FrontGateHalt.lean)
+   applies the transfer estimate twice. The total number of small
+   summands is at most $t^{5878601}$ in the new dimension
+   $t^{59813600}$. The initial budget has risen to $t^{87001600}$.
+6. [FrontTwinHit](PowerGap/FrontTwinHit.lean) and
+   [FrontTwinReduce](PowerGap/FrontTwinReduce.lean) now give two
+   alternatives. The first is ruled out by the preceding argument.
+   For the second we need a trace estimate in dimension as large as
+   $t^{59813600}$. [FrontUpperGridEnd](PowerGap/FrontUpperGridEnd.lean)
+   checks three conjugate counts on the same projection. The longest
+   test is used once, to improve the weakest trace. See
+   [FrontUpperSelectEnd](PowerGap/FrontUpperSelectEnd.lean) and
+   [FrontUpperPowerEnd](PowerGap/FrontUpperPowerEnd.lean) for the
+   iteration. [FrontUpperFieldEnd](PowerGap/FrontUpperFieldEnd.lean)
+   excludes this second alternative.
+7. [FrontTwinPacking](PowerGap/FrontTwinPacking.lean) completes the
+   case of ratio $11/5$. Section 60 adds another dimension range.
+   [FrontQuietPath](PowerGap/FrontQuietPath.lean) records successive
+   sets of coordinates and [FrontQuietCount](PowerGap/FrontQuietCount.lean)
+   bounds the number of separated products. At the third scale
+   $t^{61173000}$ there are at most $t^{7238002}$ summands and the
+   budget is $t^{88361000}$ bits. [FrontThirdHit](PowerGap/FrontThirdHit.lean)
+   and [FrontThirdReduce](PowerGap/FrontThirdReduce.lean) give the three
+   possible block sizes.
+8. Section 61 sharpens the tensor estimate for the third block.
+   [FrontThirdAcrossChart](PowerGap/FrontThirdAcrossChart.lean) retains
+   the squared Hilbert–Schmidt norm $p$ of the input covariance in
+   Cauchy–Schwarz. This gives $p^3\le dm$ for the squared norm $m$
+   of the output. The fourth-power estimate in the first two ranges
+   would lose too much for the rank bound.
+9. [FrontThirdGridEnd](PowerGap/FrontThirdGridEnd.lean) supplies three
+   conjugate counts. Section 62 combines the iteration in
+   [FrontThirdPowerEnd](PowerGap/FrontThirdPowerEnd.lean) with the
+   projected trace estimate and spreading proved in
+   [FrontThirdArcResult](PowerGap/FrontThirdArcResult.lean).
+   [FrontThirdPacking](PowerGap/FrontThirdPacking.lean) completes the
+   argument for ratio $9/4$.
+10. In Section 63, [FrontFourthMassSlots](PowerGap/FrontFourthMassSlots.lean)
+    reduces two marginal bounds by a factor of $\sqrt p$. When the
+    norm of the output covariance is small, [FrontFourthMassCut](PowerGap/FrontFourthMassCut.lean)
+    and [FrontFourthMassTravel](PowerGap/FrontFourthMassTravel.lean)
+    remove its high spectral subspace at a controlled cost in the
+    motion estimate. The remaining slices retain at least half the
+    energy. [FrontFourthMassSquare](PowerGap/FrontFourthMassSquare.lean)
+    gives the squared norm bound $144/(d p^2)$ for the normalized cuts.
+11. Section 64 uses six successive coordinate sets at dimension
+    $t^{63438669}$. There are at most $t^{9503674}$ summands.
+    [FrontSixthFine](PowerGap/FrontSixthFine.lean) rounds the base
+    in the cover estimate. [FrontSixthHit](PowerGap/FrontSixthHit.lean)
+    and [FrontSixthReduce](PowerGap/FrontSixthReduce.lean) give the six
+    possible outcomes. Section 65 uses the improved cut estimate in
+    the last three ranges.
+12. In Section 66, [FrontSixthGridEnd](PowerGap/FrontSixthGridEnd.lean)
+    and [FrontSixthPowerEnd](PowerGap/FrontSixthPowerEnd.lean)
+    give the three conjugate counts and the trace iteration for
+    the largest range. [FrontSixthPacking](PowerGap/FrontSixthPacking.lean)
+    combines the six exclusions, conditional on the two preliminary estimates.
+    [FrontExact](PowerGap/FrontExact.lean) supplies both. Section 67
+    and [FrontCutoff](PowerGap/FrontCutoff.lean) check the scale
+    for this intermediate estimate with $D/E=7/3$.
+
+## Using the estimate on smaller spaces
+
+A projection to a subspace preserves an upper bound on the
+covering radius. It can destroy separation of the centers. To
+use the six ranges again we strengthen their conclusion to allow
+arbitrary endomorphisms as centers.
+
+1. Sections 68–72 prove the local bound in
+   [FoldLocal](PowerGap/FoldLocal.lean) and [FoldRecord](PowerGap/FoldRecord.lean).
+   A cover of long products limits the number of separated short
+   words near a given short word. Sections 73–75 use this first for
+   displacement, then for much finer cells in a direct sum.
+   [FoldDirect](PowerGap/FoldDirect.lean) treats the free coordinates
+   simultaneously. [CapChain](PowerGap/CapChain.lean) pays for one
+   more displacement estimate when reaching the last set of coordinates.
+2. Section 76 applies this to the six ranges.
+   [CapPacking](PowerGap/CapPacking.lean) works with arbitrary
+   centers. [CapPrior](PowerGap/CapPrior.lean) rescales the estimate.
+   At dimension $t^{3000000}$ the index in the product length
+   drops from $1506598$ to $1285715$, and the bit count for the
+   letters drops from $u^{4506600}$ to $u^{4285740}$ for $u\ge t$.
+3. In Section 77 [RampPrice](PowerGap/RampPrice.lean) applies the
+   new estimate to summands of dimension at most $t^{63000000}$.
+   [RampSelect](PowerGap/RampSelect.lean) and
+   [RampReduce](PowerGap/RampReduce.lean) give five possible
+   ranges. Section 78 checks the two rank bounds and moment estimates.
+4. In Section 79 the new product length makes the conjugate counts
+   fit. In the last range the shortest powers would previously
+   have required length index $28057667$, above the available
+   $26782370$. The new index is $23944120$. See
+   [FrontEleventhGridEnd](PowerGap/FrontEleventhGridEnd.lean),
+   [FrontEleventhSquareEnd](PowerGap/FrontEleventhSquareEnd.lean)
+   and [FrontEleventhPowerEnd](PowerGap/FrontEleventhPowerEnd.lean).
+5. In Section 80 [RampPacking](PowerGap/RampPacking.lean) combines
+   the five exclusions. [RampPrior](PowerGap/RampPrior.lean)
+   reduces the length and count indices to $1227273$ and
+   $4227298$. This pays for summands up to dimension $t^{66000000}$.
+6. Section 81 compares several thresholds for the covariance.
+   [FrontTwelfthMassFrame](PowerGap/FrontTwelfthMassFrame.lean)
+   uses the Gram matrix of the grouped slices to bound the two
+   marginal operators. [FrontTwelfthMassDiscard](PowerGap/FrontTwelfthMassDiscard.lean)
+   sums the mass between successive thresholds.
+   [FrontTwelfthMassScale](PowerGap/FrontTwelfthMassScale.lean)
+   proves that some threshold retains enough squared mass.
+   For purity greater than $t^{-u}$, the index for the squared
+   norm bound of the normalized cuts drops from $2u$ to
+   $3\lceil u/2\rceil$. In the sixteenth range $u=14331880$.
+   The two indices are $28663760$ and $21497820$ with
+   $26732120$ available.
+7. Section 82 uses [RiseSelect](PowerGap/RiseSelect.lean) and
+   [RiseReduce](PowerGap/RiseReduce.lean) to give five more
+   ranges. Sections 83–84 check the rank, moments and trace
+   estimates. See [FrontSixteenthMassEnd](PowerGap/FrontSixteenthMassEnd.lean),
+   [FrontSixteenthRootLaw](PowerGap/FrontSixteenthRootLaw.lean),
+   [FrontSixteenthGridEnd](PowerGap/FrontSixteenthGridEnd.lean)
+   and [FrontSixteenthPowerEnd](PowerGap/FrontSixteenthPowerEnd.lean).
+8. In Section 85 [RisePacking](PowerGap/RisePacking.lean) combines
+   these exclusions. [RisePrior](PowerGap/RisePrior.lean) reduces
+   the length and count indices to $1195220$ and $4195244$.
+   [StrideSelect](PowerGap/StrideSelect.lean) and
+   [StrideReduce](PowerGap/StrideReduce.lean) yield five more ranges.
+9. Sections 86–87 shorten the intervals used for averaging.
+   In the twenty-first range the log of the available word length
+   is $t^{26980050}$ in base two. With the previous index $1000000$
+   for the length of a comparison, $t^{26697050}$ tests would
+   require precision beyond this range. The
+   [two short laws](PowerGap/FrontTwentyFirstWindowPair.lean)
+   and [conjugate estimate](PowerGap/FrontTwentyFirstTraceEnd.lean)
+   allow the index $240000$. The cost index is now
+   $240000+26697050+2=26937052$. See also the
+   [scalar test](PowerGap/FrontTwentyFirstDetectRebase.lean)
+   and the [iteration](PowerGap/FrontTwentyFirstPowerEnd.lean).
+10. In Section 88 [StridePacking](PowerGap/StridePacking.lean) combines
+    these exclusions. [StridePrior](PowerGap/StridePrior.lean) gives
+    indices $1176471$ and $4176495$. We get five more choices in
+    [PairedSelect](PowerGap/PairedSelect.lean) and
+    [PairedReduce](PowerGap/PairedReduce.lean).
+11. Section 89 separates the order $t^{9900000}$ used for
+    [spreading](PowerGap/FrontTwentySixthArcResult.lean) from the
+    longer interval $1\le j\le t^{12740000}$ used to exclude
+    approximate scalar powers. In the last range the new test must
+    have cost at most $d t^w$ bits with $w+16896000<27187900$.
+    The previous test would have required $w>12740000$.
+12. Section 90 [chooses a second interval](PowerGap/FrontTwentySixthWindowPair.lean).
+    By [averaging twice](PowerGap/FrontTwentySixthLateScreen.lean)
+    and [cutting once](PowerGap/FrontTwentySixthStrongLaw.lean)
+    we find one large projection nearly invariant to two different
+    accuracies. Spreading bounds [two projected traces](PowerGap/FrontTwentySixthQuietBoth.lean).
+13. Section 91 constructs the polynomial in
+    [FrontProjected](PowerGap/FrontProjected.lean). The bound on
+    the traces before the first return controls the maximum multiplicity
+    of a rounded phase. This lowers the number of disjoint blocks
+    of eigenvalues needed in the polynomial. Section 92 applies it
+    to the compression of a relative word. The
+    [resulting test](PowerGap/FrontTwentySixthRenewal.lean) has
+    $w=10010104$, enough for the [iteration](PowerGap/FrontTwentySixthPowerEnd.lean).
+14. Section 93 combines the exclusions in [PairedPacking](PowerGap/PairedPacking.lean).
+    [PairedPrior](PowerGap/PairedPrior.lean) gives indices $1153847$ and $4153874$.
+    We use [a further change of base](PowerGap/CrossingPrice.lean)
+    and select [six more ranges](PowerGap/CrossingSelect.lean).
+15. Section 94 uses the third marginal to [bound the contribution of discarded eigenvalues](PowerGap/FrontThirtySecondSharpExpansion.lean).
+    This improves the squared norm estimate after
+    [normalisation](PowerGap/FrontThirtySecondSharpScale.lean) from a loss
+    proportional to $p_0^{-3/2}$ to one proportional to $p_0^{-1}$.
+    Section 95 [bounds the energy in the exceptional space](PowerGap/FrontThirtySecondRenewCharge.lean)
+    and uses it in [a variance estimate](PowerGap/FrontThirtySecondRenewClose.lean).
+16. Section 96 constructs a polynomial that interpolates Taylor data
+    on [overlapping grids of roots of unity](PowerGap/GridJetTopPerturb.lean).
+    Section 97 averages over [distinct indices](PowerGap/GridJetTopDouble.lean)
+    and truncates a series for the inverse to get a
+    [polynomial on contractions](PowerGap/GridJetSeriesFlat.lean).
+17. Section 98 [iterates the trace estimate at the longer scale](PowerGap/FrontThirtySecondTailEnd.lean).
+    This gives [the trace bounds](PowerGap/FrontThirtySecondQuietBoth.lean)
+    needed for the polynomial test. In Section 99 the
+    [test](PowerGap/GridJetEnd.lean) excludes returns through
+    $t^{14985000}$ at a cost of $d t^{7519608}$ bits. This
+    permits [renewal](PowerGap/FrontThirtySecondRenewal.lean)
+    even at the first step in the [thirty-second range](PowerGap/FrontThirtySecondPowerEnd.lean).
+18. Section 100 combines the exclusions in [CrossingPacking](PowerGap/CrossingPacking.lean).
+    [CrossingPrior](PowerGap/CrossingPrior.lean) supplies indices
+    $1111112$ and $4111134$. Apply the [new grid estimate](PowerGap/CadencePrice.lean)
+    in [four more ranges](PowerGap/CadenceSelect.lean).
+19. Section 101 controls the projected trace against
+    [a commuting rotation](PowerGap/FrontThirtySixthFieldEnd.lean#L612).
+    We obtain [two bounds](PowerGap/FrontThirtySixthFieldEnd.lean#L829) according
+    to the first return order. Section 102 [counts the exceptional powers](PowerGap/FourierPadCycle.lean)
+    and [corrects their Fourier coefficients](PowerGap/FourierPadComplete.lean)
+    by enlarging the list of roots of unity.
+20. Section 103 multiplies [three polynomial tests](PowerGap/FourierPadTriple.lean).
+    This [excludes returns](PowerGap/FourierPadEnd.lean) through $t^{15660000}$
+    at a cost of $d t^{6196608}$ bits. We can then [iterate](PowerGap/FrontThirtySixthOrders.lean#L2162)
+    in all four ranges. Section 104 combines them in [CadencePacking](PowerGap/CadencePacking.lean).
+    [CadenceUpgrade](PowerGap/CadenceUpgrade.lean) gives the separated bound.
+    [CadenceEntry](PowerGap/CadenceEntry.lean) supplies the starting scale for
+    [ExactPacking](PowerGap/ExactPacking.lean) and [RatioExact](PowerGap/RatioExact.lean).
 
 ## Reproduction
 

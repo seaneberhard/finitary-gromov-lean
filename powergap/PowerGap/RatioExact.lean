@@ -14,8 +14,8 @@ open scoped Pointwise
 set_option exponentiation.threshold 4000000000 in
 theorem relative_series :
     ∃ c > 0, ∀ᶠ R : ℝ in atTop, Uniform endpoint c R :=
-  relative_of_rotation (A := 58260000) (B := 27188000) (h := 27188000) (T := startParam)
-    (by decide) (by decide) (by decide) (by decide) (le_trans (by decide) startParam_large)
+  relative_of_rotation (A := 74767000) (B := 27188000) (h := 27188000) (T := startParam)
+    (by decide) (by decide) (by decide) (by decide) (le_trans (by decide) startParam_wide)
     packing_exact (by norm_num)
 
 end BGT.Gap.Power.Ratio

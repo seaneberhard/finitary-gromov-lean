@@ -45,12 +45,12 @@ theorem pulse_noise (big : 120000000 ≤ t) (a : RootWindow t u) (dim : d ≤ t^
   exact (pow_le_pow_left₀ (by positivity) g 8).trans (tower_raise h (by decide) (by omega))
 
 theorem pulse_size (big : 120000000 ≤ t) :
-    (4*((t^101000000*2:ℕ):ℝ)^2)^2 * (tower t 10)⁻¹ ≤ 1 := by
+    (4*((t^106800000*2:ℕ):ℝ)^2)^2 * (tower t 10)⁻¹ ≤ 1 := by
   have h : 6000001 ≤ t := by omega
-  have d : t^101000000*2 ≤ t^101000001 := by
-    rw [pow_succ t 101000000]
+  have d : t^106800000*2 ≤ t^106800001 := by
+    rw [pow_succ t 106800000]
     exact Nat.mul_le_mul_left _ (by omega)
-  have k : 101000001 ≤ t^2 := (by omega : 101000001 ≤ t).trans
+  have k : 106800001 ≤ t^2 := (by omega : 106800001 ≤ t).trans
     (Nat.le_self_pow (by decide) _)
   have p : 4 ≤ tower t 3 := le_trans (by norm_num) (tower_big h _ (by decide))
   have v := poly_under big d k (by decide : 3 ≤ 3)

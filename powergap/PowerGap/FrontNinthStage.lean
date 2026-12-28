@@ -1,0 +1,62 @@
+/- Growth project. 27 December 2026. Apache-2.0. -/
+module
+public import PowerGap.FrontCounting
+public import PowerGap.FrontPairEvade
+public import PowerGap.FrontNinthHit
+
+@[expose] public noncomputable section
+namespace BGT.Gap.Power.Rotations
+
+open Finset Module Real
+open scoped Pointwise RealInnerProductSpace
+namespace Front
+namespace Ninth
+
+/-! Upper block selected with an additional test on pairs. -/
+
+section
+open Sketch
+set_option exponentiation.threshold 400000000
+
+variable {I E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] {L R : E →ₗᵢ[ℝ] F}
+  {X Y Z : Rot E} {U V : Rot F} {δ η ρ σ : ℝ} {p n H c k q j l : ℕ}
+  {s : Finset I} {A : I → Rot F} {B : I → Rot E}
+
+variable {x y u v b d h r w z f t a P J D K : ℕ} {α β γ : ℝ}
+
+variable {Q i : ℕ}
+
+open Submodule
+variable [FiniteDimensional ℝ F] [FiniteDimensional ℝ E] [DecidableEq (Rot F)]
+    {G : Finset (Rot F)} {W : Finset (F →L[ℝ] F)} {s₀ : Finset ↥G} {B₀ : ↥G → Rot E}
+
+structure Stage (t w : ℕ) (G : Finset (Rot F)) (W : Finset (F →L[ℝ] F))
+    (s : Finset ↥G) (B : ↥G → Rot E) (L R : E →ₗᵢ[ℝ] F) (δ ρ : ℝ) : Prop where
+  big : 120000000 ≤ t
+  index : 1500000 ≤ w
+  ceiling : w ≤ 1520000
+  num : W.card ≤ 2^(t^112000000)
+  full : ∀ U ∈ (symmetric G)^(2^(t^27187999)), ∃ Z ∈ W, ‖op U-Z‖ ≤ (((2^(t^27187999):ℕ):ℝ)^100)⁻¹
+  labels : s.Nonempty
+  large : t^65250000 < finrank ℝ E
+  dim : finrank ℝ E ≤ t^65820000
+  base : (tower t 27187998)⁻¹ ≤ δ
+  ratio : tower t 26533509 * δ ≤ ρ
+  top : ρ ≤ ((duration_p t w 18:ℝ)^24)⁻¹
+  link : Tracks s (fun i => (i:Rot F)) B L R δ
+  test : PairForce s B (t^65250000) (t^65175000) (t^27187900) (duration_p t w 18) ρ
+
+def Remains (t w : ℕ) : Prop :=
+  ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
+    (_ : FiniteDimensional ℝ F) (_ : DecidableEq (Rot F))
+    (G : Finset (Rot F)) (W : Finset (F →L[ℝ] F))
+    (E : Type) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E)
+    (_ : FiniteDimensional ℝ E) (s : Finset ↥G) (B : ↥G → Rot E)
+    (L R : E →ₗᵢ[ℝ] F) (δ ρ : ℝ), Stage t w G W s B L R δ ρ
+
+end
+
+end Ninth
+end Front
+end BGT.Gap.Power.Rotations

@@ -441,7 +441,7 @@ of the imported library in Lean’s kernel is available with
 See [the replay command for a low memory map limit](../VERIFICATION.md#replaying-on-a-machine-with-a-low-memory-map-limit) if needed.
 Keep [lake-manifest.json](lake-manifest.json) unchanged. A first build needs
 network access for the pinned Git sources and may require substantial
-time and disk space. The root-level `lake build` checks Vtlean separately.
+time and disk space.
 
 [Verification](../VERIFICATION.md) records the checks for this snapshot.
 

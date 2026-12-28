@@ -33,10 +33,8 @@ specializes the $|A|$ bound to the endpoint.
 
 ## Checks completed on 28 December 2026
 
-| Project | Toolchain | Checks passed |
-| --- | --- | --- |
-| PowerGap | Lean 4.36.0 | Lake build, standard-axiom audit of 558,850 theorems across 11,267 modules, fresh kernel replay including dependencies |
-| Vtlean | Lean 4.34.0-rc1 | Lake build, 120 general growth reports, 40 finite simple group reports, three alternating group reports and the WordDiameter example |
+The Lake build, axiom audit and fresh kernel replay all passed under Lean 4.36.0.
+The axiom audit covered 558,850 theorems across 11,267 modules.
 
 The [audit](powergap/scripts/Audit.lean) includes 9,427 individual type and
 axiom reports. This list includes selected reports on the public theorems and
@@ -44,33 +42,17 @@ the packing argument. A separate pass checks the axioms of every local
 declaration, including definitions and private lemmas. The only axioms reported by `certified_upto`,
 `certified_endpoint`, `certified_relative_upto`,
 `certified_relative_endpoint`, `endpoint_diameter` and `endpoint_relative_diameter` are `propext`, `Classical.choice`
-and `Quot.sound`. Both builds report deprecation and linter warnings.
-The PowerGap audit and fresh replay completed with exit status zero. The fresh replay applies to PowerGap and its imports.
-It checks the formal proof. The accompanying PDF is a mathematical
+and `Quot.sound`. The build reported deprecation and linter warnings.
+The fresh replay includes PowerGap and all its dependencies.
+The accompanying PDF is a mathematical
 exposition, with a section relating its estimates to the exact Lean
 parameters.
 
-PowerGap was rebuilt and replayed for this snapshot. The independent
-Vtlean checks ran on 24 December 2026. Before and after this PowerGap
-run, all 101 files used by Vtlean were compared byte for byte with
-the inputs to that successful run. They include the toolchain pin,
-manifest, Lake configuration, scripts, examples and Lean sources.
-To check their joint SHA-256 digest, run the following in the repository
-root with GNU tools.
-
-```sh
-export LC_ALL=C
-find Vtlean Vtlean.lean examples scripts lakefile.toml lake-manifest.json lean-toolchain -type f | sort | xargs sha256sum | sha256sum
-```
-
-The expected digest is
-`836a15bca89606ccae2c0294156f1e9853ed93087801a482285584922fcebb1d`.
-
 ## Reproduce the milestone
 
-Keep both manifests intact and use Git, Bash and elan. A first build
-needs network access to fetch dependencies and sufficient space for
-both toolchains and both Mathlib builds. From a clean checkout run
+Use Git, Bash and elan. Keep the [pinned manifest](powergap/lake-manifest.json)
+intact. The first build needs network access for the dependencies and
+enough disk space for Lean, Mathlib and PowerGap. From a clean checkout run
 
 ```sh
 git rev-parse HEAD
@@ -78,11 +60,10 @@ git rev-parse 'HEAD^{tree}'
 bash scripts/check-release.sh --fresh
 ```
 
-The combined script prints the verified commit and Git tree when the
-checkout is clean at the beginning and end. With manually installed
-toolchains set `VTLEAN_BIN` and `POWERGAP_BIN` to the two absolute
-`bin` directories. For PowerGap alone run `bash scripts/check.sh --fresh`
-inside `powergap/`.
+The script prints the verified commit and Git tree when the checkout
+is clean at the beginning and end. For a manually installed toolchain,
+set `POWERGAP_BIN` to its absolute `bin` directory. To run the same checks
+inside `powergap/`, use `bash scripts/check.sh --fresh`.
 
 ## Replaying on a machine with a low memory map limit
 
@@ -220,18 +201,17 @@ commands from the repository root with Bash and GNU coreutils.
 export LC_ALL=C
 sha256sum powergap/lean-toolchain powergap/lakefile.toml powergap/lake-manifest.json powergap/PowerGap.lean powergap/PowerGap/*.lean powergap/scripts/Audit.lean powergap/scripts/check.sh | sha256sum
 sha256sum paper/growth-gap.pdf paper/growth-gap.tex
-sha256sum lake-manifest.json powergap/lake-manifest.json
+sha256sum powergap/lake-manifest.json
 ```
 
 The first line of output identifies the full set of PowerGap inputs
 and its verification scripts. The remaining lines identify the supplied
-PDF, source and lock files.
+PDF, TeX source and Lake manifest.
 
 ```text
 c270812f77222032db938fc8391f56b57b62add4ab9e5677df572bb17f548756  -
 5886fe7fafb4c0722059248758cad7a389c7fa37e8994124fb31f4b783de3a25  paper/growth-gap.pdf
 bb67f6c9a8bc9237b774081402c4a8cd1185682f3067194ecd2827cc82b8d35a  paper/growth-gap.tex
-9a80918f1a3308e91b7b16584667c23df607d67e246a7c5b62b61fd687d45634  lake-manifest.json
 ebfa8f74332d8b9d7bb7445d23b50c37ffbaaaeb73127dc72fdabea1495fa2b2  powergap/lake-manifest.json
 ```
 

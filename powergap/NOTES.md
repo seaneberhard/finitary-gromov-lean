@@ -1155,5 +1155,6 @@ The filtration uses Gupta's `GrowthGap.LayerWords`,
 for the quotient uses the image argument of `GrowthGap.LayerConclusion`
 with an earlier starting term for the ascent.
 The short-series approach is also central to the work of Sean Eberhard
-and Freddie Manners formalized in [Vtlean](../RESEARCH.md).
+and Freddie Manners, formalized in the
+[earlier Vtlean project](https://github.com/seaneberhard/finitary-gromov-lean/blob/5b62b5de10d05961477a30c6c83302bc04b7ca55/RESEARCH.md).
 The files in this subproject use the [Apache 2.0 license](LICENSE).

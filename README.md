@@ -248,7 +248,6 @@ open BGT.Gap.Power
 #print axioms endpoint_diameter
 ```
 
-The [separate Vtlean development](RESEARCH.md) uses its own toolchain.
-Run `bash scripts/check-release.sh --fresh` at the root to check both
-projects and replay PowerGap. The [verification record](VERIFICATION.md)
+From the repository root, `bash scripts/check-release.sh --fresh` runs the build,
+axiom audit and full kernel replay. The [verification record](VERIFICATION.md)
 explains how to identify and reproduce this milestone.

@@ -9,10 +9,9 @@ $$
 [Lean certificate](powergap/PowerGap/Main.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (220 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
 The absolute and relative bounds each use one positive constant for **every** $0<\alpha\le\alpha_{\ast}$.
-Lean proves $\alpha_{\ast}=1+74767000/27188000$ in
-[ExactPacking.lean](powergap/PowerGap/ExactPacking.lean). The fraction is exact.
-The [proof guide](powergap/README.md#where-the-exponent-enters) gives
-the explicit absolute coefficient $c$ and explains the exponent.
+Lean verifies [the value of the exponent](powergap/PowerGap/ExactPacking.lean#L59-L64).
+The [proof guide](powergap/README.md#where-the-exponent-enters) explains how the
+rotation estimate gives this exponent and specifies the absolute coefficient $c$.
 
 ## Growth and diameter
 

@@ -4,7 +4,7 @@ The [Lean certificate](PowerGap/Main.lean) and the
 [natural-language proof](../paper/growth-gap.pdf) give the same endpoint
 
 $$
-\alpha_{\ast}=1+\frac{74767000}{27188000}=\frac{15}{4}.
+\alpha_{\ast}=\frac{15}{4}.
 $$
 
 `certified_upto` proves the three conclusions of
@@ -67,6 +67,12 @@ raise the cutoff successively to the powers $22$, $23$, $23$, $24$, $24$ and $25
 See [CadenceFloor](PowerGap/CadenceFloor.lean). At each integer $t\ge T_*$
 the rotation theorem has dimension bound $t^D$, word horizon $2^{t^H}$
 and packing bound $2^{t^{D+E}}$.
+
+To see where the exponent comes from, put $N=t^E$. Since $H=E$ and
+$D/E=11/4$, the word horizon is $2^N$, the dimension bound is $N^{11/4}$
+and the packing bound is $2^{N^{15/4}}$. The transfer to group growth
+uses the exponent $1+D/E=15/4$. Lean checks the arithmetic in
+[ExactPacking](PowerGap/ExactPacking.lean#L51-L64).
 
 For the precise quantifiers see [RotationPacking](PowerGap/Rotations.lean).
 The letters are $1/2000$-separated orthogonal maps. Products through

@@ -86,7 +86,7 @@ The [relative diameter consequence](powergap/PowerGap/UniformIndex.lean)
 can also be written, with $y=\log(|G|/|A|)$, as
 
 $$
-\log\Delta<y^{1/4+o(1)}\qquad (y\to\infty).
+\log\Delta < y^{1/4+o(1)}\qquad (y\to\infty).
 $$
 
 More generally, there are $Y\ge1$ and a nonincreasing $\rho(y)>0$
@@ -94,7 +94,7 @@ tending to zero such that for $r\ge1$ and
 $y\ge\max\lbrace Y,\log(|G|/|B_A(r)|)\rbrace$,
 
 $$
-\Delta<r\exp\left(y^{1/4+\rho(y)}\right).
+\Delta < r\exp\left(y^{1/4+\rho(y)}\right).
 $$
 
 ## The common short series
@@ -169,7 +169,7 @@ large in the sixteenth range. We compare
 [several spectral cutoffs](powergap/PowerGap/FrontSixteenthMassDiscard.lean).
 If every cutoff left too little squared mass, the trace discarded
 between successive cutoffs would sum to less than the trace we
-had to discard. This gives a [bound of order $p^{-3/2}$](powergap/PowerGap/FrontSixteenthMassFinal.lean)
+had to discard. This gives a [bound](powergap/PowerGap/FrontSixteenthMassFinal.lean) of order $p^{-3/2}$
 for the loss. The [trace iteration](powergap/PowerGap/FrontSixteenthPowerEnd.lean)
 then rules out that range.
 

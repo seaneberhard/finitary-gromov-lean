@@ -108,10 +108,10 @@ a single constant $d>0$ works for all finite groups, all generating
 sets and all $0<\alpha\le\lambda$. For $r\ge1$ and $2r < R\le\Delta$,
 
 $$
-\log\frac{|B_A(R)|}{|B_A(r)|}>d\,L\left(\frac{R}{mr}\right)^\alpha.
+\log\frac{|B_A(R)|}{|B_A(r)|}>d\cdot L\left(\frac{R}{mr}\right)^\alpha.
 $$
 
-The absolute bound is $\log|B_A(R)|>d\,L(R/m)^\alpha$ for $1\le R\le\Delta$.
+The absolute bound is $\log|B_A(R)|>d\cdot L(R/m)^\alpha$ for $1\le R\le\Delta$.
 If $\Delta>2r$, the [relative diameter bound](powergap/PowerGap/NormalRadii.lean)
 is
 
@@ -207,11 +207,7 @@ dimension $n$, suppose the exceptional space has dimension $n^a$ and the
 logarithm of the available word length on a selected block is $n^s$.
 Recording the entire exceptional matrix costs $n^{2a}$ entries. Together
 with the cost of choosing the block and the initial trace estimate, this
-would require
-
-$$
-\frac{1-\gamma}{2}\le s\le\frac{3\gamma-1}{2}.
-$$
+would require $(1-\gamma)/2\le s\le (3\gamma-1)/2$.
 
 At $\gamma=1/2$ both ends are $1/4$. For $\gamma=4/11$
 the lower bound is $7/22$ and the upper bound is $1/22$. The

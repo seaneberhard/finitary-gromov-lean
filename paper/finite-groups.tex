@@ -1,0 +1,1612 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[a4paper,top=23mm,bottom=22mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,xcolor,microtype}
+\definecolor{ink}{RGB}{11,67,92}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\term}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\astar}{\alpha_{\ast}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\linespread{1.11}
+\hypersetup{pdftitle={Growth and diameter from normal and subnormal abelianizations}}
+\newcommand{\subn}{\mathrel{\lhd\!\lhd}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lg}{\mathcal L}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\hull}[1]{\langle #1^G\rangle}
+\raggedbottom
+\begin{document}
+\title[Growth in finite groups]{Growth and diameter from normal\\ and subnormal abelianizations}
+\date{31 December 2026}
+\maketitle
+
+\noindent
+A finite group is \emph{anabelian} if it has no abelian composition factor
+\cite{nikolov}. The growth and relative diameter theorems for nonabelian
+finite simple groups extend to all such groups. More generally, slow
+relative growth forces a single short element of large order in the
+abelianization of its normal closure (Theorem~\ref{point}).
+
+\section{Two parameters and the result}
+For a subgroup $K$ write $K_{\ab}=K/[K,K]$. For a finite group $G$ put
+\[
+  \eps(G)=\max_{K\lhd G}\exp(K_{\ab}),\qquad
+  m(G)=\max_{K\subn G}\exp(K_{\ab}).
+\]
+Here $\lhd$ means normal and $\subn$ means subnormal. Both maxima
+include $G$. The trivial group has exponent $1$. Each maximum is
+also the largest order of a cyclic quotient of a subgroup of the
+indicated kind, by the structure theorem for finite abelian groups.
+Clearly $\eps(G)\le m(G)$. The ratio can be arbitrarily large even
+for finite $p$-groups (Section~\ref{wreath}).
+
+Let $A$ be any generating set, $B(t)=B_A(t)$ the ball of radius
+$\floor t$ for $A\cup A^{-1}$, and $\Delta=\diam(G,A)$. Write
+$\Lg(x)=\max\{1,\log x\}$ for $x>0$, with natural logarithms.
+
+\begin{theorem}\label{thm}
+Put $\astar=4+10^{-7}$ and fix $0<\beta\le\astar$. There is a constant $c=c(\beta)>0$ such that
+for every finite $G$, every $A$ as above, $m=\eps(G)$ or $m=m(G)$, and $0<\alpha\le\beta$,
+\begin{align}
+ \log\frac{|B(R)|}{|B(r)|}
+  &>c\,\Lg\!\left(\frac{R}{mr}\right)^\alpha
+     &&(r\ge1,\quad 2r<R\le\Delta), \label{rel}\\
+ \log |B(R)|
+  &>c\,\Lg\!\left(\frac{R}{m}\right)^\alpha
+     &&(1\le R\le\Delta). \label{abs}
+\end{align}
+In particular, if $\Delta>2r$ and $r\ge1$, then
+\begin{equation}\label{diameter}
+ \Delta < mr\exp\!\left[
+     \left(c^{-1}\log\frac{|G|}{|B(r)|}\right)^{1/\alpha}\right].
+\end{equation}
+At $r=1$ one may use $|A|$ in the denominator. In particular for anabelian groups and $\Delta>2$,\[
+ \log\Delta<\left(c^{-1}\log\frac{|G|}{|A|}\right)^{1/\alpha}.
+\]
+\end{theorem}
+
+The dependence on $m$ in \eqref{diameter} is linear.
+For example a cyclic group of order $m$ with one generator has diameter
+$\floor{m/2}$. For any $\alpha>1$, the exponential term on the right
+is $m^{o(1)}$ in this example, so one cannot uniformly replace the
+prefactor by $m^{1-\delta}$ for any fixed $\delta>0$.
+
+\term{The anabelian case}
+We have $m(G)=1$ exactly when every subnormal subgroup is perfect.
+If an abelian composition factor occurs, its upper group in a composition
+series is subnormal and has a nontrivial abelian quotient. Conversely
+a nontrivial cyclic quotient of a subnormal subgroup yields an abelian
+composition factor of $G$ by refining the chain. Thus $m(G)=1$ is
+exactly the anabelian case. The strict lower endpoint $2r<R$ is
+essential for this relative conclusion. In a group of diameter two the
+one-ball can have density arbitrarily close to one, for instance by
+omitting a single nonidentity involution from the marking in the alternating group $A_n$ for $n\ge5$.
+
+\clearpage
+
+\section{A relative estimate for a subgroup chain}
+For a symmetric finite set $S$ containing $1$ put $S^0=\{1\}$.
+The following observation is the reason the factor $|B(r)|$ can be kept.
+
+\begin{lemma}\label{piece}
+Suppose $H\le K\le G$ with $K$ finite. If $|SK|<2|SH|$, then
+$K\subseteq S^2 H S^2$.
+\end{lemma}
+\begin{proof}
+Partition $SK$ into left cosets of $K$. In some $zK$, with $z\in S$,
+more than half the points lie in $SH$. The set
+$V=z^{-1}(SH\cap zK)$ lies in $K$, has size $>|K|/2$, and is contained
+in $S^2H$. For each $x\in K$, $V$ and $xV$ intersect. Hence
+$K=VV^{-1}\subseteq S^2HS^2$.
+\end{proof}
+
+A useful equivalent proof also works for infinite ambient groups.
+If $x\in K\setminus S^2HS^2$, choose one $z\in S$ in each coset $zK$
+meeting $S$. On $zK$ the map $y\mapsto zxz^{-1}y$ is a permutation.
+It sends any finite $X\subseteq SH$ into $SK$ disjointly from $SH$,
+since $y,zxz^{-1}y\in SH$ would give $x\in S^2HS^2$. This doubles a
+finite set of witnesses even when $H$ is infinite.
+
+\begin{lemma}\label{blocks}
+Let $1=H_0\le\cdots\le H_n=G$ be a chain for which each left coset of
+$H_{j-1}$ in $H_j$ meets $S^b$. For integers $D,w\ge1$, if
+\[
+ (b+4)w+1\le D,\qquad |S^D|<2^w |S|,
+\]
+then $G=S^{(b+4)w}$. No normality is needed here.
+\end{lemma}
+\begin{proof}
+Mark $H_0$, and after each mark $H$ mark the first later subgroup $K$
+for which $|SK|\ge2|SH|$, if one exists. Write $J_i$ for the $i$th
+marked subgroup, starting with $J_0=1$. We claim
+\[
+ |SJ_i|\ge 2^i|S|,\qquad J_i\subseteq S^{(b+4)i}.
+\]
+The first assertion follows from the marking rule. For the second,
+if $J_{i+1}$ exists, its immediate predecessor $P$ in the full chain
+satisfies $|SP|<2|SJ_i|$. Lemma~\ref{piece} gives
+$P\subseteq S^2J_iS^2$, whence $J_{i+1}\subseteq S^bP\subseteq
+S^{(b+4)(i+1)}$. This proves the claim by induction.
+
+A mark $J_w$ would give $2^w|S|\le|SJ_w|\le|S^D|$.
+Thus the final mark $J_i$ has $i<w$. Applying Lemma~\ref{piece}
+to $J_i\le G$ yields $G\subseteq S^2 J_i S^2\subseteq S^{(b+4)w}$.
+\end{proof}
+
+\term{What the chain must supply}
+Suppose each step $H\lhd K$ either has all cosets represented in $S^a$
+or has a cyclic quotient generated by the image of an element $g\in S^a$.
+In the second case $K$ is subnormal, so $|K/H|\le m$ for $m=m(G)$. The powers
+$1,g,\ldots,g^{|K/H|-1}$ give representatives in $S^{am}$. Hence
+Lemma~\ref{blocks} applies with $b=am$ in both cases.
+This argument only bounds the order of $gH$ in $K/H$. The order of $g$
+in $G$ may be arbitrarily large.
+
+\term{Why single steps are insufficient}
+Multiplying transversals along a strictly increasing chain of finite
+groups gives $\Delta\le b\log_2|G|$. The improvement in
+Lemma~\ref{blocks} comes from measuring $SH$ in place of $H$.
+The initial size is $|S|$, and each interval of the chain before the
+next doubling costs just four letters in addition to the transversal.
+
+\clearpage
+
+\section{The subnormal case of Theorem~\ref{thm}}\label{subnormalcase}
+
+\term{The only input from the growth proof}
+Use the \href{https://github.com/seaneberhard/finitary-gromov-lean/blob/main/powergap/PowerGap/BeyondFour.lean}{relative short-series theorem}
+of \cite{project}. For the fixed $\beta$ there is $c_0>0$ such that
+for every $0<\alpha\le\beta$, symmetric generating set $S$ containing $1$,
+and real $t\ge2$, the hypothesis
+\[
+ \log\frac{|S^{\floor t}|}{|S|}\le c_0(\log t)^\alpha
+\]
+gives a subnormal series as at the end of Section~2 with
+$a=a(t)=\max\{2,\floor{t^{1/10}}\}$. Everything below uses only this
+statement. In particular the deduction preserves any fixed finite range
+of exponents for which the same input is available. The case $m=\eps(G)$ is proved in Sections~\ref{pointstatement}--\ref{proof}.
+
+\begin{proof}
+Take $m=m(G)$. Choose $T\ge 3$ so large that for every real $t\ge T$,
+\begin{equation}\label{room}
+ (a(t)+4)\big(2c_0(\log t)^\beta+1\big)+1\le t .
+\end{equation}
+This is possible since $t^{1/10}(1+(\log t)^\beta)=o(t)$.
+Choose $0<c\le c_0$ so that $c\,(\log T)^\beta<1/4$.
+
+Fix $r\ge1$ and $2r<R\le\Delta$. Set
+\[
+ S=B(r),\quad q=R/r,\quad t=q/m,\quad D=\floor q,\quad
+ M=\log\frac{|B(R)|}{|S|}.
+\]
+Notice that $S^D\subseteq B(R)$, since $\floor r\,\floor q\le R$.
+Also $S^2\ne G$ since $\Delta>2r$.
+
+If $t<T$, we have $M\ge\log(3/2)>1/4$. Indeed if
+$|S^2|<3|S|/2$, then any $aS,bS$ with $a,b\in S$ overlap in more
+than $|S|/2$ points. Hence for each $x\in S^2$ the set $xS$ covers
+more than half of $S$. For $x,y\in S^2$, the sets $xS$ and $y^{-1}S$
+therefore intersect, giving $yx\in S^2$. This makes $S^2$ a subgroup,
+necessarily $G$. It follows that $M>c\,\Lg(t)^\alpha$ in this range.
+
+Suppose now $t\ge T$ and $M\le c(\log t)^\alpha$. Since $t\le q$,
+the short-series theorem applies to $S$ at radius $t$, with $a=a(t)$.
+Put $w=\floor{2M}+1$. Then $w\log 2>M$, so $|S^D|<2^w|S|$.
+The available length is enough, since by \eqref{room}
+\[
+ (am+4)w+1\le m\big((a+4)w+1\big)\le mt=q.
+\]
+The left side is an integer, so it is at most $D$. By Lemma~\ref{blocks},
+$G=S^{(am+4)w}$ and thus $\Delta\le r(am+4)w<rq=R$,
+a contradiction. This proves \eqref{rel}.
+
+For $R>2$, \eqref{abs} follows by taking $r=1$. For
+$1\le R\le\min\{2,\Delta\}$, the group is nontrivial, $|B(R)|\ge2$
+and $\Lg(R/m)=1$. Finally \eqref{diameter} is \eqref{rel} with
+$R=\Delta$, followed by taking powers and exponentiating.
+\end{proof}
+
+\clearpage
+
+\section{Which families admit the estimates?}
+
+\begin{corollary}\label{iff}
+Let $\mathcal C$ be a family of finite groups closed under normal
+subgroups and quotients. The following are equivalent.
+\begin{enumerate}
+\item The cyclic groups in $\mathcal C$ have bounded order.
+\item The numbers $m(G)$ for $G\in\mathcal C$ are bounded.
+\item For each $0<\beta\le\astar$, the absolute and relative growth and diameter
+bounds of Theorem~\ref{thm} hold throughout $\mathcal C$ with $m$ replaced
+by $1$ and a coefficient depending only on $\mathcal C,\beta$.
+\item For some $\alpha>1$ and $C>0$, every generating set of every group
+in the family satisfies $\log\Delta\le C(\log|G|)^{1/\alpha}$
+whenever $\Delta>2$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Passing down a subnormal chain and then taking the quotient shows that
+every cyclic group used to define $m(G)$ belongs to $\mathcal C$.
+This gives (1)$\Rightarrow$(2), and the converse follows by taking $K=G$
+for cyclic $G$. If $m(G)\le M$ with $M\ge1$, then
+\[
+ \Lg(x)\le \Lg(x/m)+\log M\le (1+\log M)\Lg(x/m).
+\]
+Thus (2) gives (3) with coefficient $c/(1+\log M)^\beta$.
+Clearly (3) gives (4). The cyclic example after Theorem~\ref{thm}
+proves (4)$\Rightarrow$(1).
+\end{proof}
+
+\term{Why the relative form is stronger}
+Suppose only that $\mathcal C$ is closed under normal subgroups.
+Then (2) and (3) are still equivalent, and equivalent to
+\[
+  \log\Delta\le C\left(\log\frac{|G|}{|A|}\right)^{1/\alpha}
+  \qquad (\Delta>2)
+\]
+for some $\alpha>1$ and $C>0$, uniformly over $\mathcal C$ and $A$.
+Indeed (2) gives (3), hence this bound. Conversely take any cyclic
+quotient $K\twoheadrightarrow C_n$ with $K\subn G\in\mathcal C$.
+The full fibre $A$ of a generator generates $K$, since $A^{-1}A$ contains
+the kernel. Here $|K|/|A|=n$ and $\diam(K,A)\ge\floor{n/2}$.
+Since $K\in\mathcal C$, the displayed inequality bounds $n$, proving (2).
+No membership assumption on the quotient is needed. Also, on such
+a family the suprema of $\eps(G)$ and $m(G)$ coincide, since every
+subnormal subgroup belongs to the family.
+
+\term{Normal extensions}
+For any $N\lhd G$,
+\[
+  \max\{m(N),m(G/N)\}\le m(G)\le m(N)\,m(G/N).
+\]
+The lower bounds follow by appending $G$ to a subnormal chain in $N$
+or taking preimages of a chain in $G/N$. For the upper bound let
+$K\subn G$ and let $K\twoheadrightarrow C$ be any cyclic quotient.
+The image $D$ of $K\cap N$ has order at most $m(N)$, since
+$K\cap N\subn N$. Also $C/D$ is a quotient of $KN/N\subn G/N$,
+so $|C/D|\le m(G/N)$. Multiply the two inequalities.
+
+In particular an anabelian kernel or quotient can be removed without
+changing the parameter. For example, $m(G)\le M$ if $G$ has a normal
+subgroup of exponent at most $M$ with anabelian quotient, or conversely
+an anabelian normal subgroup with quotient of exponent at most $M$.
+There is no splitting hypothesis or restriction on the ranks. The upper
+bound is attained for a cyclic group of order $ab$ with a subgroup of order $a$.
+
+\term{Why perfectness alone fails}
+Let $p$ be an odd prime, $V=\{v\in\mathbb F_p^5:\sum v_i=0\}$,
+and $G=V\rtimes A_5$ with the permutation action. The set
+$A=A_5\cup\{e_1-e_2\}$ generates $G$, since the orbit consists of all
+coordinate differences. Also $((1\,2\,3)-1)(e_1-e_4)=e_2-e_1$,
+so $[A_5,V]=V$. Since $A_5$ is perfect, $G$ is perfect. A word of
+length $n$ has translation part a sum of at most $n$ signed differences.
+Its first coordinate has an integer representative of absolute value
+at most $n$. Consequently $\Delta\ge(p-1)/2$ while $|G|=60p^4$.
+Bounding only the sizes of abelian composition factors also fails,
+as shown by cyclic groups of order $2^k$.
+
+\clearpage
+\section{Uniform exponents with a variable parameter}
+
+
+For the full endpoint take $\beta=\astar$ and $0<c<1/4$ as in
+Theorem~\ref{thm}. Even if $m$ grows with $G$, the loss in the
+exponent from absorbing this constant is explicit. Put
+\[
+   \eta(x)=\frac{\log(1/c)}{\log\log x}\quad (x>e),\qquad
+   \rho(y)=\frac{\log(1/c)}{\astar\log y}\quad(y>1).
+\]
+Then for $x=R/(mr)>e$, $r\ge1$ and $R\le\Delta$,
+\[
+ \log\frac{|B(R)|}{|B(r)|}>(\log x)^{\astar-\eta(x)}.
+\]
+For $x=R/m>e$ and $R\le\Delta$ the same lower bound holds for
+$\log|B(R)|$. For $r\ge1$ and $y>1$,
+\[
+  \log\frac{|G|}{|B(r)|}\le y
+  \quad\Longrightarrow\quad
+  \Delta<mr\exp\!\left(y^{1/\astar+\rho(y)}\right).
+\]
+Again one may use $|A|$ when $r=1$ and $A$ is nonempty.
+
+\begin{proof}
+The identities
+\[
+    c(\log x)^{\astar}=(\log x)^{\astar-\eta(x)},
+    \qquad (y/c)^{1/\astar}=y^{1/\astar+\rho(y)}
+\]
+follow by taking logarithms. The result follows from
+Theorem~\ref{thm}. In the diameter estimate the right hand side
+exceeds $2r$, so this also covers $\Delta\le2r$.
+\end{proof}
+
+\term{Lean statements}
+Start with \texttt{Growth.FiniteGroups}. Its
+\href{https://github.com/seaneberhard/finitary-gromov-lean/blob/main/powergap/PowerGap/FiniteEndpoint.lean}{\texttt{uniform}}
+applies the relative certificate from \cite{project}. In the same file
+\texttt{interval}, \texttt{anabelian} and
+\texttt{relative\_diameter} give the scaled theorem, its unscaled
+special case and the explicit endpoint diameter bound.
+
+The first four rows use \texttt{Growth.SubnormalBound}. The other rows refer
+to declarations in \texttt{Growth.FiniteCriteria}. There one uses
+\texttt{Uniform.estimates} for the estimates on subnormal subgroups and
+\texttt{Uniform.localized} for the result of Section~8.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\textit{Statement} & \textit{Lean name}\\
+\hline
+The parameter & \texttt{bound\_iff\_cyclic}, \texttt{anabelian\_iff}\\
+Growth & \texttt{relative}, \texttt{absolute}\\
+Diameter & \texttt{diameter}, \texttt{diameter\_generators}\\
+Extensions & \texttt{quotient\_extension}\\
+Closed families & \texttt{closed\_families}, \texttt{normal\_families}\\
+Exact powers & \texttt{cost\_power}, \texttt{inverse\_power}\\
+Sections~9--12 & \texttt{absolute\_families}, \texttt{generator\_loss}, \texttt{profile}\\
+Sharp examples & \texttt{exact\_threshold}, \texttt{sharp\_loss}\\
+Section~13 & \texttt{sharp\_tests}, \texttt{equality\_test}
+\end{tabular}
+\end{center}
+The linear bounds in Section~14 use \texttt{Growth.CayleyBoundary}.
+The examples using $A_5$ and the cyclic shift in Section~9 have
+paper proofs only.
+
+\clearpage
+\section{What changes without closure under normal subgroups?}
+
+Uniform boundedness of $m(G)$ is sufficient in general, but the converse
+can fail even for a family closed under quotients. The conjugation action
+on an abelian normal subgroup can compensate for its large exponent.
+
+\begin{proposition}\label{orbit}
+Let $N\lhd G$ be abelian, $Q=G/N$, and let $L$ be such that for
+every generating set $X$ of $N$ containing $1$,
+\[
+ N=\left(\bigcup_{g\in G}gXg^{-1}\right)^L.
+\]
+Then Theorem~\ref{thm} holds for $G$ with $m$ replaced by
+$(5L+2)m(Q)$, with the same choice of $c(\beta)$.
+\end{proposition}
+
+\begin{proof}
+Write $\pi:G\to Q$ for the quotient map. For any finite nonempty
+$U,V\subseteq G$ we have
+\[
+ |U|\,|\pi V|\le|\pi U|\,|UV|.
+\]
+Indeed, choose one $v_y\in V$ over each $y\in\pi V$. The map
+$(u,y)\mapsto(\pi u,uv_y)$ is injective. Applying $\pi$ to the second
+coordinate recovers $y$, and then $u$ is determined.
+
+Take $S=B(r)$ as in Section~3. If $(\pi S)^k=Q$, then
+$X=N\cap S^{2k+1}$ generates $N$ by the Schreier argument. In a word
+for $x\in N$, choose lifts $t_i\in S^k$ of successive projected prefixes,
+starting and ending at $1$. With $s_i$ denoting the letters, the elements
+$t_{i-1}s_it_i^{-1}\in X$ multiply to $x$. Since $N$ is abelian, every
+conjugate of an element of $X$ is obtained using a conjugator in $S^k$.
+Thus $N\subseteq S^{(4k+1)L}$ and
+\[
+ G=S^{(4L+1)k+L}.
+\]
+
+Set $C=5L+2$, $q=R/r$ and $t=q/C$. Suppose $2r<R\le\Delta$ and
+$\log(|B(R)|/|S|)\le c\,\Lg(t/m(Q))^\alpha$. If $t\le2$, then
+$S^2=G$ by the small-growth argument of Section~3, a contradiction. Otherwise
+$\floor t+1\le q$, so the injection above gives
+\[
+ \log\frac{|(\pi S)^{\floor t}|}{|\pi S|}
+  \le\log\frac{|S^{\floor t+1}|}{|S|}\le c\,\Lg(t/m(Q))^\alpha.
+\]
+Theorem~\ref{thm} at inner radius one in $Q$ now forces the diameter
+for $\pi S$ to be some $k<t$. Hence $(\pi S)^k=Q$.
+But $(4L+1)k+L<Ct=q$, contradicting $R\le\Delta$. The absolute and
+diameter statements follow as before.
+\end{proof}
+
+\term{The general transfer}
+The only lifting requirement is that, for some fixed integers
+$a\ge1$, $b\ge0$, every symmetric generating set $S$ containing $1$
+satisfies
+\[
+ (\pi S)^k=Q\quad\Longrightarrow\quad G=S^{ak+b}.
+\]
+Indeed the argument works with $C=a+b+1$, since $ak+b<Ct$
+for $k<t$ and $t>2$. This condition is equivalent to a uniform
+inequality $\diam(G,S)\le a\diam(Q,\pi S)+b$ for the two word metrics.
+In particular one can lift a relative volume estimate from a quotient
+by comparing diameters for \emph{all} generating sets, including
+the re-markings by balls.
+
+
+\clearpage
+\section{An affine family with unbounded parameter}
+
+\term{Counting orbits}
+A sufficient value of $L$ in Proposition~\ref{orbit} is the number of
+$G$-orbits in $N\setminus\{1\}$. Indeed, put $U=\bigcup_g gXg^{-1}$.
+The sets $U^j$ are increasing unions of orbits, starting with $\{1\}$.
+If $U^{j+1}=U^j$, then every positive word in $X$ lies in $U^j$.
+These words fill $N$ since $N$ is finite. Thus each step before reaching
+$N$ adds at least one nonidentity orbit.
+
+\term{The example}
+For primes $p\ge5$, let
+\[
+  V=\mathbb F_p^2,\qquad Q=\mathrm{SL}_2(\mathbb F_p),
+  \qquad G_p=V\rtimes Q .
+\]
+We have $m(G_p)\ge p$ since $V$ is an abelian normal subgroup of
+exponent $p$. On the other hand $m(Q)\le2$. Indeed its centre has order
+two, and the quotient $\mathrm{PSL}_2(\mathbb F_p)$ is nonabelian simple
+\cite[Theorem~3.5]{conrad}. Every nonzero vector in $V$ can be completed
+to a basis of determinant one, so $Q$ acts transitively on the nonzero
+vectors. We may therefore take $L=1$. Proposition~\ref{orbit} proves
+all the estimates for $G_p$ with a common correction factor at most
+$14$, which can be absorbed into the coefficient as in Section~4.
+
+\term{All quotients}
+In fact the same estimates hold on the family of all quotients of all
+the $G_p$. For any surjection $\pi:G\to F$ and generating set $A$ of $F$,
+lift the whole unit ball, putting $T=\pi^{-1}(B_A(1))$. Then $T$
+generates $G$, and for $r\ge1$
+\[
+  B_T(r)=\pi^{-1}(B_A(r)).
+\]
+Indeed one can choose lifts of the letters in a word and absorb any
+element of the kernel into the last lift. This preserves all volume
+ratios, and the diameter in the quotient can only decrease. Thus the
+two-radius bound passes to quotients with the same coefficient. The
+absolute and diameter estimates follow as in Section~3.
+
+\term{Comparison}
+The groups in the counterexample of Section~4 and the groups $G_p$
+both have elementary abelian normal subgroups of unbounded exponent.
+The action on these subgroups is decisive. The former action only
+permutes five coordinates, while here conjugating one nonzero vector gives
+all the others. Thus closure under normal subgroups cannot be dropped from the
+family criterion.
+
+
+\term{Lean statements}
+The namespace \texttt{Growth.KernelGrowth} contains the covering and
+volume arguments, including \texttt{schreier}, \texttt{projection},
+\texttt{linear\_lift}, \texttt{ordinary\_of\_width},
+\texttt{quotient\_test} and \texttt{normal\_criterion}.
+The affine example in \texttt{Growth.AffinePlane} uses Mathlib's proof of projective simplicity. In that namespace \texttt{prime\_example} gives the lower bound on the parameter, while \texttt{all\_quotients} keeps the same adjusted coefficient.
+\clearpage
+\section{A cyclic section with kernel inside the ball}
+
+The relative and absolute theorems diverge if the family is closed
+under normal subgroups alone. The following strengthened version of
+Theorem~\ref{thm} explains the difference.
+
+\begin{theorem}\label{local}
+For a subset $U\subseteq G$ containing $1$, put
+\[
+ m_G(U)=\max\{|K/H|: H\lhd K\subn G,\quad
+                 K/H\text{ cyclic},\quad H\subseteq U\}.
+\]
+In \eqref{rel} and \eqref{abs} one can take $m=m_G(B(R))$, with the
+same $c(\beta)$. Equivalently, if $m\ge1$ is an integer and
+\[
+  \log\frac{|B(R)|}{|B(r)|}\le c(\beta)\,\Lg(R/(mr))^\alpha,
+  \qquad 1\le r,\qquad 2r<R\le\Delta ,
+\]
+then some $H\lhd K\subn G$ has $H\subseteq B(R)$ and
+$K/H$ cyclic of order greater than $m$.
+\end{theorem}
+\begin{proof}
+Repeat the proof of Theorem~\ref{thm}, using this new $m$.
+The only point to check is the transversal bound $b=am$ for a cyclic
+step $H\lhd K$. In the notation of Section~3 the assumptions give
+\[
+    (b+4)w+1\le D,\qquad |S^D|<2^w|S|.
+\]
+Suppose there is a first cyclic step for which $|K/H|>m$. All the
+steps up to $H$ have transversals in $S^b$. The marking argument
+of Lemma~\ref{blocks} applies to that initial segment and gives
+\[
+    H\subseteq S^{(b+4)w}\subseteq S^D\subseteq B(R).
+\]
+Indeed the proof bounds the final subgroup of any such segment,
+whether or not it contains $S$. This contradicts the definition
+of $m$. We can therefore complete the proof as before.
+\end{proof}
+
+\term{A large cyclic quotient with a small kernel}
+In particular, let $0<\delta<1$ and $q=R/r$. In the same range
+of radii and exponents,
+\[
+ \log\frac{|B(R)|}{|B(r)|}
+      \le c(\beta)\delta^\beta\Lg(q)^\alpha
+\]
+forces a cyclic section $K/H$ of order greater than $q^{1-\delta}$
+with $H\subseteq B(R)$. Indeed take $m=\floor{q^{1-\delta}}$ and
+use $\Lg(q/m)\ge\delta\Lg(q)$. The large quotient need only occur in a
+subnormal subgroup. The conclusion is compatible with $G$ being perfect.
+
+\term{Why the localization matters}
+An estimate for $m(G)$ alone uses all subnormal sections, including
+those whose kernel is far larger than the observed ball.
+The localized quantity is always at most $m(G)$ and agrees with it
+at $R=\Delta$. It can be much smaller at intermediate radii.
+For example, suppose $G$ has a unique minimal normal subgroup $N$,
+every proper subnormal subgroup lies in $N$, and $N$ is anabelian
+with $G/N$ cyclic of prime order. Then $m_G(B(R))=1$ as long as
+$B(R)$ does not contain $N$. An explicit family appears on the next page.
+
+\clearpage
+\section{A sharp criterion for absolute growth alone}
+
+\begin{theorem}\label{abscrit}
+Let $\mathcal C$ be closed under taking normal subgroups.
+For any fixed $1<\alpha\le\astar$ the following are equivalent, with uniform
+constants depending on the family and on $\alpha$.
+\begin{enumerate}
+\item For every $G\in\mathcal C$ and every marking,
+      $\log\Delta\ll(\log |G|)^{1/\alpha}$ whenever $\Delta>2$.
+\item For every cyclic quotient $G/H$ of a group in $\mathcal C$,
+      $\log |G/H|\ll\Lg(|G|)^{1/\alpha}$.
+\item For every such quotient, $\log |G/H|\ll\Lg(|H|)^{1/\alpha}$.
+\item Uniformly for all members, markings and $1\le R\le\Delta$,
+      $\log |B(R)|\gg\Lg(R)^\alpha$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\theta=1/\alpha<1$.
+For (1)$\Rightarrow$(2), lift the full fibre of a generator of $G/H$
+as in Section~4. This gives $|G/H|\le2\Delta+1$.
+For (2)$\Rightarrow$(3) put $n=|G/H|$. If $n\le|H|$, use
+$\Lg(|G|)\le2\Lg(|H|)$. Otherwise $\log n\ll\Lg(n)^\theta$,
+so $n$ is bounded.
+
+For (3)$\Rightarrow$(4) put $V=|B(R)|$, $m=m_G(B(R))$.
+All the subnormal subgroups in Theorem~\ref{local} belong to $\mathcal C$.
+For the section attaining the maximum, (3) gives
+\[
+ \log m\ll\Lg(V)^\theta\ll(\log V)^\theta
+\]
+since $V\ge2$. Taking $\beta=\alpha$ in Theorem~\ref{local} gives
+$\Lg(R/m)\ll(\log V)^\theta$. Add these inequalities and use
+$\Lg(R)\le\log m+\Lg(R/m)$. This proves (4).
+Taking $R=\Delta$ proves (1).
+\end{proof}
+
+\term{An example separating the two questions}
+Fix a nonabelian finite simple group $S$. For each prime $p$ let
+\[
+ G_p=S^p\rtimes C_p
+\]
+with $C_p$ acting by cyclic shifts. Take all these groups and their
+subnormal subgroups, up to isomorphism. This family satisfies the
+absolute bounds for every $0<\alpha\le\astar$, but fails every uniform relative
+diameter bound of Section~4 for $\alpha>1$.
+
+Indeed $N=S^p$ is a minimal normal subgroup. Every normal subgroup of
+a direct product of nonabelian simple groups is a product of factors,
+as is seen by taking commutators with each factor, and the shifts
+are transitive. Moreover $C_{G_p}(N)=1$, since a nontrivial shift moves
+a factor and $Z(N)=1$. A normal subgroup disjoint from $N$ centralizes
+$N$, so every proper subnormal subgroup lies in $N$ and is anabelian.
+The only nontrivial cyclic quotient of $G_p$ is $G_p/N$, and
+$\log p\ll_\alpha(\log |N|)^{1/\alpha}$. Apply Theorem~\ref{abscrit}.
+Finally the full fibre of a generator gives $|G_p|/|A|=p$ and
+$\Delta\ge\floor{p/2}$, contradicting the relative bound as $p\to\infty$.
+\clearpage
+\section{Dependence on the size of the generating set}
+
+There is a quantitative version of both criteria. It determines what
+is lost if we allow a correction depending on the size of the initial
+ball. Write $\theta=1/\alpha$ and use $\ll$ for uniform bounds in this
+section, with constants allowed to depend on $\alpha$, the family and
+the chosen function $F$.
+
+\begin{theorem}\label{penalty}
+Fix $1<\alpha\le\astar$ and let $\mathcal C$ be a family of finite groups
+closed under taking normal subgroups. Let $F:[0,\infty)\to[1,\infty)$
+be nondecreasing and suppose
+\begin{equation}\label{inc}
+               F(t+u)\ll F(t)+u^\theta\qquad(t,u\ge0).
+\end{equation}
+The following three bounds are equivalent.
+\begin{enumerate}
+\item For $G\in\mathcal C$ and any cyclic quotient $G/H$,
+\[
+                     \log|G/H|\ll F(\log|H|).
+\]
+\item For $G\in\mathcal C$, any generating set $A$ and $1\le r\le R\le\Delta$,
+\[
+ \Lg(R/r)\ll F(\log |B(r)|)+
+              \left(\log\frac{|B(R)|}{|B(r)|}\right)^\theta.
+\]
+\item For $G\in\mathcal C$ and any generating set $A$ with $\Delta>2$,
+\[
+ \log\Delta\ll F(\log |A|)+\left(\log\frac{|G|}{|A|}\right)^\theta.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume (1) and put $M=\log (|B(R)|/|B(r)|)$. If $R\le2r$,
+(2) is immediate. Otherwise, take a section $K/H$ realizing
+$m=m_G(B(R))$. Since $K\in\mathcal C$, we have
+\[
+  \log m\ll F(\log|H|)\le F(\log|B(r)|+M)
+                   \ll F(\log|B(r)|)+M^\theta .
+\]
+But $\Lg(R/(mr))\ll M^\theta$ by Theorem~\ref{local}. Adding proves (2).
+Taking $r=1$, $R=\Delta$ proves (3), since
+$|A|\le|B(1)|\le 3|A|$ and \eqref{inc} absorbs an additive $\log 3$.
+
+For (3)$\Rightarrow$(1), let $n=|G/H|$. The full fibre of a generator
+has size $|H|$ and diameter at least $\floor{n/2}$. Thus
+$\log n\ll F(\log|H|)+(\log n)^\theta$, also for bounded $n$.
+Since $\theta<1$, this implies (1).
+\end{proof}
+
+Taking $F=1$ recovers the relative criterion, since when $R>2r$ the
+logarithmic volume ratio is bounded below by $\log(3/2)$.
+Taking $F(t)=1+t^\theta$ recovers the absolute criterion.
+For $0<\gamma<\theta$ the choice $F(t)=1+t^\gamma$ gives a continuum
+of intermediate estimates. All these powers really occur.
+
+\clearpage
+\section{Families with a prescribed dependence}
+
+\begin{proposition}\label{realize}
+For every $F$ as in Theorem~\ref{penalty} there is a family of finite
+metabelian groups closed under normal subgroups for which the three
+bounds hold and $F$ is optimal up to constant factors. More precisely,
+if the diameter bound holds for the family with any nondecreasing
+$F_1\ge1$ in place of $F$, then $F\ll F_1$.
+\end{proposition}
+
+\begin{proof}
+For bounded $F$ take all elementary abelian $2$-groups.
+Otherwise $F(t)\to\infty$ and \eqref{inc} gives
+$F(t)\ll 1+t^\theta=o(t)$ as $t\to\infty$. For every sufficiently large
+real $t$, put
+\[
+ d=\floor{F(t)},\quad q=2^d,\quad
+ k=\left\lfloor\frac{t}{\log q}\right\rfloor,\quad
+ V=\mathbb F_q^k,\quad G=V\rtimes\mathbb F_q^\times
+\]
+with scalar multiplication. Thus $d\ge2$, $k\ge1$, and
+$h=\log |V|$ satisfies $0\le t-h<\log q\ll F(t)$.
+Consequently
+\[
+ F(t)\ll F(h)+(t-h)^\theta\le F(h)+O(F(t)^\theta),
+ \qquad F(h)\le F(t).
+\]
+It follows that $F(h)\asymp F(t)\asymp\log(q-1)$.
+
+Take the family of all these groups and their subnormal subgroups,
+up to isomorphism. A subnormal subgroup $K$ is either contained in $V$
+or contains $V$. Suppose $K\nsubseteq V$. Take $x\in K$ whose
+scalar part $\lambda$ is not $1$. Then
+\[
+                     [x,V]=(\lambda-1)V=V .
+\]
+Descending a chain from $G$ to $K$, whenever a group in the chain
+contains $V$, normality forces the next group to contain $[x,V]$.
+In particular, if $K$ is not contained in $V$, then $[K,K]=V$.
+
+For $K\le V$ all cyclic quotients have order at most two.
+Otherwise every cyclic quotient $K/H$ has $H\ge V$ and order at most
+$q-1$. Thus $\log |K/H|\ll F(h)\le F(\log|H|)$.
+Theorem~\ref{penalty} now gives the required inequalities.
+
+For sharpness, take in $G$ the full fibre of a generator of
+$\mathbb F_q^\times$. The log diameter is at least
+$\log\floor{(q-1)/2}\asymp F(t)$ while the term
+$(\log(|G|/|A|))^\theta$ is $O(F(t)^\theta)$. Hence
+$F(t)\ll F_1(h)\le F_1(t)$ for every sufficiently large $t$.
+The bounded interval left over is harmless since $F_1\ge1$.
+\end{proof}
+
+\term{An exact threshold}
+In particular fix $1<\sigma\le\astar$ and choose $F(t)=1+t^{1/\sigma}$
+using $\alpha=\sigma$. The resulting family has uniform absolute growth
+and diameter estimates of exponent $\sigma$. It has no uniform absolute
+diameter estimate at \emph{any} larger exponent $\alpha'$, since in the
+same example $\log |G|\asymp t$ and $\log\Delta\gg t^{1/\sigma}$.
+\clearpage
+\section{Removing the regularity assumption}
+
+There is a precise answer even if the proposed dependence on the
+marking has jumps. Keep $\mathcal C,\alpha,\theta$ as in
+Theorem~\ref{penalty}. Let $F\ge1$ be nondecreasing and assume only
+$F(t)\ll 1+t^\theta$. Put
+\[
+     F_*(h)=\inf_{t\ge0}\big\{F(t)+(h-t)_+^\theta\big\},
+                   \qquad x_+=\max\{x,0\}.
+\]
+This is the greatest nondecreasing minorant with increments
+$F_*(h+u)-F_*(h)\le u^\theta$. Indeed each function in the infimum
+has these properties of monotonicity and increments, and $t=h$ gives
+$F_*\le F$. Every other such minorant is bounded by each term.
+
+\begin{theorem}\label{envelope}
+Either metric bound \textup{(2)} or \textup{(3)} of
+Theorem~\ref{penalty} with $F$ is equivalent to
+\[
+          \log |G/H|\ll F_*(\log|H|)
+          \qquad (G\in\mathcal C,\ G/H\text{ cyclic}).
+\]
+In particular one can replace $F$ by $F_*$ in either metric bound.
+\end{theorem}
+
+\begin{proof}
+Sufficiency follows from Theorem~\ref{penalty} for $F_*$.
+Suppose one of the metric bounds holds. Both imply
+$\log \Delta\ll 1+(\log|G|)^\theta$ for $\Delta>2$, by taking
+$r=1$ and $R=\Delta$ in the two-radius case. For a cyclic quotient
+of order $n$ write $h=\log|H|$, $x=\log n$. Theorem~9.1 gives
+$x\ll1+h^\theta$. We show, uniformly in $t\ge0$, that
+\[
+                      x\ll F(t)+(h-t)_+^\theta .
+\]
+This already follows for bounded $h$ or $t\le h/2$.
+
+For large $h$ and $t>h/2$, put $v=\min(t,h)$ and $s=\floor{e^v/3}$.
+In the fibre of a generator choose a generating set $A$ of size
+exactly $s$. Indeed $H$ has a generating set $Y$ of size at most
+$h/\log 2$, by successively doubling the order of the subgroup so far.
+For a lift $z$ of the generator take $z$ and $zY$, then fill to
+size $s$, possible since $1+h/\log 2\le s\le |H|$.
+
+Now $s\le |B(1)|\le 3s\le e^t$, $\Delta\ge\floor{n/2}$ and
+\[
+            \log(|G|/s)\le x+(h-t)_++\log 6 .
+\]
+Either metric estimate therefore gives
+$x\ll F(t)+x^\theta+(h-t)_+^\theta$, using subadditivity of
+the power $\theta$. Absorb $x^\theta$ and take the infimum.
+\end{proof}
+
+\clearpage
+\section{A single-radius criterion}
+
+The subnormal parameter can be eliminated entirely from the hypotheses.
+The baseline for the two-radius bound below is attained on cycles.
+The only structural closure needed of the family is taking normal subgroups.
+
+\begin{theorem}\label{onescale}
+Let $\mathcal C$ be a family of finite groups closed under taking normal
+subgroups. The following are equivalent, uniformly over $\mathcal C$.
+\begin{enumerate}
+\item The orders of cyclic quotients of members are bounded.
+\item The ordinary estimates \eqref{rel}--\eqref{diameter} with $m$ replaced by
+$1$ hold throughout the range $0<\alpha\le\beta$ for each fixed $\beta\le\astar$.
+\item For \emph{one} integer $k\ge2$ and all markings with $\Delta>k$,
+\begin{equation}\label{cycle}
+                   3|B(k)|>(2k+1)|B(1)|.
+\end{equation}
+\item There exist $\eps>0$ and $D\ge3$ such that for every marking
+with $\Delta\ge D$,
+\begin{equation}\label{saving}
+           \frac{\Delta |A|}{|G|}\le\frac32-\eps .
+\end{equation}
+\end{enumerate}
+In (3) one can equivalently require that equality never holds.
+In (4) one can equivalently replace $|A|$ by $|B(1)|$.
+\end{theorem}
+
+\begin{proof}
+By repeatedly taking normal subgroups, (1) bounds $m(G)$ on the family.
+Section~4 then gives (2). The inequality $\exp(c(\log k)^2)>(2k+1)/3$
+for large $k$ proves (3), taking $\alpha=2$. With $R=\Delta$ the
+same estimate gives $\Delta |B(1)|/|G|\to0$ uniformly as $\Delta\to\infty$.
+
+Conversely suppose $G/H$ is cyclic of order $n\ge2k+2$. In additive
+coordinates on the quotient take as $A$ the full inverse image of
+$\{-1,0,1\}$. Then $\Delta=\floor{n/2}>k$ and for $1\le j<\Delta$,
+\[
+      |B(j)|=(2j+1)|H|,\qquad
+      \frac{\Delta |A|}{|G|}=\frac{3\floor{n/2}}{n}.
+\]
+Indeed every nonempty word in quotient letters lifts to the entire fibre
+by varying one letter. This proves $m(G)\le2k+1$ throughout the family
+under (3) or its no-equality variant. It rules out (4) for unbounded $n$.
+\end{proof}
+
+In particular a uniform improvement by \emph{any} positive amount on the
+linear diameter constant at large diameters yields the full estimate
+$\Delta\le\exp(O_\alpha((\log(|G|/|A|))^{1/\alpha}))$ for every
+$1<\alpha\le\astar$. The next section explains the constants in these tests.
+
+\clearpage
+\section{The sharp linear estimates}
+
+We include a Cayley graph proof of the connectivity estimate of
+Mader and Watkins \cite{mader,watkins}. It also explains why a strict
+inequality suffices at a single radius in Theorem~\ref{onescale}.
+
+\begin{lemma}\label{mw}
+Let $S=S^{-1}$ contain $1$ and generate a finite group $G$.
+For every nonempty $X\subseteq G$ with $XS\ne G$ we have
+\[
+                       |XS|-|X|\ \ge\ 2|S|/3.
+\]
+\end{lemma}
+
+\begin{proof}
+Minimize $\kappa=|HS|-|H|$ among all admissible sets, take $H$
+of smallest possible order $h$ among the minimizers and translate
+so $1\in H$. We have $|G|\ge 2h+\kappa$. Indeed $Y=G\setminus HS$
+is nonempty and $YS$ misses $H$ by symmetry. Therefore
+$|YS|-|Y|\le\kappa$, so $Y$ is a minimizer and $|Y|\ge h$.
+
+Two left translates of $H$ which intersect must coincide. Otherwise
+let $I,U$ be their intersection and union. By submodularity,
+\[
+            (|IS|-|I|)+(|US|-|U|)\le 2\kappa.
+\]
+The first term exceeds $\kappa$ since $I$ is admissible and $|I|<h$.
+The second is at least $\kappa$, even if $US=G$, since then
+$|G|-|U|> |G|-2h\ge\kappa$. This is impossible. Thus $xH=H$ for
+every $x\in H$, and $H$ is a subgroup.
+
+Write $|HS|=bh$. Then $b\ge2$ since $S$ generates $G$ and $HS\ne G$.
+For $b\ge3$ we get $\kappa=(b-1)h\ge 2bh/3\ge 2|S|/3$. Suppose $b=2$
+and put $W=S\setminus H$. For $x\in W$ we have $W\subseteq Hx$,
+so $W^2=WW^{-1}\subseteq H$. If $|W|>h/2$ then $W$ and $yW$
+intersect for all $y\in H$, so $W^2=H$. In that case
+$HW=WH=W^3$ and $(HW)^2=H$. Thus $HS=H\cup HW$ is a proper
+subgroup containing $S$, a contradiction. We conclude that
+$|S|\le h+h/2=3\kappa/2$.
+\end{proof}
+
+\begin{corollary}\label{linear}
+For every finite group, $r\ge1$ and $2r<R\le\Delta$, put $j=\floor{R/r}$.
+Then
+\[
+ \frac{|B(R)|}{|B(r)|}\ \ge\
+ \begin{cases}
+ (2j+1)/3,&jr<\Delta,\\
+ 2j/3,&jr=\Delta .
+ \end{cases}
+ \qquad
+ \frac{\Delta |B(r)|}{r|G|}\le\frac32\quad(\Delta>2r).
+\]
+Both volume bounds are sharp already for $r=1$.
+\end{corollary}
+
+\clearpage
+\begin{proof}
+Take $S=B(r)$ and let $D$ be its diameter. Then
+$D=\ceil{\Delta/\floor{r}}\ge\Delta/r>2$. For $1\le i<D-1$ the
+lemma gives $|S^{i+1}|-|S^i|\ge2|S|/3$.
+Thus $|S^j|\ge(2j+1)|S|/3$ if $j<D$. Also $S^j\subseteq B(R)$.
+
+Take $y$ at $S$-distance $D$ from the identity. Then $yS$ is disjoint
+from $S^{D-2}$. Consequently
+\[
+                 |G|\ \ge\ |S^{D-2}|+|S|
+                         \ \ge\ (2D/3)|S|.
+\]
+This gives the diameter bound and covers $j=D$, the only case left.
+For sharpness take cycles, using one with $2j$ vertices at the endpoint.
+\end{proof}
+
+\term{Why the diameter threshold is needed}
+The restriction to large diameters in \eqref{saving} cannot in general
+be dropped, even for nonabelian finite simple groups. Here is a small
+example. In $G=A_5$ choose a double transposition $z$. It is not a square,
+since $A_5$ has no element of order four. There is a symmetric generating
+set $S$ containing $1$, with $|S|=|G|/2$ and $z\notin S^2$.
+
+To see this, partition $G$ into the orbits of the two commuting
+involutions $x\mapsto zx$ and $x\mapsto xz$. On each orbit put
+two colours, alternating along either move. This is consistent since
+neither move has a fixed point, and the product of the moves preserves
+the colours. Inversion exchanges the moves and permutes the orbits in
+pairs or fixes an orbit. On each pair choose the colours on one orbit
+and transport them by inversion. On an invariant orbit inversion
+preserves the colouring, since $x^{-1}=zx$ or $x^{-1}=xz$ would
+give $x^2=z$.
+
+Take the colour of $1$ as $S$. Then $S=S^{-1}$, $S$ and $zS$ partition
+$G$, and $z\notin S^2$. As $G$ has no index two subgroup, $S$ generates.
+The diameter is at least three, and Corollary~\ref{linear} gives at most
+three. Thus $\Delta|S|/|G|=3/2$ exactly.
+\clearpage
+\section{A short normal section}\label{pointstatement}
+
+We now prove Theorem~\ref{thm} with the smaller parameter $\eps(G)$
+of Eberhard, Maini, Sabatini and Tracey \cite[Theorem~1.1]{emst}.
+There is an obstruction at the level of one element, and it can be
+found even in an infinite group. Write
+\[
+                K_x=\hull{x},\qquad K'=[K,K].
+\]
+For $G$ infinite we take $A$ finite and generating and set $\Delta=\infty$.
+
+\term{Relative series input}
+Fix $0<\beta\le\astar$. By the result quoted in Section~3 there is
+$c_0>0$ such that for all $0<\alpha\le\beta$, all symmetric finite
+generating sets $X$ containing $1$ in any group $Q$, and all $u\ge1024$,
+\begin{equation}\label{seriesinput}
+ \log(|X^{\floor u}|/|X|)\le c_0(\log u)^\alpha
+ \quad\Longrightarrow\quad Q\text{ has a series in }X^{\floor{u^{1/10}}}.
+\end{equation}
+Here a \emph{series in $V$} means $1=Q_0\lhd\cdots\lhd Q_k=Q$
+in which each step has all cosets represented in $V$, or is cyclic
+with a generator represented in $V$. The series may contain
+infinite cyclic factors.
+
+\begin{theorem}\label{point}
+Assume \eqref{seriesinput}. There exists $c>0$ depending only on the
+series input and $\beta$ with the following property. Take
+$0<\alpha\le\beta$, $1\le r$, $2r<R\le\Delta$, and an integer $m\ge1$.
+If
+\begin{equation}\label{test}
+       \log\frac{|B(R)|}{|B(r)|}
+          \le c\,\Lg\!\left(\frac{R}{mr}\right)^\alpha ,
+\end{equation}
+then, writing $u=\sqrt{R/(mr)}$, we have $rmu<R$ and there is an
+element $x$ such that
+\begin{equation}\label{witnessshort}
+          x\in B(ru),\qquad K_x'\subseteq B(rmu),\qquad
+          \ord(xK_x')>m\quad\text{in }K_x/K_x'.
+\end{equation}
+The order may be infinite.
+\end{theorem}
+
+The length bounds are $\sqrt{rR/m}$ and $\sqrt{mrR}$. In particular
+$K_x'$ is finite. The order in \eqref{witnessshort} is exactly the
+exponent of $K_x/K_x'$ since the conjugates of $x$ generate $K_x$ and
+their images in its abelianization have the same order.
+
+\begin{corollary}\label{inverse}
+In the same setting, take $1\le z\le R/r$ such that
+$\log(|B(R)|/|B(r)|)\le c(\log z)^\alpha$. Then some $x$ satisfies
+\[
+   x\in B(r\sqrt{2z}),\qquad K_x'\subseteq B(R/\sqrt z),\qquad
+   \ord(xK_x')> R/(rz).
+\]
+\end{corollary}
+\begin{proof}
+Take $m=\floor{R/(rz)}$. Then $z\le R/(mr)\le2z$ since $m\ge1$.
+Apply Theorem~\ref{point}, using $rmu=R/u$. The strict lower bound
+on the order follows since it is integral or infinite.
+\end{proof}
+
+For example, fix $\alpha$ and put $z=\exp((c^{-1}\log(|B(R)|/|B(r)|))^{1/\alpha})$.
+If $R/r$ tends to infinity and the logarithm of the volume ratio is
+$o((\log(R/r))^\alpha)$, then $z=(R/r)^{o(1)}$. The corollary gives
+a word of length at most $r(R/r)^{o(1)}$ whose order in its normal
+abelianization is at least $(R/r)^{1-o(1)}$.
+
+\term{The local parameter}
+In a finite group, for $1\in U\subseteq G$ put
+\[
+ \eps_G(U)=\max\{\exp(N/M):M,N\triangleleft G,\ N'\le M\le N,\ M\subseteq U\}.
+\]
+Taking $M=N'$ maximizes each eligible term. Thus $\eps_G(G)=\eps(G)$.
+In \eqref{rel} and~\eqref{abs} one may take $m=\eps_G(B(R))$.
+Indeed this excludes the witness \eqref{witnessshort}, giving
+\eqref{rel}. Take $r=1$ for \eqref{abs} when $R>2$, and use $|B(R)|\ge2$
+otherwise, decreasing $c$ if needed. Taking $R=\Delta$ in \eqref{rel}
+gives \eqref{diameter} with $m=\eps(G)$.
+
+Moreover $\eps(G)=1$ characterizes anabelian groups. One direction
+follows from $\eps(G)\le m(G)$. Conversely, if $\eps(G)=1$, all chief
+factors are perfect. Each is a direct product of isomorphic simple
+groups, necessarily nonabelian. Indeed a minimal normal subgroup $H$
+is generated by the ambient conjugates of any minimal normal subgroup
+of $H$. Distinct conjugates commute, so each is simple and redundant
+factors may be discarded.
+
+\section{Projection, restriction and short conjugates}\label{counting}
+
+Let $X$ be a finite symmetric generating set containing $1$ in $Q$.
+Write $\ell$ for word length in $X$. The group $Q$ may be infinite. We use positive integers
+$D,w$ and a real $v$ with
+\[
+ |X^D|/|X|\le e^v<2^w.
+\]
+All one-letter allowances below are included in the stated radii.
+
+\begin{lemma}[Projection and restriction]\label{fibres}
+If $\pi:Q\to Q/N$ is the quotient by $N\triangleleft Q$ and $D\ge2$, then
+\[
+ \frac{|\pi(X)^{D-1}|}{|\pi(X)|}\le\frac{|X^D|}{|X|},
+ \qquad
+ |X^{D-1}\cap N|\le\frac{|X^D|}{|X|}\,|X^2\cap N|.
+\]
+\end{lemma}
+\begin{proof}
+The largest fibre of $X\to\pi(X)$ has size $k\ge |X|/|\pi(X)|$.
+Multiply that fibre on the left by representatives in $X^{D-1}$
+of the elements of $\pi(X)^{D-1}$. The translates are disjoint
+in $X^D$. For the second inequality, translate $X^{D-1}\cap N$
+by representatives in $X$ of $\pi(X)$. The translates are again
+disjoint and $k\le |X^2\cap N|$.
+For the restriction estimate alone $N$ may be any subgroup. Use left
+cosets in the same argument.
+\end{proof}
+
+\begin{lemma}[Short conjugates]\label{normal}
+Let $N\triangleleft Q$, $b\ge2$ and
+$X^2\cap N\subseteq T\subseteq X^b\cap N$.
+If $(2w+b)w+b\le D-1$, the subgroup generated by
+\[
+ T_i=\{g xg^{-1}: x\in T,\ g\in X^i\}
+\]
+at $i=w$ is the normal closure of $T$ in $Q$.
+\end{lemma}
+\begin{proof}
+Write $H_i=\langle T_i\rangle$. Equality at adjacent stages implies
+normality, since $X$ is symmetric and generates $Q$.
+If every inclusion up to $H_w$ were strict, pick $x_i\in T_i\setminus H_{i-1}$
+for $1\le i\le w$. Starting with $C_0=T$ put
+$C_i=C_{i-1}\cup x_i C_{i-1}$. The union is disjoint as
+$C_{i-1}\subseteq H_{i-1}$. Thus $C_w$ has $2^w |T|$ elements
+and is contained in $N\cap X^{(2w+b)w+b}$, contrary to
+Lemma~\ref{fibres}. This is a relative version of the generalized
+Milnor lemma \cite[Lemma~3.1]{emst}.
+\end{proof}
+
+\term{Using the chain estimate again}
+Lemma~\ref{blocks} applies in an arbitrary ambient group to a chain ending at any subgroup $P$. Each term is finite by induction since each step has a finite transversal. The same marking argument then puts $P$ inside $X^{(b+4)w}$ whenever $(b+4)w+1\le D$ and the representatives lie in $X^b$.
+In particular an abelian subgroup generated by
+elements of $X^d$ of orders at most $m$ lies in $X^{(dm+4)w}$ if $(dm+4)w+1\le D$.
+Use a chain adjoining one generator at a time. Normality of the
+subgroup is immaterial for this estimate.
+
+\section{A local count for nilpotent subgroups}\label{nilsection}
+
+We now use an absolute volume cap inside a subgroup. The ambient
+group can be infinite. Write $H_0=H$ and $H_{j+1}=[H_j,H_j]$.
+We use the convention $[x,y]=xyx^{-1}y^{-1}$.
+
+\begin{proposition}\label{nil}
+Suppose $H\ne1$ is nilpotent and generated by a finite symmetric set
+$Y$ containing $1$. If $w\ge1$ and
+\[
+  |Y^{1600w^8}|<2^w,
+\]
+some nontrivial abelian term of the derived series of $H$ has a
+generating set in $Y^{24w^4}$. In particular the subgroup obtained is
+normal in every group in which $H$ is normal.
+\end{proposition}
+
+\begin{proof}
+Choose the least integer $n\ge0$ with $2^n\ge w$, so $2^n\le2w$.
+Set $r_i=(2w+1)8^i$, $r=r_{2n}$. Then
+\[
+ r\le192w^7,\quad (2w+4r)w+4r\le1600w^8,\quad
+ 2^n r\le1600w^8,\quad r_n\le24w^4.
+\]
+Lengths for the rest of this proof are in $Y$.
+
+\term{Cost of one bracket}
+If $U,V\triangleleft H$ have generators of length at most $r_i$,
+the commutators between the two sets normally generate $[U,V]$
+in $H$. Indeed killing them makes the images commute. They have length
+at most $4r_i$. Conjugation by words of length $w$ suffices to generate
+$[U,V]$ as a subgroup for $i\le2n$. Use the disjoint-union proof of
+Lemma~\ref{normal} starting with $\{1\}$ for the count, including $1$
+among the seeds. Here the cap is absolute, so no fibre estimate is
+needed. The resulting generators have length at most $4r_i+2w\le r_{i+1}$.
+In particular $H_i$ has generators of length at most $r_i$ for
+$i\le 2n$.
+
+\term{The count}
+Suppose $U\triangleleft H$ has generators of length at most $r_i$,
+$j\le i$ and $i+j\le2n$. If $[U,H_j]\ne1$, there are
+$2^{2^j}$ elements of $U$ of length at most $2^jr$, pairwise
+distinct modulo $[U,H_j]$.
+For $j=0$, nilpotence makes $[U,H]$ proper in $U$ whenever $U\ne1$.
+Indeed $U=[U,H]$ would put $U$ in every term of the lower central
+series. Take $1$ and a generator outside $[U,H]$.
+
+For the induction from $j$ to $j+1$, put $V=[U,H_j]$.
+The three subgroups lemma gives
+\begin{equation}\label{three}
+ 1\ne[U,H_{j+1}]=[U,[H_j,H_j]]\le[V,H_j]\le V.
+\end{equation}
+To see the middle inclusion, pass to the quotient by $[V,H_j]$
+and apply the lemma to $U,H_j,H_j$.
+Apply the induction hypothesis to $U$ at $(j,i)$ and to $V$ at
+$(j,i+1)$. The latter is allowed by the bracket estimate.
+Multiply each of the resulting elements of $U$ by each of those
+of $V$. Equality modulo $[U,H_{j+1}]$ first forces equality of
+the left choices modulo $V$, hence equality of the left choices.
+It then forces equality of the right choices by \eqref{three}.
+This squares the count and doubles the length.
+
+\term{Termination}
+Take $U=H_n$, $i=j=n$. If $H_{n+1}\ne1$, the count gives
+$2^{2^n}\ge 2^w$ elements of length at most $2^n r$, impossible.
+The last nontrivial $H_i$ is abelian, with $i\le n$.
+\end{proof}
+
+\section{Finding a normal subgroup}\label{find}
+
+The next argument also applies to an infinite group with a short series.
+
+\begin{lemma}\label{first}
+Let $Q\ne1$ have a series in $X^a$. Then either a nontrivial
+normal nilpotent subgroup meets $X^a$ nontrivially, or a
+nonabelian simple subnormal subgroup lies in $X^a$.
+In the second case its normal closure is a direct product of
+nonabelian simple groups.
+\end{lemma}
+\begin{proof}
+Consider the first nontrivial term. If it is cyclic on a short
+generator, take that generator. Otherwise the term lies in $X^a$.
+Descending through proper nontrivial normal subgroups of this term
+until none remains yields a simple subnormal subgroup in $X^a$.
+
+\term{Abelian case}
+We start with a nonidentity letter in a cyclic or simple abelian
+subnormal subgroup. The normal closure of this letter is nilpotent.
+Indeed every subgroup of $Q$ is finitely generated. To see this,
+intersect the subgroup with the given series. At each step we
+obtain a finite or cyclic quotient, and we can add finitely many
+lifts of generators. On passing up a subnormal chain from $J$ to $K$
+with $J\lhd K$, the new closure is a product of $K$-conjugates
+of the preceding closure, all normal in $J$. Only finitely many
+conjugates are needed since the product is finitely generated.
+Apply the Fitting product theorem. For completeness, in a product
+of two normal nilpotent subgroups of classes $c,d$, expand the
+lower central series using $[UV,W]=[U,W][V,W]$ for normal subgroups.
+Each commutator of length $c+d+1$ uses one of the two subgroups
+more often than its class. After $i$ occurrences of that subgroup
+the result lies in its $i$th lower central term, since all these
+terms are normal in the product. Thus every such commutator vanishes.
+
+\term{Nonabelian case}
+Write $L$ for the simple subgroup. For every $V\triangleleft Q$,
+either $L\le V$ or $[L,V]=1$. Induct on a subnormal chain of $L$.
+For $L=Q$ this is simplicity. In the last step $L\subn J\lhd Q$,
+if $L\not\le V$ then $[L,J\cap V]=1$ by induction. As $[L,V]\le J\cap V$,
+the three subgroups lemma gives $[[L,L],V]=1$. Use $L=L'$.
+The same alternative holds for $V\subn Q$ by proceeding down its
+chain for as long as $L$ stays inside. Intersecting a subnormal
+chain of $L$ with any subgroup containing $L$ preserves subnormality.
+Applied to conjugates of $L$, this proves that distinct conjugates
+commute. Their product is direct since each has trivial centre. Only finitely
+many factors are needed by finite generation.
+\end{proof}
+
+\begin{proposition}\label{localstep}
+Suppose $Q$ is generated by the finite set $X$, with $X=X^{-1}$,
+$1\in X$, and $|X^D|/|X|\le e^v<2^w$. Suppose the first alternative
+of Lemma~\ref{first} holds at $a\ge2$. Take $b\ge4(a+2w)$ and
+assume
+\begin{equation}\label{allow}
+ (2w+b)w+b\le D-1,\qquad 1600w^8(b+2w)\le D-1.
+\end{equation}
+There is a nontrivial normal abelian subgroup of $Q$ generated
+by elements of $X^d$ with $d=24w^4(b+2w)$.
+\end{proposition}
+\begin{proof}
+Among normal nilpotent subgroups of $Q$ meeting $X^a$ nontrivially,
+choose $V$ minimizing the size of $V\cap X^a$. By Lemma~\ref{normal}
+the $X^w$-conjugates of $V\cap X^a$ generate a normal subgroup
+$K\le V$. If $K$ is abelian this suffices.
+
+Otherwise $K'<K$ by nilpotence and $K'\triangleleft Q$.
+If $K'\cap X^2$ were nontrivial, minimality and $a\ge2$ would
+give $V\cap X^a\subseteq K'$, contrary to the definition of $K$.
+Thus $K'\cap X^2=\{1\}$. This permits an absolute count inside
+the relative estimate.
+Some two of the generators just found have a nontrivial commutator,
+so $K'\cap X^b\ne\{1\}$. Apply Lemma~\ref{normal} again, now with
+$T=K'\cap X^b$. Its $X^w$-conjugates form a symmetric set $Y$
+containing $1$ and generating a nontrivial nilpotent group
+$H\triangleleft Q$. By \eqref{allow} and Lemma~\ref{fibres},
+\[
+ |Y^{1600w^8}|\le|K'\cap X^{D-1}|\le e^v|K'\cap X^2|<2^w.
+\]
+Apply Proposition~\ref{nil}, remembering that $Y\subseteq X^{b+2w}$.
+\end{proof}
+
+
+\section{Proof of Theorem~\ref{point}}\label{proof}
+
+Let $S=B(r)$, $q=R/r$, $D=\floor q$ and put
+$v=\log(|B(R)|/|S|)$. Thus $S^D\subseteq B(R)$ and $S^2\ne G$.
+Suppose \eqref{test} holds but the conclusion fails.
+
+\term{A uniform lower cutoff}
+Since $S^2\ne G$, we have $|S^2|\ge 3|S|/2$. Otherwise every two
+left translates $sS,tS$ with $s,t\in S$ overlap in more than
+$|S|/2$ points. Hence $|S\cap xS|>|S|/2$ for every $x\in S^2$.
+For $x,y\in S^2$ this implies $xS\cap yS\ne\varnothing$, so $S^2$
+is a subgroup and equals $G$. Thus $v\ge\log(3/2)>1/4$.
+
+Put $u=\sqrt{q/m}$. Fix a large threshold $T$ depending only on
+the series input and $\beta$, then take $c$ so small that
+$c\Lg(T^2)^\beta<1/4$ and $6c\,2^\beta\le c_0$.
+Now \eqref{test} implies $u\ge T$, in particular $rmu=R/u<R$.
+Set
+\[
+ U=\floor u,\qquad a=\floor{u^{1/10}},\qquad
+ w=\floor{2v}+1,\qquad b=12a,\qquad d=(2w+b)24w^4.
+\]
+We have $e^v<2^w$ and $w\le6v\le c_0(\log u)^\alpha$.
+By taking $T$ sufficiently large we have $w\le a$, $a\ge50$ and
+$50a^9\le U$. These conditions are uniform for $0<\alpha\le\beta$.
+In particular a relative volume ratio $<2^w$ at length $U$ is
+sufficient for the series input.
+
+\term{Length allowances}
+We have $mU^2\le D$. For $L=340ma^6$, the bounds above imply
+\begin{align}
+ (2w+b)w+b &\le D-2, & 1600w^8(b+2w)&\le D-2,\label{roomzero}\\
+ (a+2w) U &\le D-2, & (a+4)w+1&\le U,\label{roomone}\\
+ (dm+4)w &\le L, & (a+2w)(a+4)w&\le L,\label{roomtwo}\\
+ d&\le U, & (L+4)w+1&\le mU\le D-1.\label{roomthree}
+\end{align}
+Indeed the two left sides of \eqref{roomzero} are at most
+$26a^2$ and $22400a^9$, respectively. Also $d\le336a^5$ and
+$(L+4)w+1\le345ma^7$. The remaining inequalities follow directly
+from $50a^9\le U$.
+
+\term{A step in a quotient}
+Suppose $M\triangleleft G$, $M\subseteq S^{mU}$ and $Q=G/M\ne1$.
+Let $X$ be the image of $S$ in $Q$.
+Lemma~\ref{fibres} gives $|X^{D-1}|/|X|\le e^v$.
+Since $U\le D-1$, there is a series in $X^a$ by \eqref{seriesinput}.
+We claim that $Q$ has a nontrivial normal subgroup contained in $X^L$.
+
+In the first case of Lemma~\ref{first}, use Proposition~\ref{localstep}
+with $D-1$ in place of $D$, allowed by \eqref{roomzero}.
+Write $A_0$ for the resulting abelian normal subgroup. Take a
+generator in $X^d$ and lift it to $x\in S^d\subseteq B(ru)$.
+The image of $K_x$ is in $A_0$, so
+\[
+                K_x'\le M\subseteq S^{mU}\subseteq B(rmu).
+\]
+By failure of the conclusion of Theorem~\ref{point}, some
+$x^p$ with $1\le p\le m$ belongs to $K_x'$. Thus the generator in
+$Q$ has order at most $m$. Apply this to each of the generators
+given by Proposition~\ref{localstep}. Lemma~\ref{blocks} now gives
+$A_0\subseteq X^{(dm+4)w}\subseteq X^L$.
+
+In the second case, let $P$ be the normal closure of the nonabelian
+simple subgroup of Lemma~\ref{first}. Let $Y$ be the set of all
+$X^w$-conjugates of $P\cap X^a$. It generates $P$ by
+Lemma~\ref{normal}, since the initial set contains the simple subgroup.
+By \eqref{roomone} and Lemma~\ref{fibres},
+\[
+ |Y^{\floor u}|\le |P\cap X^{D-2}|\le e^v |P\cap X^2|\le e^v|Y|.
+\]
+The same series input now applies in $P$ with generating set $Y$.
+Every subnormal subgroup of a direct product of nonabelian simple
+groups is perfect. Indeed any normal subgroup contains each factor
+on which it projects nontrivially, by commuting it with that factor.
+Repeat along a subnormal chain. Thus every cyclic step of the series
+in $Y^a$ is trivial. Lemma~\ref{blocks} gives
+\[
+ P\subseteq Y^{(a+4)w}\subseteq X^{(a+2w)(a+4)w}.
+\]
+This proves the claim in both cases.
+
+\term{Putting the quotients together}
+Starting with $M=1$, lift the subgroup just found to the next term
+of a strictly increasing chain of normal subgroups of $G$.
+Each step has representatives in $S^L$. At every stage,
+Lemma~\ref{blocks} and \eqref{roomthree} put the entire last term in
+$S^{(L+4)w}\subseteq S^{mU}$, so the next step is allowed.
+Since $S^{mU}$ is finite, the chain must reach $G$. But then
+$G=B(rmu)$ with $rmu<R\le\Delta$, a contradiction.
+\hfill$\square$
+
+
+\section{Two polynomial bounds}\label{poly}
+
+No short-series input is needed here. Our first estimate uses
+nilpotence twice, in the count and in the length of the derived
+series. For global orders we can count in a single abelian layer.
+
+\begin{proposition}\label{nilrelative}
+Let $G$ be finite nilpotent and let $1\le r$, $2r<R\le\Delta$.
+Write $q=R/r$, $m=\eps_G(B(R))$ and $M_*=\eps(G)$. Then
+\begin{align*}
+ \log\frac{|B(R)|}{|B(r)|}
+   &\gg \min\{q^{2/9},(q/m)^{1/4}\},\\
+ \log\frac{|B(R)|}{|B(r)|}
+   &\gg (q/M_*)^{1/4}.
+\end{align*}
+The implied constants are absolute.
+\end{proposition}
+\begin{proof}
+As in Section~\ref{proof}, put $S=B(r)$ and $D=\floor q$.
+Set $w=\floor{\log_2(|B(R)|/|S|)}+1$. Since $|B(R)|/|S|\ge3/2$,
+it suffices to exclude either of the hypotheses
+\[
+ \begin{array}{ll}
+ D\ge C(w^{9/2}+mw^4)&\text{in the local case},\\
+ D\ge C M_*w^4&\text{in the global case}
+ \end{array}
+\]
+for a sufficiently large absolute $C$. Write $m_0=m$ or $M_*$
+accordingly. In what follows all costs in $O$-notation have
+constants independent of $C$.
+
+\term{A quotient and its first subgroup}
+Take $Q=G/M\ne1$ with $M\triangleleft G$ and $M\subseteq S^{\floor{D/4}}$,
+and let $X$ be the image of $S$. Then $|X^{D-1}|<2^w|X|$.
+Choose a smallest normal subgroup $K$ meeting $X^2$ nontrivially.
+Since $Q$ is nilpotent, $H=K'<K$ and $H\cap X^2=\{1\}$. Hence
+\[
+ |H\cap X^{D-2}|<2^w .
+\]
+Lemma~\ref{normal} applied to $K\cap X^2$ gives generators of
+$K$ of length at most $2+2w$. Commutators between these generators
+normally generate $H$, so $H$ has generators in length at most
+$8+10w$ after conjugations of length at most $w$. More generally,
+two normal subgroups of $Q$ with generators in lengths $h_1,h_2$
+have a bracket generated in length at most $2h_1+2h_2+2w$, provided
+the bracket lies in $H$ and
+\[
+        (2h_1+2h_2+2w)w+2h_1+2h_2\le D-2 .
+\]
+Use the count in Lemma~\ref{normal} starting with $\{1\}$, inside $H$.
+
+\term{The depth test}
+Choose $n$ with $2w\le 2^n<4w$. The derived terms $H_i$ for $i\le n$
+have generating lengths $r_i\le(19\cdot4^i-1)w$ by the bracket
+estimate, so $r_i\le304w^3$. We show $H_{n+1}=1$.
+
+In the global case, if $H_{n+1}\ne1$, the algebraic count in
+Proposition~\ref{nil}, ignoring lengths, gives
+$|H_n/H_{n+1}|\ge2^{2^n}$. This abelian layer has exponent at most
+$M_*$ because its numerator and denominator lift to normal subgroups
+of $G$. Adjoin images of the short generators one at a time,
+discarding redundant choices, until the subgroup has size at
+least $2^w$. This takes at most $w$ choices. Every element of the
+subgroup has a representative of length at most $M_*wr_n$ in $H$,
+contradicting the preceding cap.
+
+In the local case we cannot use the exponent of this layer before
+bounding the denominator. Instead prune the binary recursion in
+Proposition~\ref{nil} started at $U=H_n$ and $j=n$. At each fork
+let keeping $U$ be a left turn and replacing $U$ by $[U,H_{j-1}]$
+a right turn. Keep just the leaves with at most $\floor{n/2}$ right
+turns. By symmetry at least $2^{n-1}\ge w$ leaves remain.
+The same distinctness proof applies, using the identity alone for
+each omitted subtree. If $H_{n+1}\ne1$, there are at least $2^w$
+distinct products of the choices at the retained leaves.
+
+On a retained path the generating length for $U$ is unchanged at
+a left turn. At a right turn it increases from $h$ to at most
+$2h+2(304w^3+w)$. After $k$ right turns it is at most
+$1000\cdot2^k w^3$. This is $O(w^{7/2})$ since $2^k\le\sqrt{2^n}$.
+Thus every bracket estimate used is valid, with cost $O(w^{9/2})$.
+Each product also has length $O(w^{9/2})$ as there are fewer than
+$4w$ leaves. This again contradicts the cap on $H$.
+
+\term{Covering the derived layers}
+We now descend from $H_{n+1}=1$. If the full preimage of $H_{i+1}$
+lies in $B(R)$, the exponent of $H_i/H_{i+1}$ is at most $m_0$.
+Fewer than $w$ of the short generators suffice in this layer,
+since $w$ independent successive choices would give $2^w$ distinct
+binary products of length at most $wr_i$ in $H$. Thus representatives
+have length at most $m_0wr_i$. The sum of these costs over all $i$
+is $O(m_0w^4)$ by the geometric sum. This proves inductively that
+all preimages used do lie in $B(R)$, since $M$ costs at most
+$D/4$ letters of $S$ and the sum is at most $D/4$ for large $C$.
+In particular $H\subseteq X^{\floor{D/4}}$ and $|H|<2^w$.
+
+\term{Refining the cost}
+Let $l=\log_2|H|$. If $l>0$, the same count without length
+restrictions gives $H_{i+1}=1$ as soon as $2^i>l$. Also each
+abelian layer needs at most $l$ generators. Summing again now gives
+the bound $O(m_0 w l^3)$ for covering $H$, valid also when $l=0$.
+The layer $K/H$ has exponent at most $m_0$ and generators of length
+at most $2+2w$. In $Q/H$ the relative volume cap still holds at
+radius $D-2$ by Lemma~\ref{fibres}. Lemma~\ref{blocks} gives
+representatives of $K/H$ of length $O(m_0w^2)$. In total the cost
+of covering $K$ in this quotient is at most
+\[
+                    C_1 m_0(w^2+w l^3)
+\]
+for an absolute $C_1$.
+
+\term{Lifting}
+Start at $M_0=1$ and let $M_{i+1}$ be the full preimage of $K$
+in the step from $M_i$, with the corresponding value $l_i$.
+Since $H\cap X^2=\{1\}$, the cosets $xH$, $x\in X$, are disjoint.
+Thus
+\[
+ |SM_{i+1}|/|SM_i|=|XK|/|X|\ge 2^{l_i}.
+\]
+As long as the kernels are in $S^{\floor{D/4}}$, the sum of the
+$l_i$ over completed steps is at most $w$. One further step
+increases this sum to at most $2w$. Mark terms by doubling as in
+Lemma~\ref{blocks}. Before this further step there are fewer than
+$w$ marks after the initial term. The new last term is therefore
+covered in length at most
+\[
+ 4(w+1)+ C_1 m_0\bigl(w^3+w(2w)^3\bigr)
+\]
+by summing costs only at steps entering marks, with the four
+extra letters for a final unmarked interval. This is at most $D/4$
+for sufficiently large $C$, closing the induction. The chain must
+reach $G$, contradicting $R\le\Delta$.
+\end{proof}
+
+\begin{proposition}\label{sol}
+For a finite soluble group $G$ and a symmetric generating set $S$
+containing $1$,
+\[
+ \diam(G,S)\ll \eps(G)\bigl(1+\log(|G|/|S|)\bigr)^8 .
+\]
+\end{proposition}
+
+\begin{proof}
+Put $w=\floor{\log_2(|G|/|S|)}+1$, $m=\eps(G)$.
+In every quotient $Q=G/M$ the image $X$ of $S$ satisfies
+$|Q|/|X|\le |G|/|S|<2^w$. Thus Lemmas~\ref{normal} and~\ref{blocks}
+apply without a radius restriction. In a nontrivial quotient choose
+a smallest normal subgroup $K$ meeting $X^2$ nontrivially.
+It is generated in length at most $2+2w$ by Lemma~\ref{normal}.
+Solubility gives $K'<K$, so $K'\cap X^2=\{1\}$.
+
+\term{Cost within one quotient}
+Set $l=\log_2|K'|\le w$. The quotient $K/K'$ has exponent at most $m$.
+Adjoin generators of $K$ one at a time above $K'$. The representatives
+of its steps have length at most $(2+2w)m$. Applying
+Lemma~\ref{blocks} in $Q/K'$ gives representatives of $K/K'$ in
+length $O(mw^2)$, since projection can only reduce the index ratio.
+
+If $K'\ne1$, apply the argument of \cite[Section~3]{emst} to the
+successive derived subgroups inside $K'$. The subgroup $K'$ has generators
+of length $O(w)$ by the short commutator construction, since
+all subgroups of $K'$ have subgroup-chain length at most $l$.
+More explicitly the commutators between generators of $K$ normally
+generate $K'$ in $Q$, so conjugation by $X^{\floor l}$ suffices.
+In the same way generating lengths $h_j$ of $(K')^{(j)}$ satisfy
+$h_{j+1}\le4h_j+2l$ and we can take $h_j\ll 4^jw$.
+Each abelian layer is a normal section of $G$, has exponent at most
+$m$, and needs at most $l$ of these generators. Thus its representatives
+have length at most $mlh_j$. The derived length of $K'$ is
+less than $3\log_2 l+9$ by the bound of Glasby as used in
+\cite[proof of Theorem~1.2]{emst}. Summing over the layers shows
+\[
+ K\subseteq X^{\,O(mw^2+mw l^7)}.
+\]
+This also holds for $l=0$, with no derived layers.
+
+\term{Charging the index}
+Iterate in quotients, writing $M_i$ for the resulting chain of kernels
+from $1$ to $G$, and $l_i$ for the value at the $i$th step.
+Since $K'\cap X^2=\{1\}$, $|XK'|=|X||K'|$. Thus
+\[
+ \frac{|SM_{i+1}|}{|SM_i|}=\frac{|XK|}{|X|}\ge 2^{l_i},
+ \qquad \sum_i l_i\le\log_2(|G|/|S|)<w .
+\]
+Mark subgroups as in Lemma~\ref{blocks}. Fewer than $w$ steps are
+marked, each with cost at most four letters plus the representative
+bound for the step entering the mark. Consequently
+\[
+ \diam(G,S)\ll mw^3 + mw\sum_i l_i^7\ll mw^8.
+\]
+\end{proof}
+
+\section{The difference between normal and subnormal sections}\label{wreath}
+
+For an odd prime $p$ write $W_0=1$ and
+$W_k=W_{k-1}^p\rtimes C_p$, with the cyclic permutation action.
+For $k\ge1$ we claim
+\[
+ \eps(W_k)=p,\qquad
+ \max_{L\subn W_k}\exp(L/L')=p^k .
+\]
+Indeed every subgroup of a finite $p$-group is subnormal. The exponent
+of $W_k$ is $p^k$ by induction, since a root cycle carrying an element
+of order $p^{k-1}$ in one coordinate has order $p^k$.
+
+We prove the stronger assertion
+\[
+ x^p\in [N,[W_k,N]]\qquad(N\triangleleft W_k,\ x\in N).
+\]
+Induct on $k$ starting with the trivial group. Put $B=W_{k-1}$.
+If $N\le B^p$, its projection $M_i$ on coordinate $i$ is normal
+in $B$. Commuting with elements of $B$ supported on $i$ shows that
+$[W_k,N]$ contains the copy of $[B,M_i]$ on $i$. Commuting again
+with $N$ shows that $[N,[W_k,N]]$ contains the copy of
+$[M_i,[B,M_i]]$ there. Apply induction coordinate by coordinate.
+
+Otherwise choose $z\in N$ inducing a $p$-cycle on the coordinates.
+Commuting $z$ with an element in a single coordinate gives elements
+of $[W_k,N]$ supported on two consecutive coordinates, projecting
+onto $B$ in either one. Two consecutive pairs can be chosen to
+overlap only at a given coordinate, since $p\ge3$. Their commutators
+yield $(B')^p\le[N,[W_k,N]]$. Modulo $(B')^p$ the base is
+$V=(B/B')^p$, an elementary abelian $p$-group. Let $T$ be the cyclic
+shift induced by $z$. For $x\in N$ the image of $x^p$ is zero if $x$
+is in the base and otherwise lies in
+\[
+ (1+T+\cdots+T^{p-1})V=(T-1)^{p-1}V\subseteq (T-1)^2 V.
+\]
+The last space consists of images of double commutators with $z$,
+as required. The root quotient gives $\eps(W_k)\ge p$.
+
+Hence for fixed odd $p$ the relative bounds are uniform in the
+height of this tower and pass to all its quotients. The unbounded
+exponents of cyclic subgroups show why one cannot also close the
+family under arbitrary normal subgroups.
+
+\section{Normal sections in Lean}\label{formal}
+
+The
+\href{https://github.com/seaneberhard/finitary-gromov-lean/blob/main/powergap/PowerGap/NormalEndpoint.lean}{endpoint theorems}
+are in \texttt{Growth.NormalEndpoint}. Here \texttt{interval}
+gives a single constant for $0<\alpha\le\astar$. The following
+names are all relative to the namespace \texttt{Growth}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Step & Lean declaration\\
+\hline
+Short conjugates & \texttt{NormalRelative.short}\\
+Counting modulo a commutator & \texttt{NormalDepth.count}\\
+Abelian term of a nilpotent group & \texttt{NormalDepth.terminal}\\
+Normal subgroup alternative & \texttt{NormalFitting.start}\\
+Step in an arbitrary quotient & \texttt{NormalStage.step}\\
+Obstruction to covering & \texttt{NormalPoint.obstruction}\\
+Short series in a subgroup & \texttt{NormalCert.series}\\
+Transfer to arbitrary universes & \texttt{NormalScale.lift\_mark}\\
+Theorem~\ref{point} & \texttt{NormalEndpoint.witness}\\
+Corollary~\ref{inverse} & \texttt{NormalEndpoint.inverse}\\
+Local absolute growth & \texttt{NormalResults.localAbsolute}\\
+Local relative growth & \texttt{NormalResults.localRelative}\\
+Both estimates together & \texttt{NormalEndpoint.growth}\\
+Diameter, denominator $|B(r)|$ & \texttt{NormalResults.diameter}\\
+Diameter, denominator $|A|$ & \texttt{NormalEndpoint.relative\_diameter}\\
+\hline
+\end{tabular}
+\end{center}
+
+In Lean the order test excludes $x^j\in K_x'$ for all integers
+$1\le j\le m$, so it also works for infinite order. The formal
+hypothesis on $R$ says that no ball of nonnegative radius strictly
+below $R$ covers $G$. For Lemma~\ref{first} the implementation uses
+the short conjugate count inside the intermediate groups of the
+series in place of the finite generation argument.
+Sections~\ref{poly} and~\ref{wreath} are proofs on paper.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{conrad}
+K. Conrad, \href{https://kconrad.math.uconn.edu/blurbs/grouptheory/PSLnsimple.pdf}
+{\emph{Simplicity of $\mathrm{PSL}_n(F)$}}.
+\bibitem{emst}
+S. Eberhard, E. Maini, L. Sabatini and G. Tracey,
+\emph{Diameter bounds for arbitrary finite groups and applications},
+\href{https://arxiv.org/abs/2604.15303v3}{arXiv:2604.15303v3} (2026).
+\bibitem{nikolov}
+N. Nikolov, \emph{Verbal width in anabelian groups},
+\href{https://arxiv.org/abs/1401.3552}{arXiv:1401.3552}.
+\bibitem{project}
+\href{https://github.com/seaneberhard/finitary-gromov-lean/blob/main/paper/growth-gap.pdf}{\emph{Growth from short rotations and spectral restrictions}},
+\href{https://github.com/seaneberhard/finitary-gromov-lean/blob/main/powergap/PowerGap/BeyondFour.lean}{\texttt{Growth.BeyondFour.interval}}
+and \href{https://github.com/seaneberhard/finitary-gromov-lean/blob/main/powergap/PowerGap/RatioCertificate.lean}{\texttt{RelativeCertificate.small}}.
+\bibitem{mader}
+W. Mader, \emph{\"Uber den Zusammenhang symmetrischer Graphen},
+Arch. Math. \textbf{21} (1970), 331--336.
+\bibitem{watkins}
+M. E. Watkins, \href{https://doi.org/10.1016/S0021-9800(70)80005-9}
+{\emph{Connectivity of transitive graphs}}, J. Combin. Theory \textbf{8}
+(1970), 23--29.
+\end{thebibliography}
+\end{document}

@@ -1,7 +1,12 @@
 # Additional results and source credits
 
-The main logarithmic growth theorems and the checked exponent range
-are in [UniformAssemble](PowerGap/UniformAssemble.lean). The explicit case
+> [!IMPORTANT]
+> **Verification branch · Fresh kernel replay pending.** The Lean 4.36.0 build and axiom audit passed. This branch contains a candidate proof. The [last verified result](https://github.com/seaneberhard/finitary-gromov-lean/tree/611c4f294055034aa5809372280baa459969198e) gives every fixed exponent below four. See [how to run the check](../VERIFICATION.md#independent-check).
+
+The common growth and relative diameter theorems are in
+[BeyondFour](PowerGap/BeyondFour.lean). The [proof guide](README.md#passing-four)
+explains how they use the earlier rotation estimates in
+[UniformAssemble](PowerGap/UniformAssemble.lean). The explicit case
 is in [Main](PowerGap/Main.lean). The proofs below are covered by the same audit. The matrix question
 is stated with the full set of hypotheses needed for the conditional reductions.
 
@@ -125,11 +130,13 @@ See [RotationPacking](PowerGap/Rotations.lean).
 
 [WideTransfer](PowerGap/WideTransfer.lean) and
 [RatioGeometric](PowerGap/RatioGeometric.lean) convert this to the
-common exponent $1+74767000/27188000=15/4$. The
+explicit exponent $1+11/4=15/4$. The
 [proof guide](README.md#where-the-exponent-enters) gives the rounding
 inequalities and the explicit coefficient. The
 [iteration](README.md#the-iteration-below-four) gives every fixed
 exponent below four by varying the indices and the initial scale.
+The [stronger group conclusion](PowerGap/BeyondFour.lean) uses a
+single one of those estimates and the action on the labels.
 
 The inverse condition is supplied by the original action. It is an
 extra property of the compressed letters beyond the hypotheses of

@@ -1,12 +1,34 @@
 # PowerGap
 
-The [uniform theorems](PowerGap/UniformAssemble.lean) and the
-[natural-language proof](../paper/growth-gap.pdf) cover all real
-$0<\alpha<4$. In the namespace `Growth.Uniform` the result
-`common_below_four` supplies a single pair of positive coefficients
-for all $0<\alpha\le\beta$ once $0<\beta<4$ is fixed. It covers the
-absolute certificate and the complete relative certificate, including
-the two-radius bounds. The coefficients can depend on $\beta$.
+> [!IMPORTANT]
+> **Verification branch · Fresh kernel replay pending.** The Lean 4.36.0 build and axiom audit passed. This branch contains a candidate proof. The [last verified result](https://github.com/seaneberhard/finitary-gromov-lean/tree/611c4f294055034aa5809372280baa459969198e) gives every fixed exponent below four. See [how to run the check](../VERIFICATION.md#independent-check).
+
+The [main theorem](PowerGap/BeyondFour.lean) is Theorem 1.6 of
+the [paper](../paper/growth-gap.pdf#page=4). Both growth
+certificates hold on the interval
+
+$$
+0<\alpha\le4+10^{-7}.
+$$
+
+`Growth.BeyondFour.interval` chooses two positive constants
+before the exponent, group, finite generating set and real radii.
+[CommonEstimates.Bounds](PowerGap/BeyondBounds.lean) collects
+the absolute and complete relative certificates, the two strict
+lower bounds between balls and the diameter estimates. In the
+namespace `Growth.BeyondFour` there are also
+
+* `endpoint` for the two certificates at $\lambda=4+10^{-7}$,
+* `relative_diameter` for the bound on $\log\Delta$ in terms of
+  $\log(|G|/|A|)$ when $\Delta>2$. The exponent in this upper
+  bound is $1/\lambda<1/4$.
+
+Start at [Passing four](#passing-four) for a guide to the new
+argument. [Finite groups](#finite-groups) explains the extension to
+anabelian groups and the two parameters for general finite groups.
+The [earlier iteration](PowerGap/UniformAssemble.lean)
+in the namespace `Growth.Uniform` supplies the packing inputs.
+It also gives separate growth theorems below four.
 
 - `uniform_rate` gives a common exponent $4-\varepsilon(x)$ at large
   scales, where $\varepsilon(x)\to0$ is positive and nonincreasing.
@@ -27,6 +49,10 @@ $$
 $c>0$ for all $0<\alpha\le\alpha_{\ast}$. `certified_endpoint`
 specializes to the explicit exponent and `endpoint_diameter` bounds the
 Cayley diameter. The namespace is `BGT.Gap.Power`.
+
+For the [finite-group extension](#finite-groups) see also
+[FiniteEndpoint](PowerGap/FiniteEndpoint.lean) and
+[NormalEndpoint](PowerGap/NormalEndpoint.lean).
 
 ## The relative certificate
 
@@ -123,7 +149,9 @@ The [relative transfer](PowerGap/RatioGeometric.lean) also uses
 $1+D/E\ge51/25$. Its polynomial error bounds are in
 [RatioCharge](PowerGap/RatioCharge.lean) and
 [RatioPolynomial](PowerGap/RatioPolynomial.lean).
-The matrix estimate needed to reach exponent four remains open.
+The matrix estimate at $D/E=3$ remains open for general rotations.
+The group argument in [Passing four](#passing-four) uses additional
+information about the labels.
 
 ## The rotation bound
 
@@ -489,8 +517,258 @@ earlier argument.
    transfer on each interval and then chooses a common rate.
    [UniformIndex](PowerGap/UniformIndex.lean) inverts the relative
    growth estimate in terms of $y=\log(|G|/|B_A(r)|)$.
-   The iteration allows its threshold to depend on $m$, so the
-   case $\alpha=4$ itself remains open.
+   The threshold of this iteration can grow with $m$.
+
+## Passing four
+
+Sections 117–137 of the paper prove Theorem 1.6. The proof uses
+the earlier packing result with a **fixed** exponent strictly below
+four. Its three inputs are `Growth.Uniform.starting_cover`, `cover_step`
+and `known`. They are supplied in [BeyondFour](PowerGap/BeyondFour.lean).
+The new argument uses more about the group than is available from
+a covering estimate for a set of abstract rotations.
+
+### From the group to one marked example
+
+Write $S=B_A(1)$ and $N=\log D$. At the center of the argument
+is a one-radius implication. For sufficiently large integer $D$,
+
+$$
+100+\log\frac{|S^D|}{|S|}\le(\tfrac12\log D)^{4+10^{-7}}
+\quad\Longrightarrow\quad
+\text{a series at length }\lfloor D/2\rfloor .
+$$
+
+The formal proof uses a stronger criterion with a variable in place
+of $\tfrac12\log D$. [BeyondQuotients](PowerGap/BeyondQuotients.lean)
+defines `Growth.MinimalVolume.Good` and allows us to decrease
+the radius in a quotient while keeping this variable fixed.
+[BeyondTransfer](PowerGap/BeyondTransfer.lean) gives the local estimates.
+It also proves that in a finite group with $t$ generators, each element
+of the derived subgroup is a product of at most
+$\lceil16t\log(2|G|)\rceil$ conjugates of generators or their inverses.
+This gives a short series when the inner automorphisms are all
+induced by short conjugations.
+
+If the criterion fails, we pass to actions by conjugation on
+subgroups. Multiplying lifts by the largest fiber of the marking
+pays for the denominator. Two nontrivial commuting normal subgroups
+would allow the relative logarithmic volume to be approximately
+halved in one of the two actions. The descent in
+[BeyondDetection](PowerGap/BeyondDetection.lean) and
+[BeyondOrbit](PowerGap/BeyondOrbit.lean) stops because
+$H/N^3$ decreases by a fixed factor, where $H$ bounds the relative
+logarithmic volume with the additive constant 100.
+[BeyondProjections](PowerGap/BeyondProjections.lean) gives one word
+for many small nearly invariant projections.
+[BeyondMarking](PowerGap/BeyondMarking.lean) produces a single marked
+group and a local affine model, with the tests used in both parts of
+the proof.
+
+### Steering and counting pairs
+
+The first part counts differences of small order. Rotations and
+translations are attached to words. Products of words act exactly,
+and two short words with the same label in the group act very close
+to each other. It is essential that the alphabet on which we make
+this count retains enough *different labels*.
+
+* [BeyondAverages](PowerGap/BeyondAverages.lean) and
+  [BeyondSteering](PowerGap/BeyondSteering.lean) steer points in a large
+  ball into a neighborhood of a subspace. The volume used by a label
+  is bounded by counting points in a grid.
+* [BeyondFrames](PowerGap/BeyondFrames.lean) and
+  [BeyondMultiplicity](PowerGap/BeyondMultiplicity.lean) bound the
+  number of independent approximate intertwining maps on the
+  directions moved by a word. A replacement word improves all the
+  required estimates on a subspace of small codimension.
+* [BeyondChoices](PowerGap/BeyondChoices.lean) and
+  [BeyondRadii](PowerGap/BeyondRadii.lean) use this for successive
+  choices of generators. [BeyondSmoothing](PowerGap/BeyondSmoothing.lean)
+  passes from estimates on word balls to estimates on letters.
+  [BeyondSplitting](PowerGap/BeyondSplitting.lean) splits large
+  subspaces while preserving the rank bounds.
+* [BeyondDescent](PowerGap/BeyondDescent.lean) counts reductions of
+  the displacement bound, increases in dimension and splits, separately.
+  The resulting alphabet $Y$ satisfies
+  $\log|S|\le\log|\pi(Y)|+N^{4.06}$. The subspace for steering has
+  dimension above $N^{2.98}$ with at most $N^{2.50}$ inactive dimensions.
+* [BeyondPhases](PowerGap/BeyondPhases.lean) constructs a positive
+  semidefinite kernel from symmetric powers. When a relative word
+  has small order, either the kernel makes its contribution
+  nonpositive or a large subspace is nearly fixed.
+  [BeyondAffinePairs](PowerGap/BeyondAffinePairs.lean) uses the
+  steering property to count the latter case. The estimate works
+  for vectors assigned to labels **after** passing to a subset.
+
+### Moments on a common space
+
+The second part produces the rotations for testing those same
+differences. We choose a common subspace on successive alphabets.
+It must both detect short words and support a law whose moments
+are nearly unchanged under rotations fixing a small exceptional
+space. The comparison is required up to degree $\lfloor N^{.45}\rfloor$.
+
+* [BeyondSpectral](PowerGap/BeyondSpectral.lean) and
+  [BeyondSampling](PowerGap/BeyondSampling.lean) estimate the loss in
+  simultaneous tests. [BeyondSelection](PowerGap/BeyondSelection.lean)
+  and [BeyondCoordinates](PowerGap/BeyondCoordinates.lean) choose a
+  spectral space and express its action in coordinates.
+* [BeyondNested](PowerGap/BeyondNested.lean) and
+  [BeyondTensor](PowerGap/BeyondTensor.lean) retain consecutive projections.
+  A discarded term in one projection has a partner in the other.
+  Bounding the two together is what makes the error small enough.
+* [BeyondRecords](PowerGap/BeyondRecords.lean),
+  [BeyondFields](PowerGap/BeyondFields.lean) and
+  [BeyondCoding](PowerGap/BeyondCoding.lean) control the cost of
+  recording a word after passage to a real, complex or quaternionic
+  scalar algebra.
+* [BeyondCutoffs](PowerGap/BeyondCutoffs.lean) excludes the exceptional
+  tensor first for at most 63 input slots. [BeyondConflict](PowerGap/BeyondConflict.lean)
+  uses those tests for small cuts and a weighted sum for the rest.
+  The resulting law is constructed in `Growth.MomentConclusion.goal`.
+
+### The last contradiction
+
+[BeyondNormalTests](PowerGap/BeyondNormalTests.lean) puts the
+differences and the moment law on a common alphabet.
+[BeyondObstruction](PowerGap/BeyondObstruction.lean),
+[BeyondMoments](PowerGap/BeyondMoments.lean) and
+[BeyondBias](PowerGap/BeyondBias.lean) combine the trace and
+conjugacy estimates. [BeyondOrders](PowerGap/BeyondOrders.lean)
+finds a difference of large order using a polynomial on the
+projected spectrum. [BeyondAmplification](PowerGap/BeyondAmplification.lean)
+uses an initial normalized projected trace of absolute value
+at least $N^{-1.001}$. Many translated conjugates witness a
+large correlation.
+
+The two tests in [BeyondPolarization](PowerGap/BeyondPolarization.lean)
+use the **same** family. Let $b$ be the largest absolute correlation
+on a pair whose difference has order above $N^{.444}$. The first
+test forces such a pair with $b\ge N^{-.772}$. Applying the second
+to a maximizing pair gives $b\ll N^{-.823}$, which is impossible for
+large $N$. The gain of $.051$ in this comparison is local to that step.
+The other bounds, including the dimension and word length estimates,
+also constrain the final exponent.
+
+[BeyondBounds](PowerGap/BeyondBounds.lean) joins the two constructions
+in `Growth.MarkedContradiction.excludes` and proves the transfer
+from the criterion to both certificates. This includes the order
+test and the power-generator bound. The constants at this endpoint
+are existential. The numerical formula in the earlier sections
+still applies through $15/4$.
+
+## Finite groups
+
+The [finite-group supplement](../paper/finite-groups.pdf) (23 pp,
+[TeX](../paper/finite-groups.tex)) starts from the relative short-series
+certificate. Two modules apply the common exponent to the results below.
+[FiniteEndpoint](PowerGap/FiniteEndpoint.lean) handles subnormal
+subgroups. [NormalEndpoint](PowerGap/NormalEndpoint.lean) gives the
+sharper estimates using only normal subgroups.
+
+### Normal subgroups
+
+Let $K_x$ be the normal closure of $x$. Theorem 15.1 concerns any
+finitely generated group. Write $u=\sqrt{R/(mr)}$. If the growth
+bound fails at $r\ge1$ and $2r < R\le\Delta$, there is a word
+$x$ of length at most $ru$ with $[K_x,K_x]\subseteq B_A(rmu)$ and
+order greater than $m$ in the abelianization of $K_x$.
+For infinite groups take $\Delta=\infty$. In Lean,
+`Growth.NormalScale.Reaches` says that every smaller ball omits an
+element. `Found` excludes membership of $x^j$ in the commutator
+subgroup for $1\le j\le m$, so the order can be infinite.
+
+In a finite group $\varepsilon(G)$ is the maximum exponent of
+the abelianization of a normal subgroup. `Growth.NormalResults.Bound G m`
+means $\varepsilon(G)\le m$. Its local version `Local B m` only tests
+normal subgroups whose commutators generate a subgroup contained in
+$B$. Equivalently, it bounds the exponents of abelian normal sections
+with kernel in $B$. Taking $B=B_A(R)$ rules out the preceding witness.
+
+```lean
+import PowerGap.NormalEndpoint
+#print Growth.NormalScale.hull
+#print Growth.NormalScale.Reaches
+#print Growth.NormalScale.Found
+#print Growth.NormalResults.Bound
+#print Growth.NormalResults.Local
+#check Growth.NormalResults.byOrder
+#check Growth.NormalEndpoint.interval
+#check Growth.NormalEndpoint.witness
+#check Growth.NormalEndpoint.inverse
+#check Growth.NormalEndpoint.growth
+#check Growth.NormalResults.diameter
+#check Growth.NormalEndpoint.relative_diameter
+```
+
+* [NormalSeeds](PowerGap/NormalSeeds.lean) controls normal closures
+  by short conjugates. [NormalDepth](PowerGap/NormalDepth.lean)
+  finds a nontrivial abelian term of a nilpotent derived series
+  with short generators.
+* [NormalSteps](PowerGap/NormalSteps.lean) treats the nilpotent and
+  nonabelian simple cases of Section 18 and implements one step in a
+  quotient. [NormalPoint](PowerGap/NormalPoint.lean) iterates this
+  step, proving the covering alternative of Section 19.
+* [NormalRadii](PowerGap/NormalRadii.lean) handles real radii,
+  transfer to arbitrary universes, the choice of order threshold in
+  Corollary 15.2 and the diameter bound with denominator $|B_A(r)|$.
+  In `Growth.NormalEndpoint`, `interval` gives one constant throughout
+  the common range, `witness` and `inverse` give the short elements,
+  `growth` gives both local bounds and `relative_diameter` gives the
+  estimate with $|A|$ in the denominator.
+
+The polynomial estimates in Section 20 and the wreath product example
+in Section 21 have paper proofs only.
+
+### Subnormal subgroups and families
+
+In `Growth.FiniteGroups`, `uniform` supplies one constant over the full
+range, `interval` gives the scaled bounds, `anabelian` gives the unscaled
+bounds and `relative_diameter` specializes the latter to the original
+generators at the endpoint.
+
+The parameter $m(G)$ is the maximum order of a cyclic quotient of
+a subnormal subgroup of $G$. Given a positive integer $m\ge m(G)$,
+`Growth.FiniteCriteria.Scaled` uses $\max\lbrace 1,\log(R/(mr))\rbrace$
+in the two-radius estimate. The diameter estimate keeps $|B_A(r)|$ in
+the denominator and has a prefactor $mr$. To inspect the statements use
+
+```lean
+import PowerGap.FiniteEndpoint
+#check Growth.FiniteGroups.uniform
+#check Growth.FiniteGroups.interval
+#print Growth.FiniteCriteria.Scaled
+#print Growth.SubnormalBound.Bound
+#print Growth.SubnormalBound.Anabelian
+#check Growth.SubnormalBound.anabelian_iff
+#print Growth.SubnormalBound.Ordinary
+#check Growth.FiniteCriteria.normal_families
+#check Growth.FiniteCriteria.closed_families
+```
+
+* [FiniteSubnormal](PowerGap/FiniteSubnormal.lean) proves the chain
+  estimate in Sections 2 and 3. `Bound G m` bounds element orders in
+  subnormal abelianizations. `anabelian_iff` identifies `Bound G 1`
+  with the absence of abelian composition factors.
+* [FiniteFamilies](PowerGap/FiniteFamilies.lean) converts `Bound` to
+  the cyclic quotient condition. It proves the extension bound and
+  the criterion for families closed under normal subgroups and quotients.
+* [FiniteQuotients](PowerGap/FiniteQuotients.lean) treats the
+  relative diameter test for families closed under normal subgroups
+  and the covering argument for an abelian kernel.
+  [FiniteExamples](PowerGap/FiniteExamples.lean) gives examples
+  distinguishing closure conditions.
+* [FiniteProfiles](PowerGap/FiniteProfiles.lean) controls the dependence
+  on the size of the marking and proves the absolute criterion.
+  [FiniteBoundary](PowerGap/FiniteBoundary.lean) proves the single-radius
+  tests and the sharp linear bounds of Sections 13 and 14.
+* [FiniteCriteria](PowerGap/FiniteCriteria.lean) packages these results.
+  Apply `normal_families` or `closed_families` to the witness of `uniform`
+  and the relevant closure hypothesis. For fixed $m(G)\le M$ the
+  coefficient loses at most a factor $(1+\log M)^\lambda$.
+  The example with $A_5$ and the cyclic shift example of Section 9
+  have paper proofs only.
 
 ## Reproduction
 

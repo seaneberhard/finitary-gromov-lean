@@ -1,24 +1,26 @@
 # Growth of finitely generated groups
 
-**Absolute and relative growth for every fixed logarithmic exponent below four**
+> [!IMPORTANT]
+> **Verification branch · Fresh kernel replay pending.** The Lean 4.36.0 build and axiom audit passed. This branch contains a candidate proof. The [last verified result](https://github.com/seaneberhard/finitary-gromov-lean/tree/611c4f294055034aa5809372280baa459969198e) gives every fixed exponent below four. See [how to run the check](VERIFICATION.md#independent-check).
+
+**Candidate for absolute and relative growth above four**
 
 $$
-0<\alpha<4.
+0<\alpha\le\lambda,\qquad \lambda=4+10^{-7}.
 $$
 
-[Lean theorems](powergap/PowerGap/UniformAssemble.lean) · [Natural-language proof (PDF)](paper/growth-gap.pdf) (239 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
+[Theorem 1.6](paper/growth-gap.pdf#page=4) · [Lean statements](powergap/PowerGap/BeyondFour.lean) · [Proof in natural language](paper/growth-gap.pdf) (314 pp) · [TeX source](paper/growth-gap.tex) · [Verification](VERIFICATION.md)
 
-For each fixed $0<\beta<4$ there are constants $c,c_{\rm rel}>0$ that
-work for **all** $0<\alpha\le\beta$ in the bounds below. They are
-independent of the group, generators and radii. The same proof gives
-growth with logarithmic exponent $4-o(1)$ uniformly in those data.
-The case $\alpha=4$ with a fixed positive constant remains open.
+One pair of absolute constants $c,c_{\rm rel}>0$ works for **all**
+the exponents above, all groups and finite generating sets in the
+indicated classes, and all admissible radii. The exponent applies
+to the logarithm of the radius. The stretched-exponential bound
+asked for in the Gap Conjecture remains open.
 
-For $\beta=\frac{15}{4}$, [ExactPacking](powergap/PowerGap/ExactPacking.lean)
-gives an explicit formula for the absolute coefficient $c$.
-The [proof guide](powergap/README.md#where-the-exponent-enters)
-explains that formula and the [iteration](powergap/README.md#the-iteration-below-four)
-which extends the range.
+The [finite-group supplement](paper/finite-groups.pdf) (23 pp) extends the
+finite simple group bounds to **all anabelian groups**. It also gives
+a [criterion for families](#the-finite-groups-covered-by-the-argument)
+and describes the obstruction to growth in an arbitrary group.
 
 ## Growth and diameter
 
@@ -26,9 +28,10 @@ Let $A$ be any finite generating set of $G$. Write $B_A(R)$ for the set of
 elements represented by words of length at most $\lfloor R\rfloor$ in
 $A\cup A^{-1}$. All logarithms are natural.
 
-**Relative growth.** For real $r\ge1$ and a constant $c_{\rm rel}>0$,
-[the relative certificate](powergap/PowerGap/UniformAssemble.lean) gives
-the following [two-radius bound](powergap/PowerGap/RatioBetween.lean) uniformly in the size of $A$.
+**Relative growth.** For real $r\ge1$,
+the [main theorem](powergap/PowerGap/BeyondFour.lean) and its
+[finite-group extension](powergap/PowerGap/FiniteEndpoint.lean) give
+the following two-radius bound uniformly in the size of $A$.
 
 $$
 \log\frac{|B_A(R)|}{|B_A(r)|}>c_{\rm rel}\left(\log\frac{R}{r}\right)^\alpha .
@@ -37,27 +40,27 @@ $$
 | Groups | Real radii |
 | --- | --- |
 | Finitely generated groups that are not virtually nilpotent | $2r\le R$ |
-| Nonabelian finite simple groups | $2r<R\le\mathrm{diam}(G,A)$ |
+| [Anabelian finite groups](powergap/PowerGap/FiniteEndpoint.lean), including nonabelian finite simple groups | $2r < R\le\mathrm{diam}(G,A)$ |
 
 **Absolute growth.** Taking $r=1$ gives a lower bound for growth
 relative to the size of $B_A(1)=\lbrace 1\rbrace\cup A\cup A^{-1}$. Dropping the
 denominator gives the usual lower bound on the same range. The
-[absolute certificate](powergap/PowerGap/UniformAssemble.lean) also covers the
-small radii and gives a constant $c>0$ such that
+absolute bounds also cover the small radii. For a constant $c>0$,
 
 $$
 \log |B_A(R)|>c(\log R)^\alpha .
 $$
 
 This holds for every $R\ge1$ in the first case and for
-$1\le R\le\mathrm{diam}(G,A)$ in the second.
+$1\le R\le\mathrm{diam}(G,A)$ in the second. For each bound we use
+the smaller of the constants in the two cases.
 
-**Relative diameter of finite simple groups.** Let $G$ be nonabelian finite simple,
+**Relative diameter.** Let $G$ be a nontrivial anabelian finite group,
 $\Delta=\mathrm{diam}(G,A)$ and $S=B_A(1)=\lbrace 1\rbrace\cup A\cup A^{-1}$.
 Taking $r=1$ and $R=\Delta$ gives the
-[relative diameter bound](powergap/PowerGap/RatioBetween.lean#L47-L66)
-for $\Delta>2$ and every $0<\alpha\le\beta$. Since $A\subseteq S$,
-[the same conclusion holds with the original generators](powergap/PowerGap/RatioDiameterConsequences.lean).
+[relative diameter bound](powergap/PowerGap/FiniteFamilies.lean)
+for $\Delta>2$ and every $0<\alpha\le\lambda$. Since $A\subseteq S$,
+[the same conclusion holds with the original generators](powergap/PowerGap/FiniteEndpoint.lean).
 
 $$
 \log\Delta
@@ -68,34 +71,75 @@ $$
 For all diameters, with $X=|G|/|S|$ or $X=|G|/|A|$, this gives
 
 $$
-\Delta\le\max\left\lbrace 2,\exp\left((c_{\rm rel}^{-1}\log X)^{1/\beta}\right)\right\rbrace.
+\Delta\le\max\left\lbrace 2,\exp\left((c_{\rm rel}^{-1}\log X)^{1/\lambda}\right)\right\rbrace.
 $$
 
-This sharpens [Breuillard–Tointon, Corollary 1.4](https://arxiv.org/pdf/1506.00886#page=3),
+For nonabelian finite simple groups this sharpens [Breuillard–Tointon, Corollary 1.4](https://arxiv.org/pdf/1506.00886#page=3),
 which gives $\Delta\le\max\lbrace C_{\varepsilon},X^{\varepsilon}\rbrace$ for
-every $\varepsilon>0$ with $X=|G|/|S|$. For any fixed $\beta>1$ the new bound
+every $\varepsilon>0$ with $X=|G|/|S|$. Here $1/\lambda<1/4$, and the bound
 grows more slowly than every positive power of $X$. The cutoff at two is
 necessary. Removing one involution from the full marking of an alternating
 group gives diameter two with $X$ tending to one as the degree grows.
 
-**Uniform asymptotics.** There is a single nonincreasing function
-$\varepsilon(x)>0$ tending to zero for which we can use
-$(\log x)^{4-\varepsilon(x)}$ as the strict lower bound for large $x$.
-Here $x=R/r$ for relative growth and $x=R$ for absolute growth.
-The [relative diameter consequence](powergap/PowerGap/UniformIndex.lean)
-can also be written, with $y=\log(|G|/|A|)$, as
+## The finite groups covered by the argument
+
+A finite group is **anabelian** if all its composition factors are
+nonabelian. For a general finite group put
 
 $$
-\log\Delta < y^{1/4+o(1)}\qquad (y\to\infty).
+\varepsilon(G)=\max_{N\triangleleft G}\exp(N/[N,N]),\qquad
+m(G)=\max_{K\triangleleft\triangleleft G}\exp(K/[K,K]).
 $$
 
-More generally, there are $Y\ge1$ and a nonincreasing $\rho(y)>0$
-tending to zero such that for $r\ge1$ and
-$y\ge\max\lbrace Y,\log(|G|/|B_A(r)|)\rbrace$,
+These are the largest orders of cyclic quotients of **normal** and
+**subnormal** subgroups respectively, including $G$ itself. Both
+equal one for anabelian groups. Conversely, an abelian composition
+factor forces an abelian factor in a chief series, so even $\varepsilon(G)$
+is then greater than one. The smaller parameter
+$\varepsilon(G)$ suffices for all the bounds below. The ratio
+$m(G)/\varepsilon(G)$ can be [arbitrarily large](paper/finite-groups.pdf#page=22)
+even for finite $p$-groups.
+
+**An individual group.** Write $m=\varepsilon(G)$ and
+$L(x)=\max\lbrace 1,\log x\rbrace$. In the
+[finite-group theorem](paper/finite-groups.pdf#page=1)
+([TeX](paper/finite-groups.tex), [Lean](powergap/PowerGap/NormalEndpoint.lean)),
+a single constant $d>0$ works for all finite groups, all generating
+sets and all $0<\alpha\le\lambda$. For $r\ge1$ and $2r < R\le\Delta$,
 
 $$
-\Delta < r\exp\left(y^{1/4+\rho(y)}\right).
+\log\frac{|B_A(R)|}{|B_A(r)|}>d\,L\left(\frac{R}{mr}\right)^\alpha.
 $$
+
+The absolute bound is $\log|B_A(R)|>d\,L(R/m)^\alpha$ for $1\le R\le\Delta$.
+If $\Delta>2r$, the [relative diameter bound](powergap/PowerGap/NormalRadii.lean)
+is
+
+$$
+\Delta < mr\exp\left[\left(d^{-1}\log\frac{|G|}{|B_A(r)|}\right)^{1/\alpha}\right].
+$$
+
+At $r=1$ one may again use $|A|$ in the denominator. Cyclic groups
+with one generator show that the factor $m$ cannot be replaced by
+$m^{1-\delta}$ for any fixed $\delta>0$ when $\alpha>1$.
+
+**Families.** For a family closed under taking normal subgroups, the
+[criterion for the unscaled bounds](paper/finite-groups.pdf#page=4)
+is precisely that $\varepsilon(G)$ be bounded on the family.
+Equivalently, $m(G)$ is bounded, since every subnormal subgroup
+also belongs to the family. The relative diameter bound for any one
+exponent greater than one already forces this. If the family is also
+closed under quotients, it suffices to bound the orders of its cyclic
+members.
+
+**What slow growth forces.** In any finitely generated group, take
+$r\ge1$ and $2r < R\le\Delta$, setting $\Delta=\infty$ for infinite groups.
+If the displayed relative growth inequality fails for a positive integer
+$m$, write $u=\sqrt{R/(mr)}$. Then there is an
+[element](paper/finite-groups.pdf#page=16) $x\in B_A(ru)$ whose order
+in the abelianization of its normal closure $K$ exceeds $m$. Moreover,
+$[K,K]\subseteq B_A(rmu)$ and $rmu < R$.
+[The proof guide](powergap/README.md#finite-groups) gives the exact Lean statements.
 
 ## The common short series
 
@@ -121,13 +165,42 @@ $B_A(R^{1/10})$ have order at most $R^{1/16}$, that ball covers the group.
 
 ## Proof method
 
-The [proof](paper/growth-gap.pdf) compresses translations on one ball.
-A least counterexample would yield many separated rotations whose
-long products admit a small cover. The
-[rotation estimates](powergap/PowerGap/UniformBasis.lean) rule this out.
-The [preliminary packing bounds](powergap/README.md#the-rotation-bound)
-also apply to covers whose centers need not be separated. This matters
-when we compress to a subspace.
+The earlier [rotation estimates](powergap/PowerGap/UniformAssemble.lean)
+give every fixed exponent below four. Their thresholds depend on how
+close the exponent is to four. To see the difficulty at four,
+let $N$ be the logarithm of the working radius. For $\exp(N^4)$
+orthogonal matrices of size $N^3$, the symmetric power argument
+gives a pair with absolute normalized inner product at least
+$N^{-1-\varepsilon}$ for any fixed $\varepsilon>0$ and large $N$.
+Squaring this lower bound and gaining a factor $N$ makes it smaller.
+[Theorem 1.6](paper/growth-gap.tex) uses one fixed choice of the earlier
+estimates together with more information about the group.
+
+* [Conjugation on subgroups](powergap/PowerGap/BeyondQuotients.lean)
+  keeps the relative volume small while passing to a marking where
+  short words can be detected by rotations.
+* [An affine action](powergap/PowerGap/BeyondDescent.lean) gives a
+  large family of words and a [count of pairs](powergap/PowerGap/BeyondAffinePairs.lean)
+  whose difference has small order.
+* [Two successive projections](powergap/PowerGap/BeyondTensor.lean)
+  control the error in the moment estimate. After
+  [matching the alphabets](powergap/PowerGap/BeyondNormalTests.lean),
+  we can test these moments on the same differences.
+* The first application of [polarization](powergap/PowerGap/BeyondPolarization.lean)
+  starts with a projected trace of modulus at least $N^{-1.001}$.
+  It gives a pair whose difference has order above $N^{.444}$ and
+  whose projected trace has modulus at least $N^{-.772}$.
+  A second application bounds the largest such modulus by
+  $O(N^{-.823})$. These bounds are incompatible for large $N$.
+  This rules out the [marked example](powergap/PowerGap/BeyondBounds.lean)
+  that failure of the short-series criterion would produce.
+
+For $\alpha\le15/4$ there is also an [explicit formula](powergap/PowerGap/ExactPacking.lean)
+for the absolute coefficient. See the [proof guide](powergap/README.md#where-the-exponent-enters)
+for the formula and the [iteration below four](powergap/README.md#the-iteration-below-four).
+
+<details>
+<summary>How the earlier rotation estimates cross three and approach four</summary>
 
 **How the proof crosses three.** Write $\alpha=1+1/\gamma$. In ambient
 dimension $n$, suppose the exceptional space has dimension $n^a$ and the
@@ -228,6 +301,8 @@ with $m$. The [transfer](powergap/PowerGap/UniformBelow.lean)
 turns these estimates into the group theorems and a single rate
 for both bounds.
 
+</details>
+
 The simple group deduction uses no classification. The last proper
 subgroup of the series is normal in $G$, hence trivial. Since $G$ is
 noncyclic, the short ball must cover all of $G$.
@@ -247,50 +322,33 @@ bash scripts/check.sh
 
 Add `--fresh` for a full kernel replay including dependencies. On machines
 with a low memory map limit see [the alternative replay command](VERIFICATION.md#replaying-on-a-machine-with-a-low-memory-map-limit).
-The [formal statement](powergap/PowerGap/Certificate.lean) and the
-[proof of the full range](powergap/PowerGap/UniformAssemble.lean) can be inspected with
+To inspect the common theorem, its endpoint and the relative diameter
+bound in Lean, use
 
 ```lean
-import PowerGap.Main
-import PowerGap.UniformAssemble
+import PowerGap.FiniteEndpoint
+import PowerGap.NormalEndpoint
 
-#check Growth.Uniform.common_below_four
-#check Growth.Uniform.uniform_rate
-#check Growth.Uniform.common_diameter_rate
-#print axioms Growth.Uniform.common_below_four
-#print axioms Growth.Uniform.uniform_rate
-#print axioms Growth.Uniform.common_diameter_rate
+#check Growth.BeyondFour.interval
+#print Growth.CommonEstimates.Bounds
+#check Growth.BeyondFour.endpoint
+#check Growth.BeyondFour.relative_diameter
+#print axioms Growth.BeyondFour.interval
+#print axioms Growth.BeyondFour.endpoint
+#print axioms Growth.BeyondFour.relative_diameter
 
-open BGT.Gap.Power
+#check Growth.FiniteGroups.interval
+#print Growth.FiniteCriteria.Scaled
+#check Growth.FiniteGroups.anabelian
+#print Growth.SubnormalBound.Ordinary
+#print axioms Growth.FiniteGroups.relative_diameter
 
-#print Certificate
-#print endpoint
-#print commonCoefficient
-#check endpoint_eq
-#check endpoint_above_three
-#check packing_exact
-#check endpoint_improves
-#check certified_upto
-#check certified_endpoint
-#check endpoint_diameter
-#check certified_relative_upto
-#check certified_relative_endpoint
-#check Ratio.RelativeCertificate.growth_between
-#check Ratio.RelativeCertificate.simple_between
-#check Ratio.RelativeCertificate.diameter
-#check endpoint_relative_diameter
-#check Ratio.RelativeCertificate.diameter_generators
-#check Ratio.RelativeCertificate.diameter_all
-#check Ratio.RelativeCertificate.diameter_generators_all
-#check Ratio.RelativeCertificate.diameter_subpower
-#print axioms Ratio.RelativeCertificate.diameter
-#print axioms endpoint_relative_diameter
-#print axioms Ratio.RelativeCertificate.diameter_subpower
-#print axioms certified_relative_upto
-#print axioms certified_upto
-#print axioms endpoint_diameter
+#check Growth.NormalEndpoint.witness
+#check Growth.NormalEndpoint.growth
+#print Growth.NormalResults.Bound
+#print axioms Growth.NormalEndpoint.relative_diameter
 ```
 
 From the repository root, `bash scripts/check-release.sh --fresh` runs the build,
 axiom audit and full kernel replay. The [verification record](VERIFICATION.md)
-explains how to identify and reproduce this milestone.
+explains how to identify and reproduce this candidate.

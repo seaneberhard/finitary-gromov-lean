@@ -1,0 +1,110 @@
+{
+  "audit": {
+    "axiom_report_digest": "8cfad3eac297a44ca5e82a305b303b5f11ff47c7b422b1010e5a00c67675570d",
+    "build_jobs": 30955,
+    "build_warnings": 10,
+    "endpoint_reports": {
+      "Growth.BeyondFour.endpoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.BeyondFour.interval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.BeyondFour.relative_diameter": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.FiniteGroups.anabelian": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.FiniteGroups.interval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.FiniteGroups.relative_diameter": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.FiniteGroups.uniform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.NormalEndpoint.growth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.NormalEndpoint.interval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.NormalEndpoint.inverse": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.NormalEndpoint.relative_diameter": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Growth.NormalEndpoint.witness": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "log_sha256": "b00d0f2afd2d019e6e0d68de36123e0b5f58eca11a4e2768f0b4cc8cbcce054b",
+    "modules": 11337,
+    "names": 15253,
+    "no_axioms": 49,
+    "parts": 34014,
+    "signature_digest": "3b4625e493606537acb003af84f77e540d9fdbb2bc85ad92f10780c555cb5e69",
+    "theorems": 570959
+  },
+  "driver_sha256": "f0617b97b54218209da39069dd76b498d767a2c02bf894e42a38d5e21c733227",
+  "inputs": {
+    "audit_names_sha256": "1ce410387ac04ed6d26d2d25039da8e6c5b6052e2545d52ff415585d3b20cc4d",
+    "commit": "51111de2d6f8ef0b86afe2b4a637c23cabcffd00",
+    "dependencies": {
+      "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+      "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "growthgap": "2e68fdef246ac4b50fc6c8b9e72a158409d532f5",
+      "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    "document_sha256": "3ae0aefcb7fbbed391cb27420edd86cd63aacd0dc8beebb169b98ee24d22fa38",
+    "lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+    "leanchecker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "libleanshared_sha256": "e2c403b411497bbc325d0a26bf57ba0132271750bf6d84e32cd61a9db4777252",
+    "script_sha256": "0ff6e985514fe9376ee9ce146c0b7f82ef22594eb467a1f2c0bc0389c6fc724a",
+    "source_sha256": "af1bc64bea086ff3b482df512de1cb957563fc3dde136aeb4b525cc89ef7bfdb",
+    "tree": "5ae57b8e4c0354ee7531c79546f9ad8161a6e278",
+    "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "inventory_sha256": "f43fa438a855cae5119f043c6bed39a6f6731c4bdb37067dd4953fd371cd2649",
+  "kernel": {
+    "ended": "2027-01-01 10:58:50 UTC",
+    "return_code": 0,
+    "script_sha256": "81155c1f4fb34adbf826890732d8234fe39f1629b63ef17b44cf4209a33a9526",
+    "started": "2027-01-01 02:11:20 UTC"
+  },
+  "kernel_log_sha256": "70cdd3f76829fdea852ed5c8e6874f36209a55862dac6fd616461e7438b5a2d2",
+  "monitor_sha256": "d37fa1a98846e1e77767039d59e19c86477efd9899e1fe68e1c935d5ed767295"
+}

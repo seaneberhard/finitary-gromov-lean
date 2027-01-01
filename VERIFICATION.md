@@ -1,11 +1,12 @@
-# Independent verification of the growth candidate
+# Verification of the PowerGap growth bounds
 
-> [!IMPORTANT]
-> **Verification branch · Fresh kernel replay pending.** The Lean 4.36.0 build and axiom audit passed. This branch contains a candidate proof. The [last verified result](https://github.com/seaneberhard/finitary-gromov-lean/tree/611c4f294055034aa5809372280baa459969198e) gives every fixed exponent below four. See [how to run the check](#independent-check).
+The Lean 4.36.0 build, axiom audit and fresh kernel replay passed on
+[commit 51111de2](https://github.com/seaneberhard/finitary-gromov-lean/tree/51111de2d6f8ef0b86afe2b4a637c23cabcffd00).
+See the [verification result](#verification-result) and [machine-readable receipt](verification/51111de2.json).
 
 ## Independent check
 
-The candidate adds 37 modules for the common growth bound, eight for
+The checked revision adds 37 modules for the common growth bound, eight for
 subnormal subgroups and six for normal subgroups. The other two Lean
 changes add imports and declarations to the umbrella module and the
 audit. The toolchain, dependencies and check scripts match the base commit.
@@ -16,8 +17,9 @@ clean commit. Keep the machine awake through the final command.
 
 ```bash
 set -euo pipefail
-git clone --single-branch --branch verify-growth-anabelian https://github.com/seaneberhard/finitary-gromov-lean.git growth-review
+git clone --single-branch --branch main https://github.com/seaneberhard/finitary-gromov-lean.git growth-review
 cd growth-review
+git checkout --detach 51111de2d6f8ef0b86afe2b4a637c23cabcffd00
 git rev-parse HEAD 'HEAD^{tree}'
 (cd powergap && lake exe cache get)
 bash scripts/check-release.sh --fresh > ../growth-replay.log 2>&1
@@ -37,8 +39,8 @@ A successful build and audit alone do not establish that replay succeeded.
 build directory here occupies about 17 GiB, excluding dependency
 checkouts, caches, the Lean toolchain and logs. For planning, 50–60 GiB
 of free disk and 32 GiB of RAM give more room than the constrained
-verification host. These are estimates. A comparable earlier replay
-took about eight hours on that host, excluding the build and audit.
+verification host. These are estimates. The completed replay took
+8 hours 47 minutes 30 seconds, excluding the build and audit.
 On Linux check `cat /proc/sys/vm/max_map_count`. If the limit is near
 65,530, use the [low-map procedure](#replaying-on-a-machine-with-a-low-memory-map-limit)
 below in place of the last two commands. It uses the same Lean checker
@@ -114,9 +116,22 @@ The [guide](powergap/README.md#finite-groups) lists the fourteen modules.
 The examples using $A_5$ and the cyclic shift, the polynomial estimates
 in Section 20 and the wreath products in Section 21 have paper proofs only.
 
-## Checks on this candidate
+## Verification result
 
-The Lake build and axiom audit passed with Lean 4.36.0. Full fresh kernel replay is pending.
+On 1 January 2027, the stock Lean 4.36.0 checker completed
+`leanchecker --fresh -v PowerGap` with exit status **0**. The kernel
+replay ran from 02:11:20 to 10:58:50 UTC. The
+[receipt](verification/51111de2.json) records the Git commit and tree,
+dependency revisions, input and log digests, and axiom reports for
+twelve endpoint declarations.
+
+The 30,955-job Lake build reused cached objects. The build and audit
+had passed before a connection interruption stopped an earlier replay.
+We checked the audit log and the identity of all 34,014 PowerGap object
+parts, then restarted the kernel replay from an empty environment using
+the [low-map procedure](#replaying-on-a-machine-with-a-low-memory-map-limit).
+We checked the same object parts again after the replay.
+
 The axiom audit covered 570,959 theorems across 11,337 modules.
 The umbrella module brings the number of PowerGap modules to 11,338.
 The [audit](powergap/scripts/Audit.lean) also reports the types and
@@ -125,8 +140,8 @@ the fourteen finite-group modules. These reports cover all 430 explicitly named
 lemmas and theorems in those modules and all 3,625 in the 37 modules for the proof above four. The separate traversal checks
 all local declarations, including definitions and private lemmas.
 The only axioms reported for the endpoints were `propext`, `Classical.choice` and `Quot.sound`.
-The Lake build emitted warnings in earlier modules. The declaration audit ran with warnings treated as errors.
-The kernel replay includes all imports starting from an empty environment.
+The Lake build emitted ten warnings in earlier modules. The declaration audit ran with warnings treated as errors.
+The kernel replay includes all imports.
 The two PDFs give mathematical proofs. The formal checks concern the
 Lean declarations.
 
@@ -241,7 +256,7 @@ PY
 
 ## Identify the checked files
 
-These SHA-256 digests identify the files in this candidate. Run the
+These SHA-256 digests identify the checked inputs and both papers. Run the
 commands from the repository root with Bash and GNU coreutils.
 
 ```sh

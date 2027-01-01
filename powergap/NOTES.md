@@ -1,8 +1,5 @@
 # Additional results and source credits
 
-> [!IMPORTANT]
-> **Verification branch · Fresh kernel replay pending.** The Lean 4.36.0 build and axiom audit passed. This branch contains a candidate proof. The [last verified result](https://github.com/seaneberhard/finitary-gromov-lean/tree/611c4f294055034aa5809372280baa459969198e) gives every fixed exponent below four. See [how to run the check](../VERIFICATION.md#independent-check).
-
 The common growth and relative diameter theorems are in
 [BeyondFour](PowerGap/BeyondFour.lean). The [proof guide](README.md#passing-four)
 explains how they use the earlier rotation estimates in

@@ -1,9 +1,6 @@
 # Growth of finitely generated groups
 
-> [!IMPORTANT]
-> **Verification branch · Fresh kernel replay pending.** The Lean 4.36.0 build and axiom audit passed. This branch contains a candidate proof. The [last verified result](https://github.com/seaneberhard/finitary-gromov-lean/tree/611c4f294055034aa5809372280baa459969198e) gives every fixed exponent below four. See [how to run the check](VERIFICATION.md#independent-check).
-
-**Candidate for absolute and relative growth above four**
+**Absolute and relative growth above four**
 
 $$
 0<\alpha\le\lambda,\qquad \lambda=4+10^{-7}.
@@ -21,6 +18,9 @@ The [finite-group supplement](paper/finite-groups.pdf) (23 pp) extends the
 finite simple group bounds to **all anabelian groups**. It also gives
 a [criterion for families](#the-finite-groups-covered-by-the-argument)
 and describes the obstruction to growth in an arbitrary group.
+
+The Lean 4.36.0 build, axiom audit and [fresh kernel replay](VERIFICATION.md#verification-result)
+passed on 1 January 2027.
 
 ## Growth and diameter
 
@@ -347,4 +347,4 @@ import PowerGap.NormalEndpoint
 
 From the repository root, `bash scripts/check-release.sh --fresh` runs the build,
 axiom audit and full kernel replay. The [verification record](VERIFICATION.md)
-explains how to identify and reproduce this candidate.
+identifies the checked commit and gives instructions for repeating the checks.

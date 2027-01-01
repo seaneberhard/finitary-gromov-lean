@@ -1,8 +1,5 @@
 # PowerGap
 
-> [!IMPORTANT]
-> **Verification branch · Fresh kernel replay pending.** The Lean 4.36.0 build and axiom audit passed. This branch contains a candidate proof. The [last verified result](https://github.com/seaneberhard/finitary-gromov-lean/tree/611c4f294055034aa5809372280baa459969198e) gives every fixed exponent below four. See [how to run the check](../VERIFICATION.md#independent-check).
-
 The [main theorem](PowerGap/BeyondFour.lean) is Theorem 1.6 of
 the [paper](../paper/growth-gap.pdf#page=4). Both growth
 certificates hold on the interval
@@ -790,7 +787,8 @@ Keep [lake-manifest.json](lake-manifest.json) unchanged. A first build needs
 network access for the pinned Git sources and may require substantial
 time and disk space.
 
-[Verification](../VERIFICATION.md) records the checks for this snapshot.
+The [verification record](../VERIFICATION.md#verification-result) gives the checked
+revision and the result of the full replay.
 
 ## Dependencies
 

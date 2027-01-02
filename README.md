@@ -1,13 +1,13 @@
 # Growth of finitely generated groups
 
-We prove absolute and relative growth bounds with exponent
+We prove a growth bound with exponent
 
 $$
 \alpha=4+10^{-7}.
 $$
 
-The bounds hold for every finitely generated group that is not virtually
-nilpotent. They also hold up to the diameter for every **finite anabelian
+The bound holds for every finitely generated group that is not virtually
+nilpotent. It also holds up to the diameter for every **finite anabelian
 group**, meaning one with no abelian composition factors. This includes
 all nonabelian finite simple groups.
 
@@ -25,21 +25,21 @@ for infinite $G$. All logarithms are natural.
 **Growth.** There is an absolute constant $c>0$ such that
 
 $$
-\log |B_A(R)|>c(\log R)^\alpha,\qquad
-\log\frac{|B_A(R)|}{|B_A(r)|}>c\left(\log\frac{R}{r}\right)^\alpha.
+\log\frac{|B_A(R)|}{|B_A(r)|}>c\left(\log\frac{R}{r}\right)^\alpha
 $$
 
-The radii are real, with $r\ge1$ in the relative bound.
+for real radii $r\ge1$ and $R$ in the following ranges.
 
-| Groups | Absolute growth | Relative growth |
-| --- | --- | --- |
-| [Not virtually nilpotent](powergap/PowerGap/BeyondBounds.lean) | $R\ge1$ | $2r\le R$ |
-| [Finite anabelian](powergap/PowerGap/FiniteEndpoint.lean) | $1\le R\le\Delta$ | $2r < R\le\Delta$ |
+- If $G$ is [not virtually nilpotent](powergap/PowerGap/BeyondBounds.lean), take $2r\le R$.
+- If $G$ is [finite anabelian](powergap/PowerGap/FiniteEndpoint.lean), take $2r < R\le\Delta$.
 
-The exponent applies to the logarithm of the radius. The stretched-exponential
-lower bound in the Gap Conjecture remains open.
+The case $r=1$ implies the full bound. Apply it with generating set
+$S=B_A(r)$ and radius $R/r$. Then $B_S(1)=B_A(r)$,
+$B_S(R/r)\subseteq B_A(R)$ and $\mathrm{diam}(G,S)\ge\Delta/r$.
 
-**Relative diameter.** For a finite anabelian group with $\Delta>2$,
+The stretched-exponential lower bound in the Gap Conjecture remains open.
+
+**Diameter.** For a finite anabelian group with $\Delta>2$,
 taking $r=1$ and $R=\Delta$ gives the
 [diameter bound](powergap/PowerGap/FiniteEndpoint.lean)
 
@@ -73,12 +73,10 @@ holds with an extra factor of $m$ outside the exponential.
 Cyclic groups with one generator show that $m$ cannot be replaced by
 $m^{1-\delta}$ for any fixed $\delta>0$.
 
-**Growth.** Write $L(x)=\max\lbrace 1,\log x\rbrace$. In the same ranges
-of radii as for finite anabelian groups, the
-[finite-group theorem](paper/finite-groups.pdf#page=1) gives
+**Growth.** Write $L(x)=\max\lbrace 1,\log x\rbrace$. For $r\ge1$ and
+$2r < R\le\Delta$, the [finite-group theorem](paper/finite-groups.pdf#page=1) gives
 
 $$
-\log |B_A(R)|>c\cdot L(R/m)^\alpha,\qquad
 \log\frac{|B_A(R)|}{|B_A(r)|}>c\cdot L\left(\frac{R}{mr}\right)^\alpha.
 $$
 
@@ -96,7 +94,7 @@ this maximum can exceed $\varepsilon(G)$ by an
 finite $p$-groups.
 
 **What slow growth forces.** In any finitely generated group, suppose
-the last relative growth inequality fails for some positive integer $m$
+the preceding growth inequality fails for some positive integer $m$
 and $r\ge1$, $2r < R\le\Delta$. Put $u=\sqrt{R/(mr)}$. Then there is an
 [element](paper/finite-groups.pdf#page=16) $x\in B_A(ru)$ whose order
 in the abelianization of its normal closure $K$ exceeds $m$. Moreover,
@@ -105,25 +103,24 @@ $[K,K]\subseteq B_A(rmu)$ and $rmu < R$.
 
 ## The common short series
 
-In **any** finitely generated group, a single radius $R\ge1$ satisfying
-$\log |B_A(R)|\le c(\log R)^\alpha$ gives a finite subnormal series
-from $1$ to $G$. Each successive pair $H\triangleleft K$ satisfies at
-least one of the following conditions.
-
-- $K/H$ is finite and every coset meets $B_A(R^{1/10})$.
-- $K/H$ is cyclic and some generator has a lift in $K\cap B_A(R^{1/10})$.
-
-The [relative criterion](powergap/PowerGap/RatioComplete.lean) uses
+Let $G$ be **any** finitely generated group. Suppose that for some real $R\ge2$
 
 $$
-M_R=\log\frac{|B_A(R)|}{|B_A(1)|}\le c(\log R)^\alpha,\qquad R\ge2.
+M_R=\log\frac{|B_A(R)|}{|B_A(1)|}\le c(\log R)^\alpha.
 $$
 
-It gives the same series with witness radius $\max(2,R^{1/10})$
-and proves virtual nilpotence. A single set of at most $2M_R/\log R$
-elements generates a finite-index subgroup after raising its elements
-to any fixed positive integer power. For $R\ge1024$, if all elements of
-$B_A(R^{1/10})$ have order at most $R^{1/16}$, that ball covers the group.
+Then $G$ is virtually nilpotent. The [short-series theorem](powergap/PowerGap/RatioComplete.lean)
+gives a finite subnormal series from $1$ to $G$. Put
+$s=\max\lbrace 2,R^{1/10}\rbrace$. Each successive pair $H\triangleleft K$
+satisfies at least one of the following conditions.
+
+- $K/H$ is finite and every coset meets $B_A(s)$.
+- $K/H$ is cyclic and some generator has a lift in $K\cap B_A(s)$.
+
+A single set of at most $2M_R/\log R$ elements generates a finite-index
+subgroup after raising its elements to any fixed positive integer power.
+For $R\ge1024$, if all elements of $B_A(R^{1/10})$ have order at most
+$R^{1/16}$, that ball covers the group.
 
 ## Proof method
 
@@ -157,9 +154,9 @@ estimates together with more information about the group.
   This rules out the [marked example](powergap/PowerGap/BeyondBounds.lean)
   that failure of the short-series criterion would produce.
 
-For positive exponents up to $15/4$ there is an [explicit formula](powergap/PowerGap/ExactPacking.lean)
-for the absolute coefficient. See the [proof guide](powergap/README.md#where-the-exponent-enters)
-for the formula and the [iteration below four](powergap/README.md#the-iteration-below-four).
+The [proof guide](powergap/README.md#where-the-exponent-enters) explains the
+[explicit estimate](powergap/PowerGap/ExactPacking.lean) at $15/4$ and the
+[iteration below four](powergap/README.md#the-iteration-below-four).
 
 <details>
 <summary>How the earlier rotation estimates cross three and approach four</summary>
@@ -258,8 +255,7 @@ halve the remaining distance to four each time. In particular,
 the [integer indices](powergap/PowerGap/UniformScale.lean) produce
 $4-1/(8\cdot2^m)$ for each integer $m\ge0$. The thresholds can grow
 with $m$. The [transfer](powergap/PowerGap/UniformBelow.lean)
-turns these estimates into the group theorems and a single rate
-for both bounds.
+gives a single rate approaching four as the scale grows.
 
 </details>
 
